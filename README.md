@@ -45,6 +45,6 @@ Gli script in `tests/` caricano il gioco in Node (`th.js`) ed eseguono partite c
 
 ## Eventi e notizie (v68)
 
-`more73.js` aggiunge 72 eventi (44 di governo comprese le varianti di vertici, scioperi e ministri, 17 di campagna, 34 dell'opposizione, 10 dei Consigli europei) e sostituisce la scelta con una che non ripete un evento finché ne restano di nuovi. Aggiunge anche varianti dei titoli di giornale e 30 notizie di colore legate al contesto.
+`more73.js` aggiunge 133 contenuti: 28 eventi di governo, 44 varianti di eventi ricorrenti (11 vertici NATO, 8 G7, 9 scioperi, 8 ministri indagati, 8 ministri in dissenso), 17 di campagna, 34 dell'opposizione e 10 Consigli europei. Sostituisce la scelta con una che non ripete un evento finché ne restano di nuovi. Aggiunge inoltre varianti dei titoli di giornale e 30 notizie di colore legate al contesto.
 
 Prove nuove: `node tev.js index.html 6` (ripetizioni su 3 legislature) e `node tev73.js index.html` (ogni evento e ogni scelta; varietà dei titoli).
