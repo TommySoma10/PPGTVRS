@@ -1,0 +1,29 @@
+@BE
+GNE#Gand#265#1.8#Binnenstad|18|A|C;Sint-Pieters|18|U|L;Dampoort|22|P|L;Brugse Poort|20|P|L;Muide–Meulestede|15|P|L;Ledeberg–Gentbrugge|25|P|M;Wondelgem–Sint-Amandsberg|35|S|C;Oostakker|10|R|C;Sint-Denijs-Westrem|10|R|R|r:FL
+BRG2#Bruges#119#-.3#Historisch centrum|20|A|C;Sint-Kruis|18|S|C;Assebroek|15|S|C;Sint-Andries|20|S|C;Sint-Michiels|20|S|C;Dudzele–Lissewege|12|R|R|r:FL
+LVN#Lovanio#102#2.2#Centrum|25|U|L;Heverlee|25|U|L;Kessel-Lo|30|S|L;Wilsele|10|S|C;Wijgmaal|5|R|C;Leuven Zuid|10|A|C|r:FL
+MCH#Malines#87#1#Centrum|20|A|L;Nekkerspoel|15|P|L;Muizen|10|R|C;Battel–Heffen|10|R|C;Walem–Hombeek|10|R|C;Leest|8|R|C|r:FL
+HAS#Hasselt#79#-.3#Centrum|20|A|C;Kuringen|12|S|C;Sint-Lambrechts-Herk|10|R|R;Runkst–Godsheide|8|S|C;Kermt–Spalbeek|12|R|C;Stevoort–Rooierheide|8|R|R|r:FL
+KRT#Courtrai#77#-.3#Centrum|20|A|C;Marke–Rollegem|14|S|C;Heule|12|S|C;Bissegem|8|P|M;Hoog-Kortrijk|15|S|C;Aalbeke|8|R|R|r:FL
+OST#Ostende#72#.3#Centrum–Zeedijk|20|A|C;Stene–Mariakerke|15|S|C;Gistel confini|8|R|R;Zandvoorde–Raversijde|14|R|R;Konterdam–Oost|15|P|L|r:FL
+AAL#Alost#87#-.2#Centrum|20|A|C;Erembodegem|12|S|C;Hofstade|8|R|C;Gijzegem|7|R|R;Nieuwerkerken|8|R|R;Moorsel|7|R|R|r:FL
+LGE#Liegi#197#1#Centre-ville|30|A|C;Outremeuse|35|U|L;Sainte-Marguerite|25|P|L;Droixhe–Bressoux|40|P|L;Sclessin–Ougrée confini|40|I|L;Angleur–Chênée|30|S|C|r:WA
+CRL#Charleroi#202#.3#Ville-Haute|35|A|C;Ville-Basse (Gare)|30|P|L;Marchienne-au-Pont|20|I|L;Gilly|25|S|L;Jumet|25|S|L;Gosselies|20|S|C;Couillet–Montignies|30|P|L;Lodelinsart|17|P|L|r:WA
+NMR#Namur#112#.3#Centre-ville|25|A|C;Jambes|30|S|C;Salzinnes–Belgrade|20|S|L;Saint-Servais|15|S|C;Bouge–Vedrin|12|S|C;Wépion–Dave|10|R|R|r:WA
+MNS#Mons#96#.5#Centre-ville|25|A|L;Jemappes–Flénu|28|P|L;Cuesmes|15|P|L;Ghlin–Nimy|15|S|C;Havré–Obourg|13|S|C|r:WA
+TNE#Tournai#74#.3#Centre-ville|25|A|C;Kain–Marquain|12|S|C;Templeuve–Froyennes|12|S|C;Orcq|10|S|C;Gaurain–Ramecroix|8|R|R;Saint-Maur–Rumillies|7|R|R|r:WA
+@IE
+LMK#Limerick#102#.3#Limerick City East|25|S|C;Limerick City North|22|P|L;Limerick City West|25|S|C;Adare–Rathkeale confini|10|R|R;Castleconnell–Annacotty|12|R|R;Cappamore–Kilmallock confini|8|R|R
+GWY#Galway#85#.8#Galway City Central|28|U|L;Galway City East|27|S|C;Galway City West|30|S|C
+WAT#Waterford#60#.3#Waterford City East|20|S|C;Waterford City South|20|S|C;Waterford City West|20|S|C
+DDK#Dundalk#43#.3#Dundalk Carlingford|10|R|R;Dundalk South|15|P|L;Dundalk–Dundalk Centre|18|S|C
+DOG#Drogheda#44#.3#Drogheda Rural|12|R|C;Drogheda Urban|32|S|C
+SWD#Swords#40#.8#Swords–Pavilions|20|S|C;Swords–Forrest|10|S|C;Malahide–Portmarnock|10|A|C
+BRY#Bray#33#.8#Bray East|11|S|C;Bray West|11|S|C;Greystones|11|A|C
+NVN#Navan#34#.3#Navan East|11|S|C;Navan West|11|S|C;Navan North|12|S|R
+KKY#Kilkenny#27#.3#Kilkenny City|25|S|C;Kilkenny Rural|8|R|R;Castlecomer–Callan|8|R|R
+SLG#Sligo#20#.3#Sligo City|15|S|C;Sligo Rural|8|R|R
+ENN#Ennis#27#0#Ennis Town|25|S|C;Ennis Rural|8|R|R
+TRA#Tralee#26#0#Tralee Town|23|S|C;Tralee Rural|8|R|R
+ATH2#Athlone#22#0#Athlone Town|20|S|C;Athlone Rural|7|R|R
+CLW#Carlow#27#0#Carlow Town|24|S|C;Carlow Rural|8|R|R

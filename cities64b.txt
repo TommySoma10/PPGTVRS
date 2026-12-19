@@ -1,0 +1,69 @@
+@UK
+BHX#Birmingham#1145#1#Ladywood|120|P|L;Hall Green|110|S|L;Hodge Hill and Solihull North|115|P|L;Perry Barr|115|P|L;Edgbaston|105|U|L;Selly Oak|115|U|L;Northfield|110|S|C;Erdington|110|P|L;Sutton Coldfield|105|R|R;Yardley|110|S|L
+GLW#Glasgow#635#1.5#Glasgow Central|110|U|L;Glasgow East|100|P|L;Glasgow North|95|U|L;Glasgow North East|90|P|L;Glasgow North West|90|S|L;Glasgow South|100|S|L;Glasgow South West|90|P|L|r:SC
+EDI#Edimburgo#530#1.5#Edinburgh Central|85|U|L;Edinburgh East and Musselburgh|85|S|L;Edinburgh North and Leith|90|U|L;Edinburgh South|85|S|L;Edinburgh South West|85|S|C;Edinburgh West|85|R|C;Pentlands|20|A|C|r:SC
+LPL#Liverpool#500#2#Liverpool Riverside|110|U|L;Liverpool Walton|95|P|L;Liverpool West Derby|95|P|L;Liverpool Wavertree|100|S|L;Liverpool Garston|100|S|L
+LDS#Leeds#810#1#Leeds Central and Headingley|130|U|L;Leeds North East|95|A|C;Leeds North West|95|S|C;Leeds West and Pudsey|100|S|L;Leeds South|100|P|L;Leeds South West and Morley|100|R|C;Leeds East|95|P|L;Elmet and Rothwell|95|R|R
+BRS#Bristol#470#2#Bristol Central|120|U|L;Bristol East|90|S|L;Bristol North East|90|S|L;Bristol North West|90|S|C;Bristol South|90|P|L
+SHF#Sheffield#585#1.5#Sheffield Central|110|U|L;Sheffield Heeley|105|S|L;Sheffield Hallam|110|A|C;Sheffield Brightside and Hillsborough|110|P|L;Sheffield South East|110|P|L;Penistone and Stocksbridge|40|R|R
+CWL#Cardiff#365#1.5#Cardiff Central|105|U|L;Cardiff North|90|A|C;Cardiff South and Penarth|90|S|L;Cardiff West|80|S|L|r:WA
+NCL#Newcastle upon Tyne#300#1.5#Newcastle upon Tyne Central and West|110|U|L;Newcastle upon Tyne East and Wallsend|100|S|L;Newcastle upon Tyne North|90|S|C
+NTG#Nottingham#325#1.5#Nottingham East|110|U|L;Nottingham North and Kimberley|110|P|L;Nottingham South|105|U|L
+LCE#Leicester#370#1.5#Leicester East|125|S|L;Leicester South|125|U|L;Leicester West|120|P|L
+SOU#Southampton#255#1#Southampton Itchen|130|S|C;Southampton Test|125|U|L
+BTN#Brighton#290#2.5#Brighton Pavilion|100|U|L;Brighton Kemptown and Peacehaven|95|S|L;Hove and Portslade|95|S|L
+@NL
+UTC#Utrecht#360#2#Binnenstad|20|A|C;Oost|55|U|L;Noordoost|45|S|L;Zuid|35|S|L;West|55|S|L;Noordwest|50|S|L;Zuidwest|40|S|L;Leidsche Rijn|55|S|C;Vleuten–De Meern|25|R|C;Overvecht|40|P|L
+EIN#Eindhoven#235#1#Centrum|20|A|C;Strijp|20|S|L;Woensel-Noord|50|S|C;Woensel-Zuid|40|S|C;Stratum|35|S|C;Gestel|25|S|C;Tongelre|35|S|C;Meerhoven|15|S|C
+GRQ#Groninga#235#2.5#Binnenstad|20|U|L;Oosterparkwijk|20|U|L;Helpman|25|A|C;Vinkhuizen–Lewenborg|30|S|L;Paddepoel|25|U|L;Hoogkerk|15|R|C;Beijum|20|S|L;Selwerd|20|U|L;Corpus den Hoorn|20|S|L
+TIL#Tilburg#225#.5#Centrum|25|A|C;Reeshof|50|S|C;Noord|40|P|L;Oost|35|S|C;West|35|S|C;Zuid|30|S|C;Berkel-Enschot|10|R|C
+ALM#Almere#218#0#Almere Stad|70|S|C;Almere Haven|20|S|C;Almere Buiten|55|P|M;Almere Poort|30|S|C;Almere Hout|35|S|C;Almere Pampus|8|S|C
+BRG#Breda#185#.3#Centrum|20|A|C;Princenhage|25|S|C;Haagse Beemden|30|S|C;Ginneken|20|A|C;Heuvel|20|S|C;Brabantpark|20|S|C;Tuinzigt|25|S|C;Bavel|25|R|C
+NIJ#Nimega#180#2.3#Centrum|20|A|L;Dukenburg|30|S|C;Lent|30|S|L;Oost|25|U|L;Nijmegen-Noord|20|S|L;Bottendaal–Hees|20|U|L;Neerbosch|15|P|L;Hatert|20|S|L
+APD#Apeldoorn#165#-.3#Centrum|20|A|C;Zevenhuizen|20|S|C;Kerschoten|20|S|C;Osseveld|20|S|C;Zuid|35|S|C;Noord|25|P|M;Berg en Bos|25|R|R
+HRL#Haarlem#163#1.5#Centrum|20|A|L;Schalkwijk|35|S|L;Noord|30|S|L;Oost|30|S|L;Zuid-West|25|S|C;Zuid|20|S|C;Haarlemmerhout|10|A|C
+ARN#Arnhem#164#1.2#Centrum|25|A|L;Presikhaaf|25|S|L;Malburgen|30|P|L;Klarendal|15|U|L;Geitenkamp|15|S|C;Schuytgraaf|20|S|C;Elden|20|R|C;Spijkerkwartier|14|U|L
+ENS#Enschede#160#.5#Centrum|20|A|C;Roombeek|10|U|L;Stroinkslanden|20|S|C;Pathmos|20|P|L;Wesselerbrink|20|P|M;Boddenkamp|15|S|C;Zuid|25|S|C;Glanerbrug|15|R|C
+AME#Amersfoort#160#.8#Binnenstad|25|A|C;Kattenbroek|20|S|C;Vathorst|35|S|C;Randenbroek|25|S|C;Schothorst|20|S|C;Liendert|15|P|L;Hoogland|20|S|C
+@PL
+KRK#Cracovia#800#1#Stare Miasto|30|A|L;Grzegórzki|30|U|L;Prądnik Czerwony|60|S|C;Prądnik Biały|70|S|C;Krowodrza|35|S|C;Bronowice|25|S|C;Zwierzyniec|20|A|C;Dębniki|65|S|C;Łagiewniki–Borek Fałęcki|20|S|C;Swoszowice|25|R|R;Podgórze Duchackie|55|S|R;Bieżanów–Prokocim|55|S|C;Podgórze|40|S|C;Czyżyny|30|S|C;Mistrzejowice|55|P|R;Bieńczyce|65|P|R;Wzgórza Krzesławickie|20|R|R;Nowa Huta|45|P|L
+LCJ#Lodz#670#.8#Bałuty|200|P|L;Górna|165|S|L;Polesie|130|S|L;Śródmieście|120|A|L;Widzew|140|S|L
+POZ#Poznan#530#1#Stare Miasto|120|A|L;Nowe Miasto|130|S|C;Jeżyce|60|U|L;Grunwald|140|S|C;Wilda|60|U|L;Winogrady|50|S|C
+GDN#Danzica#470#1.5#Śródmieście|45|A|L;Wrzeszcz|65|U|L;Oliwa|35|A|C;Chełm|55|S|C;Zaspa–Młyniec|35|P|L;Orunia|30|P|L;Przymorze|50|S|C;Jasień|20|R|C;Morena–Piecki|60|S|C;Osowa|25|R|R
+SZZ#Stettino#400#.5#Śródmieście|90|A|L;Północ|110|S|C;Zachód|110|S|C;Prawobrzeże|90|P|L
+BZG#Bydgoszcz#345#.3#Śródmieście|60|A|C;Fordon|60|S|C;Błonie|40|S|C;Wyżyny|40|S|C;Kapuściska|40|S|C;Szwederowo|45|S|L;Okole|30|S|C;Bartodzieje|30|P|L
+LUZ#Lublino#335#.3#Śródmieście|40|A|C;Czechów|45|S|R;Kalinowszczyzna|30|S|R;Bronowice|25|S|R;Wieniawa|20|A|C;Tatary|30|S|C;Czuby|85|S|C;Rury|40|U|C;Dziesiąta|20|S|R
+BIA#Bialystok#295#-.5#Centrum|35|A|C;Antoniuk|30|S|R;Piaski|25|S|R;Dziesięciny|40|S|R;Bema|20|S|R;Bojary|30|S|C;Mickiewicza|25|S|R;Nowe Miasto|30|P|R;Skorupy|20|S|R
+KTW#Katowice#290#.5#Śródmieście|55|A|C;Brynów–Zawodzie|20|A|C;Ligota–Panewniki|30|S|C;Szopienice–Burowiec|25|P|L;Nikiszowiec–Janów|20|P|L;Giszowiec|20|S|L;Bogucice|20|P|L;Dąb–Wełnowiec|40|S|C;Koszutka–Osiedle Tysiąclecia|35|S|C
+GDY#Gdynia#245#1#Śródmieście|30|A|C;Orłowo–Redłowo|35|A|C;Chylonia–Cisowa|30|S|C;Witomino|25|R|C;Wzgórze Św. Maksymiliana|30|S|C;Dąbrowa–Karwiny|40|S|C;Oksywie|15|S|C;Mały Kack|40|R|R
+CZE#Czestochowa#215#-.3#Śródmieście|35|A|C;Raków|30|P|L;Tysiąclecie|35|S|R;Częstochówka–Parkitka|30|S|C;Wrzosowiak|25|S|R;Zawodzie–Dąbie|30|R|R;Lisiniec|30|R|R
+RDO#Radom#200#-.5#Śródmieście|35|A|C;Ustronie|20|S|C;Michałów|20|S|R;Gołębiów|30|P|R;Idalin|25|S|R;Młodzianów|20|S|R;Obozisko|25|R|R;Borki|25|R|R
+RZE#Rzeszow#200#-.5#Śródmieście|20|A|C;Nowe Miasto|35|S|R;Zalesie|25|S|R;Słocina|20|R|R;Pobitno|30|S|R;Baranówka|30|S|R;Zwięczyca|20|R|R;Drabinianka|20|R|R
+@GR
+PAT#Patrasso#215#0#Κέντρο (Centro)|50|A|C;Άνω Πόλη|20|S|C;Ρίο|30|U|L;Σαραβάλι–Πεταλάς|35|P|M;Αγυιά–Ζαβλάνι|35|P|L;Βραχνέικα–Κάτω Αχαΐα|45|R|R
+HER#Heraklion#175#.5#Κέντρο (Λιονταράκια)|40|A|C;Ποικίλο Όρος–Γιοφύρια|25|S|L;Πόρος–Ανατολή|30|P|L;Κνωσός–Λυκαβηττός|30|S|C;Νέα Αλικαρνασσός|25|S|C;Γούβες–Φορτέτσα|25|R|R
+LAR#Larissa#160#0#Κέντρο|45|A|C;Νεάπολη–Αμπελόκηποι|35|S|C;Φιλιππούπολη|25|S|C;Νέα Σμύρνη|20|S|C;Τύρναβος|20|R|R;Κουλούρι|15|R|R
+VOL#Volos#145#.5#Κέντρο|40|A|C;Νέα Ιωνία|25|P|L;Άλλη Μεριά–Αγ. Κωνσταντίνος|25|S|C;Αναύρου|20|S|C;Πορταριά–Πήλιο|15|R|R;Νέα Δημητριάδα|20|P|L
+IOA#Ioannina#115#.3#Κέντρο–Κάστρο|40|A|C;Πανεπιστήμιο–Νεοχωρόπουλο|30|U|L;Αμφιθέα|20|S|C;Κατσικάς|15|S|C;Περιβλέπτος|10|R|R
+CHQ#La Canea#110#.5#Παλιά Πόλη (Venetian)|20|A|C;Νέα Χώρα|30|S|C;Χαλέπα|20|A|C;Σούδα|20|S|C;Κουμπές–Αγ. Ιωάννης|20|S|C
+RHO#Rodi#115#-.3#Παλιά Πόλη|10|A|C;Νέα Πόλη|30|S|C;Ιξιά|20|R|R;Ιαλυσός|25|R|R;Κρεμαστή–Παραλία|30|S|R
+KVA#Cavala#70#0#Κέντρο|20|A|C;Παναγία (Πάνω Πόλη)|10|S|C;Περιγιάλι|15|S|C;Νέα Καρβάλη|15|S|C;Ερατεινό|10|R|R
+AXD#Alessandropoli#72#0#Κέντρο|25|A|C;Νέα Χιλή|15|S|C;Φάρος–Λιμάνι|10|S|C;Μακρή|10|R|R;Αθήνα–Πυλαία|12|S|C
+SRS#Serres#76#-.3#Κέντρο|30|A|C;Αγία Παρασκευή|15|S|C;Ωραίο–Σίρας|15|S|C;Ηράκλεια|10|R|R;Νεοχώρι|10|R|R
+KLX#Kalamata#70#.2#Κέντρο|25|A|C;Νέδοντας|15|S|C;Αγ. Νικόλαος|15|S|C;Μικρά Μαντίνεια|15|R|R;Αρτεμισία|10|R|R
+CFU#Corfù#102#.2#Παλιά Πόλη|10|A|C;Γαρίτσα–Κανόνι|20|S|C;Κέντρο|30|S|C;Αχίλλειο–Γαστούρι|20|R|R;Αγ. Ματθαίος|12|R|R;Βόρεια Κέρκυρα|10|R|R
+PIR#Il Pireo#165#.3#Κέντρο|40|S|C;Καμίνια–Κορυδαλλός|30|P|L;Νέο Φάληρο–Μοσχάτο|30|S|C;Πασαλιμάνι–Μικρολίμανο|20|A|C;Δραπετσώνα–Κερατσίνι|35|P|L
+@PT
+BRA#Braga#193#.2#Braga (São Vicente, Maximinos)|60|A|C;Lamaçães–Nogueira|35|S|C;São Victor|20|S|C;Gualtar–Sequeira|30|R|C;Lomar–Arcos|20|S|C;Ferreiros–Gondizalves|28|S|C
+COI#Coimbra#143#1.2#Santa Cruz–Almedina–São Bartolomeu|38|U|L;Santo António dos Olivais|45|U|L;Eiras–São Paulo de Frades|25|S|C;São Martinho do Bispo–Ribeira de Frades|20|S|C;Taveiro–Ameal–Arzila|15|R|C
+FNC#Funchal#105#-.3#Sé|10|A|C;São Pedro–Santa Luzia|20|S|C;São Roque–Monte|20|S|C;Santo António|30|S|R;Imaculado Coração de Maria|15|S|C;Câmara de Lobos confini|10|R|R
+AVR#Aveiro#80#.5#Glória–Vera Cruz|35|A|C;Esgueira|15|S|C;São Jacinto|1|R|C;Eixo–Eirol|8|S|C;Santa Joana–Aradas|15|S|C;Oliveirinha|6|R|C
+FAO#Faro#65#.3#Sé–São Pedro|25|A|C;Montenegro|10|S|C;Conceição–Estoi|20|S|C;Santa Bárbara de Nexe|10|R|R
+STB#Setubal#118#.8#São Sebastião|60|S|L;Santa Maria–Santiago–São Julião|25|A|L;Gâmbia–Pontes–Alto da Guerra|20|P|L;São Lourenço–São Simão|13|S|C
+EVR#Evora#56#1#São Mamede–Sé–São Pedro|25|A|L;Bacelo–Senhora da Saúde|15|S|L;Horta das Figueiras|7|S|L;Malagueira–Horta das Figueiras|9|S|L
+VIS#Viseu#99#-.5#Viseu (Centro)|50|A|C;Rio de Loba|10|R|R;Ribafeita|10|R|R;Repeses–São Salvador|15|S|C;Coração de Jesus|14|S|C
+GMR#Guimaraes#156#0#Oliveira–São Paio–São Sebastião|40|A|C;Azurém|20|S|C;Creixomil|15|S|C;Pevidém–Candoso|15|P|C;Ronfe|12|S|C;Urgezes|15|S|C;Moreira de Cónegos|12|R|C
+LRA#Leiria#128#-.3#Leiria–Pousos–Barreira–Cortes|55|S|C;Marrazes–Barosa|25|S|C;Colmeias–Memória|18|R|C;Maceira–Marinha Grande confini|10|R|C;Parceiros–Azoia|20|S|C
+AMD#Amadora#175#.8#Falagueira–Venda Nova|40|P|L;Mina–Águas Livres|45|P|L;Alfragide|25|S|C;Encosta do Sol|20|P|L;Venteira|25|P|L;Buraca|20|P|L
+ALM2#Almada#175#1#Almada–Cova da Piedade–Pragal–Cacilhas|70|S|L;Charneca da Caparica–Sobreda|45|S|L;Costa da Caparica|15|R|C;Laranjeiro–Feijó|45|S|L
+VNG#Vila Nova de Gaia#305#.3#Santa Marinha–São Pedro da Afurada|65|S|C;Mafamude–Vilar do Paraíso|85|S|C;Oliveira do Douro|20|A|C;Canidelo|35|S|C;Pedroso–Seixezelo|40|R|C;Arcozelo|35|R|C;Valadares|25|R|C

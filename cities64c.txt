@@ -1,0 +1,66 @@
+@AT
+LNZ#Linz#210#.8#Innere Stadt|10|A|C;Urfahr|45|S|C;Kleinmünchen–Auwiesen|35|P|L;Ebelsberg|20|S|C;Süd (Neue Heimat)|25|S|L;Pöstlingberg–Dornach|20|R|R;Franckviertel–Scharlinz|25|P|L;Bindermichl–Keferfeld|25|S|C
+SZG#Salisburgo#157#.5#Altstadt|10|A|C;Neustadt (Elisabeth-Vorstadt)|25|A|C;Lehen–Schallmoos|35|P|L;Itzling–Gnigl|25|S|C;Maxglan–Riedenburg|30|S|C;Aigen–Parsch–Gneis|20|R|R;Taxham–Liefering|20|S|C
+INN#Innsbruck#132#1.5#Innenstadt–Hötting|25|A|C;Wilten–Pradl|25|U|L;Saggen–Mariahilf–St. Nikolaus|20|U|L;Amras–Reichenau|25|S|C;Olympisches Dorf–Neuarzl|15|P|L;Mühlau–Arzl|12|R|C;Igls–Vill|10|R|R
+KLU#Klagenfurt#105#0#Innere Stadt|20|A|C;St. Ruprecht|18|P|L;Welzenegg|15|S|C;Viktring|15|R|R;Wölfnitz–Annabichl|15|S|C;St. Peter–St. Martin|12|S|C
+VIL#Villach#63#-.3#Innenstadt|15|A|C;St. Martin|10|S|C;Lind–Landskron|10|S|C;Völkendorf–Perau|10|R|R;Auen–Oberschütt|8|R|R;St. Leonhard|10|S|C
+WLS#Wels#63#.3#Innenstadt|10|A|C;Lichtenegg|12|S|C;Pernau|10|S|C;Neustadt|20|P|L;Vogelweide|10|S|C
+STP#Sankt Poelten#56#.5#Innenstadt|10|A|C;Spratzern|8|S|C;Harland–Stattersdorf|10|S|C;Wagram|8|S|C;Viehofen–Ratzersdorf|10|R|R;Pottenbrunn|7|R|R
+DOB#Dornbirn#50#-.2#Markt|10|A|C;Hatlerdorf|10|S|C;Haselstauden|8|R|R;Oberdorf|10|S|C;Hatlerdorf–Rohrbach|12|S|C
+WNE#Wiener Neustadt#47#0#Zentrum|10|A|C;Josefstadt|10|S|L;Civitas Nova|8|S|C;Stadtteil Nord|9|P|L;Stadtteil Süd|10|S|C
+STY#Steyr#38#.3#Innere Stadt|8|A|C;Münichholz|12|P|L;Ennsleite|8|S|C;Gleink|5|R|C;Resthof|5|S|C
+FDK#Feldkirch#34#-.3#Altstadt|7|A|C;Tisis|9|S|C;Tosters|7|S|C;Nofels|6|S|C;Gisingen|5|R|C
+BGZ#Bregenz#30#.5#Altstadt–Zentrum|8|A|C;Vorkloster|7|S|L;Rieden–Vorkloster|6|S|C;Fluh–Fluherberg|3|R|R;Lauterach|6|S|C
+BDN#Baden bei Wien#26#.4#Innenstadt|9|A|C;Weikersdorf|6|S|C;Leesdorf|6|S|C;Braiten|5|S|C
+@CA
+YYC#Calgary#1380#-1#Centre City|140|A|L;Northwest|300|R|C;Northeast|350|S|C;Southeast|330|S|R;Southwest|260|R|R
+YEG#Edmonton#1090#0#Downtown–Oliver|90|A|L;Southwest|260|S|C;Southeast|230|S|C;Northwest|250|S|C;Northeast|260|S|R
+YOW#Ottawa#1050#.5#Centretown–Rideau|120|U|L;Kanata|130|S|C;Orléans|120|S|C;Barrhaven|110|S|C;Nepean|140|S|C;Gloucester–South Nepean|120|S|C;Rideau–Vanier|100|P|L;West Carleton–March|40|R|R;Osgoode–Rural|40|R|R
+YWG#Winnipeg#750#0#Downtown|100|A|L;St. Boniface–St. Vital|160|S|C;Transcona–Elmwood|110|S|C;North End|120|P|L;Fort Garry–Charleswood|150|S|C;River Heights–Tuxedo|110|A|C
+YQB#Quebec#550#-.5#Vieux-Québec–Cap-Blanc|25|A|C;Sainte-Foy–Sillery–Cap-Rouge|110|A|C;La Cité–Limoilou|105|U|L;Les Rivières|85|S|R;Charlesbourg|85|S|R;Beauport|80|S|R;La Haute-Saint-Charles|70|R|R|r:QC
+YHM#Hamilton#570#0#Hamilton Centre|120|P|L;Hamilton Mountain|180|S|C;Ancaster–Dundas–Flamborough|110|R|C;Stoney Creek|100|S|C;East Hamilton|60|P|M
+YHZ#Halifax#440#.5#Halifax Peninsula|90|U|L;Dartmouth|100|S|L;Bedford–Sackville|90|S|C;Rural Halifax|80|R|R;Spryfield–Herring Cove|50|P|L;Cole Harbour–Eastern Shore|70|S|C
+YYJ#Victoria#92#2#James Bay|13|A|L;Fairfield–Gonzales|20|A|L;Downtown–Harris Green|12|U|L;Fernwood|9|U|L;Vic West|11|S|L;North Park–Hillside|12|S|L;Oaklands–Jubilee|15|S|L
+YXE#Saskatoon#330#-.3#Downtown–Riversdale|35|U|L;Nutana–University|40|U|L;Sutherland–Confederation|50|S|C;Lakewood–Briarwood|55|S|C;Stonebridge–Rosewood|50|S|R;Silverspring–Evergreen|50|S|C;Meadowgreen–Westview|50|P|L
+YQR#Regina#255#-.3#Downtown–Cathedral|30|U|L;North Central|25|P|L;Lakeview–Albert Park|45|S|C;Harbour Landing–Hillsdale|45|S|R;Eastview–Glencairn|40|S|C;Walsh Acres–Normandy|40|S|C;Whitmore Park–Albert|30|S|C
+YYZ2#Mississauga#720#0#City Centre|90|A|C;Meadowvale|90|S|C;Erin Mills|110|S|C;Port Credit–Lakeview|100|A|L;Cooksville–Malton|120|P|L;Streetsville–Lisgar|90|R|C;Clarkson–Lorne Park|60|A|R;Dixie–Applewood|60|S|C
+YLV#Laval#440#-.2#Laval-des-Rapides|70|S|L;Chomedey|90|S|C;Vimont|60|S|C;Sainte-Rose|55|R|R;Duvernay–Saint-Vincent-de-Paul|55|S|C;Pont-Viau|40|P|L;Fabreville–Laval-Ouest|70|R|R|r:QC
+@JP
+YOK#Yokohama#3770#.3#Tsurumi|300|I|C;Kanagawa|240|S|C;Nishi|100|A|C;Naka|150|A|L;Minami|190|P|L;Hodogaya|210|S|C;Isogo|170|S|C;Kanazawa|200|R|R;Konan|210|S|C;Totsuka|280|S|C;Sakae|120|R|R;Izumi|150|S|C;Seya|120|S|C;Asahi|240|S|C;Midori|180|S|C;Aoba|310|A|C;Tsuzuki|220|S|C;Hodogaya Minami|20|S|C
+CTS#Sapporo#1970#0#Chūō|240|A|L;Kita|290|S|C;Higashi|260|S|C;Shiroishi|210|S|C;Toyohira|225|S|C;Minami|135|R|R;Nishi|215|S|C;Atsubetsu|125|S|C;Teine|140|S|C;Kiyota|120|S|C
+UKB#Kobe#1520#.2#Higashinada|210|A|C;Nada|140|U|L;Chūō|140|A|C;Hyōgo|105|I|L;Kita|210|R|R;Nagata|95|P|L;Suma|160|S|C;Tarumi|220|S|C;Nishi|240|S|C
+UKY#Kyoto#1460#.5#Kita|120|A|C;Kamigyō|85|A|C;Sakyō|165|U|L;Nakagyō|110|A|C;Higashiyama|40|A|C;Shimogyō|80|S|C;Minami|100|P|L;Ukyō|205|S|C;Fushimi|280|S|C;Yamashina|135|S|C;Nishikyō|150|S|C
+FUK#Fukuoka#1630#.2#Higashi|320|S|C;Hakata|250|S|C;Chūō|215|A|L;Minami|260|S|C;Nishi|210|S|C;Jōnan|135|S|C;Sawara|220|S|C
+KWS#Kawasaki#1540#.3#Kawasaki|220|I|L;Saiwai|170|S|L;Nakahara|260|S|C;Takatsu|230|S|C;Tama|220|S|C;Miyamae|230|S|C;Asao|160|R|R
+UKS#Saitama#1340#.2#Nishi|95|R|C;Kita|150|S|C;Ōmiya|130|A|C;Minuma|160|S|C;Chūō|65|S|C;Sakura|95|S|C;Urawa|150|A|C;Minami|180|S|C;Midori|120|S|C;Iwatsuki|115|S|C
+HIJ#Hiroshima#1190#.2#Naka|130|A|L;Higashi|120|S|C;Minami|145|S|C;Nishi|190|S|C;Asaminami|245|S|C;Asakita|150|S|C;Aki|80|R|R;Saeki|140|R|R
+SDJ#Sendai#1100#.3#Aoba|310|A|L;Miyagino|200|S|C;Wakabayashi|135|S|C;Taihaku|230|S|C;Izumi|210|R|C
+KKJ#Kitakyushu#930#-.3#Moji|100|S|C;Kokurakita|180|A|C;Kokuraminami|210|S|C;Tobata|110|I|L;Yahatahigashi|70|I|L;Yahatanishi|240|S|C;Wakamatsu|80|I|L
+CHB#Chiba#980#.2#Chūō|210|A|C;Hanamigawa|180|S|C;Inage|160|S|C;Wakaba|150|S|C;Midori|130|R|R;Mihama|150|S|C
+KMJ#Kumamoto#740#-.2#Chūō|190|A|C;Higashi|190|S|C;Nishi|90|S|C;Minami|130|S|C;Kita|140|R|R
+@US
+HOU#Houston#2300#-.8#Downtown–Midtown|40|A|L;Southwest Houston|480|P|L;Northwest Houston|500|S|C;Northeast Houston|450|P|L;Southeast Houston|400|P|L;Inner Loop West|230|A|C;Clear Lake–Southeast|200|R|R
+PHX#Phoenix#1650#-.5#Downtown Phoenix|130|U|L;Central Phoenix|220|S|L;North Phoenix|320|S|C;South Phoenix|230|P|L;West Phoenix|260|P|L;Ahwatukee–South Mountain|110|R|R;Desert Ridge–Paradise Valley|380|R|R
+PHL#Filadelfia#1600#1.5#Center City|65|A|L;South Philadelphia|190|S|L;West Philadelphia|230|U|L;North Philadelphia|210|P|L;Northeast Philadelphia|410|R|C;Germantown–Chestnut Hill|210|S|L;Roxborough–Manayunk|120|R|C;Kensington–Frankford|150|P|L
+SAT#San Antonio#1470#-.3#Downtown|40|A|L;North Central|320|S|C;Northwest|300|S|C;South Side|290|P|L;West Side|260|P|L;East Side|180|P|L;Far North|80|R|R
+SAN#San Diego#1380#.8#Downtown–Centre City|45|A|L;Mission Valley–Hillcrest|130|U|L;Peninsula–Point Loma|85|A|C;North City–Carmel Valley|350|R|C;Clairemont–Mesa|190|S|C;East San Diego–Kearny Mesa|260|S|C;Southeastern–Encanto|180|P|L;San Ysidro–Otay Mesa|140|P|L
+DAL#Dallas#1300#-.5#Downtown–Uptown|85|A|L;North Dallas|260|A|C;Lake Highlands|210|S|C;Oak Cliff|330|P|L;South Dallas|230|P|L;East Dallas|190|S|L
+SJC#San Jose#1010#.8#Downtown–Willow Glen|110|A|L;North San Jose|170|S|C;East San Jose|240|P|L;South San Jose|240|S|C;West San Jose|250|A|C
+AUS#Austin#980#1.5#Downtown|15|A|L;Central East|135|U|L;South Austin|260|S|L;North Austin|220|S|C;Northwest Hills|200|A|C;Southeast Austin|130|P|L;Far West|20|R|R
+SFO#San Francisco#810#3#Downtown–Financial District|20|A|L;Mission–Castro|120|U|L;Haight–Western Addition|90|U|L;Marina–Pacific Heights|75|A|C;Sunset–Richmond|230|S|C;Bayview–Hunters Point|40|P|L;SoMa–Tenderloin|55|P|L;Excelsior–Outer Mission|90|S|C
+SEA#Seattle#750#2.5#Downtown–Belltown|75|A|L;Capitol Hill–Central District|90|U|L;Queen Anne–Magnolia|75|A|L;University District–Northeast|130|U|L;Ballard–Fremont|120|S|L;West Seattle|110|S|L;Rainier Valley–South End|90|P|L;North Seattle|110|S|L
+BOS#Boston#695#2.5#Downtown–Back Bay|45|A|L;Beacon Hill–West End|20|A|L;South End–Roxbury|100|P|L;Dorchester|135|P|L;Jamaica Plain–Roslindale|105|S|L;South Boston–Charlestown|85|S|C;Allston–Brighton|75|U|L;West Roxbury–Hyde Park|85|R|C;East Boston|45|P|L
+DEN#Denver#715#1.2#Downtown–LoDo|45|A|L;Capitol Hill–Cherry Creek|75|A|L;Five Points–Park Hill|90|S|L;Highlands–Berkeley|70|S|L;Southwest Denver|125|P|L;Southeast Denver|140|S|C;Montbello–Green Valley Ranch|85|P|L;Stapleton–Central Park|65|S|C
+@SE
+UPP#Uppsala#235#1.2#Centrum|40|A|L;Sala–Svartbäcken|30|U|L;Gottsunda|25|P|L;Luthagen|25|U|L;Eriksberg|15|S|C;Nåntuna|20|R|C;Stenhagen–Valsätra|25|S|C;Storvreta|15|R|C
+LIN#Linkoping#165#.2#Centrum|25|A|C;Ryd|20|P|L;Skäggetorp|18|P|M;Johannelund|18|S|C;Berga–Tornby|20|S|C;Ekholmen|20|S|C;Vreta Kloster|10|R|C
+OER#Orebro#126#0#Centrum|25|A|C;Baronbackarna|20|P|L;Vivalla|10|P|L;Södra Ladugårdsängen|15|S|C;Adolfsberg|15|S|C;Mosås|10|R|R;Marieberg|12|S|C
+VST#Vasteras#128#0#Centrum|25|A|C;Skiljebo|18|P|L;Vallby|15|S|C;Råby|20|P|L;Bäckby|15|P|M;Hammarby–Tillberga|15|S|C;Skultuna|15|R|C
+HEL#Helsingborg#115#-.2#Centrum|22|A|C;Fredriksdal|15|S|C;Drottninghög|10|P|M;Råå–Ramlösa|25|S|C;Planteringen|15|S|C;Mariastaden|18|S|C
+NRK#Norrkoping#145#-.3#Centrum|25|A|C;Navestad|20|S|C;Hageby|12|P|M;Ringdansen|10|P|M;Lindö|12|S|C;Kvillinge|12|R|R
+JKG#Jonkoping#145#-.5#Centrum|30|A|C;Öxnehaga|22|S|C;Råslätt|15|P|M;Österängen|14|P|M;Bymarken|20|R|R;Huskvarna|30|S|C
+UME#Umea#130#1.5#Centrum|25|U|L;Ålidhem|15|U|L;Teg|20|S|L;Haga|18|S|C;Tomtebo|15|S|C;Holmsund–Obbola|20|S|C
+LND#Lund#95#1.2#Centrum|18|U|L;Stadsparken|15|U|L;Norra Fäladen|12|S|C;Klostergården|14|P|L;Östra Torn|15|S|C;Dalby|15|R|C
+BRS2#Boras#115#-.3#Centrum|22|A|C;Norrby|15|S|C;Hässleholmen|14|P|M;Sjöbo|15|S|C;Trandared|15|S|C
+SDL#Sundsvall#100#-.3#Centrum|22|A|C;Skön|15|S|C;Nacksta|18|S|C;Alnö|10|R|R;Bosvedjan|10|P|L
+GVX#Gavle#105#-.2#Centrum|22|A|C;Andersberg|14|P|M;Brynäs|15|P|L;Sätra|13|S|C;Valbo|12|R|C
