@@ -18,12 +18,12 @@ Simulatore politico in italiano, in un solo file HTML. Sedici Paesi, 244 città 
 Servono Python 3. Da dentro `src/`:
 
 ```bash
-python3 build68.py            # produce palazzo_v68.html (include more73.js)
+python3 build68.py            # produce palazzo_v68.html (include more73.js e more74.js)
 python3 assemble.py 68        # scrive index.html, palazzo-iphone/ipad/mac.html e aggiorna la cache di sw.js
 python3 pack.py palazzo_v65.html palazzo_v65.html 65   # aggiorna offline/, out/, pwa/ e lo zip (serve la cartella pwa/ già presente)
 ```
 
-`build68.py` parte da `palazzo_v52.html` (base del gioco) e vi aggiunge, in ordine, i moduli `more53.js` … `more73.js`, i dati delle città (`cities64*.txt`) e alcune correzioni. Ogni modulo è una funzione autonoma che aggiunge o sostituisce una parte del motore.
+`build68.py` parte da `palazzo_v52.html` (base del gioco) e vi aggiunge, in ordine, i moduli `more53.js` … `more74.js`, i dati delle città (`cities64*.txt`) e alcune correzioni. Ogni modulo è una funzione autonoma che aggiunge o sostituisce una parte del motore.
 
 ## Come si pubblica in privato su GitHub
 
@@ -48,3 +48,14 @@ Gli script in `tests/` caricano il gioco in Node (`th.js`) ed eseguono partite c
 `more73.js` aggiunge 133 contenuti: 28 eventi di governo, 44 varianti di eventi ricorrenti (11 vertici NATO, 8 G7, 9 scioperi, 8 ministri indagati, 8 ministri in dissenso), 17 di campagna, 34 dell'opposizione e 10 Consigli europei. Sostituisce la scelta con una che non ripete un evento finché ne restano di nuovi. Aggiunge inoltre varianti dei titoli di giornale e 30 notizie di colore legate al contesto.
 
 Prove nuove: `node tev.js index.html 6` (ripetizioni su 3 legislature) e `node tev73.js index.html` (ogni evento e ogni scelta; varietà dei titoli).
+
+## Sistemi elettorali e coalizioni (v68)
+
+`more74.js` corregge le leggi elettorali e le regole di fiducia e cambia il modo in cui l'IA forma i governi.
+
+- **Leggi elettorali**: Svezia e Austria applicano davvero la soglia del 4% (prima il motore usava il 3%); Belgio con D'Hondt e soglia del 5% per circoscrizione; Irlanda con voto singolo trasferibile simulato, senza soglia nazionale; Giappone con 289 seggi uninominali su 465; Francia con ballottaggi anche a tre candidati (triangolari).
+- **Fiducia**: nuova regola «negativa» (il governo cade solo se la maggioranza assoluta vota contro) per Svezia, Portogallo, Francia e Paesi Bassi; semplice per Austria, Irlanda e Belgio. La sfiducia costruttiva resta solo in Germania, Spagna, Polonia e Belgio.
+- **Governi**: l'IA può formare governi di minoranza con appoggio esterno, con una propensione diversa per Paese (alta in Svezia, Spagna, Portogallo, Canada; quasi nulla in Germania, Austria, Belgio). Alcuni partiti non entrano mai nel gabinetto ma possono sostenerlo. Il governo tecnico è disponibile anche in Grecia e Belgio. Ogni nuovo governo e ogni stallo spiegano il perché.
+- **Scioglimento**: Spagna, Portogallo, Grecia e Francia hanno intervalli minimi dal voto; in Polonia servono i due terzi del Sejm; in Germania il Presidente federale rifiuta lo scioglimento se la maggioranza regge.
+
+Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tco.js index.html 12` (tipi di governo formati per Paese).

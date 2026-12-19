@@ -1,5 +1,5 @@
 
-txt=''.join(open('cities64%s.txt'%x).read()+'\n' for x in 'abcd');h=open('palazzo_v52.html').read();m=open('more53.js').read()+'\n'+open('more54.js').read()+'\n'+open('more55.js').read()+'\n'+open('more56.js').read()+'\n'+open('clone57_gen.js').read()+'\n'+open('at57.js').read()+'\n'+open('more58.js').read()+'\n'+open('more59.js').read()+'\n'+open('more60.js').read()+'\n'+open('more61.js').read()+'\n'+open('more62.js').read()+'\n'+open('more63.js').read()+'\n'+'window.__CITYTXT='+__import__('json').dumps(txt)+';\n'+open('more64.js').read()+'\n'+open('more63c.js').read()+'\n'+open('more65.js').read()+''.join('\n'+open(f).read() for f in ['more66.js','more67.js','more68.js','more69.js','more70.js','more71.js','more72.js','more73.js'] if __import__('os').path.exists(f));s=open('lx11.js').read()
+txt=''.join(open('cities64%s.txt'%x).read()+'\n' for x in 'abcd');h=open('palazzo_v52.html').read();m=open('more53.js').read()+'\n'+open('more54.js').read()+'\n'+open('more55.js').read()+'\n'+open('more56.js').read()+'\n'+open('clone57_gen.js').read()+'\n'+open('at57.js').read()+'\n'+open('more58.js').read()+'\n'+open('more59.js').read()+'\n'+open('more60.js').read()+'\n'+open('more61.js').read()+'\n'+open('more62.js').read()+'\n'+open('more63.js').read()+'\n'+'window.__CITYTXT='+__import__('json').dumps(txt)+';\n'+open('more64.js').read()+'\n'+open('more63c.js').read()+'\n'+open('more65.js').read()+''.join('\n'+open(f).read() for f in ['more66.js','more67.js','more68.js','more69.js','more70.js','more71.js','more72.js','more73.js','more74.js'] if __import__('os').path.exists(f));s=open('lx11.js').read()
 a='/* ===== Statistiche (v49) ===== */';assert h.count(a)==1;h=h.replace(a,m+'\n'+a)
 b=" if(S.tab==='leg'){h+=catChips();const ls=LAWS.filter(l=>lawAvail(l)&&!l.ct&&(!S.ui.lcat";assert h.count(b)==1
 h=h.replace(b,b.replace("h+=catChips();","h+=apipePanel();h+=catChips();"))
@@ -51,4 +51,17 @@ P("if(S.tab==='rap')h+=rapTab();","if(S.tab==='rap')h+=rapTab();if(S.tab==='min'
 P("rap:rapTab,","rap:rapTab,min:minTab,")
 P("if(RNG()<.6){const pool=CEV.filter(e=>(!e.cond||e.cond())&&!(c.seen||[]).includes(e.id));if(pool.length){const ev=pool[Math.floor(RNG()*pool.length)];c.seen=[...(c.seen||[]),ev.id];openEvent(ev,'c')}}","if(RNG()<.6){const ev=pickCampEv(c);if(ev)openEvent(ev,'c')}")
 P("const pool=GEV.filter(e=>(!e.cond||e.cond())&&e.id!=='tension');const ev=pool[Math.floor(RNG()*pool.length)];\n   bumpIssue","const ev=pickAIGovEv();if(!ev)return;\n   bumpIssue")
+# --- v74: sistemi elettorali e coalizioni ---
+P("   formGov(f,co.cab,[]);return;","   formGov(f,co.cab,co.sup||[]);return;")
+P("logm('Il Presidente non scioglie: in Parlamento c’è una maggioranza alternativa.');formGov(f,co.cab,[]);return}}","logm('Il Presidente non scioglie: in Parlamento c’è una maggioranza alternativa.');formGov(f,co.cab,co.sup||[]);return}}")
+P("if(co){formGov(inv.f,co.cab,[]);return}","if(co){formGov(inv.f,co.cab,co.sup||[]);return}")
+P("if(co){alt={f,cab:co.cab};break}","if(co){alt={f,cab:co.cab,sup:co.sup||[]};break}")
+P("formGov(alt.f,alt.cab,[]);return}","formGov(alt.f,alt.cab,alt.sup||[]);return}")
+P("${c.rule==='absolute'?'Serve la maggioranza assoluta dei seggi.':'Servono più sì che no","${c.rule==='negative'?'Il governo cade solo se la maggioranza assoluta dei seggi vota contro: astenuti e assenti non contano.':c.rule==='absolute'?'Serve la maggioranza assoluta dei seggi.':'Servono più sì che no")
+OLDTR="if(law.tr&&xs.length>1){xs.sort((a,b)=>b[1]-a[1]);const tot=xs.reduce((a,x)=>a+x[1],0);if(xs[0][1]/(tot||1)<.5){const A=xs[0],B=xs[1];const la=elig(S.coal[A[0]])[0],lb=elig(S.coal[B[0]])[0];let a=A[1],b=B[1];xs.slice(2).forEach(([j,x])=>{const o=elig(S.coal[j])[0];if(!o)return;const wa=1/(1+dist(o,la)+(vetoed(o,la)?2:0)),wb=1/(1+dist(o,lb)+(vetoed(o,lb)?2:0));a+=x*.75*wa/(wa+wb);b+=x*.75*wb/(wa+wb)});best=a*Math.exp(gauss()*.05)>=b*Math.exp(gauss()*.05)?A[0]:B[0]}}"
+P(OLDTR,"if(law.tr&&xs.length>1){best=trWinner(xs,elig)}")
+P("logm('Il Presidente non incarica il primo partito: sceglie '","logm(hosU()+' non incarica il primo partito: sceglie '")
+P("'Il Presidente della Repubblica non ti affida l’incarico pur avendo più seggi: ha scelto '","hosU()+' non ti affida l’incarico pur avendo più seggi: ha scelto '")
+P("if(CO().bicam&&!F.tecTried)","if(window.tecOK&&tecOK()&&!F.tecTried)")
+P("(pm==='TEC'?'Il Presidente della Repubblica ha affidato l’incarico a '","(pm==='TEC'?hosU()+' ha affidato l’incarico a '")
 open('palazzo_v68.html','w').write(h)
