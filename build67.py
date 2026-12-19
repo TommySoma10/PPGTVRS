@@ -1,0 +1,52 @@
+
+txt=''.join(open('cities64%s.txt'%x).read()+'\n' for x in 'abcd');h=open('palazzo_v52.html').read();m=open('more53.js').read()+'\n'+open('more54.js').read()+'\n'+open('more55.js').read()+'\n'+open('more56.js').read()+'\n'+open('clone57_gen.js').read()+'\n'+open('at57.js').read()+'\n'+open('more58.js').read()+'\n'+open('more59.js').read()+'\n'+open('more60.js').read()+'\n'+open('more61.js').read()+'\n'+open('more62.js').read()+'\n'+open('more63.js').read()+'\n'+'window.__CITYTXT='+__import__('json').dumps(txt)+';\n'+open('more64.js').read()+'\n'+open('more63c.js').read()+'\n'+open('more65.js').read()+''.join('\n'+open(f).read() for f in ['more66.js','more67.js','more68.js','more69.js','more70.js','more71.js','more72.js'] if __import__('os').path.exists(f));s=open('lx11.js').read()
+a='/* ===== Statistiche (v49) ===== */';assert h.count(a)==1;h=h.replace(a,m+'\n'+a)
+b=" if(S.tab==='leg'){h+=catChips();const ls=LAWS.filter(l=>lawAvail(l)&&!l.ct&&(!S.ui.lcat";assert h.count(b)==1
+h=h.replace(b,b.replace("h+=catChips();","h+=apipePanel();h+=catChips();"))
+c=" if(S.tab==='ele')h+=electTab('ai');";assert h.count(c)==1
+h=h.replace(c,c+"\n if(S.tab==='cal')h+=calTab();")
+d="\nLX.forEach(([id,name,cat,d,pos,g,ex,its])=>{";assert h.count(d)==1
+h=h.replace(d,"\n"+s+d)
+x="q=clamp(presDLRefuse()*.35+(R?R.r*.4:0)+(it.qm||0),0,.25)";assert h.count(x)==1
+h=h.replace(x,"q=clamp((presDLRefuse()*.35+(R?R.r*.4:0))*OPT('rinv')+(it.qm||0),0,.25)")
+h=h.replace("if(k==='PT'){const vt=mark(voteLaw(l),2/3)","if(k==='CA'){const vt=voteLaw(l,null,{only:['C']});if(!vt.pass)return fail(vt,'La maggioranza dei Comuni vota contro.');const f=caFormula(l);if(!f.ok)return fail(vt,'Formula 7/50: servono almeno sette province con metà della popolazione. Ne hai '+f.n+' su dieci, con il '+Math.round(f.pop)+'% degli abitanti.');S.modal={kind:'vote',l:id,vt,note:done('Approvata dai Comuni e da sette province su dieci con oltre metà della popolazione.')};return}\n if(k==='JP'){const vt=mark(voteLaw(l),2/3);if(!vt.pass)return fail(vt,'Servivano i due terzi della Camera.');return toRef(vt,'Approvata con i due terzi: ora serve il referendum confermativo, il prossimo trimestre.')}\n if(k==='US'){const vt=mark(voteLaw(l,null,{only:['C','S'],cons:true}),2/3);if(!vt.pass)return fail(vt,'Servono i due terzi di Camera e Senato.');const ys=usStatesYes(l);if(ys<38)return fail(vt,'Il Congresso approva, ma gli Stati non ratificano: ne servono 38 su 50 e solo '+ys+' sono a favore.');S.modal={kind:'vote',l:id,vt,note:done('Approvato dal Congresso con i due terzi e ratificato da '+ys+' Stati su 50.')};return}\n if(k==='PT'||k==='AT'||k==='SE'||k==='BE'){const vt=mark(voteLaw(l),2/3)").replace("if(k==='PT')return mark(voteLaw(l),2/3);","if(k==='CA')return voteLaw(l,null,{only:['C']});if(k==='JP')return mark(voteLaw(l),2/3);if(k==='US')return mark(voteLaw(l,null,{only:['C','S'],cons:true}),2/3);if(k==='PT'||k==='AT'||k==='SE'||k==='BE')return mark(voteLaw(l),2/3);")
+# US: nessun ballottaggio, Senato nella scheda del Parlamento, testo snap Giappone
+h=h.replace("const dv=directVote(S.const.head==='pres')","const dv=directVote(S.const.head==='pres'&&CID()!=='US')")
+h=h.replace("I ${T==='First Minister'?'First Minister':T.split(' ')[0]+' più popolari'}","I ${T==='First Minister'?'First Minister':(({US:'governatori',JP:'governatori',CA:'premier provinciali',AT:'Landeshauptleute',BE:'ministri-presidenti',SE:'presidenti regionali',IE:'presidenti regionali'})[CID()]||T.split(' ')[0])+' più popolari'}")
+h=h.replace("if(SEN()||(c.id==='ES'&&S.const.sen!=='none'))h+=","if(SEN()||c.id==='US'||(c.id==='ES'&&S.const.sen!=='none'))h+=")
+h=h.replace("${c.bicam?'Senato della Repubblica':'Senado'}</div>${hemi(S.sseats","${c.bicam?'Senato della Repubblica':c.id==='US'?'Senato (100 seggi)':'Senado'}</div>${hemi(S.sseats")
+h=h.replace("<p class=\"note\" style=\"text-align:center\">${c.bicam?(S.const.sen==='regioni'","<p class=\"note\" style=\"text-align:center\">${c.id==='US'?'Le leggi ordinarie richiedono 60 voti (ostruzionismo); quelle di spesa e di entrata passano con 51. Il Presidente può porre il veto: per superarlo servono i due terzi di entrambi i rami.':c.bicam?(S.const.sen==='regioni'")
+h=h.replace("Si vota tra cinque settimane. Se perdi, il governo è finito. Oggi","${CID()==='JP'?'In Giappone il Primo Ministro sceglie il momento del voto: con un buon gradimento ne trae vantaggio. ':''}Si vota tra cinque settimane. Se perdi, il governo è finito. Oggi")
+h=h.replace("PT:'OT'})[CID()]","PT:'OT',AT:'Bundesanleihen',CA:'Titoli canadesi',JP:'JGB',US:'Treasury',SE:'Statsobligationer',BE:'OLO',IE:'Gilt irlandesi'})[CID()]")
+h=h.replace("const isEU=()=>isEuro()||CID()==='PL'","const isEU=()=>isEuro()||CID()==='PL'||CID()==='SE'")
+h=h.replace("isEuro()?'BCE':'Bank of England'","isEuro()?'BCE':(CID()==='UK'?'Bank of England':'banca centrale')")
+
+def P(a,c,n=1):
+    global h
+    assert h.count(a)==n,(a,h.count(a))
+    h=h.replace(a,c)
+P("const ua=largestRem(rw,nUni);","const ua=(ch==='C'&&law.col)?colFix(law.col,rw,nUni):largestRem(rw,nUni);")
+P("const i=collegio(reg[r.id]);wins[i]=(wins[i]||0)+1}});","const i=collegio(gerryAdj(reg[r.id],r.id,law));wins[i]=(wins[i]||0)+1}});")
+P("if(m.kind==='manovra')h=manovraModal(m);","if(m.kind==='manovra')h=manovraModal(m);if(m.kind==='bdaula')h=bdAulaModal(m);if(m.kind==='segm')h=segModal(m);")
+P("else if(a==='bvote')budgetFinal(v==='fid');","else if(a==='bvote')budgetFinal(v==='fid');else if(a==='bda')bdaAct(v);else if(a==='seg')segAct(v);else if(a==='colset'||a==='gmset')x61act(a,v);")
+P("Autunno 2026, con il Parlamento e il governo di oggi.</span></button></div>`+","Autunno 2026, con il Parlamento e il governo di oggi.</span></button>`+`<button class=\"btn ${SETUP.mode==='seg'?'on':''}\" data-a=\"setm\" data-v=\"seg\"><b>Segretario di partito</b><span>Governo e Parlamento di oggi, ma sei il segretario: la direzione e il congresso possono mandarti a casa.</span></button></div>`+")
+P("h+=`<div class=\"sep\"></div><div class=\"note\"><b>${esc(L.desc)}</b></div>","h+=colPanel(d,c);h+=`<div class=\"sep\"></div><div class=\"note\"><b>${esc(L.desc)}</b></div>")
+P("Object.keys(C).filter(k=>!C[k].scen&&!C[k].custom).map(","Object.keys(C).filter(k=>!C[k].scen&&!C[k].custom&&!C[k].city).map(")
+
+P("role:S.const.head==='pres'?'Presidente':'capo del governo'","role:S.const.head==='pres'?(CO().city?'Sindaco':'Presidente'):'capo del governo'")
+P("IE:'Gilt irlandesi'})[CID()];","IE:'Gilt irlandesi'})[CID()]||'titoli comunali';")
+
+P("data-v=\"seg\"><b>Segretario di partito</b><span>Governo e Parlamento di oggi, ma sei il segretario: la direzione e il congresso possono mandarti a casa.</span></button></div>`+","data-v=\"seg\"><b>Segretario di partito</b><span>Governo e Parlamento di oggi, ma sei il segretario: la direzione e il congresso possono mandarti a casa.</span></button>`+carBtn()+")
+P("if(m.kind==='segm')h=segModal(m);","if(m.kind==='segm')h=segModal(m);if(m.kind==='carm')h=carModal(m);")
+P("else if(a==='seg')segAct(v);","else if(a==='seg')segAct(v);else if(a==='car')carAct(v);else if(a==='setcar')SETUP.car=v;else if(a==='setcg')SETUP.cshow=!SETUP.cshow;")
+P("if(a==='setc'){SETUP.cid=v;SETUP.pid=null}","if(a==='setc'){SETUP.cid=v;SETUP.pid=null;SETUP.car=null;SETUP.cshow=!!C[v].city}")
+P("Nove Paesi e nove scenari storici","Sedici Paesi, oltre duecento città e gli scenari storici")
+P("h+=`<p class=\"note\">${esc(c.sys)}</p>`;","h+=`<p class=\"note\">${esc(c.sys)}</p>`+cityPanel();")
+
+P('<div class="lbl" style="margin-top:6px">Scenari storici</div><div class="opts">\'+Object.entries({...SCEN,...SCENX}).sort((a,b)=>a[1].t0-b[1].t0).map(([k,s])=>`<button class="btn ${SETUP.cid===k?\'on\':\'\'}" data-a="setc" data-v="${k}"><b>${esc(s.label)}</b><span>${esc(s.sub)}</span></button>`).join(\'\')+\'</div>',"'+scenPanel()+'")
+P("<div class=\"sep\" style=\"margin:14px 0\"></div><h3>Fondi due partiti</h3>","${partyAdminHtml()}<div class=\"sep\" style=\"margin:14px 0\"></div><h3>Fondi due partiti</h3>")
+P("[...c.parties.filter(p=>!p.np),...mine]","[...c.parties.filter(p=>!p.np&&!(((allCustoms()[SETUP.cid]||{}).removed)||[]).includes(p.id)),...mine]")
+P("['rap','Rapporti'],","['rap','Rapporti'],['min','Ministri'],",2)
+P("if(S.tab==='rap')h+=rapTab();","if(S.tab==='rap')h+=rapTab();if(S.tab==='min')h+=minTab();")
+P("rap:rapTab,","rap:rapTab,min:minTab,")
+open('palazzo_v67.html','w').write(h)

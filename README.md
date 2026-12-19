@@ -11,18 +11,18 @@ Simulatore politico in italiano, in un solo file HTML. Sedici Paesi, 244 città 
 | `pwa/` | App per la schermata Home dell'iPhone (PWA con service worker) |
 | `src/` | Sorgenti e script di costruzione (vedi sotto) |
 | `tests/` | Script di prova automatici (motore di gioco in Node) |
-| `data/` | Tabella Excel con partiti, città e scenari |
+| `data/` | Tabella Excel: partiti con nome vero, leader dell'epoca e link al simbolo; città; scenari |
 
 ## Come si ricostruisce il gioco
 
 Servono Python 3. Da dentro `src/`:
 
 ```bash
-python3 build65.py            # produce palazzo_v65.html
+python3 build67.py            # produce palazzo_v67.html
 python3 pack.py palazzo_v65.html palazzo_v65.html 65   # aggiorna offline/, out/, pwa/ e lo zip (serve la cartella pwa/ già presente)
 ```
 
-`build65.py` parte da `palazzo_v52.html` (base del gioco) e vi aggiunge, in ordine, i moduli `more53.js` … `more68.js`, i dati delle città (`cities64*.txt`) e alcune correzioni. Ogni modulo è una funzione autonoma che aggiunge o sostituisce una parte del motore.
+`build67.py` parte da `palazzo_v52.html` (base del gioco) e vi aggiunge, in ordine, i moduli `more53.js` … `more72.js`, i dati delle città (`cities64*.txt`) e alcune correzioni. Ogni modulo è una funzione autonoma che aggiunge o sostituisce una parte del motore.
 
 ## Come si pubblica in privato su GitHub
 

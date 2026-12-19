@@ -5478,9 +5478,9 @@ function govHeader(){
 }
 function tabs(list){return '<div class="tabs" role="tablist">'+list.map(([k,l])=>`<button class="tab ${S.tab===k?'on':''}" role="tab" data-a="tab" data-v="${k}">${l}</button>`).join('')+'</div>'}
 function renderGov(){
- let h=govHeader()+tabs([['pan','Panoramica'],['eco','Economia'],['bil','Bilancio'],['leg','Leggi'],['est','Esteri'],['rap','Rapporti'],['cos','Costituzione'],['ele','Elettorato'],['not','Notizie'],['med','Media'],['par','Partito'],['sta','Statistiche'],['sto','Storia']]);
+ let h=govHeader()+tabs([['pan','Panoramica'],['eco','Economia'],['bil','Bilancio'],['leg','Leggi'],['est','Esteri'],['rap','Rapporti'],['min','Ministri'],['cos','Costituzione'],['ele','Elettorato'],['not','Notizie'],['med','Media'],['par','Partito'],['sta','Statistiche'],['sto','Storia']]);
  h=h.replace('<div class="tabs"',guideCard('gov')+'<div class="tabs"');
- h+=({pan:govPan,eco:ecoTab,bil:budgetTab,leg:lawsTab,est:fpTab,rap:rapTab,cos:constTab,ele:electTab,not:newsTab,med:mediaTab,par:partyTab,sta:stTab,sto:histTab}[S.tab]||govPan)();
+ h+=({pan:govPan,eco:ecoTab,bil:budgetTab,leg:lawsTab,est:fpTab,rap:rapTab,min:minTab,cos:constTab,ele:electTab,not:newsTab,med:mediaTab,par:partyTab,sta:stTab,sto:histTab}[S.tab]||govPan)();
  h+=`<div class="dock"><div class="in"><span class="note">${seasonLabel(S.t)} · ${S.cap} punti di capitale</span><button class="btn pri" data-a="endq">Chiudi il trimestre</button></div></div>`;
  return h;
 }
@@ -5607,7 +5607,7 @@ function renderAI(){
  const partner=S.gov.cab.includes(S.me)||S.gov.sup.includes(S.me);
  let h=govHeader().replace('Capitale politico','Le tue azioni').replace('Gradimento','Gradim. governo');if(S.gov.pm==='TEC')h=h.replace(esc(CO().pmTitle)+' · ',esc(CO().pmTitle)+' tecnico · ');
  h+=`<div class="card" style="margin-bottom:12px"><b>${partner?'Sei alleato di governo':'Sei all’opposizione'}</b><span class="note"> · ${esc(me().name)}, ${S.seats[S.me]} seggi${partner?' · fiducia verso il premier '+Math.round(S.gov.psat[S.me]||50):''}</span></div>`;
- h+=guideCard('opp')+tabs([['pan','Azioni'],['leg','Leggi'],['rap','Rapporti'],['est','Esteri'],['cos','Costituzione'],['ele','Elettorato'],['not','Notizie'],['med','Media'],['eco','Economia'],['par','Partito'],['sta','Statistiche'],['sto','Storia']]);
+ h+=guideCard('opp')+tabs([['pan','Azioni'],['leg','Leggi'],['rap','Rapporti'],['min','Ministri'],['est','Esteri'],['cos','Costituzione'],['ele','Elettorato'],['not','Notizie'],['med','Media'],['eco','Economia'],['par','Partito'],['sta','Statistiche'],['sto','Storia']]);
  if(S.tab==='pan'){
   const pk=S.ui.opick;
   h+='<div class="grid g2"><div class="card"><h3>Le tue mosse</h3>';
@@ -5643,7 +5643,7 @@ function renderAI(){
  if(S.tab==='not')h+=newsTab();
  if(S.tab==='cos')h+=constTab();
  if(S.tab==='est')h+=fpTab();
- if(S.tab==='rap')h+=rapTab();
+ if(S.tab==='rap')h+=rapTab();if(S.tab==='min')h+=minTab();
  if(S.tab==='sto')h+=histTab();
  if(S.tab==='sta')h+=stTab();
  if(!['pan','leg','ele','eco','med','par','not','cos','est','sto','rap','sta'].includes(S.tab))S.tab='pan';
@@ -9390,6 +9390,830 @@ const _act2=act;act=function(a,v){if(a==='setsg'){SETUP.sshow=!SETUP.sshow;rende
 
 /* ===== v65: nelle città i partiti sono quelli nazionali, con gli stessi leader ===== */
 (function(){(window.CITYIDS||[]).forEach(k=>{const c=C[k];const n=C[c.cc];if(!c||!n)return;c.parties.forEach(p=>{const q=n.parties.find(x=>x.id===p.id);if(q&&!p.np&&!p.fixed){p.leader=q.leader;p.name=q.name;p.color=q.color;p.fam=q.fam}})})})();
+
+/* more69 — interfaccia più chiara: contrasto, testata compatta, schede scorrevoli, setup a passi, accessibilità */
+(function(){
+if(typeof document==='undefined'||!document.head||!document.documentElement||!document.documentElement.setAttribute)return;
+const UXK='palazzo-ux';
+let UX={fs:0,hc:0,hm:0,showC:0,showP:0,go:null};
+try{const o=JSON.parse(localStorage.getItem(UXK)||'{}');UX.fs=o.fs|0;UX.hc=o.hc|0}catch(e){}
+function uxSave(){try{localStorage.setItem(UXK,JSON.stringify({fs:UX.fs,hc:UX.hc}))}catch(e){}}
+function uxAttrs(){const r=document.documentElement;r.setAttribute('data-fs',UX.fs);r.setAttribute('data-hc',UX.hc)}
+uxAttrs();
+
+const css=`
+:root{--muted:#46535f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--muted:#aebbc7;--line:#33455a}}
+:root[data-theme="dark"]{--muted:#aebbc7;--line:#33455a}
+.lbl{font-size:12px;letter-spacing:.07em}
+.btn span{font-size:13.5px}
+.btn.sm{font-size:14px}
+.tbl th{font-size:12px}
+.when{font-size:12.5px}
+.chip{font-size:13px}
+.note{line-height:1.5}
+@media (max-width:640px){
+ body{font-size:16px}
+ .brand{font-size:20px}
+ .top{gap:8px;padding-block:4px 6px}
+ .top .when{order:3;width:100%;font-size:12px}
+ .top .hdr{gap:6px;width:100%}
+ .top .hdr .btn{flex:1 1 auto;justify-content:center;text-align:center}
+ .top .hdr[data-hm="0"] .sec{display:none}
+ .dock .btn.pri{min-width:0;flex:1}
+ .guide-c{padding:12px}
+}
+@media (min-width:641px){.top .uxmore{display:none}}
+.top .hdr .home{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.tabs{position:relative;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;gap:2px;border-bottom:1px solid var(--line)}
+.tab{font-size:13px;padding:11px 14px;scroll-snap-align:center;min-height:44px}
+.tab.on{font-weight:600;background:var(--surface);border-radius:6px 6px 0 0}
+@media (max-width:640px){.tabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:28px}}
+@media (min-width:900px){.tabs{flex-wrap:wrap;overflow:visible}}
+.cost{font-style:normal;float:right;font-family:var(--f-mono);font-size:12px;font-weight:500;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:1px 7px;margin-left:8px;white-space:nowrap}
+.btn:not(.pri):not(.sm):not(.on):hover{background:var(--surface)}
+.btn[disabled] b{text-decoration:none}
+.uxsum{background:var(--raised);border:1px solid var(--accent);border-radius:6px;padding:10px 12px}
+.uxsum b{font-size:17px}
+.btn.pri[data-a="start"]{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:6;box-shadow:0 8px 22px rgba(0,0,0,.28);min-height:52px;font-size:16px}
+.stepn{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:600 13px var(--f-mono);margin-right:8px;vertical-align:middle}
+html[data-fs="1"] #app{zoom:1.1}
+html[data-fs="2"] #app{zoom:1.22}
+html[data-fs="3"] #app{zoom:1.36}
+html[data-hc="1"]{--ink:#000;--muted:#2b3640;--line:#7b8794;--accent:#00514c;--bg:#fff;--raised:#eef1f4}
+html[data-hc="1"][data-theme="dark"]{--ink:#fff;--muted:#dbe3ea;--line:#8aa0b5;--accent:#6fe0d6;--bg:#000;--surface:#0a0f14;--raised:#131b24}
+html[data-hc="1"] .btn,html[data-hc="1"] .card{border-width:2px}
+html[data-hc="1"] .pri{outline:2px solid var(--ink)}
+`;
+const st=document.createElement('style');st.id='ux69';st.textContent=css;document.head.appendChild(st);
+
+const NUMW=['Zero','Uno','Due','Tre','Quattro','Cinque','Sei','Sette','Otto','Nove','Dieci','Undici','Dodici','Tredici','Quattordici','Quindici','Sedici','Diciassette','Diciotto','Diciannove','Venti'];
+
+function el(h){const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+
+function uxPost(){
+ const app=document.getElementById('app');if(!app)return;
+ const inSetup=!S||S.screen==='setup'||S.preview;
+ /* --- testata partita --- */
+ const hdr=app.querySelector('.top .row.wrapr');
+ if(hdr&&!inSetup){
+  hdr.classList.add('hdr');hdr.setAttribute('data-hm',UX.hm?'1':'0');
+  hdr.querySelectorAll('[data-a]').forEach(b=>{const a=b.dataset.a;if(a==='home')b.classList.add('home');else if(['slots','cusopen','help','optopen'].includes(a))b.classList.add('sec')});
+  if(!hdr.querySelector('.uxmore')){
+   const m=el('<button class="btn sm uxmore" data-a="uxh">'+(UX.hm?'✕ Chiudi':'☰ Altro')+'</button>');
+   const th=hdr.querySelector('[data-a="theme"]');hdr.insertBefore(m,th||null);
+   hdr.insertBefore(el('<button class="btn sm sec" data-a="uxfs" title="Dimensione del testo" aria-label="Dimensione del testo">Aa'+(UX.fs?' +'+UX.fs:'')+'</button>'),th||null);
+   hdr.insertBefore(el('<button class="btn sm sec" data-a="uxhc" title="Contrasto alto" aria-label="Contrasto alto">Contrasto'+(UX.hc?': sì':'')+'</button>'),th||null);
+  }
+  if(UX.hm){const t=hdr.querySelector('[data-a="theme"]');if(t)t.classList.add('sec')}
+ }
+ /* --- scheda attiva visibile nella barra --- */
+ app.querySelectorAll('.tabs').forEach(t=>{const on=t.querySelector('.tab.on');if(on&&t.scrollWidth>t.clientWidth+4){const x=on.offsetLeft-(t.clientWidth-on.offsetWidth)/2;t.scrollLeft=Math.max(0,x)}});
+ /* --- costi delle azioni in evidenza --- */
+ app.querySelectorAll('.card .btn:not(.pri):not(.sm) > b').forEach(b=>{
+  if(b.children.length)return;const tx=b.textContent;const i=tx.lastIndexOf(' · ');if(i<0)return;
+  const tail=tx.slice(i+3);if(!/^(\d+([.,]\d+)?\s*(mln|azion[ei]?|milioni)|gratis|\d+\s*az)/i.test(tail))return;
+  b.textContent=tx.slice(0,i);const c=document.createElement('em');c.className='cost';c.textContent=tail;b.appendChild(c)});
+ /* --- schermata iniziale a passi --- */
+ if(inSetup){
+  const lead=app.querySelector('.hero .lead');
+  if(lead){const n=Object.keys(C).filter(k=>!C[k].scen&&!C[k].custom&&!C[k].city).length;lead.textContent=lead.textContent.replace(/(Sedici|Diciassette|Quindici|Diciotto) Paesi/,(NUMW[n]||n)+' Paesi')}
+  const card=[...app.querySelectorAll('.card.stack')].find(c=>{const h=c.querySelector('h3');return h&&/^1 ·/.test(h.textContent)});
+  if(card&&SETUP&&SETUP.cid){
+   const h3s=[...card.querySelectorAll('h3')];
+   const copts=card.querySelector('.opts');
+   const c0=C[SETUP.cid];
+   if(copts&&!UX.showC&&!/^U/.test(SETUP.cid)&&!c0.scen&&!c0.city){
+    copts.style.display='none';
+    const sm=el(`<div class="row sp wrapr uxsum"><div><div class="lbl">Paese scelto</div><b>${esc(c0.name)}</b> <span class="muted">· ${esc(c0.chamber)} · ${c0.seats} seggi</span></div><button class="btn sm" data-a="uxc">Cambia</button></div>`);
+    copts.parentNode.insertBefore(sm,copts)}
+   else if(copts&&UX.showC){copts.parentNode.insertBefore(el('<div class="row" style="justify-content:flex-end"><button class="btn sm" data-a="uxc">Chiudi elenco</button></div>'),copts)}
+   const h2=h3s.find(h=>/^2 ·/.test(h.textContent));
+   if(h2){const po=h2.parentElement.nextElementSibling;
+    if(po&&po.classList.contains('opts')&&SETUP.pid&&!UX.showP){
+     [...po.children].forEach(b=>{if(!b.classList.contains('on'))b.style.display='none'});
+     const bt=el('<button class="btn sm" data-a="uxp" style="margin-top:2px">Cambia partito</button>');po.parentNode.insertBefore(bt,po.nextSibling)}
+    else if(po&&po.classList.contains('opts')&&SETUP.pid&&UX.showP){po.parentNode.insertBefore(el('<div class="row" style="justify-content:flex-end"><button class="btn sm" data-a="uxp">Chiudi elenco</button></div>'),po)}}
+   h3s.forEach(h=>{const m=/^(\d) · (.*)$/.exec(h.textContent);if(m){h.innerHTML='<span class="stepn">'+m[1]+'</span>'+esc(m[2])}});
+  }
+  if(UX.go){const g=UX.go;UX.go=null;const t=[...app.querySelectorAll('h3')].find(h=>h.querySelector('.stepn')&&h.querySelector('.stepn').textContent===g);if(t)setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),60)}
+ }
+ /* --- guida compatta --- */
+ app.querySelectorAll('.card[style*="border-color:var(--accent)"]').forEach(c=>c.classList.add('guide-c'));
+}
+
+const _render=render;render=function(){_render.apply(this,arguments);try{uxPost()}catch(e){console.log('ux',e)}};
+
+const _act=act;act=function(a,v){
+ if(a==='uxh'){UX.hm=!UX.hm;render();return}
+ if(a==='uxc'){UX.showC=!UX.showC;render();return}
+ if(a==='uxp'){UX.showP=!UX.showP;render();return}
+ if(a==='uxfs'){UX.fs=(UX.fs+1)%4;uxSave();uxAttrs();render();return}
+ if(a==='uxhc'){UX.hc=UX.hc?0:1;uxSave();uxAttrs();render();return}
+ if(a==='setc'){UX.showC=0;UX.showP=0;UX.go='2'}
+ if(a==='setp'){UX.showP=0;UX.go='3'}
+ return _act.apply(this,arguments)};
+window.UX69=UX;
+})();
+
+/* more70 — riepilogo di fine trimestre, consultazioni al Quirinale, scheda ministri, eventi a catena,
+   elezioni europee/regionali giocabili, sondaggi per fasce */
+(function(){
+const sgn=v=>{const r=Math.round(v*10)/10;return (r>0?'+':'')+fmt1(r===0?0:r)};
+const arr=(d,th)=>d>th?'▲':d<-th?'▼':'•';
+const cls=(d,th)=>d>th?'ok':d<-th?'ko':'muted';
+const wrapModal=h=>`<div class="modal" role="dialog" aria-modal="true"><div class="box">${h}</div></div>`;
+const qsOff=()=>{try{return localStorage.getItem('palazzo-qs')==='0'}catch(e){return false}};
+
+/* ================= 1. RIEPILOGO DI FINE TRIMESTRE ================= */
+function qsSnap(){
+ const E_=E();
+ return {t:S.t,sh:{...computeShares().nat},ap:S.gov?Math.round(approval()):null,ps:S.gov?{...S.gov.psat}:null,sat:{...S.sat},
+  def:E_.def,g:E_.g,u:E_.u,i:E_.i,unity:S.unity,log0:S.log[0]||null,pm:S.gov?S.gov.pm:null}
+}
+const _eq0=endQuarter;
+endQuarter=function(){
+ let pre=null;try{if(S&&S.gov&&(S.screen==='gov'||S.screen==='ai'))pre=qsSnap()}catch(e){}
+ _eq0.apply(this,arguments);
+ try{
+  if(S&&S.gov&&(S.screen==='gov'||S.screen==='ai')&&!S.over){chainStep();if(pre&&!qsOff())qsBuild(pre)}
+ }catch(e){console.log('qs',e&&e.message)}
+};
+function qsBuild(pre){
+ const now=qsSnap();const lines=[];
+ for(const x of S.log){if(x===pre.log0)break;lines.push(x.s);if(lines.length>=7)break}
+ const gr=GROUPS.map(g=>({id:g.id,n:g.name,d:now.sat[g.id]-pre.sat[g.id]})).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,3);
+ const myd=(now.sh[S.me]||0)-(pre.sh[S.me]||0);
+ openModal({kind:'qsum',t0:pre.t,t1:now.t,pre:{sh:pre.sh,ap:pre.ap,ps:pre.ps,def:pre.def,g:pre.g,u:pre.u,i:pre.i,unity:pre.unity},now:{sh:now.sh,ap:now.ap,ps:now.ps,def:now.def,g:now.g,u:now.u,i:now.i,unity:now.unity},gr,lines,myd});
+}
+function qsumHtml(m){
+ const ids=Object.keys(m.now.sh).filter(p=>S.P[p]&&!S.P[p].np&&!S.P[p].fixed).sort((a,b)=>m.now.sh[b]-m.now.sh[a]);
+ const top=ids.slice(0,6);if(!top.includes(S.me)&&S.P[S.me])top.push(S.me);
+ let h=`<div class="kick">Riepilogo del trimestre</div><h2>${esc(seasonLabel(m.t0))} → ${esc(seasonLabel(m.t1))}</h2>`;
+ h+=`<p class="lead" style="margin:8px 0 12px">${esc(me().name)} ${Math.abs(m.myd)<.0005?'resta stabile':m.myd>0?'sale':'scende'} nei sondaggi: ${pct(m.now.sh[S.me]||0)} (${sgn(m.myd*100)} punti).${m.gr[0]&&Math.abs(m.gr[0].d)>=.8?' Il fattore più visibile: '+(m.gr[0].d>0?'cresce':'cala')+' la soddisfazione di «'+esc(m.gr[0].n.toLowerCase())+'» ('+sgn(m.gr[0].d)+').':''}</p>`;
+ h+='<table class="tbl"><thead><tr><th>Partito</th><th class="r">Ora</th><th class="r">Δ punti</th></tr></thead><tbody>'+top.map(p=>{const d=(m.now.sh[p]||0)-(m.pre.sh[p]||0);return `<tr><td>${sym(p)} ${p===S.me?'<b>':''}${esc(S.P[p].name)}${p===S.me?'</b>':''}</td><td class="r">${pct(m.now.sh[p]||0)}</td><td class="r ${cls(d,.0005)}">${arr(d,.0005)} ${sgn(d*100)}</td></tr>`}).join('')+'</tbody></table>';
+ const kp=[];
+ if(m.now.ap!=null&&m.pre.ap!=null)kp.push(['Gradimento del governo',m.now.ap,m.now.ap-m.pre.ap,0.5,0]);
+ kp.push(['Unità del tuo partito',Math.round(m.now.unity),m.now.unity-m.pre.unity,1,0]);
+ if(m.now.u!=null)kp.push(['Disoccupazione',fmt1(m.now.u)+'%',m.now.u-m.pre.u,.05,1]);
+ if(m.now.i!=null)kp.push(['Inflazione',fmt1(m.now.i)+'%',m.now.i-m.pre.i,.05,1]);
+ if(m.now.def!=null)kp.push(['Deficit',fmt1(m.now.def)+'%',m.now.def-m.pre.def,.05,1]);
+ h+='<div class="kpis" style="margin-top:12px">'+kp.map(([n,v,d,th,inv])=>{const good=inv?-d:d;return `<div class="kpi"><div class="lbl">${n}</div><div class="n" style="font-size:24px">${v}</div><div class="mono ${cls(good,th)}" style="font-size:12px">${arr(good,th)} ${sgn(d)}</div></div>`}).join('')+'</div>';
+ if(m.now.ps){const L=Object.keys(m.now.ps).filter(p=>p!==S.me);if(L.length)h+='<div class="lbl" style="margin-top:12px">Fiducia degli alleati</div><div class="stack" style="gap:4px;margin-top:4px">'+L.map(p=>{const d=m.now.ps[p]-((m.pre.ps||{})[p]??m.now.ps[p]);return `<div class="row sp" style="font-size:14px"><span>${sym(p)} ${esc(S.P[p].name)}</span><span class="mono ${cls(d,.5)}">${Math.round(m.now.ps[p])} ${arr(d,.5)} ${sgn(d)}</span></div>`}).join('')+'</div>'}
+ h+='<div class="lbl" style="margin-top:12px">Gruppi che si sono mossi di più</div><div class="stack" style="gap:4px;margin-top:4px">'+m.gr.map(g=>`<div class="row sp" style="font-size:14px"><span>${esc(g.n)}</span><span class="mono ${cls(g.d,.3)}">${arr(g.d,.3)} ${sgn(g.d)}</span></div>`).join('')+'</div>';
+ if(m.lines.length)h+='<div class="lbl" style="margin-top:12px">Cosa è successo</div><div class="log" style="max-height:none;margin-top:4px">'+m.lines.map(x=>`<div>${esc(x)}</div>`).join('')+'</div>';
+ h+='<button class="btn pri" data-a="mclose" style="width:100%;margin-top:14px">Continua</button><button class="btn sm" data-a="qsoff" style="margin-top:8px">Non mostrare più il riepilogo</button>';
+ return h;
+}
+
+/* ================= 2. CONSULTAZIONI AL QUIRINALE ================= */
+const _acr=aiCrisisResolve;
+aiCrisisResolve=function(){
+ try{
+  if(S&&S.gov&&!S.consSeen&&S.gov.pm!==S.me&&!S.P[S.me].np){
+   const tot=totalSeats()||1;const sh=(S.seats[S.me]||0)/tot;
+   if(sh>=.05||S.gov.cab.includes(S.me)||S.gov.sup.includes(S.me)){S.consSeen=true;openModal({kind:'cons'});return}
+  }
+ }catch(e){}
+ S.consSeen=false;return _acr.apply(this,arguments);
+};
+const _fo0=formateurOrder;
+formateurOrder=function(ex){const o=_fo0.apply(this,arguments);
+ if(S&&S.consHint){const h=S.consHint;S.consHint=null;if(h==='TEC')return [];return [h,...o.filter(x=>x!==h)].slice(0,3)}
+ return o};
+function consOptions(){
+ const fell=S.gov.pm;
+ const big=PIDS().filter(p=>!S.P[p].np&&!S.P[p].fixed&&p!==fell&&(S.seats[p]||0)>0).sort((a,b)=>S.seats[b]-S.seats[a]).slice(0,3);
+ const o=big.map(p=>[ 'ind:'+p,p===S.me?'Chiedi l’incarico per il tuo partito':'Indica '+S.P[p].leader+' ('+S.P[p].name+')',(S.seats[p]||0)+' seggi']);
+ if(CO().bicam)o.push(['tec','Proponi un governo tecnico','Il Presidente può accoglierlo se i partiti non trovano un’intesa']);
+ if(S.elecT-S.t>2)o.push(['urne','Chiedi le elezioni anticipate','Funziona se pesi abbastanza in Parlamento']);
+ o.push(['nop','Nessuna indicazione','Lasci fare al Presidente']);
+ return o;
+}
+function consHtml(){
+ const tot=totalSeats()||1;const sh=(S.seats[S.me]||0)/tot;
+ return `<div class="kick">Quirinale</div><h2>Salita al Colle</h2><p class="lead" style="margin:8px 0 12px">Il governo di ${esc(S.P[S.gov.pm].leader)} è caduto. Il Presidente della Repubblica riceve le delegazioni. Il tuo partito ha il ${pct(sh)} dei seggi: più pesi, più la tua indicazione conta. Cosa chiedi?</p><div class="stack">${consOptions().map(([k,t,s])=>`<button class="btn" data-a="cons" data-v="${k}"><b>${esc(t)}</b><span>${esc(s)}</span></button>`).join('')}</div>`;
+}
+function consAct(v){
+ const tot=totalSeats()||1;const share=(S.seats[S.me]||0)/tot;let msg='';popModal();
+ if(v==='urne'){
+  const p=clamp(.12+share*1.1,.1,.65);
+  if(RNG()<p){logm('Il Presidente accoglie la richiesta di '+me().leader+': si scioglie il Parlamento.');const ok=(computeShares().nat[S.me]||0)>=share;S.unity=clamp(S.unity+(ok?2:-2),0,100);S.consSeen=false;
+   openModal({kind:'msg',kick:'Quirinale',t:'Si torna al voto',tx:'Dopo le consultazioni il Presidente scioglie le Camere. '+(ok?'Nei sondaggi sei più forte che in Parlamento: il partito apprezza.':'Nei sondaggi sei sotto il tuo peso parlamentare: nel partito c’è chi storce il naso.'),after:'snap'});return}
+  msg='Il Presidente non scioglie le Camere: prima vuole verificare se esiste un’altra maggioranza.';
+ }
+ else if(v==='tec'){if(RNG()<.55){S.consHint='TEC';msg='Il Presidente raccoglie l’idea: tenterà prima un governo tecnico.';logm('Su tua indicazione il Colle tenta un governo tecnico.')}else msg='Il Presidente preferisce partire dai partiti.'}
+ else if(v.startsWith('ind:')){const x=v.slice(4);const p=clamp(.25+share*1.4+(x===S.me?0:.08),.2,.8);
+  if(RNG()<p){S.consHint=x;msg='Il Presidente tiene conto della tua indicazione: il primo incarico va a '+S.P[x].leader+'.';logm('Dopo le consultazioni il primo incarico va a '+S.P[x].leader+', come da tua indicazione.');S.rel[x]=(S.rel[x]||0)+(x===S.me?0:6)}
+  else msg='Il Presidente ascolta ma decide diversamente.'}
+ else msg='Non dai indicazioni: il Presidente decide da solo.';
+ if(msg)openModal({kind:'msg',kick:'Quirinale',t:'Esito delle consultazioni',tx:msg});
+ S.consSeen=true;_acr.call(window);S.consSeen=false;
+}
+
+/* ================= 3. SCHEDA MINISTRI ================= */
+window.minTab=function(){
+ if(!S.gov||!S.gov.team)return '<div class="card"><p class="note">Nessun governo in carica.</p></div>';
+ const mine=S.gov.pm===S.me;const t=S.gov.team;const parts=govPartners().concat([S.gov.pm]).filter((p,i,a)=>a.indexOf(p)===i);
+ let h='<div class="card"><h3>I ministri</h3><p class="note" style="margin-bottom:10px">'+(mine?'Sostituire un ministro costa 1 punto di capitale. Se il nuovo ministro è dello stesso partito, il malumore è minimo; se togli un ministero a un alleato, lui se la lega al dito.':'Il governo non è tuo: puoi solo seguire le vicende dei ministri. Un ministro a rischio è un bersaglio per le tue inchieste.')+'</p><div class="stack" style="gap:10px">';
+ h+=MINS.map(([k,nm])=>{const x=t[k];if(!x)return '';const rk=Math.round(x.risk*100);
+  return `<div class="card" style="padding:10px;background:var(--raised)"><div class="row sp wrapr"><div style="min-width:0"><b>${esc(nm)}</b><br><span class="note">${sym(x.p)} ${esc(x.nm)} · ${esc(lab(x.p))}</span></div><div class="mono" style="font-size:12px;text-align:right">Competenza ${stars(x.comp)}<br>Lealtà ${x.loy}/5</div></div><div class="row" style="gap:8px;margin-top:6px"><span class="lbl" style="width:92px">Rischio scandali</span><div class="meter" style="flex:1"><i style="width:${Math.min(100,rk*2)}%;background:${rk>35?'var(--bad)':rk>15?'var(--warn)':'var(--good)'}"></i></div><span class="mono" style="font-size:12px">${rk}%</span></div>${mine?`<div class="row wrapr" style="gap:6px;margin-top:8px"><button class="btn sm" data-a="minrep" data-v="${k}:${x.p}" ${S.cap<1?'disabled':''}>Sostituisci · stesso partito</button>${parts.filter(p=>p!==x.p).map(p=>`<button class="btn sm" data-a="minrep" data-v="${k}:${p}" ${S.cap<1?'disabled':''}>→ ${esc(lab(p))}</button>`).join('')}</div>`:''}</div>`}).join('');
+ return h+'</div></div>';
+};
+function minRep(v){
+ const [k,p]=v.split(':');if(!S.gov||S.gov.pm!==S.me||S.cap<1||!S.gov.team||!S.gov.team[k])return;
+ const old=S.gov.team[k];S.cap--;const n=genMin(p,k);S.gov.team[k]=n;
+ if(p===old.p){if(old.risk>.3){ch(S.me,.05);logm('Cambi il ministro '+old.nm+' ('+MINN[k]+'): il caso si chiude, al suo posto '+n.nm+'.')}else{if(S.gov.psat[old.p]!=null&&old.p!==S.me)S.gov.psat[old.p]=clamp(S.gov.psat[old.p]-1.5,0,100);logm('Avvicendamento al ministero '+MINN[k]+': esce '+old.nm+', entra '+n.nm+'.')}}
+ else{
+  if(S.gov.psat[old.p]!=null&&old.p!==S.me)S.gov.psat[old.p]=clamp(S.gov.psat[old.p]-7,0,100);
+  if(S.gov.psat[p]!=null&&p!==S.me)S.gov.psat[p]=clamp(S.gov.psat[p]+5,0,100);
+  if(p===S.me)partnersSat(-2);
+  S.unity=clamp(S.unity+(p===S.me?1:-1),0,100);
+  logm('Il ministero '+MINN[k]+' passa da '+pn(old.p)+' a '+pn(p)+': '+n.nm+' sostituisce '+old.nm+'.');
+ }
+ newsAdd('event',{t:'Cambio al ministero '+MINN[k],c:n.nm},1.2);
+}
+
+/* ================= 4. EVENTI A CATENA ================= */
+function fl(k){return (S.chf||(S.chf={}))[k]}
+function sf(k,v){(S.chf||(S.chf={}))[k]=v}
+function sched(id,dq){S.chq=S.chq||[];S.chq.push({t:S.t+dq,id})}
+function endCh(){S.chActive=null;S.lastChain=S.t}
+const W=(id,t,tx,ch)=>{const o={id,tx:typeof tx==='function'?tx:()=>tx,ch};if(typeof t==='function')Object.defineProperty(o,'t',{get:t,enumerable:true});else o.t=t;GEV.push(o)};
+const prot=()=>{const L=PIDS().filter(p=>!S.P[p].np&&!S.P[p].fixed&&p!==S.me&&!(S.gov&&(S.gov.pm===p||govPartners().includes(p)))).sort((a,b)=>(S.seats[b]||0)-(S.seats[a]||0));return L[1]||L[0]||null};
+/* energia */
+W('en1','Rincari dell’energia','Gas ed elettricità salgono del 40% in pochi mesi. Famiglie e imprese chiedono aiuti, i giornali parlano di emergenza bollette.',[
+ ['Bonus bollette per le famiglie',()=>{tempCost(.4,3);satAll(1);sf('en','bonus');sched('en2',2);return 'Il bonus arriva nelle case, ma pesa sul bilancio. Le imprese chiedono lo stesso trattamento.'}],
+ ['Tetto al prezzo dell’energia',()=>{satAll(.5);M().prem+=4;sf('en','cap');sched('en2',2);return 'Il tetto calma i prezzi, ma i fornitori protestano e i mercati restano guardinghi.'}],
+ ['Lasciar fare al mercato',()=>{satAll(-3);partnersSat(-2);sf('en','none');sched('en2',1);return 'Le bollette volano. Si prepara un autunno di piazze.'}]]);
+W('en2','Camionisti e agricoltori in piazza',()=>fl('en')==='none'?'Blocchi stradali e trattori davanti ai palazzi: senza aiuti, i settori più esposti scendono in piazza.':'Camionisti e agricoltori denunciano che il pacchetto energia non basta e minacciano i blocchi.',[
+ ['Apri la trattativa e dai un contributo',()=>{tempCost(.15,2);satAll(.5);endCh();return 'Si chiude con un accordo in tre giorni. Ognuno rivendica la vittoria.'}],
+ ['Linea dura: ordine pubblico',()=>{satAll(-2);ch(S.me,-.05);sf('hard',1);sched('en3',1);return 'I blocchi si sciolgono, ma il clima si avvelena.'}],
+ ['Convoca le parti sociali',()=>{partnersSat(2);satAll(.5);endCh();return 'Il tavolo riduce la tensione e rafforza la maggioranza.'}]]);
+W('en3','Nasce una lista di protesta',()=>'Dalla piazza dei blocchi nasce una lista civica anti-governativa: nei sondaggi ruba voti a chi sta al governo e al centro.',[
+ ['Ne prendi atto',()=>{const p=prot();if(p)['rur','imp','agr','lav'].forEach(g=>gm(p,g,.02));ch(S.gov.pm,-.1);endCh();return 'Per qualche settimana la protesta occupa i telegiornali.'}],
+ ['Apri il dialogo con i leader della protesta',()=>{satAll(1);const p=prot();if(p)['rur','agr'].forEach(g=>gm(p,g,.01));endCh();return 'Il dialogo ne ammorbidisce i toni e ne limita la crescita.'}]]);
+/* banca */
+W('bk1','Crac di una banca regionale','Una banca regionale è in dissesto. Migliaia di risparmiatori rischiano di perdere i soldi e la politica locale è coinvolta.',[
+ ['Salvataggio con denaro pubblico',()=>{tempCost(.5,4);M().prem+=6;sf('bk','bail');sched('bk2',2);return 'I correntisti sono salvi, i contribuenti pagano il conto: le opposizioni gridano allo scandalo.'}],
+ ['Bail-in: pagano azionisti e obbligazionisti',()=>{satAll(-2);sf('bk','bailin');sched('bk2',1);return 'Lo Stato non spende, ma migliaia di piccoli risparmiatori perdono i risparmi.'}],
+ ['Intervento del fondo interbancario',()=>{partnersSat(-2);M().prem+=2;sf('bk','fund');sched('bk2',3);return 'Le banche si fanno carico del salvataggio, a malincuore. Nessun costo diretto per lo Stato.'}]]);
+W('bk2','Commissione d’inchiesta sulla banca','Si chiede una commissione d’inchiesta sui vertici della banca e sulla vigilanza. Dentro ci sono nomi vicini alla politica.',[
+ ['Sostieni la commissione',()=>{ch(S.me,.1);partnersSat(-3);sched('bk3',2);return 'La commissione indaga senza sconti. Qualche alleato ne esce ammaccato.'}],
+ ['Frena e rinvia',()=>{partnersSat(1);ch(S.me,-.1);satAll(-.5);sched('bk3',1);return 'Il rinvio protegge i nomi ma alimenta il sospetto di insabbiamento.'}]]);
+W('bk3',()=>'Risparmiatori in piazza',()=>fl('bk')==='bailin'?'I risparmiatori coinvolti nel bail-in manifestano sotto i palazzi chiedendo un indennizzo.':'I risparmiatori chiedono chiarezza sui responsabili e un rimborso per i danni residui.',[
+ ['Fondo di indennizzo',()=>{tempCost(.2,3);satAll(1);endCh();return 'Il fondo calma la protesta. Resta il peso dei conti.'}],
+ ['Nessun indennizzo',()=>{satAll(-1.5);ch(S.gov.pm,-.15);endCh();return 'La protesta si spegne lentamente, lasciando un lungo strascico di rancore.'}]]);
+/* epidemia */
+W('ep1','Epidemia influenzale grave','Un’influenza insolitamente aggressiva riempie gli ospedali. Gli esperti chiedono misure straordinarie.',[
+ ['Restrizioni mirate',()=>{E().dem-=.4;satAll(-1);sf('ep','restr');sched('ep2',1);return 'I contagi rallentano, ma negozi e ristoranti pagano il prezzo.'}],
+ ['Campagna vaccinale straordinaria',()=>{tempCost(.15,2);satAll(.5);sf('ep','vacc');sched('ep2',2);return 'Le dosi arrivano presto e la curva si piega, senza chiusure.'}],
+ ['Nessuna misura: appello alla responsabilità',()=>{satAll(-2);['pen'].forEach(g=>S.sat[g]=clamp(S.sat[g]-3,0,100));sf('ep','none');sched('ep2',1);return 'I reparti sono al limite. Gli anziani, in particolare, ti chiedono conto.'}]]);
+W('ep2','Scuole e lavoro','Le famiglie chiedono chiarezza su scuole, lavoro e ristori per i settori chiusi.',[
+ ['Ristori e smart working',()=>{tempCost(.25,3);satAll(1);sf('ep2','help');sched('ep3',1);return 'I ristori arrivano in fretta, il deficit un po’ meno.'}],
+ ['Riaperture subito',()=>{E().dem+=.2;satAll(-.5);sf('ep2','open');sched('ep3',1);return 'L’economia respira, i dubbi sulla salute pubblica restano.'}]]);
+W('ep3','Ripresa o ricaduta?',()=>fl('ep')==='none'&&fl('ep2')==='open'?'I contagi risalgono. L’opinione pubblica ricorda le scelte fatte.':'I dati migliorano: il Paese guarda avanti.',[
+ ['Rivendichi la gestione dell’emergenza',()=>{const bad=fl('ep')==='none'&&fl('ep2')==='open';if(bad){satAll(-1.5);ch(S.gov.pm,-.2)}else{satAll(1);ch(S.gov.pm,.15)}endCh();return bad?'I numeri ti smentiscono: la rivendicazione suona stonata.':'La gestione dell’emergenza diventa un punto a tuo favore.'}],
+ ['Parli d’altro',()=>{endCh();return 'La vicenda scivola fuori dalle prime pagine.'}]]);
+/* sciopero */
+W('sc1','I sindacati minacciano lo sciopero generale','Le confederazioni sindacali chiedono salari, pensioni e un tavolo sul lavoro. Il tono sale.',[
+ ['Apri subito il tavolo',()=>{partnersSat(-1);satAll(.5);sf('sc','tavolo');sched('sc2',1);return 'Il tavolo parte. Gli imprenditori brontolano.'}],
+ ['Ignori le richieste',()=>{sf('sc','ignora');sched('sc2',1);return 'I sindacati proclamano lo sciopero.'}],
+ ['Patto sociale con aumenti e detassazione',()=>{tempCost(.2,3);S.sat.lav=clamp(S.sat.lav+3,0,100);sf('sc','patto');sched('sc2',2);return 'Il patto piace ai lavoratori; i conti pubblici un po’ meno.'}]]);
+W('sc2',()=>fl('sc')==='ignora'?'Sciopero generale':'Lo sciopero è sventato, ma resta la tensione',()=>fl('sc')==='ignora'?'Treni, scuole e fabbriche si fermano. Le piazze sono piene.':'I sindacati accettano di non scioperare, in attesa di risposte concrete.',[
+ ['Tratta ad oltranza',()=>{partnersSat(-1);S.sat.lav=clamp(S.sat.lav+2,0,100);endCh();return 'Si arriva a un accordo all’alba. Lavoratori più soddisfatti.'}],
+ ['Linea dura: precettazione',()=>{S.sat.lav=clamp(S.sat.lav-5,0,100);S.sat.dip=clamp(S.sat.dip-3,0,100);ch(S.gov.pm,-.1);sf('hardsc',1);sched('sc3',2);return 'I servizi riprendono ma la ferita con i sindacati resta aperta.'}]]);
+W('sc3','Piazze in aumento','Dopo la precettazione, le manifestazioni crescono e le opposizioni chiedono le dimissioni del governo.',[
+ ['Rilancio sul lavoro',()=>{tempCost(.2,3);S.sat.lav=clamp(S.sat.lav+3,0,100);endCh();return 'Un pacchetto su salari e sicurezza sul lavoro attenua la tensione.'}],
+ ['Tieni la posizione',()=>{partnersSat(-2);satAll(-1);endCh();return 'La maggioranza regge, ma la fiducia degli alleati scende.'}]]);
+/* alluvione */
+W('fl1','Alluvione in una regione','Piogge torrenziali devastano una regione: strade crollate, paesi isolati, imprese e case sott’acqua.',[
+ ['Stato di emergenza e fondi immediati',()=>{tempCost(.3,3);satAll(1);sf('fl','fondi');sched('fl2',2);return 'Gli aiuti arrivano subito: la risposta dello Stato è lodata.'}],
+ ['Aiuti limitati con fondi esistenti',()=>{satAll(-1.5);sf('fl','poco');sched('fl2',2);return 'Mancano le risorse. I sindaci protestano.'}]]);
+W('fl2','La ricostruzione','Si apre la partita della ricostruzione: chi gestisce i fondi e con quali regole?',[
+ ['Commissario straordinario',()=>{sf('fl2','comm');sched('fl3',2);M().prem-=2;return 'La ricostruzione corre, con meno burocrazia e meno controlli.'}],
+ ['Gestione ordinaria con gare pubbliche',()=>{satAll(.5);sf('fl2','ord');endCh();return 'Procede più lentamente, ma con trasparenza.'}]]);
+W('fl3','Inchiesta sugli appalti della ricostruzione','La procura indaga su appalti sospetti nella gestione commissariale della ricostruzione.',[
+ ['Rimuovi il commissario',()=>{ch(S.gov.pm,.05);satAll(.5);endCh();return 'Il commissario lascia. L’inchiesta si sgonfia nel dibattito pubblico.'}],
+ ['Lo difendi',()=>{ch(S.gov.pm,-.35);partnersSat(-3);satAll(-1);endCh();return 'La difesa del commissario costa cara al governo.'}]]);
+/* diplomatica */
+W('di1','Incidente diplomatico','Un incidente con un importante partner commerciale gela i rapporti: ambasciatori richiamati e toni alti sui giornali.',[
+ ['Linea dura',()=>{ch(S.me,.05);E().dem-=.15;sf('di','duro');sched('di2',1);return 'Il fronte interno apprezza la fermezza. Gli esportatori molto meno.'}],
+ ['Scuse e dialogo',()=>{satAll(-.5);if(S.eu)S.eu.rel=clamp(S.eu.rel+2,0,100);sf('di','dial');sched('di2',2);return 'La crisi rientra in fretta, ma qualcuno ti accusa di debolezza.'}]]);
+W('di2','Dazi di ritorsione',()=>fl('di')==='duro'?'Il partner risponde con dazi su alcuni prodotti nazionali: agricoltura e manifatture sono in allarme.':'Il partner chiede un gesto in cambio dei chiarimenti, con dazi sullo sfondo.',[
+ ['Risposta proporzionata',()=>{E().dem-=.15;satAll(-.5);sched('di3',1);return 'Entrambe le parti salgono di tono, ma si apre uno spiraglio.'}],
+ ['Appello all’Unione europea',()=>{if(S.eu)S.eu.rel=clamp(S.eu.rel+3,0,100);partnersSat(1);sched('di3',1);return 'Bruxelles prende in mano il dossier: meno protagonismo, più garanzie.'}]]);
+W('di3','Trattativa finale','Gli sherpa lavorano a un accordo: il partner commerciale propone di ritirare i dazi in cambio di concessioni.',[
+ ['Accetti il compromesso',()=>{E().dem+=.25;satAll(.5);endCh();return 'I dazi cadono. Qualcuno dice che hai ceduto troppo, la maggior parte tira un sospiro di sollievo.'}],
+ ['Rifiuti e rilanci',()=>{E().dem-=.15;ch(S.me,.05);satAll(-1);endCh();return 'Il contenzioso resta aperto: l’orgoglio nazionale è salvo, i conti un po’ meno.'}]]);
+
+const CHAINS=['en1','bk1','ep1','sc1','fl1','di1'];
+function chainStep(){
+ if(!S.gov)return;S.chq=S.chq||[];
+ const due=S.chq.filter(x=>x.t<=S.t);S.chq=S.chq.filter(x=>x.t>S.t);
+ due.forEach(x=>{if(S.modal)S.queue.push({kind:'evq',id:x.id,ek:'g'});else openEvent(evById(x.id),'g')});
+ if(!S.chActive&&!due.length&&S.t-(S.lastChain||-99)>=6&&RNG()<.07*OPT('evFreq',1)){
+  const id=CHAINS[Math.floor(RNG()*CHAINS.length)];S.chActive=id;
+  if(S.modal)S.queue.push({kind:'evq',id,ek:'g'});else openEvent(evById(id),'g')}
+}
+
+/* ================= 5. ELEZIONI INTERMEDIE GIOCABILI ================= */
+function topParties(n){const sh=computeShares().nat;return Object.keys(sh).filter(p=>S.P[p]&&!S.P[p].np&&!S.P[p].fixed).sort((a,b)=>sh[b]-sh[a]).slice(0,n).map(p=>[p,sh[p]])}
+function nearGroups(n){const P=me();return GROUPS.map(g=>({id:g.id,d:g.ideal.reduce((a,x,i)=>a+Math.abs(P.pos[i]-x),0)})).sort((a,b)=>a.d-b.d).slice(0,n).map(x=>x.id)}
+const MIDO={
+ eu:[['lead','Capolista: il leader in prima persona',1,'Rischio di gaffe, ma porta voti ovunque'],
+     ['flag','Candidati di bandiera',1,'Volti noti per i gruppi più vicini a te'],
+     ['europe','Campagna sull’Europa',0,'Piccolo effetto, più grande se i rapporti con l’UE sono buoni'],
+     ['mob','Mobilitazione contro / per il governo',1,'Opposizione: voto di protesta. Governo: difendi i risultati'],
+     ['none','Nessuna campagna',0,'Lasci che il voto faccia il suo corso']],
+ reg:[['focus','Comizi nelle regioni in bilico',1,'Un colpo di campagna nelle regioni chiamate al voto'],
+      ['cand','Candidato governatore forte',1,'Più voti e più carisma al partito'],
+      ['nation','Nazionalizza il voto',0,'Trasforma le regionali in un referendum sul governo'],
+      ['none','Nessuna campagna',0,'Lasci fare ai territori']]};
+function midHtml(m){
+ const opts=MIDO[m.type];
+ let h=`<div class="kick">${m.type==='eu'?'Elezioni europee':'Elezioni regionali'}</div><h2>${m.type==='eu'?'Si vota per Strasburgo':'Si vota in '+m.list.length+(m.list.length>1?' regioni':' regione')}</h2>`;
+ if(m.type==='eu')h+='<p class="note" style="margin:8px 0">Stime attuali: '+topParties(5).map(([p,v])=>esc(lab(p))+' '+pct(v)).join(' · ')+'.</p>';
+ else{const RS=computeShares().reg;h+='<p class="note" style="margin:8px 0">'+m.list.map(r=>{const v=RS[r]||{};const lead=Object.keys(v).filter(p=>!S.P[p].fixed).sort((a,b)=>v[b]-v[a])[0];return esc(rname(r))+': in testa '+(lead?esc(lab(lead)):'?')+', tu '+pct(v[S.me]||0)}).join(' · ')+'.</p>'}
+ h+=`<p class="note" style="margin-bottom:8px">Hai ${S.cap} punti di capitale. Ogni scelta costa i punti indicati.</p><div class="stack">`+opts.map(([k,t,c,d])=>`<button class="btn" data-a="midc" data-v="${k}" ${S.cap<c?'disabled':''}><b>${esc(t)}${c?' · '+c:''}</b><span>${esc(d)}</span></button>`).join('')+'</div>';
+ return h;
+}
+function midApply(m,k){
+ const opts=MIDO[m.type];const o=opts.find(x=>x[0]===k);if(!o||S.cap<o[2])return;S.cap-=o[2];const opp=!(S.gov&&(S.gov.pm===S.me||govPartners().includes(S.me)));
+ if(m.type==='eu'){
+  if(k==='lead'){const gaffe=ROLL()>.8;GROUPS.forEach(g=>gm(S.me,g.id,gaffe?-.008:.013));ch(S.me,gaffe?-.15:.1);logm(gaffe?'Il capolista inciampa in campagna: gaffe sui giornali.':'Il leader fa il capolista e trascina la lista.')}
+  else if(k==='flag'){nearGroups(4).forEach(g=>gm(S.me,g,.02));logm('Candidati di bandiera: volti noti nelle liste.')}
+  else if(k==='europe'){const f=S.eu&&S.eu.rel>55?.008:.004;GROUPS.forEach(g=>gm(S.me,g.id,f));logm('Campagna sull’Europa e sul suo ruolo.')}
+  else if(k==='mob'){if(opp){['lav','pen','rur','pre'].forEach(g=>gm(S.me,g,.018));logm('Voto di protesta: l’opposizione chiama a punire il governo.')}else{GROUPS.forEach(g=>gm(S.me,g.id,.008));satAll(1);logm('Il governo difende i risultati e chiede un voto di fiducia.')}}
+ } else {
+  if(k==='focus'){m.list.forEach(r=>camp(S.me,r,.045));logm('Comizi nelle regioni al voto.')}
+  else if(k==='cand'){m.list.forEach(r=>camp(S.me,r,.03));ch(S.me,.1);logm('Candidati governatori forti per il tuo schieramento.')}
+  else if(k==='nation'){GROUPS.forEach(g=>gm(S.me,g.id,.006));if(S.gov&&S.gov.pm!==S.me)ch(S.gov.pm,-.05);logm('Il voto locale viene presentato come un test sul governo.')}
+ }
+}
+const _eu0=europee;
+europee=function(){try{if(S&&S.me&&S.P[S.me]&&!S.midOk&&(S.screen==='gov'||S.screen==='ai')){openModal({kind:'mid',type:'eu',fn:'eu'});return}}catch(e){}S.midOk=null;return _eu0.apply(this,arguments)};
+const _re0=regionalElections;
+regionalElections=function(list){try{if(S&&S.me&&S.P[S.me]&&!S.midOk&&(S.screen==='gov'||S.screen==='ai')&&list&&list.length){openModal({kind:'mid',type:'reg',fn:'reg',list:[...list]});return}}catch(e){}S.midOk=null;return _re0.apply(this,arguments)};
+let _le0=typeof landElections==='function'?landElections:null;
+if(_le0)landElections=function(list){try{if(S&&S.me&&S.P[S.me]&&!S.midOk&&(S.screen==='gov'||S.screen==='ai')&&list&&list.length){openModal({kind:'mid',type:'reg',fn:'land',list:[...list]});return}}catch(e){}S.midOk=null;return _le0.apply(this,arguments)};
+function midChoose(k){const m=S.modal;if(!m||m.kind!=='mid')return;midApply(m,k);const fn=m.fn,list=m.list;popModal();S.midOk=1;
+ try{if(fn==='eu')_eu0();else if(fn==='land')_le0(list);else _re0(list)}finally{S.midOk=null}}
+
+/* ================= 6. SONDAGGI PER FASCE ================= */
+function groupShares(){
+ const c=CO();const PL=S.plist.map(id=>S.P[id]);const out={},tot={};GROUPS.forEach(g=>{out[g.id]={};tot[g.id]=0});
+ c.regions.forEach(r=>{if(r.fixed)return;const mix=mixOf(r);const ps=PL.filter(p=>regionPresent(p,r));if(!ps.length)return;
+  GROUPS.forEach(g=>{const us=ps.map(p=>util(p,g,r));const mx=Math.max(...us);const ex=us.map(u=>Math.exp(u-mx));const sm=ex.reduce((a,b)=>a+b,0);const w=r.seats*(mix[g.id]||0);tot[g.id]+=w;ps.forEach((p,i)=>out[g.id][p.id]=(out[g.id][p.id]||0)+w*ex[i]/sm)})});
+ GROUPS.forEach(g=>{Object.keys(out[g.id]).forEach(p=>out[g.id][p]=tot[g.id]?out[g.id][p]/tot[g.id]:0)});
+ return {out,tot};
+}
+const BUCK=[['Per età',[['Giovani (18-34)',['gio','stu','pre']],['Adulti (35-64)',['lav','cet','imp','dip','agr','rur']],['Over 65',['pen']]]],
+ ['Per condizione',[['Lavoro dipendente e pubblico',['lav','dip']],['Autonomi e imprese',['imp','agr']],['Ceto medio e professioni',['cet']],['Studenti e precari',['stu','pre']],['Pensionati',['pen']],['Provincia e aree rurali',['rur']]]]];
+function fasceCard(){
+ let G;try{G=groupShares()}catch(e){return ''}
+ const top=topParties(5).map(x=>x[0]);const ids=GROUPS.map(g=>g.id).filter(g=>G.tot[g]>0);
+ const agg=gs=>{const w=gs.filter(g=>G.tot[g]>0).reduce((a,g)=>a+G.tot[g],0);const o={};top.forEach(p=>o[p]=gs.reduce((a,g)=>a+(G.tot[g]>0?(G.out[g][p]||0)*G.tot[g]:0),0)/(w||1));return o};
+ let h='<div class="card span"><h3>Sondaggi per fasce</h3><p class="note" style="margin-bottom:8px">Stime del modello su come votano le diverse parti dell’elettorato. Le percentuali sono sul voto di quel gruppo, non sul totale.</p>';
+ BUCK.forEach(([title,rows])=>{h+=`<div class="lbl" style="margin:10px 0 4px">${title}</div><div class="scroll"><table class="tbl"><thead><tr><th>Fascia</th>${top.map(p=>`<th class="r">${esc(lab(p))}</th>`).join('')}</tr></thead><tbody>`+rows.map(([n,gs])=>{const a=agg(gs);const best=top.reduce((b,p)=>a[p]>a[b]?p:b,top[0]);return `<tr><td>${esc(n)}</td>${top.map(p=>`<td class="r ${p===best?'ok':''}">${p===best?'<b>':''}${Math.round(a[p]*100)}%${p===best?'</b>':''}</td>`).join('')}</tr>`}).join('')+'</tbody></table></div>'});
+ h+='<div class="lbl" style="margin:10px 0 4px">Per gruppo sociale: primi tre partiti</div><div class="stack" style="gap:4px">'+ids.map(g=>{const L=Object.keys(G.out[g]).filter(p=>!S.P[p].fixed).sort((a,b)=>G.out[g][b]-G.out[g][a]).slice(0,3);return `<div class="row sp" style="font-size:13.5px;gap:8px"><span style="min-width:0">${esc(GN[g].name)}</span><span class="mono" style="font-size:12px;text-align:right">${L.map(p=>esc(lab(p))+' '+Math.round(G.out[g][p]*100)+'%').join(' · ')}</span></div>`}).join('')+'</div></div>';
+ return h;
+}
+const _et=electTab;electTab=function(){const r=_et.apply(this,arguments);return typeof r==='string'?r+'<div class="grid g2" style="margin-top:12px">'+fasceCard()+'</div>':r};
+const _cts=cmTabSon;cmTabSon=function(){const r=_cts.apply(this,arguments);return typeof r==='string'?r+'<div class="grid g2" style="margin-top:12px">'+fasceCard()+'</div>':r};
+window.fasceCard=fasceCard;window.groupShares=groupShares;
+
+/* ================= modali e azioni ================= */
+const _rm=renderModal;
+renderModal=function(){
+ if(S&&S.modal){const m=S.modal;
+  if(m.kind==='qsum')return wrapModal(qsumHtml(m));
+  if(m.kind==='cons'&&S.gov)return wrapModal(consHtml());
+  if(m.kind==='mid')return wrapModal(midHtml(m));
+ }
+ return _rm.apply(this,arguments);
+};
+const _act=act;
+act=function(a,v){
+ if(a==='qsoff'){try{localStorage.setItem('palazzo-qs','0')}catch(e){}popModal();render();return}
+ if(a==='cons'){consAct(v);render();return}
+ if(a==='minrep'){minRep(v);render();return}
+ if(a==='midc'){midChoose(v);render();return}
+ return _act.apply(this,arguments);
+};
+window.CHAINS70=CHAINS;
+})();
+
+/* more71 — Sfida del giorno, modalità opposizione, sfida a due sullo stesso telefono */
+(function(){
+const wrapModal=(h,st)=>`<div class="modal" role="dialog" aria-modal="true"${st?` style="${st}"`:''}><div class="box">${h}</div></div>`;
+const sgn=v=>{const r=Math.round(v*10)/10;return (r>0?'+':'')+fmt1(r===0?0:r)};
+const MD={open:null};
+const HOTF={cid:'IT',a:'',b:''};
+const DK='palazzo-daily';
+
+/* ---------- utilità ---------- */
+function dayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function countriesPlain(){return Object.keys(C).filter(k=>!C[k].scen&&!C[k].custom&&!C[k].city)}
+function dailyCfg(key){
+ const r=mulberry(hash(key+'·palazzo'));const cs=countriesPlain().sort();const cid=cs[Math.floor(r()*cs.length)];
+ const ps=C[cid].parties.filter(p=>!p.np&&!p.fixed);const pid=ps[Math.floor(r()*ps.length)].id;
+ return {key,cid,pid,seed:hash(key)};
+}
+function dailyStore(){try{return JSON.parse(localStorage.getItem(DK)||'{}')}catch(e){return {}}}
+function dailySave(o){try{localStorage.setItem(DK,JSON.stringify(o))}catch(e){}}
+function dateIt(key){const [y,m,d]=key.split('-').map(Number);return d+' '+['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'][m-1]+' '+y}
+function streak(st){let n=0;const d=new Date();for(let i=0;i<400;i++){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(st[k]){n++}else if(i>0)break;d.setDate(d.getDate()-1)}return n}
+function cntName(cid){return C[cid].name}
+function partyName(cid,pid){const p=C[cid].parties.find(x=>x.id===pid);return p?p.name:pid}
+function startWith(cid,pid,mode,seed){
+ if(seed!=null)RNG=mulberry(seed);else RNG=Math.random;
+ newGame(cid,pid,mode);S.diff='norm';S.opt={...OPTD};S.cap=OPT('cap',3);S.tut=null;
+}
+
+/* ---------- pannello nella schermata iniziale ---------- */
+function panelHtml(){
+ const cfg=dailyCfg(dayKey());const st=dailyStore();const today=st[cfg.key];
+ let h='<div class="card stack" style="margin-bottom:12px"><h3>Altri modi di giocare</h3><div class="opts">'+
+ `<button class="btn ${MD.open==='daily'?'on':''}" data-a="mdopen" data-v="daily"><b>Sfida del giorno</b><span>${esc(dateIt(cfg.key))} · ${esc(cntName(cfg.cid))} · ${esc(partyName(cfg.cid,cfg.pid))}${today?' · punteggio '+today.best:''}</span></button>`+
+ `<button class="btn ${MD.open==='hot'?'on':''}" data-a="mdopen" data-v="hot"><b>Sfida a due</b><span>Due giocatori, un telefono: campagna a turni, vince chi prende più voti</span></button></div>`;
+ if(MD.open==='daily'){
+  h+=`<p class="note">Ogni giorno c’è uno scenario uguale per tutti: stesso Paese, stesso partito, stessi eventi. Una campagna di otto settimane e poi il voto. Il punteggio combina seggi, voti e quanto hai migliorato rispetto ai sondaggi di partenza. Serie di giorni consecutivi: <b>${streak(st)}</b>.</p>${today?`<p class="note">Miglior punteggio di oggi: <b>${today.best}</b> in ${today.runs} tentativ${today.runs===1?'o':'i'}.</p>`:''}<button class="btn pri" data-a="dailygo">Gioca la sfida di oggi</button>`;
+ }
+ if(MD.open==='hot'){
+  const ps=C[HOTF.cid].parties.filter(p=>!p.np&&!p.fixed);if(!ps.find(p=>p.id===HOTF.a))HOTF.a=ps[0].id;if(!ps.find(p=>p.id===HOTF.b)||HOTF.b===HOTF.a)HOTF.b=(ps.find(p=>p.id!==HOTF.a)||ps[0]).id;
+  const sel=(k,v,opts)=>`<select data-hotf="${k}" style="width:100%;min-height:42px;border:1px solid var(--line);border-radius:5px;padding:6px 8px;background:var(--raised);color:var(--ink);font:inherit">${opts.map(([id,n])=>`<option value="${esc(id)}" ${id===v?'selected':''}>${esc(n)}</option>`).join('')}</select>`;
+  h+=`<p class="note">Il primo giocatore gioca le sue tre azioni, poi passa il telefono al secondo. A fine settimana le altre forze politiche si muovono. Dopo otto settimane si vota: vince chi ottiene più seggi, a parità più voti. Non c’è il dibattito TV.</p><div class="lbl">Paese</div>${sel('cid',HOTF.cid,countriesPlain().map(k=>[k,C[k].name]))}<div class="lbl">Giocatore 1</div>${sel('a',HOTF.a,ps.map(p=>[p.id,p.name+' · '+p.leader]))}<div class="lbl">Giocatore 2</div>${sel('b',HOTF.b,ps.map(p=>[p.id,p.name+' · '+p.leader]))}<button class="btn pri" data-a="hotgo">Avvia la sfida</button>`;
+ }
+ return h+'</div>';
+}
+const _rs=renderSetup;
+renderSetup=function(){const h=_rs.apply(this,arguments);if(typeof h!=='string'||SETUP.ed)return h;
+ const k='<div class="card stack"><h3>1 · Scegli il Paese';const i=h.indexOf(k);if(i<0)return h;return h.slice(0,i)+panelHtml()+h.slice(i)};
+if(typeof document!=='undefined')document.addEventListener('change',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.hotf;if(!k)return;HOTF[k]=e.target.value;if(k==='cid'){HOTF.a='';HOTF.b=''}render()});
+
+/* ---------- sfida del giorno ---------- */
+function dailyScore(){
+ const me_=S.me,tot=totalSeats()||1,seats=S.lastRes.seats[me_]||0,vote=(S.lastRes.nat||{})[me_]||0;
+ const start=typeof S.startShare==='number'?S.startShare:((S.P[me_].tgt||0)/100);
+ const gain=vote-start;
+ return {score:Math.max(0,Math.round(seats/tot*1000+vote*500+gain*3000)),seats,tot,vote,start,gain};
+}
+const _re=runElection;
+runElection=function(){
+ const wasDaily=S&&S.daily&&!S.daily.done,wasHot=S&&S.hot&&!S.hot.done;
+ _re.apply(this,arguments);
+ try{
+  if(S&&S.screen==='results'&&S.lastRes&&S.lastRes.t===S.t){
+   if(wasDaily){S.daily.done=1;const r=dailyScore();const st=dailyStore();const e=st[S.daily.key]||{best:0,runs:0};e.runs++;e.best=Math.max(e.best,r.score);st[S.daily.key]=e;dailySave(st);openModal({kind:'daily',r,best:e.best,runs:e.runs,key:S.daily.key,cid:S.cid,pid:S.me})}
+   if(wasHot){S.hot.done=1;const [a,b]=S.hot.p;const T=totalSeats()||1;const row=p=>({p,seats:S.lastRes.seats[p]||0,vote:(S.lastRes.nat||{})[p]||0});const A=row(a),B=row(b);
+    const w=A.seats!==B.seats?(A.seats>B.seats?A:B):(A.vote>=B.vote?A:B);S.me=a;
+    openModal({kind:'hotres',A,B,w:w.p,T})}
+  }
+ }catch(e){console.log('mode',e&&e.message)}
+};
+function dailyHtml(m){
+ const r=m.r;
+ return `<div class="kick">Sfida del giorno · ${esc(dateIt(m.key))}</div><h2>Punteggio ${r.score}</h2><p class="lead" style="margin:8px 0 12px">${esc(S.P[m.pid].name)} ottiene ${pct(r.vote)} dei voti (partiva da ${pct(r.start)}, ${sgn(r.gain*100)} punti) e ${r.seats} seggi su ${r.tot}.</p><div class="kpis"><div class="kpi"><div class="lbl">Punteggio</div><div class="n">${r.score}</div></div><div class="kpi"><div class="lbl">Il tuo migliore oggi</div><div class="n">${m.best}</div></div><div class="kpi"><div class="lbl">Tentativi oggi</div><div class="n">${m.runs}</div></div></div><p class="note" style="margin-top:10px">Formula: 1000 × quota di seggi + 500 × quota di voti + 3000 × variazione rispetto alla partenza.</p><div class="stack" style="margin-top:12px"><button class="btn" data-a="dailyshare">Copia il risultato da condividere</button><button class="btn pri" data-a="mclose">Continua</button></div>`;
+}
+function dailyShareText(m){
+ const r=m.r;return 'Palazzo e Piazza · Sfida del giorno '+m.key+'\n'+cntName(m.cid)+' · '+partyName(m.cid,m.pid)+'\nPunteggio '+r.score+' · '+(r.vote*100).toFixed(1).replace('.',',')+'% dei voti · '+r.seats+'/'+r.tot+' seggi';
+}
+function copyText(t){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);return true}}catch(e){}
+ try{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();return true}catch(e){return false}}
+
+/* ---------- opposizione: far cadere il governo senza farsi dare la colpa ---------- */
+const isOpp=()=>!!(S&&S.gov&&S.gov.pm!==S.me&&!S.gov.cab.includes(S.me)&&!S.gov.sup.includes(S.me));
+function oppInit(){if(!S.opp)S.opp={blame:30,tries:0}}
+function fragility(){
+ const ps=govPartners().filter(p=>p!==S.me);const avg=ps.length?ps.reduce((a,p)=>a+(S.gov.psat[p]??50),0)/ps.length:50;
+ let f=(100-avg)*.7+(50-approval())*.5;
+ try{const vt=confidence(S.gov.pm,S.gov.cab,S.gov.sup);if(vt&&vt.yes!=null&&(vt.yes+vt.no)>0){const mg=(vt.yes-vt.no)/(vt.yes+vt.no+(vt.abs||0));f+=clamp(15-mg*100,0,25)}}catch(e){}
+ f+=breakers().length?15:-10;
+ return clamp(Math.round(f),0,100);
+}
+function oppCard(){
+ oppInit();const f=fragility();const b=Math.round(S.opp.blame);const pr=Math.round(clamp((f-35)/110,.03,.5)*(breakers().length?1:.4)*100);
+ const bar=(v,col)=>`<div class="meter"><i style="width:${v}%;background:${col}"></i></div>`;
+ const B=(k,t,c,d)=>`<button class="btn" data-a="opp2" data-v="${k}" ${S.cap<c?'disabled':''}><b>${t}${c?' · '+c:''}</b><span>${d}</span></button>`;
+ return `<div class="card" style="margin-bottom:12px;border-color:var(--accent)"><div class="lbl">Missione dell’opposizione</div><h3 style="margin:4px 0 6px">Far cadere il governo, senza farti dare la colpa</h3><p class="note">Se il governo cade mentre gli elettori ti vedono come un partito responsabile, guadagni consensi. Se cade mentre ti accusano di averlo voluto a ogni costo, li perdi. Governi fatti cadere finora: <b>${(S.stats&&S.stats.opp)||0}</b>.</p><div class="stack" style="gap:8px;margin:8px 0"><div><div class="row sp"><span>Fragilità del governo</span><b class="mono">${f}</b></div>${bar(f,f>60?'var(--good)':'var(--accent)')}</div><div><div class="row sp"><span>Colpa che ti attribuiscono</span><b class="mono ${b>50?'ko':''}">${b}</b></div>${bar(b,b>50?'var(--bad)':'var(--warn)')}<small class="muted">Sopra 50 un governo caduto ti costa voti.</small></div></div><div class="opts">${B('mozione','Mozione di sfiducia',2,'Probabilità di successo circa '+pr+'%. Se fallisce, ti accusano di strumentalità')}${B('proposta','Proposta alternativa credibile',1,'Cala la colpa che ti attribuiscono')}${B('appello','Appello ai partner di governo',1,'Indebolisci l’alleato più fragile')}${B('piazza','Manifestazione di piazza',1,'Mobiliti lavoratori e pensionati, ma sale la colpa')}</div></div>`;
+}
+function breakers(){return govPartners().filter(p=>p!==S.me).filter(p=>{try{const cab=S.gov.cab.filter(x=>x!==p),sup=S.gov.sup.filter(x=>x!==p);return !confidence(S.gov.pm,cab,sup).pass}catch(e){return false}})}
+function weakestPartner(){const ps=govPartners().filter(p=>p!==S.me);return ps.sort((a,b)=>(S.gov.psat[a]??50)-(S.gov.psat[b]??50))[0]||null}
+function oppAct2(k){
+ if(!isOpp())return;oppInit();const O=S.opp;
+ if(k==='proposta'&&S.cap>=1){S.cap--;O.blame=clamp(O.blame-10,0,100);nearG().forEach(g=>gm(S.me,g,.02));S.unity=clamp(S.unity+1,0,100);logm('Presenti una proposta alternativa credibile: la colpa che ti attribuiscono cala.')}
+ else if(k==='appello'&&S.cap>=1){const w=weakestPartner();if(!w)return;S.cap--;S.gov.psat[w]=clamp((S.gov.psat[w]??50)-6,0,100);S.rel[w]=(S.rel[w]||0)+6;O.blame=clamp(O.blame+3,0,100);logm('Appello a '+pn(w)+': l’alleato più fragile vacilla.')}
+ else if(k==='piazza'&&S.cap>=1){S.cap--;['lav','pen','pre'].forEach(g=>gm(S.me,g,.02));ch(S.gov.pm,-.1);partnersSat(-2);O.blame=clamp(O.blame+5,0,100);logm('Manifestazione dell’opposizione: la piazza è piena, i giornali ne parlano.')}
+ else if(k==='mozione'&&S.cap>=2){
+  S.cap-=2;O.tries++;const f=fragility();const br=breakers().sort((a,b)=>(S.gov.psat[a]??50)-(S.gov.psat[b]??50));const pr=clamp((f-35)/110,.03,.5)*(br.length?1:.4);const w=br[0]||weakestPartner();const pm=S.gov.pm;
+  if(w&&RNG()<pr){
+   logm('Mozione di sfiducia: '+pn(w)+' ritira il sostegno al governo.');partnerLeaves(w);
+   const fell=!S.gov||S.gov.pm!==pm||(S.modal&&S.modal.after==='aiCrisis');
+   if(fell){
+    if(O.blame<=50){S.stats.opp=(S.stats.opp||0)+1;GROUPS.forEach(g=>gm(S.me,g.id,.03));ch(S.me,.3);S.unity=clamp(S.unity+4,0,100);logm('Il governo cade e gli elettori non ti rimproverano: ne esci rafforzato.');openModal({kind:'msg',kick:'Opposizione',t:'Governo caduto, senza colpe',tx:'Il governo è caduto e agli occhi degli elettori l’opposizione ha fatto il suo dovere. Guadagni consensi.'})}
+    else{GROUPS.forEach(g=>gm(S.me,g.id,-.025));S.unity=clamp(S.unity-4,0,100);ch(S.me,-.2);logm('Il governo cade, ma gli elettori ti accusano di aver cercato solo la crisi.');openModal({kind:'msg',kick:'Opposizione',t:'Governo caduto, ma ti fanno pagare',tx:'Il governo è caduto, ma l’opinione pubblica ti ritiene responsabile dell’instabilità. Perdi consensi.'})}
+    O.blame=30;
+   } else {O.blame=clamp(O.blame+4,0,100);logm('Il governo regge anche senza '+pn(w)+'.')}
+  } else {O.blame=clamp(O.blame+8,0,100);ch(S.me,-.1);logm('La mozione di sfiducia fallisce: la maggioranza tiene e ti accusano di strumentalità.')}
+ }
+}
+function nearG(){const P=me();return GROUPS.map(g=>({id:g.id,d:g.ideal.reduce((a,x,i)=>a+Math.abs(P.pos[i]-x),0)})).sort((a,b)=>a.d-b.d).slice(0,4).map(x=>x.id)}
+const _ra=renderAI;
+renderAI=function(){let h=_ra.apply(this,arguments);if(typeof h!=='string'||!S.gov||S.tab!=='pan'||!isOpp())return h;
+ const k='<div class="grid g2"><div class="card"><h3>Le tue mosse</h3>';const i=h.indexOf(k);return i<0?h:h.slice(0,i)+oppCard()+h.slice(i)};
+const _oa=oppAction;
+oppAction=function(k,arg){const c0=S.cap;_oa.apply(this,arguments);if(isOpp()&&S.cap<c0){oppInit();const O=S.opp;
+ if(k==='obstr')O.blame=clamp(O.blame+8,0,100);else if(k==='attack')O.blame=clamp(O.blame+2,0,100);else if(['bill','oppbill','demand'].includes(k))O.blame=clamp(O.blame-4,0,100)}};
+const _eq=endQuarter;
+endQuarter=function(){if(S&&S.opp&&isOpp()){S.opp.blame=clamp(S.opp.blame+(30-S.opp.blame)*.15+(S.obstr===S.t?4:0),0,100)}return _eq.apply(this,arguments)};
+const _cs=careerScore;careerScore=function(){return _cs.apply(this,arguments)+((S&&S.stats&&S.stats.opp)||0)*150};
+
+/* ---------- sfida a due ---------- */
+const HK=['act','funds','visits','wlog','pick','cm','big','shield','style'];
+const cl=x=>x===undefined?undefined:JSON.parse(JSON.stringify(x));
+function hotSave(i){const c=S.camp,r={};HK.forEach(k=>r[k]=cl(c[k]));r.unity=S.unity;r.progDraft=cl(S.progDraft||[]);S.hot.res[i]=r}
+function hotLoad(i){const c=S.camp,r=S.hot.res[i];HK.forEach(k=>{if(r[k]===undefined)delete c[k];else c[k]=cl(r[k])});S.unity=r.unity;S.progDraft=cl(r.progDraft||[]);S.me=S.hot.p[i];S.hot.cur=i;if(S.ui)S.ui.opick=null}
+function hotName(i){return S.P[S.hot.p[i]].leader+' ('+S.P[S.hot.p[i]].name+')'}
+function hotGo(){
+ const ps=C[HOTF.cid].parties.filter(p=>!p.np&&!p.fixed);if(!HOTF.a||!HOTF.b||HOTF.a===HOTF.b||!ps.find(p=>p.id===HOTF.a)||!ps.find(p=>p.id===HOTF.b))return;
+ startWith(HOTF.cid,HOTF.a,'camp',null);if(!S.camp)return;
+ const sh=computeShares().nat;const c=S.camp;c.debate=999;
+ S.hot={p:[HOTF.a,HOTF.b],cur:0,res:[null,null],done:0};
+ hotSave(0);
+ const r1=cl(S.hot.res[0]);r1.funds=Math.round(4+(sh[HOTF.b]||0)*40);r1.act=3;r1.wlog=[];r1.visits=undefined;r1.cm=undefined;r1.pick=null;r1.unity=65;r1.progDraft=[];
+ S.hot.res[1]=r1;
+ openModal({kind:'hotpass',to:0,first:1});
+}
+function hotFin(i){const H=S.hot,c=S.camp,r=H.res[i];const sh=(c.polls&&c.polls[H.p[i]])||.1;const cm=r.cm;
+ const inc=Math.round((.5+sh*14)*(cm&&cm.staff&&cm.staff.fin?1.3:1)*10)/10;let exp=0;
+ if(cm&&cm.staff)Object.keys(cm.staff).forEach(k=>{const s=CM_STAFF.find(x=>x[0]===k);if(s)exp+=s[4]});
+ r.funds=Math.max(0,Math.round(((r.funds||0)+inc-exp)*10)/10);
+ if(cm){Object.keys(cm.med||{}).forEach(k=>cm.med[k]*=.7);cm.en=Math.min(10,(cm.en||0)+3);const P=S.P[H.p[i]];Object.entries(cm.org||{}).forEach(([rg,o])=>{if(o>0)P.camp[rg]=(P.camp[rg]||0)+.004*o*(.5+(r.unity||60)/100)})}
+ if(cm&&cm.staff&&cm.staff.capo)r.act=(r.act||0)+1;
+}
+function hotEnd(){
+ const H=S.hot;if(!H||H.done)return;const c=S.camp;
+ if(H.cur===0){hotSave(0);hotLoad(1);openModal({kind:'hotpass',to:1});return}
+ hotSave(1);
+ const r0=H.res[0];if(r0.wlog&&r0.wlog.length)logm('Settimana '+c.week+' ('+S.P[H.p[0]].leader+'): '+r0.wlog.join(' '));
+ hotFin(0);
+ endWeek();
+ if(S.screen==='campaign'&&S.hot&&!S.hot.done){
+  hotSave(1);const r1=S.hot.res[1];
+  S.hot.res[0].act=3+((S.hot.res[0].cm&&S.hot.res[0].cm.staff&&S.hot.res[0].cm.staff.capo)?1:0);S.hot.res[0].wlog=[];S.hot.res[0].pick=null;
+  hotLoad(0);openModal({kind:'hotpass',to:0});
+ }
+}
+function hotPassHtml(m){
+ const n=hotName(m.to);
+ return `<div class="kick">Sfida a due${m.first?'':' · settimana '+S.camp.week+' di '+S.camp.N}</div><h2>Passa il telefono a ${esc(S.P[S.hot.p[m.to]].leader)}</h2><p class="lead" style="margin:10px 0 16px">${esc(n)}: tocca a te. Prima di continuare, chi ha appena giocato deve distogliere lo sguardo.</p><button class="btn pri" data-a="hotok" style="width:100%">Sono ${esc(S.P[S.hot.p[m.to]].leader)}: continua</button>`;
+}
+function hotResHtml(m){
+ const row=(R,i)=>`<tr><td>${sym(R.p)} <b>${esc(S.P[R.p].leader)}</b><br><span class="note">${esc(S.P[R.p].name)}</span></td><td class="r">${pct(R.vote)}</td><td class="r">${R.seats}</td></tr>`;
+ return `<div class="kick">Sfida a due</div><h2>Vince ${esc(S.P[m.w].leader)}</h2><p class="lead" style="margin:8px 0 12px">${esc(S.P[m.w].name)} chiude davanti: ${m.w===m.A.p?m.A.seats:m.B.seats} seggi su ${m.T}.</p><table class="tbl"><thead><tr><th>Giocatore</th><th class="r">Voti</th><th class="r">Seggi</th></tr></thead><tbody>${row(m.A,0)}${row(m.B,1)}</tbody></table><p class="note" style="margin-top:10px">Da qui la partita prosegue normalmente con il primo giocatore.</p><button class="btn pri" data-a="mclose" style="width:100%;margin-top:10px">Continua</button>`;
+}
+const _rc=renderCampaign;
+renderCampaign=function(){let h=_rc.apply(this,arguments);
+ if(typeof h!=='string'||!S.hot||S.hot.done||S.screen!=='campaign')return h;
+ const H=S.hot,c=S.camp;const nxt=H.cur===0?'Fine turno: passa a '+S.P[H.p[1]].leader:(c.week===c.N?'Vai al voto':'Chiudi la settimana');
+ h=h.replace(/data-a="endweek">[^<]*</,'data-a="hotend">'+esc(nxt)+'<');
+ return `<div class="card" style="margin-bottom:12px;border-color:var(--accent)"><div class="lbl">Sfida a due · giocatore ${H.cur+1}</div><b>Turno di ${esc(hotName(H.cur))}</b></div>`+h};
+
+/* ---------- modali e azioni ---------- */
+const _rm=renderModal;
+renderModal=function(){
+ if(S&&S.modal){const m=S.modal;
+  if(m.kind==='daily')return wrapModal(dailyHtml(m));
+  if(m.kind==='hotpass'&&S.hot)return wrapModal(hotPassHtml(m),'background:var(--bg)');
+  if(m.kind==='hotres'&&S.hot)return wrapModal(hotResHtml(m));
+ }
+ return _rm.apply(this,arguments);
+};
+const _act=act;
+act=function(a,v){
+ if(a==='mdopen'){MD.open=MD.open===v?null:v;render();return}
+ if(a==='dailygo'){const cfg=dailyCfg(dayKey());startWith(cfg.cid,cfg.pid,'camp',cfg.seed);S.daily={key:cfg.key,cid:cfg.cid,pid:cfg.pid,seed:cfg.seed};render();window.scrollTo({top:0});return}
+ if(a==='dailyshare'){const m=S.modal;if(m&&m.kind==='daily'){copyText(dailyShareText(m));m.copied=1}render();return}
+ if(a==='hotgo'){hotGo();render();window.scrollTo({top:0});return}
+ if(a==='hotend'){hotEnd();render();window.scrollTo({top:0});return}
+ if(a==='hotok'){popModal();render();window.scrollTo({top:0});return}
+ if(a==='opp2'){oppAct2(v);render();return}
+ return _act.apply(this,arguments);
+};
+window.MODES71={dailyCfg,dailyKey:dayKey,HOTF};
+})();
+
+/* more72 — statistiche finali, condivisione e replay, editor dei partiti completo */
+(function(){
+const wrapModal=h=>`<div class="modal" role="dialog" aria-modal="true"><div class="box">${h}</div></div>`;
+const sgn=v=>{const r=Math.round(v*10)/10;return (r>0?'+':'')+fmt1(r===0?0:r)};
+const arr=(d,th)=>d>th?'▲':d<-th?'▼':'•';
+const cls=(d,th)=>d>th?'ok':d<-th?'ko':'muted';
+
+/* ---------- istantanea di partenza ---------- */
+const _ng=newGame;
+newGame=function(){
+ const r=_ng.apply(this,arguments);
+ try{if(S&&S.sat&&!S.preview){S.sat0={...S.sat};S.econ0={g:E().g,u:E().u,i:E().i,def:E().def,debt:E().debt};S.share0={...computeShares().nat};S.seats0={...S.seats};S.t00=S.t}
+  applyCustom2()}catch(e){console.log('ng72',e&&e.message)}
+ return r;
+};
+
+/* ================= 10. STATISTICHE DELLA PARTITA ================= */
+function momentRows(){
+ const H=S.hist||[];if(H.length<3)return [];
+ const d=[];for(let i=1;i<H.length;i++)d.push({i,t:H[i].t,v:(H[i].sh[S.me]||0)-(H[i-1].sh[S.me]||0)});
+ const up=[...d].sort((a,b)=>b.v-a.v).slice(0,3).filter(x=>x.v>.002);const dn=[...d].sort((a,b)=>a.v-b.v).slice(0,3).filter(x=>x.v<-.002);
+ const why=t=>{const c=(S.chron||[]).filter(x=>x.t===t||x.t===t-1).slice(-2).map(x=>x.s);return c.length?c.join(' · '):''};
+ return [...up.map(x=>({...x,s:why(x.t)})),...dn.map(x=>({...x,s:why(x.t)}))];
+}
+function statsCard(){
+ const H=S.hist||[];if(H.length<2)return '';
+ const last=H[H.length-1].sh;const top=Object.keys(last).filter(p=>S.P[p]&&!S.P[p].np&&!S.P[p].fixed).sort((a,b)=>last[b]-last[a]).slice(0,4);if(!top.includes(S.me))top.push(S.me);
+ const labels=H.map(x=>seasonLabel(x.t));
+ let h='<div class="card stack" style="max-width:640px;margin-top:12px"><div class="lbl">Bilancio della partita</div><h3>I sondaggi, trimestre per trimestre</h3>'+
+  lineChart(top.map(p=>({n:S.P[p].name,c:col(p),v:H.map(x=>(x.sh[p]||0)*100)})),labels,{min:0,fmt:v=>Math.round(v)+'%'});
+ const mr=momentRows();
+ if(mr.length)h+='<div class="lbl" style="margin-top:6px">Momenti decisivi</div><div class="stack" style="gap:6px">'+mr.map(x=>`<div class="row sp wrapr" style="gap:8px;font-size:14px"><span style="flex:1;min-width:160px"><b>${esc(seasonLabel(x.t))}</b>${x.s?'<br><span class="note">'+esc(x.s)+'</span>':''}</span><span class="mono ${x.v>0?'ok':'ko'}">${x.v>0?'▲':'▼'} ${sgn(x.v*100)} punti</span></div>`).join('')+'</div>';
+ if(S.share0&&S.sat0){
+  const now=computeShares().nat;const rows=[];
+  rows.push(['Voti del tuo partito',pct(S.share0[S.me]||0),pct(now[S.me]||0),(now[S.me]||0)-(S.share0[S.me]||0),.003,0,100]);
+  if(S.seats0)rows.push(['Seggi',S.seats0[S.me]||0,S.seats[S.me]||0,(S.seats[S.me]||0)-(S.seats0[S.me]||0),3,0,1]);
+  if(S.econ0){[['Disoccupazione','u'],['Inflazione','i'],['Deficit','def']].forEach(([n,k])=>{if(S.econ0[k]!=null&&E()[k]!=null)rows.push([n,fmt1(S.econ0[k])+'%',fmt1(E()[k])+'%',E()[k]-S.econ0[k],.1,1,1])})}
+  const gd=GROUPS.map(g=>({n:g.name,a:S.sat0[g.id],b:S.sat[g.id],d:S.sat[g.id]-S.sat0[g.id]})).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,3);
+  h+='<div class="lbl" style="margin-top:6px">Dalla partenza a oggi</div><table class="tbl"><thead><tr><th></th><th class="r">Inizio</th><th class="r">Ora</th><th class="r">Δ</th></tr></thead><tbody>'+rows.map(([n,a,b,d,th,inv,pctDelta])=>{const good=inv?-d:d;const dd=pctDelta===100?sgn(d*100)+' pt':sgn(d);return `<tr><td>${n}</td><td class="r">${a}</td><td class="r">${b}</td><td class="r ${cls(good,th)}">${arr(good,th)} ${dd}</td></tr>`}).join('')+'</tbody></table>';
+  h+='<div class="lbl" style="margin-top:6px">I gruppi che sono cambiati di più</div>'+gd.map(g=>`<div class="row sp" style="font-size:14px"><span>${esc(g.n)}</span><span class="mono ${cls(g.d,.5)}">${Math.round(g.a)} → ${Math.round(g.b)}</span></div>`).join('');
+ }
+ h+=`<div class="row wrapr" style="gap:8px;margin-top:10px"><button class="btn" data-a="shopen">Condividi la partita</button><button class="btn" data-a="rpopen">Rivedi la partita</button></div></div>`;
+ return h;
+}
+const _ro=renderOver;
+renderOver=function(){const h=_ro.apply(this,arguments);try{return h+statsCard()}catch(e){return h}};
+const _st=stTab;
+stTab=function(){const h=_st.apply(this,arguments);try{return h+(typeof h==='string'?'<div class="grid" style="margin-top:12px">'+statsCard()+'</div>':'')}catch(e){return h}};
+
+/* ================= 11. CONDIVISIONE E REPLAY ================= */
+function roleText(){
+ if(!S.gov)return 'in attesa di un governo';
+ if(S.gov.pm===S.me)return CO().pmTitle.toLowerCase()+' in carica';
+ if(S.gov.cab.includes(S.me))return 'al governo';if(S.gov.sup.includes(S.me))return 'sostiene il governo';return 'all’opposizione';
+}
+function shareText(){
+ const sh=computeShares().nat;const H=S.hist||[];
+ return 'Palazzo e Piazza · '+CO().name+'\n'+me().leader+' · '+me().name+' ('+roleText()+')\n'+seasonLabel(S.t)+' · sondaggi '+pct(sh[S.me]||0)+' · '+(S.seats[S.me]||0)+' seggi\nPunti storici '+fmt0(careerScore())+(H.length?' · '+H.length+' trimestri registrati':'')+'\nPartiti e leader di fantasia.';
+}
+function roundRect(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function shareCanvas(){
+ const W=1080,Hh=1350;const cv=document.createElement('canvas');cv.width=W;cv.height=Hh;const x=cv.getContext('2d');
+ const dark=themeNow()==='dark';const bg=dark?'#0c131a':'#eaeef2',surf=dark?'#141e28':'#ffffff',ink=dark?'#e4eaf0':'#121c26',mut=dark?'#94a3b1':'#5a6876';
+ x.fillStyle=bg;x.fillRect(0,0,W,Hh);
+ const pc=col(S.me)||'#0d6b66';x.fillStyle=pc;x.fillRect(0,0,W,22);
+ const FD='"Big Shoulders Display","Arial Narrow",Impact,sans-serif',FB='"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif',FM='"IBM Plex Mono",ui-monospace,Menlo,monospace';
+ x.fillStyle=mut;x.font='500 28px '+FM;x.fillText('SIMULATORE POLITICO',64,92);
+ x.fillStyle=ink;x.font='800 120px '+FD;x.fillText('PALAZZO',64,212);x.fillText('E PIAZZA',64,322);
+ roundRect(x,64,372,W-128,330,24);x.fillStyle=surf;x.fill();
+ x.fillStyle=mut;x.font='500 28px '+FM;x.fillText(CO().name.toUpperCase()+' · '+seasonLabel(S.t).toUpperCase(),104,444);
+ x.fillStyle=pc;x.fillRect(104,468,28,28);x.fillStyle=ink;x.font='800 64px '+FD;x.fillText(me().name,148,498);
+ x.fillStyle=ink;x.font='400 34px '+FB;x.fillText(me().leader+' · '+roleText(),104,552);
+ const sh=computeShares().nat;
+ const stat=(lab,val,xx)=>{x.fillStyle=mut;x.font='500 24px '+FM;x.fillText(lab,xx,606);x.fillStyle=ink;x.font='800 80px '+FD;x.fillText(val,xx,680)};
+ stat('SONDAGGI',pct(sh[S.me]||0),104);stat('SEGGI',String(S.seats[S.me]||0),400);stat('PUNTI STORICI',fmt0(careerScore()),660);
+ // grafico
+ const H=(S.hist||[]).map(h=>(h.sh[S.me]||0)*100);
+ roundRect(x,64,742,W-128,430,24);x.fillStyle=surf;x.fill();
+ x.fillStyle=mut;x.font='500 24px '+FM;x.fillText('I TUOI SONDAGGI NEL TEMPO',104,796);
+ if(H.length>=2){const gx=104,gy=830,gw=W-208,gh=300;const mx=Math.max(...H)*1.15||1;
+  x.strokeStyle=dark?'#283645':'#d3dbe3';x.lineWidth=2;for(let i=0;i<=3;i++){const yy=gy+gh-gh*i/3;x.beginPath();x.moveTo(gx,yy);x.lineTo(gx+gw,yy);x.stroke();x.fillStyle=mut;x.font='400 20px '+FM;x.fillText(Math.round(mx*i/3)+'%',gx,yy-6)}
+  x.strokeStyle=pc;x.lineWidth=7;x.lineJoin='round';x.beginPath();H.forEach((v,i)=>{const px=gx+gw*i/(H.length-1),py=gy+gh-gh*v/mx;if(i)x.lineTo(px,py);else x.moveTo(px,py)});x.stroke();
+  const lx=gx+gw,ly=gy+gh-gh*H[H.length-1]/mx;x.fillStyle=pc;x.beginPath();x.arc(lx,ly,12,0,7);x.fill();
+  x.fillStyle=mut;x.font='400 22px '+FM;x.fillText(seasonLabel((S.hist[0]||{}).t),gx,gy+gh+34);const lt=seasonLabel(S.hist[S.hist.length-1].t);x.textAlign='right';x.fillText(lt,gx+gw,gy+gh+34);x.textAlign='left'}
+ else{x.fillStyle=mut;x.font='400 30px '+FB;x.fillText('Il grafico comparirà dopo qualche trimestre.',104,900)}
+ // chiusura
+ x.fillStyle=ink;x.font='600 34px '+FB;x.fillText('Ce la fai a fare meglio?',64,1274);
+ x.fillStyle=mut;x.font='400 24px '+FB;x.fillText('Partiti e leader sono di fantasia.',64,1316);
+ return cv;
+}
+function shareModalHtml(m){
+ return `<div class="kick">Condividi</div><h2>La tua partita</h2><p class="note" style="margin:6px 0 10px">Su iPhone tieni premuta l’immagine per salvarla, oppure usa i pulsanti qui sotto.</p>${m.img?`<img src="${m.img}" alt="Riepilogo della partita" style="width:100%;border-radius:8px;border:1px solid var(--line)">`:'<p class="note">Immagine non disponibile in questo browser.</p>'}<div class="row wrapr" style="gap:8px;margin-top:10px"><button class="btn pri" data-a="shsend">Condividi</button><button class="btn" data-a="shcopy">Copia il testo</button><button class="btn" data-a="shdl">Scarica l’immagine</button></div><p class="note" id="shmsg" style="margin-top:8px">${esc(m.msg||'')}</p><pre class="mono" style="white-space:pre-wrap;font-size:12.5px;margin-top:8px;background:var(--raised);padding:8px;border-radius:5px">${esc(shareText())}</pre><button class="btn" data-a="mclose" style="width:100%;margin-top:10px">Chiudi</button>`;
+}
+function dataToBlob(u){const p=u.split(',');const b=atob(p[1]);const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:'image/png'})}
+function saySh(t){const m=S&&S.modal;if(m&&m.kind==='share')m.msg=t;const e=document.getElementById('shmsg');if(e)e.textContent=t}
+async function shSend(){
+ const m=S.modal;if(!m||!m.img)return;
+ try{const f=new File([dataToBlob(m.img)],'palazzo-e-piazza.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Palazzo e Piazza',text:shareText()});saySh('Condiviso.');return}
+  if(navigator.share){await navigator.share({title:'Palazzo e Piazza',text:shareText()});saySh('Condiviso.');return}
+ }catch(e){if(e&&e.name==='AbortError')return}
+ saySh('La condivisione diretta non è disponibile qui: usa “Copia il testo” o “Scarica l’immagine”.');
+}
+function shCopy(){let ok=false;const t=shareText();try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);ok=true}}catch(e){}
+ if(!ok){try{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}}
+ saySh(ok?'Testo copiato.':'Copia non riuscita: selezionalo a mano.')}
+function dl(name,url){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function shDl(){const m=S.modal;if(!m||!m.img)return;try{dl('palazzo-e-piazza.png',m.img);saySh('Immagine scaricata.')}catch(e){saySh('Download non riuscito: tieni premuta l’immagine per salvarla.')}}
+function shOpen(){let img=null;try{img=shareCanvas().toDataURL('image/png')}catch(e){console.log('share',e&&e.message)}openModal({kind:'share',img})}
+/* replay */
+function rpFrame(m){
+ const H=S.hist||[];const f=H[Math.min(m.i,H.length-1)];if(!f)return '<p class="note">Nessun dato da rivedere.</p>';
+ const ids=Object.keys(f.sh).filter(p=>S.P[p]&&!S.P[p].np&&!S.P[p].fixed).sort((a,b)=>f.sh[b]-f.sh[a]).slice(0,7);if(!ids.includes(S.me))ids.push(S.me);
+ const mx=Math.max(...ids.map(p=>f.sh[p]||0),.01);
+ const ev=(S.chron||[]).filter(x=>x.t===f.t).slice(-4).map(x=>x.s);
+ return `<h3 style="margin:6px 0">${esc(seasonLabel(f.t))}</h3><div class="stack" style="gap:6px">${ids.map(p=>`<div class="row" style="gap:8px"><span style="width:62px;font-size:13px;${p===S.me?'font-weight:600':''}">${esc(lab(p))}</span><div class="meter" style="flex:1;height:14px"><i style="width:${Math.max(1,(f.sh[p]||0)/mx*100)}%;background:${col(p)}"></i></div><span class="mono" style="width:48px;text-align:right;font-size:13px">${pct(f.sh[p]||0)}</span></div>`).join('')}</div>${f.ap!=null?`<p class="note" style="margin-top:8px">Gradimento del governo: ${f.ap}</p>`:''}${ev.length?'<div class="lbl" style="margin-top:8px">Cosa succedeva</div><div class="log" style="max-height:none">'+ev.map(s=>`<div>${esc(s)}</div>`).join('')+'</div>':''}`;
+}
+let RPT=null;
+function rpHtml(m){
+ const n=(S.hist||[]).length;
+ return `<div class="kick">Replay</div><h2>Rivedi la partita</h2><div id="rp-body">${rpFrame(m)}</div><input type="range" min="0" max="${Math.max(0,n-1)}" value="${m.i}" data-rp="1" style="width:100%;margin-top:10px;accent-color:var(--accent)" aria-label="Trimestre"><div class="row wrapr" style="gap:8px;margin-top:8px"><button class="btn pri" data-a="rpplay">${m.play?'Pausa':'Avvia'}</button><button class="btn" data-a="rpjson">Scarica i dati</button><button class="btn" data-a="mclose">Chiudi</button></div>`;
+}
+function rpUpdate(){const m=S.modal;if(!m||m.kind!=='replay')return;const b=document.getElementById('rp-body');if(b)b.innerHTML=rpFrame(m);const s=document.querySelector('input[data-rp]');if(s&&+s.value!==m.i)s.value=m.i}
+function rpStop(){if(RPT){clearInterval(RPT);RPT=null}}
+function rpPlay(){const m=S.modal;if(!m||m.kind!=='replay')return;const n=(S.hist||[]).length;
+ if(m.play){m.play=0;rpStop();render();return}
+ if(m.i>=n-1)m.i=0;m.play=1;rpStop();RPT=setInterval(()=>{const q=S&&S.modal;if(!q||q.kind!=='replay'){rpStop();return}if(q.i>=n-1){q.play=0;rpStop();render();return}q.i++;rpUpdate()},900);render()}
+function rpJson(){try{const o={partito:me().name,leader:me().leader,paese:CO().name,storico:(S.hist||[]).map(h=>({t:seasonLabel(h.t),sondaggi:h.sh,gradimento:h.ap})),cronologia:(S.chron||[]).map(c=>({t:seasonLabel(c.t),testo:c.s}))};
+ const u=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));dl('palazzo-replay.json',u)}catch(e){}}
+if(typeof document!=='undefined')document.addEventListener('input',e=>{if(e.target&&e.target.dataset&&e.target.dataset.rp){const m=S.modal;if(m&&m.kind==='replay'){m.i=+e.target.value;m.play=0;rpStop();const b=document.getElementById('rp-body');if(b)b.innerHTML=rpFrame(m)}}});
+
+/* ================= 12. EDITOR DEI PARTITI COMPLETO ================= */
+const _util=util;
+util=function(p,g,r){const v=_util(p,g,r);return p.aff?v+(p.aff[g.id]||0):v};
+function applyCustom2(){
+ if(!S||!S.P)return;const c=loadCustom();let ch_=false;
+ Object.keys(c).forEach(id=>{const P=S.P[id];if(!P||typeof c[id]!=='object'||Array.isArray(c[id]))return;
+  if(Array.isArray(c[id].pos)&&c[id].pos.length===3){P.pos=c[id].pos.map(x=>clamp(Math.round(x),-10,10));P.fam=famFromPos(P.pos);ch_=true}
+  if(c[id].aff){P.aff={...c[id].aff};ch_=true}
+  if(typeof c[id].tgt==='number'&&!P.fixed){P.tgt=c[id].tgt;ch_=true}});
+ (c.newp||[]).forEach(o=>{const P=S.P[o.id];if(P&&c[o.id]&&Array.isArray(c[o.id].pos))P.pos=c[o.id].pos.map(x=>clamp(Math.round(x),-10,10))});
+ if(ch_&&(S.preview||!S.hist||S.hist.length===0)){try{calibrate()}catch(e){}}
+}
+const AFFN=GROUPS.map(g=>g.id);
+function cxHtml(m){
+ const ids=S.plist.filter(p=>!S.P[p].fixed&&!S.P[p].np);if(!m.p||!S.P[m.p])m.p=ids.includes(S.me)?S.me:ids[0];const P=S.P[m.p];const c=(loadCustom()[m.p])||{};
+ const pos=P.pos;const aff=P.aff||{};
+ const sl=(key,i,lab,sub,min,max,step,val,fmt)=>`<div class="sl"><label for="cx-${key}">${lab} <span class="note">${sub}</span></label><span class="d">${fmt(val)}</span><input id="cx-${key}" type="range" min="${min}" max="${max}" step="${step}" value="${val}" data-cx="${key}"></div>`;
+ let h=`<div class="kick">Personalizza</div><h2>Programma e base elettorale</h2><p class="note" style="margin:6px 0 10px">Sposta le posizioni del partito sui tre assi e scegli quali gruppi sociali lo votano di più. ${S.preview?'La quota di partenza si può cambiare adesso.':'In partita le modifiche valgono da subito; la quota di partenza si cambia dalla schermata iniziale.'}</p><select data-cx="party" style="width:100%;min-height:42px;border:1px solid var(--line);border-radius:5px;padding:6px 8px;background:var(--raised);color:var(--ink);font:inherit;margin-bottom:10px">${ids.map(p=>`<option value="${esc(p)}" ${p===m.p?'selected':''}>${esc(S.P[p].name)} · ${esc(S.P[p].leader)}</option>`).join('')}</select><div class="row" style="gap:8px;margin-bottom:8px">${sym(m.p,true)}<div><b>${esc(P.name)}</b><br><span class="note">${esc(P.fam||'')}</span></div></div>`;
+ h+='<div class="lbl">Programma</div><div class="stack" style="gap:6px">'+[0,1,2].map(i=>sl('pos'+i,i,AXES[i],`${AXLAB[i][0]} ↔ ${AXLAB[i][1]}`,-10,10,1,pos[i],v=>(v>0?'+':'')+v)).join('')+'</div>';
+ h+='<div class="lbl" style="margin-top:12px">Base elettorale (gruppi che lo votano di più)</div><div class="stack" style="gap:6px">'+GROUPS.map(g=>sl('aff:'+g.id,0,esc(g.name),'',-1.5,1.5,.1,+(aff[g.id]||0).toFixed(1),v=>(v>0?'+':'')+(+v).toFixed(1))).join('')+'</div>';
+ if(S.preview||!S.hist.length)h+='<div class="lbl" style="margin-top:12px">Quota di partenza</div><div class="stack" style="gap:6px">'+sl('tgt',0,'Sondaggi iniziali','%',.5,45,.5,+(P.tgt||5).toFixed(1),v=>(+v).toFixed(1)+'%')+'</div>';
+ const lg=m.lg||{shape:'circle',txt:(P.ab||lab(m.p)||P.name).slice(0,3).toUpperCase()};m.lg=lg;
+ h+=`<div class="lbl" style="margin-top:12px">Genera un simbolo</div><div class="row wrapr" style="gap:8px"><select data-cx="lgshape" style="min-height:40px;border:1px solid var(--line);border-radius:5px;padding:4px 8px;background:var(--raised);color:var(--ink);font:inherit">${[['circle','Cerchio'],['square','Quadrato'],['shield','Scudo'],['star','Stella']].map(([k,n])=>`<option value="${k}" ${lg.shape===k?'selected':''}>${n}</option>`).join('')}</select><input type="text" data-cx="lgtxt" value="${esc(lg.txt)}" maxlength="3" style="width:90px;min-height:40px;border:1px solid var(--line);border-radius:5px;padding:4px 8px;background:var(--raised);color:var(--ink);font:inherit" aria-label="Lettere"><button class="btn sm" data-a="cxlogo">Crea simbolo</button></div>`;
+ h+=`<div class="row wrapr" style="gap:8px;margin-top:14px"><button class="btn sm" data-a="cxreset">Ripristina programma e base</button></div><button class="btn pri" data-a="cxback" style="width:100%;margin-top:12px">Fatto</button>`;
+ return h;
+}
+function cxSet(key,val){
+ const m=S.modal;if(!m||m.kind!=='cusx')return;const id=m.p;const P=S.P[id];if(!P)return;
+ const c=loadCustom();c[id]=c[id]||{};
+ if(key==='party'){m.p=val;return}
+ if(key.startsWith('pos')){const i=+key.slice(3);const pos=[...(c[id].pos||P.pos)];pos[i]=clamp(Math.round(+val),-10,10);c[id].pos=pos;P.pos=pos.slice();P.fam=famFromPos(P.pos)}
+ else if(key.startsWith('aff:')){const g=key.slice(4);const aff={...(c[id].aff||P.aff||{})};aff[g]=+(+val).toFixed(1);if(!aff[g])delete aff[g];c[id].aff=aff;P.aff={...aff}}
+ else if(key==='tgt'){c[id].tgt=+val;P.tgt=+val}
+ else if(key==='lgshape'){m.lg.shape=val;return}
+ else if(key==='lgtxt'){m.lg.txt=String(val).toUpperCase().slice(0,3);return}
+ saveCustom(c);
+ if(key==='tgt'||(S.preview&&(key.startsWith('pos')||key.startsWith('aff:')))){try{calibrate()}catch(e){}}
+}
+function drawLogo(shape,txt,color){
+ const N=128,cv=document.createElement('canvas');cv.width=cv.height=N;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,N,N);x.fillStyle=color||'#0d6b66';
+ if(shape==='circle'){x.beginPath();x.arc(64,64,54,0,7);x.fill()}
+ else if(shape==='square'){roundRect(x,14,14,100,100,14);x.fill()}
+ else if(shape==='shield'){x.beginPath();x.moveTo(20,16);x.lineTo(108,16);x.lineTo(108,66);x.quadraticCurveTo(108,102,64,118);x.quadraticCurveTo(20,102,20,66);x.closePath();x.fill()}
+ else{x.beginPath();for(let i=0;i<10;i++){const r=i%2?26:58,a=-Math.PI/2+i*Math.PI/5;x.lineTo(64+Math.cos(a)*r,66+Math.sin(a)*r)}x.closePath();x.fill()}
+ x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font='800 '+(txt.length>2?34:42)+'px "Big Shoulders Display","Arial Narrow",Impact,sans-serif';x.fillText(txt,64,shape==='star'?70:66);
+ return cv.toDataURL('image/jpeg',.92);
+}
+if(typeof document!=='undefined')document.addEventListener('change',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.cx;if(!k||!S)return;cxSet(k,e.target.value);render()});
+const _npf=newPartyForm;
+newPartyForm=function(){const h=_npf.apply(this,arguments);return `<button class="btn" data-a="cxopen" style="width:100%;margin-bottom:10px"><b>Programma e base elettorale</b><span>Posizioni sugli assi, gruppi che lo votano, quota iniziale e simbolo generato</span></button>`+h};
+
+/* ---------- modali e azioni ---------- */
+const _rm=renderModal;
+renderModal=function(){
+ if(S&&S.modal){const m=S.modal;
+  if(m.kind==='share')return wrapModal(shareModalHtml(m));
+  if(m.kind==='replay')return wrapModal(rpHtml(m));
+  if(m.kind==='cusx')return wrapModal(cxHtml(m));
+ }
+ return _rm.apply(this,arguments);
+};
+const _act=act;
+act=function(a,v){
+ if(a==='shopen'){shOpen();render();return}
+ if(a==='shsend'){shSend();return}
+ if(a==='shcopy'){shCopy();return}
+ if(a==='shdl'){shDl();return}
+ if(a==='rpopen'){S.modal={kind:'replay',i:0,play:0};render();return}
+ if(a==='rpplay'){rpPlay();return}
+ if(a==='rpjson'){rpJson();return}
+ if(a==='cxopen'){const back=S.preview?'cusprev':'cusopen';S.ui.cxback=back;S.modal={kind:'cusx',p:null};render();return}
+ if(a==='cxback'){if(S.preview){S.modal={kind:'custom'};render();return}S.modal=null;act('cusopen');return}
+ if(a==='cxreset'){const m=S.modal;if(m&&m.kind==='cusx'){const c=loadCustom();if(c[m.p]){delete c[m.p].pos;delete c[m.p].aff;delete c[m.p].tgt;saveCustom(c)}const o=(CO().parties||[]).find(x=>x.id===m.p)||((c.newp||[]).find(x=>x.id===m.p));if(o){if(o.pos)S.P[m.p].pos=[...o.pos];S.P[m.p].fam=famFromPos(S.P[m.p].pos);if(o.tgt!=null)S.P[m.p].tgt=o.tgt}delete S.P[m.p].aff;if(S.preview){try{calibrate()}catch(e){}}}render();return}
+ if(a==='cxlogo'){const m=S.modal;if(m&&m.kind==='cusx'&&m.lg){try{const u=drawLogo(m.lg.shape,m.lg.txt||'?',S.P[m.p].color);setCustom(m.p,'logo',u);setCustom(m.p,'logoW',1)}catch(e){}}render();return}
+ return _act.apply(this,arguments);
+};
+window.UTIL72={statsCard,shareCanvas,shareText,rpFrame,applyCustom2,drawLogo};
+})();
 
 /* ===== Statistiche (v49) ===== */
 const FID_BASE=45;
