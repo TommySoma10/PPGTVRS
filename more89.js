@@ -23,7 +23,7 @@ util=function(p,g,r){return _ut(p,g,r)+govRole(p.id)*(S.sat[g.id]-50)*CONS.role}
 /* chi governa raccoglie consenso dai gruppi che le sue leggi aiutano (e lo perde da chi colpiscono) */
 const _ap=afterPass;
 afterPass=function(l){const r=_ap.apply(this,arguments);
- try{if(S.gov&&(S.gov.pm===S.me||S.gov.cab.includes(S.me))&&l&&l.g){Object.entries(l.g).forEach(([g,v])=>{if(S.P[S.me])_gm(S.me,g,CONS.law*(v>0?1:.6)*Math.max(-6,Math.min(6,v)))})}}catch(e){}
+ try{if(S.gov&&(S.gov.pm===S.me||S.gov.cab.includes(S.me))&&l&&l.g){Object.entries(l.g).forEach(([g,v])=>{if(S.P[S.me])_gm(S.me,g,CONS.law*(v>0?1:1.8)*Math.max(-8,Math.min(6,v)))})}}catch(e){}
  return r};
 const _act=act;
 act=function(a,v){

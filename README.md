@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 96** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 97** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -150,6 +150,9 @@ I partiti creati comparivano nelle liste (sondaggi, ecc.) come «U1». Ora hanno
 
 ## v91 — programma: leggi selezionabili
 Bug storico di `pkey()`: per le leggi senza cursore (id `law:ponte`) scambiava l'ultima parte per un valore, quindi la spunta non compariva e ogni tocco aggiungeva un doppione che non si poteva togliere. Corretto in `more85.js`. Verificato con Playwright su tutte le 39 righe del programma (spunta e toglie, contatore coerente) e con una partita di 9 settimane dopo aver presentato il programma.
+
+## v97
+- Le leggi che danneggiano un gruppo costano al governo più consenso di quanto ne portino quelle che lo aiutano (peso 1,8×). Simulazione (Italia, 10 trimestri): governo che approva leggi dannose −10 punti, governo fermo −6,8, governo attivo −1,3.
 
 ## v96
 - Leader: profili (età all'elezione, stile, tratti, valori, regione, biografia) per i partiti dei 35 scenari che prima li avevano casuali. Fonte: `ldscen_src.txt` (anni di nascita e profili scritti a mano, da memoria), generato con `mkld.py`. Restano casuali solo i «Indipendenti» di Irlanda.
