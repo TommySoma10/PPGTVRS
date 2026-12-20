@@ -1,0 +1,267 @@
+## UK1997
+CON|54|dial|med,fedele,debole|eco,eur,ist|SE|Premier conservatore uscente, mediatore logorato dalle divisioni sull’Europa.
+LAB|44|dial|orat,tv,camal|eco,soc,eur|NO|Rinnovatore del Labour, avvocato e comunicatore: ha spostato il partito al centro.
+LIB|56|dial|orat,med,fedele|dir,eur,ist|SW|Ex ufficiale dei Royal Marines, guida i liberaldemocratici con piglio da comandante.
+REN|64|aggr|pop,tv,duro|sov,eco,lib|LO|Miliardario anglo-francese, ha fondato un partito monotematico contro l’integrazione europea.
+GRN|37|dial|fedele,med,debole|amb,dir,eur|SE|Direzione collegiale: nessun volto dominante, cresciuta nelle amministrazioni locali.
+SIP|43|aggr|orat,tv,terr|ist,soc,sov|SC|Economista di Linlithgow, fa dell’indipendenza scozzese una causa popolare.
+CYM|54|dial|med,terr,fedele|ist,soc,lib|WA|Ex dirigente industriale, guida gallese di Plaid Cymru: pacato e radicato nel territorio.
+## UK2010
+CON|44|dial|tv,orat,camal|eco,fam,eur|SE|Ex consulente di comunicazione, ha modernizzato l’immagine dei conservatori.
+LAB|59|dial|tecn,duro,fedele|eco,soc,lav|SC|Ex cancelliere dello Scacchiere, grande competenza economica ma poca empatia in tv.
+LIB|43|dial|orat,tv,med|dir,eur,lib|MI|Ex eurodeputato, liberale e brillante in tv: promette una politica nuova.
+REN|80|dial|duro,fedele,debole|sov,eco,lib|SE|Pari conservatore passato all’Ukip, euroscettico di vecchia scuola con poca presa mediatica.
+GRN|50|dial|orat,social,fedele|amb,dir,soc|SE|Prima deputata verde britannica, eletta a Brighton: sobria, instancabile sui temi del clima.
+SIP|56|aggr|orat,tv,terr|ist,soc,sov|SC|Economista di Linlithgow, fa dell’indipendenza scozzese una causa popolare.
+CYM|61|dial|med,fedele,terr|ist,soc,lib|WA|Avvocato gallese, guida di Plaid Cymru al governo regionale di coalizione.
+## DE1998
+CU|68|dial|duro,navig,fedele|eur,fam,eco|BW|Cancelliere dell’unificazione, in carica da sedici anni: potente ma ormai stanco.
+SDA|54|pop|tv,pop,navig|eco,lav,soc|NO|Avvocato di origini modeste, stile da «Cancelliere dei compagni» e riformista pragmatico.
+LFP|55|dial|med,tecn,fedele|eco,lib,eur|MI|Liberale pacato dell’Assia, guida i liberali senza particolari lampi di carisma.
+GRU|50|aggr|orat,tv,navig|amb,eur,dir|MI|Ex militante radicale diventato il politico più amato dai Verdi: oratore brillante.
+LINKE|57|dial|med,fedele,camal|soc,lav,ist|OS|Professore di comunicazione, tiene insieme gli eredi della Germania Est.
+## DE2021
+SDA|63|dial|tecn,fedele,navig|eco,lav,soc|NO|Ministro delle Finanze dall’aspetto freddo: affidabile, metodico, impassibile.
+CU|60|dial|med,gaff,fedele|eco,eur,fam|NW|Governatore renano cattolico, conciliante ma incline agli scivoloni in pubblico.
+GRU|41|dial|orat,social,gaff|amb,eur,dir|NO|Giovane co-leader dei Verdi, ex campionessa di trampolino: determinata ma inciampa sui dettagli.
+LFP|42|aggr|tv,orat,duro|eco,lib,eur|NW|Giovane liberale dal ritmo da brand manager: ironia e disciplina di partito.
+HP|42|aggr|duro,orat,tecn|sov,eco,sic|BW|Ex consulente finanziaria, volto dell’AfD: tono duro, linguaggio da economista.
+LINKE|40|dial|orat,fedele,social|soc,lav,amb|MI|Giovane avvocata dell’Assia, guida una sinistra divisa tra correnti.
+## ES2011
+UP|56|dial|tecn,fedele,navig|eco,eur,fam|GA|Ex registratore di proprietà galiziano, flemmatico, resiste a ogni crisi senza rispondere.
+PSE|60|dial|tecn,navig,duro|soc,eco,lav|MD|Chimico e vecchio tattico socialista: l’uomo dei dossier e delle trattative.
+PC|59|dial|pop,fedele,duro|soc,lav,dir|CM|Ex operaio e sindaco della Mancia, volto sobrio della sinistra comunista.
+UD|59|aggr|orat,tv,duro|ist,lib,eur|PV|Ex socialista basca, fondatrice di UPyD: battagliera sulle riforme istituzionali.
+UC|55|dial|tecn,navig,camal|ist,eco,sov|CT|Economista catalano, guida il nazionalismo moderato: pragmatico, poi sempre più indipendentista.
+EC|44|dial|med,fedele,terr|ist,soc,lib|CT|Giurista catalano, parlamentare di Esquerra: tono pacato e linguaggio istituzionale.
+PNE|50|dial|med,navig,fedele|ist,eco,soc|PV|Presidente basco del PNV: mediatore, gestore prudente dell’autonomia.
+AE|48|dial|fedele,terr,duro|ist,soc,sov|PV|Dirigente basco della sinistra indipendentista, volto istituzionale della coalizione.
+## PT2015
+AS|51|dial|tecn,duro,fedele|eco,eur,lib|LIS|Economista liberale, guida la destra lusitana con rigore da austerità.
+PP|54|dial|navig,med,tv|soc,eco,eur|LIS|Ex sindaco di Lisbona, maestro delle intese: costruisce maggioranze improbabili.
+BR|42|dial|orat,social,fedele|soc,lav,dir|POR|Ex attrice teatrale, guida il Bloco con ironia e toni diretti.
+CD|68|aggr|duro,fedele,pop|lav,soc,sov|SET|Ex operaio metalmeccanico, voce storica dei comunisti: linea dura e coerente.
+PN|40|dial|social,fedele,debole|amb,dir,soc|LIS|Volto sobrio dei diritti degli animali, primo deputato di un movimento ecologista.
+## NL2017
+LVP|50|dial|navig,med,tv|eco,eur,lib|ZH|Ex manager liberale, premier tuttofare: sorriso, bicicletta e cinismo da negoziatore.
+PVN|54|aggr|tv,duro,pop|sov,sic,lib|LIM|Capelli biondi, comunicatore feroce, solo in Parlamento: fa tutto da solo.
+CDV|51|dial|fedele,med,debole|fam,eco,eur|FRI|Giurista frisone cristianodemocratico, serio e poco carismatico.
+DP|52|dial|orat,tv,med|dir,lib,eur|UT|Ex sindaco, brillante dibattitore liberale: la voce progressista dell’aula.
+GLA|31|dial|orat,social,tv|amb,dir,soc|NB|Giovane leader verde, carisma da tribuno e linguaggio social.
+PVA|43|dial|tecn,fedele,navig|soc,lav,eco|NH|Ex vicepremier laburista di Amsterdam, giurista metodico.
+SVP|55|dial|pop,fedele,med|soc,lav,dir|LIM|Ex insegnante socialista, manager del partito con modi da maestro di scuola.
+CP|47|dial|fedele,med,orat|fam,soc,dir|FLE|Politico cristiano, pacato, impegnato sui temi sociali e sulla famiglia.
+PDN|45|dial|orat,fedele,social|amb,dir,soc|NH|Giurista, voce degli animalisti: determinata, bassa visibilità ma molta presenza in aula.
+SV|43|aggr|pop,social,duro|dir,soc,sov|NH|Ex socialdemocratico di famiglia turca, guida un partito delle comunità immigrate.
+FN|34|aggr|orat,tv,social|sov,fam,ist|NH|Giovane giurista e filosofo, estetica da dandy conservatore, abile nei social.
+## PL2015
+KOE|58|dial|med,fedele,debole|eco,eur,fam|MZ|Medico e premier dopo Tusk, moderata, apprezzata per la calma ma priva di slancio.
+PIO|66|aggr|duro,fedele,stra|sov,fam,sic|MZ|Giurista varsaviano, regista dietro le quinte della destra nazional-conservatrice.
+KUK|52|aggr|pop,orat,tv|ist,sov,lib|MZ|Ex cantante rock, tribuno anti-sistema: chiede collegi uninominali e meno partiti.
+NOW|43|dial|tecn,tv,orat|eco,lib,eur|MZ|Economista liberale, immagine da manager moderno e linguaggio di mercato.
+NLD|40|dial|orat,social,fedele|dir,soc,lav|MZ|Attivista per i diritti delle donne, leader di una sinistra riunita in fretta.
+SL|55|dial|med,fedele,terr|eco,inf,fam|MZ|Economista agrario, tiene insieme il partito contadino e le amministrazioni locali.
+KW|73|aggr|pop,gaff,duro|lib,eco,sov|MZ|Eccentrico libertario monarchico, famoso per le dichiarazioni sopra le righe.
+PJ|51|aggr|tv,gaff,pop|dir,lib,ist|LU|Imprenditore ex liquorista, provocatorio e anticlericale: la rivelazione di un’elezione.
+## AT2017
+CU|31|dial|orat,tv,social|eco,sic,fam|WI|Il più giovane cancelliere d’Europa: comunicazione perfetta, disciplina di partito.
+SDA|51|dial|tecn,navig,tv|soc,eco,lav|WI|Ex manager ferroviario, cancelliere socialdemocratico dal tono sobrio.
+HP|48|aggr|pop,social,duro|sov,sic,fam|WI|Ex odontotecnico viennese, volto della destra identitaria: popolare nelle periferie.
+LFP|44|dial|orat,social,tv|eco,lib,eur|TV|Ex consulente d’impresa, fondatore di Neos: liberale dall’aria creativa.
+GRU|60|dial|orat,fedele,social|amb,dir,eur|WI|Vicepresidente del Parlamento europeo, candidata verde dal profilo internazionale.
+PIL|63|aggr|duro,scand,tv|leg,amb,soc|WI|Storico verde fuoriuscito: inquisitore degli scandali, solista della politica.
+TS|48|dial|fedele,tecn,debole|eco,lib,sov|ST|Ex dirigente di partito e imprenditore, subentrato al fondatore di un partito personale.
+## SE2018
+S|61|dial|med,fedele,navig|lav,soc,eco|ST|Ex saldatore e sindacalista, premier socialdemocratico che costruisce maggioranze.
+M|55|dial|med,tecn,fedele|eco,sic,eur|ST|Leader moderato di Strängnäs, tono pacato; ha aperto ai sovranisti.
+SD|39|aggr|duro,social,fedele|sov,sic,fam|SK|Giovane leader dei Democratici di Svezia: ha trasformato un partito di nicchia in forza nazionale.
+C|35|dial|orat,tv,fedele|eco,lib,eur|SK|Giovane liberale del Centerpartiet, brillante e determinata, spesso ago della bilancia.
+V|54|dial|orat,tv,fedele|soc,lav,amb|OS|Ex eurodeputato e dirigente ex-comunista, sinistra moderata in tono pacato.
+KD|31|dial|orat,tv,social|fam,eco,sic|UP|Giovane leader democristiana, comunicatrice efficace e proiettata al governo.
+L|56|dial|fedele,tecn,debole|eco,lib,eur|ST|Ex insegnante e ufficiale, leader liberale sull’istruzione: linea rigorosa.
+MP|55|dial|fedele,med,tecn|amb,soc,eur|ST|Ex giornalista, ministra dell’Ambiente: i Verdi in coalizione con i socialdemocratici.
+## BE2010
+NVA|40|dial|orat,tv,tecn|ist,eco,sov|FL|Storico e sindaco di Anversa, comunicatore brillante e fautore del confederalismo.
+VB|53|aggr|duro,fedele,debole|sov,sic,ist|FL|Dirigente del Vlaams Belang, subentrato a un leader storico: cordone sanitario permanente.
+CDV|35|dial|med,fedele,tecn|fam,eco,soc|FL|Giovane democristiano fiammingo, sociologo, profilo prudente.
+VLD|35|dial|tecn,social,fedele|eco,lib,eur|FL|Imprenditore liberale, già ministro: moderno, attento ai conti.
+VRU|34|dial|orat,fedele,social|soc,lav,dir|FL|Politologa socialista fiamminga, guida il partito con spirito battagliero.
+GRN|36|dial|fedele,social,debole|amb,dir,soc|FL|Ex militante di Greenpeace, volto dei verdi fiamminghi.
+PS|59|dial|med,navig,tv|soc,lav,eur|WA|Chimico figlio di immigrati italiani, leader socialista valloni e tessitore di accordi.
+MR|52|dial|tecn,navig,fedele|eco,eur,lib|WA|Ministro delle Finanze liberale francofono, grande esperienza di governo.
+EN|49|dial|med,orat,fedele|soc,fam,eur|BR|Giurista centrista, aperta al sociale, brava a costruire intese tra valloni e bruxellois.
+ECO|47|dial|fedele,med,social|amb,soc,eur|WA|Co-leader ecologista vallone, agronomo, comunicatore semplice.
+## IE2011
+FG|60|dial|med,fedele,navig|eco,eur,fam|CN|Ex insegnante del Mayo, leader di Fine Gael: paziente, abile nell’attesa.
+LAB|56|dial|orat,navig,fedele|soc,lav,eur|DU|Ex sindacalista, tribuno laburista: popolare in aula, meno nelle coalizioni.
+FF|51|dial|tecn,navig,med|eco,fam,eur|MU|Ex ministro di Cork, riforma Fianna Fáil dopo il crollo del 2011.
+SF|63|aggr|duro,stra,fedele|ist,soc,sov|LE|Storico presidente del Sinn Féin, ex figura dell’IRA: tattica e determinazione.
+GRN|52|dial|med,tecn,fedele|amb,eco,dir|DU|Ex lord mayor di Dublino, guida i Verdi al governo in tempi di crisi.
+PBP|62|aggr|orat,duro,pop|soc,lav,dir|DU|Ex insegnante socialista, tribuno della sinistra radicale dalle posizioni nette.
+## CA2015
+LIB|44|dial|tv,social,orat|dir,amb,eco|QC|Figlio di un ex premier, ex insegnante: comunica con naturalezza, sorriso e social.
+CON|56|dial|duro,tecn,fedele|eco,sic,lib|AB|Economista dell’Alberta, conservatore metodico e disciplinato fino alla rigidità.
+NDP|61|aggr|orat,tv,duro|soc,amb,eco|QC|Avvocato quebecchese, dibattitore affilato alla guida del Nuovo partito democratico.
+BQ|68|dial|orat,terr,fedele|ist,sov,soc|QC|Storico leader indipendentista del Quebec: sindacalista, voce chiara e tono battagliero.
+GRN|61|dial|orat,fedele,tecn|amb,dir,soc|BC|Ambientalista e avvocata, prima deputata verde canadese, tenace nei dibattiti.
+## JP2009
+LDP|69|aggr|gaff,tv,fedele|sov,eco,fam|KY|Ex premier di una dinastia politica: carisma e frequenti gaffe.
+CDP|62|dial|med,camal,debole|soc,eco,ist|HT|Ingegnere e nipote di un premier, idealista che promette una nuova era.
+KMT|64|dial|med,fedele,navig|soc,fam,eur|KN|Presidente di un partito buddista centrista, pacato negoziatore di coalizioni.
+JCP|55|dial|fedele,duro,tecn|soc,lav,dir|TK|Segretario del Partito comunista giapponese: serio, polemico, ordinato.
+REW|54|dial|orat,fedele,social|dir,soc,amb|KY|Avvocata pacifista, volto del piccolo partito socialdemocratico.
+MIN|57|aggr|tv,pop,camal|eco,lib,ist|KT|Ex ministro, fondatore di un partito liberale: critica dei vecchi partiti.
+## IT2008
+FP|72|pop|tv,orat,scand|eco,lib,fam|LOM|Imprenditore televisivo milanese, ha fatto politica come si fa un’azienda: spettacolo, promesse e processi.
+LEGA|67|aggr|pop,orat,gaff|ist,sov,aut|LOM|Fondatore della Lega, comizi in canottiera e linguaggio da bar: colpito da un ictus ma ancora carismatico.
+PL|49|aggr|pop,duro,tv|sic,sov,leg|LAZ|Ex presidente del Lazio, uomo forte della destra romana, tono da talk show.
+NM|53|dial|med,navig,fedele|fam,eco,ist|EMR|Ex presidente della Camera, democristiano di scuola, pacifico mediatore.
+PDP|53|dial|orat,tv,med|soc,dir,eur|LAZ|Ex sindaco di Roma, cinefilo e comunicatore: porta il Pd verso un partito a vocazione maggioritaria.
+IDV|58|aggr|pop,tv,duro|leg,sic,ist|MOL|Ex magistrato di Mani Pulite, linguaggio schietto, partito personale.
+AVS|68|dial|orat,tv,duro|lav,soc,dir|LOM|Ex sindacalista, tribuno della sinistra radicale: oratore raffinato, spesso in rotta con gli alleati.
+AUT|45|dial|med,terr,fedele|ist,fam,eco|TAA|Dirigente della Volkspartei sudtirolese: difende l’autonomia, discreto negoziatore.
+## IT2022
+PL|45|aggr|orat,tv,duro|sov,fam,sic|LAZ|Cresciuta nella militanza giovanile romana, comunicatrice nata: ha portato un partito di nicchia al governo.
+LEGA|49|aggr|pop,social,gaff|sic,aut,sov|LOM|Ex consigliere comunale milanese, vive in diretta sui social: uscite estemporanee, ruspa e felpe.
+FP|69|dial|med,navig,fedele|eco,eur,fam|LAZ|Ex giornalista, ex presidente del Parlamento europeo: moderato di lungo corso, tiene unito il centrodestra liberale.
+NM|63|dial|med,navig,camal|fam,eco,inf|LOM|Ex ministro milanese, centrista cattolico: piccolo partito sempre vicino al governo.
+PDP|56|dial|med,tecn,fedele|eur,soc,eco|TOS|Ex premier, professore, europeista: tono pacato, poca cattiveria in tv.
+MC|58|dial|tv,navig,camal|soc,leg,lav|PUG|Ex premier professore, avvocato del popolo: abile a cambiare maggioranze.
+AVS|50|dial|orat,fedele,duro|soc,lav,amb|PUG|Segretario di Sinistra Italiana, deputato pugliese, polemista assiduo.
+CR|49|aggr|tv,tecn,duro|eco,eur,ist|LAZ|Ex ministro dello Sviluppo, fondatore di Azione: dibattitore pungente e litigioso.
+PE|74|dial|duro,fedele,tecn|dir,eur,lib|PIE|Radicale di lungo corso, ex commissaria europea: battagliera sui diritti e le riforme.
+AUT|39|dial|med,fedele,terr|ist,fam,eco|TAA|Giovane segretario della Volkspartei, assessore: moderato e negoziatore.
+## SE2022
+S|55|dial|tecn,fedele,navig|soc,eco,lav|ST|Economista e prima premier donna della Svezia, tono pragmatico e freddo.
+SD|43|aggr|duro,social,fedele|sov,sic,fam|SK|Giovane leader dei Democratici di Svezia: ha trasformato un partito di nicchia in forza nazionale.
+M|59|dial|med,tecn,fedele|eco,sic,eur|ST|Leader moderato di Strängnäs, tono pacato; ha aperto ai sovranisti.
+V|37|dial|orat,social,fedele|soc,lav,dir|ST|Giovane leader della sinistra di origine iraniana, fedele alla linea di partito.
+C|39|dial|orat,tv,fedele|eco,lib,eur|SK|Giovane liberale del Centerpartiet, brillante e determinata, spesso ago della bilancia.
+KD|35|dial|orat,tv,social|fam,eco,sic|UP|Giovane leader democristiana, comunicatrice efficace e proiettata al governo.
+MP|39|dial|orat,fedele,social|amb,dir,soc|ST|Co-portavoce verde, parla di clima e di diritti civili con linguaggio lineare.
+L|59|dial|fedele,med,debole|eco,lib,eur|SK|Dirigente liberale scandinavo, riservato: guida un partito sotto soglia.
+## AT2019
+CU|33|dial|orat,tv,social|eco,sic,fam|WI|Il più giovane cancelliere d’Europa: comunicazione perfetta, disciplina di partito.
+SDA|48|dial|tecn,fedele,debole|soc,lav,eur|WI|Medico e ex ministra della Salute, leader socialdemocratica dall’aria tecnica.
+HP|48|dial|med,orat,fedele|sov,sic,fam|NO|Ingegnere aeronautico, volto più moderato dell’FPÖ: sorriso e toni controllati.
+GRU|57|dial|med,fedele,tecn|amb,dir,eco|ST|Economista verde dal tono pacato e dalle camicie spiegazzate: rassicura.
+LFP|41|dial|orat,social,fedele|lib,eur,eco|WI|Avvocata viennese e leader liberale: precisa, diretta nei dibattiti.
+## GR2012
+ND|61|aggr|duro,fedele,navig|eco,eur,sov|PEL|Ex ministro, guida la destra tra memorandum e rigore: determinato, poco empatico.
+SY|38|aggr|orat,tv,social|soc,lav,sov|ATT|Ingegnere ateniese, tribuno della sinistra anti-austerità: giovane, carismatico.
+PA|55|dial|tecn,navig,fedele|eco,eur,soc|THE|Giurista e ministro delle Finanze, guida il Pasok in coalizione: sapiente, impopolare.
+EL|47|aggr|pop,gaff,duro|sov,sic,fam|ATT|Ex deputato, fondatore del partito dei Greci Indipendenti: populista antimemorandum.
+KA|64|dial|med,fedele,camal|soc,dir,eur|THE|Avvocato e ex ministro, guida una sinistra moderata favorevole all’euro.
+FL|55|aggr|duro,fedele,scand|sov,sic,leg|ATT|Matematico e fondatore di Alba Dorata: leader di un partito neonazista sotto inchiesta.
+KK|67|aggr|duro,fedele,orat|soc,lav,sov|ATT|Segretaria del KKE: ortodossa e inflessibile, rifiuta ogni alleanza.
+## PT2011
+AS|47|dial|tecn,duro,fedele|eco,eur,lib|LIS|Economista liberale, guida la destra lusitana con rigore da austerità.
+PP|54|dial|tv,navig,scand|eco,inf,soc|CEN|Ingegnere e premier socialista, grande comunicatore, amato e criticato per lo stile.
+LM|49|aggr|tv,navig,orat|sov,fam,eco|LIS|Giornalista e tribuno, guida il partito conservatore con tono combattivo.
+CD|64|aggr|duro,fedele,pop|lav,soc,sov|SET|Ex operaio metalmeccanico, voce storica dei comunisti: linea dura e coerente.
+BR|55|aggr|orat,tv,duro|soc,lav,dir|LIS|Economista trotskista, vero fuoriclasse dei dibattiti televisivi.
+## NL2012
+LVP|45|dial|navig,med,tv|eco,eur,lib|ZH|Ex manager liberale, premier tuttofare: sorriso, bicicletta e cinismo da negoziatore.
+GLA|42|dial|tecn,orat,navig|soc,amb,eco|NH|Fisico ed ex attivista di Greenpeace, laburista pragmatico e battagliero.
+PVN|49|aggr|tv,duro,pop|sov,sic,lib|LIM|Capelli biondi, comunicatore feroce, solo in Parlamento: fa tutto da solo.
+SVP|50|dial|pop,fedele,med|soc,lav,dir|LIM|Ex insegnante socialista, manager del partito con modi da maestro di scuola.
+CDV|46|dial|fedele,med,debole|fam,eco,eur|FRI|Giurista frisone cristianodemocratico, serio e poco carismatico.
+DP|47|dial|orat,tv,med|dir,lib,eur|UT|Ex sindaco, brillante dibattitore liberale: la voce progressista dell’aula.
+CP|51|dial|fedele,med,debole|fam,soc,eco|OVE|Ex insegnante protestante, voce rigorosa del piccolo partito confessionale.
+## CA2019
+LIB|48|dial|tv,social,orat|dir,amb,eco|QC|Figlio di un ex premier, ex insegnante: comunica con naturalezza, sorriso e social.
+CON|40|dial|fedele,med,debole|eco,fam,sic|PR|Ex presidente della Camera, conservatore cordiale dal profilo prudente.
+BQ|54|aggr|orat,tv,terr|sov,ist,amb|QC|Ex ministro dell’Ambiente del Quebec, brillante in tv, difende gli interessi del Quebec.
+NDP|40|dial|social,orat,tv|dir,soc,lav|ON|Avvocato sikh dell’Ontario, giovane e carismatico, stile moderno.
+GRN|65|dial|orat,fedele,tecn|amb,dir,soc|BC|Ambientalista e avvocata, prima deputata verde canadese, tenace nei dibattiti.
+## JP2012
+LDP|58|dial|stra,tecn,fedele|sov,eco,sic|KY|Ex premier di una dinastia politica, nazionalista pragmatico, politica economica «Abenomics».
+CDP|55|dial|med,tecn,fedele|eco,soc,inf|CB|Ex ministro delle Finanze, premier dal tono sobrio e pragmatico.
+ISH|80|aggr|pop,gaff,orat|sov,eco,sic|TK|Ex scrittore e governatore di Tokyo, polemico nazionalista, linguaggio provocatorio.
+KMT|60|dial|med,fedele,navig|soc,fam,eco|KN|Leader di partito buddista, avvocato: tono pacato e disciplina di coalizione.
+MIN|60|aggr|tv,pop,camal|eco,lib,ist|KT|Ex ministro, fondatore di un partito liberale: critica dei vecchi partiti.
+JCP|58|dial|fedele,duro,tecn|soc,lav,dir|TK|Segretario del Partito comunista giapponese: serio, polemico, ordinato.
+## IE2020
+SF|51|dial|orat,tv,social|soc,ist,dir|DU|Dublinese, volto nuovo del Sinn Féin: più moderna e vicina agli elettori giovani.
+FF|60|dial|tecn,navig,med|eco,fam,eur|MU|Ex ministro di Cork, riforma Fianna Fáil dopo il crollo del 2011.
+FG|41|dial|tv,social,navig|eco,dir,eur|DU|Medico e premier, giovane, di origini indiane e dichiaratamente gay: efficace sui media.
+GRN|57|dial|med,fedele,tecn|amb,eco,eur|DU|Ex ministro delle Comunicazioni, guida i Verdi con stile calmo e pratico.
+LAB|64|dial|fedele,tecn,med|soc,eco,lav|LE|Ex ministro della Spesa pubblica, laburista di lungo corso del Wexford.
+SD|65|dial|fedele,orat,duro|soc,dir,lav|DU|Ex ministra e co-leader dei socialdemocratici, battagliera sulla sanità pubblica.
+PBP|65|aggr|pop,fedele,duro|soc,lav,amb|DU|Sindacalista dublinese, volto della sinistra radicale, attiva nelle piazze.
+AON|47|aggr|orat,duro,pop|fam,sov,lib|LE|Ex deputato del Sinn Féin, guida un partito nazionalista conservatore.
+## US1992
+PCN|68|dial|med,tecn,fedele|eco,eur,sic|SC|Presidente uscente, veterano della Seconda guerra mondiale e della CIA, poco a suo agio con la crisi interna.
+ADA|46|dial|orat,tv,camal|eco,soc,dir|SE|Governatore dell’Arkansas, giovane comunicatore: sorriso, empatia e talento da campagna.
+RIF|62|pop|tv,pop,gaff|eco,sov,lib|SC|Miliardario texano, parla con grafici in tv: candidato di protesta contro il deficit.
+LBR|54|dial|fedele,debole,tecn|lib,eco,dir|WE|Ex consigliere dell’Alaska, candidato libertario con poca visibilità.
+## US2000
+PCN|54|dial|tv,pop,gaff|eco,fam,sic|SC|Governatore del Texas, figlio di un presidente: «compassionate conservative» dalla battuta facile.
+ADA|52|dial|tecn,fedele,debole|amb,eco,soc|SE|Vicepresidente, esperto di clima e tecnologia: competente ma rigido in pubblico.
+GRN|66|aggr|orat,duro,scand|amb,soc,lib|NE|Avvocato consumerista, candidato verde che attacca entrambi i grandi partiti.
+LBR|67|dial|fedele,orat,debole|lib,eco,dir|SC|Scrittore libertario, usa un tono diretto contro le tasse e lo Stato.
+## US2008
+PCN|72|aggr|tv,duro,navig|sic,eco,eur|SC|Senatore e reduce del Vietnam, «maverick» che rompe i canoni ma divide la base.
+ADA|47|dial|orat,tv,social|soc,dir,amb|MW|Senatore dell’Illinois, oratore ineguagliabile: speranza e cambiamento nel messaggio.
+LBR|60|dial|duro,fedele,debole|lib,eco,sov|SE|Ex deputato repubblicano, ora libertario, critico del governo federale.
+GRN|53|aggr|duro,pop,fedele|soc,dir,amb|SE|Ex deputata della Georgia, candidata verde dal tono radicale.
+## US2016
+PCN|70|pop|tv,pop,social|sov,sic,eco|NE|Imprenditore e personaggio televisivo, comizi sopra le righe, linguaggio diretto.
+ADA|69|dial|tecn,fedele,debole|soc,eco,dir|MW|Ex segretaria di Stato e senatrice, grande competenza ma poca simpatia popolare.
+LBR|63|dial|med,fedele,gaff|lib,eco,dir|WE|Ex governatore del New Mexico, libertario pacato con qualche scivolone.
+GRN|66|dial|orat,fedele,duro|amb,soc,dir|NE|Medico del Massachusetts, candidata verde, comunicatrice tenace.
+## US2020
+PCN|74|pop|tv,pop,social|sov,sic,eco|NE|Imprenditore e personaggio televisivo, comizi sopra le righe, linguaggio diretto.
+ADA|78|dial|med,navig,gaff|soc,eco,eur|NE|Ex vicepresidente, politico di lungo corso: empatia e frequenti scivoloni.
+LBR|63|dial|fedele,tecn,debole|lib,eco,dir|SE|Docente universitaria, candidata libertaria con pochi mezzi.
+GRN|67|aggr|orat,fedele,duro|amb,soc,lav|NE|Sindacalista e ambientalista, voce dei Verdi sul Green New Deal.
+## US2024
+PCN|78|pop|tv,pop,social|sov,sic,eco|NE|Imprenditore e personaggio televisivo, comizi sopra le righe, linguaggio diretto.
+ADA|60|dial|orat,tv,navig|dir,soc,eco|CA|Ex procuratrice e senatrice, vicepresidente: abile in aula, più incerta nelle interviste.
+LBR|39|dial|fedele,social,debole|lib,dir,eco|SE|Giovane candidato libertario di Atlanta, linguaggio diretto e pochi mezzi.
+GRN|74|dial|orat,fedele,duro|amb,soc,dir|NE|Medico del Massachusetts, candidata verde, comunicatrice tenace.
+## FR2002
+RR|70|pop|tv,navig,camal|eco,eur,fam|NAQ|Presidente uscente, simpatico, poliglotta delle campagne: grande navigatore politico.
+PSD|65|dial|tecn,duro,debole|soc,lav,eur|IDF|Premier socialista, protestante austero, onesto ma freddo in campagna.
+FN|74|aggr|orat,duro,gaff|sov,sic,fam|BRE|Fondatore del Front National, oratore feroce e provocatore.
+UDF|51|dial|med,orat,fedele|eco,eur,fam|NAQ|Ex ministro dell’Istruzione, centrista contadino dei Pirenei, europeista.
+VER|54|dial|orat,tv,fedele|amb,dir,soc|NAQ|Ex giornalista, sindaco di Bègles, candidato verde brillante in tv.
+PCF|56|dial|fedele,med,debole|soc,lav,eur|IDF|Segretario del PCF, ex infermiere: sobrio e conciliante.
+EXT|28|aggr|orat,social,tv|soc,lav,dir|IDF|Postino trotskista, giovane portavoce dell’estrema sinistra: parla di salari e precarietà.
+MRC|63|dial|orat,duro,fedele|sov,soc,leg|BFC|Repubblicano di sinistra, ex ministro: sovranista e laico intransigente.
+CPN|59|aggr|pop,gaff,fedele|fam,sov,lib|HDF|Ex medico, difensore di caccia e pesca: voce dei territori rurali.
+## FR2007
+RR|52|aggr|tv,orat,duro|sic,eco,sov|IDF|Ex sindaco di Neuilly, ministro dell’Interno: attivismo e linguaggio d’assalto.
+PSD|54|dial|tv,orat,camal|soc,dir,eur|NAQ|Ex ministra, prima candidata socialista all’Eliseo: moderna ma contestata dal partito.
+MDC|56|dial|med,orat,fedele|eco,eur,fam|NAQ|Ex ministro dell’Istruzione, centrista contadino dei Pirenei, europeista.
+FN|79|aggr|orat,duro,gaff|sov,sic,fam|BRE|Fondatore del Front National, oratore feroce e provocatore.
+EXT|33|aggr|orat,social,tv|soc,lav,dir|IDF|Postino trotskista, giovane portavoce dell’estrema sinistra: parla di salari e precarietà.
+PCF|58|dial|fedele,med,debole|soc,lav,dir|IDF|Segretaria del PCF, ex ministra dello Sport: voce sobria della sinistra.
+VER|49|dial|orat,fedele,duro|amb,dir,soc|BFC|Medico anestesista, ex ministra dell’Ambiente: tenace ecologista di governo.
+MPF|58|aggr|orat,duro,fedele|sov,fam,sic|PDL|Aristocratico vandeano, sovranista cattolico: parla di identità e Europa.
+## FR2012
+RR|57|aggr|tv,orat,duro|sic,eco,sov|IDF|Ex sindaco di Neuilly, ministro dell’Interno: attivismo e linguaggio d’assalto.
+PSD|58|dial|med,navig,fedele|soc,eco,eur|NAQ|Ex primo segretario socialista, mediatore: «Monsieur Normal».
+FN|44|aggr|orat,tv,duro|sov,sic,fam|HDF|Avvocata, ha «de-demonizzato» il Front National: tono diretto, ottima in tv.
+FRB|61|aggr|orat,tv,duro|soc,lav,sov|PACA|Ex ministro socialista, tribuno della sinistra radicale: comizi memorabili e carattere difficile.
+MDC|61|dial|med,orat,fedele|eco,eur,fam|NAQ|Ex ministro dell’Istruzione, centrista contadino dei Pirenei, europeista.
+VER|69|dial|duro,fedele,tecn|amb,leg,dir|IDF|Ex magistrata anticorruzione di origine norvegese, candidata verde inflessibile.
+## FR2017
+REN|40|dial|orat,tv,tecn|eco,eur,lib|HDF|Ex banchiere e ministro dell’Economia, fondatore di un movimento «né di destra né di sinistra».
+PSD|50|dial|orat,social,fedele|soc,amb,dir|BRE|Ex ministro socialista, vincitore delle primarie: reddito universale e modernità.
+LRU|63|dial|tecn,duro,scand|eco,fam,lib|PDL|Ex premier gaullista, uomo di dossier, travolto dall’inchiesta sui collaboratori.
+RP|49|aggr|orat,tv,duro|sov,sic,fam|HDF|Avvocata, ha «de-demonizzato» il Front National: tono diretto, ottima in tv.
+FRB|66|aggr|orat,tv,duro|soc,lav,sov|PACA|Ex ministro socialista, tribuno della sinistra radicale: comizi memorabili e carattere difficile.
+VU|50|dial|orat,fedele,social|amb,eur,dir|IDF|Ex attivista di Greenpeace, eurodeputato: ecologia con toni da governo.
+MDC|66|dial|med,orat,fedele|eco,eur,fam|NAQ|Ex ministro dell’Istruzione, centrista contadino dei Pirenei, europeista.
+UD|56|aggr|orat,fedele,duro|sov,leg,sic|IDF|Sindaco dell’Essonne, sovranista gollista, voce solitaria contro l’UE.
+## FR2022
+REN|45|dial|orat,tv,tecn|eco,eur,lib|HDF|Ex banchiere e ministro dell’Economia, fondatore di un movimento «né di destra né di sinistra».
+RP|54|aggr|orat,tv,duro|sov,sic,fam|HDF|Avvocata, ha «de-demonizzato» il Front National: tono diretto, ottima in tv.
+FRB|71|aggr|orat,tv,duro|soc,lav,sov|PACA|Ex ministro socialista, tribuno della sinistra radicale: comizi memorabili e carattere difficile.
+REC|64|aggr|tv,orat,duro|sov,fam,sic|IDF|Giornalista polemista, trasforma il talk-show in programma: identitario e provocatore.
+LRU|55|dial|tecn,fedele,debole|eco,sic,fam|IDF|Presidente della regione Île-de-France, ex ministra: preparata ma poco carismatica.
+VU|55|dial|orat,fedele,social|amb,eur,dir|IDF|Ex attivista di Greenpeace, eurodeputato: ecologia con toni da governo.
+PSD|63|dial|fedele,duro,debole|soc,amb,dir|IDF|Sindaca di Parigi, nata in Andalusia: guida un PS in crisi di consensi.
+GC|53|dial|pop,orat,fedele|lav,soc,fam|HDF|Segretario del PCF, deputato del Nord: parla di carne, lavoro e fabbriche.
+UD|61|aggr|orat,fedele,duro|sov,leg,sic|IDF|Sindaco dell’Essonne, sovranista gollista, voce solitaria contro l’UE.

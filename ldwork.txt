@@ -1,0 +1,267 @@
+## UK1997
+CON|Conservative Party|John Major
+LAB|Labour Party|Tony Blair
+LIB|Liberal Democrats|Paddy Ashdown
+REN|Referendum Party|James Goldsmith
+GRN|Green Party|None
+SIP|Scottish National Party|Alex Salmond
+CYM|Plaid Cymru|Dafydd Wigley
+## UK2010
+CON|Conservative Party|David Cameron
+LAB|Labour Party|Gordon Brown
+LIB|Liberal Democrats|Nick Clegg
+REN|UKIP|Lord Pearson of Rannoch
+GRN|Green Party|Caroline Lucas
+SIP|Scottish National Party|Alex Salmond
+CYM|Plaid Cymru|Ieuan Wyn Jones
+## DE1998
+CU|CDU/CSU|Helmut Kohl
+SDA|SPD|Gerhard Schröder
+LFP|FDP|Wolfgang Gerhardt
+GRU|Bündnis 90/Die Grünen|Joschka Fischer
+LINKE|PDS|Lothar Bisky
+## DE2021
+SDA|SPD|Olaf Scholz
+CU|CDU/CSU|Armin Laschet
+GRU|Bündnis 90/Die Grünen|Annalena Baerbock
+LFP|FDP|Christian Lindner
+HP|AfD|Alice Weidel
+LINKE|Die Linke|Janine Wissler
+## ES2011
+UP|Partido Popular|Mariano Rajoy
+PSE|PSOE|Alfredo Pérez Rubalcaba
+PC|Izquierda Unida|Cayo Lara
+UD|UPyD|Rosa Díez
+UC|CiU|Artur Mas
+EC|Esquerra Republicana de Catalunya|Joan Ridao
+PNE|PNV|Iñigo Urkullu
+AE|Amaiur|Iñigo Antigüedad
+## PT2015
+AS|Portugal à Frente (PSD-CDS)|Pedro Passos Coelho
+PP|Partido Socialista|António Costa
+BR|Bloco de Esquerda|Catarina Martins
+CD|CDU|Jerónimo de Sousa
+PN|PAN|André Silva
+## NL2017
+LVP|VVD|Mark Rutte
+PVN|PVV|Geert Wilders
+CDV|CDA|Sybrand Buma
+DP|D66|Alexander Pechtold
+GLA|GroenLinks|Jesse Klaver
+PVA|PvdA|Lodewijk Asscher
+SVP|SP|Emile Roemer
+CP|ChristenUnie|Gert-Jan Segers
+PDN|Partij voor de Dieren|Marianne Thieme
+SV|DENK|Tunahan Kuzu
+FN|Forum voor Democratie|Thierry Baudet
+## PL2015
+KOE|Platforma Obywatelska|Ewa Kopacz
+PIO|Prawo i Sprawiedliwość|Jarosław Kaczyński
+KUK|Kukiz’15|Paweł Kukiz
+NOW|.Nowoczesna|Ryszard Petru
+NLD|Zjednoczona Lewica|Barbara Nowacka
+SL|PSL|Janusz Piechociński
+KW|KORWiN|Janusz Korwin-Mikke
+PJ|Twój Ruch|Janusz Palikot
+## AT2017
+CU|ÖVP|Sebastian Kurz
+SDA|SPÖ|Christian Kern
+HP|FPÖ|Heinz-Christian Strache
+LFP|NEOS|Matthias Strolz
+GRU|Die Grünen|Ulrike Lunacek
+PIL|Liste Pilz|Peter Pilz
+TS|Team Stronach|Robert Lugar
+## SE2018
+S|Socialdemokraterna|Stefan Löfven
+M|Moderaterna|Ulf Kristersson
+SD|Sverigedemokraterna|Jimmie Åkesson
+C|Centerpartiet|Annie Lööf
+V|Vänsterpartiet|Jonas Sjöstedt
+KD|Kristdemokraterna|Ebba Busch Thor
+L|Liberalerna|Jan Björklund
+MP|Miljöpartiet|Isabella Lövin
+## BE2010
+NVA|N-VA|Bart De Wever
+VB|Vlaams Belang|Bruno Valkeniers
+CDV|CD&V|Wouter Beke
+VLD|Open VLD|Alexander De Croo
+VRU|sp.a|Caroline Gennez
+GRN|Groen!|Wouter Van Besien
+PS|Parti Socialiste|Elio Di Rupo
+MR|Mouvement Réformateur|Didier Reynders
+EN|cdH|Joëlle Milquet
+ECO|Ecolo|Jean-Michel Javaux
+## IE2011
+FG|Fine Gael|Enda Kenny
+LAB|Labour Party|Eamon Gilmore
+FF|Fianna Fáil|Micheál Martin
+SF|Sinn Féin|Gerry Adams
+GRN|Green Party|John Gormley
+PBP|United Left Alliance|Joe Higgins
+## CA2015
+LIB|Liberal Party of Canada|Justin Trudeau
+CON|Conservative Party of Canada|Stephen Harper
+NDP|New Democratic Party|Tom Mulcair
+BQ|Bloc Québécois|Gilles Duceppe
+GRN|Green Party of Canada|Elizabeth May
+## JP2009
+LDP|Partito Liberal Democratico (LDP)|Tarō Asō
+CDP|Partito Democratico del Giappone|Yukio Hatoyama
+KMT|Kōmeitō|Akihiro Ota
+JCP|Partito Comunista Giapponese|Kazuo Shii
+REW|Partito Socialdemocratico|Mizuho Fukushima
+MIN|Your Party|Yoshimi Watanabe
+## IT2008
+FP|Il Popolo della Libertà|Silvio Berlusconi
+LEGA|Lega Nord|Umberto Bossi
+PL|La Destra|Francesco Storace
+NM|UDC|Pier Ferdinando Casini
+PDP|Partito Democratico|Walter Veltroni
+IDV|Italia dei Valori|Antonio Di Pietro
+AVS|La Sinistra – L’Arcobaleno|Fausto Bertinotti
+AUT|Südtiroler Volkspartei|Elmar Pichler Rolle
+## IT2022
+PL|Fratelli d’Italia|Giorgia Meloni
+LEGA|Lega|Matteo Salvini
+FP|Forza Italia|Antonio Tajani
+NM|Noi Moderati|Maurizio Lupi
+PDP|Partito Democratico|Enrico Letta
+MC|Movimento 5 Stelle|Giuseppe Conte
+AVS|Alleanza Verdi e Sinistra|Nicola Fratoianni
+CR|Azione – Italia Viva|Carlo Calenda
+PE|+Europa|Emma Bonino
+AUT|Südtiroler Volkspartei|Philipp Achammer
+## SE2022
+S|Socialdemokraterna|Magdalena Andersson
+SD|Sverigedemokraterna|Jimmie Åkesson
+M|Moderaterna|Ulf Kristersson
+V|Vänsterpartiet|Nooshi Dadgostar
+C|Centerpartiet|Annie Lööf
+KD|Kristdemokraterna|Ebba Busch
+MP|Miljöpartiet|Märta Stenevi
+L|Liberalerna|Johan Pehrson
+## AT2019
+CU|ÖVP|Sebastian Kurz
+SDA|SPÖ|Pamela Rendi-Wagner
+HP|FPÖ|Norbert Hofer
+GRU|Die Grünen|Werner Kogler
+LFP|NEOS|Beate Meinl-Reisinger
+## GR2012
+ND|Nea Dimokratia|Antonis Samaras
+SY|SYRIZA|Alexis Tsipras
+PA|PASOK|Evangelos Venizelos
+EL|Greci Indipendenti (ANEL)|Panos Kammenos
+KA|Sinistra Democratica (DIMAR)|Fotis Kouvelis
+FL|Alba Dorata|Nikolaos Michaloliakos
+KK|KKE|Aleka Papariga
+## PT2011
+AS|PSD|Pedro Passos Coelho
+PP|Partido Socialista|José Sócrates
+LM|CDS-PP|Paulo Portas
+CD|CDU|Jerónimo de Sousa
+BR|Bloco de Esquerda|Francisco Louçã
+## NL2012
+LVP|VVD|Mark Rutte
+GLA|PvdA|Diederik Samsom
+PVN|PVV|Geert Wilders
+SVP|SP|Emile Roemer
+CDV|CDA|Sybrand van Haersma Buma
+DP|D66|Alexander Pechtold
+CP|ChristenUnie|Arie Slob
+## CA2019
+LIB|Liberal Party of Canada|Justin Trudeau
+CON|Conservative Party of Canada|Andrew Scheer
+BQ|Bloc Québécois|Yves-François Blanchet
+NDP|New Democratic Party|Jagmeet Singh
+GRN|Green Party of Canada|Elizabeth May
+## JP2012
+LDP|Partito Liberal Democratico (LDP)|Shinzō Abe
+CDP|Partito Democratico del Giappone|Yoshihiko Noda
+ISH|Nippon Ishin no Kai|Shintaro Ishihara
+KMT|Kōmeitō|Natsuo Yamaguchi
+MIN|Your Party|Yoshimi Watanabe
+JCP|Partito Comunista Giapponese|Kazuo Shii
+## IE2020
+SF|Sinn Féin|Mary Lou McDonald
+FF|Fianna Fáil|Micheál Martin
+FG|Fine Gael|Leo Varadkar
+GRN|Green Party|Eamon Ryan
+LAB|Labour Party|Brendan Howlin
+SD|Social Democrats|Róisín Shortall
+PBP|People Before Profit–Solidarity|Bríd Smith
+AON|Aontú|Peadar Tóibín
+## US1992
+PCN|Republican Party|George H. W. Bush
+ADA|Democratic Party|Bill Clinton
+RIF|Indipendente (Perot)|Ross Perot
+LBR|Libertarian Party|Andre Marrou
+## US2000
+PCN|Republican Party|George W. Bush
+ADA|Democratic Party|Al Gore
+GRN|Green Party|Ralph Nader
+LBR|Libertarian Party|Harry Browne
+## US2008
+PCN|Republican Party|John McCain
+ADA|Democratic Party|Barack Obama
+LBR|Libertarian Party|Bob Barr
+GRN|Green Party|Cynthia McKinney
+## US2016
+PCN|Republican Party|Donald Trump
+ADA|Democratic Party|Hillary Clinton
+LBR|Libertarian Party|Gary Johnson
+GRN|Green Party|Jill Stein
+## US2020
+PCN|Republican Party|Donald Trump
+ADA|Democratic Party|Joe Biden
+LBR|Libertarian Party|Jo Jorgensen
+GRN|Green Party|Howie Hawkins
+## US2024
+PCN|Republican Party|Donald Trump
+ADA|Democratic Party|Kamala Harris
+LBR|Libertarian Party|Chase Oliver
+GRN|Green Party|Jill Stein
+## FR2002
+RR|RPR / UMP|Jacques Chirac
+PSD|Parti socialiste|Lionel Jospin
+FN|Front national|Jean-Marie Le Pen
+UDF|UDF|François Bayrou
+VER|Les Verts|Noël Mamère
+PCF|Parti communiste français|Robert Hue
+EXT|Ligue communiste révolutionnaire|Olivier Besancenot
+MRC|Pôle républicain|Jean-Pierre Chevènement
+CPN|Chasse, pêche, nature et traditions|Jean Saint-Josse
+## FR2007
+RR|UMP|Nicolas Sarkozy
+PSD|Parti socialiste|Ségolène Royal
+MDC|UDF / MoDem|François Bayrou
+FN|Front national|Jean-Marie Le Pen
+EXT|Ligue communiste révolutionnaire|Olivier Besancenot
+PCF|Parti communiste français|Marie-George Buffet
+VER|Les Verts|Dominique Voynet
+MPF|Mouvement pour la France|Philippe de Villiers
+## FR2012
+RR|UMP|Nicolas Sarkozy
+PSD|Parti socialiste|François Hollande
+FN|Front national|Marine Le Pen
+FRB|Front de gauche|Jean-Luc Mélenchon
+MDC|MoDem|François Bayrou
+VER|Europe Écologie Les Verts|Eva Joly
+## FR2017
+REN|La République en marche|Emmanuel Macron
+PSD|Parti socialiste|Benoît Hamon
+LRU|Les Républicains|François Fillon
+RP|Front national|Marine Le Pen
+FRB|La France insoumise|Jean-Luc Mélenchon
+VU|Europe Écologie Les Verts|Yannick Jadot
+MDC|MoDem|François Bayrou
+UD|Debout la France|Nicolas Dupont-Aignan
+## FR2022
+REN|Renaissance|Emmanuel Macron
+RP|Rassemblement national|Marine Le Pen
+FRB|La France insoumise|Jean-Luc Mélenchon
+REC|Reconquête|Éric Zemmour
+LRU|Les Républicains|Valérie Pécresse
+VU|Europe Écologie Les Verts|Yannick Jadot
+PSD|Parti socialiste|Anne Hidalgo
+GC|Parti communiste français|Fabien Roussel
+UD|Debout la France|Nicolas Dupont-Aignan
