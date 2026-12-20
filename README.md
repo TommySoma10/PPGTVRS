@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 102** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 103** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -150,6 +150,9 @@ I partiti creati comparivano nelle liste (sondaggi, ecc.) come «U1». Ora hanno
 
 ## v91 — programma: leggi selezionabili
 Bug storico di `pkey()`: per le leggi senza cursore (id `law:ponte`) scambiava l'ultima parte per un valore, quindi la spunta non compariva e ogni tocco aggiungeva un doppione che non si poteva togliere. Corretto in `more85.js`. Verificato con Playwright su tutte le 39 righe del programma (spunta e toglie, contatore coerente) e con una partita di 9 settimane dopo aver presentato il programma.
+
+## v103
+- Riforme costituzionali autoritarie (scheda Costituzione, da capo del governo): poteri speciali di emergenza, controllo dei media, della magistratura, mandato esteso, messa al bando dei partiti radicali, abolizione della seconda camera, poteri assoluti. Servono maggioranze crescenti (50-67% dei seggi). Un indice di libertà (0-100) sale: favorisce chi governa nelle urne, ma a 50 scattano sanzioni europee e a 70 il declassamento; calano spread, rapporti con USA e UE, sale la tensione sociale.
 
 ## v102
 - Piazza e potere (scheda Partito): mobilitazioni di quattro livelli (corteo pacifico, sciopero generale, blocchi e occupazioni, rivolta violenta) con una «tensione sociale» 0-100; la violenza ti costa tra i moderati e rafforza i radicali, la rivolta può far cadere il governo, la repressione ti costa credibilità. Da capo del governo, tensione oltre 55 provoca rivolte da gestire (dialogo, ordine pubblico, stato di emergenza).
