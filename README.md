@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 105** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 106** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -202,3 +202,6 @@ Bug storico di `pkey()`: per le leggi senza cursore (id `law:ponte`) scambiava l
 - Annuncio d'uscita da UE/euro: shock immediato di spread e fuga di capitali.
 - Correzioni: `S.mil` NaN con moduli che inizializzano `S.unrest` prima; debito mai negativo.
 - Prove: 18 Paesi × modalità trimestrale/settimanale × 2 partite (fino a 40 trimestri) con bot che usa tutte le nuove funzioni e controllo di invarianti, nessuna violazione; suite c64 (274), tel (63/0), tdk, tfi, tlaw, tscen79 senza errori. I pesi restano stime mie, non calibrate su dati reali.
+
+## v106 — Campagna più difficile
+Il guadagno di una campagna attiva (8 settimane, partito medio ≈13%) era +12/15 punti in facile. Ora, misurato su 24 simulazioni: facile ≈ +7/8, normale ≈ +5/6, difficile ≈ +4; per un partito piccolo (≈7%) +2 / +1,8 / +0,6. La difficoltà scala ora il peso della campagna (0,66/0,58/0,5), in facile i fondi iniziali sono −1, l'IA è un po' più attiva e il coefficiente CPB scende da 2,1 a 1,85. L'azione dall'opposizione non cambia. Stime mie, non calibrate su dati reali.

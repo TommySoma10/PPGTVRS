@@ -1,13 +1,14 @@
 /* ===== v93: il consenso dipende davvero da ciò che fai (campagna, opposizione, governo) ===== */
 (function(){
-window.CONS={camp:3.0,opp:4,tv:1.5,dec:.82,role:.02,law:.03};
+window.CONS={camp:3.0,dm:{easy:.66,norm:.58,hard:.5},opp:4,tv:1.5,dec:.82,role:.02,law:.03};
 let MUL=1;
 const mine=p=>typeof S!=='undefined'&&S&&p===S.me;
 const _camp=camp,_gm=gm;
 camp=function(p,r,v){return _camp(p,r,mine(p)?v*MUL:v)};
 gm=function(p,g,v){return _gm(p,g,mine(p)?v*MUL:v)};
 const withMul=(m,f,t,a)=>{const o=MUL;MUL=m;try{return f.apply(t,a)}finally{MUL=o}};
-const _ca=campAction;campAction=function(){return withMul(CONS.camp,_ca,this,arguments)};
+const DM=()=>CONS.dm[(S&&S.diff)||'norm']||1;
+const _ca=campAction;campAction=function(){return withMul(CONS.camp*DM(),_ca,this,arguments)};
 if(typeof takeOpp==='function'){const _to=takeOpp;takeOpp=function(){return withMul(CONS.camp,_to,this,arguments)}}
 const _oa=oppAction;oppAction=function(){return withMul(CONS.opp,_oa,this,arguments)};
 /* il decadimento del consenso costruito dal giocatore è più lento: il lavoro di mesi non svanisce in un trimestre */
@@ -32,3 +33,8 @@ act=function(a,v){
   if(a!=='endq'&&a!=='endw'&&S.screen!=='campaign'&&a!=='law'&&a!=='itervote')return withMul(CONS.opp,_act,this,arguments)}
  return _act.apply(this,arguments)};
 })();
+
+/* v106: la difficoltà facile non regala più la campagna */
+(function(){const _C=CPB;CPB=function(){return ({easy:1.85,norm:1.7,hard:1.35})[(S&&S.diff)||'norm']};
+const _D=DIFF;DIFF=function(){const d=_D(),e=(S&&S.diff)==='easy';return e?{ai:d.ai*1.12,mk:d.mk*1.15,ins:d.ins*1.15}:d};
+const _ng=newGame;newGame=function(){const r=_ng.apply(this,arguments);try{if(S&&S.camp&&S.diff==='easy'&&S.camp.funds>0)S.camp.funds=Math.max(1,S.camp.funds-1)}catch(e){}return r}})();
