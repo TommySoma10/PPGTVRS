@@ -72,3 +72,10 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 ## v77 — nomi reali solo in locale; sweep nomi
 - Sostituiti 12 nomi di persone reali rimasti negli scenari (more65/more68) con varianti di fantasia; nel file finale non compaiono più (grep verificato).
 - Opzione «Nomi reali (solo su questo dispositivo)» nella schermata iniziale: una tabella «nome nel gioco = nome reale» salvata solo in `localStorage` e applicata al testo mostrato. Nessun nome reale è incluso nel repository. Verificata in Chromium con Playwright (sostituzione del titolo, 0 errori JS) e smoke test di una campagna: «⌂ Menu» presente, nessun NaN/undefined.
+
+## v78 — Fase 4: salvataggi e accessibilità
+- Tre slot di salvataggio, esportazione/importazione della partita in un file `.json` (con controllo di validità), avviso a schermo se il browser non riesce a scrivere il salvataggio.
+- Dimensione del testo regolabile (80–150%), memorizzata sul dispositivo.
+- Accessibilità: il focus passa al modale quando si apre, il titolo viene annunciato agli screen reader (regione `aria-live`).
+- Prestazioni misurate: stato di gioco ≈ 100–150 KB a 80 trimestri, ≈ 1 ms per serializzarlo; il salvataggio a ogni render non è un collo di bottiglia, quindi non è stato modificato.
+- Verificato in Chromium (Playwright): slot, export, import valido e non valido, «Continua», caricamento da slot, testo ingrandito, avviso con `localStorage` forzato in errore. Non verificato: screen reader reali, Safari/iOS.
