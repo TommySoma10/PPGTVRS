@@ -11137,7 +11137,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='97';
+window.GAME_VERSION='98';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -11710,6 +11710,21 @@ const _pe=pipeEnter;
 pipeEnter=function(){const r=_pe.apply(this,arguments);if(wmode())fixTexts(norm(S.t,nowT()));return r};
 /* decreti: creati dentro act() (non passano da pipeEnter) */
 
+/* eventi, sondaggio flash e scadenze della settimana */
+const _evr=evRoll;evRoll=function(){return (wmode()&&WKRUN)?false:_evr.apply(this,arguments)};
+function weeklyNews(){
+ try{
+  const sh=pollNow();const me=S.me;const prev=S.wkSh&&S.wkSh[me]!=null?S.wkSh[me]:null;S.wkSh=sh;
+  if(prev!=null&&Math.abs(sh[me]-prev)>=.003)logm('Sondaggio della settimana: '+S.P[me].name+' '+fmt1(sh[me]*100)+'% ('+(sh[me]>prev?'+':'−')+fmt1(Math.abs(sh[me]-prev)*100)+').');
+  const pm=S.gov&&S.gov.pm===S.me;
+  if(S.modal)return;
+  if(RNG()<.12*Math.min(OPT('evFreq'),1.4)){
+   if(pm){const pool=GEV.filter(e=>!e.cond||e.cond());const ev=pickEv(pool,8);if(ev)openEvent(ev,'g')}
+   else if(S.gov){const ev=pickEv(OEV,6);if(ev)openEvent(ev,'o')}}
+  const wl=S.wk;
+  if(S.t%4===3&&S.budgetT!==S.t&&pm&&[4,8,11].includes(wl)){const left=13-wl;logm('Legge di bilancio: mancano '+left+' settimane al 31 dicembre'+(left<=2?'. Se non è approvata scatta l’esercizio provvisorio.':'.'))}
+  (S.refs||[]).filter(r=>r.t===S.t+1&&wl===9).forEach(()=>logm('Il referendum è fra quattro settimane.'));
+ }catch(e){}}
 /* 2) turno settimanale */
 function closeWeek(){
  S.wk=(S.wk||0)+1;
@@ -11719,6 +11734,7 @@ function closeWeek(){
   S.wkLog=[];
   pipeStep();
   if(S.wk%2===0)S.cap=Math.min(7,S.cap+1);
+  weeklyNews();
   if(S.gov&&S.gov.pm===S.me&&S.wk===6)logm('Metà trimestre: '+seasonLabel(S.t)+', settimana 7. Il calendario dell’aula resta di un provvedimento a settimana.');
  }finally{WKRUN=false}
  render()}
@@ -11736,7 +11752,7 @@ if(typeof document!=='undefined'&&document.addEventListener){/* nessun listener:
 /* 3) interfaccia: dock e date */
 function dockFix(h){if(!wmode()||typeof h!=='string')return h;
  const k=(S.wk||0)+1;const left=S.elecT!=null?Math.max(0,Math.round((S.elecT-S.t)*13-(S.wk||0))):null;
- h=h.replace(/<span class="note">[^<]*?(\d+) (punti di capitale|azioni)<\/span><button class="btn pri" data-a="endq">Chiudi il trimestre<\/button>/,(m,n,u)=>`<span class="note">Settimana ${k} di 13 · ${seasonLabel(S.t)} · ${n} ${u}${left!=null?' · al voto tra '+wlabel(left):''}</span><button class="btn pri" data-a="endq">${k>=13?'Chiudi la settimana · fine trimestre':'Chiudi la settimana'}</button>`);
+ h=h.replace(/<span class="note">[^<]*?(\d+) (punti di capitale|azioni)<\/span><button class="btn pri" data-a="endq">Chiudi il trimestre<\/button>/,(m,n,u)=>`<span class="note">Settimana ${k} di 13 · ${seasonLabel(S.t)} · ${n} ${u}${left!=null?' · al voto tra '+wlabel(left):''}${(S.t%4===3&&S.budgetT!==S.t&&S.gov&&S.gov.pm===S.me)?' · bilancio entro '+wlabel(13-(S.wk||0)):''}</span><button class="btn pri" data-a="endq">${k>=13?'Chiudi la settimana · fine trimestre':'Chiudi la settimana'}</button>`);
  return h}
 const _rg=renderGov;renderGov=function(){return dockFix(_rg.apply(this,arguments))};
 const _ra=renderAI;renderAI=function(){return dockFix(_ra.apply(this,arguments))};
