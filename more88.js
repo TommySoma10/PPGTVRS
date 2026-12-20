@@ -85,7 +85,7 @@ function closeWeek(){
   S.wkLog=[];
   pipeStep();
   if(S.wk%2===0)S.cap=Math.min(7,S.cap+1);
-  weeklyNews();
+  weeklyNews();try{if(window.INTL_TICK&&S.gov)INTL_TICK()}catch(e){}
   if(S.gov&&S.gov.pm===S.me&&S.wk===6)logm('Metà trimestre: '+seasonLabel(S.t)+', settimana 7. Il calendario dell’aula resta di un provvedimento a settimana.');
  }finally{WKRUN=false}
  render()}

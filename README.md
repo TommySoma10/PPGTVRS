@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 100** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 101** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -150,6 +150,10 @@ I partiti creati comparivano nelle liste (sondaggi, ecc.) come «U1». Ora hanno
 
 ## v91 — programma: leggi selezionabili
 Bug storico di `pkey()`: per le leggi senza cursore (id `law:ponte`) scambiava l'ultima parte per un valore, quindi la spunta non compariva e ogni tocco aggiungeva un doppione che non si poteva togliere. Corretto in `more85.js`. Verificato con Playwright su tutte le 39 righe del programma (spunta e toglie, contatore coerente) e con una partita di 9 settimane dopo aver presentato il programma.
+
+## v101
+- Organismi internazionali (scheda Esteri): UE, euro, NATO e OMC. Da capo del governo si avvia l'uscita (2 punti): UE ed euro passano da un referendum calcolato dai gruppi sociali e dal gradimento del governo, NATO e OMC si decidono in Parlamento; ogni uscita ha costi (spread, crescita, rapporti con Washington e Bruxelles, rischio di provocazioni). Si può anche chiedere l'adesione, che può essere respinta se conti o rapporti non sono a posto.
+- Direttive europee: la Commissione ne propone una ogni 3-4 mesi circa; va recepita con una legge entro 26 settimane (si apre la bozza dalla scheda) oppure si chiede una deroga; altrimenti infrazione con sanzione. Spese oltre il limite di deficit fanno scattare i rilievi di Bruxelles (penalità su spread e rapporti, non un blocco della legge).
 
 ## v100
 - Titoli di Stato: nella scheda Bilancio (da capo del governo) si emettono bond di quattro tipi (10 anni, breve termine con rinnovo dopo otto trimestri, per i cittadini, green) per 0,5-3% del PIL. Danno stimolo immediato, aumentano debito e spread; l'asta può fallire in base a rating, deficit e spread. È possibile anche riacquistare titoli.
