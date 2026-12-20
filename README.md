@@ -59,3 +59,9 @@ Prove nuove: `node tev.js index.html 6` (ripetizioni su 3 legislature) e `node t
 - **Scioglimento**: Spagna, Portogallo, Grecia e Francia hanno intervalli minimi dal voto; in Polonia servono i due terzi del Sejm; in Germania il Presidente federale rifiuta lo scioglimento se la maggioranza regge.
 
 Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tco.js index.html 12` (tipi di governo formati per Paese).
+
+## v75 — leggi per Paese, crisi lampo, rimpasti
+- 62 leggi specifiche (AT, SE, BE, IE, CA, JP 7 ciascuno; US 8; più GR, PT, PL, NL, ES, FR, UK, DE): ogni Paese ha almeno 7 leggi proprie; ognuna con dettagli «graduale» e «tavolo con le parti» (`tlaw.js`: 62 aperte, 62 votate, 0 errori).
+- Evento «Crisi lampo» (`e7lampo`): nei primi 3 trimestri di governo, se un partner è scontento, può minacciare l'uscita. Verificato: 14 aperture su 14 casi con condizioni valide (`dbg`); `partnerLeaves` registra in cronaca le uscite precoci.
+- Rimpasti decisi dall'IA dopo almeno 6 trimestri (~7%/trimestre), in cronaca e nelle notizie (`tcrisi.js`: 152 rimpasti in 4236 trimestri).
+- Non ancora fatto: percorso di carriera ampliato, test nel browser (Playwright), Excel, sweep nomi reali.
