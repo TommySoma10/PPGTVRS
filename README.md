@@ -108,3 +108,5 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Otto scenari aggiunti: Svezia 2022, Austria 2019, Grecia 2012, Portogallo 2011, Paesi Bassi 2012, Canada 2019, Giappone 2012, Irlanda 2020. `tscen79.js` confronta seggi simulati e reali; sono approssimazioni (i risultati dipendono dal motore), non repliche. Differenze più grandi: Canada 2019 (NDP 11 contro 24) e Giappone 2012 (Ishin 30 contro 54).
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
+
+**Versione corrente: 79** (mostrata nella schermata iniziale; si cambia in `more80.js`).
