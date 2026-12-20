@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 103** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 104** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -150,6 +150,9 @@ I partiti creati comparivano nelle liste (sondaggi, ecc.) come «U1». Ora hanno
 
 ## v91 — programma: leggi selezionabili
 Bug storico di `pkey()`: per le leggi senza cursore (id `law:ponte`) scambiava l'ultima parte per un valore, quindi la spunta non compariva e ogni tocco aggiungeva un doppione che non si poteva togliere. Corretto in `more85.js`. Verificato con Playwright su tutte le 39 righe del programma (spunta e toglie, contatore coerente) e con una partita di 9 settimane dopo aver presentato il programma.
+
+## v104
+- Indipendenza regionale (scheda Partito): dove i partiti regionali pesano almeno il 20% in una regione compare la scheda «Indipendenza regionale». Chi guida un partito regionale chiede il referendum (il governo può negarlo; allora c'è la proclamazione unilaterale, con rischio di arresto e fine partita). Il sostegno stimato dipende dal voto ai partiti regionali, dal malcontento rurale e dalla tensione sociale. Se vince il Sì si scelgono nome, valuta (vecchia, nuova agganciata, nuova libera) e debito (assumi la quota o ripudia) e nasce un nuovo Stato giocabile con PIL, seggi e partiti della regione, fuori da UE, euro e NATO; lo Stato è salvato nel browser. Da capo del governo si può negoziare autonomia, vietare o concedere il referendum; se la regione se ne va il Paese perde popolazione e PIL (effetto economico e politico, la regione non esce però dai calcoli elettorali).
 
 ## v103
 - Riforme costituzionali autoritarie (scheda Costituzione, da capo del governo): poteri speciali di emergenza, controllo dei media, della magistratura, mandato esteso, messa al bando dei partiti radicali, abolizione della seconda camera, poteri assoluti. Servono maggioranze crescenti (50-67% dei seggi). Un indice di libertà (0-100) sale: favorisce chi governa nelle urne, ma a 50 scattano sanzioni europee e a 70 il declassamento; calano spread, rapporti con USA e UE, sale la tensione sociale.
