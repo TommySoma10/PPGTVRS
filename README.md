@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 88** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 89** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -140,3 +140,7 @@ Righe scelte con barra laterale spessa, sfondo marcato e etichetta «✓ SCELTA�
 ## v88 — scenari sotto il Paese, correzione «Paesi Salvini»
 - `more84.js`: scelto un Paese, nel passo 1 compare il riquadro «Paese: oggi e scenari storici» con il Paese e tutti i suoi scenari (Italia: 1948, 1976, 1994, 2008, 2013, 2018, 2022). L'elenco globale resta sotto, come «Scenari storici di altri Paesi». Sette scenari antichi non avevano il campo `base`: ora è ricavato dalla sigla.
 - Nomi reali: il cognome di fantasia da solo non viene più sostituito se è preceduto da una parola maiuscola (evita «Paesi Bassi» → «Paesi Salvini»).
+
+## v89 — font del menu, partito personalizzato giocabile
+- `more85.js`: tutti i pulsanti della testata usano lo stesso carattere (la classe `.sec` dell'editoriale imponeva il serif ai pulsanti secondari).
+- «Crea il tuo partito»: l'opzione «Solo concorrente» era spuntata di default, quindi il partito creato non si poteva scegliere. Ora dalla schermata iniziale è spenta di default: il partito creato compare nel passo 2 e si gioca (provato: crea → chiudi → scegli → inizia → «playing as» il nuovo partito). In partita, dove non si può cambiare partito, resta concorrente. Le righe dei partiti creati vanno a capo invece di uscire dallo schermo.
