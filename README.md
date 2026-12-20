@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 92** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 93** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -150,6 +150,10 @@ I partiti creati comparivano nelle liste (sondaggi, ecc.) come «U1». Ora hanno
 
 ## v91 — programma: leggi selezionabili
 Bug storico di `pkey()`: per le leggi senza cursore (id `law:ponte`) scambiava l'ultima parte per un valore, quindi la spunta non compariva e ogni tocco aggiungeva un doppione che non si poteva togliere. Corretto in `more85.js`. Verificato con Playwright su tutte le 39 righe del programma (spunta e toglie, contatore coerente) e con una partita di 9 settimane dopo aver presentato il programma.
+
+## v93
+- Negli altri Paesi non si parla più di «Mezzogiorno» o «Sud» nelle leggi: il testo usa le aree in ritardo del Paese (es. i Länder orientali in Germania). L'Italia resta invariata.
+- Disegni di legge a sviluppo: ogni legge si apre in un fascicolo a 5 fasi (Idea, Misure, Clausole, Impatto, Presenta), con previsione di voto e conti prima di presentarla.
 
 ## v92 — campagna con effetto reale, dibattito e duello TV interattivi
 - **Verifica** (simulazione, 24 campagne con lo stesso seme): prima, non fare nulla in campagna costava −0,06 punti di quota nazionale rispetto a una campagna attiva (comizi + spot): una formalità. Ora i punti accumulati in campagna (comizi, spot, attacchi, dibattiti…) pesano 2,6 volte di più nel voto, per tutti i partiti (`CK()` in `more86.js`, applicato in `computeShares`, solo durante la schermata di campagna): chi non fa nulla perde in media 0,65 punti, chi fa tre comizi a settimana guadagna 0,3.
