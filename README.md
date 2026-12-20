@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 93** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 94** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -150,6 +150,10 @@ I partiti creati comparivano nelle liste (sondaggi, ecc.) come «U1». Ora hanno
 
 ## v91 — programma: leggi selezionabili
 Bug storico di `pkey()`: per le leggi senza cursore (id `law:ponte`) scambiava l'ultima parte per un valore, quindi la spunta non compariva e ogni tocco aggiungeva un doppione che non si poteva togliere. Corretto in `more85.js`. Verificato con Playwright su tutte le 39 righe del programma (spunta e toglie, contatore coerente) e con una partita di 9 settimane dopo aver presentato il programma.
+
+## v94
+- Turno settimanale: in partita governi una settimana alla volta (13 settimane = 1 trimestre). Il pulsante è «Chiudi la settimana»; il ritmo si cambia a inizio trimestre («Ritmo: settimanale/trimestrale»; i salvataggi vecchi restano trimestrali). Commissione 4 settimane, aula un provvedimento a settimana, decreto da convertire in 9 settimane. Economia, sondaggi, crisi di governo ed elezioni restano trimestrali (si chiudono alla settimana 13).
+- Consenso: la campagna ben fatta vale circa +5 punti (prima ~+0,3), l'opposizione attiva circa +5 in 10 trimestri contro −0,3 di chi sta fermo, e chi governa risponde di più della soddisfazione dei gruppi. Il consenso costruito dal giocatore decade più lentamente. Parametri in `window.CONS` (more89.js).
 
 ## v93
 - Negli altri Paesi non si parla più di «Mezzogiorno» o «Sud» nelle leggi: il testo usa le aree in ritardo del Paese (es. i Länder orientali in Germania). L'Italia resta invariata.
