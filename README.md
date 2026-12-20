@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 83** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 84** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -120,3 +120,8 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Gli avvisi (`.note`) sono più evidenti: fondo colorato, barra laterale, testo più grande.
 - **«★ Crea il tuo partito»**: nella schermata iniziale è sotto la scelta del partito (passo 2); in partita è un pulsante pieno nella testata, sempre visibile anche da telefono.
 - Nomi reali negli scenari: aggiunti Amaiur/EH Bildu (ES), Green Party (UK1997); «Partito Liberal Democratico» per il Giappone.
+
+## v84 — controllo di leggibilità
+- Colori di testo dei titoli ricavati da due variabili sicure per contrasto (`--pt`, `--st`), diverse nel tema chiaro e scuro; etichette sui colori dei partiti (mappa, tessere) con testo bianco o nero a seconda dello sfondo.
+- Verificato con uno script Playwright (rapporto di contrasto ≥ 4,5, ≥ 3 per testo grande) su schermata iniziale, scelta partito e tutte le schede di partita, in tema chiaro e scuro, per IT, DE, SE, BE, FI, US: 0 problemi. Non coperti: gli altri 12 paesi, le schermate modali, gli eventi, i menu di fine partita.
+- Germania e Belgio hanno ora colori più riconoscibili (rosso/oro e oro/rosso) al posto del grigio.

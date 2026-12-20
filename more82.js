@@ -22,18 +22,19 @@ FL.US=R(0,0,30,20,'#fff')+[0,2,4,6,8,10,12].map(i=>R(0,i*20/13,30,20/13,'#b22234
 const flag=(k,h)=>FL[k]?`<svg class="pflag" viewBox="0 0 30 20" height="${h||14}" width="${(h||14)*1.5}" role="img" aria-label="Bandiera" style="vertical-align:-2px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.25)">${FL[k]}</svg>`:'';
 window.flagSVG=flag;
 // due colori sobri per paese: [principale, secondario]
-const PAL={IT:['#2f6b4f','#8c3b3b'],DE:['#333a44','#9c7c2a'],ES:['#8f2f2f','#a8862a'],UK:['#1f3a68','#8f2f35'],GR:['#2a5d8f','#6b7f8f'],PT:['#2f6a4a','#8f3434'],FR:['#2a4a7f','#8f3b3b'],NL:['#9c3b2e','#2d4a7a'],PL:['#9a2f45','#5f6b78'],AT:['#9a3030','#5f6b78'],SE:['#1f5f86','#a98a28'],BE:['#3a3a3a','#a68a1f'],IE:['#2f7a54','#b86b2e'],CA:['#a32a2a','#5f6b78'],JP:['#a8323a','#4a5560'],US:['#2b3f6e','#9a3030'],DK:['#a02a3a','#5f6b78'],FI:['#2a5a8f','#6b7a8a']};
+const PAL={IT:['#2f6b4f','#8c3b3b'],DE:['#8a2f2f','#8f7424'],ES:['#8f2f2f','#a8862a'],UK:['#1f3a68','#8f2f35'],GR:['#2a5d8f','#6b7f8f'],PT:['#2f6a4a','#8f3434'],FR:['#2a4a7f','#8f3b3b'],NL:['#9c3b2e','#2d4a7a'],PL:['#9a2f45','#5f6b78'],AT:['#9a3030','#5f6b78'],SE:['#1f5f86','#a98a28'],BE:['#8a6d1a','#8f3030'],IE:['#2f7a54','#b86b2e'],CA:['#a32a2a','#5f6b78'],JP:['#a8323a','#4a5560'],US:['#2b3f6e','#9a3030'],DK:['#a02a3a','#5f6b78'],FI:['#2a5a8f','#6b7a8a']};
 const DEF=['#2f5d7c','#6b7a8a'];
 const css=`
 html{--pc:${DEF[0]};--sc:${DEF[1]}}
-html:root{--accent:var(--pc)}
-@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--accent:color-mix(in srgb,var(--pc) 58%,#fff)}}
-html:root[data-theme="dark"]{--accent:color-mix(in srgb,var(--pc) 58%,#fff)}
-.wrap:has(>.hero) .hero{background:linear-gradient(135deg,var(--pc) 0%,color-mix(in srgb,var(--pc) 55%,var(--sc)) 60%,var(--sc) 100%);position:relative;overflow:hidden}
+html:root{--accent:var(--pc);--pt:var(--pc);--st:color-mix(in srgb,var(--sc) 66%,#000)}
+@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--accent:color-mix(in srgb,var(--pc) 58%,#fff);--pt:color-mix(in srgb,var(--pc) 58%,#fff);--st:color-mix(in srgb,var(--sc) 58%,#fff)}}
+html:root[data-theme="dark"]{--accent:color-mix(in srgb,var(--pc) 58%,#fff);--pt:color-mix(in srgb,var(--pc) 58%,#fff);--st:color-mix(in srgb,var(--sc) 58%,#fff)}
+html:root[data-theme="light"]{--pt:var(--pc);--st:color-mix(in srgb,var(--sc) 66%,#000)}
+.wrap:has(>.hero) .hero{background:linear-gradient(135deg,var(--pc) 0%,color-mix(in srgb,var(--pc) 80%,var(--sc)) 60%,color-mix(in srgb,var(--pc) 62%,var(--sc)) 100%);position:relative;overflow:hidden}
 .wrap:has(>.hero) .hero .bigflag{display:block;margin:0 0 10px;line-height:0}.wrap:has(>.hero) .hero .bigflag svg{box-shadow:0 2px 10px rgba(0,0,0,.35);border-radius:4px}
-.wrap:has(>.hero)>.card{--cc:var(--pc)!important}
-.wrap:has(>.hero)>.card:nth-child(even){--cc:var(--sc)!important}
-.wrap:has(>.hero)>#realbox{--cc:var(--sc)!important}
+.wrap:has(>.hero)>.card{--cc:var(--pt)!important}
+.wrap:has(>.hero)>.card:nth-child(even){--cc:var(--st)!important}
+.wrap:has(>.hero)>#realbox{--cc:var(--st)!important}
 .wrap:has(>.hero)>.card .btn.on{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 12%,var(--surface))}
 .wrap:has(>.hero)>.card .btn.pri{background:var(--pc);border-color:var(--pc)}
 .brand .pflag{margin-right:7px}
@@ -42,8 +43,8 @@ p.note.ok,div.note.ok{background:color-mix(in srgb,var(--good) 11%,var(--surface
 p.note.ko,div.note.ko,p.note.bad{background:color-mix(in srgb,var(--bad) 10%,var(--surface));border-left-color:var(--bad);color:var(--ink)}
 p.note.wa{background:color-mix(in srgb,var(--warn) 12%,var(--surface));border-left-color:var(--warn);color:var(--ink)}
 #realbox .note{background:none;border:0;padding:0;font-size:13px;color:var(--muted)}
-.mkparty{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:14px 0;padding:14px 16px;border-radius:12px;border:2px solid var(--pc);background:color-mix(in srgb,var(--pc) 11%,var(--surface));color:var(--ink);cursor:pointer;font:inherit;box-shadow:0 3px 10px rgba(0,0,0,.12)}
-.mkparty .st{font-size:30px;line-height:1;color:var(--pc)}
+.mkparty{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:14px 0;padding:14px 16px;border-radius:12px;border:2px solid var(--pt);background:color-mix(in srgb,var(--pc) 11%,var(--surface));color:var(--ink);cursor:pointer;font:inherit;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.mkparty .st{font-size:30px;line-height:1;color:var(--pt)}
 .mkparty b{display:block;font-size:17px}
 .mkparty span.s{display:block;font-size:13px;color:var(--muted);margin-top:2px}
 .mkparty:hover,.mkparty:focus-visible{background:color-mix(in srgb,var(--pc) 20%,var(--surface))}
@@ -67,5 +68,7 @@ render=function(){const r=_r.apply(this,arguments);
   if(!hero){const mb=app.querySelector('.top [data-a="cusopen"]');if(mb){mb.classList.remove('sec');mb.classList.add('mk');mb.textContent='★ Crea il tuo partito';mb.title='Crea un nuovo partito, cambia nomi, leader e simboli'}}
   if(!hero){const br=app.querySelector('.brand');if(br&&k&&!br.querySelector('.pflag'))br.insertAdjacentHTML('afterbegin',flag(k,16))}
  }catch(e){}
+ try{const lum=(h)=>{const f=x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4};return .2126*f(h[0])+.7152*f(h[1])+.0722*f(h[2])};
+  document.querySelectorAll('#app [style*="background"]').forEach(e=>{const bg=e.style.backgroundColor;if(!bg||!e.textContent.trim())return;const m=bg.match(/\d+/g);if(!m||m.length<3)return;const L=lum(m.map(Number));const dark=(1.05)/(L+.05),light=(L+.05)/.05;e.style.color=dark>=light?'#fff':'#111'})}catch(e){}
  return r};
 })();
