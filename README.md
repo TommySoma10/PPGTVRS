@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 91** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 92** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -150,3 +150,7 @@ I partiti creati comparivano nelle liste (sondaggi, ecc.) come «U1». Ora hanno
 
 ## v91 — programma: leggi selezionabili
 Bug storico di `pkey()`: per le leggi senza cursore (id `law:ponte`) scambiava l'ultima parte per un valore, quindi la spunta non compariva e ogni tocco aggiungeva un doppione che non si poteva togliere. Corretto in `more85.js`. Verificato con Playwright su tutte le 39 righe del programma (spunta e toglie, contatore coerente) e con una partita di 9 settimane dopo aver presentato il programma.
+
+## v92 — campagna con effetto reale, dibattito e duello TV interattivi
+- **Verifica** (simulazione, 24 campagne con lo stesso seme): prima, non fare nulla in campagna costava −0,06 punti di quota nazionale rispetto a una campagna attiva (comizi + spot): una formalità. Ora i punti accumulati in campagna (comizi, spot, attacchi, dibattiti…) pesano 2,6 volte di più nel voto, per tutti i partiti (`CK()` in `more86.js`, applicato in `computeShares`, solo durante la schermata di campagna): chi non fa nulla perde in media 0,65 punti, chi fa tre comizi a settimana guadagna 0,3.
+- **Dibattito TV e duello** (`more86.js`): scelta del tema d'apertura (caldo/favorevole/scomodo), tre domande con posizione + tono (con calore / con i dati / all'attacco con scelta del bersaglio), risposte dei rivali in studio, parole finali (5 frasi che parlano a gruppi diversi, credibili solo se coerenti con la linea), «voto finale del pubblico» con le percentuali di ciascun leader e gli umori che cambiano. Simulato su 20 partite per caso: dibattito ben giocato +1,4 punti, mal giocato −0,6; duello +1,8 / −0,7.
