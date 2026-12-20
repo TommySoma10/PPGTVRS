@@ -68,3 +68,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 
 ## v76 — carriera: episodi
 - 14 episodi di carriera locale (`more76.js`) con tre scelte e conseguenze su reputazione, alleanze, visibilità e base; non si ripetono finché non sono stati visti tutti quelli adatti al rango. Test `tcar76.js`: 73 episodi giocati in 24 partite, 12 distinti, 0 errori.
+
+## v77 — nomi reali solo in locale; sweep nomi
+- Sostituiti 12 nomi di persone reali rimasti negli scenari (more65/more68) con varianti di fantasia; nel file finale non compaiono più (grep verificato).
+- Opzione «Nomi reali (solo su questo dispositivo)» nella schermata iniziale: una tabella «nome nel gioco = nome reale» salvata solo in `localStorage` e applicata al testo mostrato. Nessun nome reale è incluso nel repository. Verificata in Chromium con Playwright (sostituzione del titolo, 0 errori JS) e smoke test di una campagna: «⌂ Menu» presente, nessun NaN/undefined.

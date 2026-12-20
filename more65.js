@@ -183,7 +183,7 @@ IT2022:{base:'IT',label:'Italia 2022',sub:'Il governo di unità nazionale cade i
  t0:-13,gdp:1950,seats:400,seats2:200,sva:6,elaw:'rosat',rating:6,turn:.64,
  econ:{gpot:.6,ustar:7,g:2.5,u:8.1,i:8.1,debt:140,avgR:2.9,pol:.75,base:2,basePrem:230},keep:['TEC','SVA','AUT','ALT'],keepv:{ALT:{tgt:1.5,seats:0},AUT:{tgt:.4,seats:3}},
  coal:[['PL','LEGA','FP','NM'],['PDP','AVS','PE'],['MC'],['CR'],['AUT'],['ALT']],
- parties:[['PL','Patria e Libertà','Giuliana Meloni','Destra nazional-conservatrice','#1b3b6f',[2,6,7],6,26,37],
+ parties:[['PL','Patria e Libertà','Giuliana Melloni','Destra nazional-conservatrice','#1b3b6f',[2,6,7],6,26,37],
   ['LEGA','Lega Autonomista','Matteo Salvetti','Destra regionalista','#2e8b57',[3,6,8],3.5,8.8,125],
   ['FP','Forza Popolare','Antonio Galli','Centrodestra popolare','#2f6db3',[5,2,-1],3,8.1,104],
   ['NM','Moderati per l’Italia','Maurizio Lupi','Centristi di centrodestra','#7aa6d6',[4,4,0],2.5,.9,0],

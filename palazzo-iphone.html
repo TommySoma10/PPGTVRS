@@ -8971,7 +8971,7 @@ IT2022:{base:'IT',label:'Italia 2022',sub:'Il governo di unità nazionale cade i
  t0:-13,gdp:1950,seats:400,seats2:200,sva:6,elaw:'rosat',rating:6,turn:.64,
  econ:{gpot:.6,ustar:7,g:2.5,u:8.1,i:8.1,debt:140,avgR:2.9,pol:.75,base:2,basePrem:230},keep:['TEC','SVA','AUT','ALT'],keepv:{ALT:{tgt:1.5,seats:0},AUT:{tgt:.4,seats:3}},
  coal:[['PL','LEGA','FP','NM'],['PDP','AVS','PE'],['MC'],['CR'],['AUT'],['ALT']],
- parties:[['PL','Patria e Libertà','Giuliana Meloni','Destra nazional-conservatrice','#1b3b6f',[2,6,7],6,26,37],
+ parties:[['PL','Patria e Libertà','Giuliana Melloni','Destra nazional-conservatrice','#1b3b6f',[2,6,7],6,26,37],
   ['LEGA','Lega Autonomista','Matteo Salvetti','Destra regionalista','#2e8b57',[3,6,8],3.5,8.8,125],
   ['FP','Forza Popolare','Antonio Galli','Centrodestra popolare','#2f6db3',[5,2,-1],3,8.1,104],
   ['NM','Moderati per l’Italia','Maurizio Lupi','Centristi di centrodestra','#7aa6d6',[4,4,0],2.5,.9,0],
@@ -9345,21 +9345,21 @@ const _qp=quarterPendLaws;quarterPendLaws=function(){_qp.apply(this,arguments);t
 /* ===== v65: scenari comunali storici ===== */
 (function(){
 const CS={
-ROM2016:{city:'ROM',label:'Roma 2016',sub:'Dopo lo scandalo che ha travolto il sindaco, un movimento civico anti-sistema sfida un centrosinistra in crisi.',tgt:{MC:35,PDP:25,FP:20.5,PL:12,AVS:4,CR:1.5,CIV:1},lead:{MC:'Virginia Rossetti',PDP:'Roberto Giacchetti',FP:'Alfio Marchesi',PL:'Giorgia Meloni'},gov:'PDP'},
+ROM2016:{city:'ROM',label:'Roma 2016',sub:'Dopo lo scandalo che ha travolto il sindaco, un movimento civico anti-sistema sfida un centrosinistra in crisi.',tgt:{MC:35,PDP:25,FP:20.5,PL:12,AVS:4,CR:1.5,CIV:1},lead:{MC:'Virginia Rossetti',PDP:'Roberto Giacchetti',FP:'Alfio Marchesi',PL:'Giorgia Melone'},gov:'PDP'},
 ROM2021:{city:'ROM',label:'Roma 2021',sub:'Dopo cinque anni di polemiche sui rifiuti e sui trasporti, il centrosinistra riparte da un ex ministro.',tgt:{PDP:27,MC:19,PL:30,CR:19,FP:3,AVS:2},lead:{PDP:'Roberto Gualterini',PL:'Enrico Michelotti',CR:'Carlo Calendi',MC:'Virginia Rossetti'},gov:'MC'},
 MIL2011:{city:'MIL',label:'Milano 2011',sub:'Il centrodestra governa da vent’anni: uno sfidante civico della sinistra radicale prova la rimonta.',tgt:{PDP:48,FP:40,LEGA:7,MC:3,AVS:2},lead:{PDP:'Giuliano Pisapiani',FP:'Letizia Morandi'},gov:'FP'},
-NAP2011:{city:'NAP',label:'Napoli 2011',sub:'Dopo i rifiuti per le strade e un decennio di centrosinistra, un ex magistrato guida una lista civica.',tgt:{FP:38,CIV:27,PDP:19,MC:4,AVS:3},lead:{CIV:'Luigi De Magistrelli',FP:'Gianni Lettieri',PDP:'Mario Morcone'},gov:'PDP'},
-TOR2016:{city:'TOR',label:'Torino 2016',sub:'Il sindaco uscente del centrosinistra cerca la conferma contro una giovane candidata civica del Movimento.',tgt:{PDP:42,MC:31,FP:11,PL:6,LEGA:4,AVS:3},lead:{PDP:'Piero Fassini',MC:'Chiara Appendini',FP:'Osvaldo Napoli'},gov:'PDP'},
+NAP2011:{city:'NAP',label:'Napoli 2011',sub:'Dopo i rifiuti per le strade e un decennio di centrosinistra, un ex magistrato guida una lista civica.',tgt:{FP:38,CIV:27,PDP:19,MC:4,AVS:3},lead:{CIV:'Luigi De Magistrelli',FP:'Gianni Lettieroni',PDP:'Mario Morcona'},gov:'PDP'},
+TOR2016:{city:'TOR',label:'Torino 2016',sub:'Il sindaco uscente del centrosinistra cerca la conferma contro una giovane candidata civica del Movimento.',tgt:{PDP:42,MC:31,FP:11,PL:6,LEGA:4,AVS:3},lead:{PDP:'Piero Fassini',MC:'Chiara Appendini',FP:'Osvaldo Napolitani'},gov:'PDP'},
 LON2016:{city:'LON',label:'Londra 2016',sub:'Si elegge il sindaco dopo otto anni di amministrazione conservatrice. Il candidato laburista è musulmano e figlio di un autista.',tgt:{LAB:44,CON:35,GRN:6,LIB:4.5,REN:3.5,CIV:1},lead:{LAB:'Sadiq Khanson',CON:'Zac Goldsmiths',GRN:'Sian Berryman'},gov:'CON'},
-PAR2020:{city:'PAR',label:'Parigi 2020',sub:'La sindaca socialista cerca il secondo mandato contro la destra e contro l’ex ministra del presidente.',tgt:{PSD:29,LRU:23,REN:17,VU:11,FRB:5,RP:4,MDC:3,GC:3,CIV:2},lead:{PSD:'Anne Hidalgot',LRU:'Rachida Datie',REN:'Agnès Buzain',VU:'David Belliard'},gov:'PSD'},
-BER2021:{city:'BER',label:'Berlino 2021',sub:'Città-Stato con tre partiti quasi alla pari: sinistra, verdi e cristiano-democratici si contendono il Rotes Rathaus.',tgt:{SDA:21,GRU:19,CU:18,LINKE:14,HP:8,LFP:7,BSW:0,CIV:3},lead:{SDA:'Franziska Giffer',GRU:'Bettina Jarasche',CU:'Kai Wegner'},gov:'SDA'},
-MAD2019:{city:'MAD',label:'Madrid 2019',sub:'La sindaca di sinistra uscente sfida un blocco di destra frammentato.',tgt:{UP:32,PC:32,PSE:18,AVZ:7,EC:0,CIV:4},lead:{UP:'José Luis Almeida',PC:'Manuela Carmen',PSE:'Pepu Hernández',AVZ:'Javier Ortega'},gov:'PC'},
-BCN2015:{city:'BCN',label:'Barcellona 2015',sub:'Un’attivista anti-sfratti guida una lista di cittadini contro il blocco nazionalista e i socialisti.',tgt:{PC:25,UC:23,EC:11,PSE:9,UP:11,AVZ:2},lead:{PC:'Ada Colaux',UC:'Xavier Trias',PSE:'Jaume Collboni'},gov:'UC'},
+PAR2020:{city:'PAR',label:'Parigi 2020',sub:'La sindaca socialista cerca il secondo mandato contro la destra e contro l’ex ministra del presidente.',tgt:{PSD:29,LRU:23,REN:17,VU:11,FRB:5,RP:4,MDC:3,GC:3,CIV:2},lead:{PSD:'Anne Hidalgot',LRU:'Rachida Datie',REN:'Agnès Buzain',VU:'David Belliare'},gov:'PSD'},
+BER2021:{city:'BER',label:'Berlino 2021',sub:'Città-Stato con tre partiti quasi alla pari: sinistra, verdi e cristiano-democratici si contendono il Rotes Rathaus.',tgt:{SDA:21,GRU:19,CU:18,LINKE:14,HP:8,LFP:7,BSW:0,CIV:3},lead:{SDA:'Franziska Giffer',GRU:'Bettina Jarasche',CU:'Kai Wegener'},gov:'SDA'},
+MAD2019:{city:'MAD',label:'Madrid 2019',sub:'La sindaca di sinistra uscente sfida un blocco di destra frammentato.',tgt:{UP:32,PC:32,PSE:18,AVZ:7,EC:0,CIV:4},lead:{UP:'José Luís Almedo',PC:'Manuela Carmen',PSE:'Pepe Hernandes',AVZ:'Javier Ortega'},gov:'PC'},
+BCN2015:{city:'BCN',label:'Barcellona 2015',sub:'Un’attivista anti-sfratti guida una lista di cittadini contro il blocco nazionalista e i socialisti.',tgt:{PC:25,UC:23,EC:11,PSE:9,UP:11,AVZ:2},lead:{PC:'Ada Colaux',UC:'Xavier Triasa',PSE:'Jaume Colbon'},gov:'UC'},
 NYC2013:{city:'NYC',label:'New York 2013',sub:'Dopo dodici anni di amministrazione indipendente di centro, i democratici riprendono la città con un programma contro le disuguaglianze.',tgt:{ADA:73,PCN:24,GRN:2,LBR:1},lead:{ADA:'Bill De Blasing',PCN:'Joe Lhotta'},gov:'PCN'},
 LAX2022:{city:'LAX',label:'Los Angeles 2022',sub:'La deputata democratica sfida un miliardario ex democratico che promette ordine per le strade.',tgt:{ADA:53,PCN:44,GRN:2,LBR:1},lead:{ADA:'Karen Bassett',PCN:'Rick Carusi'},gov:'ADA'},
 LIS2021:{city:'LIS',label:'Lisbona 2021',sub:'Il sindaco socialista uscente si ricandida contro il centrodestra unito e una destra radicale in crescita.',tgt:{PP:33,AS:34,CD:10,BR:6,CH:4,LM:4,FV:3,PN:2},lead:{PP:'Fernando Medini',AS:'Carlos Moedes',CD:'João Ferreiro'},gov:'PP'},
 WAW2018:{city:'WAW',label:'Varsavia 2018',sub:'Il candidato liberale sfida il vicepremier sostenuto dal governo conservatore.',tgt:{KOE:57,PIO:29,NLD:6,KW:4,SL:2,PJ:1},lead:{KOE:'Rafał Trzaskowicz',PIO:'Patryk Jakowski'},gov:'KOE'},
-VIE2020:{city:'VIE',label:'Vienna 2020',sub:'La capitale è guidata dai socialdemocratici da un secolo: i popolari vengono dal tracollo dell’anno prima.',tgt:{SDA:42,CU:20,GRU:15,LFP:8,HP:7,CIV:3},lead:{SDA:'Michael Ludwigh',CU:'Gernot Blümelt',GRU:'Birgit Hebein'},gov:'SDA'}
+VIE2020:{city:'VIE',label:'Vienna 2020',sub:'La capitale è guidata dai socialdemocratici da un secolo: i popolari vengono dal tracollo dell’anno prima.',tgt:{SDA:42,CU:20,GRU:15,LFP:8,HP:7,CIV:3},lead:{SDA:'Michael Ludwigh',CU:'Gernot Blümelt',GRU:'Birgit Hebeing'},gov:'SDA'}
 };
 window.CSCEN=CS;
 const _ng=newGame;newGame=function(cid,pid,mode){const r=_ng.apply(this,arguments);
@@ -10865,6 +10865,30 @@ quarterStories=function(){_qs.apply(this,arguments);
   const un=window.evUnseen?evUnseen(pool):pool;if(!un.length)return;
   const ev=un[Math.floor(RNG()*un.length)];S.evSeen=S.evSeen||{};S.evSeen[ev.id]=S.t;c.lastEv=S.t;
   if(S.modal)S.queue.push({kind:'evq',id:ev.id,ek:'k'});else openEvent(ev,'k')}catch(e){}};
+})();
+
+/* ===== v77: nomi reali, solo in locale =====
+   Il gioco resta fittizio. Chi vuole può scrivere nel proprio browser
+   una tabella «nome del gioco = nome reale» (una per riga): viene salvata
+   solo in localStorage e applicata al testo mostrato. Nulla viene inviato
+   né incluso nel file. */
+(function(){
+const KEY='pp_realnames',ON='pp_realnames_on';
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const parse=t=>(t||'').split(/\n/).map(l=>l.split('=')).filter(a=>a.length===2&&a[0].trim()&&a[1].trim()).map(a=>[a[0].trim(),a[1].trim()]).sort((a,b)=>b[0].length-a[0].length);
+window.realMap=()=>ls.get(ON)==='1'?parse(ls.get(KEY)):[];
+window.realApply=function(root){const m=realMap();if(!m.length||typeof document==='undefined'||!root)return 0;let n=0;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode()){const pe=x.parentElement;if(pe&&(pe.closest('textarea,script,style,#realbox')))continue;let s=x.nodeValue,o=s;for(const [a,b] of m)if(s.includes(a))s=s.split(a).join(b);if(s!==o){x.nodeValue=s;n++}}return n};
+const card=()=>{const on=ls.get(ON)==='1';return `<div class="card" id="realbox" style="margin-top:12px"><div class="row sp wrapr"><b>Nomi reali (solo su questo dispositivo)</b><button class="btn sm ${on?'on':''}" data-a="realtog">${on?'Attivi':'Spenti'}</button></div><p class="note">Facoltativo. Scrivi una riga per nome nel formato <span class="mono">nome nel gioco = nome reale</span>. La tabella resta nel tuo browser e non viene inviata né salvata nel gioco.</p><textarea id="realtxt" rows="4" style="width:100%;font:inherit;border-radius:8px;padding:8px" placeholder="Giuliana Melloni = ...">${esc(ls.get(KEY)||'')}</textarea><div class="row" style="gap:6px;margin-top:6px"><button class="btn sm" data-a="realsave">Salva tabella</button></div></div>`};
+const _rs=renderSetup;
+renderSetup=function(){const h=_rs.apply(this,arguments);if(typeof SETUP!=='undefined'&&SETUP.ed)return h;return h.replace('</p></div>','</p></div>'+card())};
+if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a^="real"]');if(!b)return;
+ const a=b.getAttribute('data-a');
+ if(a==='realtog')ls.set(ON,ls.get(ON)==='1'?'0':'1');
+ else if(a==='realsave'){const t=document.getElementById('realtxt');if(t)ls.set(KEY,t.value)}
+ else return;render()},true);
+const _r=render;
+render=function(){const r=_r.apply(this,arguments);try{realApply(document.getElementById('app'))}catch(e){}return r};
 })();
 
 /* ===== Statistiche (v49) ===== */
