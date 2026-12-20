@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 101** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 102** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -150,6 +150,10 @@ I partiti creati comparivano nelle liste (sondaggi, ecc.) come «U1». Ora hanno
 
 ## v91 — programma: leggi selezionabili
 Bug storico di `pkey()`: per le leggi senza cursore (id `law:ponte`) scambiava l'ultima parte per un valore, quindi la spunta non compariva e ogni tocco aggiungeva un doppione che non si poteva togliere. Corretto in `more85.js`. Verificato con Playwright su tutte le 39 righe del programma (spunta e toglie, contatore coerente) e con una partita di 9 settimane dopo aver presentato il programma.
+
+## v102
+- Piazza e potere (scheda Partito): mobilitazioni di quattro livelli (corteo pacifico, sciopero generale, blocchi e occupazioni, rivolta violenta) con una «tensione sociale» 0-100; la violenza ti costa tra i moderati e rafforza i radicali, la rivolta può far cadere il governo, la repressione ti costa credibilità. Da capo del governo, tensione oltre 55 provoca rivolte da gestire (dialogo, ordine pubblico, stato di emergenza).
+- Colpi di Stato e autogolpe: si sondano i vertici militari, si prepara, si cerca l'appoggio di una potenza estera e si lancia il colpo. La probabilità dipende da lealtà dei militari, tensione sociale, gradimento del governo, preparativi e appoggio estero ed è mostrata prima. Se fallisce la partita finisce; se riesce il Parlamento è sospeso, le elezioni rinviate, arrivano sanzioni e ogni trimestre c'è il rischio di un controcolpo.
 
 ## v101
 - Organismi internazionali (scheda Esteri): UE, euro, NATO e OMC. Da capo del governo si avvia l'uscita (2 punti): UE ed euro passano da un referendum calcolato dai gruppi sociali e dal gradimento del governo, NATO e OMC si decidono in Parlamento; ogni uscita ha costi (spread, crescita, rapporti con Washington e Bruxelles, rischio di provocazioni). Si può anche chiedere l'adesione, che può essere respinta se conti o rapporti non sono a posto.
