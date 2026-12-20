@@ -109,8 +109,14 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 82** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 83** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
 - «Nomi reali» (v81): un solo interruttore acceso/spento in fondo alla schermata iniziale (`more77.js`). **La fonte è l'Excel** `partiti-palazzo-e-piazza.xlsx`: colonne «Equivalente reale» e «Leader reale» del foglio *Partiti* per il gioco di oggi, foglio *Scenari - partiti e leader* per ciascuno dei 44 scenari storici (partito e leader dell'epoca). `mknomi.py` legge l'Excel e rigenera `more77.js`; per correggere un nome basta modificare la cella e rilanciare `mknomi.py`, poi `build68.py` e `assemble.py`. I valori base di partenza sono in `nomi_reali.py` (scritti a memoria: da ricontrollare). Dalla v82 i leader degli scenari sono stati confrontati con le pagine Wikipedia (en) delle elezioni (infobox) e corretti: Meimarakis (GR2015), Bisky (DE1998), De Martino (IT1976), Nitti (IT1948), Ota (JP2009), Ishihara (JP2012), Pearson (UK2010). Vengono sostituiti anche i cognomi usati da soli (solo quelli di fantasia univoci, parola intera); le sigle no. Gli eventi restano inventati.
+
+## v83 — tema per paese, bandiere, avvisi, «Crea il tuo partito»
+- `more82.js`: scegliendo un paese (o uno scenario) l'interfaccia prende **due soli colori sobri** legati al paese (variabili `--pc`/`--sc`, anche in tema scuro) e compare la **bandiera** (SVG incorporati, 18 paesi) nella schermata iniziale, nei pulsanti dei paesi e nella testata di partita.
+- Gli avvisi (`.note`) sono più evidenti: fondo colorato, barra laterale, testo più grande.
+- **«★ Crea il tuo partito»**: nella schermata iniziale è sotto la scelta del partito (passo 2); in partita è un pulsante pieno nella testata, sempre visibile anche da telefono.
+- Nomi reali negli scenari: aggiunti Amaiur/EH Bildu (ES), Green Party (UK1997); «Partito Liberal Democratico» per il Giappone.

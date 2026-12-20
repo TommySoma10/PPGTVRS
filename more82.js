@@ -1,0 +1,71 @@
+/* ===== v83: tema sobrio (1-2 colori) e bandiera in funzione del paese scelto ===== */
+(function(){
+if(typeof document==='undefined')return;
+const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+const V=(a,b,c)=>R(0,0,10,20,a)+R(10,0,10,20,b)+R(20,0,10,20,c);
+const H=(a,b,c)=>R(0,0,30,7,a)+R(0,7,30,6,b)+R(0,13,30,7,c);
+const cross=(bg,fg,w)=>R(0,0,30,20,bg)+R(9,0,w,20,fg)+R(0,(20-w)/2,30,w,fg);
+const FL={
+IT:V('#009246','#fff','#ce2b37'),DE:H('#000','#dd0000','#ffce00'),FR:V('#0055a4','#fff','#ef4135'),
+ES:R(0,0,30,20,'#aa151b')+R(0,5,30,10,'#f1bf00'),NL:H('#ae1c28','#fff','#21468b'),AT:H('#ed2939','#fff','#ed2939'),
+PL:R(0,0,30,10,'#fff')+R(0,10,30,10,'#dc143c'),BE:V('#000','#fae042','#ed2939'),IE:V('#169b62','#fff','#ff883e'),
+PT:R(0,0,12,20,'#060')+R(12,0,18,20,'#f00')+'<circle cx="12" cy="10" r="3.4" fill="#ffd400"/>',
+SE:R(0,0,30,20,'#006aa7')+R(9,0,4,20,'#fecc00')+R(0,8,30,4,'#fecc00'),
+DK:R(0,0,30,20,'#c8102e')+R(9,0,4,20,'#fff')+R(0,8,30,4,'#fff'),
+FI:R(0,0,30,20,'#fff')+R(8,0,5,20,'#003580')+R(0,7.5,30,5,'#003580'),
+JP:R(0,0,30,20,'#fff')+'<circle cx="15" cy="10" r="5.5" fill="#bc002d"/>',
+CA:R(0,0,30,20,'#fff')+R(0,0,7.5,20,'#d80621')+R(22.5,0,7.5,20,'#d80621')+'<polygon points="15,4 16.3,7 19,6.2 18.2,10 20,10.8 16,13.5 16.3,15 15.3,14.8 15.3,17 14.7,17 14.7,14.8 13.7,15 14,13.5 10,10.8 11.8,10 11,6.2 13.7,7" fill="#d80621"/>',
+GR:'<rect width="30" height="20" fill="#0d5eaf"/>'+[2.2,6.6,11,15.5].map(y=>R(0,y+.0,30,2.2,'#fff')).join('')+R(0,0,11,11,'#0d5eaf')+R(4.4,0,2.2,11,'#fff')+R(0,4.4,11,2.2,'#fff'),
+UK:R(0,0,30,20,'#012169')+'<path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.6"/>'+R(12,0,6,20,'#fff')+R(0,7,30,6,'#fff')+R(13,0,4,20,'#c8102e')+R(0,8,30,4,'#c8102e')
+};
+FL.US=R(0,0,30,20,'#fff')+[0,2,4,6,8,10,12].map(i=>R(0,i*20/13,30,20/13,'#b22234')).join('')+R(0,0,13,10.8,'#3c3b6e')+[1,2,3].flatMap(r=>[1,2,3,4].map(c=>`<circle cx="${c*2.9}" cy="${r*2.5}" r=".55" fill="#fff"/>`)).join('');
+const flag=(k,h)=>FL[k]?`<svg class="pflag" viewBox="0 0 30 20" height="${h||14}" width="${(h||14)*1.5}" role="img" aria-label="Bandiera" style="vertical-align:-2px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.25)">${FL[k]}</svg>`:'';
+window.flagSVG=flag;
+// due colori sobri per paese: [principale, secondario]
+const PAL={IT:['#2f6b4f','#8c3b3b'],DE:['#333a44','#9c7c2a'],ES:['#8f2f2f','#a8862a'],UK:['#1f3a68','#8f2f35'],GR:['#2a5d8f','#6b7f8f'],PT:['#2f6a4a','#8f3434'],FR:['#2a4a7f','#8f3b3b'],NL:['#9c3b2e','#2d4a7a'],PL:['#9a2f45','#5f6b78'],AT:['#9a3030','#5f6b78'],SE:['#1f5f86','#a98a28'],BE:['#3a3a3a','#a68a1f'],IE:['#2f7a54','#b86b2e'],CA:['#a32a2a','#5f6b78'],JP:['#a8323a','#4a5560'],US:['#2b3f6e','#9a3030'],DK:['#a02a3a','#5f6b78'],FI:['#2a5a8f','#6b7a8a']};
+const DEF=['#2f5d7c','#6b7a8a'];
+const css=`
+html{--pc:${DEF[0]};--sc:${DEF[1]}}
+html:root{--accent:var(--pc)}
+@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--accent:color-mix(in srgb,var(--pc) 58%,#fff)}}
+html:root[data-theme="dark"]{--accent:color-mix(in srgb,var(--pc) 58%,#fff)}
+.wrap:has(>.hero) .hero{background:linear-gradient(135deg,var(--pc) 0%,color-mix(in srgb,var(--pc) 55%,var(--sc)) 60%,var(--sc) 100%);position:relative;overflow:hidden}
+.wrap:has(>.hero) .hero .bigflag{display:block;margin:0 0 10px;line-height:0}.wrap:has(>.hero) .hero .bigflag svg{box-shadow:0 2px 10px rgba(0,0,0,.35);border-radius:4px}
+.wrap:has(>.hero)>.card{--cc:var(--pc)!important}
+.wrap:has(>.hero)>.card:nth-child(even){--cc:var(--sc)!important}
+.wrap:has(>.hero)>#realbox{--cc:var(--sc)!important}
+.wrap:has(>.hero)>.card .btn.on{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 12%,var(--surface))}
+.wrap:has(>.hero)>.card .btn.pri{background:var(--pc);border-color:var(--pc)}
+.brand .pflag{margin-right:7px}
+p.note,div.note{font-size:14px;line-height:1.45;color:var(--ink);background:color-mix(in srgb,var(--accent) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));border-left:5px solid var(--accent);border-radius:8px;padding:9px 12px}
+p.note.ok,div.note.ok{background:color-mix(in srgb,var(--good) 11%,var(--surface));border-color:color-mix(in srgb,var(--good) 40%,var(--line));border-left-color:var(--good);color:var(--ink)}
+p.note.ko,div.note.ko,p.note.bad{background:color-mix(in srgb,var(--bad) 10%,var(--surface));border-left-color:var(--bad);color:var(--ink)}
+p.note.wa{background:color-mix(in srgb,var(--warn) 12%,var(--surface));border-left-color:var(--warn);color:var(--ink)}
+#realbox .note{background:none;border:0;padding:0;font-size:13px;color:var(--muted)}
+.mkparty{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:14px 0;padding:14px 16px;border-radius:12px;border:2px solid var(--pc);background:color-mix(in srgb,var(--pc) 11%,var(--surface));color:var(--ink);cursor:pointer;font:inherit;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.mkparty .st{font-size:30px;line-height:1;color:var(--pc)}
+.mkparty b{display:block;font-size:17px}
+.mkparty span.s{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.mkparty:hover,.mkparty:focus-visible{background:color-mix(in srgb,var(--pc) 20%,var(--surface))}
+.top .btn.mk{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.opts .btn b .pflag{margin-right:6px}
+`;
+const st=document.createElement('style');st.id='ctrystyle';st.textContent=css;document.head.appendChild(st);
+const cur=()=>{try{const c=document.querySelector('.hero')?((typeof SETUP!=='undefined'&&SETUP&&SETUP.cid)||null):((typeof S!=='undefined'&&S&&S.cid)||null);if(!c)return null;const b=(C[c]&&C[c].base)||(SCENX&&SCENX[c]&&SCENX[c].base)||(SCEN&&SCEN[c]&&SCEN[c].base)||c;return FL[b]?b:(FL[c]?c:null)}catch(e){return null}};
+if(document.addEventListener)document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.mkparty');if(b&&typeof SETUP!=='undefined'&&!SETUP.cid){SETUP.cid='IT';SETUP.pid=null}},true);
+const _r=render;
+render=function(){const r=_r.apply(this,arguments);
+ try{const k=cur(),root=document.documentElement,p=PAL[k]||DEF;root.style.setProperty('--pc',p[0]);root.style.setProperty('--sc',p[1]);
+  if(k)root.setAttribute('data-ctry',k);else root.removeAttribute('data-ctry');
+  const app=document.getElementById('app');if(!app)return r;
+  const hero=app.querySelector('.hero');
+  if(hero){if(k&&!hero.querySelector('.bigflag')){const d=document.createElement('span');d.className='bigflag';d.innerHTML=flag(k,44);hero.insertBefore(d,hero.firstChild)}
+   app.querySelectorAll('[data-a="setc"]').forEach(b=>{if(b.querySelector('.pflag'))return;const v=b.getAttribute('data-v');const base=(C[v]&&C[v].base)||(SCENX&&SCENX[v]&&SCENX[v].base)||(SCEN&&SCEN[v]&&SCEN[v].base)||v;const f=flag(base,12);const bb=b.querySelector('b');if(f&&bb)bb.insertAdjacentHTML('afterbegin',f)})}
+  if(hero&&!app.querySelector('.mkparty')){const b=document.createElement('button');b.className='mkparty';b.setAttribute('data-a','cusprev');b.innerHTML='<span class="st" aria-hidden="true">★</span><span><b>Crea il tuo partito</b><span class="s">Scegli nome, leader, colori e simbolo: il tuo partito entra in gioco accanto a quelli esistenti.</span></span>';const h2=[...app.querySelectorAll('h3')].find(h=>/Scegli il tuo partito/i.test(h.textContent));
+  if(h2){const top=h2.parentElement.classList.contains('row')?h2.parentElement:h2;let n=top.nextElementSibling,last=top;while(n&&n.tagName!=='H3'&&!(n.querySelector&&n.querySelector('h3'))){last=n;n=n.nextElementSibling}last.insertAdjacentElement('afterend',b)}
+  else{const w=hero.parentElement;const c1=[...w.children].find(c=>/Scegli il Paese/.test((c.querySelector&&c.querySelector('h3')||{}).textContent||''));if(c1)c1.insertAdjacentElement('afterend',b);else w.insertBefore(b,null)}}
+  if(!hero){const mb=app.querySelector('.top [data-a="cusopen"]');if(mb){mb.classList.remove('sec');mb.classList.add('mk');mb.textContent='★ Crea il tuo partito';mb.title='Crea un nuovo partito, cambia nomi, leader e simboli'}}
+  if(!hero){const br=app.querySelector('.brand');if(br&&k&&!br.querySelector('.pflag'))br.insertAdjacentHTML('afterbegin',flag(k,16))}
+ }catch(e){}
+ return r};
+})();
