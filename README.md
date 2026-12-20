@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 98** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 99** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -150,6 +150,9 @@ I partiti creati comparivano nelle liste (sondaggi, ecc.) come «U1». Ora hanno
 
 ## v91 — programma: leggi selezionabili
 Bug storico di `pkey()`: per le leggi senza cursore (id `law:ponte`) scambiava l'ultima parte per un valore, quindi la spunta non compariva e ogni tocco aggiungeva un doppione che non si poteva togliere. Corretto in `more85.js`. Verificato con Playwright su tutte le 39 righe del programma (spunta e toglie, contatore coerente) e con una partita di 9 settimane dopo aver presentato il programma.
+
+## v99
+- Campagna ricalibrata (peso 3,0): in 12 simulazioni sull'Italia un partito del 7% arriva a circa l'11-12% con una campagna giocata bene, uno del 13% a circa il 23-25%, uno dell'1% a circa il 2%. Non ho testato la formazione del governo dopo il voto, solo i seggi.
 
 ## v98
 - Settimane più vive: sondaggio aggiornato ogni settimana (con riga «Sondaggio della settimana» nelle notizie), eventi settimanali al posto di quello trimestrale (≈12% a settimana), avvisi sulla legge di bilancio (scade il 31 dicembre, settimane mancanti nel pannello in basso) e sul referendum. Le leggi costituzionali restano a doppia deliberazione a distanza di un trimestre, che coincide con il minimo di tre mesi.
