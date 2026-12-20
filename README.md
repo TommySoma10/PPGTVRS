@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 99** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 100** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -150,6 +150,9 @@ I partiti creati comparivano nelle liste (sondaggi, ecc.) come «U1». Ora hanno
 
 ## v91 — programma: leggi selezionabili
 Bug storico di `pkey()`: per le leggi senza cursore (id `law:ponte`) scambiava l'ultima parte per un valore, quindi la spunta non compariva e ogni tocco aggiungeva un doppione che non si poteva togliere. Corretto in `more85.js`. Verificato con Playwright su tutte le 39 righe del programma (spunta e toglie, contatore coerente) e con una partita di 9 settimane dopo aver presentato il programma.
+
+## v100
+- Titoli di Stato: nella scheda Bilancio (da capo del governo) si emettono bond di quattro tipi (10 anni, breve termine con rinnovo dopo otto trimestri, per i cittadini, green) per 0,5-3% del PIL. Danno stimolo immediato, aumentano debito e spread; l'asta può fallire in base a rating, deficit e spread. È possibile anche riacquistare titoli.
 
 ## v99
 - Campagna ricalibrata (peso 3,0): in 12 simulazioni sull'Italia un partito del 7% arriva a circa l'11-12% con una campagna giocata bene, uno del 13% a circa il 23-25%, uno dell'1% a circa il 2%. Non ho testato la formazione del governo dopo il voto, solo i seggi.
