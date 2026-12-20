@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 104** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 105** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -195,3 +195,10 @@ Bug storico di `pkey()`: per le leggi senza cursore (id `law:ponte`) scambiava l
 ## v92 — campagna con effetto reale, dibattito e duello TV interattivi
 - **Verifica** (simulazione, 24 campagne con lo stesso seme): prima, non fare nulla in campagna costava −0,06 punti di quota nazionale rispetto a una campagna attiva (comizi + spot): una formalità. Ora i punti accumulati in campagna (comizi, spot, attacchi, dibattiti…) pesano 2,6 volte di più nel voto, per tutti i partiti (`CK()` in `more86.js`, applicato in `computeShares`, solo durante la schermata di campagna): chi non fa nulla perde in media 0,65 punti, chi fa tre comizi a settimana guadagna 0,3.
 - **Dibattito TV e duello** (`more86.js`): scelta del tema d'apertura (caldo/favorevole/scomodo), tre domande con posizione + tono (con calore / con i dati / all'attacco con scelta del bersaglio), risposte dei rivali in studio, parole finali (5 frasi che parlano a gruppi diversi, credibili solo se coerenti con la linea), «voto finale del pubblico» con le percentuali di ciascun leader e gli umori che cambiano. Simulato su 20 partite per caso: dibattito ben giocato +1,4 punti, mal giocato −0,6; duello +1,8 / −0,7.
+
+## v105 — Verifica pesi e partite lunghe
+- Colpo di Stato: probabilità ora composta da economia (recessione, disoccupazione, deficit), appartenenza a UE/NATO (deterrente), colpi precedenti, legittimità, regime semipresidenziale e preparativi. Nuove azioni: «Epura i vertici» (+lealtà dell'esercito) e «Restituisci il potere» (transizione dalla giunta).
+- Secessione: riconoscimento internazionale 0–100 (più basso se unilaterale), che pesa su spread e domanda, blocca l'adesione a UE/NATO sotto 50, veto dello Stato d'origine sull'UE; azione «Campagna diplomatica».
+- Annuncio d'uscita da UE/euro: shock immediato di spread e fuga di capitali.
+- Correzioni: `S.mil` NaN con moduli che inizializzano `S.unrest` prima; debito mai negativo.
+- Prove: 18 Paesi × modalità trimestrale/settimanale × 2 partite (fino a 40 trimestri) con bot che usa tutte le nuove funzioni e controllo di invarianti, nessuna violazione; suite c64 (274), tel (63/0), tdk, tfi, tlaw, tscen79 senza errori. I pesi restano stime mie, non calibrate su dati reali.

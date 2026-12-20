@@ -36,6 +36,7 @@ function startProc(kind,k){
  init();if(S.cap<2||S.intlPend)return;S.cap-=2;
  const q=kind==='exit'?ORG[k].quarters:ORG[k].quarters+(k==='eu'?4:0);
  S.intlPend={kind,k,due:tw()+q,start:tw(),est:kind==='exit'?yesShare(k):null};
+ if(kind==='exit'&&(k==='eu'||k==='euro')){M().prem+=30;E().dem-=.4;logm('Annuncio di uscita: fuga di capitali e spread in rialzo.')}
  logm((kind==='exit'?'Avviata la procedura di uscita da: ':'Avviata la richiesta di adesione a: ')+ORG[k].n+'.');
  S.ui.intlMsg=(kind==='exit'?'Procedura di uscita avviata':'Richiesta di adesione presentata')+': conclusione tra circa '+q*13+' settimane.'}
 function resolveProc(){const p=S.intlPend;if(!p)return;
@@ -45,6 +46,8 @@ function resolveProc(){const p=S.intlPend;if(!p)return;
    else{openModal({kind:'msg',kick:'Referendum',t:'Vince il restare ('+Math.round((1-y)*100)+'%)',tx:'Gli elettori respingono l’uscita da '+ORG[p.k].n+'. La procedura si chiude.'});ch(S.me,-.35);logm('Il referendum respinge l’uscita da '+ORG[p.k].n+'.')}}
   else{exitFx(p.k);openModal({kind:'msg',kick:'Politica estera',t:'Uscita completata',tx:'Il Paese non fa più parte di: '+ORG[p.k].n+'.'})}}
  else{const e=E();let ok=true,why='';
+  if(S.recog!=null&&S.recog<50){ok=false;why='riconoscimento internazionale insufficiente'}
+  if(p.k==='eu'&&S.vetoParent){ok=false;why='lo Stato da cui ti sei separato pone il veto'}
   if(p.k==='eu'&&(e.def>3.2||e.debt>100)){ok=false;why='conti pubblici fuori dai parametri'}
   if(p.k==='euro'&&(e.def>3.2||e.debt>90||premium()>200)){ok=false;why='conti pubblici fuori dai parametri'}
   if(p.k==='nato'&&S.fp.us<45){ok=false;why='rapporti freddi con Washington'}
@@ -78,7 +81,7 @@ const _ap=afterPass;
 afterPass=function(l){const r=_ap.apply(this,arguments);
  try{init();if(S.intl.eu&&S.gov&&S.gov.pm===S.me&&l&&(l.cost||0)>.005&&(E().def>3||S.eu.edp)){S.eu.rel=clamp(S.eu.rel-2,0,100);M().prem+=8;logm('La Commissione contesta la spesa per «'+lawName(l)+'»: il deficit supera i limiti europei.')}}catch(e){}
  return r};
-const _eq=endQuarter;endQuarter=function(){const r=_eq.apply(this,arguments);try{if(S&&S.gov)tick()}catch(e){}return r};
+const _eq=endQuarter;endQuarter=function(){const r=_eq.apply(this,arguments);try{if(S&&S.gov)tick()}catch(e){}try{if(S&&S.econ&&S.econ.debt<0)S.econ.debt=0}catch(e){}return r};
 /* interfaccia */
 function card(){
  init();const pm=S.gov&&S.gov.pm===S.me;const P=S.intlPend;

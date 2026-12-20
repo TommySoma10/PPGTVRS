@@ -7,12 +7,16 @@ const PROT={
  dura:{n:'Blocchi e occupazioni',cap:2,un:16,viol:.5,g:.04,sat:-1.5,d:'Scontri probabili: i radicali ti seguono, i moderati si allontanano.'},
  viol:{n:'Rivolta violenta',cap:3,un:28,viol:1,g:.06,sat:-2.5,d:'Sommossa di piazza: può far cadere il governo o finire in una repressione.'}};
 const RADIC=['lav','pre','gio','stu'],MODER=['cet','imp','pen'];
-function init(){if(S.unrest!=null)return;S.unrest=8;S.mil=62;S.coup={prep:0,foreign:null,sounded:false};S.regime='dem'}
+function init(){if(S.unrest==null)S.unrest=8;if(S.mil==null)S.mil=62;if(!S.coup)S.coup={prep:0,foreign:null,sounded:false};if(!S.regime)S.regime='dem'}
 const pm=()=>S.gov&&S.gov.pm===S.me;
 const appr=()=>approval()/100;
-function coupP(kind){const c=S.coup,leg=appr();
- if(kind==='auto')return clampN(.08+.35*(S.mil-40)/60+.1*(1-leg)+c.prep*.07+(c.foreign?.07:0)-(S.const&&S.const.head==='semi'?.04:0),.03,.85);
- return clampN(.04+.4*Math.max(0,60-S.mil)/60+.3*S.unrest/100+.15*(1-leg)+c.prep*.07+(c.foreign?.1:0)-(S.const&&S.const.head==='semi'?.04:0),.03,.85)}
+function econStress(){const e=E();return clampN(Math.max(0,-(e.g||0))*.03+Math.max(0,(e.u||0)-10)*.008+Math.max(0,(e.def||0)-5)*.01,0,.12)}
+function netBonus(){let b=0;try{if(window.intlIn&&intlIn('nato'))b-=.03;if(window.intlIn&&intlIn('eu'))b-=.04}catch(e){}return b}
+function coupParts(kind){const c=S.coup,leg=appr();
+ const common={econ:econStress(),net:netBonus(),inst:(S.auth||0)<30?-.04:0,hist:Math.min(.09,.03*(S.coupHist||0)),res:leg>.6?-.08:0,semi:S.const&&S.const.head==='semi'?-.04:0,prep:c.prep*.06,fore:c.foreign?(kind==='auto'?.06:.08):0};
+ const core=kind==='auto'?.05+.30*(S.mil-40)/60+.1*(1-leg):.03+.35*Math.max(0,60-S.mil)/60+.25*S.unrest/100+.12*(1-leg);
+ return {core,...common}}
+function coupP(kind){const q=coupParts(kind);return clampN(q.core+q.econ+q.net+q.inst+q.hist+q.res+q.semi+q.prep+q.fore,.02,.8)}
 function protest(k){init();const P=PROT[k];if(S.cap<P.cap)return;S.cap-=P.cap;
  const RN=RNG();const viol=RN<P.viol;let txt='';
  S.unrest=clampN(S.unrest+P.un,0,100);satAll(P.sat);
@@ -36,7 +40,9 @@ function launch(){init();const auto=pm();const p=coupP(auto?'auto':'op');if(S.ca
  const ok=RNG()<p;logm((auto?'Autogolpe':'Colpo di Stato')+' tentato (probabilità stimata '+Math.round(p*100)+'%).');
  if(ok)takeover(auto);
  else{S.over={why:auto?'L’autogolpe fallisce: i vertici militari non ti seguono e il Parlamento ti destituisce. Finisci sotto processo.':'Il colpo di Stato fallisce: vieni arrestato e il tuo partito è messo fuori legge.'};S.screen='over'}}
-function takeover(auto){
+function purge(){init();if(S.cap<2)return;S.cap-=2;S.mil=clampN(S.mil+12,5,98);ch(S.me,-.1);S.unrest=clampN(S.unrest+4,0,100);S.coup.prep=Math.max(0,S.coup.prep-1);S.ui.unrestMsg='Epurazione dei vertici: più lealtà ('+Math.round(S.mil)+'/100), ma il malumore sale.'}
+function transition(){if(S.regime!=='junta'||S.cap<2)return;S.cap-=2;S.regime='dem';S.auth=Math.round((S.auth||0)*.4);S.elecT=S.t+4;M().prem=Math.max(0,M().prem-120);if(S.eu)S.eu.rel=clamp(S.eu.rel+20,0,100);S.intlSusp=false;satG({cet:5,stu:5,gio:4});logm('La giunta restituisce il potere: elezioni tra un anno.');S.ui.unrestMsg='Transizione avviata: elezioni tra quattro trimestri, sanzioni in parte revocate.'}
+function takeover(auto){S.coupHist=(S.coupHist||0)+1;
  S.regime='junta';S.coup={prep:0,foreign:null,sounded:false};S.auth=Math.max(S.auth||0,92);
  const tot=Object.values(S.seats).reduce((a,b)=>a+b,0);
  if(!auto||!S.gov||S.gov.pm!==S.me)formGov(S.me,[],[]);
@@ -64,7 +70,7 @@ function card(){
  const prot=!pm()?`<div class="lbl">Mobilitazione</div><div class="opts">${Object.entries(PROT).map(([k,p])=>`<button class="btn" data-a="protest" data-v="${k}" ${S.cap<p.cap?'disabled':''}><b>${p.n} · ${p.cap}</b><span>${p.d}</span></button>`).join('')}</div>`:'<p class="note">Da capo del governo subisci la piazza: se la tensione supera 55 puoi trovarti a gestire rivolte.</p>';
  const auto=pm();const p=coupP(auto?'auto':'op');const cp=S.coup;
  const coup=`<div class="lbl" style="margin-top:10px">${auto?'Autogolpe':'Colpo di Stato'}</div><p class="note">Lealtà dei militari verso il governo: ${cp.sounded?Math.round(S.mil)+'/100':'<i>sconosciuta</i>'} · preparativi ${cp.prep}/3 · appoggio estero: ${cp.foreign?cp.foreign.toUpperCase():'nessuno'}. Probabilità di riuscita stimata: <b>${Math.round(p*100)}%</b>. Se fallisce, la partita finisce.</p>
- <div class="row wrapr" style="gap:6px"><button class="btn sm" data-a="coupsound" ${S.cap<1||cp.sounded?'disabled':''}>Sondare i vertici · 1</button><button class="btn sm" data-a="coupprep" ${S.cap<1||cp.prep>=3?'disabled':''}>Preparare · 1</button><button class="btn sm" data-a="coupfor" data-v="us" ${S.cap<1?'disabled':''}>Appoggio USA · 1</button><button class="btn sm" data-a="coupfor" data-v="ru" ${S.cap<1?'disabled':''}>Appoggio Russia · 1</button><button class="btn sm" data-a="coupfor" data-v="cn" ${S.cap<1?'disabled':''}>Appoggio Cina · 1</button><button class="btn pri sm" data-a="couplaunch" ${S.cap<3||S.regime==='junta'?'disabled':''}>Lancia il colpo · 3</button></div>`;
+ <div class="row wrapr" style="gap:6px"><button class="btn sm" data-a="coupsound" ${S.cap<1||cp.sounded?'disabled':''}>Sondare i vertici · 1</button><button class="btn sm" data-a="coupprep" ${S.cap<1||cp.prep>=3?'disabled':''}>Preparare · 1</button><button class="btn sm" data-a="coupfor" data-v="us" ${S.cap<1?'disabled':''}>Appoggio USA · 1</button><button class="btn sm" data-a="coupfor" data-v="ru" ${S.cap<1?'disabled':''}>Appoggio Russia · 1</button><button class="btn sm" data-a="coupfor" data-v="cn" ${S.cap<1?'disabled':''}>Appoggio Cina · 1</button><button class="btn sm" data-a="coupurge" ${S.cap<2?'disabled':''}>Epura i vertici · 2</button><button class="btn pri sm" data-a="couplaunch" ${S.cap<3||S.regime==='junta'?'disabled':''}>Lancia il colpo · 3</button>${S.regime==='junta'?`<button class="btn sm" data-a="couptrans" ${S.cap<2?'disabled':''}>Restituisci il potere · 2</button>`:''}</div>`;
  return `<div class="card span"><h3>Piazza e potere</h3><div class="row sp"><span class="note">Tensione sociale</span><b class="mono ${un>60?'ko':''}">${un}/100</b></div><div class="meter"><i style="width:${un}%;background:${un>60?'var(--bad)':un>35?'var(--warn)':'var(--accent)'}"></i></div>${S.regime==='junta'?'<p class="note ko">Regime militare in carica: ogni trimestre rischi un controcolpo.</p>':''}${prot}${coup}${S.ui.unrestMsg?`<p class="note" style="margin-top:6px">${esc(S.ui.unrestMsg)}</p>`:''}</div>`}
 const _pt=partyTab;partyTab=function(){const h=_pt.apply(this,arguments);const i=h.lastIndexOf('</div>');return i<0?h+card():h.slice(0,i)+card()+h.slice(i)};
 const _act=act;
@@ -74,5 +80,7 @@ act=function(a,v){
  if(a==='coupprep'){prep();render();return}
  if(a==='coupfor'){foreign(v);render();return}
  if(a==='couplaunch'){launch();render();return}
+ if(a==='coupurge'){purge();render();return}
+ if(a==='couptrans'){transition();render();return}
  return _act.apply(this,arguments)};
 })();

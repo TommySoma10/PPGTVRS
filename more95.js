@@ -54,7 +54,7 @@ function build(){
  C[key]=nc;const L=reg();L.push({key,def:nc});ls.set(LS,JSON.stringify(L.slice(-6)));
  const pid=s.p;S.sec=null;const POPM={IT:59,DE:83,ES:48,UK:67,FR:68,NL:17.5,PL:38,GR:10.5,PT:10.3,AT:9,SE:10.4,BE:11.6,IE:5,CA:39,JP:125,US:335,DK:5.9,FI:5.6};const info={name:nc.name,pop:(POPM[base.id]||30)*share,gdp:nc.gdp,debt:e.debt,cur:nc.cur,seats:nc.seats};
  newGame(key,pid,'now');S.screen=S.gov?'gov':'ai';S.me=pid;S.regime='dem';
- S.intl={eu:0,euro:0,nato:0,wto:1};
+ S.intl={eu:0,euro:0,nato:0,wto:1};S.recog=s.unil?25:60;S.vetoParent=!!s.unil;S.regime='dem';
  const nm=info.name;logm('Nasce lo Stato di '+nm+'.');
  openModal({kind:'msg',kick:'Nuovo Stato',t:'Nasce '+nm,tx:'Popolazione '+info.pop.toFixed(1).replace('.',',')+' milioni · PIL '+info.gdp+' miliardi · debito ereditato '+Math.round(info.debt)+'% del PIL · valuta '+info.cur+' · '+info.seats+' seggi in Parlamento. Fuori da UE, euro e NATO: dovrai chiedere l’adesione, con rapporti freddi con i vicini.'});
  render()}
@@ -73,11 +73,12 @@ function card(){
   h+=`<div class="stack">${cs.map(x=>`<div class="law"><div><b>${esc(x.rn)}</b> <span class="chip">Partiti regionali: ${Math.round(x.share*100)}% in regione</span><div class="note">Sostegno stimato all’indipendenza: ${Math.round(support(x.r)*100)}%.</div></div>${x.mine&&!pm()?`<button class="btn sm" data-a="secreq" data-v="${x.r}" ${S.cap<3?'disabled':''}>Chiedi il referendum · 3</button>`:''}${pm()?`<div class="row wrapr" style="gap:5px"><button class="btn sm" data-a="secaut" data-v="${x.r}:${x.p}" ${S.cap<2?'disabled':''}>Negozia autonomia · 2</button><button class="btn sm" data-a="secban" data-v="${x.r}" ${S.cap<1?'disabled':''}>Vieta il referendum · 1</button><button class="btn sm" data-a="secyes" data-v="${x.r}" ${S.cap<2?'disabled':''}>Concedi il referendum · 2</button></div>`:''}</div>`).join('')}</div>`}
  if(S.ui.secMsg)h+=`<p class="note" style="margin-top:6px">${esc(S.ui.secMsg)}</p>`;
  return h+'</div>'}
-const _pt=partyTab;partyTab=function(){const h=_pt.apply(this,arguments);if(!S.gov)return h;const c=card();const i=h.lastIndexOf('</div>');return i<0?h+c:h.slice(0,i)+c+h.slice(i)};
-const _eq=endQuarter;endQuarter=function(){const r=_eq.apply(this,arguments);try{if(S&&S.gov&&S.screen!=='over')secTick()}catch(e){}return r};
+const _pt=partyTab;partyTab=function(){const h=_pt.apply(this,arguments);if(!S.gov)return h;let c=card();if(S.recog!=null)c+=`<div class="card span"><h3>Riconoscimento internazionale</h3><div class="row sp"><span class="note">Stati che riconoscono il tuo Paese</span><b class="mono">${Math.round(S.recog)}/100</b></div><div class="meter"><i style="width:${S.recog}%"></i></div><p class="note">Sotto 50 non puoi entrare in UE e NATO, lo spread è più alto e gli scambi più difficili. ${S.vetoParent?'Lo Stato da cui ti sei separato blocca l’ingresso nell’UE.':'La separazione concordata aiuta i riconoscimenti.'}</p><button class="btn sm" data-a="secdip" ${S.cap<2?'disabled':''}>Campagna diplomatica · 2</button></div>`;const i=h.lastIndexOf('</div>');return i<0?h+c:h.slice(0,i)+c+h.slice(i)};
+const _eq=endQuarter;endQuarter=function(){const r=_eq.apply(this,arguments);try{if(S&&S.gov&&S.screen!=='over'){secTick();if(S.recog!=null){M().prem+=(100-S.recog)*.05;E().dem-=(100-S.recog)*.0015;S.recog=Math.min(100,S.recog+1)}}}catch(e){}return r};
 const _wt=window.INTL_TICK;window.INTL_TICK=function(){if(_wt)_wt();secTick()};
 const _act=act;
 act=function(a,v){
+ if(a==='secdip'){if(S.cap>=2){S.cap-=2;S.recog=Math.min(100,(S.recog||0)+8);if(S.vetoParent&&RNG()<.15){S.vetoParent=false;logm('Lo Stato di origine toglie il veto sull’adesione all’UE.')}}render();return}
  if(a==='secreq'){request(v);render();return}
  if(a==='secuni'){unilateral(v);render();return}
  if(a==='sectk'){const [k,x]=v.split(':');terms(k,x);const i=document.getElementById('secname');if(i&&S.sec&&S.sec.opts)S.sec.opts.name=i.value;render();return}
