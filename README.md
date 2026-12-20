@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 84** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 85** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -125,3 +125,8 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Colori di testo dei titoli ricavati da due variabili sicure per contrasto (`--pt`, `--st`), diverse nel tema chiaro e scuro; etichette sui colori dei partiti (mappa, tessere) con testo bianco o nero a seconda dello sfondo.
 - Verificato con uno script Playwright (rapporto di contrasto ≥ 4,5, ≥ 3 per testo grande) su schermata iniziale, scelta partito e tutte le schede di partita, in tema chiaro e scuro, per IT, DE, SE, BE, FI, US: 0 problemi. Non coperti: gli altri 12 paesi, le schermate modali, gli eventi, i menu di fine partita.
 - Germania e Belgio hanno ora colori più riconoscibili (rosso/oro e oro/rosso) al posto del grigio.
+
+## v85 — controllo di leggibilità esteso
+- Script Playwright di contrasto (≥ 4,5; ≥ 3 per testo grande) su tutti i 18 paesi (telefono, tema chiaro e scuro), IT e US anche a 1280 px, 5 scenari storici (UK1997, IT1948, US2024, JP2012, FR2022), schede di partita, finestre degli eventi aperte durante 3 settimane di gioco e la finestra «Crea il tuo partito».
+- Corretto il testo sulle tessere colorate dei partiti (nero puro o bianco, a seconda dello sfondo): Austria e Irlanda erano a 4,4.
+- Non coperti: modalità a due giocatori, editor scenari, fine partita, tablet, Safari/iPhone, lettori di schermo.
