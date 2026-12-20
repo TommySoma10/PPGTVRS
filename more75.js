@@ -5,6 +5,22 @@ const H=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math
 /* ---------- leggi ---------- */
 // righe: [id,nome,categoria,descrizione,posizione,gruppi,extra]
 const ROWS=[
+ /* DANIMARCA */
+ ['dk_tax','Tassa sulle emissioni dell’agricoltura','amb','Una tassa per tonnellata di gas serra sull’allevamento e le coltivazioni, con fondi per la transizione.',{e:-3,s:-2},{rur:-4,agr:-6,gio:3,stu:3,cet:1},{rev:.02,only:['DK'],reg:{JS:-.08,JN:-.05}}],
+ ['dk_ghetto','Piano per i quartieri a rischio','soc','Demolizioni, mescolanza sociale e obblighi di frequenza scolastica per i quartieri con più disoccupazione e criminalità.',{s:3,v:3},{pen:2,rur:2,cet:1,gio:-2,stu:-2},{cost:.03,only:['DK'],reg:{KB:-.03}}],
+ ['dk_flex','Flexicurity rafforzata','lav','Più formazione e sussidi per chi cambia lavoro, in cambio di licenziamenti più facili.',{e:1},{lav:2,imp:3,dip:1,gio:1,pre:2},{cost:.06,only:['DK']}],
+ ['dk_pens','Pensione a 70 anni nel lungo periodo','lav','L’età pensionabile si aggancia alla speranza di vita fino a 70 anni.',{e:5},{pen:-5,lav:-5,gio:2,imp:2,dip:-2},{cost:-.2,only:['DK']}],
+ ['dk_forsv','Più fondi alla difesa','sic','La spesa militare sale oltre il 3% del Pil, con nuovi caccia e difesa antiaerea.',{v:2},{imp:1,pen:2,cet:1,gio:-1,rur:1},{cost:.22,only:['DK']}],
+ ['dk_bro','Collegamento fisso con la Germania','inf','Il tunnel sotto il Fehmarn Belt e nuove linee ferroviarie lo collegano al continente.',{e:1},{imp:3,lav:2,gio:1},{cost:.1,only:['DK'],reg:{SJ:.06}}],
+ ['dk_kirke','Giorni festivi e Chiesa di Stato','ist','Una riforma della Chiesa di Stato e un giorno festivo in meno per finanziare le spese per la difesa.',{s:1},{pen:-2,lav:-2,imp:2,gio:1},{rev:.015,only:['DK']}],
+ /* FINLANDIA */
+ ['fi_nato','Difesa dei confini orientali','sic','Recinzioni, sensori e più soldati di leva lungo il confine con la Russia.',{v:2,s:1},{rur:3,pen:2,cet:1,gio:-1},{cost:.12,only:['FI'],reg:{IT:.06}}],
+ ['fi_pyro','Riforma dell’indicizzazione delle pensioni','lav','Le pensioni si adeguano meno ai prezzi: risparmi oggi, assegni più leggeri domani.',{e:5},{pen:-5,lav:-2,imp:3,gio:1},{cost:-.2,only:['FI']}],
+ ['fi_hyvin','Aree del benessere: sanità regionale','soc','Le regioni gestiscono sanità e servizi sociali con fondi dello Stato.',{e:-2},{pen:3,lav:2,dip:2,rur:2,imp:-1},{cost:.1,only:['FI']}],
+ ['fi_sauna','Taglio dell’Iva sui servizi di ristorazione','eco','Aliquota ridotta per ristoranti e locali per aiutare il turismo e i piccoli esercenti.',{e:3},{imp:3,cet:2,gio:1,pre:1},{rev:-.01,only:['FI']}],
+ ['fi_metsä','Tutela delle foreste e del legno','amb','Quote di taglio più basse nelle foreste pubbliche, compensazioni ai proprietari.',{s:-2},{rur:-4,imp:-2,agr:-2,gio:3,stu:2},{cost:.02,only:['FI'],reg:{NO:-.08,IT:-.05}}],
+ ['fi_ydin','Nuove centrali nucleari piccole','amb','Autorizzazioni più veloci per i reattori modulari nelle città del sud.',{e:2},{imp:3,cet:2,rur:1,gio:-1,stu:-2},{cost:.08,only:['FI'],x:{gpot:.03}}],
+ ['fi_kieli','Il svedese facoltativo a scuola','ist','Il svedese diventa materia facoltativa: cambia l’equilibrio con la minoranza di lingua svedese.',{s:1,v:2},{rur:1,gio:2,stu:1,cet:-1},{only:['FI'],reg:{SO:-.06}}],
  /* AUSTRIA */
  ['at_hack','Pensione dopo 45 anni di contributi','lav','Chi ha 45 anni di contributi può andare in pensione senza penalità, a prescindere dall’età.',{e:-4},{pen:3,lav:6,imp:-2,gio:-2,dip:2},{cost:.15,only:['AT'],x:{prem:6}}],
  ['at_neutr','Rafforzare la difesa neutrale','sic','Più fondi all’esercito e partecipazione a uno scudo difensivo europeo, nel rispetto della neutralità.',{e:1,v:2},{pen:1,rur:2,gio:-2,cet:1,imp:1},{cost:.08,only:['AT']}],

@@ -15,7 +15,7 @@ for(const id of ['IT','DE','FR','UK','US','JP','PL','SE']){
      const rs=Array.isArray(r)?r[0]:r;if(typeof rs!=='string'||!rs.length||/undefined|NaN/.test(rs))errs.push(id+' '+ev.id+'['+i+'] esito '+rs);
      const b=bad();if(b)errs.push(id+' '+ev.id+'['+i+'] '+b)}
     n++}catch(e){errs.push(id+' '+pool[0]+' '+ev.id+' '+e.message.slice(0,100))}}}}
-const NEW=/ (e7|c7|o7|n7|g7|s7|m7|cons_(pesca|dig|ener|all|pat|com|dife|pac|ind|mon))/;const en=errs.filter(e=>NEW.test(' '+e.split(' ').slice(1).join(' ')+' '));console.log('eventi provati',n,'scelte',nch,'errori totali',errs.length,'| sui nuovi',en.length,JSON.stringify(en.slice(0,5)),'| vecchi',JSON.stringify(errs.filter(e=>!en.includes(e)).slice(0,5)));
+const NEW=/ (e7|c7|o7|n7|g7|s7|m7|cons_(pesca|dig|ener|all|pat|com|dife|pac|ind|mon))/;const en=errs.filter(e=>NEW.test(' '+e.split(' ').slice(1).join(' ')+' '));const _g={};errs.forEach(e=>{const k=e.split(' ').slice(0,1)+' '+e.split(' ')[2];_g[k]=(_g[k]||0)+1});console.log('GRUPPI',JSON.stringify(_g));console.log('eventi provati',n,'scelte',nch,'errori totali',errs.length,'| sui nuovi',en.length,JSON.stringify(en.slice(0,5)),'| vecchi',JSON.stringify(errs.filter(e=>!en.includes(e)).slice(0,5)));
 // notizie: titoli distinti su 3 legislature (IT, 60 trimestri)
 const heads=[],mores=[];let games=0;
 for(const id of ['IT','DE','UK','FR']){newGame(id,C[id].gov.pm,'now');S.cap=6;

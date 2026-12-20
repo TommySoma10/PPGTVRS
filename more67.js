@@ -103,7 +103,7 @@ FR2002:{base:'FR',label:'Francia 2002',sub:'Coabitazione da cinque anni: preside
   ['CPN','Chasse Pêche Nature','Jean Saint-Josue','Ruralisti','#8b5a2b',[1,3,2],3,3.5,0]],
  veto:{FN:['*'],EXT:['*']},gov:{pm:'PSD',cab:['PCF','VER','MRC'],sup:[],sat:36},
  semiScen:{party:'RR',name:'Jacques Chardin'},far:['FN'],coat:{k:.25,mul:{FN:.7,EXT:.5,MRC:.5,CPN:.4,PCF:.9}}},
-FR2007:{base:'FR',label:'Francia 2007',sub:'Chirac lascia dopo dodici anni. Il ministro dell’Interno della destra sfida la prima donna candidata dei socialisti, mentre un centrista sale nei sondaggi promettendo di superare destra e sinistra.',
+FR2007:{base:'FR',label:'Francia 2007',sub:'Il presidente uscente lascia dopo dodici anni. Il ministro dell’Interno della destra sfida la prima donna candidata dei socialisti, mentre un centrista sale nei sondaggi promettendo di superare destra e sinistra.',
  t0:-75,gdp:1900,seats:577,elaw:'tr2',rating:0,turn:.62,
  econ:{gpot:1.9,ustar:7.5,g:2.4,u:8.4,i:1.6,debt:64,avgR:4.0,pol:3.8,base:3,basePrem:0},keep:['ALT'],keepv:{ALT:{tgt:3,seats:7}},
  alias:{RR:'LRU',MDC:'MDC',FN:'RP',EXT:'FRB',PCF:'GC',VER:'VU',MPF:'UD'},amul:{EXT:.6,MPF:.5},

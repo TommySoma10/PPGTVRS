@@ -1,7 +1,7 @@
 /* ===== v74: sistemi elettorali e istituzioni più fedeli, formazione dei governi con appoggi esterni ===== */
 (function(){
 const H=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
-const NOW=['IT','DE','ES','UK','GR','PT','FR','NL','PL','AT','SE','BE','IE','CA','JP','US'];
+const NOW=['IT','DE','ES','UK','GR','PT','FR','NL','PL','AT','SE','BE','IE','DK','FI','CA','JP','US'];
 
 /* ---------- 1. leggi elettorali corrette ---------- */
 ELAWS.at4={name:'Proporzionale con soglia nazionale del 4%',desc:'Entra in Parlamento chi supera il 4% dei voti a livello nazionale; i seggi sono ripartiti in proporzione.',uni:0,thr:.04,method:'hare',pr:'national'};
@@ -9,8 +9,12 @@ ELAWS.se4={name:'Proporzionale con soglia nazionale del 4%',desc:'Modello svedes
 ELAWS.be5={name:'Proporzionale D’Hondt con soglia del 5% per circoscrizione',desc:'Undici circoscrizioni, riparto D’Hondt e soglia del 5% in ciascuna: un partito può restare fuori in una Regione ed entrare in un’altra.',uni:0,thr:.05,method:'dhondt',pr:'district',ds:14};
 ELAWS.stv={name:'Voto singolo trasferibile (simulato)',desc:'Circoscrizioni da tre a cinque seggi e nessuna soglia nazionale: contano il radicamento locale e le preferenze. Premia i partiti radicati e gli indipendenti; i piccoli partiti senza radici restano fuori.',uni:0,thr:0,method:'dhondt',pr:'district',ds:4};
 ELAWS.jpm={name:'Sistema misto parallelo',desc:'289 seggi in collegi uninominali a turno unico e 176 con il proporzionale per blocchi regionali (D’Hondt). Non è compensativo: il partito forte nei collegi domina.',uni:.621,thr:0,method:'dhondt',pr:'district',ds:16};
+ELAWS.dk2={name:'Proporzionale con soglia del 2%',desc:'Modello danese: Sainte-Laguë modificato e soglia nazionale del 2% dei voti; molti partiti entrano in Parlamento.',uni:0,thr:.02,method:'ste',pr:'national'};
+ELAWS.fi={name:'D’Hondt per circoscrizione senza soglia',desc:'Modello finlandese: gli elettori votano un singolo candidato in grandi circoscrizioni; i seggi vanno con il D’Hondt e non c’è una soglia nazionale.',uni:0,thr:0,method:'dhondt',pr:'district',ds:40};
 const setOpt=(id,first)=>{ELOPT[id]=[first,...(ELOPT[id]||[]).filter(k=>k!==first)]};
 const FIX={
+ DK:{elaw:'dk2',thr:.02,rule:'negative',sys:'Proporzionale con soglia nazionale del 2% (Sainte-Laguë modificato). Il Primo Ministro non ha bisogno di un voto di fiducia: cade solo se il Folketing approva una mozione di sfiducia. Per questo i governi di minoranza sono comuni e i partiti piccoli pesano nelle trattative.'},
+ FI:{elaw:'fi',thr:0,rule:'simple',sys:'Proporzionale D’Hondt in circoscrizioni senza soglia nazionale. Il Parlamento elegge il Primo Ministro e i governi sono coalizioni larghe di quattro o cinque partiti che governano tutta la legislatura. Il Presidente ha poteri soprattutto in politica estera.'},
  AT:{elaw:'at4',thr:.04,rule:'simple',sys:'Proporzionale con soglia nazionale del 4%. Il Cancelliere è nominato dal Presidente federale e non c’è un voto di investitura: il governo cade se il Nationalrat approva una mozione di sfiducia. La legislatura dura cinque anni.'},
  SE:{elaw:'se4',thr:.04,rule:'negative',sys:'Proporzionale con soglia nazionale del 4% (Sainte-Laguë modificato). Il Primo Ministro è proposto dal Presidente del Parlamento e non ha bisogno di un voto di fiducia: cade solo se 175 deputati su 349 votano contro (parlamentarismo negativo). Per questo i governi di minoranza con appoggio esterno sono la norma.'},
  BE:{elaw:'be5',thr:.05,rule:'simple',sys:'Proporzionale D’Hondt con soglia del 5% in ciascuna circoscrizione. Fiandre, Vallonia e Bruxelles hanno partiti quasi separati: i governi nascono da coalizioni ampie dopo trattative lunghissime e possono cadere solo con una sfiducia costruttiva, cioè con un successore già pronto.'},
@@ -21,7 +25,7 @@ const FIX={
  NL:{rule:'negative',sys:'Proporzionale puro in un unico collegio nazionale: basta lo 0,67% dei voti per un seggio. Le coalizioni si formano dopo il voto, con trattative lunghe, e quasi sempre hanno una maggioranza solida. La Prima Camera, eletta dalle province, non è simulata.'}
 };
 NOW.forEach(id=>{const c=C[id];if(!c)return;const f=FIX[id];if(!f)return;Object.assign(c,f)});
-setOpt('AT','at4');setOpt('SE','se4');setOpt('BE','be5');setOpt('IE','stv');setOpt('JP','jpm');
+setOpt('DK','dk2');setOpt('FI','fi');setOpt('AT','at4');setOpt('SE','se4');setOpt('BE','be5');setOpt('IE','stv');setOpt('JP','jpm');
 /* sfiducia costruttiva: esiste solo in Germania, Spagna, Polonia e Belgio */
 ['FR','AT','IE','CA','JP','US'].forEach(k=>{if(CONST_DEF[k])CONST_DEF[k].constr=false});
 
@@ -44,16 +48,16 @@ window.trWinner=function(xs,elig){
  sc.forEach(s=>s.v*=Math.exp(gauss()*.05));sc.sort((a,b)=>b.v-a.v);return sc[0].i};
 
 /* ---------- 3. capo dello Stato ---------- */
-const HOS={IT:'Il Presidente della Repubblica',DE:'Il Presidente federale',ES:'Il Re',UK:'Il Re',GR:'Il Presidente della Repubblica',PT:'Il Presidente della Repubblica',FR:'Il Presidente della Repubblica',NL:'Il Re',PL:'Il Presidente della Repubblica',AT:'Il Presidente federale',SE:'Il Presidente del Parlamento',BE:'Il Re',IE:'Il Presidente della Repubblica',CA:'Il Governatore generale',JP:'L’Imperatore',US:'Il Presidente'};
+const HOS={IT:'Il Presidente della Repubblica',DE:'Il Presidente federale',ES:'Il Re',UK:'Il Re',GR:'Il Presidente della Repubblica',PT:'Il Presidente della Repubblica',FR:'Il Presidente della Repubblica',NL:'Il Re',PL:'Il Presidente della Repubblica',AT:'Il Presidente federale',SE:'Il Presidente del Parlamento',BE:'Il Re',IE:'Il Presidente della Repubblica',DK:'Il Re',FI:'Il Presidente della Repubblica',CA:'Il Governatore generale',JP:'L’Imperatore',US:'Il Presidente'};
 window.hosU=()=>HOS[CID()]||'Il capo dello Stato';
 
 /* ---------- 4. cultura di governo per Paese ---------- */
 // mp: quanto pesa la mancanza di maggioranza; sup: propensione agli appoggi esterni; noise: varietà delle trattative
-const GOVC={SE:{mp:.22,sup:.85,noise:8,cb:9},PT:{mp:.3,sup:.8,noise:6},ES:{mp:.35,sup:.75,noise:6,cb:7},CA:{mp:.4,sup:.8,noise:6},IE:{mp:.75,sup:.55,noise:6},FR:{mp:.6,sup:.55,noise:6},
+const GOVC={DK:{mp:.25,sup:.85,noise:7,cb:7},FI:{mp:3.4,sup:.02,noise:4},SE:{mp:.22,sup:.85,noise:8,cb:9},PT:{mp:.3,sup:.8,noise:6},ES:{mp:.35,sup:.75,noise:6,cb:7},CA:{mp:.4,sup:.8,noise:6},IE:{mp:.75,sup:.55,noise:6},FR:{mp:.6,sup:.55,noise:6},
  NL:{mp:1.8,sup:.12,noise:6},JP:{mp:1.1,sup:.3,noise:5},IT:{mp:1.1,sup:.15,noise:6},UK:{mp:1.3,sup:.25,noise:4},DE:{mp:2.2,sup:.03,noise:5},AT:{mp:2.2,sup:.03,noise:5},BE:{mp:2.4,sup:.02,noise:5},GR:{mp:1.5,sup:.1,noise:4},PL:{mp:1.8,sup:.08,noise:5},US:{mp:0,sup:0,noise:0}};
 const gc=()=>Object.assign({cb:3},GOVC[CID()]||{mp:1,sup:.1,noise:4});
 // partiti che non entrano mai nel gabinetto ma possono sostenerlo dall'esterno
-const SUPONLY={SE:['SD'],ES:['EC','UC','PNE','AE'],CA:['BQ'],IE:['IND','PBP','AON'],JP:['JCP'],NL:['FN'],PT:['CH']};
+const SUPONLY={DK:['DF','NB'],SE:['SD'],ES:['EC','UC','PNE','AE'],CA:['BQ'],IE:['IND','PBP','AON'],JP:['JCP'],NL:['FN'],PT:['CH']};
 const spread=mem=>{let s=0;for(let i=0;i<mem.length;i++)for(let j=i+1;j<mem.length;j++)s=Math.max(s,dist(mem[i],mem[j]));return s};
 function pickSup(f,mem,exclude){
  const so=SUPONLY[CID()]||[];const maj=majority();let yes=mem.reduce((a,p)=>a+(S.seats[p]||0),0);const out=[];

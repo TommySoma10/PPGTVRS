@@ -1,0 +1,32 @@
+@DK
+KBH#Copenaghen#660#0.9#Indre By|4|A|C;Nørrebro|8|U|C;Vesterbro|9|P|L;Østerbro|6|S|M;Amager Øst|7|S|C;Amager Vest|6|U|C;Valby|9|P|L;Brønshøj–Husum|9|S|C;Vanløse|6|S|C;Bispebjerg|4|R|R
+ARH#Aarhus#360#0.7#Midtbyen|4|A|C;Aarhus Nord|6|U|C;Åbyhøj|4|P|L;Viby|6|S|M;Brabrand–Gellerup|4|S|C;Højbjerg|3|U|C;Hasle|4|P|L;Egå–Lystrup|4|R|R
+ODN#Odense#205#0.4#Centrum|3|A|C;Vollsmose|3|U|C;Bolbro|3|P|L;Hjallese|3|S|M;Dalum|3|S|C;Korup|3|U|C;Næsby|4|P|L;Seden|3|R|R
+ALB#Aalborg#220#0.4#Midtbyen|3|A|C;Aalborg Øst|3|U|C;Aalborg Vest|4|P|L;Nørresundby|5|S|M;Gistrup|3|S|C;Vejgaard|3|U|C;Hasseris|3|R|R
+ESB#Esbjerg#72#0.2#Centrum|3|A|C;Gjesing|3|S|C;Jerne|3|P|L;Tjæreborg|3|S|M;Marbæk|3|S|C;Skads|3|R|R
+RND#Randers#63#0.2#Centrum|3|A|C;Hornbæk|3|S|C;Dronningborg|3|P|L;Paarup|3|S|M;Asferg|3|S|C;Kristrup|3|R|R
+KLD#Kolding#62#0.2#Centrum|3|A|C;Seest|3|S|C;Lunderskov|3|P|L;Vamdrup|3|S|M;Sdr. Stenderup|3|R|R
+HRS#Horsens#62#0.1#Centrum|3|A|C;Bygholm|3|S|C;Nørhalne|3|P|L;Hatting|3|S|M;Torsted|3|R|R
+VJL#Vejle#60#0.3#Centrum|3|A|C;Grejs|3|S|C;Jelling|3|P|L;Give|3|S|M;Børkop|3|R|R
+RSK#Roskilde#52#0.5#Centrum|3|A|C;Himmelev|3|S|C;Gadstrup|3|P|L;Svogerslev|3|S|M;Viby Sj.|3|R|R
+HRN#Herning#51#0.1#Centrum|3|A|C;Gullestrup|3|S|C;Tjørring|3|P|L;Sunds|3|S|M;Aulum|3|R|R
+HLS#Helsingør#47#0.3#Centrum|3|A|C;Snekkersten|3|S|C;Espergærde|3|P|L;Gurrevej|3|S|M
+SLK#Silkeborg#44#0.2#Centrum|3|A|C;Gjern|3|S|C;Kjellerup|3|P|L;Sejs|3|S|M
+NSV#Næstved#44#0.0#Centrum|3|A|C;Præstø|3|S|C;Holme-Olstrup|3|P|L;Fensmark|3|S|M
+FRC#Fredericia#41#0.1#Centrum|3|A|C;Erritsø|3|S|C;Egeskov|3|P|L;Taulov|3|S|M
+@FI
+HSK#Helsinki#660#0.8#Keskusta–Kallio|4|A|C;Kruununhaka–Töölö|9|U|C;Vallila–Pasila|8|P|L;Herttoniemi|7|S|M;Vuosaari|4|S|C;Malmi|5|U|C;Kontula–Mellunmäki|5|P|L;Lauttasaari|7|S|C;Oulunkylä|7|S|C;Munkkiniemi|9|R|R
+ESP#Espoo#300#0.8#Tapiola|4|A|C;Leppävaara|4|U|C;Matinkylä–Olari|6|P|L;Espoon keskus|6|S|M;Kauklahti|4|S|C;Karakallio|6|R|R
+TPE#Tampere#250#0.6#Keskusta|5|A|C;Hervanta|3|U|C;Tesoma|5|P|L;Lielahti|4|S|M;Messukylä|5|S|C;Koivistonkylä|3|R|R
+VNT#Vantaa#250#0.4#Tikkurila|3|A|C;Myyrmäki|5|U|C;Korso|4|P|L;Kivistö|5|S|M;Hakunila|4|S|C;Aviapolis|4|R|R
+OUL#Oulu#215#0.3#Keskusta|5|A|C;Kaukovainio|4|U|C;Tuira|4|P|L;Haukipudas|3|S|M;Kiiminki|3|S|C;Oulunsalo|4|R|R
+TKU#Turku#205#0.4#Keskusta|3|A|C;Varissuo|3|U|C;Runosmäki|4|P|L;Skanssi|3|S|M;Kakskerta|4|S|C;Pansio|4|R|R
+JKL#Jyväskylä#145#0.3#Keskusta|4|A|C;Palokka|3|S|C;Vaajakoski|3|P|L;Kuokkala|4|S|M;Huhtasuo|3|R|R
+LHT#Lahti#120#0.1#Keskusta|3|A|C;Mukkula|3|S|C;Launeen|3|P|L;Kiveriö|3|S|M;Nastola|3|R|R
+KPO#Kuopio#125#0.1#Keskusta|3|A|C;Petonen|3|S|C;Päiväranta|3|P|L;Neulamäki|3|S|M;Karttula|4|R|R
+PRI#Pori#83#0.0#Keskusta|3|A|C;Reposaari|3|S|C;Yyteri|3|P|L;Käppärä|3|S|M;Ulvila|3|R|R
+KVL#Kouvola#80#-0.1#Keskusta|3|A|C;Kuusankoski|3|S|C;Valkeala|3|P|L;Inkeroinen|3|S|M
+JNS#Joensuu#77#0.1#Keskusta|3|A|C;Kontiolahti|3|S|C;Utra|3|P|L;Penttilä|3|S|M
+LPR#Lappeenranta#73#0.0#Keskusta|3|A|C;Lauritsala|3|S|C;Skinnarila|3|P|L;Joutseno|3|S|M
+HML#Hämeenlinna#68#0.1#Keskusta|3|A|C;Aulanko|3|S|C;Hauho|3|P|L;Vanaja|3|S|M
+VSA#Vaasa#68#0.2#Keskusta|3|A|C;Palosaari|3|S|C;Vähäkyrö|3|P|L;Sundom|3|S|M

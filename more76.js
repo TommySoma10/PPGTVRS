@@ -1,6 +1,6 @@
 /* ===== v76: percorso di carriera — episodi con scelte e conseguenze ===== */
 (function(){
-const up=(o,x)=>{const c=S.car;c[o]=clamp(c[o]+x,0,100)};
+const up=(o,x)=>{const c=S.car;if(c)c[o]=clamp(c[o]+x,0,100)};
 const R=(a,b,p)=>RNG()<p?a:b;
 const E=(id,t,min,tx,ch,cond)=>({id,cat:'car',t,tx:()=>tx,cond:()=>false,_c:cond||(()=>true),_min:min,ch});
 const CAREV=[

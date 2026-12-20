@@ -1,47 +1,70 @@
 # Palazzo e Piazza
 
-Simulatore politico in italiano, in un solo file HTML. Sedici Paesi, 244 città vere, 52 scenari storici (nazionali e comunali), carriera da attivista a segretario. Partiti e leader sono di fantasia.
+Simulatore politico in italiano, in un solo file HTML. Partiti e leader sono di fantasia.
+
+**Contenuto verificato** (`node tcount.js index.html`, sulla versione costruita):
+
+| | |
+|---|---|
+| Paesi | 18 (IT DE ES UK GR PT FR NL PL AT SE BE IE DK FI CA JP US) |
+| Partiti (esclusi «altre liste») | 154 |
+| Città giocabili | 274 (15 o più per Paese) |
+| Scenari storici | 44 |
+| Leggi | 891, di cui 172 specifiche di un Paese (almeno 7 per Paese) |
+| Eventi | 174 di governo, 57 di campagna, 55 di opposizione, 17 di Consiglio europeo, 14 di carriera |
+| Sistemi elettorali | 71 varianti (leggi elettorali di Paesi e scenari) |
 
 ## Cosa c'è nel repository
 
-| Cartella | Contenuto |
+La cartella è piatta. I file importanti:
+
+| File | Contenuto |
 |---|---|
-| `index.html` | Il gioco completo, un solo file: si apre con doppio clic, funziona offline |
-| `dist/` | Versioni pronte: iPhone, iPad, Mac |
-| `pwa/` | App per la schermata Home dell'iPhone (PWA con service worker) |
-| `src/` | Sorgenti e script di costruzione (vedi sotto) |
-| `tests/` | Script di prova automatici (motore di gioco in Node) |
-| `data/` | Tabella Excel: partiti con nome vero, leader dell'epoca e link al simbolo; città; scenari |
+| `index.html` | Il gioco completo, un solo file: si apre con doppio clic, funziona offline e come PWA |
+| `palazzo-iphone.html`, `palazzo-ipad.html`, `palazzo-mac.html` | Versioni per dispositivo (stesso gioco, titolo diverso) |
+| `manifest.webmanifest`, `sw.js`, `icon-*.png`, `apple-touch-icon.png` | PWA: installabile, cache offline |
+| `palazzo_v52.html` | Base del motore |
+| `more53.js` … `more79.js`, `clone57_gen.js`, `at57.js`, `lx11.js` | Moduli aggiunti uno dopo l'altro al motore |
+| `cities64a-e.txt` | Quartieri e dati delle 274 città |
+| `build68.py`, `assemble.py` | Costruzione del gioco |
+| `partiti-palazzo-e-piazza.xlsx` | Tabella Excel: partiti, città, scenari (generata dal gioco) |
+| `t*.js`, `q*.js`, `c64.js` | Prove automatiche (motore di gioco in Node) |
+| `.github/workflows/build.yml` | Controllo automatico: ricostruisce `index.html` e lancia i test a ogni push |
 
 ## Come si ricostruisce il gioco
 
-Servono Python 3. Da dentro `src/`:
+Serve Python 3 (e Node 22 per le prove). Dalla cartella principale:
 
 ```bash
-python3 build68.py            # produce palazzo_v68.html (include more73.js e more74.js)
-python3 assemble.py 68        # scrive index.html, palazzo-iphone/ipad/mac.html e aggiorna la cache di sw.js
-python3 pack.py palazzo_v65.html palazzo_v65.html 65   # aggiorna offline/, out/, pwa/ e lo zip (serve la cartella pwa/ già presente)
+python3 build68.py     # produce palazzo_v68.html (non è versionato)
+python3 assemble.py    # scrive index.html, le tre versioni per dispositivo e aggiorna la cache di sw.js
+node mkpdata.js index.html && python3 mkxlsx.py   # rigenera la tabella Excel
 ```
 
-`build68.py` parte da `palazzo_v52.html` (base del gioco) e vi aggiunge, in ordine, i moduli `more53.js` … `more74.js`, i dati delle città (`cities64*.txt`) e alcune correzioni. Ogni modulo è una funzione autonoma che aggiunge o sostituisce una parte del motore.
-
-## Come si pubblica in privato su GitHub
-
-```bash
-git init
-git add .
-git commit -m "Palazzo e Piazza v65"
-gh repo create palazzo-e-piazza --private --source=. --push
-```
-
-Senza `gh`: crea un repository privato vuoto sul sito, poi `git remote add origin <url>` e `git push -u origin main`.
-
-Nota: GitHub Pages sui repository privati richiede un piano a pagamento (Pro, Team o Enterprise). Con il piano gratuito il repository privato serve per conservare e versionare il codice; per giocare apri `index.html` dal tuo computer o dall'iPhone.
+`build68.py` parte da `palazzo_v52.html` e vi aggiunge in ordine i moduli, i dati delle città e alcune correzioni. Ogni modulo sostituisce o estende parti del motore. Ogni volta che si cambia un modulo vanno rilanciati `build68.py` e `assemble.py` e committati i file generati: il controllo automatico fallisce se `index.html` non coincide con il risultato della costruzione.
 
 ## Prove automatiche
 
-Gli script in `tests/` caricano il gioco in Node (`th.js`) ed eseguono partite complete: ad esempio `node tests/tall.js index.html 0 2` fa partire tutte le 244 città. Non sostituiscono una prova a mano.
+Gli script caricano il gioco in Node (`th.js`) e giocano partite vere. I principali:
 
+| Prova | Cosa verifica |
+|---|---|
+| `node c64.js index.html` | Tutte le 274 città si avviano |
+| `node tall.js index.html N 12` (N da 0 a 11) | Partite complete in tutte le città, in 12 parti |
+| `node tel.js index.html` | Leggi elettorali, fiducia, sfiducia costruttiva, governi tecnici, scioglimenti |
+| `node tco.js index.html 8` | Tipi di governo formati, per Paese |
+| `node tlaw.js index.html` | Le leggi specifiche dei Paesi si aprono e si votano |
+| `node tscen79.js index.html` | Gli 8 scenari aggiunti: seggi simulati contro reali, formazione del governo |
+| `node tdk.js / tfi.js / tat.js / tbe.js / tie.js index.html` | Partite complete nei Paesi più recenti |
+| `node tcar76.js index.html` | Episodi di carriera |
+| `node tev73.js index.html` | Tutti gli eventi e tutte le scelte, e varietà dei titoli |
+| `node tcount.js index.html` | Conteggi della tabella qui sopra |
+
+Il controllo automatico su GitHub esegue una parte di queste. Non sostituiscono una prova a mano: la prova in browser reale è stata fatta con Playwright solo sulla schermata iniziale, su una campagna e sui salvataggi.
+
+## Come si pubblica
+
+Il gioco è un file statico: basta servire `index.html` (con `manifest.webmanifest`, `sw.js` e le icone per la PWA) da qualunque hosting statico, ad esempio GitHub Pages. GitHub Pages sui repository privati richiede un piano a pagamento.
 
 ## Eventi e notizie (v68)
 
@@ -79,3 +102,9 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Accessibilità: il focus passa al modale quando si apre, il titolo viene annunciato agli screen reader (regione `aria-live`).
 - Prestazioni misurate: stato di gioco ≈ 100–150 KB a 80 trimestri, ≈ 1 ms per serializzarlo; il salvataggio a ogni render non è un collo di bottiglia, quindi non è stato modificato.
 - Verificato in Chromium (Playwright): slot, export, import valido e non valido, «Continua», caricamento da slot, testo ingrandito, avviso con `localStorage` forzato in errore. Non verificato: screen reader reali, Safari/iOS.
+
+## v79 — Fase 5: due Paesi, otto scenari, più città
+- Nuovi Paesi: **Danimarca** (Folketing, soglia del 2%, governi di minoranza con appoggio esterno) e **Finlandia** (D'Hondt per circoscrizione, coalizioni larghe). Ciascuno ha 12 e 8 partiti, 15 città, 7 leggi proprie, leggi elettorali e cultura di governo. Verificato con `tdk.js`/`tfi.js` e `tco.js`: Danimarca 97% di governi con appoggio esterno; Finlandia 94% di governi di maggioranza.
+- Otto scenari aggiunti: Svezia 2022, Austria 2019, Grecia 2012, Portogallo 2011, Paesi Bassi 2012, Canada 2019, Giappone 2012, Irlanda 2020. `tscen79.js` confronta seggi simulati e reali; sono approssimazioni (i risultati dipendono dal motore), non repliche. Differenze più grandi: Canada 2019 (NDP 11 contro 24) e Giappone 2012 (Ishin 30 contro 54).
+- Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
+- Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.

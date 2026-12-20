@@ -18,3 +18,6 @@ jobs:
           node tel.js index.html
           node tlaw.js index.html
           node tcar76.js index.html
+          node tdk.js index.html
+          node tfi.js index.html
+          node tscen79.js index.html

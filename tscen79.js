@@ -1,0 +1,16 @@
+require('./th.js')(process.argv[2],`
+const REAL={SE2022:{S:107,SD:73,M:68,V:24,C:24,KD:19,MP:18,L:16},AT2019:{CU:71,SDA:40,HP:31,GRU:26,LFP:15},GR2012:{ND:129,SY:71,PA:33,EL:20,KA:17,FL:18,KK:12},PT2011:{AS:108,PP:74,LM:24,CD:16,BR:8},NL2012:{LVP:41,GLA:38,PVN:15,SVP:15,CDV:13,DP:12,CP:5},CA2019:{LIB:157,CON:121,BQ:32,NDP:24,GRN:3},JP2012:{LDP:294,CDP:57,ISH:54,KMT:31,MIN:18,JCP:8},IE2020:{SF:37,FF:38,FG:35,GRN:12,LAB:6,SD:6,PBP:5,AON:1}};
+const errs=[];
+for(const k of Object.keys(REAL)){const c=C[k];if(!c){errs.push('manca '+k);continue}const acc={};let runs=0,gov={};
+ const me=c.parties.filter(p=>!p.np&&!p.fixed).sort((a,b)=>b.seats-a.seats)[0].id;
+ for(let r=0;r<10;r++){try{newGame(k,me,'camp');S.opt={};S.cap=3;let g=0;while(S.screen==='campaign'&&g++<20){S.modal=null;if(S.queue)S.queue.length=0;act('endweek')}
+  if(S.screen!=='results'){errs.push(k+' no results '+S.screen);continue}
+  const tot=Object.values(S.seats).reduce((a,b)=>a+b,0);if(tot!==c.seats)errs.push(k+' seggi '+tot+' vs '+c.seats);
+  Object.entries(S.seats).forEach(([p,v])=>acc[p]=(acc[p]||0)+v);runs++;
+  act('toform');let h=0;while(S.screen==='formation'&&h++<12){act('propose');S.modal=null}
+  if(S.gov)gov[S.gov.pm]=(gov[S.gov.pm]||0)+1;
+  for(let q=0;q<4&&S.screen!=='over';q++){S.modal=null;if(S.queue)S.queue.length=0;S.cap=4;for(const t of ['pan','par','leg','ele','rap']){S.tab=t;try{const x=renderGov();if(/NaN|undefined/.test(x)&&r==0&&q==0)errs.push(k+' ui '+t)}catch(e){errs.push(k+' render '+t)}}act('endq');S.modal=null}
+ }catch(e){errs.push(k+' '+e.stack.split('\\n').slice(0,3).join('|'))}}
+ const R=REAL[k];console.log(k,'sim/reale:',Object.keys(R).map(p=>p+' '+Math.round((acc[p]||0)/Math.max(1,runs))+'/'+R[p]).join(' '),'| governi',JSON.stringify(gov))}
+console.log('ERRS',JSON.stringify(errs.slice(0,12)),errs.length);
+`);

@@ -16,7 +16,9 @@ const DEF={
  US:{unit:['Distretto','distretti'],govt:'council member',head:'pres',elaw:'fptp',civ:2,m:.35},
  SE:{unit:['Stadsdel','stadsdelar'],govt:'stadsdelsnämndens ordförande',head:'parl',elaw:'pr3',civ:2,m:1.5},
  BE:{unit:['Quartiere','quartieri'],govt:'bourgmestre',head:'parl',elaw:'pr5',civ:4,m:1},
- IE:{unit:['Area elettorale locale','aree elettorali'],govt:'councillor',head:'parl',elaw:'pr3',civ:8,m:.8}};
+ IE:{unit:['Area elettorale locale','aree elettorali'],govt:'councillor',head:'parl',elaw:'pr3',civ:8,m:.8},
+ DK:{unit:['Bydel','quartieri'],govt:'borgmester di quartiere',head:'parl',elaw:'pr3',civ:3,m:1.2},
+ FI:{unit:['Kaupunginosa','quartieri'],govt:'presidente di circoscrizione',head:'parl',elaw:'pr3',civ:3,m:1.1}};
 const fixLD=()=>Object.keys(LD).forEach(k=>Object.values(LD[k]||{}).forEach(l=>{if(l&&l.val)l.val=l.val.filter(v=>VALS[v]);if(l&&l.tr)l.tr=l.tr.filter(t=>TRAITS[t])}));fixLD();
 const TXT=window.__CITYTXT||'';
 const out=[],coll=[];let cc=null;
@@ -33,7 +35,7 @@ const bad=[];out.forEach(d=>{try{CITYMK(d)}catch(e){bad.push(d.id+':'+e.message)
 fixLD();window.CITYBAD2=bad;window.CITYCOLL=coll;
 const ALLC=Object.keys(C).filter(k=>C[k].city);window.CITYIDS=ALLC;
 const BYCC={};ALLC.forEach(k=>{const c=C[k].cc||'IT';(BYCC[c]=BYCC[c]||[]).push(k)});
-const ORD=['IT','FR','DE','ES','UK','NL','PL','GR','PT','AT','SE','BE','IE','CA','JP','US'];
+const ORD=['IT','FR','DE','ES','UK','NL','PL','GR','PT','AT','SE','BE','IE','DK','FI','CA','JP','US'];
 window.cityButtons=()=>'';
 window.cityPanel=function(){const c=C[SETUP.cid];if(!c||c.scen||c.custom)return '';const cc=c.city?c.cc:SETUP.cid;const L=BYCC[cc];if(!L||!L.length)return '';
  const open=!!SETUP.cshow;
