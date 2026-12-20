@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 85** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 86** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -130,3 +130,6 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Script Playwright di contrasto (≥ 4,5; ≥ 3 per testo grande) su tutti i 18 paesi (telefono, tema chiaro e scuro), IT e US anche a 1280 px, 5 scenari storici (UK1997, IT1948, US2024, JP2012, FR2022), schede di partita, finestre degli eventi aperte durante 3 settimane di gioco e la finestra «Crea il tuo partito».
 - Corretto il testo sulle tessere colorate dei partiti (nero puro o bianco, a seconda dello sfondo): Austria e Irlanda erano a 4,4.
 - Non coperti: modalità a due giocatori, editor scenari, fine partita, tablet, Safari/iPhone, lettori di schermo.
+
+## v86 — programma elettorale ridisegnato
+`more83.js` sostituisce la scheda del programma: contatore «N di 8» con barra, tre passi spiegati, promesse scelte come etichette da togliere con un tocco, sezioni con il numero di scelte che ricordano se sono aperte o chiuse (prima si richiudevano a ogni spunta), righe grandi e cliccabili, cursore visibile solo dopo la spunta, barra fissa in basso con «Presenta il programma». Provato con Playwright (spunta, cursore, rimozione, presentazione, stato delle sezioni) da telefono; non provato su tablet, Safari, lettori di schermo.
