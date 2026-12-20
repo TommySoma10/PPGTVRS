@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 87** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 88** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -136,3 +136,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 
 ## v87 — scelte del programma sempre visibili
 Righe scelte con barra laterale spessa, sfondo marcato e etichetta «✓ SCELTA»; nella barra fissa in basso un pannello «Rivedi le tue N scelte» (resta aperto mentre spunti) con il pulsante «Togli ✕» per ogni promessa.
+
+## v88 — scenari sotto il Paese, correzione «Paesi Salvini»
+- `more84.js`: scelto un Paese, nel passo 1 compare il riquadro «Paese: oggi e scenari storici» con il Paese e tutti i suoi scenari (Italia: 1948, 1976, 1994, 2008, 2013, 2018, 2022). L'elenco globale resta sotto, come «Scenari storici di altri Paesi». Sette scenari antichi non avevano il campo `base`: ora è ricavato dalla sigla.
+- Nomi reali: il cognome di fantasia da solo non viene più sostituito se è preceduto da una parola maiuscola (evita «Paesi Bassi» → «Paesi Salvini»).
