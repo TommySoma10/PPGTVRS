@@ -15,3 +15,23 @@ if(typeof newPartyForm==='function'){const _n=newPartyForm;
   h=h.replace('<h3>Crea un nuovo partito</h3>','<h3>Crea il tuo partito</h3>');
   return h}}
 })();
+/* sigla leggibile per i partiti creati (prima compariva «U1») */
+(function(){
+if(typeof mkParty!=='function')return;
+const _m=mkParty;
+mkParty=function(o){const r=_m.apply(this,arguments);
+ try{const id=(o&&o.id)||(r&&r.id);const p=S.P[id];
+  if(p&&/^U\d+$/.test(id)&&!p.ab){const w=String(p.name||o.name||'').replace(/[^\p{L}\p{N} ]/gu,'').split(/\s+/).filter(x=>x.length>2||/^\p{Lu}/u.test(x));
+   let ab=(w.length>1?w.slice(0,3).map(x=>x[0]).join(''):String(w[0]||id).slice(0,3)).toUpperCase();
+   const used=new Set(Object.keys(S.P).filter(k=>k!==id).map(k=>S.P[k].ab||k));let b=ab,i=2;while(used.has(b))b=ab+(i++);p.ab=b}}catch(e){}
+ return r};
+})();
+/* il proprio partito è riconoscibile nelle liste: sigla in grassetto con «tu» */
+(function(){
+if(typeof document==='undefined'||typeof render!=='function')return;
+const st=document.createElement('style');st.textContent='.pbar.mine>span:first-child{font-weight:800}.pbar.mine>span:first-child::after{content:" · tu";font-weight:600;font-size:11px;color:var(--accent)}';document.head.appendChild(st);
+const _r=render;
+render=function(){const r=_r.apply(this,arguments);
+ try{if(S&&S.me&&S.P&&S.P[S.me]){const l=lab(S.me);document.querySelectorAll('#app .pbar').forEach(row=>{const f=row.firstElementChild;if(f&&f.textContent.trim()===l)row.classList.add('mine')})}}catch(e){}
+ return r};
+})();

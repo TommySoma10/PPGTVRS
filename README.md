@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 89** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 90** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -144,3 +144,6 @@ Righe scelte con barra laterale spessa, sfondo marcato e etichetta «✓ SCELTA�
 ## v89 — font del menu, partito personalizzato giocabile
 - `more85.js`: tutti i pulsanti della testata usano lo stesso carattere (la classe `.sec` dell'editoriale imponeva il serif ai pulsanti secondari).
 - «Crea il tuo partito»: l'opzione «Solo concorrente» era spuntata di default, quindi il partito creato non si poteva scegliere. Ora dalla schermata iniziale è spenta di default: il partito creato compare nel passo 2 e si gioca (provato: crea → chiudi → scegli → inizia → «playing as» il nuovo partito). In partita, dove non si può cambiare partito, resta concorrente. Le righe dei partiti creati vanno a capo invece di uscire dallo schermo.
+
+## v90 — sigla del partito creato
+I partiti creati comparivano nelle liste (sondaggi, ecc.) come «U1». Ora hanno una sigla ricavata dalle iniziali del nome (es. «Nuova Rotta» → NR, unica tra i partiti) e il proprio partito è segnato con «· tu» nell'elenco dei sondaggi. Controllato in partita nella scheda Sondaggi; la sigla compare nelle altre liste che usano `lab()` ma non le ho controllate una per una.
