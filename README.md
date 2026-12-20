@@ -38,7 +38,7 @@ Serve Python 3 (e Node 22 per le prove). Dalla cartella principale:
 ```bash
 python3 build68.py     # produce palazzo_v68.html (non è versionato)
 python3 assemble.py    # scrive index.html, le tre versioni per dispositivo e aggiorna la cache di sw.js
-node mkpdata.js index.html && python3 mkxlsx.py   # rigenera la tabella Excel
+node mkpdata.js index.html && python3 mkxlsx.py && python3 mknomi.py   # rigenera l'Excel e, da lui, il modulo dei nomi reali
 ```
 
 `build68.py` parte da `palazzo_v52.html` e vi aggiunge in ordine i moduli, i dati delle città e alcune correzioni. Ogni modulo sostituisce o estende parti del motore. Ogni volta che si cambia un modulo vanno rilanciati `build68.py` e `assemble.py` e committati i file generati: il controllo automatico fallisce se `index.html` non coincide con il risultato della costruzione.
@@ -109,8 +109,8 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 80** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 81** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
-- «Nomi reali»: un solo interruttore acceso/spento in fondo alla schermata iniziale (`more77.js`). Quando è acceso, nel testo mostrato 149 partiti e 141 leader di fantasia diventano i corrispondenti reali; gli eventi restano inventati e i leader sono quelli noti all'ultimo aggiornamento della tabella, quindi alcuni possono essere cambiati. Non vengono sostituiti i cognomi usati da soli nelle notizie né le sigle dei partiti.
+- «Nomi reali» (v81): un solo interruttore acceso/spento in fondo alla schermata iniziale (`more77.js`). **La fonte è l'Excel** `partiti-palazzo-e-piazza.xlsx`: colonne «Equivalente reale» e «Leader reale» del foglio *Partiti* per il gioco di oggi, foglio *Scenari - partiti e leader* per ciascuno dei 44 scenari storici (partito e leader dell'epoca). `mknomi.py` legge l'Excel e rigenera `more77.js`; per correggere un nome basta modificare la cella e rilanciare `mknomi.py`, poi `build68.py` e `assemble.py`. I valori base di partenza sono in `nomi_reali.py` (scritti a memoria: da ricontrollare). Gli eventi restano inventati; i cognomi usati da soli nelle notizie e le sigle non vengono sostituiti.

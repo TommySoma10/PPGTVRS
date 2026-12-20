@@ -1,4 +1,6 @@
-import json
+import json,sys
+sys.path.insert(0,'.')
+from nomi_reali import L as LEAD,SCR
 from openpyxl import Workbook
 from openpyxl.styles import Font,PatternFill,Alignment
 from openpyxl.utils import get_column_letter
@@ -23,21 +25,26 @@ R={
 'FI':{'NK':'Kansallinen Kokoomus','PF':'Perussuomalaiset','SDF':'Suomen Sosialidemokraattinen Puolue','CE':'Suomen Keskusta','SV':'Vasemmistoliitto','VL':'Vihreä liitto','SW':'Svenska folkpartiet i Finland','KR':'Kristillisdemokraatit'},
 'US':{'PCN':'Republican Party','ADA':'Democratic Party','LBR':'Libertarian Party','GRN':'Green Party','ALT':'Indipendenti e altri'}}
 wb=Workbook();ws=wb.active;ws.title='Partiti'
-H=['Paese','Sigla','Partito (nel gioco)','Leader (di fantasia)','Famiglia politica','Economia (-10 sx … +10 dx)','Sociale (-10 lib … +10 cons)','Europa/Nazione (-10 pro-UE … +10 sovranista)','Carisma (0-10)','Sondaggi di partenza %','Seggi di partenza','Seggi 2ª camera','Solo nelle regioni','Fisso','Equivalente reale (ispirazione)','Colore']
+H=['Paese','Sigla','Partito (nel gioco)','Leader (di fantasia)','Famiglia politica','Economia (-10 sx … +10 dx)','Sociale (-10 lib … +10 cons)','Europa/Nazione (-10 pro-UE … +10 sovranista)','Carisma (0-10)','Sondaggi di partenza %','Seggi di partenza','Seggi 2ª camera','Solo nelle regioni','Fisso','Equivalente reale (ispirazione)','Colore','Leader reale']
 ws.append(H)
 for r in d['P']:
     cc=r[0];row=[r[1],r[2],r[3],r[4],r[5],r[6],r[7],r[8],r[9],r[10],r[11],r[12],', '.join(r[13]) if isinstance(r[13],list) else r[13],r[14],R.get(cc,{}).get(r[2],''),r[15]]
-    ws.append(row)
+    row.append(LEAD.get(r[0],{}).get(r[2],''));ws.append(row)
 def style(ws,widths):
     for c in ws[1]:c.font=Font(bold=True,color='FFFFFF');c.fill=PatternFill('solid',fgColor='2B3A55');c.alignment=Alignment(wrap_text=True,vertical='center')
     ws.freeze_panes='A2';ws.auto_filter.ref=ws.dimensions
     for i,w in enumerate(widths,1):ws.column_dimensions[get_column_letter(i)].width=w
     ws.row_dimensions[1].height=45
-style(ws,[16,8,34,22,34,12,12,14,10,11,10,10,12,6,40,10])
+style(ws,[16,8,34,22,34,12,12,14,10,11,10,10,12,6,40,10,26])
 w2=wb.create_sheet('Città');w2.append(['Sigla','Città','Paese','Seggi consiglio','N. distretti','Partito di governo (inizio)','Distretti (nomi reali)'])
 for r in d['CI']:w2.append(r)
 style(w2,[8,26,16,10,10,14,120])
 w3=wb.create_sheet('Scenari storici');w3.append(['Sigla','Scenario','Inizio','Seggi','Partiti'])
 for r in sorted(d['SC'],key=lambda x:x[0]):w3.append(r)
 style(w3,[10,22,14,8,140])
+w4=wb.create_sheet('Scenari - partiti e leader');w4.append(['Scenario','Paese','Sigla','Partito (nel gioco)','Leader (di fantasia)','Partito reale','Leader reale'])
+for r in d['SP']:
+    pr,ld=SCR.get(r[0],{}).get(r[2],('',''))
+    w4.append([r[0],r[1],r[2],r[3],r[4],pr,ld])
+style(w4,[10,16,8,34,26,34,26])
 wb.save('partiti-palazzo-e-piazza.xlsx');print('ok')
