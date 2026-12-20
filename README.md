@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 106** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 107** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -205,3 +205,6 @@ Bug storico di `pkey()`: per le leggi senza cursore (id `law:ponte`) scambiava l
 
 ## v106 — Campagna più difficile
 Il guadagno di una campagna attiva (8 settimane, partito medio ≈13%) era +12/15 punti in facile. Ora, misurato su 24 simulazioni: facile ≈ +7/8, normale ≈ +5/6, difficile ≈ +4; per un partito piccolo (≈7%) +2 / +1,8 / +0,6. La difficoltà scala ora il peso della campagna (0,66/0,58/0,5), in facile i fondi iniziali sono −1, l'IA è un po' più attiva e il coefficiente CPB scende da 2,1 a 1,85. L'azione dall'opposizione non cambia. Stime mie, non calibrate su dati reali.
+
+## v107 — Sezione Leggi riordinata
+La scheda Leggi ha due viste: «Da proporre» (6 leggi per volta con «Mostra altre», filtro per tema chiuso di default, legge elettorale in cima) e «In vigore» (leggi approvate raggruppate per tema, con data e livello, «Modifica» a richiesta, e sotto il quadro normativo di partenza). Il quadro di partenza è descrittivo: scritto a mano per IT, DE, FR, ES, UK, US; per gli altri Paesi è un elenco generale, non specifico. Non è collegato alle meccaniche di gioco.
