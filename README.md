@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 107** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 108** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -208,3 +208,6 @@ Il guadagno di una campagna attiva (8 settimane, partito medio ≈13%) era +12/1
 
 ## v107 — Sezione Leggi riordinata
 La scheda Leggi ha due viste: «Da proporre» (6 leggi per volta con «Mostra altre», filtro per tema chiuso di default, legge elettorale in cima) e «In vigore» (leggi approvate raggruppate per tema, con data e livello, «Modifica» a richiesta, e sotto il quadro normativo di partenza). Il quadro di partenza è descrittivo: scritto a mano per IT, DE, FR, ES, UK, US; per gli altri Paesi è un elenco generale, non specifico. Non è collegato alle meccaniche di gioco.
+
+## v108 — Filtri per le leggi
+Nella scheda Leggi, «Filtri» combina: tema; gruppo che la legge favorisce; gruppo che non deve penalizzare; effetto sui conti (costa, risparmia, aumenta le entrate, neutro); esito previsto del voto; solo decretabili. Ordinamento per vicinanza al programma, costo, entrate, beneficio al gruppo scelto o nome. Valgono sia per «Da proporre» sia per «In vigore». Gli effetti sono quelli base della legge, prima di livelli ed emendamenti.

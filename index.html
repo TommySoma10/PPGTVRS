@@ -11137,7 +11137,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='107';
+window.GAME_VERSION='108';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -12230,19 +12230,45 @@ function rowForce(l0){
  const sun=S.sunsets&&S.sunsets.find(x=>x.id===l0.id);
  return `<div class="law done"><div class="row sp wrapr"><div><b>${E(nm)}</b> <span class="chip up">In vigore</span><div class="note">${E(l0.d)}</div></div><button class="btn sm" data-a="vopen" data-v="${l0.id}">${open?'Chiudi':'Modifica'}</button></div><div class="row wrapr" style="gap:5px;margin-top:6px">${origin(l0.id)}${lv}${fxChips(l0,3)}${sun?`<span class="chip">Scade ${E(seasonLabel(sun.t).toLowerCase())}</span>`:''}</div>${open?'<div style="margin-top:10px">'+lawCard(l0,'pm')+'</div>':''}</div>`}
 function forceView(){
- const all=inForce().filter(l=>!S.ui.lcat||l.cat===S.ui.lcat);
+ const all=lsort(inForce().filter(l=>(!S.ui.lcat||l.cat===S.ui.lcat)&&lpass(l)));
  if(!all.length)return '<p class="note">Non hai ancora approvato leggi in questa partita.</p>'+baseView();
  const by={};all.forEach(l=>(by[l.cat]=by[l.cat]||[]).push(l));
  return `<p class="note" style="margin:0 0 10px">Le leggi approvate in partita, per tema, e sotto il quadro normativo di partenza. Con «Modifica» puoi cambiarne il livello o riscriverle.</p>`+CATS.filter(([k])=>by[k]).map(([k,n])=>`<h3 style="margin:14px 0 6px">${E(n)} <span class="note">(${by[k].length})</span></h3>`+by[k].map(rowForce).join('')).join('')+baseView()}
 function propView(){
- const ls=LAWS.filter(l=>lawAvail(l)&&!l.ct&&!S.passed.includes(l.id)&&(!S.ui.lcat||l.cat===S.ui.lcat));
- const open=ls.map(l=>({l,s:support(S.me,l)})).sort((a,b)=>b.s-a.s).map(x=>x.l);
+ const ls=LAWS.filter(l=>lawAvail(l)&&!l.ct&&!S.passed.includes(l.id)&&(!S.ui.lcat||l.cat===S.ui.lcat)&&lpass(l));
+ let open=ls.map(l=>({l,s:support(S.me,l)})).sort((a,b)=>b.s-a.s).map(x=>x.l);
+ const vf=LF().vote;if(vf)open=open.filter(l=>{try{return !!voteLaw(l).pass===(vf==='y')}catch(e){return false}});
+ open=lsort(open);
  const n=S.ui.lmore||PAGE;const shown=open.slice(0,n);
  const ct=CO().bicam?LAWS.filter(l=>lawAvail(l)&&l.ct&&!S.passed.includes(l.id)&&(!S.ui.lcat||l.cat===S.ui.lcat)):[];
- return elawCard()+`<p class="note" style="margin:0 0 10px">${open.length} leggi ancora da fare, dalla più vicina al tuo programma. La previsione di voto tiene conto di posizioni, alleati e veti.${SEN()&&S.const.sen==='perfetto'?' Ogni legge deve passare identica alla Camera e al Senato.':''}</p><div class="grid g2">`+shown.map(l=>lawCard(l,'pm')).join('')+'</div>'+
+ return elawCard()+`<p class="note" style="margin:0 0 10px">${open.length} leggi${nF()?' con i filtri scelti':' ancora da fare'}. La previsione di voto tiene conto di posizioni, alleati e veti.${SEN()&&S.const.sen==='perfetto'?' Ogni legge deve passare identica alla Camera e al Senato.':''}</p><div class="grid g2">`+shown.map(l=>lawCard(l,'pm')).join('')+'</div>'+
  (open.length>n?`<div class="row" style="justify-content:center;margin:12px 0"><button class="btn" data-a="lmore" data-v="${n+PAGE}">Mostra altre ${Math.min(PAGE,open.length-n)} (${open.length-n} restanti)</button></div>`:(n>PAGE?`<div class="row" style="justify-content:center;margin:12px 0"><button class="btn sm" data-a="lmore" data-v="${PAGE}">Mostra meno</button></div>`:''))+
  (ct.length?`<h3 style="margin:16px 0 6px">Riforme costituzionali <span class="note">(${ct.length})</span></h3><p class="note">Hanno un iter proprio: si gestiscono dalla scheda Costituzione.</p>`:'')}
-function filt(){const c=S.ui.lcat||'';return `<details class="lfilt" style="margin:0 0 10px"><summary class="btn sm" style="display:inline-block">Tema: ${c?E(catName(c)):'tutti'} ▾</summary><div style="margin-top:6px">${catChips()}</div></details>`}
+const LF=()=>(S.ui.lf=S.ui.lf||{});
+function lpass(l){const f=LF();if(f.grp&&!((l.g||{})[f.grp]>0))return false;if(f.pen&&((l.g||{})[f.pen]<0))return false;
+ if(f.bud==='cost'&&!(l.cost>0))return false;if(f.bud==='save'&&!(l.cost<0))return false;if(f.bud==='rev'&&!(l.rev>0))return false;if(f.bud==='neutral'&&(l.cost||l.rev))return false;
+ if(f.dl&&!l.dl)return false;return true}
+function lsort(a){const f=LF();const k=f.sort||'prog';
+ if(k==='cost')return a.slice().sort((x,y)=>(x.cost||0)-(y.cost||0));
+ if(k==='rev')return a.slice().sort((x,y)=>(y.rev||0)-(x.rev||0));
+ if(k==='grp'&&f.grp)return a.slice().sort((x,y)=>(y.g[f.grp]||0)-(x.g[f.grp]||0));
+ if(k==='az')return a.slice().sort((x,y)=>lawName(x).localeCompare(lawName(y),'it'));
+ return a}
+function nF(){const f=LF();return ['grp','pen','bud','vote','dl'].filter(k=>f[k]).length+(S.ui.lcat?1:0)}
+function ch(k,v,t){const f=LF();const on=(f[k]||'')===v;return `<button class="btn sm ${on?'on pri':''}" data-a="lf" data-v="${k}:${v}">${t}</button>`}
+function filt(){const f=LF();const G=GROUPS.map(g=>[g.id,g.name]);
+ const row=(t,b)=>`<div style="margin:8px 0 2px"><span class="note">${t}</span></div><div class="row wrapr" style="gap:6px">${b}</div>`;
+ const n=nF();
+ return `<details class="lfilt" style="margin:0 0 10px"${n?' open':''}><summary class="btn sm" style="display:inline-block">Filtri${n?' ('+n+' attivi)':''} ▾</summary><div class="card" style="margin-top:6px">`+
+ row('Tema',`<button class="btn sm ${!S.ui.lcat?'on pri':''}" data-a="lcat" data-v="">Tutti</button>`+CATS.map(([k,nn])=>`<button class="btn sm ${S.ui.lcat===k?'on pri':''}" data-a="lcat" data-v="${k}">${E(nn)}</button>`).join(''))+
+ row('Favorisce',ch('grp','','Chiunque')+G.map(([k,nn])=>ch('grp',k,E(nn))).join(''))+
+ row('Non penalizza',ch('pen','','Nessun vincolo')+G.map(([k,nn])=>ch('pen',k,E(nn))).join(''))+
+ row('Effetto sui conti',ch('bud','','Tutti')+ch('bud','cost','Costa')+ch('bud','save','Risparmia')+ch('bud','rev','Aumenta le entrate')+ch('bud','neutral','Neutro'))+
+ row('Voto in Parlamento',ch('vote','','Tutte')+ch('vote','y','Passerebbe')+ch('vote','n','Non passerebbe'))+
+ row('Altro',`<button class="btn sm ${f.dl?'on pri':''}" data-a="lf" data-v="dl:${f.dl?'':'1'}">Solo decretabili</button>`)+
+ row('Ordina per',ch('sort','','Vicinanza al programma')+ch('sort','cost','Costo (dal più basso)')+ch('sort','rev','Entrate (dalle più alte)')+(f.grp?ch('sort','grp','Beneficio al gruppo scelto'):'')+ch('sort','az','Nome A–Z'))+
+ `<div class="row" style="margin-top:10px"><button class="btn sm" data-a="lf" data-v="reset:1">Azzera i filtri</button></div></div></details>`}
+function filtOld(){const c=S.ui.lcat||'';return `<details class="lfilt" style="margin:0 0 10px"><summary class="btn sm" style="display:inline-block">Tema: ${c?E(catName(c)):'tutti'} ▾</summary><div style="margin-top:6px">${catChips()}</div></details>`}
 lawsTab=function(){
  const sub=S.ui.lsub||'prop';const nf=inForce().length;
  const np=LAWS.filter(l=>lawAvail(l)&&!l.ct&&!S.passed.includes(l.id)).length;
@@ -12254,6 +12280,7 @@ act=function(a,v){
  if(a==='lmore'){S.ui.lmore=+v;render();return}
  if(a==='vopen'){S.ui.vopen=S.ui.vopen||{};S.ui.vopen[v]=!S.ui.vopen[v];render();return}
  if(a==='lcat'){S.ui.lmore=0}
+ if(a==='lf'){const [k,x]=String(v).split(':');const f=LF();if(k==='reset'){S.ui.lf={};S.ui.lcat=''}else{f[k]=x;if(k==='grp'&&!x&&f.sort==='grp')f.sort=''}S.ui.lmore=0;render();return}
  return _act.apply(this,arguments)};
 })();
 
