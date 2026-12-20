@@ -35,3 +35,13 @@ render=function(){const r=_r.apply(this,arguments);
  try{if(S&&S.me&&S.P&&S.P[S.me]){const l=lab(S.me);document.querySelectorAll('#app .pbar').forEach(row=>{const f=row.firstElementChild;if(f&&f.textContent.trim()===l)row.classList.add('mine')})}}catch(e){}
  return r};
 })();
+/* programma: le leggi senza cursore (es. «law:ponte») venivano scambiate per «law» + valore:
+   la spunta non si vedeva e ogni tocco aggiungeva un doppione */
+(function(){
+if(typeof pkey!=='function'||typeof pRange!=='function')return;
+const _k=pkey;
+pkey=function(id){if(typeof id!=='string')return _k(id);if(PFIX[id]||id==='goal:debt'||id.startsWith('C:'))return id;
+ const i=id.lastIndexOf(':');if(i<0)return id;const cand=id.slice(0,i);
+ let ok=false;try{ok=!!pRange(cand)}catch(e){}
+ return ok?cand:id};
+})();

@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 90** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 91** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -147,3 +147,6 @@ Righe scelte con barra laterale spessa, sfondo marcato e etichetta «✓ SCELTA�
 
 ## v90 — sigla del partito creato
 I partiti creati comparivano nelle liste (sondaggi, ecc.) come «U1». Ora hanno una sigla ricavata dalle iniziali del nome (es. «Nuova Rotta» → NR, unica tra i partiti) e il proprio partito è segnato con «· tu» nell'elenco dei sondaggi. Controllato in partita nella scheda Sondaggi; la sigla compare nelle altre liste che usano `lab()` ma non le ho controllate una per una.
+
+## v91 — programma: leggi selezionabili
+Bug storico di `pkey()`: per le leggi senza cursore (id `law:ponte`) scambiava l'ultima parte per un valore, quindi la spunta non compariva e ogni tocco aggiungeva un doppione che non si poteva togliere. Corretto in `more85.js`. Verificato con Playwright su tutte le 39 righe del programma (spunta e toglie, contatore coerente) e con una partita di 9 settimane dopo aver presentato il programma.
