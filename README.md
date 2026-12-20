@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 94** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 95** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -150,6 +150,9 @@ I partiti creati comparivano nelle liste (sondaggi, ecc.) come «U1». Ora hanno
 
 ## v91 — programma: leggi selezionabili
 Bug storico di `pkey()`: per le leggi senza cursore (id `law:ponte`) scambiava l'ultima parte per un valore, quindi la spunta non compariva e ogni tocco aggiungeva un doppione che non si poteva togliere. Corretto in `more85.js`. Verificato con Playwright su tutte le 39 righe del programma (spunta e toglie, contatore coerente) e con una partita di 9 settimane dopo aver presentato il programma.
+
+## v95
+- Chi governa guadagna consenso dai gruppi che le sue leggi aiutano (e lo perde da quelli che colpisce): un governo attivo può restare stabile o salire, uno fermo cala di circa 7 punti in 10 trimestri.
 
 ## v94
 - Turno settimanale: in partita governi una settimana alla volta (13 settimane = 1 trimestre). Il pulsante è «Chiudi la settimana»; il ritmo si cambia a inizio trimestre («Ritmo: settimanale/trimestrale»; i salvataggi vecchi restano trimestrali). Commissione 4 settimane, aula un provvedimento a settimana, decreto da convertire in 9 settimane. Economia, sondaggi, crisi di governo ed elezioni restano trimestrali (si chiudono alla settimana 13).

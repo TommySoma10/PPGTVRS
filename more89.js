@@ -1,6 +1,6 @@
 /* ===== v93: il consenso dipende davvero da ciò che fai (campagna, opposizione, governo) ===== */
 (function(){
-window.CONS={camp:3.4,opp:4,tv:1.5,dec:.82,role:.02};
+window.CONS={camp:3.4,opp:4,tv:1.5,dec:.82,role:.02,law:.03};
 let MUL=1;
 const mine=p=>typeof S!=='undefined'&&S&&p===S.me;
 const _camp=camp,_gm=gm;
@@ -20,6 +20,11 @@ endQuarter=function(){
 /* chi governa risponde della soddisfazione dei gruppi più di prima */
 const _ut=util;
 util=function(p,g,r){return _ut(p,g,r)+govRole(p.id)*(S.sat[g.id]-50)*CONS.role};
+/* chi governa raccoglie consenso dai gruppi che le sue leggi aiutano (e lo perde da chi colpiscono) */
+const _ap=afterPass;
+afterPass=function(l){const r=_ap.apply(this,arguments);
+ try{if(S.gov&&(S.gov.pm===S.me||S.gov.cab.includes(S.me))&&l&&l.g){Object.entries(l.g).forEach(([g,v])=>{if(S.P[S.me])_gm(S.me,g,CONS.law*(v>0?1:.6)*Math.max(-6,Math.min(6,v)))})}}catch(e){}
+ return r};
 const _act=act;
 act=function(a,v){
  if(typeof S!=='undefined'&&S&&S.screen!=='setup'&&!S.preview){
