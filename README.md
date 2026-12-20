@@ -109,4 +109,8 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 79** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 80** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+
+## v80 — schermata principale e nomi reali
+- Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
+- «Nomi reali»: un solo interruttore acceso/spento in fondo alla schermata iniziale (`more77.js`). Quando è acceso, nel testo mostrato 149 partiti e 141 leader di fantasia diventano i corrispondenti reali; gli eventi restano inventati e i leader sono quelli noti all'ultimo aggiornamento della tabella, quindi alcuni possono essere cambiati. Non vengono sostituiti i cognomi usati da soli nelle notizie né le sigle dei partiti.
