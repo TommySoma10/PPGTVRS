@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 86** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 87** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -133,3 +133,6 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 
 ## v86 — programma elettorale ridisegnato
 `more83.js` sostituisce la scheda del programma: contatore «N di 8» con barra, tre passi spiegati, promesse scelte come etichette da togliere con un tocco, sezioni con il numero di scelte che ricordano se sono aperte o chiuse (prima si richiudevano a ogni spunta), righe grandi e cliccabili, cursore visibile solo dopo la spunta, barra fissa in basso con «Presenta il programma». Provato con Playwright (spunta, cursore, rimozione, presentazione, stato delle sezioni) da telefono; non provato su tablet, Safari, lettori di schermo.
+
+## v87 — scelte del programma sempre visibili
+Righe scelte con barra laterale spessa, sfondo marcato e etichetta «✓ SCELTA»; nella barra fissa in basso un pannello «Rivedi le tue N scelte» (resta aperto mentre spunti) con il pulsante «Togli ✕» per ogni promessa.

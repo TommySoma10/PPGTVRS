@@ -11137,7 +11137,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='86';
+window.GAME_VERSION='87';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -11280,7 +11280,16 @@ const css=`
 .pg .sbody{padding:4px 12px 10px}
 .pg .sdesc{font-size:13px;color:var(--muted);margin:8px 0 2px}
 .pg .pr2{display:block;margin:8px 0;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);cursor:pointer}
-.pg .pr2.on{border-color:var(--g);background:color-mix(in srgb,var(--g) 9%,var(--surface))}
+.pg .pr2.on{border-color:var(--g);border-left-width:7px;background:color-mix(in srgb,var(--g) 16%,var(--surface));box-shadow:0 0 0 1px var(--g)}
+.pg .pr2 .bdg{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:var(--g);color:var(--accent-ink);font-size:11px;font-weight:700;letter-spacing:.03em;vertical-align:2px}
+.pg .sub{flex-wrap:wrap}
+.pg .rev{flex:1 0 100%;order:-1}
+.pg .rev summary{padding:6px 2px;background:none;font-size:13px;font-weight:600;color:var(--accent)}
+.pg .rev summary::after{content:"▴"}
+.pg .rev[open] summary::after{content:"▾";transform:none}
+.pg .rev .list{max-height:38vh;overflow:auto;display:grid;gap:6px;padding:4px 0 8px}
+.pg .rev .list button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--g);background:color-mix(in srgb,var(--g) 12%,var(--surface));color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer}
+.pg .rev .list b{flex:0 0 auto;font-size:12px;color:var(--accent)}
 .pg .pr2.off{opacity:.55;cursor:not-allowed}
 .pg .pr2 .r1{display:flex;gap:12px;align-items:flex-start}
 .pg .pr2 input[type=checkbox]{width:22px;height:22px;flex:0 0 22px;margin:1px 0 0;accent-color:var(--g)}
@@ -11307,7 +11316,7 @@ progRow=function(key,name,g,extra){
  const top=Object.entries(gg).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>GN[x[0]]?GN[x[0]].name.toLowerCase():'').filter(Boolean).join(', ');
  const full=!on&&d.length>=PROG_MAX;
  const nm=E(promName(id));
- return `<label class="pr2 ${on?'on':''} ${full?'off':''}"><span class="r1"><input type="checkbox" data-pr="${E(key)}" ${on?'checked':''} ${full?'disabled':''} aria-label="${nm}"><span><span class="nm">${nm}</span>${top?`<span class="lk" style="display:block">Piace a: ${E(top)}</span>`:''}${extra?`<span class="lk" style="display:block">${extra}</span>`:''}</span></span>${(r&&on)?`<span class="sl"><input type="range" data-prv="${E(key)}" min="${r.min}" max="${r.max}" step="${r.step}" value="${val}" aria-label="Entità: ${nm}"><span class="val">${E(r.fmt(val))}</span></span><span class="sl-hint" style="display:block">Trascina per scegliere di quanto: più è grande, più piace e più costa.</span>`:(r?`<span class="sl-hint" style="display:block">Dopo aver spuntato potrai scegliere l’entità.</span>`:'')}</label>`};
+ return `<label class="pr2 ${on?'on':''} ${full?'off':''}"><span class="r1"><input type="checkbox" data-pr="${E(key)}" ${on?'checked':''} ${full?'disabled':''} aria-label="${nm}"><span><span class="nm">${nm}${on?'<span class="bdg">✓ SCELTA</span>':''}</span>${top?`<span class="lk" style="display:block">Piace a: ${E(top)}</span>`:''}${extra?`<span class="lk" style="display:block">${extra}</span>`:''}</span></span>${(r&&on)?`<span class="sl"><input type="range" data-prv="${E(key)}" min="${r.min}" max="${r.max}" step="${r.step}" value="${val}" aria-label="Entità: ${nm}"><span class="val">${E(r.fmt(val))}</span></span><span class="sl-hint" style="display:block">Trascina per scegliere di quanto: più è grande, più piace e più costa.</span>`:(r?`<span class="sl-hint" style="display:block">Dopo aver spuntato potrai scegliere l’entità.</span>`:'')}</label>`};
 programCard=function(){const pr=S.prog;
  if(pr&&pr.t===S.t)return `<div class="card span pg"><h3>Il tuo programma è stato presentato</h3><div class="sel">${pr.list.map(id=>`<span class="pchip" style="cursor:default"><span>${E(promName(id))}</span></span>`).join('')}</div><p class="note" style="margin-top:8px">Se andrai al governo, alla fine della legislatura gli elettori conteranno le promesse mantenute e quelle tradite. Chi ne beneficia ti premia ora, in proporzione a quanto quei temi pesano nel dibattito.</p></div>`;
  const d=S.progDraft||[];const c=S.ui.pcat||'';const ls=progCands();const lim=S.ui.pmore?80:14;
@@ -11329,9 +11338,9 @@ programCard=function(){const pr=S.prog;
  ${sec('goal','Obiettivi economici','Traguardi su disoccupazione, crescita, prezzi, deficit e debito.',goals,false,nG)}
  ${sec('law','Leggi che prometti di approvare','Ordinate per gradimento tra i tuoi elettori. Se governi, dovrai farle approvare.',laws,true,nL)}
  ${refs?sec('ref','Riforme costituzionali','Cambiamenti alle istituzioni che i tuoi elettori vedono bene.',refs,false,nR):''}
- <div class="sub"><div class="t"><b>${d.length?`${d.length} ${d.length===1?'promessa scelta':'promesse scelte'}`:'Nessuna promessa scelta'}</b>${left>0?`Ne puoi aggiungere ancora ${left}.`:'Hai raggiunto il massimo: togline una per sceglierne un’altra.'}</div><button class="btn pri" data-a="progok" ${d.length?'':'disabled'}>Presenta il programma</button></div></div>`};
+ <div class="sub">${d.length?`<details class="rev" data-det="rev" ${getDet('rev')?'open':''}><summary>Rivedi le tue ${d.length} ${d.length===1?'scelta':'scelte'}</summary><div class="list">${d.map(id=>`<button data-rm="${E(pkey(id))}" aria-label="Togli: ${E(promName(id))}"><span>${E(promName(id))}</span><b>Togli ✕</b></button>`).join('')}</div></details>`:''}<div class="t"><b>${d.length?`${d.length} ${d.length===1?'promessa scelta':'promesse scelte'}`:'Nessuna promessa scelta'}</b>${left>0?`Ne puoi aggiungere ancora ${left}.`:'Hai raggiunto il massimo: togline una per sceglierne un’altra.'}</div><button class="btn pri" data-a="progok" ${d.length?'':'disabled'}>Presenta il programma</button></div></div>`};
 document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.matches&&t.matches('.pg details[data-det]')&&typeof S!=='undefined'&&S){S.ui.pdet=S.ui.pdet||{};S.ui.pdet[t.getAttribute('data-det')]=t.open}},true);
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.pchip[data-rm]');if(!b||typeof S==='undefined'||!S)return;const k=b.getAttribute('data-rm');S.progDraft=(S.progDraft||[]).filter(x=>pkey(x)!==k);const y=window.scrollY;render();window.scrollTo(0,y)},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rm]');if(!b||typeof S==='undefined'||!S)return;const k=b.getAttribute('data-rm');S.progDraft=(S.progDraft||[]).filter(x=>pkey(x)!==k);const y=window.scrollY;render();window.scrollTo(0,y)},true);
 })();
 
 /* ===== Statistiche (v49) ===== */
