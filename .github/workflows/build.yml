@@ -1,0 +1,20 @@
+name: build
+on: [push, pull_request]
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Ricostruisci e confronta
+        run: |
+          python3 build68.py
+          python3 assemble.py
+          git diff --exit-code -- index.html palazzo-iphone.html palazzo-ipad.html palazzo-mac.html sw.js
+      - name: Test principali
+        run: |
+          node c64.js index.html
+          node tel.js index.html
+          node tlaw.js index.html
+          node tcar76.js index.html
