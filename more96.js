@@ -18,7 +18,7 @@ if(typeof document!=='undefined'&&!document.getElementById('lr96')){const st=doc
 const f2=x=>Math.abs(x)<.1?Math.abs(x).toFixed(2).replace('.',','):fmt1(Math.abs(x));
 function moneyTag(l){const n=(l.cost||0)-(l.rev||0);return Math.abs(n)<.004?'':`<span class="chip">${n>0?'Costa':'Rende'} ${E(f2(n))}% PIL</span>`}
 function allFx(l){const f=Object.entries(l.g||{}).filter(x=>x[1]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));return f.length?`<div class="lbl" style="margin-top:10px">Effetti sui gruppi</div><div class="row wrapr" style="gap:5px">${f.map(([g,v])=>`<span class="chip ${v>0?'up':'dn'}">${v>0?'+':'−'} ${E(GN[g]?GN[g].name:g)}</span>`).join('')}</div>`:''}
-function pmFoot(l0,l){let vt=null;try{vt=voteLaw(l)}catch(e){}return (vt?`<div class="lbl">Previsione del voto</div>${voteBar(vt)}`:'')+`<div class="row wrapr" style="gap:6px;margin-top:10px"><button class="btn pri" data-a="dropen" data-v="${l0.id}">Apri il fascicolo e presenta →</button></div>`}
+function pmFoot(l0,l){let vt=null;try{vt=voteLaw(l)}catch(e){}return (vt?`<div class="lbl">Previsione del voto</div>${voteBar(vt)}`:'')+(window.covUI?covUI(l0,l):'')+`<div class="row wrapr" style="gap:6px;margin-top:10px"><button class="btn pri" data-a="dropen" data-v="${l0.id}">Apri il fascicolo e presenta →</button></div>`}
 function lrow(l0,mode,dot){
  const open=S.ui.lo===l0.id;let body='';
  if(open){let l=l0;try{l=composeLaw(l0,parOf(l0)?curLv(l0.id):null,clsOf(l0.id))}catch(e){}

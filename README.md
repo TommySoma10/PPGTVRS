@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 111** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 112** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -224,3 +224,11 @@ La scheda Leggi di opposizione e alleati usa lo stesso schema del governo: «Pro
 ## v111 — Leggi già in vigore in ogni Paese e scenario
 Ogni Paese (18) e ogni scenario storico (35) parte con le proprie leggi in vigore, scelte in base all'anno (da 3 a 15 per partita; es. l'ACA americana solo dal 2010, la Fornero italiana solo dal 2012, il salario minimo britannico dal 1999). Compaiono in «In vigore» con data e anno di entrata in vigore. Ognuna ha una controparte «Abrogare: …» tra le leggi da proporre: passa dal Parlamento come tutte le altre, ha costi/gettito ed effetti sui gruppi, e quando passa la norma esce dall'elenco. Anche i governi guidati dall'IA possono abrogarle.
 Limiti: i dati sono scritti da me a memoria (non controllati su fonti), gli effetti di abrogazione sono stime; le norme in vigore non producono effetti continui (i conti di partenza le includono già), pesano solo se abrogate.
+
+## v112 — Gestione economica dello Stato
+- **Scheda «Conti»:** conto economico completo (entrate per imposta, uscite per voce, leggi in vigore, misure temporanee, interessi), saldo, saldo primario, debito, spread; proiezione del debito a 5 anni e manovra strutturale necessaria a stabilizzarlo. Visibile anche all'opposizione.
+- **Leggi con copertura:** ogni legge che costa si finanzia col deficit, con tagli a una voce di spesa o con nuove imposte (quota 50% o 100%). Si vede il deficit residuo e i gruppi colpiti; a legge approvata la copertura entra nei conti (e viene annullata se il decreto decade). I partiti rispondono: i fiscalmente rigorosi puniscono le leggi scoperte, destra e sinistra le coperture opposte.
+- **Interventi nei conti (2 capitale):** revisione della spesa per voce (3 passaggi, risparmio decrescente), piano anti-evasione (evasione da 18% a minimo 8%, in passi), privatizzazioni (+2% PIL di incassi, −0,06% di dividendi l'anno).
+- **Curva di Laffer:** aliquote oltre il +5% del livello di partenza perdono gettito in modo più che proporzionale; tagli forti ne recuperano un poco.
+- **Servizi:** tagli o spese stabili alle voci spostano lentamente la soddisfazione dei gruppi interessati.
+Limiti: i coefficienti sono stime mie, non calibrate; il debito non ha ancora una struttura per scadenze oltre alle emissioni già presenti; non ci sono ancora imposte per aliquota (IRPEF a scaglioni, IVA a più aliquote) ma solo per grandi voci.
