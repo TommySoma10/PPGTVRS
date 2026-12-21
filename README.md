@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 108** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 109** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -211,3 +211,6 @@ La scheda Leggi ha due viste: «Da proporre» (6 leggi per volta con «Mostra al
 
 ## v108 — Filtri per le leggi
 Nella scheda Leggi, «Filtri» combina: tema; gruppo che la legge favorisce; gruppo che non deve penalizzare; effetto sui conti (costa, risparmia, aumenta le entrate, neutro); esito previsto del voto; solo decretabili. Ordinamento per vicinanza al programma, costo, entrate, beneficio al gruppo scelto o nome. Valgono sia per «Da proporre» sia per «In vigore». Gli effetti sono quelli base della legge, prima di livelli ed emendamenti.
+
+## v109 — Leggi dell'opposizione
+La scheda Leggi di opposizione e alleati usa lo stesso schema del governo: «Proposte/Da proporre» (6 per volta) e «In vigore» (leggi approvate per tema con data e quadro di partenza), con tutti i filtri e gli ordinamenti. Il filtro sul voto usa la previsione dell'opposizione.

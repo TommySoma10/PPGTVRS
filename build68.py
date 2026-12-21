@@ -66,4 +66,7 @@ P("if(CO().bicam&&!F.tecTried)","if(window.tecOK&&tecOK()&&!F.tecTried)")
 P("(pm==='TEC'?'Il Presidente della Repubblica ha affidato l’incarico a '","(pm==='TEC'?hosU()+' ha affidato l’incarico a '")
 t="+(p.camp[r.id]||0)+(p.gm[g.id]||0)";assert h.count(t)==1
 h=h.replace(t,"+(typeof CK==='function'?CK():1)*((p.camp[r.id]||0)+(p.gm[g.id]||0))")
+t="if(S.tab==='leg'){h+=apipePanel();h+=catChips();const ls=LAWS.filter(l=>lawAvail(l)&&!l.ct&&(!S.ui.lcat||l.cat===S.ui.lcat));const open=ls.filter(l=>!S.passed.includes(l.id)).map(l=>({l,s:support(S.me,l)})).sort((a,b)=>b.s-a.s).map(x=>x.l);"
+assert h.count(t)==1
+i=h.index(t);j=h.index("\n if(S.tab==='ele')h+=electTab('ai');",i);h=h[:i]+"if(S.tab==='leg')h+=apipePanel()+oppLawsTab(partner);"+h[j:]
 open('palazzo_v68.html','w').write(h)

@@ -63,6 +63,23 @@ lawsTab=function(){
  const np=LAWS.filter(l=>lawAvail(l)&&!l.ct&&!S.passed.includes(l.id)).length;
  const seg=`<div class="row" style="gap:6px;margin:0 0 10px"><button class="btn ${sub==='prop'?'on pri':''}" data-a="lsub" data-v="prop">Da proporre (${np})</button><button class="btn ${sub==='vig'?'on pri':''}" data-a="lsub" data-v="vig">In vigore (${nf})</button></div>`;
  return apipePanel()+pipePanel()+seg+filt()+(sub==='vig'?forceView():propView())};
+function oppProp(partner){
+ const ls=LAWS.filter(l=>lawAvail(l)&&!l.ct&&!S.passed.includes(l.id)&&(!S.ui.lcat||l.cat===S.ui.lcat)&&lpass(l));
+ let open=ls.map(l=>({l,s:support(S.me,l)})).sort((a,b)=>b.s-a.s).map(x=>x.l);
+ const vf=LF().vote;if(vf)open=open.filter(l=>{try{return !!voteLaw(l,S.me,{prev:true,opp:true}).pass===(vf==='y')}catch(e){return false}});
+ open=lsort(open);const n=S.ui.lmore||PAGE;
+ return `<p class="note" style="margin:0 0 10px">${partner?'Da alleato puoi chiedere al premier di portare in aula le tue leggi. Se passano, il merito è anche tuo.':'All’opposizione puoi presentare una proposta di legge (2 azioni): passa solo se in aula trovi i voti, anche tra i partiti di governo. Anche se viene bocciata, parli ai tuoi elettori.'} ${open.length} leggi${nF()?' con i filtri scelti':''}.</p><div class="grid g2">`+open.slice(0,n).map(l=>lawCard(l,'demand')).join('')+'</div>'+
+ (open.length>n?`<div class="row" style="justify-content:center;margin:12px 0"><button class="btn" data-a="lmore" data-v="${n+PAGE}">Mostra altre ${Math.min(PAGE,open.length-n)} (${open.length-n} restanti)</button></div>`:(n>PAGE?`<div class="row" style="justify-content:center;margin:12px 0"><button class="btn sm" data-a="lmore" data-v="${PAGE}">Mostra meno</button></div>`:''))}
+function oppForce(){
+ const all=lsort(inForce().filter(l=>(!S.ui.lcat||l.cat===S.ui.lcat)&&lpass(l)));
+ if(!all.length)return '<p class="note">Nessuna legge approvata finora.</p>'+baseView();
+ const by={};all.forEach(l=>(by[l.cat]=by[l.cat]||[]).push(l));
+ return `<p class="note" style="margin:0 0 10px">Le leggi approvate in partita, per tema, e sotto il quadro normativo di partenza.</p>`+CATS.filter(([k])=>by[k]).map(([k,nn])=>`<h3 style="margin:14px 0 6px">${E(nn)} <span class="note">(${by[k].length})</span></h3>`+by[k].map(l=>`<div class="law done"><div><b>${E(lawName(l))}</b> <span class="chip up">In vigore</span><div class="note">${E(l.d)}</div></div><div class="row wrapr" style="gap:5px;margin-top:6px">${origin(l.id)}${fxChips(l,3)}</div></div>`).join('')).join('')+baseView()}
+window.oppLawsTab=function(partner){
+ const sub=S.ui.lsub||'prop';const nf=inForce().length;
+ const np=LAWS.filter(l=>lawAvail(l)&&!l.ct&&!S.passed.includes(l.id)).length;
+ const seg=`<div class="row" style="gap:6px;margin:0 0 10px"><button class="btn ${sub==='prop'?'on pri':''}" data-a="lsub" data-v="prop">${partner?'Da proporre':'Proposte'} (${np})</button><button class="btn ${sub==='vig'?'on pri':''}" data-a="lsub" data-v="vig">In vigore (${nf})</button></div>`;
+ return seg+filt()+(sub==='vig'?oppForce():oppProp(partner))};
 const _act=act;
 act=function(a,v){
  if(a==='lsub'){S.ui.lsub=v;S.ui.lmore=0;render();return}
