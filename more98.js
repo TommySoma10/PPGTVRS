@@ -1,0 +1,201 @@
+/* [nome, cat, descrizione, dal, fino (0=ancora), e, s, v, costo abrogazione %PIL, gettito abrogazione %PIL, effetti gruppi abrogazione] */
+const BLD={
+IT:[
+['Riforma Fornero delle pensioni','soc','Età di vecchiaia a 67 anni (66 prima del 2019), calcolo contributivo per tutti e uscite anticipate legate agli anni di contributi.',2012,0,3,1,0,.9,0,{pen:5,lav:2,gio:-3,imp:-1}],
+['Legge Biagi e contratti flessibili','lav','Introduce contratti a progetto, somministrazione e lavoro intermittente: più flessibilità in entrata.',2003,2015,4,0,0,.1,0,{lav:3,pre:3,imp:-3}],
+['Jobs Act e contratto a tutele crescenti','lav','Per i nuovi assunti l’indennizzo sostituisce in larga parte il reintegro; decontribuzione per le assunzioni stabili.',2015,0,4,0,0,.2,0,{lav:3,pre:3,imp:-3,gio:1}],
+['Legge Bossi-Fini sull’immigrazione','sic','Ingresso regolato da quote e da un contratto di lavoro; respingimenti e permesso di soggiorno legato all’impiego.',2002,0,1,3,4,.05,0,{imp:-1,cet:2,rur:-3}],
+['Servizio sanitario nazionale con ticket','soc','Assistenza universale finanziata dalla fiscalità generale; compartecipazione alla spesa tramite ticket.',1978,0,-2,0,0,.15,0,{pen:2,lav:1,imp:-1}],
+['Riforma Gelmini dell’università','soc','Riordino degli atenei, tagli lineari e nuovo sistema di reclutamento dei docenti.',2010,0,2,0,0,.15,0,{stu:3,gio:2,dip:2,imp:-1}],
+['Imposta sul reddito a scaglioni progressivi','eco','Aliquote crescenti con il reddito, detrazioni per lavoro dipendente e per i figli a carico.',1974,0,-2,0,0,-.2,.3,{lav:-1,cet:-2,imp:-1}],
+['Reddito di cittadinanza (poi assegno di inclusione)','soc','Sostegno al reddito per le famiglie povere con obblighi di attivazione al lavoro.',2019,0,-4,0,0,.6,0,{pre:-4,lav:-1,gio:-1,rur:-3}],
+['Quota 100 e uscite anticipate','soc','Pensionamento anticipato con requisiti combinati di età e contributi.',2019,2021,-3,0,0,.4,0,{pen:-3,lav:-2,gio:2}],
+['Ammortizzatori sociali e cassa integrazione','lav','Sostegno al reddito per i lavoratori delle aziende in crisi, con ampie deroghe.',1975,0,-3,0,0,.25,0,{lav:-3,pre:-2,imp:1}],
+],
+DE:[
+['Salario minimo legale','lav','Soglia oraria nazionale fissata da una commissione paritetica e aggiornata nel tempo.',2015,0,-3,0,0,-.1,0,{lav:-3,pre:-3,imp:1}],
+['Agenda 2010 e riforme Hartz','lav','Sussidio di base per chi cerca lavoro con obblighi di attivazione, minijob e flessibilità.',2003,0,4,0,0,.3,0,{lav:2,pre:3,imp:-2}],
+['Freno all’indebitamento (Schuldenbremse)','eco','Il deficit strutturale federale non può superare lo 0,35% del PIL; i Länder non possono indebitarsi.',2009,0,5,0,0,.5,0,{lav:1,pen:1,cet:1,imp:-1}],
+['Pensione a 67 anni','soc','L’età di pensionamento sale gradualmente da 65 a 67 anni.',2007,0,3,0,0,.4,0,{pen:3,lav:2,gio:-2}],
+['Uscita dal nucleare','amb','Chiusura progressiva di tutte le centrali, completata nel 2023.',2011,0,-2,-2,0,.2,0,{imp:2,pen:-1,rur:-1}],
+['Legge sulle energie rinnovabili (EEG)','amb','Tariffe incentivanti e priorità di rete per le fonti rinnovabili.',2000,0,-3,-2,0,.3,-.1,{imp:2,cet:-1,pen:-1}],
+['Assicurazione sanitaria obbligatoria','soc','Casse pubbliche e assicurazioni private, con contributi divisi tra datore e lavoratore.',1883,0,-1,0,0,.2,0,{lav:-1,pen:-1,imp:1}],
+['Legge sulla cittadinanza','sic','Cittadinanza per nascita con requisiti sui genitori e naturalizzazione dopo anni di residenza.',2000,0,0,0,2,.0,0,{imp:-1,cet:2,rur:-2}],
+],
+FR:[
+['Settimana di 35 ore','lav','Durata legale del lavoro a 35 ore settimanali, con straordinari maggiorati.',2000,0,-4,0,0,-.1,0,{lav:-3,imp:3,pre:-1}],
+['Pensioni: età legale a 64 anni','soc','La riforma del 2023 porta gradualmente l’età legale da 62 a 64 anni.',2023,0,4,0,0,.5,0,{pen:4,lav:3,gio:-2}],
+['Pensioni: età legale a 62 anni','soc','Età legale di pensionamento a 62 anni dal 2010, con 41–43 annualità per il tasso pieno.',2011,2022,3,0,0,.4,0,{pen:3,lav:2,gio:-2}],
+['Imposta sulla ricchezza immobiliare (IFI)','eco','Dal 2018 sostituisce l’ISF e colpisce solo il patrimonio immobiliare.',2018,0,5,0,0,-.2,.15,{lav:3,gio:2,imp:-3,cet:-3}],
+['Imposta di solidarietà sulla fortuna (ISF)','eco','Imposta annua sui grandi patrimoni, abolita nel 2018.',1989,2017,-5,0,0,-.3,.4,{lav:2,gio:2,imp:-3}],
+['Salario minimo (SMIC)','lav','Salario minimo interprofessionale indicizzato all’inflazione.',1970,0,-3,0,0,-.1,0,{lav:-3,pre:-3,imp:1}],
+['Allocations chômage','lav','Indennità di disoccupazione con durata e importo fissati dalla legge e dalle parti sociali.',1958,0,-2,0,0,.25,0,{lav:-3,pre:-3}],
+['Laicità nella scuola e nello spazio pubblico','dir','Divieto dei simboli religiosi ostentati a scuola e nel servizio pubblico (legge del 2004).',2004,0,0,-1,2,0,0,{cet:2,rur:-2}],
+],
+ES:[
+['Riforma del lavoro del 2012','lav','Licenziamento più semplice, indennizzo ridotto, contrattazione aziendale prevalente.',2012,2021,5,0,0,.1,0,{lav:3,pre:3,imp:-3}],
+['Riforma del lavoro del 2021','lav','Limita i contratti a termine e rilancia il contratto a tempo indeterminato.',2022,0,-3,0,0,.0,0,{imp:-3,pre:-3,lav:2}],
+['Salario minimo interprofesional','lav','Aggiornato per decreto con la consultazione delle parti sociali.',2004,0,-3,0,0,-.05,0,{lav:-2,pre:-2,imp:1}],
+['Ingreso mínimo vital','soc','Reddito minimo statale per le famiglie in povertà.',2020,0,-3,0,0,.3,0,{pre:-3,lav:-1,rur:-2}],
+['Legge sull’eutanasia','dir','Aiuto a morire con procedura e controlli di garanzia.',2021,0,0,-5,0,0,0,{cet:2,pen:2,rur:2}],
+['Legge sul matrimonio egualitario','dir','Il matrimonio civile è aperto alle coppie dello stesso sesso.',2005,0,0,-5,0,0,0,{cet:2,rur:3,pen:2}],
+['Pensioni indicizzate all’inflazione','soc','Rivalutazione annuale legata all’IPC dal 2023.',2023,0,-3,0,0,.3,0,{pen:-4,lav:-1,gio:2}],
+['Sistema delle autonomie territoriali','ist','Diciassette comunità autonome con competenze su sanità, scuola e fisco regionale.',1978,0,0,0,-4,.0,0,{rur:-2,cet:1}],
+],
+UK:[
+['National Living Wage','lav','Salario minimo orario per gli adulti, aggiornato ogni anno.',2016,0,-3,0,0,-.05,0,{lav:-2,pre:-3,imp:1}],
+['Universal Credit','soc','Sussidio unico che ha riunito sei prestazioni, con tetti e condizionalità.',2013,0,3,0,0,.4,0,{pre:-3,lav:-1,rur:-2}],
+['Tetto al sussidio per i figli (two-child limit)','soc','Il sussidio per i figli copre solo i primi due.',2017,0,4,2,0,.15,0,{pre:-3,gio:-2,rur:-1}],
+['Legge sul clima: emissioni zero al 2050','amb','Budget di carbonio quinquennali vincolanti fino all’azzeramento delle emissioni nette.',2008,0,-2,-2,0,.3,0,{imp:2,rur:1}],
+['Uscita dall’Unione europea','ist','In vigore dal 2020, con l’accordo di commercio e cooperazione.',2020,0,3,2,6,.8,0,{imp:-3,cet:-2,gio:-4,pre:-3}],
+['Devolution a Scozia, Galles e Irlanda del Nord','ist','Parlamenti e governi propri con ampie competenze.',1999,0,0,-1,-5,0,0,{rur:3,cet:-1}],
+['Servizio sanitario nazionale (NHS)','soc','Cure gratuite al momento dell’erogazione, finanziate dalla fiscalità generale.',1948,0,-3,0,0,.2,0,{pen:2,lav:1,imp:-1}],
+['Legge sull’uguaglianza (Equality Act)','dir','Divieto di discriminazione per età, genere, etnia, religione, disabilità.',2010,0,-1,-3,0,.0,0,{cet:2,rur:3}],
+],
+US:[
+['Affordable Care Act','soc','Obbligo di copertura, sussidi e divieto di rifiutare chi ha patologie preesistenti.',2010,0,-4,0,0,.7,0,{lav:-3,pre:-3,imp:2}],
+['Tax Cuts and Jobs Act','eco','Aliquote federali ridotte per persone e imprese.',2018,2025,5,0,0,-.0,.9,{imp:-3,cet:-1,lav:2}],
+['Medicare e Medicaid','soc','Assistenza pubblica per anziani e per redditi bassi.',1965,0,-4,0,0,.9,0,{pen:6,pre:4,lav:2}],
+['Social Security','soc','Pensione pubblica a ripartizione finanziata dai contributi.',1935,0,-3,0,0,.9,0,{pen:7,lav:2,gio:-2}],
+['Salario minimo federale','lav','Fermo a 7,25 dollari l’ora dal 2009; molti Stati hanno soglie più alte.',2009,0,-3,0,0,-.05,0,{lav:-2,pre:-3,imp:1}],
+['Dodd-Frank sulla finanza','eco','Regole su banche, derivati e protezione dei consumatori dopo la crisi del 2008.',2010,0,-3,0,0,.0,.1,{imp:2,cet:1,lav:-1}],
+['Inflation Reduction Act','amb','Incentivi alle energie pulite e tetti ai costi di alcuni farmaci.',2022,0,-4,-2,0,.5,-.2,{imp:2,rur:1,cet:-1}],
+['Legge sui diritti civili (Civil Rights Act)','dir','Vieta discriminazioni per razza, colore, religione, sesso e origine.',1964,0,-1,-3,0,0,0,{cet:2,rur:3}],
+],
+GR:[
+['Memorandum con la troika: tagli e riforme','eco','Pacchetto di austerità e riforme strutturali concordato con i creditori.',2010,2018,5,0,0,-1.0,.5,{pen:6,lav:4,pre:4,dip:5}],
+['Riforma delle pensioni Katrougalos','soc','Pensione nazionale e riduzione delle pensioni più alte.',2016,0,-2,0,0,.4,0,{pen:3,lav:1,imp:-1}],
+['Imposta unica sulla proprietà (ENFIA)','eco','Tassa annua sugli immobili introdotta durante la crisi.',2014,0,-3,0,0,-.5,.5,{rur:3,pen:2,imp:2}],
+['Salario minimo','lav','Salario minimo nazionale fissato per legge.',1990,0,-2,0,0,-.05,0,{lav:-2,pre:-2,imp:1}],
+['Legge sulla cittadinanza','sic','Cittadinanza per i figli di stranieri con residenza e scuola greca.',2010,0,0,-1,0,0,0,{cet:2,rur:-2}],
+],
+PT:[
+['Programma di aggiustamento con la troika','eco','Austerità e riforme strutturali concordate con i creditori.',2011,2014,5,0,0,-.8,.4,{pen:5,lav:4,pre:4,dip:5}],
+['Riforma del codice del lavoro','lav','Licenziamenti più facili e riduzione delle indennità.',2012,0,4,0,0,.1,0,{lav:3,pre:3,imp:-2}],
+['Tariffa sociale dell’energia','soc','Sconto in bolletta per le famiglie vulnerabili.',2010,0,-2,0,0,.05,0,{pen:2,pre:2}],
+['Salario minimo nazionale','lav','Fissato per decreto e aggiornato con le parti sociali.',1974,0,-3,0,0,-.05,0,{lav:-2,pre:-2,imp:1}],
+['Servizio sanitario nazionale','soc','Sanità universale e tendenzialmente gratuita.',1979,0,-3,0,0,.3,0,{pen:3,lav:2}],
+],
+NL:[
+['Pensione a 67 anni e mezzo','soc','L’età sale con la speranza di vita (AOW).',2013,0,3,0,0,.3,0,{pen:3,lav:2,gio:-2}],
+['Obbligo assicurativo sanitario','soc','Assicurazione sanitaria privata obbligatoria con premi sussidiati.',2006,0,2,0,0,.1,0,{pre:2,imp:-1}],
+['Legge sull’eutanasia','dir','Dal 2002 è legale con rigorosi criteri di cura.',2002,0,0,-5,0,0,0,{cet:2,rur:3}],
+['Interesse sul mutuo deducibile','inf','Detrazione degli interessi sul mutuo prima casa, in graduale riduzione.',1985,0,-1,0,0,.2,-.05,{imp:1,cet:2,pen:1}],
+['Sistema di contrattazione collettiva','lav','Accordi di settore estesi per legge a tutti i lavoratori.',1937,0,-2,0,0,0,0,{lav:-2,imp:1}],
+],
+PL:[
+['500+ sussidio per i figli','soc','Assegno mensile per ogni figlio, poi trasformato in «800+».',2016,0,-4,3,2,.9,0,{gio:-3,pen:2,rur:-3,pre:-3}],
+['Pensione a 60/65 anni','soc','Ripristino dell’età pensionabile abbassata (60 donne, 65 uomini).',2017,0,-3,0,0,.5,0,{pen:-3,lav:-2,gio:2}],
+['Riforma della magistratura','ist','Cambiamenti nella nomina dei giudici e nella disciplina della magistratura.',2017,0,0,2,3,0,0,{cet:3,stu:3,gio:3,rur:-3}],
+['Legge restrittiva sull’aborto','dir','Aborto consentito solo in casi molto limitati (stupro, pericolo di vita).',2020,0,0,5,3,0,0,{cet:-4,gio:-4,stu:-5,rur:3}],
+['Tassa bancaria','eco','Imposta sugli attivi delle banche introdotta nel 2016.',2016,0,-3,0,0,-.4,0,{imp:3,cet:1}],
+],
+AT:[
+['Pensioni: età legale 65/60','soc','Uomini a 65 anni, donne in graduale aumento fino a 65.',2024,0,3,0,0,.3,0,{pen:3,lav:2,gio:-2}],
+['Cassa integrazione («Kurzarbeit»)','lav','Riduzione concordata dell’orario con sostegno statale.',2009,0,-3,0,0,.2,0,{lav:-3,imp:1}],
+['Divieto di indossare il velo integrale','dir','Divieto di coprire il volto negli spazi pubblici (2017).',2017,0,0,3,4,0,0,{rur:2,pen:1,cet:-2}],
+['Imposta di successione abolita','eco','Imposta di successione abolita dal 2008.',2008,0,4,0,0,-.1,.1,{lav:1,imp:-2}],
+['Sistema di previdenza sociale (Sozialversicherung)','soc','Assicurazioni pubbliche di malattia, pensione e infortuni.',1955,0,-3,0,0,.3,0,{pen:3,lav:2}],
+],
+SE:[
+['Modello svedese di welfare: sanità e scuola universali','soc','Servizi pubblici finanziati da imposte elevate.',1980,0,-4,0,0,.9,0,{pen:5,lav:3,pre:3}],
+['Voucher scolastici e libera scelta','soc','Famiglie scelgono scuole pubbliche o private finanziate con voucher.',1992,0,4,0,0,.2,0,{gio:-2,cet:-2,imp:-1}],
+['Tetto di spesa e avanzo strutturale','eco','Regola di bilancio con obiettivo di avanzo dello 0,33% del PIL.',2000,0,4,0,0,.5,0,{imp:-1,cet:-1}],
+['Politica d’asilo restrittiva','sic','Permessi temporanei e requisiti più severi per i ricongiungimenti.',2016,0,1,3,4,.05,0,{imp:-1,cet:2,rur:-2}],
+['Imposta sul valore aggiunto del 25%','eco','Aliquota ordinaria elevata con riduzioni su beni essenziali.',1990,0,2,0,0,-.5,.7,{lav:3,pre:3}],
+],
+BE:[
+['Indicizzazione automatica dei salari','lav','I salari seguono l’inflazione con meccanismo automatico.',1920,0,-3,0,0,.4,0,{lav:-4,pen:-1,imp:2}],
+['Sistema federale e comunità linguistiche','ist','Competenze divise tra Stato, Regioni e Comunità.',1993,0,0,0,-4,0,0,{rur:2}],
+['Legge sull’eutanasia','dir','Legale dal 2002, esteso ai minori nel 2014.',2002,0,0,-5,0,0,0,{cet:2,rur:3}],
+['Pensione a 66-67 anni','soc','Età di vecchiaia in aumento graduale.',2025,0,3,0,0,.3,0,{pen:3,lav:2,gio:-2}],
+['Assicurazione disoccupazione senza limiti di durata','lav','Indennità senza scadenza ma decrescente.',1944,0,-3,0,0,.3,0,{lav:-3,pre:-3}],
+],
+IE:[
+['Aliquota societaria al 12,5%','eco','Imposta sulle imprese tra le più basse d’Europa (15% per i grandi gruppi dal 2024).',2003,0,5,0,0,-.9,.9,{imp:-3,lav:1,dip:-1}],
+['Misure di austerità post-2010','eco','Tagli di spesa e aumento di imposte durante il programma con la troika.',2010,2013,5,0,0,-.6,.3,{pen:4,lav:3,pre:3,dip:5}],
+['Referendum sul matrimonio egualitario','dir','Riconosciuto dal 2015 con voto popolare.',2015,0,0,-5,0,0,0,{cet:2,rur:3,pen:3}],
+['Ottavo emendamento abrogato','dir','Depenalizzazione dell’aborto dopo il referendum del 2018.',2018,0,0,-4,0,0,0,{cet:2,rur:3,pen:3}],
+['Servizio sanitario con liste d’attesa e assicurazione privata','soc','Sistema misto con copertura pubblica parziale.',1970,0,0,0,0,.2,0,{pen:2,lav:1,imp:-1}],
+],
+DK:[
+['Flessicurezza','lav','Licenziamenti facili, sussidi generosi e formazione obbligatoria.',1994,0,0,0,0,.4,0,{lav:-1,pre:-2,imp:2}],
+['Welfare universale finanziato dalle imposte','soc','Sanità, scuola e anziani garantiti a tutti.',1980,0,-4,0,0,.9,0,{pen:5,lav:3}],
+['Pensione a 68-70 anni','soc','L’età sale con la speranza di vita.',2022,0,4,0,0,.4,0,{pen:3,lav:2,gio:-2}],
+['Politica di asilo restrittiva','sic','Permessi temporanei, tetti ai ricongiungimenti.',2016,0,1,4,4,.05,0,{imp:-1,cet:2,rur:-2}],
+['Tassa sul carbonio e sull’energia','amb','Imposta su benzina e combustibili con gettito destinato alla transizione.',1992,0,-2,-2,0,.3,-.1,{imp:2,rur:-1}],
+],
+FI:[
+['Sistema sanitario municipale','soc','Sanità pubblica gestita da comuni e regioni.',1972,0,-3,0,0,.5,0,{pen:3,lav:2}],
+['Pensione a 65 anni con adeguamento alla speranza di vita','soc','Età di pensionamento legata alla speranza di vita.',2017,0,3,0,0,.3,0,{pen:3,lav:2,gio:-2}],
+['Reddito minimo di base','soc','Sostegno di base per i disoccupati di lungo periodo.',2017,0,-2,0,0,.2,0,{pre:-2,lav:-1}],
+['Scuola pubblica unica','soc','Scuola dell’obbligo statale con forte autonomia dei comuni.',1970,0,-3,0,0,.3,0,{gio:3,cet:2}],
+['Adesione alla NATO','ist','Ingresso nell’alleanza atlantica dal 2023.',2023,0,0,0,-2,.3,0,{rur:-2,pen:-1}],
+],
+CA:[
+['Medicare provinciale universale','soc','Assistenza sanitaria pubblica con standard nazionali (Canada Health Act).',1984,0,-4,0,0,.9,0,{pen:6,lav:3,pre:2}],
+['Tassa sul carbonio federale','amb','Prezzo sul carbonio con restituzione ai cittadini.',2019,0,-2,-2,0,.1,-.2,{imp:2,rur:-3,agr:-3}],
+['Legge sul matrimonio egualitario','dir','Riconoscimento delle coppie dello stesso sesso (2005).',2005,0,0,-5,0,0,0,{cet:2,rur:3}],
+['Regolazione della cannabis','dir','Uso ricreativo legale dal 2018.',2018,0,0,-3,0,.0,.05,{gio:3,cet:2,pen:-2}],
+['Assicurazione sull’occupazione','lav','Sussidi di disoccupazione finanziati da contributi.',1996,0,-2,0,0,.2,0,{lav:-3,pre:-3}],
+],
+JP:[
+['Sistema pensionistico universale e Kosei Nenkin','soc','Pensione di base più previdenza integrativa.',1986,0,-1,0,0,.5,0,{pen:4,lav:2}],
+['Imposta sui consumi del 10%','eco','Aliquota ordinaria al 10% con riduzione all’8% su alimentari.',2019,0,3,0,0,-.8,.9,{pen:3,lav:3,pre:3}],
+['Assicurazione sanitaria universale','soc','Copertura obbligatoria con compartecipazione al 30%.',1961,0,-2,0,0,.7,0,{pen:4,lav:2}],
+['Articolo 9 e politica di difesa','sic','Rinuncia alla guerra; Forze di autodifesa con vincoli.',1947,0,0,-2,-3,.8,0,{imp:1,pen:-1,gio:-1}],
+['Legge sul lavoro e orari','lav','Limiti agli straordinari e riforma del lavoro 2018.',2018,0,-1,0,0,.0,0,{lav:-2,gio:2,imp:1}],
+],
+};
+BLD.IT.push(
+['Statuto dei lavoratori e articolo 18','lav','Reintegro nel posto di lavoro per i licenziamenti illegittimi nelle aziende sopra i 15 dipendenti.',1970,2014,-4,0,0,.0,0,{lav:-4,pre:-2,imp:3}],
+['Divorzio e diritto di famiglia','dir','Scioglimento del matrimonio ammesso per legge; riforma del diritto di famiglia nel 1975.',1970,0,0,-5,0,0,0,{cet:-3,gio:-2,rur:3,pen:2}],
+['Scala mobile dei salari','lav','Adeguamento automatico dei salari all’inflazione.',1975,1984,-4,0,0,-.3,0,{lav:-5,pre:-2,imp:3}],
+['Cassa per il Mezzogiorno','inf','Intervento straordinario con fondi per infrastrutture e industrializzazione del Sud.',1950,1984,-3,0,0,-.35,0,{rur:-4,imp:-1}],
+['Riforma Amato delle pensioni','soc','Età di vecchiaia a 60/65 anni e calcolo legato alle retribuzioni di una carriera più lunga.',1992,2011,2,0,0,.35,0,{pen:3,lav:2,gio:-2}],
+['Legge Mammì sull’emittenza televisiva','ist','Regole per le reti private e i limiti alla concentrazione.',1990,0,2,0,0,.0,0,{cet:2,imp:-2}],
+['Cassa integrazione guadagni','lav','Sostegno al reddito per i lavoratori delle imprese in difficoltà.',1945,0,-3,0,0,.2,0,{lav:-3,pre:-1,imp:1}],
+['Previdenza pubblica INPS','soc','Pensioni e assicurazioni sociali gestite da un ente pubblico.',1933,0,-2,0,0,.4,0,{pen:4,lav:2}],
+['Imposta generale sull’entrata (IGE)','eco','Imposta a cascata sulle transazioni, poi sostituita dall’IVA.',1940,1972,1,0,0,-.5,.5,{lav:2,imp:2}]);
+BLD.PL.push(
+['Riforma delle pensioni a 67 anni','soc','Età di pensionamento portata gradualmente a 67 anni per uomini e donne.',2012,2016,4,0,0,.4,0,{pen:4,lav:3,gio:-2}],
+['Compromesso sull’aborto del 1993','dir','Interruzione di gravidanza consentita solo in tre casi (pericolo per la madre, stupro, malformazione grave).',1993,2019,0,4,2,0,0,{cet:-3,gio:-3,stu:-3,rur:2}],
+['Fondi pensione aperti (OFE)','soc','Pilastro privato di capitalizzazione obbligatoria nel sistema pensionistico.',1999,2014,3,0,0,-.3,0,{pen:1,imp:-1,cet:-1}],
+['Servizio sanitario con fondo assicurativo nazionale (NFZ)','soc','Contributi sanitari obbligatori gestiti da un fondo unico.',1999,0,-1,0,0,.3,0,{pen:2,lav:2}],
+['Salario minimo nazionale','lav','Fissato dal governo con consultazione delle parti sociali.',2003,0,-2,0,0,-.05,0,{lav:-2,pre:-2,imp:1}]);
+BLD.UK.push(
+['Leggi sui sindacati del 1980–1990','lav','Restrizioni agli scioperi, voto segreto obbligatorio e fine del closed shop.',1980,0,4,0,0,.0,0,{lav:3,imp:-3,pre:2}],
+['Privatizzazione di telecomunicazioni, gas, acqua ed elettricità','eco','Le imprese pubbliche sono state cedute a investitori privati.',1984,0,5,0,0,.4,-.1,{lav:3,pre:3,imp:-3}],
+['Diritto all’acquisto delle case popolari (Right to Buy)','inf','Gli inquilini degli alloggi popolari possono comprare con sconti.',1980,0,4,0,0,.1,-.1,{pre:3,imp:-2,gio:2}],
+['Salario minimo nazionale (NMW)','lav','Introdotto nel 1999 con una commissione indipendente.',1999,2015,-3,0,0,-.05,0,{lav:-2,pre:-3,imp:1}],
+['Human Rights Act','dir','Recepisce nel diritto britannico la Convenzione europea dei diritti dell’uomo.',1998,0,0,-3,-2,0,0,{cet:2,rur:-2}]);
+BLD.DE.push(
+['Cogestione nelle grandi imprese','lav','Rappresentanti dei lavoratori nei consigli di sorveglianza delle imprese sopra i 2.000 dipendenti.',1976,0,-3,0,0,0,0,{lav:-3,imp:2}],
+['Assicurazione di assistenza (Pflegeversicherung)','soc','Contributi obbligatori per l’assistenza a chi non è autosufficiente.',1995,0,-2,0,0,.4,0,{pen:3,lav:1}],
+['Pensione a ripartizione legata ai salari','soc','Le pensioni seguono la dinamica dei salari lordi.',1957,0,-2,0,0,.6,0,{pen:5,lav:2,gio:-2}]);
+BLD.US.push(
+['Americans with Disabilities Act','dir','Divieto di discriminazione verso le persone con disabilità.',1990,0,-1,-3,0,.0,0,{cet:2,rur:2}],
+['Earned Income Tax Credit','soc','Credito d’imposta per i lavoratori a basso reddito.',1975,0,-3,0,0,.2,0,{lav:-3,pre:-3,gio:-1}],
+['Clean Air Act','amb','Standard federali sulla qualità dell’aria e sulle emissioni.',1970,0,-3,-2,0,.05,0,{imp:3,agr:2,cet:-1}],
+['Glass–Steagall Act','eco','Separazione tra banche commerciali e d’investimento.',1933,1999,-3,0,0,.0,0,{imp:2,cet:1}]);
+
+/* ===== v111: leggi già in vigore in ogni Paese e in ogni scenario (e abrogazioni) ===== */
+(function(){
+const E=s=>esc(s);
+const mk=(cc,i,r)=>{const [nm,cat,d,y0,y1,e,s,v,cost,rev,g]=r;const pos={};if(e)pos.e=e;if(s)pos.s=s;if(v)pos.v=v;const neg={};Object.keys(pos).forEach(k=>neg[k]=-pos[k]);
+ return {B:{id:'bl_'+cc+i,name:nm,cat,d,pos,g:{},base:true,only:[],y0,y1,cc},
+         R:{id:'br_'+cc+i,name:'Abrogare: '+nm.charAt(0).toLowerCase()+nm.slice(1),cat,d:'Abroga la norma in vigore. '+d,pos:neg,g:{...g},cost:cost||undefined,rev:rev||undefined,cap:2,only:[cc],rep:'bl_'+cc+i,dl:false}}};
+Object.keys(BLD).forEach(cc=>BLD[cc].forEach((r,i)=>{const o=mk(cc,i,r);LAWS.push(o.B);LAWS.push(o.R)}));
+const _la=lawAvail;
+lawAvail=function(l){if(l&&l.base)return false;if(l&&l.rep)return !!(S&&S.passed&&S.passed.includes(l.rep))&&_la(l);return _la(l)};
+function yearNow(){const m=/(\d{4})$/.exec(String(S.cid||''));return m?+m[1]:2026}
+function seed(){
+ const cc=CID(),y=yearNow();const add=[];
+ LAWS.forEach(l=>{if(l.base&&l.cc===cc&&l.y0<=y&&(!l.y1||y<=l.y1))add.push(l.id)});
+ S.passed=S.passed||[];add.forEach(id=>{if(!S.passed.includes(id))S.passed.push(id)});S.blKey=cc+':'+y}
+const _ng=newGame;
+newGame=function(){const r=_ng.apply(this,arguments);try{if(S&&S.cid&&C[S.cid]&&!S.blKey)seed()}catch(e){}return r};
+const _ap=afterPass;
+afterPass=function(l){const r=_ap.apply(this,arguments);try{if(l&&l.rep){S.passed=S.passed.filter(x=>x!==l.rep);const b=LAWS.find(x=>x.id===l.rep);logm('Abrogata: '+(b?b.name:l.rep)+'.')}}catch(e){}return r};
+window.BLAW={has:()=>!!(S&&S.blKey),list:()=>LAWS.filter(l=>l.base&&S.passed.includes(l.id)),rep:id=>LAWS.find(x=>x.rep===id)};
+})();

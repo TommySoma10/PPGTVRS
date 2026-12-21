@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 110** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 111** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -220,3 +220,7 @@ La scheda Leggi di opposizione e alleati usa lo stesso schema del governo: «Pro
 - **Capo dello Stato:** scheda per tutti i Paesi (titolo, poteri, rigore nel rinvio delle leggi, scadenze). Le meccaniche specifiche (consultazioni, semestre bianco, elezione del Presidente) restano solo dell'Italia. Le descrizioni dei poteri sono scritte a mano.
 - **Leggi:** elenco a righe per nome; un clic apre tutti i dettagli (effetti, costi, previsione di voto, fascicolo). Vale per Da proporre, In vigore, opposizione e legge elettorale.
 - **Campagna:** pesi per difficoltà ridotti ancora (0,55/0,48/0,42). Partito medio, 8 settimane: facile ≈ +5,7, normale ≈ +4,0 punti.
+
+## v111 — Leggi già in vigore in ogni Paese e scenario
+Ogni Paese (18) e ogni scenario storico (35) parte con le proprie leggi in vigore, scelte in base all'anno (da 3 a 15 per partita; es. l'ACA americana solo dal 2010, la Fornero italiana solo dal 2012, il salario minimo britannico dal 1999). Compaiono in «In vigore» con data e anno di entrata in vigore. Ognuna ha una controparte «Abrogare: …» tra le leggi da proporre: passa dal Parlamento come tutte le altre, ha costi/gettito ed effetti sui gruppi, e quando passa la norma esce dall'elenco. Anche i governi guidati dall'IA possono abrogarle.
+Limiti: i dati sono scritti da me a memoria (non controllati su fonti), gli effetti di abrogazione sono stime; le norme in vigore non producono effetti continui (i conti di partenza le includono già), pesano solo se abrogate.
