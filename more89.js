@@ -1,6 +1,6 @@
 /* ===== v93: il consenso dipende davvero da ciò che fai (campagna, opposizione, governo) ===== */
 (function(){
-window.CONS={camp:3.0,dm:{easy:.66,norm:.58,hard:.5},opp:4,tv:1.5,dec:.82,role:.02,law:.03};
+window.CONS={camp:3.0,dm:{easy:.55,norm:.48,hard:.42},opp:4,tv:1.5,dec:.82,role:.02,law:.03};
 let MUL=1;
 const mine=p=>typeof S!=='undefined'&&S&&p===S.me;
 const _camp=camp,_gm=gm;

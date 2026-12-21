@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 109** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 110** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -214,3 +214,9 @@ Nella scheda Leggi, «Filtri» combina: tema; gruppo che la legge favorisce; gru
 
 ## v109 — Leggi dell'opposizione
 La scheda Leggi di opposizione e alleati usa lo stesso schema del governo: «Proposte/Da proporre» (6 per volta) e «In vigore» (leggi approvate per tema con data e quadro di partenza), con tutti i filtri e gli ordinamenti. Il filtro sul voto usa la previsione dell'opposizione.
+
+## v110 — Aula, Capo dello Stato per tutti, elenco leggi, campagna
+- **Aula:** nuova scheda con emiciclo, maggioranza, ordine del giorno con previsione di voto per partito, voto del proprio gruppo (sì/astensione/no, contro la linea del partito costa credibilità), «Porta al voto adesso» (1 capitale) e registro degli ultimi voti. Per governo e opposizione.
+- **Capo dello Stato:** scheda per tutti i Paesi (titolo, poteri, rigore nel rinvio delle leggi, scadenze). Le meccaniche specifiche (consultazioni, semestre bianco, elezione del Presidente) restano solo dell'Italia. Le descrizioni dei poteri sono scritte a mano.
+- **Leggi:** elenco a righe per nome; un clic apre tutti i dettagli (effetti, costi, previsione di voto, fascicolo). Vale per Da proporre, In vigore, opposizione e legge elettorale.
+- **Campagna:** pesi per difficoltà ridotti ancora (0,55/0,48/0,42). Partito medio, 8 settimane: facile ≈ +5,7, normale ≈ +4,0 punti.
