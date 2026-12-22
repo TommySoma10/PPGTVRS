@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 112** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 113** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -232,3 +232,6 @@ Limiti: i dati sono scritti da me a memoria (non controllati su fonti), gli effe
 - **Curva di Laffer:** aliquote oltre il +5% del livello di partenza perdono gettito in modo più che proporzionale; tagli forti ne recuperano un poco.
 - **Servizi:** tagli o spese stabili alle voci spostano lentamente la soddisfazione dei gruppi interessati.
 Limiti: i coefficienti sono stime mie, non calibrate; il debito non ha ancora una struttura per scadenze oltre alle emissioni già presenti; non ci sono ancora imposte per aliquota (IRPEF a scaglioni, IVA a più aliquote) ma solo per grandi voci.
+
+## v113 — Imposte dettagliate
+Nella scheda «Conti»: scaglioni dell'imposta sul reddito (aliquote e soglie, aggiunta/rimozione, aliquota unica), IVA ordinaria e ridotta, imposta sui profitti, per 18 Paesi. Si vedono gettito, gruppi colpiti, quanto paga un reddito basso/mediano/alto/altissimo e il voto previsto; la riforma passa in Parlamento (2 capitale, una all'anno). Il gettito considera la reazione dell'imponibile alle aliquote. Struttura semplificata (senza detrazioni, contributi, addizionali); negli scenari storici si usa quella di oggi, non quella dell'epoca.

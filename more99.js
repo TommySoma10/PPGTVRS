@@ -73,6 +73,7 @@ function tesTab(){
  tr.push(row('Altre entrate (contributi, imprese pubbliche)',f2(c.tax.tal)+'%',mld2(c.tax.tal)));
  if(M().rev)tr.push(row('Leggi in vigore',(M().rev>0?'+':'−')+f2(Math.abs(M().rev))+'%',mld2(Math.abs(M().rev))));
  if(e.evg)tr.push(row('Recupero dell’evasione',(e.evg>0?'+':'−')+f2(Math.abs(e.evg))+'%',mld2(Math.abs(e.evg))));
+ if(e.fiscD)tr.push(row('Riforme fiscali',(e.fiscD>0?'+':'−')+f2(Math.abs(e.fiscD))+'%',mld2(Math.abs(e.fiscD))));
  if(e.laf)tr.push(row('Perdita per aliquote troppo alte (curva di Laffer)',(e.laf>0?'−':'+')+f2(Math.abs(e.laf))+'%',mld2(Math.abs(e.laf)),'',e.laf>0?'ko':'ok'));
  tr.push(`<tr><td><b>Entrate totali</b></td><td class="r"><b>${f2(e.rev)}%</b></td><td class="r"><small>${mld2(e.rev)}</small></td></tr>`);
  h+=`<div class="card"><h3>Entrate</h3><table class="tbl"><tbody>${tr.join('')}</tbody></table></div>`;
@@ -85,6 +86,7 @@ function tesTab(){
  h+=`<div class="card"><h3>Uscite</h3><table class="tbl"><tbody>${sr.join('')}</tbody></table></div>`;
  const P=proj();const need=(e.avgR-(P.g+P.i))*e.debt/100;const gap=need-P.pb;
  h+=`<div class="card span"><h3>Sostenibilità del debito</h3><p class="note">Con la politica di oggi e la crescita attuale (${f2(P.g)}% reale, inflazione ${f2(P.i)}%), il debito va da ${fmt1(e.debt)}% a ${fmt1(P.out[5])}% del PIL tra cinque anni.</p><div class="row wrapr" style="gap:6px">${P.out.map((d,i)=>`<span class="chip ${d>e.debt+1?'dn':d<e.debt-1?'up':''}">${i?'+'+i+' anni':'oggi'} · ${fmt1(d)}%</span>`).join('')}</div><p class="note" style="margin-top:8px">${gap>.05?`Per stabilizzare il debito servirebbe un saldo primario di ${f2(need)}% del PIL: oggi è ${f2(pb)}%. Mancano ${f2(gap)} punti (${mld2(gap)}) di manovra strutturale.`:'Il saldo primario di oggi basta a stabilizzare il debito: gli interessi non lo fanno crescere più della ricchezza prodotta.'}</p>${sparkline(S.ehist.map(x=>x.debt))}</div>`;
+ h+=window.taxCard?taxCard():'';
  if(pm){
   const can=(t,q)=>S.t-(T.cd[t]??-99)>=q&&S.cap>=2;
   const cd=(t,q)=>{const r=q-(S.t-(T.cd[t]??-99));return r>0?` (tra ${r} trim.)`:''};
