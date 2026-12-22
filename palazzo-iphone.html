@@ -1979,7 +1979,7 @@ function genOpps(){const c=S.camp;const used=c.oppUsed||{};const pool=OPPS.filte
  for(let i=0;i<3&&pool.length;i++){const k=Math.floor(RNG()*pool.length);const o=pool.splice(k,1)[0];out.push({id:o.id,ctx:o.ctx?o.ctx():{}})}c.opps=out}
 function takeOpp(i){const c=S.camp;const it=(c.opps||[])[i];if(!it)return;const o=OPPS.find(x=>x.id===it.id);const a=o.a||0,f=o.f||0;
  if(c.act<a||c.funds<f)return;c.act-=a;c.funds-=f;const r=o.go(it.ctx);c.oppUsed=c.oppUsed||{};c.oppUsed[o.id]=(c.oppUsed[o.id]||0)+1;c.opps.splice(i,1);c.wlog.push(o.t+': '+r)}
-function oppCard(){const c=S.camp;if(!c.opps)genOpps();if(!c.opps.length)return '';
+function oppCard(){const c=S.camp;if(!c.opps)genOpps();c.opps=c.opps.filter(it=>!it.ctx||!('p' in it.ctx)||S.P[it.ctx.p]);if(!c.opps.length)return '';
  return `<div class="card span"><h3>Occasioni della settimana</h3><p class="note" style="margin-bottom:8px">Inviti e opportunità che scadono a fine settimana.</p><div class="opts">${c.opps.map((it,i)=>{const o=OPPS.find(x=>x.id===it.id);const a=o.a||0,f=o.f||0;const cost=[a?a+(a>1?' azioni':' azione'):'',f?f+' mln':''].filter(Boolean).join(' + ')||'gratis';return `<button class="btn" data-a="opp" data-v="${i}" ${c.act<a||c.funds<f?'disabled':''}><b>${esc(o.t)}</b><span>${esc(o.d(it.ctx))}</span><span class="mono">${cost}</span></button>`}).join('')}</div></div>`}
 function campAction(kind,arg){
  const c=S.camp;if(c.act<=0&&kind!=='spot')return;
@@ -11186,7 +11186,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='124';
+window.GAME_VERSION='125';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};

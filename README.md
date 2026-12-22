@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 124** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 125** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -283,3 +283,6 @@ Limiti: dati economici, fiscali, seggi e leggi in vigore sono scritti a memoria 
 - Corretti: grafici vuoti nella scheda Moneta, «undefined» nello scioglimento del Sejm, «NaN» negli Stati contesi, errore nella festa di partito negli scenari storici, copia negli appunti, tabelle e fasi delle leggi troppo larghe sui telefoni, monarchie non riconosciute (Belgio, Svezia, Danimarca, Giappone, Canada).
 
 Limiti: gli effetti di forme di Stato e regimi sono stime di gioco, non calibrate su dati reali.
+
+## v125
+- Corretto un errore nelle «Occasioni della settimana» della campagna quando il rivale citato non esiste più.
