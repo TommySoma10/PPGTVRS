@@ -87,36 +87,16 @@ function fragility(){
  f+=breakers().length?15:-10;
  return clamp(Math.round(f),0,100);
 }
-function oppCard(){
- oppInit();const f=fragility();const b=Math.round(S.opp.blame);const pr=Math.round(clamp((f-35)/110,.03,.5)*(breakers().length?1:.4)*100);
- const bar=(v,col)=>`<div class="meter"><i style="width:${v}%;background:${col}"></i></div>`;
- const B=(k,t,c,d)=>`<button class="btn" data-a="opp2" data-v="${k}" ${S.cap<c?'disabled':''}><b>${t}${c?' · '+c:''}</b><span>${d}</span></button>`;
- return `<div class="card" style="margin-bottom:12px;border-color:var(--accent)"><div class="lbl">Missione dell’opposizione</div><h3 style="margin:4px 0 6px">Far cadere il governo, senza farti dare la colpa</h3><p class="note">Se il governo cade mentre gli elettori ti vedono come un partito responsabile, guadagni consensi. Se cade mentre ti accusano di averlo voluto a ogni costo, li perdi. Governi fatti cadere finora: <b>${(S.stats&&S.stats.opp)||0}</b>.</p><div class="stack" style="gap:8px;margin:8px 0"><div><div class="row sp"><span>Fragilità del governo</span><b class="mono">${f}</b></div>${bar(f,f>60?'var(--good)':'var(--accent)')}</div><div><div class="row sp"><span>Colpa che ti attribuiscono</span><b class="mono ${b>50?'ko':''}">${b}</b></div>${bar(b,b>50?'var(--bad)':'var(--warn)')}<small class="muted">Sopra 50 un governo caduto ti costa voti.</small></div></div><div class="opts">${B('mozione','Mozione di sfiducia',2,'Probabilità di successo circa '+pr+'%. Se fallisce, ti accusano di strumentalità')}${B('proposta','Proposta alternativa credibile',1,'Cala la colpa che ti attribuiscono')}${B('appello','Appello ai partner di governo',1,'Indebolisci l’alleato più fragile')}${B('piazza','Manifestazione di piazza',1,'Mobiliti lavoratori e pensionati, ma sale la colpa')}</div></div>`;
-}
 function breakers(){return govPartners().filter(p=>p!==S.me).filter(p=>{try{const cab=S.gov.cab.filter(x=>x!==p),sup=S.gov.sup.filter(x=>x!==p);return !confidence(S.gov.pm,cab,sup).pass}catch(e){return false}})}
 function weakestPartner(){const ps=govPartners().filter(p=>p!==S.me);return ps.sort((a,b)=>(S.gov.psat[a]??50)-(S.gov.psat[b]??50))[0]||null}
 function oppAct2(k){
  if(!isOpp())return;oppInit();const O=S.opp;
  if(k==='proposta'&&S.cap>=1){S.cap--;O.blame=clamp(O.blame-10,0,100);nearG().forEach(g=>gm(S.me,g,.02));S.unity=clamp(S.unity+1,0,100);logm('Presenti una proposta alternativa credibile: la colpa che ti attribuiscono cala.')}
  else if(k==='appello'&&S.cap>=1){const w=weakestPartner();if(!w)return;S.cap--;S.gov.psat[w]=clamp((S.gov.psat[w]??50)-6,0,100);S.rel[w]=(S.rel[w]||0)+6;O.blame=clamp(O.blame+3,0,100);logm('Appello a '+pn(w)+': l’alleato più fragile vacilla.')}
- else if(k==='piazza'&&S.cap>=1){S.cap--;['lav','pen','pre'].forEach(g=>gm(S.me,g,.02));ch(S.gov.pm,-.1);partnersSat(-2);O.blame=clamp(O.blame+5,0,100);logm('Manifestazione dell’opposizione: la piazza è piena, i giornali ne parlano.')}
- else if(k==='mozione'&&S.cap>=2){
-  S.cap-=2;O.tries++;const f=fragility();const br=breakers().sort((a,b)=>(S.gov.psat[a]??50)-(S.gov.psat[b]??50));const pr=clamp((f-35)/110,.03,.5)*(br.length?1:.4);const w=br[0]||weakestPartner();const pm=S.gov.pm;
-  if(w&&RNG()<pr){
-   logm('Mozione di sfiducia: '+pn(w)+' ritira il sostegno al governo.');partnerLeaves(w);
-   const fell=!S.gov||S.gov.pm!==pm||(S.modal&&S.modal.after==='aiCrisis');
-   if(fell){
-    if(O.blame<=50){S.stats.opp=(S.stats.opp||0)+1;GROUPS.forEach(g=>gm(S.me,g.id,.03));ch(S.me,.3);S.unity=clamp(S.unity+4,0,100);logm('Il governo cade e gli elettori non ti rimproverano: ne esci rafforzato.');openModal({kind:'msg',kick:'Opposizione',t:'Governo caduto, senza colpe',tx:'Il governo è caduto e agli occhi degli elettori l’opposizione ha fatto il suo dovere. Guadagni consensi.'})}
-    else{GROUPS.forEach(g=>gm(S.me,g.id,-.025));S.unity=clamp(S.unity-4,0,100);ch(S.me,-.2);logm('Il governo cade, ma gli elettori ti accusano di aver cercato solo la crisi.');openModal({kind:'msg',kick:'Opposizione',t:'Governo caduto, ma ti fanno pagare',tx:'Il governo è caduto, ma l’opinione pubblica ti ritiene responsabile dell’instabilità. Perdi consensi.'})}
-    O.blame=30;
-   } else {O.blame=clamp(O.blame+4,0,100);logm('Il governo regge anche senza '+pn(w)+'.')}
-  } else {O.blame=clamp(O.blame+8,0,100);ch(S.me,-.1);logm('La mozione di sfiducia fallisce: la maggioranza tiene e ti accusano di strumentalità.')}
- }
+ else if(k==='mozione')sfiduciaGo();
 }
 function nearG(){const P=me();return GROUPS.map(g=>({id:g.id,d:g.ideal.reduce((a,x,i)=>a+Math.abs(P.pos[i]-x),0)})).sort((a,b)=>a.d-b.d).slice(0,4).map(x=>x.id)}
-const _ra=renderAI;
-renderAI=function(){let h=_ra.apply(this,arguments);if(typeof h!=='string'||!S.gov||S.tab!=='pan'||!isOpp())return h;
- const k='<div class="grid g2"><div class="card"><h3>Le tue mosse</h3>';const i=h.indexOf(k);return i<0?h:h.slice(0,i)+oppCard()+h.slice(i)};
+window.OPP71={fragility:()=>{oppInit();return fragility()},weakest:weakestPartner};/* la scheda è in more117.js */
 const _oa=oppAction;
 oppAction=function(k,arg){const c0=S.cap;_oa.apply(this,arguments);if(isOpp()&&S.cap<c0){oppInit();const O=S.opp;
  if(k==='obstr')O.blame=clamp(O.blame+8,0,100);else if(k==='attack')O.blame=clamp(O.blame+2,0,100);else if(['bill','oppbill','demand'].includes(k))O.blame=clamp(O.blame-4,0,100)}};

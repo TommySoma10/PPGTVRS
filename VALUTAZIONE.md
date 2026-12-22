@@ -41,7 +41,7 @@ Lavoro: P = piccolo, M = medio, G = grande.
 | 5 | Lista delle cose da decidere in campagna | Coalizione, liste, slogan e programma si scelgono solo la prima settimana, sparsi in una pagina di 8.900 punti | Si perdono scelte importanti | Lista con quello che manca | P |
 | 6 | Sondaggi sul referendum | Si fa campagna senza sapere come va | Scelta alla cieca | Previsione dei sì e dell'affluenza | P |
 
-## Cosa toglierei o unirei (non lo faccio senza il tuo sì)
+## Cosa toglierei o unirei (approvato e fatto nella v134)
 
 - Unire **Statistiche, Storia ed Elettorato**, che ripetono gli stessi grafici.
 - Unire le due schede di azioni dell'opposizione: «Mozione di sfiducia» e la piazza compaiono due volte.
@@ -70,3 +70,21 @@ Sei legislature, 2 partite per caso (Italia e Germania), partito grande che part
 | Impopolare | 14,2 · 14,2 · 100% | 14,4 · 14,6 · 100% | 16,3 · 16,3 · 100% |
 
 Con 2 partite per caso le percentuali di sconfitta sono indicative. L'opportunista è stato misurato solo in normale e su 2 legislature. Chi spende senza freni perde voti ma non perde mai la guida del partito: da rivedere.
+
+## Stato alla versione 134
+
+Fatti: opposizione con impegno verso il partito, unione delle schede doppie, schermata iniziale più corta, dati della Svizzera.
+
+Guida del partito persa entro 5 legislature (Italia e Germania, 4 partite per caso, quindi indicativo):
+
+| Stile | Facile: governo, opposizione | Normale | Difficile |
+|---|---|---|---|
+| Competente | 0% · 25% | 25% · 50% | 0% · 25% |
+| Spendaccione | 25% · 50% | 0% · 25% | 25% · 50% |
+| Inerte | 0% · 100% | 25% · 100% | 50% · 50% |
+
+Con 12 partite (normale, opposizione, 4 legislature, tre Paesi) e un competente che dopo un impegno mancato sceglie quello prudente: competente 8%, spendaccione 33%.
+
+Trovati strada facendo: 95 leggi su 487 (partito di destra svizzero) costavano più di 3 punti di unità del proprio partito senza alcun avviso. Ora la riga compare prima di presentare la legge.
+
+Da rivedere: in normale lo spendaccione al governo non ha perso il posto in 4 partite su 4 (scende da 27,5% a 18,5%); le leggi già in vigore di fatto negli altri Paesi esteri possono ancora essere proposte.

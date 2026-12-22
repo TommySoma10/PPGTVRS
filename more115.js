@@ -63,7 +63,7 @@ const _cg=checkGameOver;checkGameOver=function(){
 const leg=()=>S.lastRes?S.lastRes.t:-1;
 const _sc=sfidaChoose;sfidaChoose=function(k){if(k==='vice'){if(S.viceT===leg())return;S.viceT=leg()}return _sc.apply(this,arguments)};
 const _rm=renderModal;renderModal=function(){let h=_rm.apply(this,arguments);
- try{if(S&&S.modal&&S.modal.kind==='sfida'&&!S.modal.res&&S.viceT===leg())h=h.replace(/<button([^>]*data-v="vice"[^>]*)>[\s\S]*?<\/button>/,'<button$1 disabled><b>Offri la vicesegreteria</b><span>L’hai già offerta in questa legislatura: stavolta vuole la guida</span></button>')}catch(e){}
+ try{if(S&&S.modal&&S.modal.kind==='sfida'&&!S.modal.res&&S.viceT===leg())h=h.replace(/<button([^>]*data-v="vice"[^>]*)>[\s\S]*?<\/button>/,'<button$1 disabled><b>Offri la vicesegreteria</b><span>'+((S.contoFail||0)>=2?'Due impegni mancati di fila: non si fida più della tua parola':'L’hai già offerta in questa legislatura: stavolta vuole la guida')+'</span></button>')}catch(e){}
  return h};
 
 /* ---------- lo si legge nella scheda Elettorato ---------- */

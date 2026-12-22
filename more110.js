@@ -1,6 +1,7 @@
 /* ===== v123: Svizzera — formula magica, nessuna sfiducia, referendum e iniziative popolari ===== */
 (function(){
 const coll=()=>!!(S&&S.const&&S.const.dir&&S.const.head==='parl'&&S.const.premier==='parl');
+window.collegial110=coll;
 const dd=()=>!!(S&&S.const&&S.const.dd);
 const is=()=>coll()||dd();
 const main=()=>S.plist.filter(p=>!S.P[p].np&&!S.P[p].fixed);

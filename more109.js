@@ -1,10 +1,10 @@
 /* ===== v123: Svizzera — dati del Paese (modello tecnico: Germania, via mkCountry) ===== */
 ELAWS.chpr={name:'Proporzionale per cantone',desc:'Ogni cantone è una circoscrizione e ripartisce i suoi seggi in proporzione, senza soglia nazionale.',uni:0,thr:0,method:'dhondt',pr:'district',ds:12};
 mkCountry('CH',{
- core:{name:'Svizzera',short:'Consiglio nazionale',chamber:'Consiglio nazionale',seats:200,gdp:850,instab:.6,rating:0,elaw:'chpr',thr:0,term:4,elecT:7,pmTitle:'Presidente della Confederazione',cur:'CHF',euro:false,
+ core:{name:'Svizzera',short:'Consiglio nazionale',chamber:'Consiglio nazionale',seats:200,gdp:882,instab:.6,rating:0,elaw:'chpr',thr:0,term:4,elecT:7,pmTitle:'Presidente della Confederazione',cur:'CHF',euro:false,
   sys:'Il Consiglio federale ha sette membri, divisi tra i quattro partiti maggiori secondo la «formula magica». Non esiste la sfiducia: il governo resta in carica tutta la legislatura. Quasi ogni legge può finire davanti al popolo con un referendum. Il Consiglio degli Stati non è simulato.',
-  econ:{gpot:1.5,ustar:4.5,g:1.3,u:4.6,i:.3,debt:37,avgR:1.0,pol:0,base:.5,basePrem:-20},
-  spend:{san:4.5,ist:5.4,pen:7,wel:5.8,inf:2.8,dif:.8,alt:6},tax:{tl:14,ti:3.2,iva:3.2,pat:2.5,tal:9.8}},
+  econ:{gpot:1.5,ustar:4.6,g:1.6,u:5.2,i:.7,debt:40.7,avgR:.9,pol:0,base:.6,basePrem:-20},
+  spend:{san:2.2,ist:5.6,pen:6.8,wel:5.6,inf:2.8,dif:.8,alt:7.5},tax:{tl:14,ti:3.2,iva:3.1,pat:2.5,tal:9.3}},
  regions:[
   {id:'ZH',name:'Zurigo',seats:36,mix:{gio:1.3,cet:1.3,imp:1.2,rur:.3},b:{VLB:.3,VER:.1,PSS:.05,CEN:-.3}},
   {id:'ML',name:'Espace Mittelland (Berna, Friburgo, Soletta, Neuchâtel, Giura)',seats:43,mix:{dip:1.2,rur:1.2,agr:1.3},b:{PSS:.1,UDC:.05,CEN:-.1}},
@@ -30,10 +30,10 @@ mkCountry('CH',{
   names:[['Lukas','Sophie','Marc','Laura','Daniel','Nadia','Andreas','Céline','Reto','Simona','Pierre','Ursula','Matteo','Regula','Fabian'],['Müller','Meier','Schmid','Keller','Weber','Favre','Rochat','Bernasconi','Bianchi','Huber','Frei','Gerber','Baumann','Dubois','Crivelli']],
   papers:[['Gazzetta Federale',0],['Berner Bote',5],['La Voix du Léman',-5],['Wirtschaftsblatt',2,1]],poll:['Istituto Elvetico','Sondaggi Alpini','Data Berna','Politforschung'],
   union:'l’unione sindacale',indus:'la federazione dell’economia',fp:{us:55,cn:45,ru:20},turn:.47,ep:0,
-  tax:{nm:'Imposta sul reddito',nt:18500,b:[[75000,8],[150000,18],[300000,28],[null,34]],med:80000,sh:8},prison:{cap:7400,occ:.93,c:140000},defb:.3,ccn:{a:'Il',n:'Tribunale federale'},ccp:.25,ret:65,topr:40,
+  tax:{nm:'Imposta sul reddito',nt:18500,b:[[75000,8],[150000,18],[300000,28],[null,34]],med:84300,sh:8},prison:{cap:7373,occ:.97,c:140000},defb:.3,ccn:{a:'Il',n:'Tribunale federale'},ccp:.25,ret:65,topr:40,
   unit:['Cantone','cantoni'],cdef:{head:'parl',premier:'parl',sen:'none',constr:false,age16:false,refProp:true,quorum:false},
   cproc:'Ogni modifica della Costituzione va al voto popolare e richiede la maggioranza dei votanti e dei Cantoni.',size:[180,220],
-  salmin:{n:20,d:22,min:18,max:26,step:.5,u:'CHF l’ora'},k:.09,pAvg:2400,medNet:5200,cons:6000,pop:9},
+  salmin:{n:20,d:22,min:18,max:26,step:.5,u:'CHF l’ora'},k:.091,pAvg:2400,medNet:5200,cons:6000,pop:9.1},
  ld:{UDC:LDK(52,'pop',['orat','terr','duro'],['sov','fam','rur'],'ZH','Guida il primo partito, tra governo e opposizione permanente sui temi europei.'),
   PSS:LDK(42,'dial',['social','stak','orat'],['lav','soc','amb'],'ML','Voce della sinistra, usa spesso referendum e iniziative.'),
   PLR:LDK(50,'dial',['tecn','navig','med'],['eco','lib','eur'],'LE','Avvocato, vicino al mondo delle imprese.'),

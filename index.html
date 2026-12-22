@@ -1361,7 +1361,7 @@ function logoCanvas(img,fix){const N=128,cv=document.createElement('canvas');cv.
   while(st.length){const i=st.pop();if(seen[i]||!dark(i))continue;seen[i]=1;a[i*4]=a[i*4+1]=a[i*4+2]=255;const px=i%N,py=(i/N)|0;if(px>0)st.push(i-1);if(px<N-1)st.push(i+1);if(py>0)st.push(i-N);if(py<N-1)st.push(i+N)}
   x.putImageData(d,0,0)}
  return cv.toDataURL('image/jpeg',.9)}
-function fixOldLogos(){if(typeof Image==='undefined'||typeof document==='undefined')return;const c=loadCustom();Object.keys(c).forEach(p=>{if(!c[p].logo||c[p].logoW||!S.P[p])return;const img=new Image();img.onload=()=>{try{setCustom(p,'logo',logoCanvas(img,true));setCustom(p,'logoW',1);render()}catch(e){}};img.src=c[p].logo})}
+function fixOldLogos(){if(!S||typeof Image==='undefined'||typeof document==='undefined')return;const c=loadCustom();Object.keys(c).forEach(p=>{if(!c[p].logo||c[p].logoW||!S.P[p])return;const img=new Image();img.onload=()=>{try{setCustom(p,'logo',logoCanvas(img,true));setCustom(p,'logoW',1);render()}catch(e){}};img.src=c[p].logo})}
 function applyCustom(){const c=loadCustom();Object.keys(c).forEach(p=>{const P=S.P[p];if(!P)return;['name','leader','color','logo','ab'].forEach(k=>{if(c[p][k])P[k]=c[p][k]});['tr','val'].forEach(k=>{if(c[p][k])P[k]=[...c[p][k]]})});setTimeout(fixOldLogos,0)}
 function setCustom(p,k,v){const c=loadCustom();c[p]=c[p]||{};c[p][k]=v;saveCustom(c);S.P[p][k]=v}
 function resetCustom(p){const c=loadCustom();delete c[p];saveCustom(c);const orig=CO().parties.find(x=>x.id===p);if(orig){['name','leader','color'].forEach(k=>S.P[p][k]=orig[k]);delete S.P[p].logo;delete S.P[p].ab}}
@@ -2322,10 +2322,11 @@ const GUIDE={
  res:['I risultati','Ecco i seggi. Se nessuno ha la maggioranza servono le consultazioni: un partito riceve l’incarico e cerca alleati.'],
  form:['Le consultazioni','Per governare ti servono abbastanza seggi. Offri ai partiti un ruolo nel governo o un appoggio esterno: ogni partito valuta quanto è vicino a te e cosa riceve in cambio.'],
  gov:['Governare','Ogni trimestre hai qualche punto di capitale politico. Proponi leggi dalla scheda Leggi, prepara il bilancio, tieni contenti gli alleati: se la loro fiducia scende troppo il governo cade. Quando hai finito, «Avanza» salta le settimane vuote e si ferma appena serve una tua decisione.'],
- opp:['All’opposizione','Usa le tue azioni per indebolire il governo, crescere nei territori e prepararti alle prossime elezioni. Se qualche alleato del governo è scontento, una mozione di sfiducia può farlo cadere.']};
+ opp:['All’opposizione','Usa le tue azioni per indebolire il governo, crescere nei territori e prepararti alle prossime elezioni. Se qualche alleato del governo è scontento, una mozione di sfiducia può farlo cadere: il pulsante dice quanti voti ci sono e quanti ne servono. Se guidi un partito che può governare, la direzione ti chiederà un impegno per le prossime elezioni.']};
 function guideCard(k){if(!S||!S.tut||S.tut[k]||!GUIDE[k])return '';const [t,x]=GUIDE[k];return `<div class="card" style="margin-bottom:12px;border-color:var(--accent)"><div class="lbl">Guida</div><h3 style="margin:4px 0 6px">${t}</h3><p class="note">${x}</p><div class="row wrapr" style="gap:6px;margin-top:8px"><button class="btn sm pri" data-a="tutok" data-v="${k}">Ho capito</button><button class="btn sm" data-a="tutoff">Disattiva la guida</button></div></div>`}
 function helpModal(){const sec=[['Come si vince','Non c’è un’unica vittoria: accumuli punti storici governando, vincendo elezioni, mantenendo le promesse e raggiungendo gli obiettivi di carriera (scheda Partito). La carriera finisce se il partito ti sfiducia, se perdi tre elezioni di fila, se resti senza seggi per due elezioni o se uno sfidante interno ti batte al congresso. Lo sfidante cresce quando i sondaggi sono sotto l’ultimo risultato, quando il partito è diviso e quando resti a lungo fuori dal governo: in «Da fare ora» compare l’avviso in tempo.'],
- ['Quanto si può crescere','Più voti hai guadagnato dall’inizio della legislatura, meno rende la mossa successiva. Le perdite invece contano per intero. Il margine rimasto è nella scheda Elettorato e dipende dalla difficoltà. Dopo il voto i sondaggi ripartono dal risultato delle urne.'],
+ ['All’opposizione','Se guidi un partito grande, o hai già governato, il partito ti chiede che cosa prometti per le prossime elezioni: tornare al governo, crescere o ricostruire. Più prometti, più il partito ti segue subito. Entrare al governo vale sempre come promessa mantenuta. Se manchi l’obiettivo si va al congresso, e alla seconda volta di fila non puoi più trovare un accordo con lo sfidante. La mozione di sfiducia si può presentare una volta a trimestre: votano sì le opposizioni e gli alleati del governo la cui fiducia è bassa. Ogni tentativo fallito aumenta la colpa che gli elettori ti attribuiscono.'],
+ ['Quanto si può crescere','Più voti hai guadagnato dall’inizio della legislatura, meno rende la mossa successiva. Le perdite invece contano per intero. Il margine rimasto è nella scheda Dati e dipende dalla difficoltà. Dopo il voto i sondaggi ripartono dal risultato delle urne.'],
  ['Settimane e capitale politico','Il gioco va a settimane, tredici per trimestre. Il capitale politico serve per leggi, bilancio e iniziative: quello che non usi resta, fino a 7. «Avanza» salta le settimane vuote e si ferma quando c’è una decisione da prendere, una legge in votazione o una scadenza.'],
  ['Campagna','Otto settimane, tre azioni ciascuna. Comizi, spot, temi, attacchi e occasioni spostano i voti regione per regione. A metà campagna c’è il dibattito TV. Ogni mossa sposta pochi decimi di punto a livello nazionale: contano la scelta e la varietà, perché ripetere lo stesso comizio rende sempre meno. Nella prima settimana si decidono liste, stile, slogan e programma: il riquadro «Da decidere» elenca quello che manca. Dopo il voto, «Perché è andata così» mostra in quali gruppi hai guadagnato o perso, con la causa.'],
  ['Parlamento','Le leggi passano in commissione, dove gli alleati chiedono emendamenti. Nel voto alcuni parlamentari della maggioranza possono ribellarsi; in Italia, sulle leggi istituzionali e sui diritti, il voto è segreto. La questione di fiducia ricompatta la maggioranza ma logora gli alleati. In Italia, Spagna e Grecia puoi governare per decreto, ma il Parlamento deve convertirlo. Nella scheda Leggi puoi cercare per parola; «Da valutare adesso» propone tre testi vicini al tuo partito che oggi avrebbero i voti. Le frecce indicano quanto un gruppo sarà contento o scontento.'],
@@ -5297,7 +5298,7 @@ function importData(txt){let d;try{d=JSON.parse(txt)}catch(e){EXMSG='Il file non
  if(d&&!d.app&&d.cid&&d.me&&d.P&&d.plist)d={app:'palazzo-e-piazza',save:d,custom:{}};
  if(!d||d.app!=='palazzo-e-piazza'){EXMSG='Questo file non è un salvataggio di Palazzo e Piazza.';return}
  let n=0;Object.keys(d.custom||{}).forEach(k=>{if(C[k]){saveCustomFor(k,d.custom[k]);n++}});
- if(d.save&&C[d.save.cid]){S=d.save;S.modal=null;S.queue=S.queue||[];save();EXMSG='Partita importata'+(n?' con le personalizzazioni di '+n+(n>1?' Paesi':' Paese'):'')+'.'}
+ if(d.save&&C[d.save.cid]){S=d.save;S.modal=null;S.queue=S.queue||[];save();if(typeof toast113==='function')setTimeout(()=>toast113(['Partita importata: riprendi da qui.'],[]),50);EXMSG='Partita importata'+(n?' con le personalizzazioni di '+n+(n>1?' Paesi':' Paese'):'')+'.'}
  else EXMSG=n?'Personalizzazioni importate per '+n+(n>1?' Paesi.':' Paese.'):'Nel file non c’era nulla da importare.'}
 function newPartyForm(){const c=CO();const mine=loadCustom().newp||[];const f=S.ui.np||{e:0,s:0,v:0};
  const sl=(k,i)=>`<div class="sl"><label for="np-${k}">${AXES[i]}: <span class="note">${AXLAB[i][0]} ↔ ${AXLAB[i][1]}</span></label><span class="d" id="npv-${k}">${f[k]>0?'+':''}${f[k]}</span><input id="np-${k}" type="range" min="-10" max="10" step="1" value="${f[k]}" data-npv="${k}"></div>`;
@@ -5385,9 +5386,6 @@ function renderSetup(){
  }
  h+='</div>';
  h+=achCard();
- if(slotsAll().length)h+=`<div class="card stack" style="margin-top:12px"><h3>Partite salvate</h3>${SLOTMSG?`<p class="note">${esc(SLOTMSG)}</p>`:''}${slotRows(false,SETUP.slotDel)}</div>`;
- h+=dataCard();
- if(!window.claude)h+='<p class="note" style="margin-top:10px">Versione offline: partite e personalizzazioni restano salvate in questo browser.</p>';
  return h+'</div>';
 }
 
@@ -7920,10 +7918,10 @@ Object.assign(GOVT,{DK:'presidente di Regione',FI:'presidente di Regione'});
 /* ===== v123: Svizzera — dati del Paese (modello tecnico: Germania, via mkCountry) ===== */
 ELAWS.chpr={name:'Proporzionale per cantone',desc:'Ogni cantone è una circoscrizione e ripartisce i suoi seggi in proporzione, senza soglia nazionale.',uni:0,thr:0,method:'dhondt',pr:'district',ds:12};
 mkCountry('CH',{
- core:{name:'Svizzera',short:'Consiglio nazionale',chamber:'Consiglio nazionale',seats:200,gdp:850,instab:.6,rating:0,elaw:'chpr',thr:0,term:4,elecT:7,pmTitle:'Presidente della Confederazione',cur:'CHF',euro:false,
+ core:{name:'Svizzera',short:'Consiglio nazionale',chamber:'Consiglio nazionale',seats:200,gdp:882,instab:.6,rating:0,elaw:'chpr',thr:0,term:4,elecT:7,pmTitle:'Presidente della Confederazione',cur:'CHF',euro:false,
   sys:'Il Consiglio federale ha sette membri, divisi tra i quattro partiti maggiori secondo la «formula magica». Non esiste la sfiducia: il governo resta in carica tutta la legislatura. Quasi ogni legge può finire davanti al popolo con un referendum. Il Consiglio degli Stati non è simulato.',
-  econ:{gpot:1.5,ustar:4.5,g:1.3,u:4.6,i:.3,debt:37,avgR:1.0,pol:0,base:.5,basePrem:-20},
-  spend:{san:4.5,ist:5.4,pen:7,wel:5.8,inf:2.8,dif:.8,alt:6},tax:{tl:14,ti:3.2,iva:3.2,pat:2.5,tal:9.8}},
+  econ:{gpot:1.5,ustar:4.6,g:1.6,u:5.2,i:.7,debt:40.7,avgR:.9,pol:0,base:.6,basePrem:-20},
+  spend:{san:2.2,ist:5.6,pen:6.8,wel:5.6,inf:2.8,dif:.8,alt:7.5},tax:{tl:14,ti:3.2,iva:3.1,pat:2.5,tal:9.3}},
  regions:[
   {id:'ZH',name:'Zurigo',seats:36,mix:{gio:1.3,cet:1.3,imp:1.2,rur:.3},b:{VLB:.3,VER:.1,PSS:.05,CEN:-.3}},
   {id:'ML',name:'Espace Mittelland (Berna, Friburgo, Soletta, Neuchâtel, Giura)',seats:43,mix:{dip:1.2,rur:1.2,agr:1.3},b:{PSS:.1,UDC:.05,CEN:-.1}},
@@ -7949,10 +7947,10 @@ mkCountry('CH',{
   names:[['Lukas','Sophie','Marc','Laura','Daniel','Nadia','Andreas','Céline','Reto','Simona','Pierre','Ursula','Matteo','Regula','Fabian'],['Müller','Meier','Schmid','Keller','Weber','Favre','Rochat','Bernasconi','Bianchi','Huber','Frei','Gerber','Baumann','Dubois','Crivelli']],
   papers:[['Gazzetta Federale',0],['Berner Bote',5],['La Voix du Léman',-5],['Wirtschaftsblatt',2,1]],poll:['Istituto Elvetico','Sondaggi Alpini','Data Berna','Politforschung'],
   union:'l’unione sindacale',indus:'la federazione dell’economia',fp:{us:55,cn:45,ru:20},turn:.47,ep:0,
-  tax:{nm:'Imposta sul reddito',nt:18500,b:[[75000,8],[150000,18],[300000,28],[null,34]],med:80000,sh:8},prison:{cap:7400,occ:.93,c:140000},defb:.3,ccn:{a:'Il',n:'Tribunale federale'},ccp:.25,ret:65,topr:40,
+  tax:{nm:'Imposta sul reddito',nt:18500,b:[[75000,8],[150000,18],[300000,28],[null,34]],med:84300,sh:8},prison:{cap:7373,occ:.97,c:140000},defb:.3,ccn:{a:'Il',n:'Tribunale federale'},ccp:.25,ret:65,topr:40,
   unit:['Cantone','cantoni'],cdef:{head:'parl',premier:'parl',sen:'none',constr:false,age16:false,refProp:true,quorum:false},
   cproc:'Ogni modifica della Costituzione va al voto popolare e richiede la maggioranza dei votanti e dei Cantoni.',size:[180,220],
-  salmin:{n:20,d:22,min:18,max:26,step:.5,u:'CHF l’ora'},k:.09,pAvg:2400,medNet:5200,cons:6000,pop:9},
+  salmin:{n:20,d:22,min:18,max:26,step:.5,u:'CHF l’ora'},k:.091,pAvg:2400,medNet:5200,cons:6000,pop:9.1},
  ld:{UDC:LDK(52,'pop',['orat','terr','duro'],['sov','fam','rur'],'ZH','Guida il primo partito, tra governo e opposizione permanente sui temi europei.'),
   PSS:LDK(42,'dial',['social','stak','orat'],['lav','soc','amb'],'ML','Voce della sinistra, usa spesso referendum e iniziative.'),
   PLR:LDK(50,'dial',['tecn','navig','med'],['eco','lib','eur'],'LE','Avvocato, vicino al mondo delle imprese.'),
@@ -10129,36 +10127,16 @@ function fragility(){
  f+=breakers().length?15:-10;
  return clamp(Math.round(f),0,100);
 }
-function oppCard(){
- oppInit();const f=fragility();const b=Math.round(S.opp.blame);const pr=Math.round(clamp((f-35)/110,.03,.5)*(breakers().length?1:.4)*100);
- const bar=(v,col)=>`<div class="meter"><i style="width:${v}%;background:${col}"></i></div>`;
- const B=(k,t,c,d)=>`<button class="btn" data-a="opp2" data-v="${k}" ${S.cap<c?'disabled':''}><b>${t}${c?' · '+c:''}</b><span>${d}</span></button>`;
- return `<div class="card" style="margin-bottom:12px;border-color:var(--accent)"><div class="lbl">Missione dell’opposizione</div><h3 style="margin:4px 0 6px">Far cadere il governo, senza farti dare la colpa</h3><p class="note">Se il governo cade mentre gli elettori ti vedono come un partito responsabile, guadagni consensi. Se cade mentre ti accusano di averlo voluto a ogni costo, li perdi. Governi fatti cadere finora: <b>${(S.stats&&S.stats.opp)||0}</b>.</p><div class="stack" style="gap:8px;margin:8px 0"><div><div class="row sp"><span>Fragilità del governo</span><b class="mono">${f}</b></div>${bar(f,f>60?'var(--good)':'var(--accent)')}</div><div><div class="row sp"><span>Colpa che ti attribuiscono</span><b class="mono ${b>50?'ko':''}">${b}</b></div>${bar(b,b>50?'var(--bad)':'var(--warn)')}<small class="muted">Sopra 50 un governo caduto ti costa voti.</small></div></div><div class="opts">${B('mozione','Mozione di sfiducia',2,'Probabilità di successo circa '+pr+'%. Se fallisce, ti accusano di strumentalità')}${B('proposta','Proposta alternativa credibile',1,'Cala la colpa che ti attribuiscono')}${B('appello','Appello ai partner di governo',1,'Indebolisci l’alleato più fragile')}${B('piazza','Manifestazione di piazza',1,'Mobiliti lavoratori e pensionati, ma sale la colpa')}</div></div>`;
-}
 function breakers(){return govPartners().filter(p=>p!==S.me).filter(p=>{try{const cab=S.gov.cab.filter(x=>x!==p),sup=S.gov.sup.filter(x=>x!==p);return !confidence(S.gov.pm,cab,sup).pass}catch(e){return false}})}
 function weakestPartner(){const ps=govPartners().filter(p=>p!==S.me);return ps.sort((a,b)=>(S.gov.psat[a]??50)-(S.gov.psat[b]??50))[0]||null}
 function oppAct2(k){
  if(!isOpp())return;oppInit();const O=S.opp;
  if(k==='proposta'&&S.cap>=1){S.cap--;O.blame=clamp(O.blame-10,0,100);nearG().forEach(g=>gm(S.me,g,.02));S.unity=clamp(S.unity+1,0,100);logm('Presenti una proposta alternativa credibile: la colpa che ti attribuiscono cala.')}
  else if(k==='appello'&&S.cap>=1){const w=weakestPartner();if(!w)return;S.cap--;S.gov.psat[w]=clamp((S.gov.psat[w]??50)-6,0,100);S.rel[w]=(S.rel[w]||0)+6;O.blame=clamp(O.blame+3,0,100);logm('Appello a '+pn(w)+': l’alleato più fragile vacilla.')}
- else if(k==='piazza'&&S.cap>=1){S.cap--;['lav','pen','pre'].forEach(g=>gm(S.me,g,.02));ch(S.gov.pm,-.1);partnersSat(-2);O.blame=clamp(O.blame+5,0,100);logm('Manifestazione dell’opposizione: la piazza è piena, i giornali ne parlano.')}
- else if(k==='mozione'&&S.cap>=2){
-  S.cap-=2;O.tries++;const f=fragility();const br=breakers().sort((a,b)=>(S.gov.psat[a]??50)-(S.gov.psat[b]??50));const pr=clamp((f-35)/110,.03,.5)*(br.length?1:.4);const w=br[0]||weakestPartner();const pm=S.gov.pm;
-  if(w&&RNG()<pr){
-   logm('Mozione di sfiducia: '+pn(w)+' ritira il sostegno al governo.');partnerLeaves(w);
-   const fell=!S.gov||S.gov.pm!==pm||(S.modal&&S.modal.after==='aiCrisis');
-   if(fell){
-    if(O.blame<=50){S.stats.opp=(S.stats.opp||0)+1;GROUPS.forEach(g=>gm(S.me,g.id,.03));ch(S.me,.3);S.unity=clamp(S.unity+4,0,100);logm('Il governo cade e gli elettori non ti rimproverano: ne esci rafforzato.');openModal({kind:'msg',kick:'Opposizione',t:'Governo caduto, senza colpe',tx:'Il governo è caduto e agli occhi degli elettori l’opposizione ha fatto il suo dovere. Guadagni consensi.'})}
-    else{GROUPS.forEach(g=>gm(S.me,g.id,-.025));S.unity=clamp(S.unity-4,0,100);ch(S.me,-.2);logm('Il governo cade, ma gli elettori ti accusano di aver cercato solo la crisi.');openModal({kind:'msg',kick:'Opposizione',t:'Governo caduto, ma ti fanno pagare',tx:'Il governo è caduto, ma l’opinione pubblica ti ritiene responsabile dell’instabilità. Perdi consensi.'})}
-    O.blame=30;
-   } else {O.blame=clamp(O.blame+4,0,100);logm('Il governo regge anche senza '+pn(w)+'.')}
-  } else {O.blame=clamp(O.blame+8,0,100);ch(S.me,-.1);logm('La mozione di sfiducia fallisce: la maggioranza tiene e ti accusano di strumentalità.')}
- }
+ else if(k==='mozione')sfiduciaGo();
 }
 function nearG(){const P=me();return GROUPS.map(g=>({id:g.id,d:g.ideal.reduce((a,x,i)=>a+Math.abs(P.pos[i]-x),0)})).sort((a,b)=>a.d-b.d).slice(0,4).map(x=>x.id)}
-const _ra=renderAI;
-renderAI=function(){let h=_ra.apply(this,arguments);if(typeof h!=='string'||!S.gov||S.tab!=='pan'||!isOpp())return h;
- const k='<div class="grid g2"><div class="card"><h3>Le tue mosse</h3>';const i=h.indexOf(k);return i<0?h:h.slice(0,i)+oppCard()+h.slice(i)};
+window.OPP71={fragility:()=>{oppInit();return fragility()},weakest:weakestPartner};/* la scheda è in more117.js */
 const _oa=oppAction;
 oppAction=function(k,arg){const c0=S.cap;_oa.apply(this,arguments);if(isOpp()&&S.cap<c0){oppInit();const O=S.opp;
  if(k==='obstr')O.blame=clamp(O.blame+8,0,100);else if(k==='attack')O.blame=clamp(O.blame+2,0,100);else if(['bill','oppbill','demand'].includes(k))O.blame=clamp(O.blame-4,0,100)}};
@@ -11162,24 +11140,18 @@ save=function(){const r=_save.apply(this,arguments);
 const FS='pp_fs';const applyFs=()=>{const v=+ls.get(FS)||100;document.documentElement.style.fontSize=v+'%'};
 if(typeof document!=='undefined')applyFs();
 /* scheda salvataggi nella schermata iniziale */
-const card=()=>{const sl=V78.slots();const cur=loadSave();
- const rows=sl.map(({n,i})=>`<div class="row sp wrapr" style="gap:6px;margin-top:6px"><span><b>Slot ${n}</b> · ${i?esc(i.name)+' · '+esc(i.when):'<span class="muted">vuoto</span>'}</span><span class="row" style="gap:6px"><button class="btn sm" data-a="slsave" data-v="${n}" ${cur&&cur.screen&&cur.screen!=='over'?'':'disabled'}>Salva qui</button><button class="btn sm" data-a="slload" data-v="${n}" ${i?'':'disabled'}>Carica</button><button class="btn sm" data-a="sldel" data-v="${n}" ${i?'':'disabled'} aria-label="Svuota lo slot ${n}">✕</button></span></div>`).join('');
- const fs=+ls.get(FS)||100;
- return `<div class="card" id="savebox" style="margin-top:12px"><h3>Salvataggi e accessibilità</h3><p class="note">La partita si salva da sola ad ogni mossa. Qui puoi tenerne fino a tre copie, oppure esportarla in un file.</p>${rows}<div class="row wrapr" style="gap:6px;margin-top:10px"><button class="btn sm" data-a="slexp" ${cur?'':'disabled'}>Esporta in un file</button><label class="btn sm" style="cursor:pointer">Importa da file<input type="file" id="slimp" accept=".json,application/json" style="display:none"></label></div><p class="note ok" id="slmsg" role="status" aria-live="polite" style="min-height:1.2em"></p><div class="row sp wrapr" style="gap:6px;margin-top:6px"><span>Dimensione del testo: <b>${fs}%</b></span><span class="row" style="gap:6px"><button class="btn sm" data-a="fsdn" aria-label="Riduci il testo">A−</button><button class="btn sm" data-a="fs0" aria-label="Testo normale">A</button><button class="btn sm" data-a="fsup" aria-label="Ingrandisci il testo">A+</button></span></div></div>`};
+/* le copie del vecchio riquadro (3 posti) passano una volta sola nell'elenco unico; gli originali restano dove sono */
+const migrate=()=>{SLOTS.forEach(n=>{const raw=ls.get(SK(n));if(!raw||ls.get(SK(n)+'-ok')===String(raw.length))return;const i=info(raw);if(!i)return;const d=JSON.parse(raw);Object.values(d.P).forEach(p=>delete p.logo);d.modal=null;d.queue=[];
+ if(slotWrite({id:'v78-'+n+'-'+(d.ts||0),name:i.name+' · '+i.when+' (copia '+n+')',ts:d.ts||Date.now(),cid:d.cid,me:d.me,pname:d.P[d.me].name,t:d.t,screen:d.screen,json:JSON.stringify(d)}))ls.set(SK(n)+'-ok',String(raw.length))})};
+const card=()=>{try{migrate()}catch(e){}const cur=loadSave(),ok=!!(cur&&cur.screen&&cur.screen!=='over'),n=slotsAll().length,fs=+ls.get(FS)||100;
+ return `<div class="card" id="savebox"><h3>Salvataggi e file</h3><p class="note">La partita si salva da sola a ogni mossa. Qui puoi tenerne delle copie (fino a ${SLOTMAX}) o passarla a un altro dispositivo con un file, insieme alle personalizzazioni dei partiti.</p><div class="row wrapr" style="gap:6px;margin:10px 0"><button class="btn sm" data-a="slnew" ${ok&&n<SLOTMAX?'':'disabled'}>Salva una copia</button><button class="btn sm" data-a="export">Esporta in un file</button><label class="btn sm" style="cursor:pointer">Importa da file<input type="file" accept="application/json,.json" data-imp="1" hidden></label></div>${EXMSG||SLOTMSG?`<p class="note ok" role="status">${esc(EXMSG||SLOTMSG)}</p>`:''}${n?slotRows(false,SETUP.slotDel):''}${window.claude?'':'<p class="note">Versione offline: partite e personalizzazioni restano in questo browser.</p>'}</div><div class="card" id="fsbox"><div class="row sp wrapr" style="gap:6px"><span>Dimensione del testo: <b>${fs}%</b></span><span class="row" style="gap:6px"><button class="btn sm" data-a="fsdn" aria-label="Riduci il testo">A−</button><button class="btn sm" data-a="fs0" aria-label="Testo normale">A</button><button class="btn sm" data-a="fsup" aria-label="Ingrandisci il testo">A+</button></span></div></div>`};
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);if(typeof SETUP!=='undefined'&&SETUP.ed)return h;const k='<div class="card stack"><h3>1 · Scegli il Paese';const i=h.indexOf(k);return i<0?h+card():h.slice(0,i)+card()+h.slice(i)};
-const msg=t=>{const m=document.getElementById('slmsg');if(m)m.textContent=t};
-const afterMsg=t=>{render();setTimeout(()=>msg(t),0)};
-const download=(name,text)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
 if(typeof document!=='undefined'){
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a^="sl"],[data-a^="fs"]');if(!b)return;const a=b.getAttribute('data-a'),n=+b.getAttribute('data-v');
   if(a==='fsdn'||a==='fsup'||a==='fs0'){let v=+ls.get(FS)||100;v=a==='fs0'?100:Math.max(80,Math.min(150,v+(a==='fsup'?10:-10)));ls.set(FS,String(v));applyFs();render();return}
-  if(a==='slsave'){const raw=ls.get('palazzo-save');if(raw&&info(raw)){if(ls.set(SK(n),raw))afterMsg('Partita copiata nello slot '+n+'.');else afterMsg('Memoria del browser piena: slot non salvato.')}return}
-  if(a==='slload'){const raw=ls.get(SK(n));const s=raw&&info(raw)&&JSON.parse(raw);if(s){s.ts=Date.now();ls.set('palazzo-save',JSON.stringify(s));if(window.CLOUD)CLOUD.save=null;S=loadSave();render()}return}
-  if(a==='sldel'){ls.del(SK(n));afterMsg('Slot '+n+' svuotato.');return}
-  if(a==='slexp'){const raw=ls.get('palazzo-save');if(raw){download('palazzo-e-piazza-salvataggio.json',raw);msg('File esportato.')}return}
- },true);
- document.addEventListener('change',e=>{const f=e.target;if(!f||f.id!=='slimp'||!f.files[0])return;const r=new FileReader();r.onload=()=>{const t=String(r.result);if(info(t)){const s=JSON.parse(t);s.ts=Date.now();if(ls.set('palazzo-save',JSON.stringify(s))){if(window.CLOUD)CLOUD.save=null;afterMsg('Salvataggio importato: premi «Continua».')}else afterMsg('Memoria del browser piena: importazione non riuscita.')}else{importData(t);if(S&&S.screen&&!S.preview&&S.screen!=='setup'){if(window.CLOUD)CLOUD.save=null;render()}else{const x=EXMSG;EXMSG='';afterMsg(x||'File non valido: non è un salvataggio di Palazzo e Piazza.')}}};r.readAsText(f.files[0])},true)}
+  if(a==='slnew'){const cur=loadSave();if(cur){const o=S;S=cur;try{slotSave(null,'')}finally{S=o}EXMSG='';render()}return}
+ },true);}
 /* accessibilità: annuncio schermo lettore, focus sul modale, avviso di salvataggio */
 let LM=null;
 const _r=render;
@@ -11194,7 +11166,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='133';
+window.GAME_VERSION='134';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -11811,7 +11783,7 @@ if(typeof document!=='undefined'&&document.addEventListener){/* nessun listener:
 /* 3) interfaccia: dock e date */
 function dockFix(h){if(!wmode()||typeof h!=='string')return h;
  const k=(S.wk||0)+1;const left=S.elecT!=null?Math.max(0,Math.round((S.elecT-S.t)*13-(S.wk||0))):null;
- h=h.replace(/<span class="note">[^<]*?(\d+) (punti di capitale|azioni)<\/span><button class="btn pri" data-a="endq">Chiudi il trimestre<\/button>/,(m,n,u)=>`<span class="note">Settimana ${k} di 13 · ${seasonLabel(S.t)} · ${n} ${u}${left!=null?' · al voto tra '+wlabel(left):''}${(S.t%4===3&&S.budgetT!==S.t&&S.gov&&S.gov.pm===S.me)?' · bilancio entro '+wlabel(13-(S.wk||0)):''}</span><button class="btn pri" data-a="endq">${k>=13?'Chiudi la settimana · fine trimestre':'Chiudi la settimana'}</button>`);
+ h=h.replace(/<span class="note">[^<]*?(\d+) (punti di capitale|azioni)<\/span><button class="btn pri" data-a="endq">Chiudi il trimestre<\/button>/,(m,n,u)=>`<span class="note">Settimana ${k} di 13 · ${seasonLabel(S.t)} · ${n} ${u}${left!=null?' · '+(left>52?'voto: '+seasonLabel(S.elecT).toLowerCase():'al voto tra '+wlabel(left)):''}${(S.t%4===3&&S.budgetT!==S.t&&S.gov&&S.gov.pm===S.me)?' · bilancio entro '+wlabel(13-(S.wk||0)):''}</span><button class="btn pri" data-a="endq">${k>=13?'Chiudi la settimana · fine trimestre':'Chiudi la settimana'}</button>`);
  return h}
 const _rg=renderGov;renderGov=function(){return dockFix(_rg.apply(this,arguments))};
 const _ra=renderAI;renderAI=function(){return dockFix(_ra.apply(this,arguments))};
@@ -12237,7 +12209,7 @@ function build(){
  else{nc.euro=false;nc.cur=o.sym||'Ǥ';e.basePrem+=50}
  nc.t0=S.t;nc.elecT=S.t+3;nc.id=base.id;
  C[key]=nc;const L=reg();L.push({key,def:nc});ls.set(LS,JSON.stringify(L.slice(-6)));
- const pid=s.p;S.sec=null;const POPM={CH:9,IT:59,DE:83,ES:48,UK:67,FR:68,NL:17.5,PL:38,GR:10.5,PT:10.3,AT:9,SE:10.4,BE:11.6,IE:5,CA:39,JP:125,US:335,DK:5.9,FI:5.6};const info={name:nc.name,pop:(POPM[base.id]||30)*share,gdp:nc.gdp,debt:e.debt,cur:nc.cur,seats:nc.seats};
+ const pid=s.p;S.sec=null;const POPM={CH:9.1,IT:59,DE:83,ES:48,UK:67,FR:68,NL:17.5,PL:38,GR:10.5,PT:10.3,AT:9,SE:10.4,BE:11.6,IE:5,CA:39,JP:125,US:335,DK:5.9,FI:5.6};const info={name:nc.name,pop:(POPM[base.id]||30)*share,gdp:nc.gdp,debt:e.debt,cur:nc.cur,seats:nc.seats};
  newGame(key,pid,'now');S.screen=S.gov?'gov':'ai';S.me=pid;S.regime='dem';S.moneyKind=s.opts&&s.opts.cur;
  S.intl={eu:0,euro:0,nato:0,wto:1};S.recog=s.unil?25:60;S.vetoParent=!!s.unil;S.regime='dem';
  const nm=info.name;logm('Nasce lo Stato di '+nm+'.');
@@ -12296,7 +12268,10 @@ function moneyTag(l){try{if(parOf(l))l=composeLaw(l,curLv(l.id),clsOf(l.id))}cat
 /* forza dell'effetto: una, due o tre frecce */
 const arw=v=>(v>0?'▲':'▼').repeat(Math.abs(v)<3?1:Math.abs(v)<6?2:3);
 function allFx(l){const f=Object.entries(l.g||{}).filter(x=>x[1]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));return f.length?`<div class="lbl" style="margin-top:10px">Effetti sui gruppi</div><div class="row wrapr" style="gap:5px">${f.map(([g,v])=>`<span class="chip ${v>0?'up':'dn'}">${arw(v)} ${E(GN[g]?GN[g].name:g)}</span>`).join('')}</div>`:''}
-function pmFoot(l0,l){let vt=null;try{vt=voteLaw(l)}catch(e){}return (vt?`<div class="lbl">Previsione del voto</div>${voteBar(vt)}`:'')+(window.covUI?covUI(l0,l):'')+`<div class="row wrapr" style="gap:6px;margin-top:10px"><button class="btn pri" data-a="law" data-v="${l0.id}:ddl" ${S.cap<(l.cap||1)?'disabled':''}>${S.cap<(l.cap||1)?'Serve più capitale politico':'Presenta'} · ${l.cap||1}</button><button class="btn" data-a="dropen" data-v="${l0.id}">Modifica il testo</button></div>`}
+/* quanta unità perde il tuo partito se la legge passa: stessa regola di applyLaw */
+window.partyCost=l=>{try{const d=(support(S.me,{...l,party:{}})-(S.gov&&S.gov.pm===S.me?6:2.5))*1.5;return d<0?d:0}catch(e){return 0}};
+function partyLine(l){const d=partyCost(l),n=Math.round(-d);if(n<1)return '';const u=Math.round(S.unity),after=Math.max(0,Math.round(S.unity+d));return `<div class="note" style="margin-bottom:10px${after<30?';color:var(--bad)':''}"><b>${n>=6?'È contro la linea del tuo partito':'Il tuo partito non ne è convinto'}</b>: se passa, l’unità scende da ${u} a ${after}.${after<18?' Sotto 18 il partito ti sfiducia.':''}</div>`}
+function pmFoot(l0,l){let vt=null;try{vt=voteLaw(l)}catch(e){}return partyLine(l)+(vt?`<div class="lbl">Previsione del voto</div>${voteBar(vt)}`:'')+(window.covUI?covUI(l0,l):'')+`<div class="row wrapr" style="gap:6px;margin-top:10px"><button class="btn pri" data-a="law" data-v="${l0.id}:ddl" ${S.cap<(l.cap||1)?'disabled':''}>${S.cap<(l.cap||1)?'Serve più capitale politico':'Presenta'} · ${l.cap||1}</button><button class="btn" data-a="dropen" data-v="${l0.id}">Modifica il testo</button></div>`}
 function lrow(l0,mode,dot){
  const open=S.ui.lo===l0.id;let body='';
  if(open){let l=l0;try{l=composeLaw(l0,parOf(l0)?curLv(l0.id):null,clsOf(l0.id))}catch(e){}
@@ -12673,7 +12648,23 @@ BLD.CH=[
 ['Imposta sul valore aggiunto','eco','Sostituisce l’imposta sulla cifra d’affari; aliquote tra le più basse d’Europa.',1995,0,1,0,0,0,2,{imp:1,pre:-1}],
 ['Accordi bilaterali con l’Unione europea','eco','Accesso al mercato unico e libera circolazione senza aderire all’UE.',2002,0,1,-2,-3,0,0,{imp:-6,cet:-4,agr:2}],
 ['Età pensionabile a 65 anni anche per le donne','lav','Riforma AVS 21, approvata dal popolo nel 2022.',2024,0,3,0,0,-.2,0,{lav:2,dip:2}],
-['Matrimonio per tutti','dir','Le coppie dello stesso sesso possono sposarsi.',2022,0,0,-4,0,0,0,{gio:-3,stu:-3,rur:2}]
+['Matrimonio per tutti','dir','Le coppie dello stesso sesso possono sposarsi.',2022,0,0,-4,0,0,0,{gio:-3,stu:-3,rur:2}],
+['Tredicesima mensilità AVS','lav','Approvata dal popolo nel 2024: da dicembre 2026 i pensionati ricevono una rendita in più all’anno.',2026,0,-4,0,0,.5,0,{pen:-7,lav:-2,imp:2}],
+['Previdenza professionale obbligatoria (LPP)','lav','Il secondo pilastro: lavoratori e imprese versano a una cassa pensioni.',1985,0,1,0,0,0,0,{pen:-3,dip:-2,imp:2}],
+['Assicurazione contro la disoccupazione','lav','Indennità pagate con contributi di lavoratori e datori di lavoro, con obbligo di cercare un impiego.',1984,0,-2,0,0,.5,0,{lav:-4,pre:-4,imp:1}],
+['Congedo di maternità e di paternità','soc','Quattordici settimane per la madre, dal 2021 due settimane per l’altro genitore, pagate con le indennità di perdita di guadagno.',2021,0,-2,-2,0,.1,0,{gio:-3,lav:-1,imp:1}],
+['Obbligo di servizio militare','sic','Gli uomini svizzeri prestano servizio militare; chi ha un conflitto di coscienza sceglie il servizio civile, più lungo.',1996,0,1,3,3,.1,0,{gio:3,rur:-2}],
+['Tassa sul CO2','amb','Prelievo sui combustibili fossili, restituito in buona parte a cittadini e imprese.',2008,0,-1,-3,0,.05,.1,{rur:2,imp:1,gio:-2}],
+['Legge sul clima e l’innovazione','amb','Zero emissioni nette entro il 2050, con aiuti a chi cambia riscaldamento. Approvata dal popolo nel 2023.',2025,0,-2,-4,-1,.05,0,{gio:-3,stu:-3,rur:1}],
+['Divieto di nuove centrali nucleari','amb','La legge sull’energia vieta di autorizzare nuovi reattori; quelli esistenti restano accesi finché sono sicuri. Nel 2026 il Parlamento ha votato per toglierlo, ma contro la decisione sono state raccolte le firme per il referendum.',2018,0,-2,-4,0,0,0,{gio:-2,stu:-2,imp:2}],
+['Limite alle abitazioni secondarie','inf','Nei comuni dove le seconde case superano il 20% non se ne possono costruire altre.',2016,0,-2,-1,2,0,0,{gio:-1,imp:2,rur:1}],
+['Imposta minima del 15% sulle multinazionali','eco','Imposta integrativa sui grandi gruppi, approvata dal popolo nel 2023; tre quarti del gettito vanno ai Cantoni.',2024,0,-2,0,-1,0,.2,{imp:1,lav:-1}],
+['Divieto di dissimulare il viso','sic','Vietato coprirsi il viso nei luoghi accessibili al pubblico, con multe fino a 1.000 franchi.',2025,0,0,4,4,0,0,{rur:-2,stu:1}],
+['Interruzione di gravidanza nelle prime dodici settimane','dir','Soluzione dei termini approvata dal popolo nel 2002.',2002,0,0,-4,0,0,0,{gio:-3,stu:-3,rur:1}],
+['Violenza sessuale: vale il rifiuto','dir','Dal 2024 c’è reato quando la vittima esprime un rifiuto, anche senza violenza o minaccia, o è paralizzata dalla paura.',2024,0,0,-3,0,0,0,{gio:-2,stu:-2}],
+['Quattro pilastri sulle droghe','soc','Prevenzione, cura, riduzione del danno e repressione, comprese le terapie con prescrizione di eroina.',2011,0,-1,-4,0,.05,0,{cet:-1,rur:1}],
+['Perequazione finanziaria tra Cantoni','eco','I Cantoni più ricchi e la Confederazione aiutano quelli con meno risorse.',2008,0,-2,0,0,.4,0,{rur:-3,imp:1}],
+['Pagamenti diretti all’agricoltura','eco','Sostegno al reddito dei contadini legato a prestazioni ecologiche.',1999,0,-1,1,3,.35,0,{agr:-8,rur:-3}]
 ];
 BLD.PL.push(
 ['Riforma delle pensioni a 67 anni','soc','Età di pensionamento portata gradualmente a 67 anni per uomini e donne.',2012,2016,4,0,0,.4,0,{pen:4,lav:3,gio:-2}],
@@ -12855,7 +12846,7 @@ IE:{y:2025,med:40000,br:[[0,0],[20000,20],[44000,40]],vat:[23,13.5],corp:12.5},
 DK:{y:2025,med:390000,br:[[0,8],[51600,40],[611800,52]],vat:[25,25],corp:22,cur:'DKK'},
 FI:{y:2025,med:33000,br:[[0,0],[21000,20],[33000,30],[52000,42],[150000,52]],vat:[25.5,14],corp:20},
 CA:{y:2025,med:48000,br:[[0,0],[16100,20],[57400,30],[114750,38],[177900,43],[253400,50]],vat:[5,0],corp:26.5,cur:'C$'},
-CH:{y:2025,med:80000,br:[[0,0],[18500,5],[50000,14],[100000,23],[200000,30],[750000,34]],vat:[8.1,2.6],corp:19.7},
+CH:{y:2025,med:84300,br:[[0,0],[18500,5],[50000,14],[100000,23],[200000,30],[750000,34]],vat:[8.1,2.6],corp:14.4,cur:'CHF'},
  JP:{y:2025,med:3200000,br:[[0,15],[1950000,20],[3300000,30],[6950000,33],[9000000,43],[18000000,50],[40000000,55]],vat:[10,8],corp:30,cur:'¥'}
 };
 const GP={stu:.12,pre:.2,gio:.3,agr:.32,rur:.38,pen:.4,lav:.48,dip:.58,cet:.78,imp:.88};
@@ -12906,7 +12897,7 @@ const stepper=(a,i,val,dis)=>dis?`<b class="mono">${val}</b>`:`<span class="row"
 window.taxCard=function(){
  if(!S.gov)return '';const pm=S.gov.pm===S.me;const now=cur();const d=pm&&S.ui.fd?S.ui.fd:now;const b=base();const scen=!!CO().scen;
  const line=(l,c)=>`<div class="row sp" style="gap:8px;padding:5px 0;border-bottom:1px solid var(--line);flex-wrap:wrap"><span>${l}</span>${c}</div>`;
- let h=`<div class="card span"><h3>Imposte</h3><p class="note">${scen?'Negli scenari storici la struttura è quella di oggi, semplificata: non sono le aliquote dell’epoca.':'Struttura semplificata sul sistema del '+b.y+': non comprende detrazioni, contributi e addizionali.'}</p><div class="lbl" style="margin-top:8px">Imposta sul reddito · scaglioni</div>`;
+ let h=`<div class="card span"><h3>Imposte</h3><p class="note">${scen?'Negli scenari storici la struttura è quella di oggi, semplificata: non sono le aliquote dell’epoca.':(CID()==='CH'?'Confederazione, Cantone e Comune insieme, come media indicativa: ogni Cantone ha le sue aliquote. ':'')+'Struttura semplificata sul sistema del '+b.y+': non comprende detrazioni, contributi e addizionali.'}</p><div class="lbl" style="margin-top:8px">Imposta sul reddito · scaglioni</div>`;
  h+=d.br.map((x,i)=>{const hi=i+1<d.br.length?d.br[i+1][0]:null;return line(`${i?'Da '+money(x[0]):'Fino a '+money(hi||0)}${i&&hi?' a '+money(hi):i?' in su':''}`,`<span class="row wrapr" style="gap:10px">${pm&&i?`<span class="row" style="gap:4px"><span class="note">soglia</span><button class="btn sm" data-a="tax" data-v="t:${i}:-1" aria-label="Abbassa la soglia">−</button><button class="btn sm" data-a="tax" data-v="t:${i}:1" aria-label="Alza la soglia">+</button></span>`:''}${stepper('r',i,num(x[1])+'%',!pm)}</span>`)}).join('');
  if(pm)h+=`<div class="row wrapr" style="gap:6px;margin-top:8px"><button class="btn sm" data-a="tax" data-v="add:0:0" ${d.br.length>=8?'disabled':''}>Aggiungi uno scaglione in alto</button><button class="btn sm" data-a="tax" data-v="del:0:0" ${d.br.length<=2?'disabled':''}>Togli lo scaglione più alto</button><button class="btn sm" data-a="tax" data-v="flat:0:0">Aliquota unica</button></div>`;
  h+=`<div class="lbl" style="margin-top:14px">Consumi e imprese</div>`;
@@ -12948,15 +12939,15 @@ act=function(a,v){
 /* ===== v115: navigazione a gruppi, «Da fare ora» per tutti, primi passi ===== */
 (function(){
 const E_=s=>esc(s);
-const GROUPSN=[['oggi','Oggi',['pan','cal','not']],['parl','Parlamento',['leg','aula','cos']],['conti','Economia',['eco','bil','tes','mon']],['pol','Politica',['par','rap','ele','med','est']],['arch','Archivio',['sta','sto']]];
+const GROUPSN=[['oggi','Oggi',['pan','cal','not']],['parl','Parlamento',['leg','aula','cos']],['conti','Economia',['eco','bil','tes','mon']],['pol','Politica',['par','rap','min','med','est']],['arch','Dati',['ele']]];
 window.groupTabs=function(list){
- const by={};list.forEach(t=>by[t[0]]=t[1]);
+ list=list.filter(t=>t[0]!=='sta'&&t[0]!=='sto').map(t=>t[0]==='ele'?['ele','Dati']:t);const by={};list.forEach(t=>by[t[0]]=t[1]);
  const groups=GROUPSN.map(([k,n,ts])=>({k,n,tabs:ts.filter(t=>by[t]!=null)})).filter(g=>g.tabs.length);
  const rest=list.map(t=>t[0]).filter(t=>!GROUPSN.some(g=>g[2].includes(t)));
  if(rest.length)groups[groups.length-1].tabs.push(...rest);
  const act_=groups.find(g=>g.tabs.includes(S.tab))||groups[0];
  const badge=g=>g.tabs.some(t=>/\(\d+\)/.test(by[t]))?'<i class="gdot" aria-label="da vedere"></i>':'';
- let h=`<div class="tabs gtabs" role="tablist">${groups.map(g=>`<button class="tab ${g===act_?'on':''}" role="tab" aria-selected="${g===act_}" data-a="tab" data-g="${g.k}" data-v="${g===act_?S.tab:g.tabs[0]}"><i class="gic" aria-hidden="true">${({oggi:'📌',parl:'🏛️',conti:'💶',pol:'🤝',arch:'🗂️'})[g.k]}</i>${g.n}${badge(g)}</button>`).join('')}</div>`;
+ let h=`<div class="tabs gtabs" role="tablist">${groups.map(g=>`<button class="tab ${g===act_?'on':''}" role="tab" aria-selected="${g===act_}" data-a="tab" data-g="${g.k}" data-v="${g===act_?S.tab:g.tabs[0]}"><i class="gic" aria-hidden="true">${({oggi:'📌',parl:'🏛️',conti:'💶',pol:'🤝',arch:'📊'})[g.k]}</i>${g.n}${badge(g)}</button>`).join('')}</div>`;
  if(act_.tabs.length>1)h+=`<div class="subtabs" role="tablist">${act_.tabs.map(t=>`<button class="stab ${S.tab===t?'on':''}" role="tab" aria-selected="${S.tab===t}" data-a="tab" data-v="${t}">${t==='pan'&&by[t]==='Panoramica'?'Situazione':by[t]}</button>`).join('')}</div>`;
  return h};
 if(typeof document!=='undefined'&&!document.getElementById('nav101')){const st=document.createElement('style');st.id='nav101';st.textContent=`
@@ -12986,7 +12977,7 @@ renderAI=function(){let h=_ra.apply(this,arguments);if(typeof h!=='string'||!S.g
  const i=h.indexOf('</div>',h.indexOf('class="subtabs"'));return i>0?h.slice(0,i+6)+todoCard()+h.slice(i+6):h};
 /* --- primi passi --- */
 const seen=()=>{try{return localStorage.getItem('pp_intro')==='1'}catch(e){return true}};
-function intro(){return `<div class="card" style="margin-bottom:12px;border-color:var(--accent)"><div class="lbl">Primi passi</div><h3>Come si gioca</h3><ol style="margin:6px 0 10px;padding-left:20px;line-height:1.5"><li><b>Oggi</b>: qui trovi le cose urgenti («Da fare ora»).</li><li><b>Parlamento</b>: proponi leggi, voti in Aula, riforme costituzionali.</li><li><b>Economia</b>: bilancio, conti dello Stato e imposte.</li><li><b>Politica</b>: partito, alleati, elettori, media ed esteri.</li><li>Spendi i punti di capitale, poi premi <b>Chiudi il trimestre</b> (in basso) per far avanzare il tempo.</li></ol><button class="btn pri sm" data-a="intro101">Ho capito</button></div>`}
+function intro(){return `<div class="card" style="margin-bottom:12px;border-color:var(--accent)"><div class="lbl">Primi passi</div><h3>Come si gioca</h3><ol style="margin:6px 0 10px;padding-left:20px;line-height:1.5"><li><b>Oggi</b>: qui trovi le cose urgenti («Da fare ora»).</li><li><b>Parlamento</b>: proponi leggi, voti in Aula, riforme costituzionali.</li><li><b>Economia</b>: bilancio, conti dello Stato e imposte.</li><li><b>Politica</b>: partito, alleati, media ed esteri.</li><li><b>Dati</b>: sondaggi, elettori, andamento del Paese e storia della partita.</li><li>Spendi i punti di capitale, poi premi <b>Chiudi il trimestre</b> (in basso) per far avanzare il tempo.</li></ol><button class="btn pri sm" data-a="intro101">Ho capito</button></div>`}
 const _gp=govPan;govPan=function(){const h=_gp();return S&&S.tab==='pan'&&!seen()?intro()+h:h};
 const _act=act;
 act=function(a,v){if(a==='intro101'){try{localStorage.setItem('pp_intro','1')}catch(e){}render();return}return _act.apply(this,arguments)};
@@ -13363,6 +13354,7 @@ const _td=todoCard;todoCard=function(){return card()+_td.apply(this,arguments)};
 /* ===== v123: Svizzera — formula magica, nessuna sfiducia, referendum e iniziative popolari ===== */
 (function(){
 const coll=()=>!!(S&&S.const&&S.const.dir&&S.const.head==='parl'&&S.const.premier==='parl');
+window.collegial110=coll;
 const dd=()=>!!(S&&S.const&&S.const.dd);
 const is=()=>coll()||dd();
 const main=()=>S.plist.filter(p=>!S.P[p].np&&!S.P[p].fixed);
@@ -13629,7 +13621,7 @@ todoItems=function(){
   return [x[0],t,x[2],x[3]]});
  if(S.unity<30&&!o.some(x=>/unità del tuo partito/.test(x[1])))o.unshift(['dn','L’unità del tuo partito è a '+Math.round(S.unity)+': sotto 18 il partito ti sfiducia e la partita finisce.','par','Vai a Partito']);
  if(S.rival&&S.rival.str>=50)o.push(['dn',S.rival.name+' prepara la sfida interna (forza '+Math.round(S.rival.str)+' su 100, da 65 chiede il congresso).','par','Vai a Partito']);
- if((S.stats.lossStreak||0)>=2)o.push(['dn','Due elezioni perse di fila: se perdi voti anche la prossima volta, il partito cambia leader.','ele','Vai a Elettorato']);
+ if((S.stats.lossStreak||0)>=2)o.push(['dn','Due elezioni perse di fila: se perdi voti anche la prossima volta, il partito cambia leader.','ele','Vai a Dati']);
  /* l'urgente prima, il disponibile per ultimo */
  const rk={dn:0,'':1,ok:2};return o.map((x,i)=>[x,i]).sort((a,b)=>(rk[a[0][0]]??1)-(rk[b[0][0]]??1)||a[1]-b[1]).map(x=>x[0])};
 window.CAPMAX=()=>7;
@@ -13821,7 +13813,7 @@ const _cg=checkGameOver;checkGameOver=function(){
 const leg=()=>S.lastRes?S.lastRes.t:-1;
 const _sc=sfidaChoose;sfidaChoose=function(k){if(k==='vice'){if(S.viceT===leg())return;S.viceT=leg()}return _sc.apply(this,arguments)};
 const _rm=renderModal;renderModal=function(){let h=_rm.apply(this,arguments);
- try{if(S&&S.modal&&S.modal.kind==='sfida'&&!S.modal.res&&S.viceT===leg())h=h.replace(/<button([^>]*data-v="vice"[^>]*)>[\s\S]*?<\/button>/,'<button$1 disabled><b>Offri la vicesegreteria</b><span>L’hai già offerta in questa legislatura: stavolta vuole la guida</span></button>')}catch(e){}
+ try{if(S&&S.modal&&S.modal.kind==='sfida'&&!S.modal.res&&S.viceT===leg())h=h.replace(/<button([^>]*data-v="vice"[^>]*)>[\s\S]*?<\/button>/,'<button$1 disabled><b>Offri la vicesegreteria</b><span>'+((S.contoFail||0)>=2?'Due impegni mancati di fila: non si fida più della tua parola':'L’hai già offerta in questa legislatura: stavolta vuole la guida')+'</span></button>')}catch(e){}
  return h};
 
 /* ---------- lo si legge nella scheda Elettorato ---------- */
@@ -13933,7 +13925,276 @@ function refPoll(m,h){const b=refBase(m);if(!b)return h;const I=refInfo(m),stron
  h=h.replace('<div class="lbl" style="margin-top:10px">La tua posizione</div>',box+'<div class="lbl" style="margin-top:10px">La tua posizione</div>');
  const add=(k,t)=>{h=h.replace(new RegExp('(data-a="refside" data-v="'+k+'"><b>[^<]*</b><span>)([^<]*)'),'$1$2 · '+t)};
  add('y','Sì al '+p(e('y')[0]));add('n','Sì al '+p(e('n')[0]));if(I.q)add('abst','affluenza '+p(e('abst')[1]));return h}
-if(typeof document!=='undefined'&&document.head&&!document.getElementById('st116')){const st=document.createElement('style');st.id='st116';st.textContent='.note:empty{background:none!important;border:0!important;padding:0!important;margin:0!important;min-height:0!important;box-shadow:none!important}.hd113{flex-wrap:wrap;row-gap:6px}html[data-fs="2"] .hd113,html[data-fs="3"] .hd113{gap:12px!important}html[data-fs="3"] .row.sp,html[data-fs="2"] .row.sp{flex-wrap:wrap}.lh .lm .chip{white-space:nowrap}html[data-fs="2"] .lrow>button.lh,html[data-fs="3"] .lrow>button.lh{flex-wrap:wrap}html[data-fs="2"] .lh .ln,html[data-fs="3"] .lh .ln{flex:1 1 70%}html[data-fs="2"] .chip,html[data-fs="3"] .chip{white-space:normal!important}html[data-fs="2"] .card .row,html[data-fs="3"] .card .row{flex-wrap:wrap!important}';document.head.appendChild(st)}
+if(typeof document!=='undefined'&&document.head&&!document.getElementById('st116')){const st=document.createElement('style');st.id='st116';st.textContent='html[data-fs] .modal .box{max-height:100%!important}.note:empty{background:none!important;border:0!important;padding:0!important;margin:0!important;min-height:0!important;box-shadow:none!important}.hd113{flex-wrap:wrap;row-gap:6px}html[data-fs="2"] .hd113,html[data-fs="3"] .hd113{gap:12px!important}html[data-fs="3"] .row.sp,html[data-fs="2"] .row.sp{flex-wrap:wrap}.lh .lm .chip{white-space:nowrap}html[data-fs="2"] .lrow>button.lh,html[data-fs="3"] .lrow>button.lh{flex-wrap:wrap}html[data-fs="2"] .lh .ln,html[data-fs="3"] .lh .ln{flex:1 1 70%}html[data-fs="2"] .chip,html[data-fs="3"] .chip{white-space:normal!important}html[data-fs="2"] .card .row,html[data-fs="3"] .card .row{flex-wrap:wrap!important}';document.head.appendChild(st)}
+})();
+
+/* ===== v134: l'opposizione — una sola scheda, una mozione con i voti contati, un impegno da mantenere con il partito ===== */
+(function(){
+const DD=()=>({easy:.7,norm:1,hard:1.25}[S.diff||'norm']);
+const q1=()=>Math.floor(S.t);
+const isOpp=()=>!!(S&&S.gov&&S.gov.pm!==S.me&&!S.gov.cab.includes(S.me)&&!S.gov.sup.includes(S.me));
+const blame=d=>{if(!S.opp)S.opp={blame:30,tries:0};S.opp.blame=clamp(S.opp.blame+d,0,100);return S.opp.blame};
+
+/* ---------- mozione di sfiducia: chi vota che cosa ---------- */
+/* le opposizioni votano sì se non hanno un buon rapporto con il partito del premier; gli alleati possono cedere quando la loro fiducia è bassa */
+window.sfiducia117=function(){
+ if(!isOpp()||!S.const||S.const.head==='pres'||(window.collegial110&&collegial110()))return null;const pm=S.gov.pm,need=majority(),gp=govPartners();let sure=0;const may=[],i0=!!S.const.constr;
+ const frag=window.OPP71?OPP71.fragility():50;const alt=i0?aiCoalition(S.me,[pm]):null,ally=alt?[S.me,...alt.cab,...(alt.sup||[])]:[];
+ PIDS().forEach(p=>{const n=S.seats[p]||0;if(!n||p===pm||S.P[p].abst)return;
+  if(gp.includes(p)){const s=S.gov.psat[p]??50;may.push({p,n,s,pr:clamp(.62*(50-s)/50+(frag-50)/250,.02,.65)})}
+  else if(p===S.me){sure+=n}
+  /* chi è più vicino al premier che a te vota la tua mozione solo a volte */
+  else if(ally.includes(p))sure+=n;
+  /* nella sfiducia costruttiva si elegge un nuovo governo: chi ha un veto verso uno degli alleati non lo vota */
+  else if(i0&&ally.some(q=>vetoed(p,q)))may.push({p,n,opp:1,s:0,pr:.03});
+  else{const near=pm!=='TEC'&&S.P[pm]?(typeof rel2==='function'&&S.prel?rel2(p,pm)>=45:false)||dist(p,pm)<dist(p,S.me)*.95:false;if(near)may.push({p,n,opp:1,s:0,pr:i0?.12:.3});else sure+=n}});
+ /* probabilità esatta: ogni alleato decide per conto suo */
+ let d={0:1};may.forEach(x=>{const e={};Object.keys(d).forEach(k=>{e[k]=(e[k]||0)+d[k]*(1-x.pr);const j=+k+x.n;e[j]=(e[j]||0)+d[k]*x.pr});d=e});
+ let pr=0;Object.keys(d).forEach(k=>{if(sure+ +k>=need)pr+=d[k]});
+ const cons=i0;if(cons&&!alt)pr=0;
+ const used=!!(S.opp&&S.opp.mq===q1()&&S.opp.mg===S.gov.since);
+ return {need,sure,may:may.sort((a,b)=>b.pr-a.pr),pr,cons,alt,used,direct:S.const.premier==='direct'}};
+window.sfiduciaGo=function(){
+ const i=sfiducia117();if(!i||S.cap<2||i.used)return;S.cap-=2;blame(0);S.opp.tries++;S.opp.mq=q1();S.opp.mg=S.gov.since;
+ const defect=i.may.filter(x=>RNG()<x.pr),yes=i.sure+defect.reduce((a,x)=>a+x.n,0),names=defect.map(x=>pn(x.p)).join(', ');
+ if(yes<i.need||(i.cons&&!i.alt)){const b=blame(8);ch(S.me,-.15);
+  logm('La mozione di sfiducia viene respinta ('+yes+' sì, ne servivano '+i.need+').');
+  openModal({kind:'msg',kick:i.cons?'Sfiducia costruttiva':'Sfiducia',t:'Mozione respinta',tx:(yes>=i.need?'I voti contro il governo sarebbero '+yes+', ma bisogna eleggere nello stesso voto un nuovo capo del governo e attorno a te non c’è una maggioranza.':'La maggioranza tiene: '+yes+' voti a favore, ne servivano '+i.need+'.')+(defect.length?' Hanno votato con te: '+names+'.':'')+' La colpa che ti attribuiscono sale a '+Math.round(b)+'.'});return}
+ let good=S.opp.blame<=50,tail;
+ if(good){S.stats.opp=(S.stats.opp||0)+1;GROUPS.forEach(g=>gm(S.me,g.id,.03));ch(S.me,.3);S.unity=clamp(S.unity+4,0,100);tail=' Agli occhi degli elettori hai fatto il tuo dovere: guadagni consensi.'}
+ else{GROUPS.forEach(g=>gm(S.me,g.id,-.025));ch(S.me,-.2);S.unity=clamp(S.unity-4,0,100);tail=' Ma molti elettori ti accusano di aver cercato solo la crisi: perdi consensi.'}
+ S.opp.blame=30;newsAdd('event',{t:'Passa la mozione di sfiducia',c:'Il governo cade'},2.5);
+ const who=defect.length?' Determinanti: '+names+'.':' L’opposizione aveva già i numeri.';
+ if(i.cons){logm('Sfiducia costruttiva approvata: '+me().leader+' è il nuovo capo del governo.');openModal({kind:'msg',kick:'Sfiducia costruttiva',t:'Sei il nuovo capo del governo',tx:'La mozione passa con '+yes+' voti.'+who+tail});formGov(S.me,i.alt.cab,i.alt.sup||[]);return}
+ logm('Passa la mozione di sfiducia!'+who);
+ if(i.direct){S.modal={kind:'msg',kick:'Premierato',t:'Il governo cade, si vota',tx:'La mozione passa con '+yes+' voti.'+who+tail+' Con il premierato non nasce un altro governo: si torna alle urne.',after:'snap'};return}
+ S.modal={kind:'msg',kick:'Sfiducia',t:'Il governo cade',tx:'La Camera approva la tua mozione con '+yes+' voti.'+who+tail+' Si aprono le consultazioni.',after:'aiCrisis'}};
+const _oa=oppAction;oppAction=function(k,arg){
+ if(k==='nocon'){sfiduciaGo();return}
+ const c0=S.cap,r=_oa.apply(this,arguments);
+ if(k==='piazza'&&S.cap<c0&&isOpp()){ch(S.gov.pm,-.1);partnersSat(-2);blame(5)}
+ return r};
+
+/* ---------- una sola scheda ---------- */
+function motionText(i){
+ if(i.used)return 'Già presentata in questo trimestre';
+ if(i.cons&&!i.alt)return 'Serve un nuovo capo del governo con una maggioranza: attorno a te oggi non c’è';
+ const w=i.may.filter(x=>!x.opp&&x.pr>.05).slice(0,2),n=i.may.filter(x=>x.opp).sort((a,b)=>b.n-a.n).slice(0,2);
+ return `Voti sicuri ${i.sure}, ne servono ${i.need}. `+(i.sure>=i.need?'I numeri ci sono':[w.length?'Può cedere '+w.map(x=>lab(x.p)+' (fiducia '+Math.round(x.s)+')').join(' o '):govPartners().length>1?'Nessun alleato del governo vacilla':'',n.length?'Incerti: '+n.map(x=>lab(x.p)+' ('+x.n+')').join(', '):''].filter(Boolean).join('. '))+` · riuscita circa ${Math.round(i.pr*100)}%`}
+function oppMoves(old){
+ const all=(old.match(/<button\b[\s\S]*?<\/button>/g)||[]).map(b=>({b,k:(/data-v="([^":]*)/.exec(b)||[])[1],a:(/data-a="([^"]*)"/.exec(b)||[])[1]}));
+ const take=k=>{const i=all.findIndex(x=>x.k===k&&x.a!=='semidiss');return i<0?'':all.splice(i,1)[0].b};
+ const B=(k,t,c,d)=>`<button class="btn" data-a="opp2" data-v="${k}" ${S.cap<c?'disabled':''}><b>${t} · ${c}</b><span>${d}</span></button>`;
+ let mz=take('nocon');const i=sfiducia117();
+ if(mz&&!i)mz='';if(mz){mz=mz.replace(/<span>[\s\S]*?<\/span>/,'<span>'+esc(motionText(i))+'</span>');if((i.used||(i.cons&&!i.alt))&&!/\sdisabled/.test(mz))mz=mz.replace('<button ','<button disabled ')}
+ const w=window.OPP71&&OPP71.weakest();
+ const g1=take('attack')+(w?B('appello','Appello ai partner di governo',1,'Indebolisci '+esc(pn(w))+' (fiducia '+Math.round(S.gov.psat[w]??50)+')'):'')+take('obstr')+take('mozmin')+take('inchiesta')+take('piazza').replace(/<b>[^<]*<\/b><span>[^<]*<\/span>/,'<b>Manifestazione nazionale · 2</b><span>Porti in piazza un gruppo sociale e scuoti gli alleati del governo, ma sale la colpa</span>')+mz;
+ const g2=take('tour')+take('bill')+take('talk')+B('proposta','Proposta alternativa credibile',1,'Cala la colpa che ti attribuiscono e cresce l’unità');
+ return `<div class="lbl" style="margin:10px 0 6px">Contro il governo</div><div class="opts">${g1}</div><div class="lbl" style="margin:12px 0 6px">Per il tuo partito</div><div class="opts">${g2}${all.map(x=>x.b).join('')}</div>`}
+function meters(){
+ const f=OPP71.fragility(),b=Math.round((S.opp||{blame:30}).blame),bar=(v,c)=>`<div class="meter"><i style="width:${v}%;background:${c}"></i></div>`;
+ return `<p class="note">Fai cadere il governo senza farti dare la colpa: sopra 50 di colpa, un governo caduto ti costa voti. Governi fatti cadere: <b>${(S.stats&&S.stats.opp)||0}</b>.</p><div class="grid g2" style="gap:10px;margin:8px 0"><div><div class="row sp"><span>Fragilità del governo</span><b class="mono">${f}</b></div>${bar(f,f>60?'var(--good)':'var(--accent)')}</div><div><div class="row sp"><span>Colpa che ti attribuiscono</span><b class="mono ${b>50?'ko':''}">${b}</b></div>${bar(b,b>50?'var(--bad)':'var(--warn)')}</div></div>`}
+const _ra=renderAI;renderAI=function(){let h=_ra.apply(this,arguments);
+ try{if(typeof h!=='string'||S.tab!=='pan'||!isOpp())return h;
+  const k='<div class="grid g2"><div class="card"><h3>Le tue mosse</h3>',i=h.indexOf(k);if(i<0)return h;
+  let rest=h.slice(i+k.length);
+  if(!S.ui.opick&&rest.startsWith('<div class="opts">')){const e=rest.indexOf('</div>')+6;rest=oppMoves(rest.slice(0,e))+rest.slice(e)}
+  return h.slice(0,i)+'<div class="grid g2"><div class="card"><h3>La tua opposizione</h3>'+(S.ui.opick?'':contoLine()+meters())+rest}catch(e){console.log('opp117',e.message);return h}};
+
+/* ---------- l'impegno con il partito: chi sta fuori dal governo deve dire dove vuole arrivare ---------- */
+const lastV=()=>S.lastRes&&S.lastRes.nat?S.lastRes.nat[S.me]||0:(S.startShare||0);
+const asked=()=>!!(isOpp()&&S.screen==='ai'&&S.elecT!=null&&!S.seg&&!S.hot&&!(CO().city)&&((S.startShare||0)>=.12||(S.stats.qPM||0)>0));
+/* il partito ricorda: il metro è anche il miglior risultato delle ultime tre elezioni, così non si può scivolare un po' alla volta */
+const ref=()=>{const a=(S.res117||[]).slice(-3);return Math.max(...a,a.length<3?(S.startShare||0):0)};
+const goalOf=k=>k==='cre'?Math.max(lastV()+Math.max(.02,lastV()*.1),ref()*.9):Math.max(lastV()*.95,ref()*.8);
+const locked=k=>k==='ric'?((S.stats.out||0)>=2||S.contoLast==='ric'):k==='cre'?S.contoLast==='cre':false;
+const NMC={gov:'Torniamo al governo',cre:'Cresciamo',ric:'Ricostruiamo'};
+const E_=x=>fmt1(x*100)+'%';
+function contoText(c){return c.k==='gov'?'dopo le prossime elezioni il partito deve essere al governo':'alle prossime elezioni serve almeno il '+E_(c.goal)+', oppure il governo'}
+function onTrack(c){return c.k==='gov'?null:computeShares().nat[S.me]>=c.goal}
+function contoLine(){const c=S.conto;if(!c)return '';const t=onTrack(c);
+ return `<div class="row sp wrapr" style="gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px"><span><b>Impegno con il partito: «${NMC[c.k]}»</b><br><small class="muted">${esc(contoText(c)[0].toUpperCase()+contoText(c).slice(1))}</small></span><span class="mono ${t===false?'ko':''}">oggi ${E_(computeShares().nat[S.me]||0)}</span></div>`}
+/* con chi si può governare con i seggi di oggi */
+function friends(){try{const a=aiCoalition(S.me,[]);if(S.const.head==='pres')return 'Il governo si conquista vincendo le presidenziali.';if(a)return 'Con i seggi di oggi potresti guidare un governo '+(a.cab.length?'con '+a.cab.map(pn).join(', '):'da solo')+'.';
+ const L=PIDS().filter(p=>p!==S.me&&!S.P[p].np&&(S.seats[p]||0)>0&&!vetoed(p,S.me)).map(p=>({p,w:willing(p,S.me)})).filter(x=>x.w<44).sort((a,b)=>(S.seats[b.p]*(b.w+20))-(S.seats[a.p]*(a.w+20))).slice(0,3);
+ return 'Con i seggi di oggi non hai una maggioranza.'+(L.length?' Lavora sui possibili alleati: '+L.map(x=>pn(x.p)+' (disponibilità '+Math.round(x.w)+'%, ne serve 44)').join(', ')+'.':' Chi è disposto a governare con te non basta: servono più seggi.')}catch(e){return ''}}
+function contoCard(){const c=S.conto;if(!c)return '';return `<div class="card" style="border-color:var(--accent)"><h3>L’impegno con il partito</h3>${contoLine()}<p class="note">${esc(friends())}</p><p class="note">Se lo mantieni il partito si ricompatta e il tuo sfidante perde forza. Se manchi l’obiettivo si va al congresso${(S.contoFail||0)>=1?', e stavolta senza accordi possibili':''}.</p></div>`}
+const _pt=partyTab;partyTab=function(){let h=_pt.apply(this,arguments);try{if(S.conto){const i=h.indexOf('<div class="card"><h3>Il tuo sfidante interno');if(i>=0)h=h.slice(0,i)+contoCard()+h.slice(i)}}catch(e){}return h};
+window.contoAsk=()=>{if(!asked()||S.conto||S.elecT-S.t<3||(S.modal&&S.modal.kind==='conto')||S.queue.some(m=>m.kind==='conto'))return;openModal({kind:'conto'})};
+function contoModal(){const v=lastV(),o=(k,d,e)=>`<button class="btn" data-a="conto" data-v="${k}" ${locked(k)?'disabled':''}><b>${NMC[k]}</b><span>${locked(k)?(k==='ric'?'Il partito ha già aspettato: stavolta non basta':'L’hai già promesso la volta scorsa: stavolta serve di più'):d+' '+e}</span></button>`;
+ return `<div class="modal" role="dialog" aria-modal="true"><div class="box"><div class="kick">Direzione del partito</div><h2>Che cosa prometti al partito?</h2><p style="margin:10px 0">Siete fuori dal governo${(S.stats.out||0)>=2?' da '+S.stats.out+' elezioni':''}. La direzione vuole un obiettivo per le prossime elezioni, e su quello ti giudicherà. ${esc(friends())}</p><div class="stack">${o('gov','Unità +6, il tuo sfidante perde forza.','Dopo il voto devi essere al governo, da capo o da alleato.')}${o('cre','Nessun effetto subito.','Obiettivo: almeno il '+E_(goalOf('cre'))+' (l’ultima volta '+E_(v)+(ref()>v*1.1?', ma il partito ricorda il '+E_(ref()):'')+').')}${o('ric','Unità −4, il tuo sfidante prende forza.','Obiettivo: almeno il '+E_(goalOf('ric'))+'.')}</div><p class="note" style="margin-top:10px">Entrare al governo vale sempre come obiettivo raggiunto. Se lo manchi, si va al congresso.</p></div></div>`}
+function contoSet(k){if(!S.modal||S.modal.kind!=='conto'||locked(k)||!NMC[k])return;initRival();S.conto={k,t:S.t,goal:k==='gov'?null:goalOf(k)};S.contoLast=k;
+ if(k==='gov'){S.unity=clamp(S.unity+6,0,100);S.rival.str=clamp(S.rival.str-12,0,100)}
+ if(k==='ric'){S.unity=clamp(S.unity-4,0,100);S.rival.str=clamp(S.rival.str+6,0,100)}
+ logm('Impegno con il partito: «'+NMC[k]+'». '+(contoText(S.conto)[0].toUpperCase()+contoText(S.conto).slice(1))+'.');popModal()}
+function verdict(ok,v){const c=S.conto;S.conto=null;initRival();const R=S.rival,k=DD();
+ if(ok){S.contoFail=0;const b=c.k==='gov'?10:c.k==='cre'?8:4;S.unity=clamp(S.unity+b,0,100);R.str=clamp(R.str-(c.k==='ric'?8:18),0,100);if(c.k!=='ric')ch(S.me,.1);
+  if(govRole(S.me)>=.5)S.contoLast=null;
+  logm('Impegno mantenuto: «'+NMC[c.k]+'».');openModal({kind:'msg',kick:'Direzione del partito',t:'Impegno mantenuto',tx:(govRole(S.me)>=.5?'Il partito è al governo':'Avete preso il '+E_(v)+', l’obiettivo era il '+E_(c.goal))+'. Il partito si ricompatta attorno a te: unità +'+b+', '+R.name+' perde forza.'});return}
+ S.contoFail=(S.contoFail||0)+1;const last=S.contoFail>=2;S.unity=clamp(S.unity-7*k,0,100);R.str=clamp(Math.max(R.str+20*k,c.k==='gov'?70:66),0,100);
+ if(last)S.viceT=S.lastRes?S.lastRes.t:-1;
+ logm('Impegno mancato: «'+NMC[c.k]+'». Il partito va al congresso.');
+ openModal({kind:'msg',kick:'Direzione del partito',t:'Impegno mancato',tx:(c.k==='gov'?'Avevi promesso di tornare al governo e il partito è ancora fuori.':'Serviva il '+E_(c.goal)+', avete preso il '+E_(v)+'.')+' '+R.name+' raccoglie le firme per il congresso.'+(last?' È la seconda volta di fila: nessuno accetta più un accordo.':'')});
+ openModal({kind:'sfida',res:null})}
+const _fg=formGov;formGov=function(){const r=_fg.apply(this,arguments);
+ try{if(S.lastRes&&S.lastRes.nat&&S.lastRes.t===S.t&&S.res117T!==S.t){S.res117T=S.t;(S.res117=S.res117||[]).push(lastV());if(S.res117.length>6)S.res117.shift()}
+  if(S.conto&&!S.over){if(govRole(S.me)>=.5)verdict(true,lastV());else if(S.lastRes&&S.lastRes.t===S.t&&S.lastRes.t>S.conto.t)verdict(S.conto.k!=='gov'&&lastV()>=S.conto.goal,lastV())}}catch(e){console.log('conto',e.message)}
+ return r};
+const _eq=endQuarter;endQuarter=function(){const r=_eq.apply(this,arguments);
+ try{if(S&&!S.over&&S.screen==='ai'){contoAsk();const c=S.conto;if(c&&c.k!=='gov'&&S.elecT-S.t<=6){const d=c.goal-(computeShares().nat[S.me]||0);if(d>.03){initRival();S.rival.str=clamp(S.rival.str+1.5*DD(),0,100)}}}}catch(e){}
+ return r};
+const _ti=todoItems;todoItems=function(){const o=_ti.apply(this,arguments);try{const c=S&&S.conto;if(c&&isOpp()){const f=onTrack(c)===false;o.splice(f?0:Math.min(1,o.length),0,[f?'dn':'','Hai promesso al partito: '+contoText(c)+'. Oggi sei al '+E_(computeShares().nat[S.me]||0)+'.','par','Vai a Partito'])}}catch(e){}return o};
+const _act=act;act=function(a,v){if(a==='conto'){contoSet(v);render();return}return _act.apply(this,arguments)};
+const _rm=renderModal;renderModal=function(){return S&&S.modal&&S.modal.kind==='conto'?contoModal():_rm.apply(this,arguments)};
+})();
+
+/* ===== v135: Elettorato, Statistiche e Storia in una sola scheda «Dati», senza grafici ripetuti ===== */
+(function(){
+const SEC=[['voto','Voto'],['grp','Elettori'],['gov','Governo e Paese'],['sto','Storia']];
+/* ogni riquadro ha un posto; uno sconosciuto finisce in «Governo e Paese», così nulla si perde */
+const PLACE={
+ voto:['Quanto puoi ancora crescere','Intenzioni di voto','Andamento','Se si votasse oggi','Mappa','Coalizioni','Governi regionali','Il Parlamento oggi'],
+ grp:['Gruppi sociali','Cosa preoccupa gli elettori','Gradimento per gruppo sociale','Sondaggi per fasce','Bussola politica','Come cambia il Paese'],
+ gov:['Gradimento: governo e leader','Bilancio del mandato','Efficacia del Parlamento','Fiducia nelle istituzioni','Crescita, disoccupazione, deficit','Debito pubblico e spread','Confronto con i governi precedenti'],
+ sto:['I sondaggi, trimestre per trimestre','Cronologia']};
+/* stessi dati di «Andamento» e di «Gradimento: governo e leader» */
+const DUP=['Sondaggi e risultati','Gradimento del governo'];
+function cards(h){const out=[],re=/<div\b[^>]*>|<\/div>/g;let m,d=0,st=-1;
+ while((m=re.exec(h))){if(m[0][1]!=='/'){d++;if(st<0&&/class="card[\s"]/.test(m[0])){st=m.index;d=1}}else{d--;if(st>=0&&d===0){const x=h.slice(st,re.lastIndex);out.push({t:((/<h3[^>]*>([\s\S]*?)<\/h3>/.exec(x)||[])[1]||'').replace(/<[^>]+>/g,'').trim(),x});st=-1}}}
+ return out}
+window.cards118=cards;
+const cur=()=>SEC.some(s=>s[0]===(S.ui&&S.ui.dat))?S.ui.dat:'voto';
+const _et=electTab;
+electTab=function(){const s=cur(),L=[];
+ const add=h=>{if(typeof h==='string')cards(h).forEach(c=>{if(!DUP.includes(c.t)&&!L.some(o=>o.t===c.t&&c.t))L.push(c)})};
+ add(_et.apply(this,arguments));add(stTab());add(histTab());
+ const of=t=>SEC.map(x=>x[0]).find(k=>PLACE[k].includes(t))||'gov',ix=t=>{const i=PLACE[s].indexOf(t);return i<0?99:i};
+ const mine=L.filter(c=>of(c.t)===s).sort((a,b)=>ix(a.t)-ix(b.t)).map(c=>{
+  let x=c.x;
+  if(c.t==='I sondaggi, trimestre per trimestre'){x=x.replace(/<div class="lbl">Bilancio della partita<\/div>/,'').replace(/<h3>[^<]*<\/h3>/,'<h3>Bilancio della partita</h3>').replace(/<div class="scroll"><svg[\s\S]*?<\/svg><\/div>(<div class="legend"[\s\S]*?<\/div>)?/,'').replace('max-width:640px;margin-top:12px','')}
+  if(c.t==='Gradimento per gruppo sociale')x=x.replace(/(<h3>[^<]*<\/h3>)([\s\S]*)<\/div>$/,(m,a,b)=>`<details class="det118" ${S.ui.gh118?'open':''}><summary data-a="gh118"><b>Come è cambiato il gradimento di ogni gruppo</b></summary><div style="margin-top:10px">${b}</div></details></div>`);
+  return x});
+ return `<div class="subtabs" role="tablist" aria-label="Sezioni dei dati">${SEC.map(([k,n])=>`<button class="stab ${k===s?'on':''}" role="tab" aria-selected="${k===s}" data-a="tab" data-v="ele:${k}">${n}</button>`).join('')}</div><div class="grid g2" style="align-items:start">${mine.join('')}</div>`};
+/* i vecchi nomi portano alla sezione giusta (anche nelle partite salvate) */
+const OLD={sta:'gov',sto:'sto'};
+const fix=()=>{if(S&&OLD[S.tab]){S.ui.dat=OLD[S.tab];S.tab='ele'}};
+const _rg=renderGov;renderGov=function(){fix();return _rg.apply(this,arguments)};
+const _ra=renderAI;renderAI=function(){fix();return _ra.apply(this,arguments)};
+const _act=act;act=function(a,v){
+ if(a==='gh118'){S.ui.gh118=!S.ui.gh118;return}
+ if(a==='tab'&&S){if(OLD[v])v='ele:'+OLD[v];const m=/^ele:(\w+)$/.exec(v||'');if(m){S.ui.dat=m[1];return _act.call(this,a,'ele')}}
+ return _act.apply(this,arguments)};
+const _ti=todoItems;todoItems=function(){return _ti.apply(this,arguments).map(x=>x[2]==='ele'?[x[0],x[1],'ele:voto','Vai a Dati']:x)};
+})();
+
+/* ===== v135: schermata iniziale corta — prima si gioca, il resto si apre quando serve ===== */
+(function(){
+if(typeof document==='undefined')return;
+const st=document.createElement('style');st.id='home119';st.textContent=`
+#app .o2,#app .o3{gap:8px}#app .o2{grid-template-columns:repeat(2,minmax(0,1fr))!important}#app .o3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(min-width:760px){#app .o2{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.o2>.btn,.o3>.btn{min-height:46px;padding:8px 10px;overflow-wrap:anywhere;hyphens:auto}
+.o2.lean>.btn>span,.o3.lean>.btn>span{display:none}
+.det119>summary,.det118>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+.det119>summary::-webkit-details-marker,.det118>summary::-webkit-details-marker{display:none}
+.det119>summary::before,.det118>summary::before{content:'▸';flex:none;transition:transform .15s}.det119[open]>summary::before,.det118[open]>summary::before{transform:rotate(90deg)}
+.det119>summary small{color:var(--muted);font-weight:400}
+.card>.det119:only-child{margin:-6px 0}
+.hero .bigflag{float:right;margin:0 0 0 10px!important}
+.wrap:has(>.hero) .hero{padding-bottom:14px}
+.mkparty.slim{padding:8px 12px;min-height:46px}.mkparty.slim small,.mkparty.slim span span,.mkparty.slim p{display:none}
+`;document.head.appendChild(st);
+const op=()=>SETUP.op||(SETUP.op={});
+const el=h=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
+/* racchiude dei nodi in una voce che si apre; ricorda se era aperta */
+function fold(key,title,sub,nodes,before){nodes=nodes.filter(Boolean);if(!nodes.length)return null;
+ const d=el(`<details class="det119" data-k="${key}" ${op()[key]?'open':''}><summary><span><b>${title}</b>${sub?' <small>· '+sub+'</small>':''}</span></summary></details>`);
+ (before||nodes[0]).parentNode.insertBefore(d,before||nodes[0]);nodes.forEach(n=>d.appendChild(n));
+ d.addEventListener('toggle',()=>{op()[key]=d.open});return d}
+const h3=(root,rx)=>[...root.querySelectorAll('h3')].find(h=>rx.test(h.textContent));
+const cardOf=(w,rx)=>[...w.children].find(c=>c.classList.contains('card')&&rx.test((c.querySelector('h3,summary')||{}).textContent||''));
+/* griglia compatta: la spiegazione si legge solo per la scelta attiva */
+function lean(o,cls){if(!o)return;o.classList.add(cls,'lean');const on=o.querySelector('.btn.on>span');if(on&&on.textContent.trim())o.insertAdjacentHTML('afterend','<p class="note lean119">'+esc(on.textContent)+'</p>')}
+function shape(w){
+ const hero=w.querySelector(':scope>.hero'),lead=hero.querySelector('.lead');const n=BASEC.length;
+ if(lead)lead.textContent=`Vinci le elezioni, costruisci una maggioranza e governa: ${n} Paesi, oltre duecento città e gli scenari storici. Partiti e leader sono di fantasia.`;
+ const main=cardOf(w,/Scegli il Paese/),altri=cardOf(w,/^Altri modi/),storiche=cardOf(w,/Sfide storiche/),trag=cardOf(w,/^Traguardi/),save=w.querySelector('#savebox'),fs=w.querySelector('#fsbox'),real=w.querySelector('#realbox');
+ const mk=w.querySelector(':scope>.mkparty');
+ if(main){
+  if(altri)w.insertBefore(main,altri);
+  const all=[...main.querySelectorAll('[data-a="setc"]')][0];const co=all&&all.closest('.opts');
+  if(co&&!co.closest('.cscn'))co.classList.add('o2','lean');
+  const cid=SETUP.cid,base=cid&&C[cid]?(C[cid].base||(SCEN[cid]||SCENX[cid]||{}).base||cid):null;
+  const cs=main.querySelector('.cscn');
+  if(cs){const k=cs.querySelectorAll('[data-a="setc"]').length-1,on=cs.querySelector('.btn.on b');fold('scen','Oggi o uno scenario storico',(on?esc(on.textContent):'')+(k>0?' · '+k+(k>1?' scenari':' scenario'):''),[cs])}
+  /* altri scenari, scenari creati, città */
+  const rs=[...main.querySelectorAll('[data-a="setsg"]')].map(x=>x.closest('.row')).find(Boolean);const mine=[...main.querySelectorAll('[data-a="edopen"]')].map(x=>x.closest('.row')).find(Boolean);
+  const nodes=[];let sys=null;
+  if(rs){let x=rs;while(x&&!(x.querySelector&&(x.querySelector('.stepn')))&&x.tagName!=='H3'){const nx=x.nextElementSibling;if(x.tagName==='P'&&x.classList.contains('note')&&cid&&x.textContent===C[cid].sys)sys=x;else if(x.classList.contains('mkparty')||x.classList.contains('det119')){}else nodes.push(x);x=nx}}
+  fold('altri','Altri scenari e città',SETUP.cid&&C[SETUP.cid].city?esc(C[SETUP.cid].name):'storici, tuoi, comunali',nodes);
+  if(sys)fold('sys','Come funziona il sistema politico','',[sys]);
+  /* partito: i due pulsanti facevano la stessa cosa */
+  const cp=[...main.querySelectorAll('.btn.sm[data-a="cusprev"]')];if(cp.length>1){cp[0].textContent='Modifica o aggiungi partiti';cp.slice(1).forEach(x=>x.remove())}
+  const m2=main.querySelector('.mkparty');if(m2)m2.classList.add('slim');
+  lean((main.querySelector('[data-a="setm"]')||{parentNode:null}).parentNode,'o2');
+  lean((main.querySelector('[data-a="setd"]')||{parentNode:null}).parentNode,'o3')}
+ if(mk){mk.classList.add('slim');if(main)main.after(mk)}
+ if(altri){const o=altri.querySelector('.opts');if(o)o.classList.add('o2');
+  if(storiche){const d=storiche.querySelector('details');if(d){d.classList.add('det119');d.open=!!op().sfide;d.addEventListener('toggle',()=>{op().sfide=d.open});altri.appendChild(d);storiche.remove()}}}
+ const body=(c,k,t,s)=>{if(!c)return;const h=c.querySelector('h3');if(h)h.remove();fold(k,t,s,[...c.children])};
+ if(trag){const p=(trag.querySelector('.note')||{}).textContent||'';body(trag,'trag','Traguardi e carriere',esc((/^(\d+) traguardi su (\d+)/.exec(p)||[]).slice(1).join(' su ')))}
+ if(save){const k=slotsAll().length;if(EXMSG||SLOTMSG||SETUP.slotDel)op().save=true;body(save,'save','Salvataggi e file',k?k+(k>1?' copie':' copia'):'')}
+ /* impostazioni in un solo riquadro */
+ if(fs&&real){real.appendChild(el('<div class="sep" style="margin:12px 0"></div>'));[...fs.children].forEach(x=>real.appendChild(x));fs.remove()}
+}
+const _act=act;act=function(a){if(a==='slnew')return;return _act.apply(this,arguments)};
+const _r=render;render=function(){const r=_r.apply(this,arguments);
+ try{const app=document.getElementById('app'),w=app&&app.querySelector('.wrap');if(w&&w.querySelector(':scope>.hero')&&!w.dataset.h119&&typeof SETUP!=='undefined'&&!SETUP.ed){w.dataset.h119=1;shape(w)}}catch(e){console.log('home119',e.message)}
+ return r};
+})();
+
+/* ===== v136: leggi proposte solo dove hanno senso; dati della Svizzera verificati ===== */
+(function(){
+const EU=['IT','DE','ES','GR','PT','FR','NL','PL','AT','SE','BE','IE','DK','FI'];
+const ALL=EU.concat(['UK','CA','JP','US','CH']);
+const byId={};LAWS.forEach(l=>{if(!byId[l.id])byId[l.id]=l});
+/* si usa «not» e non «only»: gli scenari comunali hanno un codice proprio e non vanno toccati */
+const not=(ids,cc)=>ids.split(' ').forEach(id=>{const l=byId[id];if(l)l.not=[...new Set((l.not||[]).concat(cc))]});
+const onlyIn=(ids,cc)=>not(ids,ALL.filter(x=>!cc.includes(x)));
+/* istituti che esistono solo in Italia (o solo dove indicato) */
+onlyIn('irap imu sorteggiocsm tfr isee ergostativo mandati',['IT']);
+onlyIn('abolprov consregion',['IT','ES']);
+onlyIn('tredicesima',['IT','ES','PT','GR','AT','CH']);
+/* Unione europea, mare, alleanze */
+onlyIn('euro esercitoeu fondoeuropei depuratori',EU);
+onlyIn('mareNostrum',['IT','ES','GR','FR','PT','DE']);
+onlyIn('ong',['IT','ES','GR']);
+not('spiagge pesca mareplastica eolico grandinavi salvaisole porti portaerei',['CH','AT']);
+not('carburantiaz',['CH','AT','BE','NL','PL']);
+not('basi',['CH','AT','IE','JP']);
+not('sfiducia',['CH','US','DE','ES','BE','PL']);
+/* in Svizzera queste norme ci sono già, oppure riguardano istituzioni che non ha */
+not('servmil unioni adozioni consenso omofobia transiz finevita minimum carbon ivaridotta votoposta quorum senato autostrade industriadif',['CH']);
+/* stesso contenuto, nome comprensibile fuori dall’Italia */
+const abroad=(id,n,d)=>{const l=byId[id];if(!l)return;l.n=l.n||{};ALL.forEach(c=>{if(c!=='IT'&&!l.n[c])l.n[c]=n});
+ if(d){const it=l.d;Object.defineProperty(l,'d',{configurable:true,enumerable:true,get(){let c='IT';try{c=CID()}catch(e){}return c!=='IT'&&ALL.includes(c)?d:it},set(v){Object.defineProperty(l,'d',{value:v,writable:true,configurable:true,enumerable:true})}})}};
+abroad('ires','Imposta ridotta per le imprese che reinvestono gli utili');
+abroad('taxi','Riforma dei taxi e del noleggio con conducente');
+abroad('madeinit','Marchio e tutela dei prodotti nazionali');
+abroad('cinemait','Quote e sostegno al cinema e alle serie nazionali');
+abroad('bollo','Abolizione della tassa annuale sull’auto');
+abroad('partiteiva','Imposta ridotta per i lavoratori autonomi');
+abroad('lavsud','Contributi ridotti per chi assume nelle regioni deboli');
+abroad('ddlviolenza','Tutela rafforzata per chi subisce violenza domestica');
+abroad('mafia','Norme più dure contro il crimine organizzato','Più fondi per le procure, carcere più severo per i capi e controlli sulle imprese che partecipano agli appalti.');
+abroad('rottam','Debiti fiscali a rate senza sanzioni');
+abroad('cedolare','Tassa piatta sugli affitti commerciali');
+abroad('ticket','Abolizione della quota a carico del paziente');
+abroad('caporalato','Lotta allo sfruttamento dei braccianti');
+abroad('statutocontribuente','Più garanzie per chi paga le tasse');
+const pn=byId.previdenza;if(pn){pn.n=pn.n||{};pn.n.CH='Pilastro 3a con versamento automatico'}
+/* Svizzera: la seconda camera esiste, il gioco però conta solo il Consiglio nazionale */
+if(typeof senText==='function'){const _s=senText;senText=function(v){return v==='none'&&CID()==='CH'?'Consiglio degli Stati, 46 seggi: esiste, ma il gioco conta solo i voti del Consiglio nazionale':_s.apply(this,arguments)}}
 })();
 
 /* ===== Statistiche (v49) ===== */

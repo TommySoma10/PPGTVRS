@@ -20,7 +20,7 @@ IE:{y:2025,med:40000,br:[[0,0],[20000,20],[44000,40]],vat:[23,13.5],corp:12.5},
 DK:{y:2025,med:390000,br:[[0,8],[51600,40],[611800,52]],vat:[25,25],corp:22,cur:'DKK'},
 FI:{y:2025,med:33000,br:[[0,0],[21000,20],[33000,30],[52000,42],[150000,52]],vat:[25.5,14],corp:20},
 CA:{y:2025,med:48000,br:[[0,0],[16100,20],[57400,30],[114750,38],[177900,43],[253400,50]],vat:[5,0],corp:26.5,cur:'C$'},
-CH:{y:2025,med:80000,br:[[0,0],[18500,5],[50000,14],[100000,23],[200000,30],[750000,34]],vat:[8.1,2.6],corp:19.7},
+CH:{y:2025,med:84300,br:[[0,0],[18500,5],[50000,14],[100000,23],[200000,30],[750000,34]],vat:[8.1,2.6],corp:14.4,cur:'CHF'},
  JP:{y:2025,med:3200000,br:[[0,15],[1950000,20],[3300000,30],[6950000,33],[9000000,43],[18000000,50],[40000000,55]],vat:[10,8],corp:30,cur:'¥'}
 };
 const GP={stu:.12,pre:.2,gio:.3,agr:.32,rur:.38,pen:.4,lav:.48,dip:.58,cet:.78,imp:.88};
@@ -71,7 +71,7 @@ const stepper=(a,i,val,dis)=>dis?`<b class="mono">${val}</b>`:`<span class="row"
 window.taxCard=function(){
  if(!S.gov)return '';const pm=S.gov.pm===S.me;const now=cur();const d=pm&&S.ui.fd?S.ui.fd:now;const b=base();const scen=!!CO().scen;
  const line=(l,c)=>`<div class="row sp" style="gap:8px;padding:5px 0;border-bottom:1px solid var(--line);flex-wrap:wrap"><span>${l}</span>${c}</div>`;
- let h=`<div class="card span"><h3>Imposte</h3><p class="note">${scen?'Negli scenari storici la struttura è quella di oggi, semplificata: non sono le aliquote dell’epoca.':'Struttura semplificata sul sistema del '+b.y+': non comprende detrazioni, contributi e addizionali.'}</p><div class="lbl" style="margin-top:8px">Imposta sul reddito · scaglioni</div>`;
+ let h=`<div class="card span"><h3>Imposte</h3><p class="note">${scen?'Negli scenari storici la struttura è quella di oggi, semplificata: non sono le aliquote dell’epoca.':(CID()==='CH'?'Confederazione, Cantone e Comune insieme, come media indicativa: ogni Cantone ha le sue aliquote. ':'')+'Struttura semplificata sul sistema del '+b.y+': non comprende detrazioni, contributi e addizionali.'}</p><div class="lbl" style="margin-top:8px">Imposta sul reddito · scaglioni</div>`;
  h+=d.br.map((x,i)=>{const hi=i+1<d.br.length?d.br[i+1][0]:null;return line(`${i?'Da '+money(x[0]):'Fino a '+money(hi||0)}${i&&hi?' a '+money(hi):i?' in su':''}`,`<span class="row wrapr" style="gap:10px">${pm&&i?`<span class="row" style="gap:4px"><span class="note">soglia</span><button class="btn sm" data-a="tax" data-v="t:${i}:-1" aria-label="Abbassa la soglia">−</button><button class="btn sm" data-a="tax" data-v="t:${i}:1" aria-label="Alza la soglia">+</button></span>`:''}${stepper('r',i,num(x[1])+'%',!pm)}</span>`)}).join('');
  if(pm)h+=`<div class="row wrapr" style="gap:6px;margin-top:8px"><button class="btn sm" data-a="tax" data-v="add:0:0" ${d.br.length>=8?'disabled':''}>Aggiungi uno scaglione in alto</button><button class="btn sm" data-a="tax" data-v="del:0:0" ${d.br.length<=2?'disabled':''}>Togli lo scaglione più alto</button><button class="btn sm" data-a="tax" data-v="flat:0:0">Aliquota unica</button></div>`;
  h+=`<div class="lbl" style="margin-top:14px">Consumi e imprese</div>`;

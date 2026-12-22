@@ -34,7 +34,7 @@ todoItems=function(){
   return [x[0],t,x[2],x[3]]});
  if(S.unity<30&&!o.some(x=>/unità del tuo partito/.test(x[1])))o.unshift(['dn','L’unità del tuo partito è a '+Math.round(S.unity)+': sotto 18 il partito ti sfiducia e la partita finisce.','par','Vai a Partito']);
  if(S.rival&&S.rival.str>=50)o.push(['dn',S.rival.name+' prepara la sfida interna (forza '+Math.round(S.rival.str)+' su 100, da 65 chiede il congresso).','par','Vai a Partito']);
- if((S.stats.lossStreak||0)>=2)o.push(['dn','Due elezioni perse di fila: se perdi voti anche la prossima volta, il partito cambia leader.','ele','Vai a Elettorato']);
+ if((S.stats.lossStreak||0)>=2)o.push(['dn','Due elezioni perse di fila: se perdi voti anche la prossima volta, il partito cambia leader.','ele','Vai a Dati']);
  /* l'urgente prima, il disponibile per ultimo */
  const rk={dn:0,'':1,ok:2};return o.map((x,i)=>[x,i]).sort((a,b)=>(rk[a[0][0]]??1)-(rk[b[0][0]]??1)||a[1]-b[1]).map(x=>x[0])};
 window.CAPMAX=()=>7;

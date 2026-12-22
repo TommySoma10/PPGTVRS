@@ -1361,7 +1361,7 @@ function logoCanvas(img,fix){const N=128,cv=document.createElement('canvas');cv.
   while(st.length){const i=st.pop();if(seen[i]||!dark(i))continue;seen[i]=1;a[i*4]=a[i*4+1]=a[i*4+2]=255;const px=i%N,py=(i/N)|0;if(px>0)st.push(i-1);if(px<N-1)st.push(i+1);if(py>0)st.push(i-N);if(py<N-1)st.push(i+N)}
   x.putImageData(d,0,0)}
  return cv.toDataURL('image/jpeg',.9)}
-function fixOldLogos(){if(typeof Image==='undefined'||typeof document==='undefined')return;const c=loadCustom();Object.keys(c).forEach(p=>{if(!c[p].logo||c[p].logoW||!S.P[p])return;const img=new Image();img.onload=()=>{try{setCustom(p,'logo',logoCanvas(img,true));setCustom(p,'logoW',1);render()}catch(e){}};img.src=c[p].logo})}
+function fixOldLogos(){if(!S||typeof Image==='undefined'||typeof document==='undefined')return;const c=loadCustom();Object.keys(c).forEach(p=>{if(!c[p].logo||c[p].logoW||!S.P[p])return;const img=new Image();img.onload=()=>{try{setCustom(p,'logo',logoCanvas(img,true));setCustom(p,'logoW',1);render()}catch(e){}};img.src=c[p].logo})}
 function applyCustom(){const c=loadCustom();Object.keys(c).forEach(p=>{const P=S.P[p];if(!P)return;['name','leader','color','logo','ab'].forEach(k=>{if(c[p][k])P[k]=c[p][k]});['tr','val'].forEach(k=>{if(c[p][k])P[k]=[...c[p][k]]})});setTimeout(fixOldLogos,0)}
 function setCustom(p,k,v){const c=loadCustom();c[p]=c[p]||{};c[p][k]=v;saveCustom(c);S.P[p][k]=v}
 function resetCustom(p){const c=loadCustom();delete c[p];saveCustom(c);const orig=CO().parties.find(x=>x.id===p);if(orig){['name','leader','color'].forEach(k=>S.P[p][k]=orig[k]);delete S.P[p].logo;delete S.P[p].ab}}
@@ -2319,10 +2319,11 @@ const GUIDE={
  res:['I risultati','Ecco i seggi. Se nessuno ha la maggioranza servono le consultazioni: un partito riceve l’incarico e cerca alleati.'],
  form:['Le consultazioni','Per governare ti servono abbastanza seggi. Offri ai partiti un ruolo nel governo o un appoggio esterno: ogni partito valuta quanto è vicino a te e cosa riceve in cambio.'],
  gov:['Governare','Ogni trimestre hai qualche punto di capitale politico. Proponi leggi dalla scheda Leggi, prepara il bilancio, tieni contenti gli alleati: se la loro fiducia scende troppo il governo cade. Quando hai finito, «Avanza» salta le settimane vuote e si ferma appena serve una tua decisione.'],
- opp:['All’opposizione','Usa le tue azioni per indebolire il governo, crescere nei territori e prepararti alle prossime elezioni. Se qualche alleato del governo è scontento, una mozione di sfiducia può farlo cadere.']};
+ opp:['All’opposizione','Usa le tue azioni per indebolire il governo, crescere nei territori e prepararti alle prossime elezioni. Se qualche alleato del governo è scontento, una mozione di sfiducia può farlo cadere: il pulsante dice quanti voti ci sono e quanti ne servono. Se guidi un partito che può governare, la direzione ti chiederà un impegno per le prossime elezioni.']};
 function guideCard(k){if(!S||!S.tut||S.tut[k]||!GUIDE[k])return '';const [t,x]=GUIDE[k];return `<div class="card" style="margin-bottom:12px;border-color:var(--accent)"><div class="lbl">Guida</div><h3 style="margin:4px 0 6px">${t}</h3><p class="note">${x}</p><div class="row wrapr" style="gap:6px;margin-top:8px"><button class="btn sm pri" data-a="tutok" data-v="${k}">Ho capito</button><button class="btn sm" data-a="tutoff">Disattiva la guida</button></div></div>`}
 function helpModal(){const sec=[['Come si vince','Non c’è un’unica vittoria: accumuli punti storici governando, vincendo elezioni, mantenendo le promesse e raggiungendo gli obiettivi di carriera (scheda Partito). La carriera finisce se il partito ti sfiducia, se perdi tre elezioni di fila, se resti senza seggi per due elezioni o se uno sfidante interno ti batte al congresso. Lo sfidante cresce quando i sondaggi sono sotto l’ultimo risultato, quando il partito è diviso e quando resti a lungo fuori dal governo: in «Da fare ora» compare l’avviso in tempo.'],
- ['Quanto si può crescere','Più voti hai guadagnato dall’inizio della legislatura, meno rende la mossa successiva. Le perdite invece contano per intero. Il margine rimasto è nella scheda Elettorato e dipende dalla difficoltà. Dopo il voto i sondaggi ripartono dal risultato delle urne.'],
+ ['All’opposizione','Se guidi un partito grande, o hai già governato, il partito ti chiede che cosa prometti per le prossime elezioni: tornare al governo, crescere o ricostruire. Più prometti, più il partito ti segue subito. Entrare al governo vale sempre come promessa mantenuta. Se manchi l’obiettivo si va al congresso, e alla seconda volta di fila non puoi più trovare un accordo con lo sfidante. La mozione di sfiducia si può presentare una volta a trimestre: votano sì le opposizioni e gli alleati del governo la cui fiducia è bassa. Ogni tentativo fallito aumenta la colpa che gli elettori ti attribuiscono.'],
+ ['Quanto si può crescere','Più voti hai guadagnato dall’inizio della legislatura, meno rende la mossa successiva. Le perdite invece contano per intero. Il margine rimasto è nella scheda Dati e dipende dalla difficoltà. Dopo il voto i sondaggi ripartono dal risultato delle urne.'],
  ['Settimane e capitale politico','Il gioco va a settimane, tredici per trimestre. Il capitale politico serve per leggi, bilancio e iniziative: quello che non usi resta, fino a 7. «Avanza» salta le settimane vuote e si ferma quando c’è una decisione da prendere, una legge in votazione o una scadenza.'],
  ['Campagna','Otto settimane, tre azioni ciascuna. Comizi, spot, temi, attacchi e occasioni spostano i voti regione per regione. A metà campagna c’è il dibattito TV. Ogni mossa sposta pochi decimi di punto a livello nazionale: contano la scelta e la varietà, perché ripetere lo stesso comizio rende sempre meno. Nella prima settimana si decidono liste, stile, slogan e programma: il riquadro «Da decidere» elenca quello che manca. Dopo il voto, «Perché è andata così» mostra in quali gruppi hai guadagnato o perso, con la causa.'],
  ['Parlamento','Le leggi passano in commissione, dove gli alleati chiedono emendamenti. Nel voto alcuni parlamentari della maggioranza possono ribellarsi; in Italia, sulle leggi istituzionali e sui diritti, il voto è segreto. La questione di fiducia ricompatta la maggioranza ma logora gli alleati. In Italia, Spagna e Grecia puoi governare per decreto, ma il Parlamento deve convertirlo. Nella scheda Leggi puoi cercare per parola; «Da valutare adesso» propone tre testi vicini al tuo partito che oggi avrebbero i voti. Le frecce indicano quanto un gruppo sarà contento o scontento.'],
@@ -5270,7 +5271,7 @@ function importData(txt){let d;try{d=JSON.parse(txt)}catch(e){EXMSG='Il file non
  if(d&&!d.app&&d.cid&&d.me&&d.P&&d.plist)d={app:'palazzo-e-piazza',save:d,custom:{}};
  if(!d||d.app!=='palazzo-e-piazza'){EXMSG='Questo file non è un salvataggio di Palazzo e Piazza.';return}
  let n=0;Object.keys(d.custom||{}).forEach(k=>{if(C[k]){saveCustomFor(k,d.custom[k]);n++}});
- if(d.save&&C[d.save.cid]){S=d.save;S.modal=null;S.queue=S.queue||[];save();EXMSG='Partita importata'+(n?' con le personalizzazioni di '+n+(n>1?' Paesi':' Paese'):'')+'.'}
+ if(d.save&&C[d.save.cid]){S=d.save;S.modal=null;S.queue=S.queue||[];save();if(typeof toast113==='function')setTimeout(()=>toast113(['Partita importata: riprendi da qui.'],[]),50);EXMSG='Partita importata'+(n?' con le personalizzazioni di '+n+(n>1?' Paesi':' Paese'):'')+'.'}
  else EXMSG=n?'Personalizzazioni importate per '+n+(n>1?' Paesi.':' Paese.'):'Nel file non c’era nulla da importare.'}
 function newPartyForm(){const c=CO();const mine=loadCustom().newp||[];const f=S.ui.np||{e:0,s:0,v:0};
  const sl=(k,i)=>`<div class="sl"><label for="np-${k}">${AXES[i]}: <span class="note">${AXLAB[i][0]} ↔ ${AXLAB[i][1]}</span></label><span class="d" id="npv-${k}">${f[k]>0?'+':''}${f[k]}</span><input id="np-${k}" type="range" min="-10" max="10" step="1" value="${f[k]}" data-npv="${k}"></div>`;
@@ -5358,9 +5359,6 @@ function renderSetup(){
  }
  h+='</div>';
  h+=achCard();
- if(slotsAll().length)h+=`<div class="card stack" style="margin-top:12px"><h3>Partite salvate</h3>${SLOTMSG?`<p class="note">${esc(SLOTMSG)}</p>`:''}${slotRows(false,SETUP.slotDel)}</div>`;
- h+=dataCard();
- if(!window.claude)h+='<p class="note" style="margin-top:10px">Versione offline: partite e personalizzazioni restano salvate in questo browser.</p>';
  return h+'</div>';
 }
 

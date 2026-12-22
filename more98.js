@@ -165,7 +165,23 @@ BLD.CH=[
 ['Imposta sul valore aggiunto','eco','Sostituisce l’imposta sulla cifra d’affari; aliquote tra le più basse d’Europa.',1995,0,1,0,0,0,2,{imp:1,pre:-1}],
 ['Accordi bilaterali con l’Unione europea','eco','Accesso al mercato unico e libera circolazione senza aderire all’UE.',2002,0,1,-2,-3,0,0,{imp:-6,cet:-4,agr:2}],
 ['Età pensionabile a 65 anni anche per le donne','lav','Riforma AVS 21, approvata dal popolo nel 2022.',2024,0,3,0,0,-.2,0,{lav:2,dip:2}],
-['Matrimonio per tutti','dir','Le coppie dello stesso sesso possono sposarsi.',2022,0,0,-4,0,0,0,{gio:-3,stu:-3,rur:2}]
+['Matrimonio per tutti','dir','Le coppie dello stesso sesso possono sposarsi.',2022,0,0,-4,0,0,0,{gio:-3,stu:-3,rur:2}],
+['Tredicesima mensilità AVS','lav','Approvata dal popolo nel 2024: da dicembre 2026 i pensionati ricevono una rendita in più all’anno.',2026,0,-4,0,0,.5,0,{pen:-7,lav:-2,imp:2}],
+['Previdenza professionale obbligatoria (LPP)','lav','Il secondo pilastro: lavoratori e imprese versano a una cassa pensioni.',1985,0,1,0,0,0,0,{pen:-3,dip:-2,imp:2}],
+['Assicurazione contro la disoccupazione','lav','Indennità pagate con contributi di lavoratori e datori di lavoro, con obbligo di cercare un impiego.',1984,0,-2,0,0,.5,0,{lav:-4,pre:-4,imp:1}],
+['Congedo di maternità e di paternità','soc','Quattordici settimane per la madre, dal 2021 due settimane per l’altro genitore, pagate con le indennità di perdita di guadagno.',2021,0,-2,-2,0,.1,0,{gio:-3,lav:-1,imp:1}],
+['Obbligo di servizio militare','sic','Gli uomini svizzeri prestano servizio militare; chi ha un conflitto di coscienza sceglie il servizio civile, più lungo.',1996,0,1,3,3,.1,0,{gio:3,rur:-2}],
+['Tassa sul CO2','amb','Prelievo sui combustibili fossili, restituito in buona parte a cittadini e imprese.',2008,0,-1,-3,0,.05,.1,{rur:2,imp:1,gio:-2}],
+['Legge sul clima e l’innovazione','amb','Zero emissioni nette entro il 2050, con aiuti a chi cambia riscaldamento. Approvata dal popolo nel 2023.',2025,0,-2,-4,-1,.05,0,{gio:-3,stu:-3,rur:1}],
+['Divieto di nuove centrali nucleari','amb','La legge sull’energia vieta di autorizzare nuovi reattori; quelli esistenti restano accesi finché sono sicuri. Nel 2026 il Parlamento ha votato per toglierlo, ma contro la decisione sono state raccolte le firme per il referendum.',2018,0,-2,-4,0,0,0,{gio:-2,stu:-2,imp:2}],
+['Limite alle abitazioni secondarie','inf','Nei comuni dove le seconde case superano il 20% non se ne possono costruire altre.',2016,0,-2,-1,2,0,0,{gio:-1,imp:2,rur:1}],
+['Imposta minima del 15% sulle multinazionali','eco','Imposta integrativa sui grandi gruppi, approvata dal popolo nel 2023; tre quarti del gettito vanno ai Cantoni.',2024,0,-2,0,-1,0,.2,{imp:1,lav:-1}],
+['Divieto di dissimulare il viso','sic','Vietato coprirsi il viso nei luoghi accessibili al pubblico, con multe fino a 1.000 franchi.',2025,0,0,4,4,0,0,{rur:-2,stu:1}],
+['Interruzione di gravidanza nelle prime dodici settimane','dir','Soluzione dei termini approvata dal popolo nel 2002.',2002,0,0,-4,0,0,0,{gio:-3,stu:-3,rur:1}],
+['Violenza sessuale: vale il rifiuto','dir','Dal 2024 c’è reato quando la vittima esprime un rifiuto, anche senza violenza o minaccia, o è paralizzata dalla paura.',2024,0,0,-3,0,0,0,{gio:-2,stu:-2}],
+['Quattro pilastri sulle droghe','soc','Prevenzione, cura, riduzione del danno e repressione, comprese le terapie con prescrizione di eroina.',2011,0,-1,-4,0,.05,0,{cet:-1,rur:1}],
+['Perequazione finanziaria tra Cantoni','eco','I Cantoni più ricchi e la Confederazione aiutano quelli con meno risorse.',2008,0,-2,0,0,.4,0,{rur:-3,imp:1}],
+['Pagamenti diretti all’agricoltura','eco','Sostegno al reddito dei contadini legato a prestazioni ecologiche.',1999,0,-1,1,3,.35,0,{agr:-8,rur:-3}]
 ];
 BLD.PL.push(
 ['Riforma delle pensioni a 67 anni','soc','Età di pensionamento portata gradualmente a 67 anni per uomini e donne.',2012,2016,4,0,0,.4,0,{pen:4,lav:3,gio:-2}],

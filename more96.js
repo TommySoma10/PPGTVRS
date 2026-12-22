@@ -20,7 +20,10 @@ function moneyTag(l){try{if(parOf(l))l=composeLaw(l,curLv(l.id),clsOf(l.id))}cat
 /* forza dell'effetto: una, due o tre frecce */
 const arw=v=>(v>0?'▲':'▼').repeat(Math.abs(v)<3?1:Math.abs(v)<6?2:3);
 function allFx(l){const f=Object.entries(l.g||{}).filter(x=>x[1]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));return f.length?`<div class="lbl" style="margin-top:10px">Effetti sui gruppi</div><div class="row wrapr" style="gap:5px">${f.map(([g,v])=>`<span class="chip ${v>0?'up':'dn'}">${arw(v)} ${E(GN[g]?GN[g].name:g)}</span>`).join('')}</div>`:''}
-function pmFoot(l0,l){let vt=null;try{vt=voteLaw(l)}catch(e){}return (vt?`<div class="lbl">Previsione del voto</div>${voteBar(vt)}`:'')+(window.covUI?covUI(l0,l):'')+`<div class="row wrapr" style="gap:6px;margin-top:10px"><button class="btn pri" data-a="law" data-v="${l0.id}:ddl" ${S.cap<(l.cap||1)?'disabled':''}>${S.cap<(l.cap||1)?'Serve più capitale politico':'Presenta'} · ${l.cap||1}</button><button class="btn" data-a="dropen" data-v="${l0.id}">Modifica il testo</button></div>`}
+/* quanta unità perde il tuo partito se la legge passa: stessa regola di applyLaw */
+window.partyCost=l=>{try{const d=(support(S.me,{...l,party:{}})-(S.gov&&S.gov.pm===S.me?6:2.5))*1.5;return d<0?d:0}catch(e){return 0}};
+function partyLine(l){const d=partyCost(l),n=Math.round(-d);if(n<1)return '';const u=Math.round(S.unity),after=Math.max(0,Math.round(S.unity+d));return `<div class="note" style="margin-bottom:10px${after<30?';color:var(--bad)':''}"><b>${n>=6?'È contro la linea del tuo partito':'Il tuo partito non ne è convinto'}</b>: se passa, l’unità scende da ${u} a ${after}.${after<18?' Sotto 18 il partito ti sfiducia.':''}</div>`}
+function pmFoot(l0,l){let vt=null;try{vt=voteLaw(l)}catch(e){}return partyLine(l)+(vt?`<div class="lbl">Previsione del voto</div>${voteBar(vt)}`:'')+(window.covUI?covUI(l0,l):'')+`<div class="row wrapr" style="gap:6px;margin-top:10px"><button class="btn pri" data-a="law" data-v="${l0.id}:ddl" ${S.cap<(l.cap||1)?'disabled':''}>${S.cap<(l.cap||1)?'Serve più capitale politico':'Presenta'} · ${l.cap||1}</button><button class="btn" data-a="dropen" data-v="${l0.id}">Modifica il testo</button></div>`}
 function lrow(l0,mode,dot){
  const open=S.ui.lo===l0.id;let body='';
  if(open){let l=l0;try{l=composeLaw(l0,parOf(l0)?curLv(l0.id):null,clsOf(l0.id))}catch(e){}

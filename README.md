@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 133** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 134** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -273,7 +273,7 @@ Dopo un colpo di Stato o con i poteri assoluti compare in Oggi il riquadro «Il 
 - Referendum contro le leggi contestate e iniziative popolari, con campagna per il sì o per il no.
 - Barra inferiore più compatta sui telefoni.
 
-Limiti: dati economici, fiscali, seggi e leggi in vigore sono scritti a memoria e non verificati su fonti; il Consiglio degli Stati, la presidenza a rotazione, la doppia maggioranza dei Cantoni e le città non sono simulati; se il tuo partito è in Consiglio federale, nel gioco guidi tu il governo.
+Limiti: i dati sono stati verificati nella v134; il Consiglio degli Stati, la presidenza a rotazione, la doppia maggioranza dei Cantoni e le città non sono simulati; se il tuo partito è in Consiglio federale, nel gioco guidi tu il governo.
 
 ## v124 — Forma dello Stato e correzioni da prova estesa
 - Riforme per ogni forma: monarchia o repubblica (anche restaurazione), parlamentare, premierato, semipresidenziale, presidenziale, direttoriale, democrazia diretta, Stato unitario, regionale, federale o confederazione.
@@ -344,3 +344,26 @@ Tra un'esecuzione e l'altra i valori cambiano di circa un punto.
 ## v133
 - La stima dei punti di comizi e porta a porta è calcolata sul modello di voto (nella 132 indicava meno della metà del vero).
 - Misure su sei legislature in `bots/misura-v132-6legislature.txt` e riassunto in `VALUTAZIONE.md`.
+
+## v134 — Opposizione, schede unite, inizio più corto, dati della Svizzera
+**Opposizione**
+- Se resti fuori dal governo la direzione ti chiede un impegno: tornare al governo, crescere o ricostruire. Mantenerlo rafforza unità e leadership; mancarlo porta al congresso, e al secondo impegno mancato di fila non puoi più offrire la vicesegreteria. L'impegno resta visibile in Partito, nella scheda dell'opposizione e in «Da fare ora».
+- L'obiettivo tiene conto delle ultime tre elezioni: non basta scendere piano per salvarsi.
+- Una sola mozione di sfiducia, una volta a trimestre, con il conteggio dei voti e la probabilità prima di presentarla.
+
+**Schede unite**
+- «Dati» raccoglie Statistiche, Storia ed Elettorato (Voto, Gruppi, Governo, Storia). Le azioni dell'opposizione stanno in «La tua opposizione». Copie ed esportazione stanno in «Salvataggi e file»; le vecchie copie passano nel nuovo elenco.
+
+**Schermata iniziale**
+- Prima Paese, partito, modalità e difficoltà; scenari, città, sfide, traguardi e salvataggi si aprono quando servono. Su un telefono da 390 punti, con Paese e partito scelti, passa da 5.230 a 2.371 punti di altezza.
+
+**Svizzera**
+- Aggiornati su fonti: PIL, crescita, disoccupazione, inflazione, tasso della BNS, debito, sanità, istruzione, spesa totale, imposta sulle imprese, salario mediano, carceri. Conti in franchi (prima compariva l'euro).
+- Leggi in vigore da 7 a 23, tra cui tredicesima AVS, legge sul clima, imposta minima del 15%, abitazioni secondarie. Restano una stima: scaglioni sul reddito (Confederazione, Cantoni e Comuni insieme), divisione tra pensioni e welfare, entrate per tipo di imposta, posizioni ed effetti delle leggi.
+- La scheda delle istituzioni non dice più che la seconda camera è «Abolita».
+
+**Correzioni in tutti i Paesi**
+- Fuori dall'Italia non si propongono più IRAP, IMU, TFR, ISEE e CSM; le leggi su mare e isole non compaiono nei Paesi senza coste, quelle sull'Unione europea nei Paesi che non ne fanno parte.
+- Con il testo più grande le finestre lunghe uscivano dallo schermo e il titolo non si poteva raggiungere.
+- Nei dettagli di una legge si legge quanta unità costa al tuo partito, prima di presentarla. Se la approvi contro la sua linea il partito può arrivare a sfiduciarti: prima non c'era alcun avviso.
+- Misure in `bots/misura-v134-opposizione.txt`.

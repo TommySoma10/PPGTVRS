@@ -104,7 +104,7 @@ if(typeof document!=='undefined'&&document.addEventListener){/* nessun listener:
 /* 3) interfaccia: dock e date */
 function dockFix(h){if(!wmode()||typeof h!=='string')return h;
  const k=(S.wk||0)+1;const left=S.elecT!=null?Math.max(0,Math.round((S.elecT-S.t)*13-(S.wk||0))):null;
- h=h.replace(/<span class="note">[^<]*?(\d+) (punti di capitale|azioni)<\/span><button class="btn pri" data-a="endq">Chiudi il trimestre<\/button>/,(m,n,u)=>`<span class="note">Settimana ${k} di 13 · ${seasonLabel(S.t)} · ${n} ${u}${left!=null?' · al voto tra '+wlabel(left):''}${(S.t%4===3&&S.budgetT!==S.t&&S.gov&&S.gov.pm===S.me)?' · bilancio entro '+wlabel(13-(S.wk||0)):''}</span><button class="btn pri" data-a="endq">${k>=13?'Chiudi la settimana · fine trimestre':'Chiudi la settimana'}</button>`);
+ h=h.replace(/<span class="note">[^<]*?(\d+) (punti di capitale|azioni)<\/span><button class="btn pri" data-a="endq">Chiudi il trimestre<\/button>/,(m,n,u)=>`<span class="note">Settimana ${k} di 13 · ${seasonLabel(S.t)} · ${n} ${u}${left!=null?' · '+(left>52?'voto: '+seasonLabel(S.elecT).toLowerCase():'al voto tra '+wlabel(left)):''}${(S.t%4===3&&S.budgetT!==S.t&&S.gov&&S.gov.pm===S.me)?' · bilancio entro '+wlabel(13-(S.wk||0)):''}</span><button class="btn pri" data-a="endq">${k>=13?'Chiudi la settimana · fine trimestre':'Chiudi la settimana'}</button>`);
  return h}
 const _rg=renderGov;renderGov=function(){return dockFix(_rg.apply(this,arguments))};
 const _ra=renderAI;renderAI=function(){return dockFix(_ra.apply(this,arguments))};

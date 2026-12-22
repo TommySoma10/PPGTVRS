@@ -1,15 +1,15 @@
 /* ===== v115: navigazione a gruppi, «Da fare ora» per tutti, primi passi ===== */
 (function(){
 const E_=s=>esc(s);
-const GROUPSN=[['oggi','Oggi',['pan','cal','not']],['parl','Parlamento',['leg','aula','cos']],['conti','Economia',['eco','bil','tes','mon']],['pol','Politica',['par','rap','ele','med','est']],['arch','Archivio',['sta','sto']]];
+const GROUPSN=[['oggi','Oggi',['pan','cal','not']],['parl','Parlamento',['leg','aula','cos']],['conti','Economia',['eco','bil','tes','mon']],['pol','Politica',['par','rap','min','med','est']],['arch','Dati',['ele']]];
 window.groupTabs=function(list){
- const by={};list.forEach(t=>by[t[0]]=t[1]);
+ list=list.filter(t=>t[0]!=='sta'&&t[0]!=='sto').map(t=>t[0]==='ele'?['ele','Dati']:t);const by={};list.forEach(t=>by[t[0]]=t[1]);
  const groups=GROUPSN.map(([k,n,ts])=>({k,n,tabs:ts.filter(t=>by[t]!=null)})).filter(g=>g.tabs.length);
  const rest=list.map(t=>t[0]).filter(t=>!GROUPSN.some(g=>g[2].includes(t)));
  if(rest.length)groups[groups.length-1].tabs.push(...rest);
  const act_=groups.find(g=>g.tabs.includes(S.tab))||groups[0];
  const badge=g=>g.tabs.some(t=>/\(\d+\)/.test(by[t]))?'<i class="gdot" aria-label="da vedere"></i>':'';
- let h=`<div class="tabs gtabs" role="tablist">${groups.map(g=>`<button class="tab ${g===act_?'on':''}" role="tab" aria-selected="${g===act_}" data-a="tab" data-g="${g.k}" data-v="${g===act_?S.tab:g.tabs[0]}"><i class="gic" aria-hidden="true">${({oggi:'📌',parl:'🏛️',conti:'💶',pol:'🤝',arch:'🗂️'})[g.k]}</i>${g.n}${badge(g)}</button>`).join('')}</div>`;
+ let h=`<div class="tabs gtabs" role="tablist">${groups.map(g=>`<button class="tab ${g===act_?'on':''}" role="tab" aria-selected="${g===act_}" data-a="tab" data-g="${g.k}" data-v="${g===act_?S.tab:g.tabs[0]}"><i class="gic" aria-hidden="true">${({oggi:'📌',parl:'🏛️',conti:'💶',pol:'🤝',arch:'📊'})[g.k]}</i>${g.n}${badge(g)}</button>`).join('')}</div>`;
  if(act_.tabs.length>1)h+=`<div class="subtabs" role="tablist">${act_.tabs.map(t=>`<button class="stab ${S.tab===t?'on':''}" role="tab" aria-selected="${S.tab===t}" data-a="tab" data-v="${t}">${t==='pan'&&by[t]==='Panoramica'?'Situazione':by[t]}</button>`).join('')}</div>`;
  return h};
 if(typeof document!=='undefined'&&!document.getElementById('nav101')){const st=document.createElement('style');st.id='nav101';st.textContent=`
@@ -39,7 +39,7 @@ renderAI=function(){let h=_ra.apply(this,arguments);if(typeof h!=='string'||!S.g
  const i=h.indexOf('</div>',h.indexOf('class="subtabs"'));return i>0?h.slice(0,i+6)+todoCard()+h.slice(i+6):h};
 /* --- primi passi --- */
 const seen=()=>{try{return localStorage.getItem('pp_intro')==='1'}catch(e){return true}};
-function intro(){return `<div class="card" style="margin-bottom:12px;border-color:var(--accent)"><div class="lbl">Primi passi</div><h3>Come si gioca</h3><ol style="margin:6px 0 10px;padding-left:20px;line-height:1.5"><li><b>Oggi</b>: qui trovi le cose urgenti («Da fare ora»).</li><li><b>Parlamento</b>: proponi leggi, voti in Aula, riforme costituzionali.</li><li><b>Economia</b>: bilancio, conti dello Stato e imposte.</li><li><b>Politica</b>: partito, alleati, elettori, media ed esteri.</li><li>Spendi i punti di capitale, poi premi <b>Chiudi il trimestre</b> (in basso) per far avanzare il tempo.</li></ol><button class="btn pri sm" data-a="intro101">Ho capito</button></div>`}
+function intro(){return `<div class="card" style="margin-bottom:12px;border-color:var(--accent)"><div class="lbl">Primi passi</div><h3>Come si gioca</h3><ol style="margin:6px 0 10px;padding-left:20px;line-height:1.5"><li><b>Oggi</b>: qui trovi le cose urgenti («Da fare ora»).</li><li><b>Parlamento</b>: proponi leggi, voti in Aula, riforme costituzionali.</li><li><b>Economia</b>: bilancio, conti dello Stato e imposte.</li><li><b>Politica</b>: partito, alleati, media ed esteri.</li><li><b>Dati</b>: sondaggi, elettori, andamento del Paese e storia della partita.</li><li>Spendi i punti di capitale, poi premi <b>Chiudi il trimestre</b> (in basso) per far avanzare il tempo.</li></ol><button class="btn pri sm" data-a="intro101">Ho capito</button></div>`}
 const _gp=govPan;govPan=function(){const h=_gp();return S&&S.tab==='pan'&&!seen()?intro()+h:h};
 const _act=act;
 act=function(a,v){if(a==='intro101'){try{localStorage.setItem('pp_intro','1')}catch(e){}render();return}return _act.apply(this,arguments)};
