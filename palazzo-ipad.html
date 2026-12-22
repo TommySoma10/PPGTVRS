@@ -11174,7 +11174,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='139';
+window.GAME_VERSION='140';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -14686,7 +14686,7 @@ const mk=(n,o)=>{const L=S.ppl||[],cnt=k=>L.filter(x=>x.tr===k).length,free=KEYS
 function fill(){if(!S.ppl)S.ppl=[];try{syncMPs()}catch(e){}const has=n=>S.ppl.some(p=>p.n===n)||(S.rival&&S.rival.name===n);const cap=clamp(S.seats[S.me]||0,4,10);
  const cand=[...(S.gov&&S.gov.team?Object.values(S.gov.team).filter(x=>x.p===S.me).map(x=>({n:x.nm,sk:x.comp,loy:x.loy,w:20+x.comp})):[]),...(S.mps||[]).map(m=>({n:m.n,sk:m.sk,loy:m.loy,w:(m.role?30:0)+(m.star?6:0)+m.sk}))].filter(c=>c.n&&!has(c.n)).sort((a,b)=>b.w-a.w);
  while(S.ppl.length<cap&&cand.length){const c=cand.shift();if(!has(c.n))S.ppl.push(mk(c.n,c))}
- while(S.ppl.length<4)S.ppl.push(mk(newName(),{}));return S.ppl}
+ let k=0;while(S.ppl.length<4&&k++<200){const n=newName();if(!has(n)&&n!==me().leader)S.ppl.push(mk(n,{}))}return S.ppl}
 const ppl=()=>S.ppl&&S.ppl.length?S.ppl:fill();
 const by=n=>(S.ppl||[]).find(p=>p.n===n);
 const heir=()=>(S.ppl||[]).find(p=>p.her);

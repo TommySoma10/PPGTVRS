@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 139** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 140** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -410,3 +410,7 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - Ogni scandalo pesa più del precedente e, se governi, abbassa il gradimento. Sotto 25 di credibilità un partito perde voti ogni trimestre (vale per tutti).
 - Corretto: i partiti nati da una scissione avevano nomi e leader italiani in ogni Paese; due avvisi identici di fila ora diventano uno.
 - Prove: `node bots/prova-regole.js`; i bot accettano `SPORCO=1` (chi mente sempre); misure in `bots/misura-v139-piani-informazione.txt`.
+
+## v140 — Rifiniture
+- Persone: nei partiti piccolissimi due figure potevano avere lo stesso nome, o quello del leader (circa 1 lista su 100). Corretto, con una prova sui tre partiti più piccoli di ogni Paese.
+- `bots/prova-pulsanti.js` non scambia più per blocco una trattativa di governo lunga.

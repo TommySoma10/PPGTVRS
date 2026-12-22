@@ -142,7 +142,7 @@ Fatto: persone con carattere e tre strade dopo la sconfitta. 162 partite, 3 legi
 
 In minoranza le scelte contano (96 prove per strategia): stare fermi riporta al comando nel 14% dei casi, scegliere a caso nel 39%, scegliere con criterio nel 64%. Un partito appena fondato e guidato bene passa dal 9,6% al 13,6% alla prima elezione se nasce da un partito di governo, dal 5,9% al 7,8% se nasce dall’opposizione (9 partite per caso).
 
-## Stato alla versione 139
+## Stato alle versioni 139 e 140
 
 Fatto: piani degli altri leader, informazione e disinformazione. 162 partite, 3 legislature, Italia, Francia, Polonia, senza errori. Guida del partito persa almeno una volta (partiti grandi, governo e opposizione insieme, 12 per caso):
 
