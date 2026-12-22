@@ -26,7 +26,9 @@ function windows(){let g=0;const seen={};
   if(k==='conto')X.conti=(X.conti||0)+1;if(k==='msg'&&m.t==='Impegno mancato')X.rotti=(X.rotti||0)+1;
   if(k==='conto'&&smart){/* dopo un impegno mancato sceglie il più prudente */const o=(S.contoFail||0)>0?['ric','cre','gov']:['cre','gov','ric'];const w=o.map(v=>B.find(b=>b.v===v)).find(Boolean);if(w)P=[w]}
   if(k==='confirmRetire'||k==='confirmSnap')P=B.filter(b=>b.a==='mclose');
-  P=P.filter(b=>!/^lascia$|resign$|retire/.test((b.v||'')+' '+b.a)||P.length===1);
+  P=P.filter(b=>!/^lascia |:lascia |resign$|retire/.test((b.v||'')+' '+b.a)||P.length===1);
+  if(k==='ult122'&&!m.res)X.ult=(X.ult||0)+1;if(k==='resa122'&&!m.res)X.resa=(X.resa||0)+1;
+  if((k==='ult122'||k==='resa122')&&smart&&!m.res){const w=['ult:rimpasto','ult:passo','resa:svolta','resa:cong'].map(v=>P.find(b=>b.v===v)).find(Boolean);if(w)P=[w]}
   if(!P.length){X.unans++;X.unk.push(k+(m.k?':'+m.k:'')+(m.st?':'+m.st:'')+(m.id?':'+m.id:'')+' '+B.map(b=>b.a+'='+b.v).join(',').slice(0,60));popModal();continue}
   let b;if(P.length===1||k==='manovra'||k==='sfida')b=P[0];
   else if(smart&&P.length<=6&&['event','story','conflitto','inchiesta','mozione','comunali','mid','council','crisis','tv','debate','hotpass','cons'].includes(k)){let best=-99;P.forEach(q=>{const v=tryAct(q);if(v>best){best=v;b=q}})}
@@ -99,5 +101,5 @@ JOB.cs.forEach(cid=>{for(let k=1;k<=JOB.seeds;k++){R0(k*7919+cid.charCodeAt(0)*3
    else if(S.screen==='formation'){formation()}
    else{X.err.push('schermata '+S.screen);break}
   }}catch(e){X.err.push('partita: '+e.message+' '+String(e.stack).split('\n')[1])}
- out.push({cid,sh0,el:el.map(e=>({v:e.v,c0:e.c0,pm:e.pm})),over:S.screen==='over'?S.over.why:null,yrs:(S.t-t0)/4,app:aN?aS/aN:0,amin:aN?amin:0,amax,fell,sfide:X.sfide,conti:X.conti||0,rotti:X.rotti||0,laws:S.stats.laws,unans:X.unans,unk:X.unk,win:X.win,err:X.err.slice(0,5)})}});
+ out.push({cid,sh0,el:el.map(e=>({v:e.v,c0:e.c0,pm:e.pm})),over:S.screen==='over'?S.over.why:null,yrs:(S.t-t0)/4,app:aN?aS/aN:0,amin:aN?amin:0,amax,fell,sfide:X.sfide,conti:X.conti||0,rotti:X.rotti||0,ult:X.ult||0,resa:X.resa||0,laws:S.stats.laws,unans:X.unans,unk:X.unk,win:X.win,err:X.err.slice(0,5)})}});
 SEND(out);

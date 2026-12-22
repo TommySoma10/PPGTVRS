@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 135** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 136** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -384,3 +384,9 @@ Tra un'esecuzione e l'altra i valori cambiano di circa un punto.
 **Correzione**: una vicenda su un ministro poteva bloccarsi se il governo era appena caduto.
 
 Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita.js` (simulazione), misure in `bots/misura-v135-personalita.txt`.
+
+## v136 — Chi governa male rischia il posto
+- **Ultimatum** (`more122.js`): se governi e i sondaggi restano molto sotto l'ultimo voto, o il gradimento crolla, la direzione chiede conto. Puoi promettere risultati entro un anno (basta raggiungere uno dei due obiettivi), cambiare tre ministri o tirare dritto. Soglie nella scheda Partito, diverse per difficoltà. Non vale per i presidenti eletti e per i governi collegiali.
+- **Resa dei conti**: se alle elezioni perdi il governo e molti voti, scegli tra congresso, cambio di linea con un obiettivo scritto, difesa di te stesso o dimissioni.
+- La probabilità di vincere un congresso ora si legge prima di accettarlo.
+- Prove: `node bots/prova-regole.js`; misure in `bots/misura-v136-governo.txt`.

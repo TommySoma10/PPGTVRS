@@ -104,3 +104,15 @@ Guida persa in normale entro 3 legislature (Italia e Germania, 10 partite per ca
 Radicamento 20 contro 80: circa 2,7 punti in una campagna. Credibilità e chi paga: pochi decimi di punto in campagna, ma cambiano alleanze, unità e inchieste.
 
 Da rivedere: chi governa male perde voti ma non la guida del partito (0 su 20 tra spendaccione e inerte al governo in normale).
+
+## Stato alla versione 136
+
+Fatto: chi governa male rischia il posto. Guida persa entro 3 legislature, 12 partite per caso, Italia, Germania e Spagna (prima, al governo in normale: 0% per tutti):
+
+| Stile | Normale: governo · opposizione | Difficile |
+|---|---|---|
+| Competente | 8% · 0% | 0% · 25% |
+| Spendaccione | 50% · 58% | 75% · 50% |
+| Inerte | 67% · 42% | 42% · 58% |
+
+In facile, solo dal governo, 9 partite per caso: 0%, 44%, 33%.
