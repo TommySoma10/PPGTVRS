@@ -121,7 +121,7 @@ IE:[
 DK:[
 ['Flessicurezza','lav','Licenziamenti facili, sussidi generosi e formazione obbligatoria.',1994,0,0,0,0,.4,0,{lav:-1,pre:-2,imp:2}],
 ['Welfare universale finanziato dalle imposte','soc','Sanità, scuola e anziani garantiti a tutti.',1980,0,-4,0,0,.9,0,{pen:5,lav:3}],
-['Pensione legata alla speranza di vita','soc','L’età di pensionamento sale con la speranza di vita: 67 anni oggi, fino a 70 dal 2040.',2011,0,4,0,0,.4,0,{pen:3,lav:2,gio:-2}],
+['Pensione legata alla speranza di vita','soc','L’età di pensionamento sale con la speranza di vita: 67 anni oggi, 68 dal 2030, 69 dal 2035 e 70 dal 2040.',2011,0,4,0,0,.4,0,{pen:3,lav:2,gio:-2}],
 ['Politica di asilo restrittiva','sic','Permessi temporanei, tetti ai ricongiungimenti.',2016,0,1,4,4,.05,0,{imp:-1,cet:2,rur:-2}],
 ['Tassa sul carbonio e sull’energia','amb','Imposta su benzina e combustibili con gettito destinato alla transizione.',1992,0,-2,-2,0,.3,-.1,{imp:2,rur:-1}],
 ],
