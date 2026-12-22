@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 127** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 128** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -293,3 +293,11 @@ Limiti: gli effetti di forme di Stato e regimi sono stime di gioco, non calibrat
 
 ## v127
 - Intestazione sui telefoni: pulsanti leggibili anche con il menu «Altro» aperto.
+
+## v128 — equilibrio
+- Ogni iniziativa (media, parti sociali, vertici, mosse di opposizione) si fa una volta a trimestre; ripetuta spesso rende meno.
+- Le leggi popolari saturano, quelle che colpiscono pesano di più; governare logora.
+- Deficit molto più alto di quello trovato: rendimenti su e gradimento giù.
+- Campagna: più hai già guadagnato, meno rende la mossa successiva.
+- Campagna social del governo: rischio ragionevole, non più sempre in perdita.
+- Misurato con giocatori automatici: non sostituisce la prova di una persona.
