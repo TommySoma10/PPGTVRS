@@ -16,7 +16,7 @@ const tryAct=(b)=>{const keep=clone(),rnd=Math.random;let sc=0;try{for(let k=1;k
 const NAV=new Set(['close','tab','stab','mode','rhythm','help','opts','home','newgame','lopen','clopen','guide','goto','sty','noop','share','replay','resign']);
 const sig=()=>S.modal?S.modal.kind+'|'+JSON.stringify(S.modal).length+'|'+JSON.stringify(S.modal):'';
 function windows(){let g=0;const seen={};
- while(S.modal&&g++<60&&S.screen!=='over'){const m=S.modal,k=m.kind;let h='';try{h=renderModal()}catch(e){X.err.push('finestra '+k+': '+e.message)}
+ while(S.modal&&g++<60&&S.screen!=='over'){const m=S.modal,k=m.kind;let h='';try{h=renderModal()}catch(e){X.err.push('finestra '+k+': '+e.message)}if(S.modal!==m)continue;/* finestra superata dai fatti: il gioco l'ha già chiusa */
   let B=btns(h).filter(b=>!NAV.has(b.a));if(m.kind==='sfida'&&!m.res)X.sfide++;if(m.kind==='segm'&&m.k!=='res')X.sfide++;
   if(m.kind==='event'&&m.res==null&&B.length>1)B=B.filter(b=>b.a!=='mclose');
   const s0=sig();const key=b=>s0+b.a+b.v;let P=B.filter(b=>(seen[key(b)]||0)<1);
@@ -30,10 +30,12 @@ function windows(){let g=0;const seen={};
   if(k==='arc123'&&m.res==null)X.arc=(X.arc||0)+1;if(k==='ult122'&&!m.res)X.ult=(X.ult||0)+1;if(k==='resa122'&&!m.res)X.resa=(X.resa||0)+1;
   if((k==='ult122'||k==='resa122')&&smart&&!m.res){const w=['ult:rimpasto','ult:passo','resa:svolta','resa:cong'].map(v=>P.find(b=>b.v===v)).find(Boolean);if(w)P=[w]}
   if(k==='pers124'&&m.res==null)X.pers=(X.pers||0)+1;
+  if(k==='colpo126'&&m.res==null)X.colpi=(X.colpi||0)+1;if(k==='voce127'&&m.res==null&&!m.out&&!m.gia){m.gia=1;X.voci=(X.voci||0)+1}if(k==='exp127'&&m.res==null)X.scop=(X.scop||0)+1;
+  if(k==='voce127'&&m.res==null&&!m.out&&smart){/* verifica se può, poi dice la verità */const v=S.inf127.v,w=!v.kn&&S.cap>1?'ver':v.kn?(v.tr?'amm':'den'):(v.h?'amm':'den'),b=B.find(b=>b.v===w);if(b)P=[b]}
   if(k==='dopo125'&&!m.res){if(X.y1==null)X.y1=(S.t-X.t0)/4;/* a rotazione: minoranza, nuovo partito, successore */const w=m.st==='new'?['fonda']:JOB.inizio&&!X.ini?[JOB.inizio]:[['min','new','succ'],['new','succ','min'],['succ','min','new']][((JOB.k||0)+(S.stats.lost125||0))%3];const c=w.map(v=>B.find(b=>b.v===v)).find(Boolean);if(c){P=[c];if(m.st!=='new')X.ini=1;if(m.st!=='new')X.dopo[c.v]=(X.dopo[c.v]||0)+1}}
-  if(!P.length){X.unans++;X.unk.push(k+(m.k?':'+m.k:'')+(m.st?':'+m.st:'')+(m.id?':'+m.id:'')+' '+B.map(b=>b.a+'='+b.v).join(',').slice(0,60));popModal();continue}
+  if(!P.length){X.unans++;X.unk.push(k+(k==='msg'?' «'+String(m.t).slice(0,50)+'»':'')+(m.k?':'+m.k:'')+(m.st?':'+m.st:'')+(m.id?':'+m.id:'')+' '+B.map(b=>b.a+'='+b.v).join(',').slice(0,60));popModal();continue}
   let b;if(P.length===1||k==='manovra'||k==='sfida')b=P[0];
-  else if(smart&&P.length<=6&&['event','story','arc123','conflitto','inchiesta','mozione','comunali','mid','council','crisis','tv','debate','hotpass','cons'].includes(k)){let best=-99;P.forEach(q=>{const v=tryAct(q);if(v>best){best=v;b=q}})}
+  else if(smart&&P.length<=6&&['event','story','arc123','colpo126','conflitto','inchiesta','mozione','comunali','mid','council','crisis','tv','debate','hotpass','cons'].includes(k)){let best=-99;P.forEach(q=>{const v=tryAct(q);if(v>best){best=v;b=q}})}
   else b=P[Math.floor(Math.random()*P.length)];
   if(!b)b=P[0];
   seen[key(b)]=(seen[key(b)]||0)+1;X.win++;try{act(b.a,b.v)}catch(e){X.err.push(k+' '+b.a+': '+e.message);popModal()}
@@ -59,7 +61,11 @@ function best(tabs){const s0=score();let M=moves(tabs);const key=m=>m.a+m.v;if(X
 const moves=tabs=>tabs.flatMap(t=>{const k=S.tab;S.tab=t;let h='';try{h=S.screen==='gov'?renderGov():renderAI()}catch(e){X.err.push('scheda '+t+': '+e.message)}S.tab=k;return btns(h).filter(b=>/· \d/.test(b.t)&&!NAV.has(b.a)&&!/retire|resign|snap|secess|golpe|coup|fg:|uscita/i.test(b.a+b.v+b.t))});
 /* chi gioca bene legge gli indizi e parla con chi trama */
 function people(){if(!smart||S.cap<2)return;const p=(S.ppl||[]).filter(p=>p.plot>=40).sort((a,b)=>b.plot-a.plot)[0];if(!p||X.pt===S.t)return;X.pt=S.t;act('per124','apri:'+p.n);if(S.modal&&S.modal.kind==='parla124'){act('per124',p.plot>=60?'str':'asc');act('mclose')}windows()}
-function rival(){people();if(S.rival&&S.rival.str>45&&S.cap>=1&&st!=='impopolare'&&st!=='inerte'){try{act('rival','coinv')}catch(e){rivalAct('coinv')}windows()}}
+/* chi gioca bene risponde ai piani più avanzati */
+function plans(){if(!smart||S.cap<2||X.pl===S.t)return;const x=(S.plans||[]).filter(x=>x.cl>0&&x.pr>=45).sort((a,b)=>b.pr-a.pr)[0];if(!x)return;X.pl=S.t;act('pi126','apri:'+x.p);if(S.modal&&S.modal.kind==='piano126'){act('pi126',x.cl>=2||x.kn?'c':'s');windows()}}
+/* SPORCO=1: una notizia inventata quasi ogni trimestre e i profili falsi accesi */
+function dirty(){if(!JOB.sporco||X.di===S.t||S.cap<2)return;X.di=S.t;S.modal=null;if(!INF127.I().net)act('in127','c:net');if(Math.random()<.7){act('in127','c:att');if(S.modal&&S.modal.kind==='att127'){const b=/data-v="(t:[A-Za-z0-9_]+)"/.exec(renderModal());if(b){act('in127',b[1]);act('in127','a:fal')}}}windows()}
+function rival(){people();plans();dirty();if(S.rival&&S.rival.str>45&&S.cap>=1&&st!=='impopolare'&&st!=='inerte'){try{act('rival','coinv')}catch(e){rivalAct('coinv')}windows()}}
 const Q=()=>(S.wk||0);
 function govern(){pipeline();budget();if(st==='inerte')return;
  if(st==='ripetitivo'){if(Q()===0||Q()===6)act('gact','media');windows();return}
@@ -106,5 +112,5 @@ JOB.cs.forEach(cid=>{for(let k=1;k<=JOB.seeds;k++){JOB.k=k;R0(k*7919+cid.charCod
    else if(S.screen==='formation'){formation()}
    else{X.err.push('schermata '+S.screen);break}
   }}catch(e){X.err.push('partita: '+e.message+' '+String(e.stack).split('\n')[1])}
- out.push({cid,sh0,el:el.map(e=>({v:e.v,c0:e.c0,pm:e.pm})),over:S.screen==='over'?S.over.why:null,yrs:(S.t-t0)/4,app:aN?aS/aN:0,amin:aN?amin:0,amax,fell,sfide:X.sfide,conti:X.conti||0,rotti:X.rotti||0,arc:X.arc||0,pers:X.pers||0,lost:(S.stats&&S.stats.lost125)||0,back:(S.stats&&S.stats.back)||0,founded:(S.stats&&S.stats.founded)||0,y1:X.y1,dopo:X.dopo,score:(()=>{try{return careerScore()}catch(e){return 0}})(),ult:X.ult||0,resa:X.resa||0,laws:S.stats.laws,unans:X.unans,unk:X.unk,win:X.win,err:X.err.slice(0,5)})}});
+ out.push({cid,sh0,el:el.map(e=>({v:e.v,c0:e.c0,pm:e.pm})),over:S.screen==='over'?S.over.why:null,yrs:(S.t-t0)/4,app:aN?aS/aN:0,amin:aN?amin:0,amax,fell,sfide:X.sfide,conti:X.conti||0,rotti:X.rotti||0,arc:X.arc||0,pers:X.pers||0,colpi:X.colpi||0,sven:(S&&S.planF)||0,voci:X.voci||0,scop:X.scop||0,lost:(S.stats&&S.stats.lost125)||0,back:(S.stats&&S.stats.back)||0,founded:(S.stats&&S.stats.founded)||0,y1:X.y1,dopo:X.dopo,score:(()=>{try{return careerScore()}catch(e){return 0}})(),ult:X.ult||0,resa:X.resa||0,laws:S.stats.laws,unans:X.unans,unk:X.unk,win:X.win,err:X.err.slice(0,5)})}});
 SEND(out);

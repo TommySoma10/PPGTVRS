@@ -214,7 +214,7 @@ const ARC=[
 function amico(){const G=govParties().concat(S.gov.sup);return PIDS().filter(p=>p!==S.me&&!G.includes(p)&&S.P[p]&&!S.P[p].np&&!S.P[p].fixed&&!S.P[p].abst&&(S.seats[p]||0)>4&&dist(p,S.me)<5.5&&(S.rel[p]||0)>-25).sort((a,b)=>dist(a,S.me)-dist(b,S.me))[0]}
 function prim(c,x){const w=ROLL()<clamp(.5+(me().ch-S.P[c.q].ch)*.11+x,.12,.88);S.rel[c.q]=(S.rel[c.q]||0)+(w?6:14);if(w){CH(.25);all(.03);return ['Vinci con il 57%. '+lead(c.q)+' ti alza il braccio sul palco.',2,5]}CH(-.2);UN(-5);all(.012);return ['Vince '+lead(c.q)+'. Sul palco sorridi e batti le mani.',2,5]}
 function RV(v){if(S.rival)S.rival.str=clamp((S.rival.str||0)+v,0,100)}
-function sname(){const L=['Alternativa Popolare Nuova','Movimento per il Cambiamento','Idee in Comune','Rinascita Civica','Fronte Democratico Libero'].filter(n=>!Object.values(S.P).some(p=>p.name===n));return pick(L.length?L:['Nuova Alternativa'])}
+function sname(){return pickSplitName()}
 
 function firmeL(){try{return (S.passed||[]).filter(id=>{const l=getLaw(id);return l&&!l.ct&&!l.elec&&!l.reg&&!(S.refs||[]).some(r=>r.id===id)&&!S.dlq.some(d=>d.id===id)&&support(S.me,l,null,{norl:1})<-1.5&&refChance(l)>0}).sort((a,b)=>lawSupportShare(getLaw(a))-lawSupportShare(getLaw(b)))}catch(e){return []}}
 function feudi(){try{if(!S.regColor||CID()==='DE')return [];const sh=computeShares().reg,G=govParties().concat(S.gov.sup);return govRegions().map(r=>{const p=regParty(r.id),v=sh[r.id]||{};if(!p||!G.includes(p)||!(v[S.me]>.1))return null;return {r:r.id,p,b:(v[S.me]||0)-Math.max(0,...Object.keys(v).filter(q=>q!==S.me&&S.P[q]&&!S.P[q].np).map(q=>v[q]))}}).filter(x=>x&&x.b>-.14&&x.b<.1).sort((a,b)=>b.b-a.b)}catch(e){return []}}

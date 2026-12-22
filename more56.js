@@ -24,7 +24,7 @@ quarterPendLaws=function(){qp56();
   const p=cand[0],P=S.P[p];
   if(RNG()>.07+(28-S.gov.psat[p])*.004)return;
   const pos=[...P.pos];const ax=Math.floor(RNG()*3);pos[ax]=clamp(pos[ax]+(RNG()<.5?-3:3),-10,10);
-  const id=splitParty(p,{name:pickSplitName(),leader:LEADN[Math.floor(RNG()*LEADN.length)],pos,frac:.25});
+  const id=splitParty(p,{name:pickSplitName(),leader:newName(),pos,frac:.25});
   S.gov.psat[p]=clamp(S.gov.psat[p]+12,0,100);
   logm('Scissione nell’alleato '+P.name+': nasce '+S.P[id].name+' con '+S.seats[id]+' parlamentari.');
   S.modal?(S.queue=S.queue||[]).push({kind:'msg',kick:'Scissione',t:'Si spacca '+P.name,tx:'Il malcontento nella tua maggioranza esplode: '+S.P[id].leader+' guida l’uscita di '+S.seats[id]+' parlamentari e fonda '+S.P[id].name+'.'}):openModal({kind:'msg',kick:'Scissione',t:'Si spacca '+P.name,tx:'Il malcontento nella tua maggioranza esplode: '+S.P[id].leader+' guida l’uscita di '+S.seats[id]+' parlamentari e fonda '+S.P[id].name+'. Controlla se hai ancora i numeri.'});

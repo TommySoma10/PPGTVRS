@@ -21,8 +21,7 @@ const minOk=()=>D()&&!D().tried&&S.screen!=='campaign'&&S.screen!=='results'&&S.
 const F0=()=>{const d=D();return clamp(Math.round(20+(S.unity-30)*.12+(d.you.ch-5)*3.2+(window.PPL124?PPL124.loyal().length*2.2:4)),14,46)};
 const crew=()=>{const n=S.seats[S.me]||0,L=(S.mps||[]).filter(m=>m.loy>=4).length/(S.mps&&S.mps.length||1),f=clamp(.08+L*.35+(D().you.ch-5)*.035+(window.PPL124?PPL124.loyal().length*.018:0),.08,.48);const k=Math.max(1,Math.round(n*f));return {f:clamp(k/Math.max(n,1),.05,.5),n:k,tot:n}};
 const heirP=()=>{const h=window.PPL124&&PPL124.heir();return h?clamp(.3+h.st*.007+(h.b-50)*.002-((S.rival&&S.rival.str||40)-50)*.004,.1,.9):0};
-const NM=['Nuovo Inizio','Terra Comune','Avanti Insieme','Patto Civico','Orizzonte','Alleanza per Domani','La Svolta','Campo Aperto','Radici','Prima le Persone'];
-const nameN=()=>{const u=Object.values(S.P).map(p=>p.name),L=NM.filter(n=>!u.includes(n));return L[((D().ni||0)+S.nx)%L.length]};
+const nameN=()=>{const u=Object.values(S.P).map(p=>p.name),A0=splitPool(),L=A0.filter(n=>!u.includes(n)),Q=L.length?L:A0;return Q[((D().ni||0)+S.nx)%Q.length]};
 const box=(k,t,b)=>`<div class="modal" role="dialog" aria-modal="true"><div class="box"><div class="kick">${k}</div><h2>${t}</h2>${b}</div></div>`;
 const B=(v,t,d,dis,c)=>`<button class="btn ${c||''}" style="text-align:left" data-a="d125" data-v="${v}" ${dis?'disabled':''}><b>${t}</b>${d?`<span>${d}</span>`:''}</button>`;
 const fin=m=>box(E_(m.kk||'Il tuo partito'),E_(m.t),`<p style="margin:10px 0">${E_(m.res)}</p><button class="btn pri" data-a="mclose" style="width:100%">Continua</button>`);

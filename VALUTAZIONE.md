@@ -141,3 +141,17 @@ Fatto: persone con carattere e tre strade dopo la sconfitta. 162 partite, 3 legi
 | Inerte | 25% | 58% | 75% |
 
 In minoranza le scelte contano (96 prove per strategia): stare fermi riporta al comando nel 14% dei casi, scegliere a caso nel 39%, scegliere con criterio nel 64%. Un partito appena fondato e guidato bene passa dal 9,6% al 13,6% alla prima elezione se nasce da un partito di governo, dal 5,9% al 7,8% se nasce dall’opposizione (9 partite per caso).
+
+## Stato alla versione 139
+
+Fatto: piani degli altri leader, informazione e disinformazione. 162 partite, 3 legislature, Italia, Francia, Polonia, senza errori. Guida del partito persa almeno una volta (partiti grandi, governo e opposizione insieme, 12 per caso):
+
+| Stile | Facile | Normale | Difficile |
+|---|---|---|---|
+| Competente | 0% | 0% | 0% |
+| Spendaccione | 83% | 50% | 75% |
+| Inerte | 33% | 83% | 67% |
+
+In nove anni chi risponde ai piani ne subisce circa uno, chi li ignora nove. Mentire sempre costa (40 partite per caso, otto Paesi, partito di governo, due legislature): gradimento medio da 48,3 a 41,7, seconda elezione da 28,5% (±1,1) a 25,5% (±1,3), guida persa in 6 partite su 40 contro nessuna. Prima della correzione mentire non costava nulla.
+
+Resta aperto: chi gioca bene non perde quasi mai la guida del partito nemmeno in difficile, anche se può perdere le elezioni.

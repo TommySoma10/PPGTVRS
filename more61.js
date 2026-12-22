@@ -188,7 +188,7 @@ const _qp=quarterPendLaws;quarterPendLaws=function(){_qp.apply(this,arguments);
   /* accordi di voto, tensioni e scandali */
   if(S.vd)S.vd=S.vd.filter(d=>d.until>=S.t&&S.P[d.p]);
   if(S.unrest){Object.keys(S.unrest).forEach(p=>{const u=S.unrest[p];if(!S.P[p]||!u)return;
-   if((S.seats[p]||0)>=6&&RNG()<.1*u){const P=S.P[p];const pos=P.pos.map(x=>clamp(x+Math.round(gauss()*2),-10,10));const id=splitParty(p,{name:pickSplitName(),leader:LEADN[Math.floor(RNG()*LEADN.length)],pos,frac:.12+.05*u});
+   if((S.seats[p]||0)>=6&&RNG()<.1*u){const P=S.P[p];const pos=P.pos.map(x=>clamp(x+Math.round(gauss()*2),-10,10));const id=splitParty(p,{name:pickSplitName(),leader:newName(),pos,frac:.12+.05*u});
     logm('Scissione in '+pn(p)+': i dissidenti fondano '+S.P[id].name+'.');newsAdd('event',{t:'Scissione in '+pn(p),c:'Nasce '+S.P[id].name},2.4);S.unrest[p]=0}
    else S.unrest[p]=u*.75})}
   if(S.heat){if(RNG()<clamp(S.heat*.07,0,.6)){const n=Math.ceil(S.heat/2);ch(S.me,-.35-.05*n);S.unity=clamp(S.unity-6,0,100);if(S.gov&&S.gov.psat)govPartners().forEach(p=>{if(p!==S.me&&S.gov.psat[p]!=null)S.gov.psat[p]=clamp(S.gov.psat[p]-7,0,100)});

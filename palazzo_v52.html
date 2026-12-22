@@ -640,7 +640,14 @@ const BRV={BY:6,BW:6,NW:6,NO:16,MI:12,OS:19,BE:4};
 const RATINGS=['AAA','AA+','AA','AA-','A+','A','A-','BBB+','BBB','BBB-','BB+','BB','BB-','B+','B'];
 const PNAMES={FR:['Institut Hexagone','Baromètre Opinion','Sondages Lumière','DataFrance'],NL:['Peilpunt','Opinie NL','Meetbureau Delta','Kiezersdata'],PL:['Pracownia Sondaż','Instytut Opinii','Barometr Polski','Badania Wisła'],GR:['Agora Metrics','Erevna Delta','Ionio Data','Kyklos Polls'],PT:['Barómetro Atlântico','Instituto Tejo','Sondar','Vértice Dados'],IT:['Istituto Arcadia','Kronos Ricerche','Metrica','Panorama Dati','Osservatorio Lumen'],DE:['Institut Nordlicht','Meinungsbild','Forum Demos','Datenwerk'],ES:['Sondea','Ágora Datos','Instituto Faro','Metroscopio Sur'],UK:['Northgate Polling','Ledger Research','Albion Insight','Civitas Data']};
 const AGENDA=[['Economia e tasse',0],['Salari e lavoro',0],['Immigrazione',2],['Sicurezza',1],['Diritti civili',1],['Europa',2],['Clima ed energia',1],['Sanità',0]];
-const SPLITN=['Rinnovamento','Alternativa Popolare','Patto Civico','Nuova Sinistra','Libertà e Territorio','Area Riformista','Movimento Repubblicano','Coraggio Italia','Futuro Comune','Radici'];
+/* nomi inventati per i partiti nati da una scissione, nella lingua del Paese; i leader usano newName() */
+const SPLITN=['Rinnovamento','Terra Comune','Patto Civico','Nuova Strada','Libertà e Territorio','Orizzonte Sociale','Movimento Repubblicano','La Svolta','Futuro Comune','Radici'];
+const SPLITC={DE:['Neuer Aufbruch','Gemeinsame Mitte','Bürgerpakt','Offene Republik','Plattform Morgen','Soziale Erneuerung','Freie Stimme','Wurzeln und Zukunft'],FR:['Cap Commun','Pacte Citoyen','Élan Populaire','Racines et Avenir','Alternative Civique','Voix Libres','Demain Ensemble','Renouveau Social'],UK:['New Compass','Civic Pact','Open Road','Common Purpose','Fair Horizon','Free Voice','Roots and Future','Next Chapter'],ES:['Nuevo Rumbo','Pacto Ciudadano','Tierra Común','Alternativa Cívica','Raíces y Futuro','Plaza Abierta','Voz Libre','Avance Común'],
+ PT:['Novo Rumo','Pacto Cívico','Terra Comum','Voz Livre','Raízes e Futuro','Praça Aberta','Avançar Juntos','Alternativa Cidadã'],GR:['Kathari Poreia','Koini Gi','Politiki Symfonia','Eleftheri Foni','Rizes kai Mellon','Anoichti Plateia','Neo Vima','Avrio Mazi'],
+ NL:['Nieuwe Koers','Burgerpact','Gemeenschappelijke Grond','Vrije Stem','Open Plein','Morgen Samen','Wortels en Toekomst','Sociale Vernieuwing'],PL:['Nowy Kurs','Pakt Obywatelski','Wspólna Ziemia','Wolny Głos','Otwarty Plac','Jutro Razem','Korzenie i Przyszłość','Odnowa Społeczna'],
+ SE:['Ny Riktning','Medborgarpakten','Gemensam Grund','Fri Röst','Öppet Torg','I Morgon Tillsammans','Rötter och Framtid','Social Förnyelse']};
+SPLITC.AT=SPLITC.DE;/* negli altri Paesi i partiti hanno il nome in italiano */
+function splitPool(){return SPLITC[CID()]||SPLITN}
 const LEADN=['Sara Colombo','Marco Rinaldi','Giulia Santoro','Federico Lanza','Alessia Marini','Tommaso Greco','Valentina Riva','Andrea Fontana','Irene Gallo','Stefano Moretti'];
 
 /* Leggi: pos = posizioni sugli assi (e,s,v), g = effetti sui gruppi, x = effetti economici */
@@ -1263,7 +1270,7 @@ function judgment(){const st=S.stats,g=Object.keys(S.goalsDone||{}).length;const
  else{t='Una comparsa';x='La tua stagione politica passa quasi inosservata.'}
  if(st.qPM>0)x+=' Durante gli anni da capo del governo il debito passa dal '+Math.round(S.startDebt)+' al '+Math.round(e.debt)+'% del PIL.';
  return {t,x}}
-function pickSplitName(){const free=SPLITN.filter(n=>!S.usedNames.includes(n));const n=free.length?free[Math.floor(RNG()*free.length)]:'Nuova Alleanza '+(S.nx+1);S.usedNames.push(n);return n}
+function pickSplitName(){const now=Object.values(S.P||{}).map(p=>p.name),free=splitPool().filter(n=>!(S.usedNames||(S.usedNames=[])).includes(n)&&!now.includes(n));const n=free.length?free[Math.floor(RNG()*free.length)]:'Nuova Alleanza '+(S.nx+1);S.usedNames.push(n);return n}
 function splitParty(pid,o){const P=S.P[pid];const id='X'+(++S.nx);const cols=['#8e6c3a','#4f8a8b','#a84d4d','#6b5ca5','#5b8a3a','#b07a2a'];
  S.P[id]={id,name:o.name,leader:o.leader,fam:'Scissione da '+P.name,color:cols[S.nx%cols.length],pos:o.pos.map(x=>clamp(Math.round(x),-10,10)),ch:4.5,tgt:0,base:P.base+Math.log(o.frac*.8),camp:{},gm:{},only:P.only?[...P.only]:undefined,split:pid};
  P.base+=Math.log(1-o.frac*.6);S.plist.push(id);S.rel[id]=-10;
@@ -1296,7 +1303,7 @@ function casacche(){const IT=CO().bicam;if(RNG()>(IT?.55:.15))return;
  if(src===S.me||dst===S.me)openModal({kind:'msg',kick:'Transfughi',t:src===S.me?'Parlamentari in fuga dal tuo gruppo':'Nuovi arrivi nel tuo gruppo',tx:txt+'.'})}
 function aiSplits(){const sh=computeShares().nat;S.plist.some(p=>{const P=S.P[p];if(p===S.me||P.np||P.fixed||P.split||(sh[p]||0)<.06||RNG()>.006)return false;
  const pos=[...P.pos];const ax=Math.floor(RNG()*3);pos[ax]=clamp(pos[ax]+(RNG()<.5?-3:3),-10,10);
- const id=splitParty(p,{name:pickSplitName(),leader:LEADN[Math.floor(RNG()*LEADN.length)],pos,frac:.2});
+ const id=splitParty(p,{name:pickSplitName(),leader:newName(),pos,frac:.2});
  logm('Scissione in '+P.name+': nasce '+S.P[id].name+' con '+S.seats[id]+' deputati.');openModal({kind:'msg',kick:'Scissione',t:'Si spacca '+P.name,tx:S.P[id].leader+' guida l’uscita di '+S.seats[id]+' deputati e fonda '+S.P[id].name+'.'});return true})}
 function leaderChanges(){if(!S.lastRes)return;const sh=computeShares().nat;
  S.plist.some(p=>{const P=S.P[p];if(p===S.me||P.np||P.fixed)return false;const was=S.lastRes.nat[p]||sh[p];const drop=was>0?(was-(sh[p]||0))/was:0;

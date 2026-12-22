@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 138** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 139** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -403,3 +403,10 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - Punteggio: perdere la guida −150, riprendersela +250, fondare un partito +50. Tre traguardi nuovi.
 - Il gioco finisce da solo soltanto se il partito resta senza seggi per 2-3 elezioni di fila, o con un colpo di Stato o una secessione falliti.
 - Prove: `node bots/prova-sconfitta.js` (ogni strada in otto Paesi), `node bots/prova-regole.js`; i bot accettano `INIZIO=min|new|succ`; misure in `bots/misura-v138-persone.txt`.
+
+## v139 — Avversari con un piano, informazione e notizie false
+- **I piani degli altri leader** (`more126.js`, Politica → Rapporti): fino a tre leader alla volta lavorano a uno di sette obiettivi (far cadere il governo, portarti via un alleato, prendersi i tuoi elettori, rovinare la tua immagine, prendere il tuo posto all’opposizione, isolarti, contare di più in maggioranza). Lo stile del leader orienta la scelta. Prima arrivano indizi vaghi, poi chiari; si può indagare, fare la contromossa o rivelare tutto. Presto il piano salta, tardi rallenta soltanto.
+- **Informazione e notizie false** (`more127.js`, Politica → Media): quattordici voci, vere o false. Un indizio orienta ma può sbagliare; verificare costa un’azione. Smentire una cosa vera può ritorcersi contro. Si può cercare la fonte e farne il nome. Per attaccare: documenti veri, mezze verità, notizie inventate, profili falsi, con il rischio di essere scoperti scritto in chiaro. Le bugie peggiorano un clima comune in cui valgono meno anche le tue smentite.
+- Ogni scandalo pesa più del precedente e, se governi, abbassa il gradimento. Sotto 25 di credibilità un partito perde voti ogni trimestre (vale per tutti).
+- Corretto: i partiti nati da una scissione avevano nomi e leader italiani in ogni Paese; due avvisi identici di fila ora diventano uno.
+- Prove: `node bots/prova-regole.js`; i bot accettano `SPORCO=1` (chi mente sempre); misure in `bots/misura-v139-piani-informazione.txt`.

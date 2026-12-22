@@ -1,0 +1,62 @@
+Misura v139: 3 legislature, Italia, Francia, Polonia, 6 per caso.
+competente grande perse 0/18 colpi 1.1 sventati 1.9 voci 3.8 scoperti 0.0 anni 9.2 ultima 25.6
+competente opposizione perse 0/18 colpi 0.8 sventati 3.2 voci 4.5 scoperti 0.0 anni 10.2 ultima 27.2
+competente piccolo perse 0/18 colpi 1.0 sventati 2.1 voci 3.2 scoperti 0.0 anni 8.6 ultima 9.7
+spendaccione grande perse 12/18 colpi 7.9 sventati 0.0 voci 3.6 scoperti 0.0 anni 9.0 ultima 16.6
+spendaccione opposizione perse 13/18 colpi 9.2 sventati 0.0 voci 3.9 scoperti 0.0 anni 10.0 ultima 15.0
+spendaccione piccolo perse 3/18 colpi 10.1 sventati 0.0 voci 3.2 scoperti 0.0 anni 9.4 ultima 6.8
+inerte grande perse 10/18 colpi 9.3 sventati 0.1 voci 4.0 scoperti 0.0 anni 9.4 ultima 18.6
+inerte opposizione perse 12/18 colpi 10.2 sventati 0.0 voci 3.7 scoperti 0.0 anni 10.1 ultima 14.6
+inerte piccolo perse 10/18 colpi 9.6 sventati 0.0 voci 3.9 scoperti 0.0 anni 8.8 ultima 4.8
+162 partite
+errori 0 senza risposta 1
+│ (index)                       │ n │ voti inizio │ 1ª elez. │ ultima │ guida dopo 1ª % │ camp ± │ gradim │ min-max │ cade % │ PERSE % │ anni   │ finite % │ dopo    │ tornati │ persone │ colpi  │ sventati │ voci  │ scoperti │ impegni │ mancati │ vicen
+│ easy competente grande        │ 6 │ '24.8'      │ '31.7'   │ '25.6' │ 100             │ '1.6'  │ 52     │ '36-60' │ 0      │ 0       │ '-'    │ 0        │ '0/0/0' │ 0       │ '15.0'  │ '0.0'  │ '4.0'    │ '3.7' │ '0.0'    │ '0.2'   │ '0.0'   │ '7.2'   
+│ easy competente piccolo       │ 6 │ '6.9'       │ '8.3'    │ '11.2' │ 0               │ '0.4'  │ 0      │ '0-0'   │ 0      │ 0       │ '-'    │ 0        │ '0/0/0' │ 0       │ '10.5'  │ '0.0'  │ '3.3'    │ '3.5' │ '0.0'    │ '0.0'   │ '0.0'   │ '38.8'  
+│ easy competente opposizione   │ 6 │ '26.5'      │ '32.8'   │ '29.5' │ 67              │ '3.1'  │ 48     │ '40-52' │ 0      │ 0       │ '-'    │ 0        │ '0/0/0' │ 0       │ '15.3'  │ '0.0'  │ '5.3'    │ '4.3' │ '0.0'    │ '0.8'   │ '0.0'   │ '15.7'  
+│ easy spendaccione grande      │ 6 │ '24.5'      │ '22.6'   │ '18.4' │ 33              │ '-0.5' │ 37     │ '28-51' │ 0      │ 100     │ '6.5'  │ 0        │ '3/4/3' │ 0       │ '11.3'  │ '6.2'  │ '0.0'    │ '3.3' │ '0.0'    │ '0.8'   │ '0.3'   │ '28.8'  
+│ easy spendaccione piccolo     │ 6 │ '6.8'       │ '6.1'    │ '7.8'  │ 0               │ '-1.2' │ 9      │ '9-9'   │ 0      │ 17      │ '12.8' │ 0        │ '1/1/0' │ 0       │ '10.7'  │ '6.7'  │ '0.0'    │ '2.8' │ '0.0'    │ '0.0'   │ '0.0'   │ '41.0'  
+│ easy spendaccione opposizione │ 6 │ '26.7'      │ '29.0'   │ '18.6' │ 83              │ '0.4'  │ 36     │ '27-46' │ 0      │ 67      │ '5.6'  │ 0        │ '2/2/2' │ 0       │ '10.0'  │ '6.0'  │ '0.0'    │ '3.2' │ '0.0'    │ '2.0'   │ '1.0'   │ '43.5'  
+│ easy inerte grande            │ 6 │ '24.8'      │ '24.6'   │ '23.5' │ 17              │ '-1.4' │ 46     │ '38-50' │ 0      │ 0       │ '-'    │ 0        │ '0/0/0' │ 0       │ '12.2'  │ '6.5'  │ '0.2'    │ '3.5' │ '0.0'    │ '0.8'   │ '0.3'   │ '28.8'  
+│ easy inerte piccolo           │ 6 │ '6.9'       │ '5.2'    │ '4.6'  │ 0               │ '-1.8' │ 0      │ '0-0'   │ 0      │ 50      │ '8.2'  │ 50       │ '0/0/0' │ 0       │ '12.7'  │ '7.3'  │ '0.0'    │ '3.7' │ '0.0'    │ '0.0'   │ '0.0'   │ '48.2'  
+│ easy inerte opposizione       │ 6 │ '26.7'      │ '24.6'   │ '15.1' │ 33              │ '-2.1' │ 24     │ '21-26' │ 0      │ 67      │ '6.9'  │ 0        │ '2/2/2' │ 0       │ '12.3'  │ '7.5'  │ '0.0'    │ '4.7' │ '0.0'    │ '2.2'   │ '1.5'   │ '56.2'  
+│ norm competente grande        │ 6 │ '24.4'      │ '27.6'   │ '26.6' │ 83              │ '-0.4' │ 51     │ '36-59' │ 0      │ 0       │ '-'    │ 0        │ '0/0/0' │ 0       │ '11.8'  │ '0.2'  │ '1.2'    │ '3.2' │ '0.0'    │ '0.2'   │ '0.0'   │ '18.8'  
+│ norm competente piccolo       │ 6 │ '6.9'       │ '8.0'    │ '10.4' │ 0               │ '0.6'  │ 0      │ '0-0'   │ 0      │ 0       │ '-'    │ 0        │ '0/0/0' │ 0       │ '8.0'   │ '0.5'  │ '1.8'    │ '3.3' │ '0.0'    │ '0.0'   │ '0.0'   │ '44.3'  
+│ norm competente opposizione   │ 6 │ '26.5'      │ '31.1'   │ '26.7' │ 100             │ '2.3'  │ 55     │ '46-61' │ 0      │ 0       │ '-'    │ 0        │ '0/0/0' │ 0       │ '13.7'  │ '0.3'  │ '3.2'    │ '6.0' │ '0.0'    │ '0.8'   │ '0.0'   │ '13.0'  
+│ norm spendaccione grande      │ 6 │ '24.6'      │ '23.0'   │ '16.9' │ 0               │ '-1.3' │ 40     │ '31-50' │ 0      │ 33      │ '10.3' │ 0        │ '2/2/1' │ 0       │ '8.2'   │ '5.8'  │ '0.0'    │ '3.3' │ '0.0'    │ '0.7'   │ '0.0'   │ '23.2'  
+│ norm spendaccione piccolo     │ 6 │ '6.9'       │ '6.5'    │ '6.5'  │ 0               │ '-1.1' │ 0      │ '0-0'   │ 0      │ 0       │ '-'    │ 0        │ '0/0/0' │ 0       │ '8.7'   │ '10.3' │ '0.0'    │ '4.0' │ '0.0'    │ '0.0'   │ '0.0'   │ '50.0'  
+│ norm spendaccione opposizione │ 6 │ '26.6'      │ '28.9'   │ '17.6' │ 100             │ '0.1'  │ 45     │ '39-54' │ 0      │ 67      │ '5.5'  │ 33       │ '2/2/2' │ 0       │ '12.0'  │ '9.8'  │ '0.0'    │ '5.2' │ '0.0'    │ '2.2'   │ '0.2'   │ '47.5'  
+│ norm inerte grande            │ 6 │ '24.8'      │ '22.8'   │ '13.6' │ 0               │ '-3.5' │ 45     │ '36-53' │ 0      │ 100     │ '8.8'  │ 0        │ '1/3/4' │ 1       │ '11.3'  │ '10.0' │ '0.0'    │ '4.5' │ '0.0'    │ '1.2'   │ '0.3'   │ '37.7'  
+│ norm inerte piccolo           │ 6 │ '6.8'       │ '5.0'    │ '5.9'  │ 0               │ '-2.0' │ 0      │ '0-0'   │ 0      │ 50      │ '6.2'  │ 50       │ '0/0/0' │ 0       │ '9.0'   │ '9.0'  │ '0.0'    │ '4.3' │ '0.0'    │ '0.0'   │ '0.0'   │ '38.7'  
+│ norm inerte opposizione       │ 6 │ '26.5'      │ '23.5'   │ '13.2' │ 33              │ '-2.5' │ 33     │ '28-36' │ 0      │ 67      │ '7.0'  │ 17       │ '2/3/2' │ 0       │ '11.5'  │ '8.3'  │ '0.0'    │ '2.5' │ '0.0'    │ '1.8'   │ '0.5'   │ '46.8'  
+│ hard competente grande        │ 6 │ '24.8'      │ '27.4'   │ '24.8' │ 67              │ '-1.1' │ 51     │ '37-58' │ 0      │ 0       │ '-'    │ 0        │ '0/0/0' │ 0       │ '12.0'  │ '3.0'  │ '0.7'    │ '4.7' │ '0.0'    │ '0.7'   │ '0.2'   │ '14.0'  
+│ hard competente piccolo       │ 6 │ '6.9'       │ '7.6'    │ '7.6'  │ 0               │ '0.2'  │ 0      │ '0-0'   │ 0      │ 0       │ '-'    │ 0        │ '0/0/0' │ 0       │ '10.3'  │ '2.5'  │ '1.0'    │ '2.8' │ '0.0'    │ '0.0'   │ '0.0'   │ '51.3'  
+│ hard competente opposizione   │ 6 │ '26.7'      │ '28.7'   │ '25.4' │ 83              │ '0.1'  │ 45     │ '38-51' │ 0      │ 0       │ '-'    │ 0        │ '0/0/0' │ 0       │ '12.8'  │ '2.0'  │ '1.2'    │ '3.2' │ '0.0'    │ '1.2'   │ '0.5'   │ '21.8'  
+│ hard spendaccione grande      │ 6 │ '24.8'      │ '20.5'   │ '14.6' │ 17              │ '-2.7' │ 40     │ '30-48' │ 0      │ 67      │ '2.2'  │ 33       │ '3/3/2' │ 0       │ '12.8'  │ '11.7' │ '0.0'    │ '4.2' │ '0.0'    │ '1.3'   │ '0.3'   │ '37.8'  
+│ hard spendaccione piccolo     │ 6 │ '6.9'       │ '6.2'    │ '6.1'  │ 0               │ '-1.2' │ 0      │ '0-0'   │ 0      │ 33      │ '5.9'  │ 0        │ '0/0/2' │ 0       │ '13.2'  │ '13.3' │ '0.0'    │ '2.8' │ '0.0'    │ '0.0'   │ '0.0'   │ '49.0'  
+│ hard spendaccione opposizione │ 6 │ '26.2'      │ '27.4'   │ '8.8'  │ 100             │ '-0.7' │ 42     │ '31-53' │ 0      │ 83      │ '4.8'  │ 17       │ '4/4/2' │ 0       │ '11.5'  │ '11.7' │ '0.0'    │ '3.5' │ '0.0'    │ '1.8'   │ '0.8'   │ '45.2'  
+│ hard inerte grande            │ 6 │ '24.8'      │ '21.0'   │ '18.8' │ 0               │ '-4.3' │ 39     │ '38-41' │ 0      │ 67      │ '3.4'  │ 0        │ '3/2/4' │ 1       │ '10.7'  │ '11.3' │ '0.0'    │ '4.0' │ '0.0'    │ '1.3'   │ '0.7'   │ '41.3'  
+│ hard inerte piccolo           │ 6 │ '6.9'       │ '4.4'    │ '3.9'  │ 0               │ '-2.5' │ 0      │ '0-0'   │ 0      │ 67      │ '5.7'  │ 67       │ '2/0/3' │ 0       │ '10.8'  │ '12.5' │ '0.0'    │ '3.7' │ '0.0'    │ '0.0'   │ '0.0'   │ '48.0'  
+│ hard inerte opposizione       │ 6 │ '26.3'      │ '23.9'   │ '15.6' │ 50              │ '-2.6' │ 22     │ '17-27' │ 0      │ 67      │ '6.7'  │ 17       │ '4/4/2' │ 0       │ '12.3'  │ '14.8' │ '0.0'    │ '4.0' │ '0.0'    │ '2.2'   │ '1.2'   │ '57.3'  
+FINESTRE SENZA RISPOSTA { 'pers124 ': 1 }
+162 partite, 91162 finestre risposte, 408 s
+più lente: 61 competente opposizione hard IT | 59 competente grande norm IT | 59 competente grande hard IT | 51 competente grande easy IT | 45 competente opposizione norm IT
+
+Bugie e profili falsi: 0 (8 Paesi, 5 per caso, 2 legislature)
+competente grande perse 0/40 colpi 0.2 sventati 1.3 voci 2.6 scoperti 0.0 anni 5.6 ultima 28.5
+40 partite
+errori 0 senza risposta 0
+│ (index)                │ n  │ voti inizio │ 1ª elez. │ ultima │ guida dopo 1ª % │ camp ± │ gradim │ min-max │ cade % │ PERSE % │ anni │ finite % │ dopo    │ tornati │ persone │ colpi │ sventati │ voci  │ scoperti │ impegni │ mancati │ vicende │ ul
+│ norm competente grande │ 40 │ '24.4'      │ '28.8'   │ '28.5' │ 78              │ '0.3'  │ 48     │ '37-54' │ 5      │ 0       │ '-'  │ 0        │ '0/0/0' │ 0       │ '8.2'   │ '0.2' │ '1.3'    │ '2.6' │ '0.0'    │ '0.2'   │ '0.0'   │ '2.8'   │ '0.1'
+40 partite, 18763 finestre risposte, 129 s
+più lente: 46 competente grande norm NL | 45 competente grande norm PL | 31 competente grande norm SE | 26 competente grande norm DE | 26 competente grande norm PT
+
+Bugie e profili falsi: 1 (8 Paesi, 5 per caso, 2 legislature)
+competente grande perse 6/40 colpi 0.1 sventati 1.0 voci 2.7 scoperti 4.7 anni 5.4 ultima 25.8
+40 partite
+errori 0 senza risposta 1
+│ (index)                │ n  │ voti inizio │ 1ª elez. │ ultima │ guida dopo 1ª % │ camp ± │ gradim │ min-max │ cade % │ PERSE % │ anni  │ finite % │ dopo    │ tornati │ persone │ colpi │ sventati │ voci  │ scoperti │ impegni │ mancati │ vicende │ u
+│ norm competente grande │ 40 │ '24.6'      │ '27.5'   │ '25.8' │ 53              │ '1.2'  │ 42     │ '31-50' │ 8      │ 15      │ '5.9' │ 0        │ '3/5/2' │ 0       │ '7.2'   │ '0.1' │ '1.0'    │ '2.7' │ '4.7'    │ '0.2'   │ '0.1'   │ '5.7'   │ '0.6
+FINESTRE SENZA RISPOSTA { 'msg mclose=undefined': 1 }
+40 partite, 17450 finestre risposte, 122 s
+più lente: 51 competente grande norm NL | 38 competente grande norm GR | 33 competente grande norm PL | 30 competente grande norm SE | 24 competente grande norm UK
