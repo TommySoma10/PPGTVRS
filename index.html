@@ -11191,7 +11191,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='128';
+window.GAME_VERSION='129';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -13502,7 +13502,7 @@ window.formaState=()=>({capo:capoTx(),gov:govNow(),terr:C_().terr,mon:C_().mon,d
 
 /* ===== v128: equilibrio — ripetere rende meno, le leggi saturano, governare logora, il deficit presenta il conto ===== */
 (function(){
-window.BAL={opp:2.2,soft:{easy:.45,norm:.36,hard:.3},rep:.55,pool:.3,law:.22,hurt:1.6,wear:.014,wearMax:.24,defTol:1,prem:7,sat:.6};
+window.BAL={opp:2.2,soft:{easy:.45,norm:.36,hard:.3},rep:.55,pool:.3,law:.22,hurt:1.6,wear:.014,wearMax:.24,defTol:2,prem:3,sat:.12};
 const t_=()=>Math.floor(S.t);
 const B=()=>{if(!S.bal)S.bal={use:{},q:{},law:0,def0:E().def,t:t_()};return S.bal};
 window.balState=B;
@@ -13548,7 +13548,7 @@ const _eq=endQuarter;endQuarter=function(){
  try{if(S&&S.gov&&S.bal){const b=S.bal;if(b.since==null)b.since=S.gov.since;Object.keys(b.use).forEach(k=>{b.use[k]*=.6;if(b.use[k]<.05)delete b.use[k]});b.law*=.82;
   if(b.since!==S.gov.since){b.since=S.gov.since;b.def0=E().def;b.warned=0}
   const ex=Math.max(0,E().def-b.def0-BAL.defTol);
-  if(ex>0&&S.screen!=='over'){const x=Math.min(6,ex);M().prem+=BAL.prem*x;satAll(-BAL.sat*x);if(S.gov.pm===S.me&&!b.warned){b.warned=1;logm('Il deficit è molto più alto di quando sei arrivato: i mercati chiedono rendimenti maggiori e cresce il timore di nuove tasse.')}}
+  if(ex>0&&S.screen!=='over'){const x=Math.min(4,ex);M().prem+=BAL.prem*x;satAll(-BAL.sat*x);if(S.gov.pm===S.me&&!b.warned){b.warned=1;logm('Il deficit è molto più alto di quando sei arrivato: i mercati chiedono rendimenti maggiori e cresce il timore di nuove tasse.')}}
   else b.warned=0}}catch(e){console.log('bal',e.message)}
  return r};
 /* --- campagna: più hai già guadagnato, meno rende ogni nuova mossa --- */

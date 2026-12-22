@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 128** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 129** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -301,3 +301,6 @@ Limiti: gli effetti di forme di Stato e regimi sono stime di gioco, non calibrat
 - Campagna: più hai già guadagnato, meno rende la mossa successiva.
 - Campagna social del governo: rischio ragionevole, non più sempre in perdita.
 - Misurato con giocatori automatici: non sostituisce la prova di una persona.
+
+## v129
+- Penalità sul deficit ammorbidita: spendere senza freni costa ancora, ma meno di prima.
