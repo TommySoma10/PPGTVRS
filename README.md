@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 119** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 120** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -257,3 +257,6 @@ Controllati con ricerche sul web: poteri dei presidenti di Austria, Portogallo e
 
 ## v119 — Aspetto più vivace
 Sfondo caldo, testata colorata con i colori del Paese, riquadri arrotondati con accento di colore, schede principali con icona, schermata iniziale a colori. Controllato con Chromium a 390 e 1100 px, chiaro e scuro (scuro solo su telefono); non provato su Safari.
+
+## v120 — Moneta e banca centrale
+Scheda Economia → Moneta per i Paesi con moneta propria: tasso, governatore, obiettivo d'inflazione, indipendenza, cambio (libero, controllato, fisso), riserve, controlli sui capitali, acquisto di titoli, stampa di moneta. **Corretto:** uscendo dall'euro il gioco continuava a trattare il Paese come se fosse dentro. I coefficienti sono stime, non calibrati su dati storici.
