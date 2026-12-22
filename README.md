@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 121** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 122** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -263,3 +263,6 @@ Scheda Economia → Moneta per i Paesi con moneta propria: tasso, governatore, o
 
 ## v121 — Promesse in vista
 In Oggi c'è il riquadro «Le tue promesse»: stato di ognuna, pulsante per andare dove si realizza, e punti di voto che il conto varrebbe oggi o mantenendole tutte. A fine legislatura il messaggio elenca cosa è stato mantenuto.
+
+## v122 — Il regime
+Dopo un colpo di Stato o con i poteri assoluti compare in Oggi il riquadro «Il regime»: controllo, resistenza, fedeltà dei vertici, paura e rancore. Le azioni (partito unico, polizia politica, censura, scuole di partito, arresti, propaganda, sussidi, nemico esterno, privilegi, amnistia, allentamento, ritorno al voto) decidono se il regime crolla per rivolta, cade per congiura, si consolida in Stato totalitario o torna alla democrazia. Provato con giocatori automatici su 20 partite per strategia: senza fare nulla o solo reprimendo il regime cade, con una gestione attenta si consolida.
