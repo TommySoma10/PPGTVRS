@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 136** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 137** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -390,3 +390,9 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Resa dei conti**: se alle elezioni perdi il governo e molti voti, scegli tra congresso, cambio di linea con un obiettivo scritto, difesa di te stesso o dimissioni.
 - La probabilità di vincere un congresso ora si legge prima di accettarlo.
 - Prove: `node bots/prova-regole.js`; misure in `bots/misura-v136-governo.txt`.
+
+## v137 — Opposizione più viva
+- **Vicende dell’opposizione** (`more123.js`): 14 storie a più tappe che capitano solo a chi non governa. Un dossier anonimo, parlamentari che vogliono cambiare partito, una piazza che degenera, un patto segreto con un alleato del governo, un referendum, una regione da strappare, il governo ombra, un arresto in casa, un’emergenza nazionale, un editore, un’alleanza, una corrente ribelle, una notte in aula, soldi dall’estero. La storia ricorda le scelte, dopo ogni decisione si leggono gli effetti e la vicenda aperta resta in Oggi → Azioni.
+- Alcune scelte spostano seggi, regioni, partiti o fanno partire un referendum.
+- Corretto l’evento «Un deputato della maggioranza bussa alla porta»: prometteva un voto in più, ma il seggio non si spostava.
+- Prove: `bots/prova-regole.js` preme ogni scelta di ogni tappa; `bots/conta-eventi.js` conta eventi e ripetizioni; misure in `bots/misura-v137-opposizione.txt`.

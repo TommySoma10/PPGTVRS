@@ -1,0 +1,20 @@
+Misura v137: scelte in 5 anni a settimane, 2 semi per caso (dopo).
+DE gov sett. 520 scelte/anno 9.8 ripetute 2% diverse 86 silenzio max 24 bloccate 0 arc 0
+DE opp sett. 520 scelte/anno 15.9 ripetute 14% diverse 77 silenzio max 10 bloccate 0 arc 75
+ES gov sett. 520 scelte/anno 14.7 ripetute 0% diverse 125 silenzio max 18 bloccate 0 arc 36
+ES opp sett. 520 scelte/anno 15.2 ripetute 15% diverse 73 silenzio max 12 bloccate 0 arc 72
+IT gov sett. 520 scelte/anno 9.1 ripetute 0% diverse 78 silenzio max 25 bloccate 0 arc 0
+IT opp sett. 520 scelte/anno 14.8 ripetute 16% diverse 72 silenzio max 11 bloccate 0 arc 74
+PL gov sett. 520 scelte/anno 11.6 ripetute 1% diverse 100 silenzio max 21 bloccate 0 arc 13
+PL opp sett. 520 scelte/anno 14.6 ripetute 11% diverse 79 silenzio max 16 bloccate 0 arc 67
+
+Partite dei bot: 3 legislature, Italia, Germania, Spagna, normale, 9 per caso.
+│ (index)                       │ n │ voti inizio │ 1ª elez. │ ultima │ guida dopo 1ª % │ camp ± │ gradim │ min-max │ cade % │ PERSE % │ anni  │ impegni │ mancati │ vicende │ ultim. │ resa  │ sfide │ leggi │ senza risp. │ err │ perché                  
+│ norm competente opposizione   │ 9 │ '26.5'      │ '29.9'   │ '26.9' │ 56              │ '-0.7' │ 37     │ '33-41' │ 0      │ 0       │ '-'   │ '0.8'   │ '0.6'   │ '25.9'  │ '0.2'  │ '0.1' │ '0.6' │ '49'  │ 0           │ 0   │                             
+│ norm competente piccolo       │ 9 │ '5.7'       │ '6.6'    │ '7.3'  │ 0               │ '0.1'  │ 0      │ '0-0'   │ 0      │ 0       │ '-'   │ '0.0'   │ '0.0'   │ '52.9'  │ '0.0'  │ '0.0' │ '0.0' │ '0'   │ 0           │ 0   │                             
+│ norm spendaccione opposizione │ 9 │ '26.4'      │ '26.6'   │ '23.2' │ 44              │ '-3.7' │ 31     │ '24-38' │ 0      │ 78      │ '5.5' │ '1.0'   │ '0.7'   │ '26.3'  │ '1.2'  │ '0.1' │ '1.2' │ '15'  │ 0           │ 0   │ 'Hai perso il congresso str:
+│ norm spendaccione piccolo     │ 9 │ '5.7'       │ '5.1'    │ '4.9'  │ 0               │ '-1.3' │ 0      │ '0-0'   │ 0      │ 44      │ '3.1' │ '0.0'   │ '0.0'   │ '34.1'  │ '0.0'  │ '0.3' │ '0.2' │ '0'   │ 0           │ 0   │ 'Per tre elezioni di fila i:
+│ norm inerte opposizione       │ 9 │ '26.1'      │ '19.5'   │ '18.2' │ 22              │ '-8.1' │ 17     │ '14-19' │ 0      │ 33      │ '7.1' │ '1.6'   │ '0.9'   │ '46.7'  │ '0.1'  │ '0.1' │ '1.1' │ '0'   │ 0           │ 0   │ 'Hai perso il congresso str:
+│ norm inerte piccolo           │ 9 │ '5.7'       │ '4.2'    │ '4.1'  │ 0               │ '-1.8' │ 0      │ '0-0'   │ 0      │ 67      │ '6.2' │ '0.0'   │ '0.0'   │ '43.8'  │ '0.0'  │ '0.3' │ '0.4' │ '0'   │ 0           │ 0   │ 'Per tre elezioni di fila i:
+54 partite, 22596 finestre risposte, 127 s
+più lente: 89 competente opposizione norm IT | 61 competente piccolo norm IT | 34 inerte opposizione norm IT | 26 spendaccione piccolo norm IT | 24 spendaccione opposizione norm IT

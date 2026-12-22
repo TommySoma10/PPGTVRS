@@ -116,3 +116,16 @@ Fatto: chi governa male rischia il posto. Guida persa entro 3 legislature, 12 pa
 | Inerte | 67% · 42% | 42% · 58% |
 
 In facile, solo dal governo, 9 partite per caso: 0%, 44%, 33%.
+
+## Stato alla versione 137
+
+Fatto: opposizione più viva. Eventi con scelta all’anno, stando all’opposizione, partita a settimane:
+
+| Paese | Prima | Dopo | Silenzio più lungo, prima → dopo |
+|---|---|---|---|
+| Italia | 6,0 | 14,8 | 32 → 11 settimane |
+| Germania | 9,6 | 15,9 | 24 → 10 |
+| Spagna | 8,3 | 15,2 | 30 → 12 |
+| Polonia | 7,3 | 14,6 | 33 → 16 |
+
+Prezzo: in 5 anni circa una scelta su sette (11-16%) è già stata vista. Al governo le scelte sono 9-15 l’anno.

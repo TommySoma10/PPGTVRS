@@ -24,5 +24,23 @@ const quarters=(n,q,a)=>{const seen=[];for(let i=0;i<n;i++){drop(q);if(a!=null)G
  ok('perdi governo e voti: resa dei conti',t(.8,0,{pm:1,r:1}));ok('perdi il governo ma non i voti: nessuna resa',!t(1.02,0,{pm:1,r:1}));ok('perdi voti ma resti al governo: nessuna resa',!t(.8,1,{pm:1,r:1}));ok('eri all’opposizione: vale l’impegno, non la resa',!t(.6,0,{pm:0,r:0}))}
 {go('IT',false,'norm');initRival();openModal({kind:'resa122',d:.75,v:.2,p:.27,pm:1});act('gv122','resa:svolta');ok('cambio di linea: obiettivo scritto',S.conto&&S.conto.goal>.2,f(S.conto.goal*100)+'%');S.stats.elections=(S.stats.elections||0)+1;clear();openModal({kind:'resa122',d:.75,v:.2,p:.27,pm:1});ok('la volta dopo non si può ripetere',/resa:svolta" disabled/.test(renderModal()))}
 {go('IT',false,'norm');initRival();const sv=JSON.stringify(S);let w=0,p=0;const N=600;for(let i=0;i<N;i++){S=JSON.parse(sv);S.rival.str=75;R0(i*7919+1);p=congP();S.modal={kind:'sfida',res:null};sfidaChoose('cong');if(!S.over)w++}ok('la probabilità scritta è quella vera',Math.abs(w/N-p)<.05,'scritta '+Math.round(p*100)+'%, ottenuta '+Math.round(w/N*100)+'%')}
+/* 2. vicende dell'opposizione: ogni scelta di ogni tappa, in quattro Paesi */
+{const cov={},tot={},no=[];let n=0,seen=0,chips=0,chn=0;const T0=Date.now();const need=()=>Object.keys(tot).filter(k=>!cov[k]).length;
+ const play=(cid,x,force)=>{clear();const inn=S.t;S.cap=9;if(x.cond&&!force&&!x.cond())return false;let c;try{c=x.ctx?x.ctx():{}}catch(e){return false}if(x.cond&&force&&!x.cond())return false;
+  S.arc={id:x.id,i:0,w:0,gk:S.gov.pm+'|'+(S.gov.since==null?'':S.gov.since),ctx:c,hist:[]};let g=0;
+  while(S.arc&&g++<6){const st=x.stages[S.arc.i];if(st.go)st.go(S.arc.ctx);S.cap=9;S.modal={kind:'arc123',res:null};const h=renderModal(),L=st.ch(S.arc.ctx);if(/undefined|NaN|>null|null<|\\[object/.test(h))no.push(x.id+S.arc.i+' testo');if(L.length<2)no.push(x.id+S.arc.i+' una sola scelta');
+   if(!L.some(o=>!o[3]&&(!o[4]||o[4]())))no.push(x.id+S.arc.i+' nessuna scelta gratuita');
+   L.forEach((o,i)=>tot[x.id+S.arc.i+i+o[0].split(' ')[0]]=1);const f=L.map((o,i)=>[i,(cov[x.id+S.arc.i+i+o[0].split(' ')[0]]||0)+(o[4]&&!o[4]()?999:0)+Math.random()*.5]).sort((a,b)=>a[1]-b[1])[0][0];
+   const k=x.id+S.arc.i+f+L[f][0].split(' ')[0],m=S.modal;act('arc123',String(f));cov[k]=(cov[k]||0)+1;n++;
+   if(S.modal===m){if(typeof m.res!=='string'||!m.res)no.push(k+' senza esito');else{chn++;if(m.fx)chips++;const r=renderModal();if(/undefined|NaN|\\[object/.test(r))no.push(k+' esito');if(!m.end&&S.arc&&!x.stages[S.arc.i])no.push(k+' tappa inesistente')}}
+   if(S.screen!=='ai')break;clear()}
+  S.arc=null;return true};
+ const met={};for(let k=0;k<6;k++)['IT','ES','DE','GR'].forEach(cid=>{go(cid,false,'norm',11+k*7);const base=JSON.stringify(S);ARC123.forEach(x=>{for(let j=0;j<4;j++){S=JSON.parse(base);if(j>1){S.unity=50;if(!S.rival)S.rival={name:newName(),ch:6,str:40,pos:[...me().pos]};govPartners().forEach(p=>{if(S.gov.psat[p]!=null)S.gov.psat[p]=35})}if(play(cid,x))met[x.id]=(met[x.id]||0)+1}})});
+ ok('vicende: tutte incontrate',ARC123.every(x=>met[x.id]),ARC123.filter(x=>!met[x.id]).map(x=>x.id).join(',')||ARC123.length+' vicende');
+ ok('vicende: ogni scelta risponde e ha testo',!no.length,[...new Set(no)].slice(0,6).join(' | ')||n+' scelte premute, '+Object.keys(cov).length+' diverse');
+ ok('vicende: nessuna scelta mai provata',need()===0,Object.keys(tot).filter(k=>!cov[k]).join(' | ').slice(0,200));
+ ok('vicende: gli effetti si leggono dopo la scelta',chips/chn>.6,Math.round(100*chips/chn)+'% con effetti immediati')}
+{/* i seggi si spostano davvero e il totale non cambia */
+ go('IT',false,'norm');const a=Object.values(S.seats).reduce((x,y)=>x+y,0),m0=S.seats[S.me];const x=ARC123.find(q=>q.id==='casacca'),c=x.ctx();S.arc={id:'casacca',i:0,w:0,gk:S.gov.pm+'|'+(S.gov.since==null?'':S.gov.since),ctx:c,hist:[]};S.modal={kind:'arc123',res:null};act('arc123','1');ok('casacca: i seggi si spostano e il totale resta',S.seats[S.me]===m0+c.n&&Object.values(S.seats).reduce((x,y)=>x+y,0)===a,m0+' → '+S.seats[S.me])}
 /*ALTRE*/
 console.log('FALLITE '+bad);`);
