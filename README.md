@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 113** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 114** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -235,3 +235,7 @@ Limiti: i coefficienti sono stime mie, non calibrate; il debito non ha ancora un
 
 ## v113 — Imposte dettagliate
 Nella scheda «Conti»: scaglioni dell'imposta sul reddito (aliquote e soglie, aggiunta/rimozione, aliquota unica), IVA ordinaria e ridotta, imposta sui profitti, per 18 Paesi. Si vedono gettito, gruppi colpiti, quanto paga un reddito basso/mediano/alto/altissimo e il voto previsto; la riforma passa in Parlamento (2 capitale, una all'anno). Il gettito considera la reazione dell'imponibile alle aliquote. Struttura semplificata (senza detrazioni, contributi, addizionali); negli scenari storici si usa quella di oggi, non quella dell'epoca.
+
+## v114 — Controllo di leggi in vigore, poteri e imposte
+Corretti, con controllo parziale su Wikipedia e ricerche sul web: scala mobile (fino al 1992), uscita dal nucleare tedesca (dal 2002), salario minimo USA (dal 1938), TCJA (reso permanente), pensioni francesi (avanzamento sospeso), AOW olandese, aborto in Polonia (2021), sanità polacca, tassa sul carbonio canadese (abolita nel 2025), limite ai due figli britannico (abolito nel 2026), disoccupazione belga (limitata dal 2026, con la nuova norma), Finlandia (assegno di base al posto dell'esperimento di reddito di base), pensioni danesi, cittadinanza greca, salario minimo spagnolo; poteri del re olandese; scaglioni greci 2026.
+Non tutte le voci sono state controllate su una fonte: restano a memoria in particolare molte di Spagna, Regno Unito, Irlanda, Danimarca, Svezia, Belgio e diverse descrizioni dei poteri e degli scaglioni.

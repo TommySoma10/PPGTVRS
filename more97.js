@@ -62,7 +62,7 @@ UK:['Re','Funzioni cerimoniali. Dà l’assenso reale alle leggi, nomina il prem
 GR:['Presidente della Repubblica','Eletto dal Parlamento per 5 anni. Affida l’incarico al leader del primo partito e può sciogliere le Camere solo in casi previsti.'],
 PT:['Presidente della Repubblica','Eletto direttamente per 5 anni. Può rinviare le leggi, sciogliere l’Assemblea (con limiti) e chiedere il controllo di costituzionalità.'],
 FR:['Presidente della Repubblica','Eletto direttamente per 5 anni. Nomina il premier, può sciogliere l’Assemblea nazionale e chiedere una nuova deliberazione delle leggi.'],
-NL:['Re','Firma le leggi insieme al ministro responsabile. Dopo le elezioni incarica un formatore indicato dalle consultazioni.'],
+NL:['Re','Firma le leggi insieme al ministro responsabile e fa giurare il governo. Dal 2012 la formazione del governo è guidata dalla Camera, non dal Re.'],
 PL:['Presidente della Repubblica','Eletto direttamente per 5 anni. Può porre il veto sulle leggi (superabile con 3/5 della Camera) o rinviarle alla Corte costituzionale.'],
 AT:['Presidente federale','Eletto direttamente per 6 anni. Nomina il cancelliere e può sciogliere il Nationalrat; nella prassi è un garante.'],
 SE:['Re e Presidente del Parlamento','Il Re ha solo funzioni cerimoniali. È il Presidente del Parlamento a proporre il candidato premier.'],

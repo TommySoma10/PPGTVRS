@@ -15,16 +15,16 @@ IT:[
 DE:[
 ['Salario minimo legale','lav','Soglia oraria nazionale fissata da una commissione paritetica e aggiornata nel tempo.',2015,0,-3,0,0,-.1,0,{lav:-3,pre:-3,imp:1}],
 ['Agenda 2010 e riforme Hartz','lav','Sussidio di base per chi cerca lavoro con obblighi di attivazione, minijob e flessibilità.',2003,0,4,0,0,.3,0,{lav:2,pre:3,imp:-2}],
-['Freno all’indebitamento (Schuldenbremse)','eco','Il deficit strutturale federale non può superare lo 0,35% del PIL; i Länder non possono indebitarsi.',2009,0,5,0,0,.5,0,{lav:1,pen:1,cet:1,imp:-1}],
+['Freno all’indebitamento (Schuldenbremse)','eco','Limite allo 0,35% del PIL per il deficit strutturale federale; dal 2025 con deroghe per difesa e infrastrutture.',2009,0,5,0,0,.5,0,{lav:1,pen:1,cet:1,imp:-1}],
 ['Pensione a 67 anni','soc','L’età di pensionamento sale gradualmente da 65 a 67 anni.',2007,0,3,0,0,.4,0,{pen:3,lav:2,gio:-2}],
-['Uscita dal nucleare','amb','Chiusura progressiva di tutte le centrali, completata nel 2023.',2011,0,-2,-2,0,.2,0,{imp:2,pen:-1,rur:-1}],
+['Uscita dal nucleare','amb','Decisa per legge nel 2002, accelerata nel 2011 e completata nell’aprile 2023.',2002,0,-2,-2,0,.2,0,{imp:2,pen:-1,rur:-1}],
 ['Legge sulle energie rinnovabili (EEG)','amb','Tariffe incentivanti e priorità di rete per le fonti rinnovabili.',2000,0,-3,-2,0,.3,-.1,{imp:2,cet:-1,pen:-1}],
 ['Assicurazione sanitaria obbligatoria','soc','Casse pubbliche e assicurazioni private, con contributi divisi tra datore e lavoratore.',1883,0,-1,0,0,.2,0,{lav:-1,pen:-1,imp:1}],
 ['Legge sulla cittadinanza','sic','Cittadinanza per nascita con requisiti sui genitori e naturalizzazione dopo anni di residenza.',2000,0,0,0,2,.0,0,{imp:-1,cet:2,rur:-2}],
 ],
 FR:[
 ['Settimana di 35 ore','lav','Durata legale del lavoro a 35 ore settimanali, con straordinari maggiorati.',2000,0,-4,0,0,-.1,0,{lav:-3,imp:3,pre:-1}],
-['Pensioni: età legale a 64 anni','soc','La riforma del 2023 porta gradualmente l’età legale da 62 a 64 anni.',2023,0,4,0,0,.5,0,{pen:4,lav:3,gio:-2}],
+['Pensioni: età legale a 64 anni','soc','La riforma del 2023 porta l’età legale da 62 a 64 anni; la finanziaria 2026 ne ha sospeso l’avanzamento fino al 2028.',2023,0,4,0,0,.5,0,{pen:4,lav:3,gio:-2}],
 ['Pensioni: età legale a 62 anni','soc','Età legale di pensionamento a 62 anni dal 2010, con 41–43 annualità per il tasso pieno.',2011,2022,3,0,0,.4,0,{pen:3,lav:2,gio:-2}],
 ['Imposta sulla ricchezza immobiliare (IFI)','eco','Dal 2018 sostituisce l’ISF e colpisce solo il patrimonio immobiliare.',2018,0,5,0,0,-.2,.15,{lav:3,gio:2,imp:-3,cet:-3}],
 ['Imposta di solidarietà sulla fortuna (ISF)','eco','Imposta annua sui grandi patrimoni, abolita nel 2018.',1989,2017,-5,0,0,-.3,.4,{lav:2,gio:2,imp:-3}],
@@ -35,7 +35,7 @@ FR:[
 ES:[
 ['Riforma del lavoro del 2012','lav','Licenziamento più semplice, indennizzo ridotto, contrattazione aziendale prevalente.',2012,2021,5,0,0,.1,0,{lav:3,pre:3,imp:-3}],
 ['Riforma del lavoro del 2021','lav','Limita i contratti a termine e rilancia il contratto a tempo indeterminato.',2022,0,-3,0,0,.0,0,{imp:-3,pre:-3,lav:2}],
-['Salario minimo interprofesional','lav','Aggiornato per decreto con la consultazione delle parti sociali.',2004,0,-3,0,0,-.05,0,{lav:-2,pre:-2,imp:1}],
+['Salario minimo interprofesional','lav','Aggiornato per decreto con la consultazione delle parti sociali.',1963,0,-3,0,0,-.05,0,{lav:-2,pre:-2,imp:1}],
 ['Ingreso mínimo vital','soc','Reddito minimo statale per le famiglie in povertà.',2020,0,-3,0,0,.3,0,{pre:-3,lav:-1,rur:-2}],
 ['Legge sull’eutanasia','dir','Aiuto a morire con procedura e controlli di garanzia.',2021,0,0,-5,0,0,0,{cet:2,pen:2,rur:2}],
 ['Legge sul matrimonio egualitario','dir','Il matrimonio civile è aperto alle coppie dello stesso sesso.',2005,0,0,-5,0,0,0,{cet:2,rur:3,pen:2}],
@@ -45,8 +45,8 @@ ES:[
 UK:[
 ['National Living Wage','lav','Salario minimo orario per gli adulti, aggiornato ogni anno.',2016,0,-3,0,0,-.05,0,{lav:-2,pre:-3,imp:1}],
 ['Universal Credit','soc','Sussidio unico che ha riunito sei prestazioni, con tetti e condizionalità.',2013,0,3,0,0,.4,0,{pre:-3,lav:-1,rur:-2}],
-['Tetto al sussidio per i figli (two-child limit)','soc','Il sussidio per i figli copre solo i primi due.',2017,0,4,2,0,.15,0,{pre:-3,gio:-2,rur:-1}],
-['Legge sul clima: emissioni zero al 2050','amb','Budget di carbonio quinquennali vincolanti fino all’azzeramento delle emissioni nette.',2008,0,-2,-2,0,.3,0,{imp:2,rur:1}],
+['Tetto al sussidio per i figli (two-child limit)','soc','Il sussidio per i figli copre solo i primi due; abolito da aprile 2026.',2017,2025,4,2,0,.15,0,{pre:-3,gio:-2,rur:-1}],
+['Legge sul clima (Climate Change Act)','amb','Dal 2008 budget di carbonio quinquennali vincolanti; dal 2019 obiettivo di zero emissioni nette al 2050.',2008,0,-2,-2,0,.3,0,{imp:2,rur:1}],
 ['Uscita dall’Unione europea','ist','In vigore dal 2020, con l’accordo di commercio e cooperazione.',2020,0,3,2,6,.8,0,{imp:-3,cet:-2,gio:-4,pre:-3}],
 ['Devolution a Scozia, Galles e Irlanda del Nord','ist','Parlamenti e governi propri con ampie competenze.',1999,0,0,-1,-5,0,0,{rur:3,cet:-1}],
 ['Servizio sanitario nazionale (NHS)','soc','Cure gratuite al momento dell’erogazione, finanziate dalla fiscalità generale.',1948,0,-3,0,0,.2,0,{pen:2,lav:1,imp:-1}],
@@ -54,10 +54,10 @@ UK:[
 ],
 US:[
 ['Affordable Care Act','soc','Obbligo di copertura, sussidi e divieto di rifiutare chi ha patologie preesistenti.',2010,0,-4,0,0,.7,0,{lav:-3,pre:-3,imp:2}],
-['Tax Cuts and Jobs Act','eco','Aliquote federali ridotte per persone e imprese.',2018,2025,5,0,0,-.0,.9,{imp:-3,cet:-1,lav:2}],
+['Tax Cuts and Jobs Act','eco','Aliquote federali ridotte per persone e imprese dal 2018; nel 2025 le riduzioni per le persone sono state rese permanenti.',2018,0,5,0,0,-.0,.9,{imp:-3,cet:-1,lav:2}],
 ['Medicare e Medicaid','soc','Assistenza pubblica per anziani e per redditi bassi.',1965,0,-4,0,0,.9,0,{pen:6,pre:4,lav:2}],
 ['Social Security','soc','Pensione pubblica a ripartizione finanziata dai contributi.',1935,0,-3,0,0,.9,0,{pen:7,lav:2,gio:-2}],
-['Salario minimo federale','lav','Fermo a 7,25 dollari l’ora dal 2009; molti Stati hanno soglie più alte.',2009,0,-3,0,0,-.05,0,{lav:-2,pre:-3,imp:1}],
+['Salario minimo federale','lav','Soglia oraria fissata dal Congresso dal 1938; dal 2009 è ferma a 7,25 dollari.',1938,0,-3,0,0,-.05,0,{lav:-2,pre:-3,imp:1}],
 ['Dodd-Frank sulla finanza','eco','Regole su banche, derivati e protezione dei consumatori dopo la crisi del 2008.',2010,0,-3,0,0,.0,.1,{imp:2,cet:1,lav:-1}],
 ['Inflation Reduction Act','amb','Incentivi alle energie pulite e tetti ai costi di alcuni farmaci.',2022,0,-4,-2,0,.5,-.2,{imp:2,rur:1,cet:-1}],
 ['Legge sui diritti civili (Civil Rights Act)','dir','Vieta discriminazioni per razza, colore, religione, sesso e origine.',1964,0,-1,-3,0,0,0,{cet:2,rur:3}],
@@ -67,7 +67,7 @@ GR:[
 ['Riforma delle pensioni Katrougalos','soc','Pensione nazionale e riduzione delle pensioni più alte.',2016,0,-2,0,0,.4,0,{pen:3,lav:1,imp:-1}],
 ['Imposta unica sulla proprietà (ENFIA)','eco','Tassa annua sugli immobili introdotta durante la crisi.',2014,0,-3,0,0,-.5,.5,{rur:3,pen:2,imp:2}],
 ['Salario minimo','lav','Salario minimo nazionale fissato per legge.',1990,0,-2,0,0,-.05,0,{lav:-2,pre:-2,imp:1}],
-['Legge sulla cittadinanza','sic','Cittadinanza per i figli di stranieri con residenza e scuola greca.',2010,0,0,-1,0,0,0,{cet:2,rur:-2}],
+['Legge sulla cittadinanza','sic','Cittadinanza per i figli di stranieri con residenza e scuola greca.',2015,0,0,-1,0,0,0,{cet:2,rur:-2}],
 ],
 PT:[
 ['Programma di aggiustamento con la troika','eco','Austerità e riforme strutturali concordate con i creditori.',2011,2014,5,0,0,-.8,.4,{pen:5,lav:4,pre:4,dip:5}],
@@ -77,7 +77,7 @@ PT:[
 ['Servizio sanitario nazionale','soc','Sanità universale e tendenzialmente gratuita.',1979,0,-3,0,0,.3,0,{pen:3,lav:2}],
 ],
 NL:[
-['Pensione a 67 anni e mezzo','soc','L’età sale con la speranza di vita (AOW).',2013,0,3,0,0,.3,0,{pen:3,lav:2,gio:-2}],
+['Pensione statale (AOW) a 67 anni','soc','Età in aumento fino a 67 anni (raggiunti nel 2024), poi legata alla speranza di vita.',2013,0,3,0,0,.3,0,{pen:3,lav:2,gio:-2}],
 ['Obbligo assicurativo sanitario','soc','Assicurazione sanitaria privata obbligatoria con premi sussidiati.',2006,0,2,0,0,.1,0,{pre:2,imp:-1}],
 ['Legge sull’eutanasia','dir','Dal 2002 è legale con rigorosi criteri di cura.',2002,0,0,-5,0,0,0,{cet:2,rur:3}],
 ['Interesse sul mutuo deducibile','inf','Detrazione degli interessi sul mutuo prima casa, in graduale riduzione.',1985,0,-1,0,0,.2,-.05,{imp:1,cet:2,pen:1}],
@@ -87,7 +87,7 @@ PL:[
 ['500+ sussidio per i figli','soc','Assegno mensile per ogni figlio, poi trasformato in «800+».',2016,0,-4,3,2,.9,0,{gio:-3,pen:2,rur:-3,pre:-3}],
 ['Pensione a 60/65 anni','soc','Ripristino dell’età pensionabile abbassata (60 donne, 65 uomini).',2017,0,-3,0,0,.5,0,{pen:-3,lav:-2,gio:2}],
 ['Riforma della magistratura','ist','Cambiamenti nella nomina dei giudici e nella disciplina della magistratura.',2017,0,0,2,3,0,0,{cet:3,stu:3,gio:3,rur:-3}],
-['Legge restrittiva sull’aborto','dir','Aborto consentito solo in casi molto limitati (stupro, pericolo di vita).',2020,0,0,5,3,0,0,{cet:-4,gio:-4,stu:-5,rur:3}],
+['Legge restrittiva sull’aborto','dir','Dopo la sentenza del Tribunale costituzionale (in vigore dal 2021) l’aborto è ammesso solo in caso di stupro o pericolo per la donna.',2021,0,0,5,3,0,0,{cet:-4,gio:-4,stu:-5,rur:3}],
 ['Tassa bancaria','eco','Imposta sugli attivi delle banche introdotta nel 2016.',2016,0,-3,0,0,-.4,0,{imp:3,cet:1}],
 ],
 AT:[
@@ -109,7 +109,7 @@ BE:[
 ['Sistema federale e comunità linguistiche','ist','Competenze divise tra Stato, Regioni e Comunità.',1993,0,0,0,-4,0,0,{rur:2}],
 ['Legge sull’eutanasia','dir','Legale dal 2002, esteso ai minori nel 2014.',2002,0,0,-5,0,0,0,{cet:2,rur:3}],
 ['Pensione a 66-67 anni','soc','Età di vecchiaia in aumento graduale.',2025,0,3,0,0,.3,0,{pen:3,lav:2,gio:-2}],
-['Assicurazione disoccupazione senza limiti di durata','lav','Indennità senza scadenza ma decrescente.',1944,0,-3,0,0,.3,0,{lav:-3,pre:-3}],
+['Assicurazione disoccupazione senza limiti di durata','lav','Indennità senza scadenza ma decrescente.',1944,2025,-3,0,0,.3,0,{lav:-3,pre:-3}],
 ],
 IE:[
 ['Aliquota societaria al 12,5%','eco','Imposta sulle imprese tra le più basse d’Europa (15% per i grandi gruppi dal 2024).',2003,0,5,0,0,-.9,.9,{imp:-3,lav:1,dip:-1}],
@@ -121,20 +121,20 @@ IE:[
 DK:[
 ['Flessicurezza','lav','Licenziamenti facili, sussidi generosi e formazione obbligatoria.',1994,0,0,0,0,.4,0,{lav:-1,pre:-2,imp:2}],
 ['Welfare universale finanziato dalle imposte','soc','Sanità, scuola e anziani garantiti a tutti.',1980,0,-4,0,0,.9,0,{pen:5,lav:3}],
-['Pensione a 68-70 anni','soc','L’età sale con la speranza di vita.',2022,0,4,0,0,.4,0,{pen:3,lav:2,gio:-2}],
+['Pensione legata alla speranza di vita','soc','L’età di pensionamento sale con la speranza di vita: 67 anni oggi, fino a 70 dal 2040.',2011,0,4,0,0,.4,0,{pen:3,lav:2,gio:-2}],
 ['Politica di asilo restrittiva','sic','Permessi temporanei, tetti ai ricongiungimenti.',2016,0,1,4,4,.05,0,{imp:-1,cet:2,rur:-2}],
 ['Tassa sul carbonio e sull’energia','amb','Imposta su benzina e combustibili con gettito destinato alla transizione.',1992,0,-2,-2,0,.3,-.1,{imp:2,rur:-1}],
 ],
 FI:[
 ['Sistema sanitario municipale','soc','Sanità pubblica gestita da comuni e regioni.',1972,0,-3,0,0,.5,0,{pen:3,lav:2}],
 ['Pensione a 65 anni con adeguamento alla speranza di vita','soc','Età di pensionamento legata alla speranza di vita.',2017,0,3,0,0,.3,0,{pen:3,lav:2,gio:-2}],
-['Reddito minimo di base','soc','Sostegno di base per i disoccupati di lungo periodo.',2017,0,-2,0,0,.2,0,{pre:-2,lav:-1}],
+['Assegno di disoccupazione di base (Kela)','soc','Sostegno di base dello Stato per i disoccupati senza indennità legata al reddito.',1984,0,-2,0,0,.2,0,{pre:-2,lav:-1}],
 ['Scuola pubblica unica','soc','Scuola dell’obbligo statale con forte autonomia dei comuni.',1970,0,-3,0,0,.3,0,{gio:3,cet:2}],
 ['Adesione alla NATO','ist','Ingresso nell’alleanza atlantica dal 2023.',2023,0,0,0,-2,.3,0,{rur:-2,pen:-1}],
 ],
 CA:[
 ['Medicare provinciale universale','soc','Assistenza sanitaria pubblica con standard nazionali (Canada Health Act).',1984,0,-4,0,0,.9,0,{pen:6,lav:3,pre:2}],
-['Tassa sul carbonio federale','amb','Prezzo sul carbonio con restituzione ai cittadini.',2019,0,-2,-2,0,.1,-.2,{imp:2,rur:-3,agr:-3}],
+['Tassa sul carbonio federale','amb','Prezzo federale sul carbonio per i consumatori con restituzione ai cittadini; eliminato nell’aprile 2025.',2019,2024,-2,-2,0,.1,-.2,{imp:2,rur:-3,agr:-3}],
 ['Legge sul matrimonio egualitario','dir','Riconoscimento delle coppie dello stesso sesso (2005).',2005,0,0,-5,0,0,0,{cet:2,rur:3}],
 ['Regolazione della cannabis','dir','Uso ricreativo legale dal 2018.',2018,0,0,-3,0,.0,.05,{gio:3,cet:2,pen:-2}],
 ['Assicurazione sull’occupazione','lav','Sussidi di disoccupazione finanziati da contributi.',1996,0,-2,0,0,.2,0,{lav:-3,pre:-3}],
@@ -150,18 +150,19 @@ JP:[
 BLD.IT.push(
 ['Statuto dei lavoratori e articolo 18','lav','Reintegro nel posto di lavoro per i licenziamenti illegittimi nelle aziende sopra i 15 dipendenti.',1970,2014,-4,0,0,.0,0,{lav:-4,pre:-2,imp:3}],
 ['Divorzio e diritto di famiglia','dir','Scioglimento del matrimonio ammesso per legge; riforma del diritto di famiglia nel 1975.',1970,0,0,-5,0,0,0,{cet:-3,gio:-2,rur:3,pen:2}],
-['Scala mobile dei salari','lav','Adeguamento automatico dei salari all’inflazione.',1975,1984,-4,0,0,-.3,0,{lav:-5,pre:-2,imp:3}],
+['Scala mobile dei salari','lav','Adeguamento automatico dei salari all’inflazione; limitata nel 1984 e abolita nel 1992.',1946,1992,-4,0,0,-.3,0,{lav:-5,pre:-2,imp:3}],
 ['Cassa per il Mezzogiorno','inf','Intervento straordinario con fondi per infrastrutture e industrializzazione del Sud.',1950,1984,-3,0,0,-.35,0,{rur:-4,imp:-1}],
 ['Riforma Amato delle pensioni','soc','Età di vecchiaia a 60/65 anni e calcolo legato alle retribuzioni di una carriera più lunga.',1992,2011,2,0,0,.35,0,{pen:3,lav:2,gio:-2}],
 ['Legge Mammì sull’emittenza televisiva','ist','Regole per le reti private e i limiti alla concentrazione.',1990,0,2,0,0,.0,0,{cet:2,imp:-2}],
 ['Cassa integrazione guadagni','lav','Sostegno al reddito per i lavoratori delle imprese in difficoltà.',1945,0,-3,0,0,.2,0,{lav:-3,pre:-1,imp:1}],
 ['Previdenza pubblica INPS','soc','Pensioni e assicurazioni sociali gestite da un ente pubblico.',1933,0,-2,0,0,.4,0,{pen:4,lav:2}],
 ['Imposta generale sull’entrata (IGE)','eco','Imposta a cascata sulle transazioni, poi sostituita dall’IVA.',1940,1972,1,0,0,-.5,.5,{lav:2,imp:2}]);
+BLD.BE.push(['Indennità di disoccupazione limitata a due anni','lav','Dal 2026 l’indennità dura al massimo due anni, secondo gli anni lavorati.',2026,0,3,0,0,.3,0,{lav:4,pre:4,imp:-2,dip:2}]);
 BLD.PL.push(
 ['Riforma delle pensioni a 67 anni','soc','Età di pensionamento portata gradualmente a 67 anni per uomini e donne.',2012,2016,4,0,0,.4,0,{pen:4,lav:3,gio:-2}],
-['Compromesso sull’aborto del 1993','dir','Interruzione di gravidanza consentita solo in tre casi (pericolo per la madre, stupro, malformazione grave).',1993,2019,0,4,2,0,0,{cet:-3,gio:-3,stu:-3,rur:2}],
+['Compromesso sull’aborto del 1993','dir','Interruzione di gravidanza consentita solo in tre casi (pericolo per la madre, stupro, malformazione grave).',1993,2020,0,4,2,0,0,{cet:-3,gio:-3,stu:-3,rur:2}],
 ['Fondi pensione aperti (OFE)','soc','Pilastro privato di capitalizzazione obbligatoria nel sistema pensionistico.',1999,2014,3,0,0,-.3,0,{pen:1,imp:-1,cet:-1}],
-['Servizio sanitario con fondo assicurativo nazionale (NFZ)','soc','Contributi sanitari obbligatori gestiti da un fondo unico.',1999,0,-1,0,0,.3,0,{pen:2,lav:2}],
+['Assicurazione sanitaria obbligatoria','soc','Contributi sanitari obbligatori dal 1999; dal 2003 gestiti da un fondo unico nazionale (NFZ).',1999,0,-1,0,0,.3,0,{pen:2,lav:2}],
 ['Salario minimo nazionale','lav','Fissato dal governo con consultazione delle parti sociali.',2003,0,-2,0,0,-.05,0,{lav:-2,pre:-2,imp:1}]);
 BLD.UK.push(
 ['Leggi sui sindacati del 1980–1990','lav','Restrizioni agli scioperi, voto segreto obbligatorio e fine del closed shop.',1980,0,4,0,0,.0,0,{lav:3,imp:-3,pre:2}],
