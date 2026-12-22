@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 118** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 119** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -254,3 +254,6 @@ Sei sfide (Londra 2010, Parigi 2012, Madrid 2011, Dublino 2011, Washington 2008,
 
 ## v118 — Seconda passata di controllo
 Controllati con ricerche sul web: poteri dei presidenti di Austria, Portogallo e Grecia, pensioni danesi e indicizzazione spagnola. Wikipedia rifiuta le richieste automatiche, quindi restano non controllate diverse leggi (soprattutto Regno Unito, Irlanda, Svezia, Belgio), i poteri dei sovrani e la maggior parte degli scaglioni.
+
+## v119 — Aspetto più vivace
+Sfondo caldo, testata colorata con i colori del Paese, riquadri arrotondati con accento di colore, schede principali con icona, schermata iniziale a colori. Controllato con Chromium a 390 e 1100 px, chiaro e scuro (scuro solo su telefono); non provato su Safari.

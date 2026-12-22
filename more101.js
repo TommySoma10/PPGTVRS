@@ -9,7 +9,7 @@ window.groupTabs=function(list){
  if(rest.length)groups[groups.length-1].tabs.push(...rest);
  const act_=groups.find(g=>g.tabs.includes(S.tab))||groups[0];
  const badge=g=>g.tabs.some(t=>/\(\d+\)/.test(by[t]))?'<i class="gdot" aria-label="da vedere"></i>':'';
- let h=`<div class="tabs gtabs" role="tablist">${groups.map(g=>`<button class="tab ${g===act_?'on':''}" role="tab" aria-selected="${g===act_}" data-a="tab" data-v="${g===act_?S.tab:g.tabs[0]}">${g.n}${badge(g)}</button>`).join('')}</div>`;
+ let h=`<div class="tabs gtabs" role="tablist">${groups.map(g=>`<button class="tab ${g===act_?'on':''}" role="tab" aria-selected="${g===act_}" data-a="tab" data-g="${g.k}" data-v="${g===act_?S.tab:g.tabs[0]}"><i class="gic" aria-hidden="true">${({oggi:'📌',parl:'🏛️',conti:'💶',pol:'🤝',arch:'🗂️'})[g.k]}</i>${g.n}${badge(g)}</button>`).join('')}</div>`;
  if(act_.tabs.length>1)h+=`<div class="subtabs" role="tablist">${act_.tabs.map(t=>`<button class="stab ${S.tab===t?'on':''}" role="tab" aria-selected="${S.tab===t}" data-a="tab" data-v="${t}">${t==='pan'&&by[t]==='Panoramica'?'Situazione':by[t]}</button>`).join('')}</div>`;
  return h};
 if(typeof document!=='undefined'&&!document.getElementById('nav101')){const st=document.createElement('style');st.id='nav101';st.textContent=`
