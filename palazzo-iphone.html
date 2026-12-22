@@ -11194,7 +11194,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='132';
+window.GAME_VERSION='133';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -11838,7 +11838,8 @@ const DM=()=>(CONS.dm[(S&&S.diff)||'norm']||1)*small();
 /* v132: ogni mossa sposta poco, così contano tutte le settimane e non solo le prime */
 const _ca=campAction;campAction=function(k){const s0=k==='theme'?[...S.sal]:null;const r=withMul(CONS.camp*DM(),_ca,this,arguments);if(s0)S.sal=S.sal.map((x,i)=>x>s0[i]?s0[i]+(x-s0[i])*CONS.theme:x);return r};
 /* punti che una spinta m porta nella regione, stimati come il modello di voto */
-window.campEst=function(r,m){const s=((computeShares().reg[r]||{})[S.me])||0;let f=1;try{const i=brakeInfo();if(i)f=i.f}catch(e){}return s*(1-s)*m*CONS.camp*DM()*f*100};
+window.campEst=function(r,m){const P=S.P[S.me],o=P.camp[r];let f=1;try{const i=brakeInfo();if(i)f=i.f}catch(e){}
+ try{const a=(computeShares().reg[r]||{})[S.me]||0;P.camp[r]=(o||0)+m*CONS.camp*DM()*f;return (((computeShares().reg[r]||{})[S.me]||0)-a)*100}finally{if(o===undefined)delete P.camp[r];else P.camp[r]=o}};
 if(typeof takeOpp==='function'){const _to=takeOpp;takeOpp=function(){return withMul(CONS.camp,_to,this,arguments)}}
 const _oa=oppAction;oppAction=function(){return withMul(CONS.opp,_oa,this,arguments)};
 /* il decadimento del consenso costruito dal giocatore è più lento: il lavoro di mesi non svanisce in un trimestre */

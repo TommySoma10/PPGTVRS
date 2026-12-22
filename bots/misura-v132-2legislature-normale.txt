@@ -1,0 +1,18 @@
+┌───────────────────────────┬───┬─────────────┬──────────┬────────┬─────────────────┬────────┬──────
+│ (index)                   │ n │ voti inizio │ 1ª elez. │ ultima │ guida dopo 1ª % │ camp ± │ gradim │ min-max │ cade % │ PERSE % │ anni  │ sfide │ leggi │ senza risp. │ err │ perché                                                      │
+├───────────────────────────┼───┼─────────────┼──────────┼────────┼─────────────────┼────────┼──────
+│ norm inerte grande        │ 3 │ '25.0'      │ '20.9'   │ '26.4' │ 33              │ '-4.1' │ 42     │ '38-46' │ 0      │ 0       │ '-'   │ '0.0' │ '0'   │ 0           │ 0   │                                                             │
+│ norm inerte piccolo       │ 3 │ '3.4'       │ '3.1'    │ '2.3'  │ 0               │ '-0.2' │ 0      │ '0-0'   │ 0      │ 0       │ '-'   │ '0.0' │ '0'   │ 0           │ 0   │                                                             │
+│ norm competente grande    │ 3 │ '25.0'      │ '29.0'   │ '31.7' │ 100             │ '-0.4' │ 47     │ '38-55' │ 0      │ 0       │ '-'   │ '0.0' │ '92'  │ 0           │ 0   │                                                             │
+│ norm competente piccolo   │ 3 │ '3.4'       │ '4.6'    │ '4.3'  │ 0               │ '0.6'  │ 0      │ '0-0'   │ 0      │ 0       │ '-'   │ '0.0' │ '0'   │ 0           │ 0   │                                                             │
+│ norm spendaccione grande  │ 3 │ '25.0'      │ '13.7'   │ '24.4' │ 0               │ '-2.8' │ 35     │ '28-45' │ 0      │ 0       │ '-'   │ '0.0' │ '22'  │ 0           │ 0   │                                                             │
+│ norm spendaccione piccolo │ 3 │ '3.4'       │ '4.0'    │ '2.8'  │ 0               │ '-0.2' │ 0      │ '0-0'   │ 0      │ 0       │ '-'   │ '0.0' │ '0'   │ 0           │ 0   │                                                             │
+│ norm impopolare grande    │ 3 │ '25.0'      │ '13.0'   │ '14.7' │ 0               │ '0.5'  │ 34     │ '25-45' │ 0      │ 67      │ '1.6' │ '0.3' │ '23'  │ 0           │ 0   │ 'Il tuo partito ti ha sfidu:1|Hai perso il congresso str:1' │
+│ norm impopolare piccolo   │ 3 │ '3.4'       │ '2.2'    │ '2.2'  │ 0               │ '-0.3' │ 0      │ '0-0'   │ 0      │ 100     │ '4.8' │ '1.0' │ '0'   │ 0           │ 0   │ 'Hai perso il congresso str:3'                              │
+│ norm ripetitivo grande    │ 3 │ '25.0'      │ '25.0'   │ '24.5' │ 67              │ '-3.0' │ 45     │ '37-53' │ 0      │ 0       │ '-'   │ '0.0' │ '0'   │ 0           │ 0   │                                                             │
+│ norm ripetitivo piccolo   │ 3 │ '3.4'       │ '3.8'    │ '2.4'  │ 0               │ '-0.2' │ 0      │ '0-0'   │ 0      │ 0       │ '-'   │ '0.0' │ '0'   │ 0           │ 0   │                                                             │
+│ norm opportunista grande  │ 3 │ '25.0'      │ '29.2'   │ '29.6' │ 100             │ '0.8'  │ 48     │ '39-53' │ 0      │ 0       │ '-'   │ '0.0' │ '78'  │ 0           │ 0   │                                                             │
+│ norm opportunista piccolo │ 3 │ '3.4'       │ '4.2'    │ '5.2'  │ 0               │ '-0.0' │ 0      │ '0-0'   │ 0      │ 0       │ '-'   │ '0.0' │ '0'   │ 0           │ 0   │                                                             │
+└───────────────────────────┴───┴─────────────┴──────────┴────────┴─────────────────┴────────┴──────
+36 partite, 10008 finestre risposte, 82 s
+più lente: 51 opportunista grande norm IT | 45 opportunista piccolo norm IT | 18 competente grande norm IT | 16 opportunista grande norm DE | 15 opportunista piccolo norm UK

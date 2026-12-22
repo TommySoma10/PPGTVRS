@@ -50,3 +50,23 @@ Lavoro: P = piccolo, M = medio, G = grande.
 ## Mai provato
 
 Safari su un iPhone vero, installazione come app, salvataggio nel cloud, suoni all'ascolto.
+
+Provati dopo la valutazione, con Chromium: uso senza rete e contenuto dei file esportati e importati (`bots/prova-file.js`), carriera, segretario e sfida storica (`bots/prova-pulsanti.js`), testo grande in tutte le schede di governo.
+
+## Stato alla versione 133
+
+Fatti: tutti i punti delle parti 1 e 2 e della parte 3, versioni 130-133.
+
+Trovati strada facendo e corretti: un comizio valeva quasi 3 punti nazionali e le prime mosse esaurivano la campagna; i file esportati da un riquadro venivano rifiutati dall'altro; con il testo al massimo alcune righe uscivano dallo schermo.
+
+Sei legislature, 2 partite per caso (Italia e Germania), partito grande che parte da 27,8%:
+
+| Stile | Facile: 1ª elezione, ultima, perse | Normale | Difficile |
+|---|---|---|---|
+| Competente | 35,7 · 28,5 · 0% | 31,4 · 30,8 · 0% | 28,7 · 22,7 · 0% |
+| Spendaccione | 21,4 · 22,4 · 0% | 17,7 · 27,2 · 0% | 18,0 · 17,8 · 0% |
+| Ripetitivo | 23,8 · 24,1 · 0% | 25,0 · 22,0 · 50% | 23,3 · 27,0 · 0% |
+| Inerte | 19,6 · 25,6 · 0% | 19,0 · 15,0 · 100% | 21,7 · 17,5 · 50% |
+| Impopolare | 14,2 · 14,2 · 100% | 14,4 · 14,6 · 100% | 16,3 · 16,3 · 100% |
+
+Con 2 partite per caso le percentuali di sconfitta sono indicative. L'opportunista è stato misurato solo in normale e su 2 legislature. Chi spende senza freni perde voti ma non perde mai la guida del partito: da rivedere.
