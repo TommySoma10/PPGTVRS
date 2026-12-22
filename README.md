@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 115** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 116** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -242,3 +242,9 @@ Non tutte le voci sono state controllate su una fonte: restano a memoria in part
 
 ## v115 — Interfaccia più semplice
 Le schede sono raccolte in cinque gruppi (Oggi, Parlamento, Economia, Politica, Archivio) con le sezioni sotto. «Da fare ora» vale anche per l'opposizione. Alla prima partita compare «Primi passi». Provato con Chromium a 390 px: nessuno sbordo orizzontale; non provato su Safari.
+
+## v116 — Realismo dei conti
+- **Errore corretto:** diversi Paesi partivano con un deficit sbagliato (USA 15%, Finlandia 14,7%, Regno Unito 2010 3,4%). Ora il deficit iniziale segue valori storici arrotondati (inseriti a memoria, non ricontrollati su una banca dati).
+- In recessione le entrate calano e il deficit sale.
+- «Storia economica» (opzione attiva di serie): crisi del 2008-09, debito europeo 2011-13, pandemia 2020, inflazione 2022 alla loro data.
+- Confronto su 9 scenari con governo controllato dal computer: andamenti vicini al vero per Stati Uniti 2008, Spagna 2011, Grecia 2012, Italia 2008 e Regno Unito 2010; meno per Irlanda (debito troppo alto), Germania 2005 (la disoccupazione non cala) e Italia 2018 (deficit troppo basso dopo la pandemia).

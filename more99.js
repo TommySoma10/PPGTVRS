@@ -74,6 +74,7 @@ function tesTab(){
  if(M().rev)tr.push(row('Leggi in vigore',(M().rev>0?'+':'−')+f2(Math.abs(M().rev))+'%',mld2(Math.abs(M().rev))));
  if(e.evg)tr.push(row('Recupero dell’evasione',(e.evg>0?'+':'−')+f2(Math.abs(e.evg))+'%',mld2(Math.abs(e.evg))));
  if(e.fiscD)tr.push(row('Riforme fiscali',(e.fiscD>0?'+':'−')+f2(Math.abs(e.fiscD))+'%',mld2(Math.abs(e.fiscD))));
+ if(e.cyc&&Math.abs(e.cyc)>=.05)tr.push(row('Effetto del ciclo economico',(e.cyc>0?'+':'−')+f2(Math.abs(e.cyc))+'%',mld2(Math.abs(e.cyc))));
  if(e.laf)tr.push(row('Perdita per aliquote troppo alte (curva di Laffer)',(e.laf>0?'−':'+')+f2(Math.abs(e.laf))+'%',mld2(Math.abs(e.laf)),'',e.laf>0?'ko':'ok'));
  tr.push(`<tr><td><b>Entrate totali</b></td><td class="r"><b>${f2(e.rev)}%</b></td><td class="r"><small>${mld2(e.rev)}</small></td></tr>`);
  h+=`<div class="card"><h3>Entrate</h3><table class="tbl"><tbody>${tr.join('')}</tbody></table></div>`;
