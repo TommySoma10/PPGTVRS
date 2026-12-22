@@ -72,7 +72,7 @@ function tick(){
    if(S.passed.includes(d.id)){S.dirs=S.dirs.filter(x=>x!==d);S.eu.rel=clamp(S.eu.rel+2,0,100);return}
    S.dirs=S.dirs.filter(x=>x!==d);const pm=S.gov&&S.gov.pm===S.me;
    if(!pm&&RNG()<.6){logm('Il governo recepisce la direttiva «'+lawName(getLaw(d.id))+'».');return}
-   E().def+=.1;S.eu.rel=clamp(S.eu.rel-6,0,100);M().prem+=8;if(pm)ch(S.me,-.1);
+   tempCost(.1,4);S.eu.rel=clamp(S.eu.rel-6,0,100);M().prem+=8;if(pm)ch(S.me,-.1);
    logm('Procedura d’infrazione per la direttiva «'+lawName(getLaw(d.id))+'»: sanzione di 0,1% del PIL.');
    if(pm&&!S.modal)openModal({kind:'msg',kick:'Bruxelles',t:'Procedura d’infrazione',tx:'La direttiva «'+lawName(getLaw(d.id))+'» non è stata recepita in tempo: sanzione e rapporti più freddi con la Commissione.'})})}}
 window.INTL_TICK=tick;

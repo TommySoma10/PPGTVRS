@@ -78,10 +78,11 @@ function weeklyNews(){
  }catch(e){}}
 /* 2) turno settimanale */
 function closeWeek(){
+ if(S.screen!=='gov'&&S.screen!=='ai'){render();return}
  S.wk=(S.wk||0)+1;
  WKRUN=true;
  try{
-  if(S.wk>=13){S.wk=0;endQuarter();return}
+  if(S.wk>=13){S.wk=0;const left=S.cap;endQuarter();if(S.screen==='gov'||S.screen==='ai')S.cap=Math.max(0,Math.min(7,left+OPT('cap',3)-2+(approval()>=55?1:0)-(S.unity<35?1:0)));render();return}
   S.wkLog=[];
   pipeStep();
   if(S.wk%2===0)S.cap=Math.min(7,S.cap+1);

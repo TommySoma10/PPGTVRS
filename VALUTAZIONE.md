@@ -1,0 +1,52 @@
+# Valutazione del gioco (versione 129)
+
+Come è stata fatta: partite giocate a mano nel browser (telefono 390x844 e computer 1280) in Italia, Milano, Regno Unito, Stati Uniti, Svizzera, Giappone, Spagna, Regno Unito 1997 e Francia 2022; 468 partite di giocatori automatici (`bots/`), con 255.861 finestre risposte e 1 senza risposta.
+Lavoro: P = piccolo, M = medio, G = grande.
+
+## 1. Rotto o confuso
+
+| # | Problema | Prova | Perché conta | Proposta | Lavoro |
+|---|---|---|---|---|---|
+| 1 | A fine trimestre lo schermo non si aggiorna | Il pulsante «Chiudi la settimana» non cambia nulla alla 13ª settimana; si ripreme e si perde un turno | Il giocatore perde una settimana ogni trimestre e il primo turno di campagna | Aggiornare sempre lo schermo | P |
+| 2 | Le mosse non dicono che cosa hanno fatto | Attacco al governo giudicato «strumentale»: scritto solo nel diario in fondo | Senza risposta non si impara a giocare | Avviso dopo ogni mossa, con voti, gradimento, fiducia | M |
+| 3 | Scadenze nascoste | Le direttive europee con multa sono solo in Esteri; l'Agenda mostrava solo il voto | Si viene puniti senza essere avvisati | Tutte le scadenze in Agenda e in «Da fare ora» | P |
+| 4 | Eventi fuori posto | «Terremoto nell'Appennino» in Giappone, fondi di Bruxelles negli Stati Uniti, vertice NATO in Svizzera, il sindaco di Milano che esce dalla NATO | Rompe la credibilità | Filtro per Paese, organismi e città | M |
+| 5 | Mappa della notte elettorale sbagliata | Stati Uniti: caselle «YLV» e «GVX» al posto di California e Sud-Est; stesso difetto in Canada | Non si legge chi vince | Solo le regioni del Paese | P |
+| 6 | Il riepilogo dà cause opposte al risultato | «Scende a 20,8%. Fattore: cresce la soddisfazione degli agricoltori» | Insegna cose false | Causa coerente con il segno, o da quale partito arrivano i voti | P |
+| 7 | Il capitale politico è spiegato male | Il testo dice 3 a trimestre, in realtà fino a 9; i pallini si fermano a 4 su 7; a fine trimestre quelli avanzati spariscono | È la risorsa principale | Si conserva, si vede tutto, testo corretto | P |
+| 8 | Elenco leggi: costo ambiguo | «Taglio dell'IVA» sembra gratis ma toglie entrate; 541 leggi senza ricerca | Si sceglie alla cieca | Effetto sui conti sempre scritto, ricerca, suggerite | M |
+| 9 | Presentare una legge: 8-9 tocchi, stessa domanda due volte | «Disegno di legge / con fiducia» al passo 5 e poi in una finestra | Noia alla decima legge | Una sola domanda | M |
+| 10 | Conti e leggi scollegati | Dopo «IVA −2 punti» i Conti mostrano ancora IVA 22% | Sembra che la legge non funzioni | Collegare le aliquote | M |
+| 11 | La multa europea non aveva effetto | Il deficit veniva ricalcolato subito dopo | Conseguenza finta | Costo vero per un anno | P |
+| 12 | Riquadri vuoti, pulsante «Ritmo» inutile in campagna, «1 deputati» | Schermate | Dà idea di trascuratezza | Pulizia | P |
+
+## 2. Sbilanciato
+
+| # | Problema | Prova | Perché conta | Proposta | Lavoro |
+|---|---|---|---|---|---|
+| 1 | Governare bene porta al 60% | Da 25,5% dopo una legislatura: facile 60,3 · normale 58,2 · difficile 55,8 | Nessuna sfida e la difficoltà non conta | Una regola sola: più sei cresciuto, più è difficile crescere | M |
+| 2 | Quasi impossibile perdere | 288 partite di 2 legislature: 0 sconfitte. In 24 anni: chi fa leggi impopolari perde nel 50-100% dei casi ma dopo 11-17 anni; chi non fa niente non perde mai | Senza rischio le scelte non pesano | Il partito chiede conto dei risultati; fuori dal Parlamento due volte, fine | M |
+| 3 | Campagna troppo generosa | Facile +14, normale +12, difficile +9,5 punti | Avevi chiesto 8-10 al massimo in facile | Tetto per difficoltà | P |
+| 4 | Chi perde il governo sale di 13 punti il giorno dopo | Germania, giocatore inerte: 21% alle urne, 34% nel primo sondaggio | Perdere conviene | I sondaggi ripartono dal risultato vero | M |
+| 5 | Il gioco a settimane dava il triplo delle azioni | 9 punti a trimestre contro 3 | Le mie prove precedenti usavano i trimestri: **la taratura delle versioni 128 e 129 era sbagliata per chi gioca davvero** | Taratura rifatta a settimane | M |
+
+## 3. Manca
+
+| # | Cosa | Prova | Perché conta | Proposta | Lavoro |
+|---|---|---|---|---|---|
+| 1 | Modo di saltare le settimane vuote | Fino a 260 pressioni per legislatura, un autunno con un solo fatto in 13 settimane | Noia | «Avanza»: si ferma quando c'è qualcosa per te | M |
+| 2 | Perché ho vinto o perso | La schermata dei risultati non lo dice | Non si impara e non si rigioca | «Perché è andata così», gruppo per gruppo | M |
+| 3 | Fine partita senza un motivo per riprovare | C'è già il riepilogo, ma i «momenti decisivi» danno cause sbagliate («Il referendum è fra quattro settimane» +1,2) e l'unica uscita è «Nuova partita» | Poca voglia di rigiocare | Cause vere e tre modi di ripartire | M |
+| 4 | Il tuo partito nell'intestazione | Si vede solo il gradimento del governo | È il numero che interessa | Sempre visibile, con la differenza dal voto | P |
+| 5 | Lista delle cose da decidere in campagna | Coalizione, liste, slogan e programma si scelgono solo la prima settimana, sparsi in una pagina di 8.900 punti | Si perdono scelte importanti | Lista con quello che manca | P |
+| 6 | Sondaggi sul referendum | Si fa campagna senza sapere come va | Scelta alla cieca | Previsione dei sì e dell'affluenza | P |
+
+## Cosa toglierei o unirei (non lo faccio senza il tuo sì)
+
+- Unire **Statistiche, Storia ed Elettorato**, che ripetono gli stessi grafici.
+- Unire le due schede di azioni dell'opposizione: «Mozione di sfiducia» e la piazza compaiono due volte.
+- Un solo riquadro per esportare e importare le partite: oggi sono due.
+
+## Mai provato
+
+Safari su un iPhone vero, installazione come app, salvataggio nel cloud, suoni all'ascolto.

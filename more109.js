@@ -3,15 +3,15 @@ ELAWS.chpr={name:'Proporzionale per cantone',desc:'Ogni cantone è una circoscri
 mkCountry('CH',{
  core:{name:'Svizzera',short:'Consiglio nazionale',chamber:'Consiglio nazionale',seats:200,gdp:850,instab:.6,rating:0,elaw:'chpr',thr:0,term:4,elecT:7,pmTitle:'Presidente della Confederazione',cur:'CHF',euro:false,
   sys:'Il Consiglio federale ha sette membri, divisi tra i quattro partiti maggiori secondo la «formula magica». Non esiste la sfiducia: il governo resta in carica tutta la legislatura. Quasi ogni legge può finire davanti al popolo con un referendum. Il Consiglio degli Stati non è simulato.',
-  econ:{gpot:1.5,ustar:4.5,g:1.3,u:4.6,i:.4,debt:37,avgR:1.0,pol:.25,base:.5,basePrem:-20},
+  econ:{gpot:1.5,ustar:4.5,g:1.3,u:4.6,i:.3,debt:37,avgR:1.0,pol:0,base:.5,basePrem:-20},
   spend:{san:4.5,ist:5.4,pen:7,wel:5.8,inf:2.8,dif:.8,alt:6},tax:{tl:14,ti:3.2,iva:3.2,pat:2.5,tal:9.8}},
  regions:[
   {id:'ZH',name:'Zurigo',seats:36,mix:{gio:1.3,cet:1.3,imp:1.2,rur:.3},b:{VLB:.3,VER:.1,PSS:.05,CEN:-.3}},
   {id:'ML',name:'Espace Mittelland (Berna, Friburgo, Soletta, Neuchâtel, Giura)',seats:43,mix:{dip:1.2,rur:1.2,agr:1.3},b:{PSS:.1,UDC:.05,CEN:-.1}},
   {id:'LE',name:'Lemano (Ginevra, Vaud, Vallese)',seats:39,mix:{stu:1.2,gio:1.1},b:{PSS:.2,VER:.25,PLR:.15,UDC:-.3,CEN:-.05}},
   {id:'NW',name:'Nord-ovest (Basilea, Argovia)',seats:27,mix:{lav:1.1,imp:1.1},b:{PSS:.05,UDC:.05,VLB:.05}},
-  {id:'OS',name:'Svizzera orientale e Grigioni',seats:29,mix:{rur:1.3,agr:1.4},b:{UDC:.3,CEN:.2,PSS:-.2,VER:-.2}},
-  {id:'CS',name:'Svizzera centrale',seats:18,mix:{rur:1.2,imp:1.1},b:{CEN:.7,UDC:.2,PSS:-.4,VER:-.3}},
+  {id:'OS',name:'Svizzera orientale e Grigioni',seats:27,mix:{rur:1.3,agr:1.4},b:{UDC:.3,CEN:.2,PSS:-.2,VER:-.2}},
+  {id:'CS',name:'Svizzera centrale',seats:20,mix:{rur:1.2,imp:1.1},b:{CEN:.7,UDC:.2,PSS:-.4,VER:-.3}},
   {id:'TI',name:'Ticino',seats:8,mix:{pen:1.2,pre:1.1},b:{PLR:.5,CEN:.3,VLB:-.6,UDC:-.2}}],
  parties:[
   {id:'UDC',name:'Unione Popolare Elvetica',leader:'Marcel Dettwiler',fam:'Destra nazional-conservatrice',color:'#2f7d32',pos:[5,7,9],ch:4.5,tgt:27.9,seats:62},

@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 129** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 130** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -304,3 +304,15 @@ Limiti: gli effetti di forme di Stato e regimi sono stime di gioco, non calibrat
 
 ## v129
 - Penalità sul deficit ammorbidita: spendere senza freni costa ancora, ma meno di prima.
+
+## v130 — Equilibrio rifatto, tempo e riscontri
+Errore corretto: l'equilibrio delle versioni 128 e 129 era stato misurato con partite a trimestri, mentre il gioco normale va a settimane e dà circa il triplo delle azioni.
+- Una regola sola per il consenso: più sei cresciuto nella legislatura, meno rende la mossa successiva; le perdite contano per intero. Il margine è nella scheda Elettorato.
+- Dopo il voto i sondaggi ripartono dal risultato vero.
+- Si può perdere: lo sfidante interno cresce se i sondaggi calano, se il partito è diviso o se resti a lungo fuori dal governo; due elezioni senza seggi chiudono la partita (tre per chi non è mai entrato).
+- «Avanza» salta le settimane vuote; dopo ogni mossa un avviso dice che cosa è cambiato; Agenda e «Da fare ora» mostrano tutte le scadenze.
+- Eventi filtrati per Paese, organismi internazionali e città; la multa europea ora ha effetto; capitale politico conservato a fine trimestre.
+- Corretti: schermo fermo a fine trimestre, mappa della notte elettorale negli Stati Uniti e in Canada, cause sbagliate nel riepilogo, seggi e tasso della Svizzera.
+
+### Giocatori automatici
+`node bots/gioca.js index.html LEG=2 SEEDS=2 DIFF=easy,norm,hard ST=inerte,competente,spendaccione,impopolare,ripetitivo,opportunista CS=IT,DE,UK SZ=grande,piccolo` gioca partite intere a settimane e risponde a tutte le finestre. `bots/misura-*.txt` contiene le misure; la valutazione completa è in `VALUTAZIONE.md`.

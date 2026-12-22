@@ -26,13 +26,13 @@ function qsBuild(pre){
  for(const x of S.log){if(x===pre.log0)break;lines.push(x.s);if(lines.length>=7)break}
  const gr=GROUPS.map(g=>({id:g.id,n:g.name,d:now.sat[g.id]-pre.sat[g.id]})).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,3);
  const myd=(now.sh[S.me]||0)-(pre.sh[S.me]||0);
- openModal({kind:'qsum',t0:pre.t,t1:now.t,pre:{sh:pre.sh,ap:pre.ap,ps:pre.ps,def:pre.def,g:pre.g,u:pre.u,i:pre.i,unity:pre.unity},now:{sh:now.sh,ap:now.ap,ps:now.ps,def:now.def,g:now.g,u:now.u,i:now.i,unity:now.unity},gr,lines,myd});
+ openModal({kind:'qsum',t0:pre.t,t1:now.t,pre:{sh:pre.sh,ap:pre.ap,ps:pre.ps,def:pre.def,g:pre.g,u:pre.u,i:pre.i,unity:pre.unity},now:{sh:now.sh,ap:now.ap,ps:now.ps,def:now.def,g:now.g,u:now.u,i:now.i,unity:now.unity},gr,all:GROUPS.map(g=>({id:g.id,n:g.name,d:now.sat[g.id]-pre.sat[g.id]})),gov:!!(S.gov&&govRole(S.me)>0),lines,myd});
 }
 function qsumHtml(m){
  const ids=Object.keys(m.now.sh).filter(p=>S.P[p]&&!S.P[p].np&&!S.P[p].fixed).sort((a,b)=>m.now.sh[b]-m.now.sh[a]);
  const top=ids.slice(0,6);if(!top.includes(S.me)&&S.P[S.me])top.push(S.me);
  let h=`<div class="kick">Riepilogo del trimestre</div><h2>${esc(seasonLabel(m.t0))} → ${esc(seasonLabel(m.t1))}</h2>`;
- h+=`<p class="lead" style="margin:8px 0 12px">${esc(me().name)} ${Math.abs(m.myd)<.0005?'resta stabile':m.myd>0?'sale':'scende'} nei sondaggi: ${pct(m.now.sh[S.me]||0)} (${sgn(m.myd*100)} punti).${m.gr[0]&&Math.abs(m.gr[0].d)>=.8?' Il fattore più visibile: '+(m.gr[0].d>0?'cresce':'cala')+' la soddisfazione di «'+esc(m.gr[0].n.toLowerCase())+'» ('+sgn(m.gr[0].d)+').':''}</p>`;
+ h+=`<p class="lead" style="margin:8px 0 12px">${esc(me().name)} ${Math.abs(m.myd)<.0005?'resta stabile':m.myd>0?'sale':'scende'} nei sondaggi: ${pct(m.now.sh[S.me]||0)} (${sgn(m.myd*100)} punti).${window.qsCause?esc(qsCause(m)):''}</p>`;
  h+='<table class="tbl"><thead><tr><th>Partito</th><th class="r">Ora</th><th class="r">Δ punti</th></tr></thead><tbody>'+top.map(p=>{const d=(m.now.sh[p]||0)-(m.pre.sh[p]||0);return `<tr><td>${sym(p)} ${p===S.me?'<b>':''}${esc(S.P[p].name)}${p===S.me?'</b>':''}</td><td class="r">${pct(m.now.sh[p]||0)}</td><td class="r ${cls(d,.0005)}">${arr(d,.0005)} ${sgn(d*100)}</td></tr>`}).join('')+'</tbody></table>';
  const kp=[];
  if(m.now.ap!=null&&m.pre.ap!=null)kp.push(['Gradimento del governo',m.now.ap,m.now.ap-m.pre.ap,0.5,0]);

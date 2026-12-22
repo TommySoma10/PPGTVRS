@@ -49,16 +49,7 @@ const _eq=endQuarter;endQuarter=function(){
   if(ex>0&&S.screen!=='over'){const x=Math.min(4,ex);M().prem+=BAL.prem*x;satAll(-BAL.sat*x);if(S.gov.pm===S.me&&!b.warned){b.warned=1;logm('Il deficit è molto più alto di quando sei arrivato: i mercati chiedono rendimenti maggiori e cresce il timore di nuove tasse.')}}
   else b.warned=0}}catch(e){console.log('bal',e.message)}
  return r};
-/* --- campagna: più hai già guadagnato, meno rende ogni nuova mossa --- */
-const campF=()=>{const c=S.camp;if(c.start==null)c.start=computeShares().nat[S.me];const gain=computeShares().nat[S.me]-c.start;return clamp(1-gain/(BAL.soft[S.diff||'norm']||.095),.12,1)};
-let inCamp=0;
-const wrapCamp=fn=>function(){
- if(!S||!S.camp||S.screen!=='campaign'||inCamp)return fn.apply(this,arguments);
- const f=campF(),pre=snap();inCamp++;let r;try{r=fn.apply(this,arguments)}finally{inCamp--}
- const P=S.P[S.me],a=pre.P[0];
- ['gm','camp'].forEach(x=>Object.keys(P[x]).forEach(k=>{const d=P[x][k]-(a[x][k]||0);if(d>0)P[x][k]=(a[x][k]||0)+d*f}));
- return r};
-campAction=wrapCamp(campAction);campAction2=wrapCamp(campAction2);if(typeof takeOpp==='function')takeOpp=wrapCamp(takeOpp);
+/* (il freno alla crescita in campagna e al governo è in more115.js) */
 /* --- campagna social dal governo: un rischio che conviene correre, non una trappola --- */
 const _ma=mediaAction;mediaAction=function(k,x){
  if(k!=='social')return _ma.apply(this,arguments);
