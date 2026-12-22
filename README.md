@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 131** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 132** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -324,3 +324,19 @@ Errore corretto: l'equilibrio delle versioni 128 e 129 era stato misurato con pa
 - Campagna: riquadro «Da decidere» e avviso se chiudi la prima settimana senza liste, stile, slogan o programma.
 - Referendum: sondaggio con affluenza e stima dell'effetto di ogni posizione. Eventi: dopo la scelta si vede che cosa è cambiato.
 - La legge sull'IVA si riflette nella scheda Imposte.
+
+## v132 — Campagna più lunga del primo comizio
+- Un comizio in Lombardia dava 14 punti nella regione e quasi 3 nel Paese: le prime mosse esaurivano la campagna. Ora ogni mossa rende circa un terzo e contano tutte le settimane; i partiti piccoli hanno un rendimento maggiore.
+- L'anteprima dei comizi e del porta a porta indica i punti stimati nella regione (prima un numero senza unità).
+- Salvataggi: i file esportati da un riquadro si importano anche dall'altro (prima venivano rifiutati) e un file sbagliato dà sempre un messaggio.
+- Prove nuove in `bots/`: `campagna.js` (curva della campagna), `prova-file.js` (esporta, importa, file rovinati, gioco senza rete), `prova-pulsanti.js` (carriera, segretario e sfida storica cliccando i pulsanti veri).
+
+Punti guadagnati in campagna da un partito grande (`node bots/campagna.js`, 4 Paesi, 2 partite ciascuno):
+
+| | sceglie bene | a caso | sempre lo stesso comizio | niente |
+|---|---|---|---|---|
+| Facile | +7,9 | +3,1 | −1,6 | −3,4 |
+| Normale | +5,2 | +1,3 | −1,9 | −3,1 |
+| Difficile | +4,0 | −0,3 | −3,9 | −5,0 |
+
+Tra un'esecuzione e l'altra i valori cambiano di circa un punto.

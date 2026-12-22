@@ -1,14 +1,19 @@
 /* ===== v93: il consenso dipende davvero da ciò che fai (campagna, opposizione, governo) ===== */
 (function(){
-window.CONS={camp:3.0,dm:{easy:.55,norm:.48,hard:.42},opp:4,tv:1.5,dec:.82,role:.02,law:.03};
+window.CONS={camp:3.0,dm:{easy:.193,norm:.168,hard:.147},theme:.5,opp:4,tv:1.5,dec:.82,role:.02,law:.03};
 let MUL=1;
 const mine=p=>typeof S!=='undefined'&&S&&p===S.me;
 const _camp=camp,_gm=gm;
 camp=function(p,r,v){return _camp(p,r,mine(p)?v*MUL:v)};
 gm=function(p,g,v){return _gm(p,g,mine(p)?v*MUL:v)};
 const withMul=(m,f,t,a)=>{const o=MUL;MUL=m;try{return f.apply(t,a)}finally{MUL=o}};
-const DM=()=>CONS.dm[(S&&S.diff)||'norm']||1;
-const _ca=campAction;campAction=function(){return withMul(CONS.camp*DM(),_ca,this,arguments)};
+/* un partito piccolo è una novità: ogni mossa di campagna convince in proporzione di più */
+const small=()=>{try{const c=S.camp;if(!c)return 1;const b=c.start!=null?c.start:(c.start=computeShares().nat[S.me]||0);return 1+1.3*Math.max(0,1-b/.18)}catch(e){return 1}};
+const DM=()=>(CONS.dm[(S&&S.diff)||'norm']||1)*small();
+/* v132: ogni mossa sposta poco, così contano tutte le settimane e non solo le prime */
+const _ca=campAction;campAction=function(k){const s0=k==='theme'?[...S.sal]:null;const r=withMul(CONS.camp*DM(),_ca,this,arguments);if(s0)S.sal=S.sal.map((x,i)=>x>s0[i]?s0[i]+(x-s0[i])*CONS.theme:x);return r};
+/* punti che una spinta m porta nella regione, stimati come il modello di voto */
+window.campEst=function(r,m){const s=((computeShares().reg[r]||{})[S.me])||0;let f=1;try{const i=brakeInfo();if(i)f=i.f}catch(e){}return s*(1-s)*m*CONS.camp*DM()*f*100};
 if(typeof takeOpp==='function'){const _to=takeOpp;takeOpp=function(){return withMul(CONS.camp,_to,this,arguments)}}
 const _oa=oppAction;oppAction=function(){return withMul(CONS.opp,_oa,this,arguments)};
 /* il decadimento del consenso costruito dal giocatore è più lento: il lavoro di mesi non svanisce in un trimestre */

@@ -31,7 +31,7 @@ if(typeof document!=='undefined'){
   if(a==='sldel'){ls.del(SK(n));afterMsg('Slot '+n+' svuotato.');return}
   if(a==='slexp'){const raw=ls.get('palazzo-save');if(raw){download('palazzo-e-piazza-salvataggio.json',raw);msg('File esportato.')}return}
  },true);
- document.addEventListener('change',e=>{const f=e.target;if(!f||f.id!=='slimp'||!f.files[0])return;const r=new FileReader();r.onload=()=>{const t=String(r.result);if(info(t)){const s=JSON.parse(t);s.ts=Date.now();if(ls.set('palazzo-save',JSON.stringify(s))){if(window.CLOUD)CLOUD.save=null;afterMsg('Salvataggio importato: premi «Continua».')}else afterMsg('Memoria del browser piena: importazione non riuscita.')}else msg('File non valido: non è un salvataggio di Palazzo e Piazza.')};r.readAsText(f.files[0])},true)}
+ document.addEventListener('change',e=>{const f=e.target;if(!f||f.id!=='slimp'||!f.files[0])return;const r=new FileReader();r.onload=()=>{const t=String(r.result);if(info(t)){const s=JSON.parse(t);s.ts=Date.now();if(ls.set('palazzo-save',JSON.stringify(s))){if(window.CLOUD)CLOUD.save=null;afterMsg('Salvataggio importato: premi «Continua».')}else afterMsg('Memoria del browser piena: importazione non riuscita.')}else{importData(t);if(S&&S.screen&&!S.preview&&S.screen!=='setup'){if(window.CLOUD)CLOUD.save=null;render()}else{const x=EXMSG;EXMSG='';afterMsg(x||'File non valido: non è un salvataggio di Palazzo e Piazza.')}}};r.readAsText(f.files[0])},true)}
 /* accessibilità: annuncio schermo lettore, focus sul modale, avviso di salvataggio */
 let LM=null;
 const _r=render;

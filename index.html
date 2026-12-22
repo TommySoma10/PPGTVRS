@@ -1985,7 +1985,7 @@ function campAction(kind,arg){
  const c=S.camp;if(c.act<=0&&kind!=='spot')return;
  if(kind==='rally'){const [r,big]=Array.isArray(arg)?arg:[arg,false];if(big&&c.funds<3)return;if(big)c.funds-=3;const e=rallyEff(r,big);let m=e.m,tag='';const x=ROLL();
   if(x<.15){m*=1.5;tag=' Piazza strapiena: le immagini aprono i TG.';GROUPS.forEach(g=>gm(S.me,g.id,.006))}else if(x>.93){m*=.5;tag=' Contestatori rumorosi rovinano l’evento.'}
-  m*=cst('rally');camp(S.me,r,m);c.visits=c.visits||{};c.visits[r]=(c.visits[r]||0)+1;c.act--;c.wlog.push((big?'Grande evento in piazza a ':'Comizio in ')+rname(r)+': +'+fmt1(m*100)+' punti di campagna.'+tag)}
+  m*=cst('rally');const EST=campEst(r,m);camp(S.me,r,m);c.visits=c.visits||{};c.visits[r]=(c.visits[r]||0)+1;c.act--;c.wlog.push((big?'Grande evento in piazza: ':'Comizio: ')+rname(r)+', circa +'+fmt1(EST)+' punti nella regione.'+tag)}
  if(kind==='spot'){if(c.funds<2)return;c.funds-=2;gm(S.me,arg,.06*trM(S.me,'spot')*cst('spot'));c.wlog.push('Spot TV rivolto a: '+GN[arg].name.toLowerCase()+'.')}
  if(kind==='funds'){const v=2+Math.round(RNG()*3);c.funds+=v;c.act--;c.wlog.push('Cene di raccolta fondi: +'+v+' milioni.')}
  if(kind==='theme'){S.sal[arg]=Math.min(1.7,S.sal[arg]+(c.agenda!=null&&AGENDA[c.agenda][1]===arg?.25:.15));c.act--;c.wlog.push('Porti al centro del dibattito il tema: '+AXES[arg].toLowerCase()+'.')}
@@ -2327,7 +2327,7 @@ function guideCard(k){if(!S||!S.tut||S.tut[k]||!GUIDE[k])return '';const [t,x]=G
 function helpModal(){const sec=[['Come si vince','Non c’è un’unica vittoria: accumuli punti storici governando, vincendo elezioni, mantenendo le promesse e raggiungendo gli obiettivi di carriera (scheda Partito). La carriera finisce se il partito ti sfiducia, se perdi tre elezioni di fila, se resti senza seggi per due elezioni o se uno sfidante interno ti batte al congresso. Lo sfidante cresce quando i sondaggi sono sotto l’ultimo risultato, quando il partito è diviso e quando resti a lungo fuori dal governo: in «Da fare ora» compare l’avviso in tempo.'],
  ['Quanto si può crescere','Più voti hai guadagnato dall’inizio della legislatura, meno rende la mossa successiva. Le perdite invece contano per intero. Il margine rimasto è nella scheda Elettorato e dipende dalla difficoltà. Dopo il voto i sondaggi ripartono dal risultato delle urne.'],
  ['Settimane e capitale politico','Il gioco va a settimane, tredici per trimestre. Il capitale politico serve per leggi, bilancio e iniziative: quello che non usi resta, fino a 7. «Avanza» salta le settimane vuote e si ferma quando c’è una decisione da prendere, una legge in votazione o una scadenza.'],
- ['Campagna','Otto settimane, tre azioni ciascuna. Comizi, spot, temi, attacchi e occasioni spostano i voti regione per regione. A metà campagna c’è il dibattito TV. Nella prima settimana si decidono liste, stile, slogan e programma: il riquadro «Da decidere» elenca quello che manca. Dopo il voto, «Perché è andata così» mostra in quali gruppi hai guadagnato o perso, con la causa.'],
+ ['Campagna','Otto settimane, tre azioni ciascuna. Comizi, spot, temi, attacchi e occasioni spostano i voti regione per regione. A metà campagna c’è il dibattito TV. Ogni mossa sposta pochi decimi di punto a livello nazionale: contano la scelta e la varietà, perché ripetere lo stesso comizio rende sempre meno. Nella prima settimana si decidono liste, stile, slogan e programma: il riquadro «Da decidere» elenca quello che manca. Dopo il voto, «Perché è andata così» mostra in quali gruppi hai guadagnato o perso, con la causa.'],
  ['Parlamento','Le leggi passano in commissione, dove gli alleati chiedono emendamenti. Nel voto alcuni parlamentari della maggioranza possono ribellarsi; in Italia, sulle leggi istituzionali e sui diritti, il voto è segreto. La questione di fiducia ricompatta la maggioranza ma logora gli alleati. In Italia, Spagna e Grecia puoi governare per decreto, ma il Parlamento deve convertirlo. Nella scheda Leggi puoi cercare per parola; «Da valutare adesso» propone tre testi vicini al tuo partito che oggi avrebbero i voti. Le frecce indicano quanto un gruppo sarà contento o scontento.'],
  ['Governo','Bilancio, ministri, parti sociali, crisi in più tappe ed eventi. Gli alleati hanno un indice di fiducia: sotto 18 possono lasciare. Le opposizioni possono sfiduciare singoli ministri.'],
  ['Consenso','Ripetere la stessa mossa rende sempre meno: interviste, tavoli, attacchi e comizi funzionano se li alterni. Ogni nuova legge popolare rende meno della precedente, quelle che colpiscono qualcuno pesano di più. Governare logora col tempo. Se lasci salire il deficit molto oltre il livello che hai trovato, i mercati e gli elettori presentano il conto.'],
@@ -4366,7 +4366,7 @@ function atkAff(t){return clamp(1-dist(S.me,t)/9,.12,.8)}
 function CPB(){return ({easy:2.1,norm:1.7,hard:1.35})[(S&&S.diff)||'norm']}
 function campAction2(kind,arg){const c=S.camp;const P=me();const chf=(.7+P.ch*.06);
  if(kind==='style'){if(c.style&&c.act<1)return;if(c.style)c.act--;c.style=arg;c.wlog.push('Strategia della campagna: '+CSTY[arg][0].toLowerCase()+'.');return}
- if(kind==='door'){if(c.act<1)return;const cr=closeRegs().find(x=>x.r.id===arg);const close=cr&&Math.abs(cr.gap)<.05?1.3:1;const m=.055*CPB()*(.55+S.unity/100)*close*cst('door');camp(S.me,arg,m);GROUPS.forEach(g=>gm(S.me,g.id,.002));c.act--;c.wlog.push('Porta a porta dei volontari in '+rname(arg)+': +'+fmt1(m*100)+' punti'+(close>1?' in una regione in bilico.':'.'));return}
+ if(kind==='door'){if(c.act<1)return;const cr=closeRegs().find(x=>x.r.id===arg);const close=cr&&Math.abs(cr.gap)<.05?1.3:1;const m=.055*CPB()*(.55+S.unity/100)*close*cst('door');const EST=campEst(arg,m);camp(S.me,arg,m);GROUPS.forEach(g=>gm(S.me,g.id,.002));c.act--;c.wlog.push('Porta a porta dei volontari: '+rname(arg)+', circa +'+fmt1(EST)+' punti'+(close>1?' in una regione in bilico.':'.'));return}
  if(kind==='social'){if(c.funds<1)return;c.funds--;const x=ROLL();let m=.045*CPB()*cst('social')*(hasT(S.me,'social')?1.3:1);let tag='';if(x<.18){m*=2;ch(S.me,.05);tag=' Il video diventa virale.'}else if(x>.94){ch(S.me,-.06);m*=.3;tag=' Un post maldestro scatena una polemica.'}gm(S.me,arg,m);if(arg==='gio')gm(S.me,'stu',m*.4);if(c.style==='dig')gm(S.me,'pen',-.01);c.wlog.push('Campagna social rivolta a '+GN[arg].name.toLowerCase()+'.'+tag);return}
  if(kind==='endorse'){if(c.act<1)return;const E=ENDS.find(e=>e.id===arg);c.act--;c.ends=c.ends||{};c.ends[arg]=1;const d=dist3(E.pos,P.pos);const pr=clamp(.85-d*.07+(P.ch-5)*.03,.05,.9);if(RNG()<pr){E.g.forEach(g=>gm(S.me,g,.05*(1+(CPB()-1)*.6)));ch(S.me,.03);c.wlog.push(E.n+' ti sostengono pubblicamente.')}else{c.wlog.push(E.n+' non si schierano con te.')}return}
  if(kind==='tour'){if(c.act<2)return;c.act-=2;const tops=closeRegs().slice(0,3);tops.forEach(t=>camp(S.me,t.r.id,.05*CPB()*chf*cst('rally')));c.visits=c.visits||{};tops.forEach(t=>c.visits[t.r.id]=(c.visits[t.r.id]||0)+1);c.wlog.push('Tour in pullman: '+tops.map(t=>t.r.name).join(', ')+'.');return}
@@ -5294,6 +5294,7 @@ async function exportData(){const sv=S||loadSave();const data={app:'palazzo-e-pi
  try{const u=URL.createObjectURL(new Blob([txt],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);EXMSG='File esportato: '+fn+'.'}catch(e){EXMSG='Non è stato possibile esportare il file da qui.'}
  render()}
 function importData(txt){let d;try{d=JSON.parse(txt)}catch(e){EXMSG='Il file non è leggibile.';return}
+ if(d&&!d.app&&d.cid&&d.me&&d.P&&d.plist)d={app:'palazzo-e-piazza',save:d,custom:{}};
  if(!d||d.app!=='palazzo-e-piazza'){EXMSG='Questo file non è un salvataggio di Palazzo e Piazza.';return}
  let n=0;Object.keys(d.custom||{}).forEach(k=>{if(C[k]){saveCustomFor(k,d.custom[k]);n++}});
  if(d.save&&C[d.save.cid]){S=d.save;S.modal=null;S.queue=S.queue||[];save();EXMSG='Partita importata'+(n?' con le personalizzazioni di '+n+(n>1?' Paesi':' Paese'):'')+'.'}
@@ -5422,7 +5423,7 @@ function renderCampaign(){
   h+=`<div class="row sp" style="margin-bottom:8px"><b>${{rally:'Dove fai il comizio?',spot:'A chi parla lo spot?',theme:'Su cosa sposti il dibattito?',attack:'Chi attacchi?',move:'Come cambi il programma?',door:'Dove mandi i volontari?',social:'A chi parlano i contenuti?',endorse:'Di chi cerchi il sostegno?',duel:'Chi sfidi in TV?'}[pk]}</b><button class="btn sm" data-a="cpick" data-v="">Annulla</button></div><div class="opts">`;
   if(pk==='rally'){const RS=computeShares().reg;const L=CO().regions.filter(r=>!r.fixed&&regionPresent(me(),r)).map(r=>[r,rallyEff(r.id,!!c.big,RS[r.id])]);const val=x=>x[1].m*Math.sqrt(x[0].seats);const mx=Math.max(...L.map(val));
    h+=`<button class="btn sm ${c.big?'on':''}" data-a="cbig" style="grid-column:1/-1" ${c.funds<3&&!c.big?'disabled':''}><b>Grande evento in piazza ${c.big?'· attivo':''}</b><span>Palco, maxischermi e pullman: +50% di efficacia per 3 milioni</span></button>`;
-   h+=L.sort((a,b)=>val(b)-val(a)).map(x=>{const [r,e]=x;const s=RS[r.id][S.me]||0;const st=Math.max(1,Math.round(val(x)/mx*5));return `<button class="btn sm" data-a="camp" data-v="rally:${r.id}"><b>${esc(r.name)}</b><span>${r.seats} seggi · tu al ${pct(s)}</span><span class="mono" title="Valore: efficacia per peso in seggi">${'●'.repeat(st)}${'○'.repeat(5-st)} +${fmt1(e.m*100)} punti</span><span>${[e.close?'testa a testa':'',e.v?'già visitata '+e.v+(e.v>1?' volte':' volta'):'',e.late?'ultimi giorni: conta di più':''].filter(Boolean).join(' · ')}</span></button>`}).join('')}
+   h+=L.sort((a,b)=>val(b)-val(a)).map(x=>{const [r,e]=x;const s=RS[r.id][S.me]||0;const st=Math.max(1,Math.round(val(x)/mx*5));return `<button class="btn sm" data-a="camp" data-v="rally:${r.id}"><b>${esc(r.name)}</b><span>${r.seats} seggi · tu al ${pct(s)}</span><span class="mono" title="Valore: efficacia per peso in seggi">${'●'.repeat(st)}${'○'.repeat(5-st)} circa +${fmt1(campEst(r.id,e.m))} in regione</span><span>${[e.close?'testa a testa':'',e.v?'già visitata '+e.v+(e.v>1?' volte':' volta'):'',e.late?'ultimi giorni: conta di più':''].filter(Boolean).join(' · ')}</span></button>`}).join('')}
   h+=camp2Pick(pk);
   if(pk==='spot')h+=GROUPS.map(g=>`<button class="btn sm" data-a="camp" data-v="spot:${g.id}"><b>${esc(g.name)}</b><span>${Math.round(POP()[g.id]*100)}% dell’elettorato</span></button>`).join('');
   if(pk==='theme')h+=AXES.map((a,i)=>`<button class="btn sm" data-a="camp" data-v="theme:${i}"><b>${a}</b><span>${AXLAB[i][0]} ↔ ${AXLAB[i][1]} · tu a ${me().pos[i]>0?'+':''}${me().pos[i]}</span></button>`).join('');
@@ -6342,7 +6343,7 @@ function cmActions(c,ids){let h='';h+='<div class="card span"><h3>Azioni della s
   h+=`<div class="row sp" style="margin-bottom:8px"><b>${{rally:'Dove fai il comizio?',spot:'A chi parla lo spot?',theme:'Su cosa sposti il dibattito?',attack:'Chi attacchi?',move:'Come cambi il programma?',door:'Dove mandi i volontari?',social:'A chi parlano i contenuti?',endorse:'Di chi cerchi il sostegno?',duel:'Chi sfidi in TV?'}[pk]}</b><button class="btn sm" data-a="cpick" data-v="">Annulla</button></div><div class="opts">`;
   if(pk==='rally'){const RS=computeShares().reg;const L=CO().regions.filter(r=>!r.fixed&&regionPresent(me(),r)).map(r=>[r,rallyEff(r.id,!!c.big,RS[r.id])]);const val=x=>x[1].m*Math.sqrt(x[0].seats);const mx=Math.max(...L.map(val));
    h+=`<button class="btn sm ${c.big?'on':''}" data-a="cbig" style="grid-column:1/-1" ${c.funds<3&&!c.big?'disabled':''}><b>Grande evento in piazza ${c.big?'· attivo':''}</b><span>Palco, maxischermi e pullman: +50% di efficacia per 3 milioni</span></button>`;
-   h+=L.sort((a,b)=>val(b)-val(a)).map(x=>{const [r,e]=x;const s=RS[r.id][S.me]||0;const st=Math.max(1,Math.round(val(x)/mx*5));return `<button class="btn sm" data-a="camp" data-v="rally:${r.id}"><b>${esc(r.name)}</b><span>${r.seats} seggi · tu al ${pct(s)}</span><span class="mono" title="Valore: efficacia per peso in seggi">${'●'.repeat(st)}${'○'.repeat(5-st)} +${fmt1(e.m*100)} punti</span><span>${[e.close?'testa a testa':'',e.v?'già visitata '+e.v+(e.v>1?' volte':' volta'):'',e.late?'ultimi giorni: conta di più':''].filter(Boolean).join(' · ')}</span></button>`}).join('')}
+   h+=L.sort((a,b)=>val(b)-val(a)).map(x=>{const [r,e]=x;const s=RS[r.id][S.me]||0;const st=Math.max(1,Math.round(val(x)/mx*5));return `<button class="btn sm" data-a="camp" data-v="rally:${r.id}"><b>${esc(r.name)}</b><span>${r.seats} seggi · tu al ${pct(s)}</span><span class="mono" title="Valore: efficacia per peso in seggi">${'●'.repeat(st)}${'○'.repeat(5-st)} circa +${fmt1(campEst(r.id,e.m))} in regione</span><span>${[e.close?'testa a testa':'',e.v?'già visitata '+e.v+(e.v>1?' volte':' volta'):'',e.late?'ultimi giorni: conta di più':''].filter(Boolean).join(' · ')}</span></button>`}).join('')}
   h+=camp2Pick(pk);
   if(pk==='spot')h+=GROUPS.map(g=>`<button class="btn sm" data-a="camp" data-v="spot:${g.id}"><b>${esc(g.name)}</b><span>${Math.round(POP()[g.id]*100)}% dell’elettorato</span></button>`).join('');
   if(pk==='theme')h+=AXES.map((a,i)=>`<button class="btn sm" data-a="camp" data-v="theme:${i}"><b>${a}</b><span>${AXLAB[i][0]} ↔ ${AXLAB[i][1]} · tu a ${me().pos[i]>0?'+':''}${me().pos[i]}</span></button>`).join('');
@@ -11178,7 +11179,7 @@ if(typeof document!=='undefined'){
   if(a==='sldel'){ls.del(SK(n));afterMsg('Slot '+n+' svuotato.');return}
   if(a==='slexp'){const raw=ls.get('palazzo-save');if(raw){download('palazzo-e-piazza-salvataggio.json',raw);msg('File esportato.')}return}
  },true);
- document.addEventListener('change',e=>{const f=e.target;if(!f||f.id!=='slimp'||!f.files[0])return;const r=new FileReader();r.onload=()=>{const t=String(r.result);if(info(t)){const s=JSON.parse(t);s.ts=Date.now();if(ls.set('palazzo-save',JSON.stringify(s))){if(window.CLOUD)CLOUD.save=null;afterMsg('Salvataggio importato: premi «Continua».')}else afterMsg('Memoria del browser piena: importazione non riuscita.')}else msg('File non valido: non è un salvataggio di Palazzo e Piazza.')};r.readAsText(f.files[0])},true)}
+ document.addEventListener('change',e=>{const f=e.target;if(!f||f.id!=='slimp'||!f.files[0])return;const r=new FileReader();r.onload=()=>{const t=String(r.result);if(info(t)){const s=JSON.parse(t);s.ts=Date.now();if(ls.set('palazzo-save',JSON.stringify(s))){if(window.CLOUD)CLOUD.save=null;afterMsg('Salvataggio importato: premi «Continua».')}else afterMsg('Memoria del browser piena: importazione non riuscita.')}else{importData(t);if(S&&S.screen&&!S.preview&&S.screen!=='setup'){if(window.CLOUD)CLOUD.save=null;render()}else{const x=EXMSG;EXMSG='';afterMsg(x||'File non valido: non è un salvataggio di Palazzo e Piazza.')}}};r.readAsText(f.files[0])},true)}
 /* accessibilità: annuncio schermo lettore, focus sul modale, avviso di salvataggio */
 let LM=null;
 const _r=render;
@@ -11193,7 +11194,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='131';
+window.GAME_VERSION='132';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -11824,15 +11825,20 @@ render=function(){const r=_rr.apply(this,arguments);try{
 
 /* ===== v93: il consenso dipende davvero da ciò che fai (campagna, opposizione, governo) ===== */
 (function(){
-window.CONS={camp:3.0,dm:{easy:.55,norm:.48,hard:.42},opp:4,tv:1.5,dec:.82,role:.02,law:.03};
+window.CONS={camp:3.0,dm:{easy:.193,norm:.168,hard:.147},theme:.5,opp:4,tv:1.5,dec:.82,role:.02,law:.03};
 let MUL=1;
 const mine=p=>typeof S!=='undefined'&&S&&p===S.me;
 const _camp=camp,_gm=gm;
 camp=function(p,r,v){return _camp(p,r,mine(p)?v*MUL:v)};
 gm=function(p,g,v){return _gm(p,g,mine(p)?v*MUL:v)};
 const withMul=(m,f,t,a)=>{const o=MUL;MUL=m;try{return f.apply(t,a)}finally{MUL=o}};
-const DM=()=>CONS.dm[(S&&S.diff)||'norm']||1;
-const _ca=campAction;campAction=function(){return withMul(CONS.camp*DM(),_ca,this,arguments)};
+/* un partito piccolo è una novità: ogni mossa di campagna convince in proporzione di più */
+const small=()=>{try{const c=S.camp;if(!c)return 1;const b=c.start!=null?c.start:(c.start=computeShares().nat[S.me]||0);return 1+1.3*Math.max(0,1-b/.18)}catch(e){return 1}};
+const DM=()=>(CONS.dm[(S&&S.diff)||'norm']||1)*small();
+/* v132: ogni mossa sposta poco, così contano tutte le settimane e non solo le prime */
+const _ca=campAction;campAction=function(k){const s0=k==='theme'?[...S.sal]:null;const r=withMul(CONS.camp*DM(),_ca,this,arguments);if(s0)S.sal=S.sal.map((x,i)=>x>s0[i]?s0[i]+(x-s0[i])*CONS.theme:x);return r};
+/* punti che una spinta m porta nella regione, stimati come il modello di voto */
+window.campEst=function(r,m){const s=((computeShares().reg[r]||{})[S.me])||0;let f=1;try{const i=brakeInfo();if(i)f=i.f}catch(e){}return s*(1-s)*m*CONS.camp*DM()*f*100};
 if(typeof takeOpp==='function'){const _to=takeOpp;takeOpp=function(){return withMul(CONS.camp,_to,this,arguments)}}
 const _oa=oppAction;oppAction=function(){return withMul(CONS.opp,_oa,this,arguments)};
 /* il decadimento del consenso costruito dal giocatore è più lento: il lavoro di mesi non svanisce in un trimestre */
