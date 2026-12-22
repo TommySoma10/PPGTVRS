@@ -11190,7 +11190,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='126';
+window.GAME_VERSION='127';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -13103,7 +13103,7 @@ body{background-image:radial-gradient(900px 420px at 0% -60px,color-mix(in srgb,
 .subtabs .stab{border-radius:999px}
 @media (max-width:560px){.dock{padding-top:8px}.dock .in{flex-wrap:wrap;gap:6px}.dock .in>.note{flex:1 1 100%;text-align:center;font-size:11.5px;line-height:1.3}.dock .in>.btn{min-width:0;min-height:42px}.dock .in>.btn.pri{flex:1}}
 .card:has(>table){overflow-x:auto}@media (max-width:480px){.card table td,.card table th{padding-left:4px;padding-right:4px;font-size:12.5px}}
-@media (max-width:480px){.wrap>.top .btn{padding:5px 8px!important;font-size:11.5px!important;min-height:34px}.wrap>.top .row{flex-wrap:nowrap!important;gap:4px!important;width:100%;justify-content:space-between}}
+@media (max-width:480px){.wrap>.top .btn{padding:5px 8px!important;font-size:11.5px!important;min-height:34px}.wrap>.top .row{flex-wrap:wrap!important;gap:4px!important;width:100%}.wrap>.top .row>.btn{flex:1 0 auto;white-space:nowrap;width:auto!important}}
 @media (min-width:700px){.gtabs .tab{flex-direction:row;gap:7px}}
 @media (min-width:1100px){.gtabs{background:var(--surface)}}
 `;

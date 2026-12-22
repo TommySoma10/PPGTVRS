@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 126** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 127** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -290,3 +290,6 @@ Limiti: gli effetti di forme di Stato e regimi sono stime di gioco, non calibrat
 ## v126
 - Scheda Costituzione: le riforme sono un elenco per nome, raggruppato, che si apre al tocco.
 - Intestazione su una riga sui telefoni; corretti il conteggio dei Paesi giocati e il testo sui gruppi sociali.
+
+## v127
+- Intestazione sui telefoni: pulsanti leggibili anche con il menu «Altro» aperto.
