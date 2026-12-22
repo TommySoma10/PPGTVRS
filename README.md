@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 123** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 124** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -274,3 +274,12 @@ Dopo un colpo di Stato o con i poteri assoluti compare in Oggi il riquadro «Il 
 - Barra inferiore più compatta sui telefoni.
 
 Limiti: dati economici, fiscali, seggi e leggi in vigore sono scritti a memoria e non verificati su fonti; il Consiglio degli Stati, la presidenza a rotazione, la doppia maggioranza dei Cantoni e le città non sono simulati; se il tuo partito è in Consiglio federale, nel gioco guidi tu il governo.
+
+## v124 — Forma dello Stato e correzioni da prova estesa
+- Riforme per ogni forma: monarchia o repubblica (anche restaurazione), parlamentare, premierato, semipresidenziale, presidenziale, direttoriale, democrazia diretta, Stato unitario, regionale, federale o confederazione.
+- Regimi: giunta militare, partito unico socialista o nazionalista, monarchia assoluta, teocrazia, tecnocrazia.
+- Campagna per il referendum di uscita da un organismo internazionale.
+- Corretto un blocco del gioco in modalità settimanale quando partiva un referendum abrogativo.
+- Corretti: grafici vuoti nella scheda Moneta, «undefined» nello scioglimento del Sejm, «NaN» negli Stati contesi, errore nella festa di partito negli scenari storici, copia negli appunti, tabelle e fasi delle leggi troppo larghe sui telefoni, monarchie non riconosciute (Belgio, Svezia, Danimarca, Giappone, Canada).
+
+Limiti: gli effetti di forme di Stato e regimi sono stime di gioco, non calibrate su dati reali.

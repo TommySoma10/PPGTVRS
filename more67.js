@@ -14,7 +14,7 @@ function ecCalc(res,noise){const reg=computeShares();const nat=reg.nat;const rg=
  Object.keys(STS).forEach(k=>{const s=STS[k];const r=rg[s.r]||rg.NE;let b={};let t=0;cands.forEach(p=>{b[p]=Math.max(.003,(r[p]||0)*m[p]);t+=b[p]});cands.forEach(p=>b[p]/=t);
   let d=((s.m-RM[s.r].m)*pol+bias+(off[k]||0))/100;if(noise)d+=gauss()*.011;
   if(b.ADA!=null&&b.PCN!=null){const x=Math.max(-b.PCN+.01,Math.min(b.ADA-.01,d/2));const sp=cands.length>2?1:1;b.ADA+=x;b.PCN-=x}
-  let w=cands[0];cands.forEach(p=>{if(b[p]>b[w])w=p});ev[w]+=s.ev;st[k]=w;const srt=cands.slice().sort((a,z)=>b[z]-b[a]);mg[k]=(b[srt[0]]-b[srt[1]])*100});
+  let w=cands[0];cands.forEach(p=>{if(b[p]>b[w])w=p});ev[w]+=s.ev;st[k]=w;const srt=cands.slice().sort((a,z)=>b[z]-b[a]);mg[k]=(b[srt[0]]-(srt[1]?b[srt[1]]:0))*100});
  return {ev,st,mg}}
 const _dv=directVote;
 directVote=function(two){if(CID()!=='US')return _dv.apply(this,arguments);const sv={};S.plist.forEach(p=>{sv[p]=S.P[p].ch;S.P[p].ch=5+(S.P[p].ch-5)*.3});let res;try{res=_dv.apply(this,arguments)}finally{S.plist.forEach(p=>{S.P[p].ch=sv[p]})}

@@ -1424,7 +1424,8 @@ const SEN=()=>!!(CO().bicam&&(!S.const||S.const.sen!=='none'));
 function POP(){const p={...CO().pop};let ch=false;if(S&&S.const&&S.const.age16){p.gio*=1.14;ch=true}const D=S&&S.demo;if(D&&(D.age||D.urb||D.mig)){if(p.pen)p.pen*=1+D.age*2;if(p.rur)p.rur*=Math.max(.3,1-D.urb*3);if(p.agr)p.agr*=Math.max(.3,1-D.urb*3);if(p.cet)p.cet*=1+D.urb*1.2;if(p.stu)p.stu*=1+D.urb;if(p.lav)p.lav*=1+D.mig;if(p.gio)p.gio*=Math.max(.5,1+D.mig*.5-D.age);ch=true}if(ch){const t=Object.values(p).reduce((a,b)=>a+b,0);Object.keys(p).forEach(k=>p[k]/=t)}return p}
 function initConst(){S.const=JSON.parse(JSON.stringify(CONST_DEF[CID()]||CONST_DEF.IT));S.const.pend={};S.const.sizeC=CS();S.const.sizeS=CO().bicam?CS2()-(CO().sva||0):0}
 const senName=()=>({IT:'Senato',ES:'Senado',UK:'Camera dei Lord'})[CID()]||'Senato';
-const isMonarchy=()=>['ES','UK','NL'].includes(CID());
+const MONARCHIE=['ES','UK','NL','BE','SE','DK','JP','CA'];
+const isMonarchy=()=>S&&S.const&&S.const.mon!=null?S.const.mon:MONARCHIE.includes(CID());
 function cReforms(){const k=CID(),c=S.const,L=[];const add=x=>L.push('C:'+x);const pend=c.pend||{};
  if(c.head==='parl'&&c.premier==='parl'&&!pend.head&&!pend.premier){add('premier=direct');add('head=semi');add('head=pres')}
  else if(!(pend.head==='parl'))add('back=parl');
@@ -1962,7 +1963,7 @@ const OPPS=[
  {id:'impr',t:'Assemblea degli industriali',d:()=>'Sei invitato a parlare all’assemblea annuale delle imprese.',a:1,go:()=>{gm(S.me,'imp',.06);gm(S.me,'pre',.02);S.camp.funds+=1;if(me().pos[0]<=-5)gm(S.me,'lav',-.01);return 'platea attenta e un milione di contributi.'}},
  {id:'anz',t:'Pranzo in un centro anziani',d:()=>'Un circolo di pensionati ti invita a pranzo.',a:1,go:()=>{gm(S.me,'pen',.07);return 'ti ascoltano per ore.'}},
  {id:'uni',t:'Incontro all’università',d:()=>'Un collettivo studentesco ti invita a un dibattito in aula magna.',a:1,go:()=>{gm(S.me,'stu',.07);gm(S.me,'gio',.02);if(me().pos[1]>=5&&ROLL()<.4){ch(S.me,-.06);return 'contestazione rumorosa all’ingresso.'}return 'aula piena e domande vere.'}},
- {id:'festa',t:'Festa del partito',d:c=>'Una grande festa popolare del partito in '+rname(c.r)+'.',ctx:()=>{const rs=computeShares().reg;const ok=CO().regions.filter(r=>!r.fixed&&regionPresent(me(),r));const r=ok.sort((a,b)=>(rs[b.id][S.me]||0)-(rs[a.id][S.me]||0))[0];return {r:(r||ok[0]).id}},a:1,go:c=>{camp(S.me,c.r,.07);S.unity=Math.min(100,S.unity+3);S.camp.funds+=1;return 'militanti carichi e un milione dalle cucine.'}},
+ {id:'festa',t:'Festa del partito',d:c=>'Una grande festa popolare del partito in '+rname(c.r)+'.',ctx:()=>{const rs=computeShares().reg;const ok=CO().regions.filter(r=>!r.fixed&&regionPresent(me(),r));const r=ok.sort((a,b)=>(rs[b.id][S.me]||0)-(rs[a.id][S.me]||0))[0];return {r:(r||ok[0]||CO().regions[0]).id}},a:1,go:c=>{camp(S.me,c.r,.07);S.unity=Math.min(100,S.unity+3);S.camp.funds+=1;return 'militanti carichi e un milione dalle cucine.'}},
  {id:'infl',t:'Diretta con un influencer',d:()=>'Una diretta sui social con un influencer molto seguito.',f:1,go:()=>{gm(S.me,'gio',.05);if(ROLL()<.5){ch(S.me,.06);return 'diretta vista da due milioni di persone.'}return 'qualche visualizzazione, niente di più.'}},
  {id:'quot',t:'Intervista a un grande quotidiano',d:()=>'Due pagine di intervista sul quotidiano più letto.',a:1,go:()=>{gm(S.me,'cet',.04);gm(S.me,'dip',.03);gm(S.me,'pen',.02);return 'il tuo programma spiegato con calma.'}},
  {id:'sind',t:'Sindaci di due regioni',d:c=>'I sindaci di '+rname(c.a)+' e '+rname(c.b)+' ti chiedono un incontro.',ctx:()=>{const a=pickRegion();let b=pickRegion();for(let i=0;i<5&&b===a;i++)b=pickRegion();return {a,b}},a:1,go:c=>{camp(S.me,c.a,.045);camp(S.me,c.b,.045);return 'un impegno concreto per i loro territori.'}},
@@ -4561,7 +4562,7 @@ function openModal(m){if(S.modal)S.queue.push(m);else S.modal=m}
 function revertLaw(l,f){f=f||1;if(S.lawFx&&S.lawFx[l.id])l={...l,...S.lawFx[l.id]};else if(S.lawLv&&S.lawLv[l.id]!=null)l=lawInst(l,S.lawLv[l.id]);if(l.g)Object.entries(expandG(l.g)).forEach(([g,v])=>S.sat[g]=clamp(S.sat[g]-v*f*.6,0,100));const x=l.x||{};
  if(x.gpot)M().gpot-=x.gpot*f;if(x.ustar)M().ustar-=x.ustar*f;if(x.prem)M().prem-=x.prem*f;if(l.cost)M().cost-=l.cost*f;if(l.rev)M().rev-=l.rev*f;
  if(l.reg)Object.keys(l.reg).forEach(r=>regGov(r,-l.reg[r]*f));if(f>=1)S.passed=S.passed.filter(i=>i!==l.id)}
-function nextSpring(t){let x=t+2;while(x%4!==1)x++;return x}
+function nextSpring(t){let x=Math.floor(t)+2;while(x%4!==1)x++;return x}
 function afterPass(l){
  ccCheck(l);
  if(!CO().bicam||l.elec)return;
@@ -5495,7 +5496,7 @@ function quirinaleCard(){
  it.push(['Elezione del Capo dello Stato',seasonLabel(S.pres.until)]);
  return `<div class="card"><h3>Quirinale e calendario</h3><div class="row sp"><b>Presidente della Repubblica</b><span class="note">${esc(S.pres.name)} · mandato fino a ${seasonLabel(S.pres.until).toLowerCase()}</span></div>${semestre()?'<p class="note wa" style="margin-top:4px">Semestre bianco: le Camere non possono essere sciolte.</p>':''}<div class="sep" style="margin:10px 0"></div><div class="stack" style="gap:8px">${it.map(([a,b])=>`<div><div class="lbl">${esc(a)}</div><div>${esc(b)}</div></div>`).join('')||'<p class="note">Nessuna scadenza in corso.</p>'}</div></div>`;
 }
-function kpi(l,v,k){return `<div class="kpi"><div class="lbl">${l}</div><div class="n">${v}</div>${sparkline(S.ehist.map(x=>x[k]))}</div>`}
+function kpi(l,v,k){return `<div class="kpi"><div class="lbl">${l}</div><div class="n">${v}</div>${k?sparkline(S.ehist.map(x=>x[k])):''}</div>`}
 function ecoTab(){
  const e=E();const c=CO();
  let h='<div class="grid g2"><div class="card span"><h3>Indicatori</h3><div class="kpis">'+

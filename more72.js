@@ -101,7 +101,7 @@ async function shSend(){
  }catch(e){if(e&&e.name==='AbortError')return}
  saySh('La condivisione diretta non è disponibile qui: usa “Copia il testo” o “Scarica l’immagine”.');
 }
-function shCopy(){let ok=false;const t=shareText();try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);ok=true}}catch(e){}
+function shCopy(){let ok=false;const t=shareText();try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).catch(()=>{});ok=true}}catch(e){}
  if(!ok){try{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}}
  saySh(ok?'Testo copiato.':'Copia non riuscita: selezionalo a mano.')}
 function dl(name,url){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}

@@ -123,7 +123,7 @@ function snapBlock(){
  if(id==='PL'){const g=govSeats(),opp=S.plist.filter(p=>!S.P[p].np&&!S.P[p].fixed&&!govParties().includes(p)&&p!==S.gov.pm);const big=opp.sort((a,b)=>(S.seats[b]||0)-(S.seats[a]||0))[0];
   const up=big&&S.lastRes&&(computeShares().nat[big]||0)>=((S.lastRes.nat&&S.lastRes.nat[big])||0);
   if(g+((big&&S.seats[big])||0)<Math.ceil(totalSeats()*2/3))return {t:'Servono i due terzi del Sejm',tx:'In Polonia il Primo ministro non può sciogliere il Parlamento: il Sejm può farlo da solo solo con i due terzi dei deputati. Con i soli voti della maggioranza e del primo partito d’opposizione non ci sono i numeri.'};
-  if(!up)return {t:'L’opposizione non ci sta',tx:'I numeri per i due terzi ci sarebbero, ma '+pn(big)+' perde terreno nei sondaggi e non ha interesse a votare lo scioglimento del Sejm.'}}
+  if(big&&!up)return {t:'L’opposizione non ci sta',tx:'I numeri per i due terzi ci sarebbero, ma '+pn(big)+' perde terreno nei sondaggi e non ha interesse a votare lo scioglimento del Sejm.'}}
  if(id==='DE'&&S.gov.psat&&govSeats()>=majority()&&govPartners().every(p=>S.gov.psat[p]>=45))return {t:'Il Presidente federale rifiuta',tx:'In Germania il Cancelliere non può sciogliere il Bundestag: deve porre la questione di fiducia, perderla apposta e ottenere lo scioglimento dal Presidente federale. Con una maggioranza che regge, il Presidente non lo concede.'};
  if(id==='ES'&&qs<4)return {t:'Troppo presto per sciogliere',tx:'In Spagna le Cortes non possono essere sciolte prima che sia trascorso un anno dall’ultimo scioglimento.'};
  if(id==='PT'&&qs<2)return {t:'Il Presidente non può sciogliere',tx:'In Portogallo il Parlamento non può essere sciolto nei sei mesi successivi alle elezioni.'};

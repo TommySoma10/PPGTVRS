@@ -54,6 +54,7 @@ body{background-image:radial-gradient(900px 420px at 0% -60px,color-mix(in srgb,
 .gic{font-style:normal;font-size:19px;line-height:1.1}
 .subtabs .stab{border-radius:999px}
 @media (max-width:560px){.dock{padding-top:8px}.dock .in{flex-wrap:wrap;gap:6px}.dock .in>.note{flex:1 1 100%;text-align:center;font-size:11.5px;line-height:1.3}.dock .in>.btn{min-width:0;min-height:42px}.dock .in>.btn.pri{flex:1}}
+.card:has(>table){overflow-x:auto}@media (max-width:480px){.card table td,.card table th{padding-left:4px;padding-right:4px;font-size:12.5px}}
 @media (min-width:700px){.gtabs .tab{flex-direction:row;gap:7px}}
 @media (min-width:1100px){.gtabs{background:var(--surface)}}
 `;

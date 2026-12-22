@@ -41,7 +41,7 @@ function startProc(kind,k){
  S.ui.intlMsg=(kind==='exit'?'Procedura di uscita avviata':'Richiesta di adesione presentata')+': conclusione tra circa '+q*13+' settimane.'}
 function resolveProc(){const p=S.intlPend;if(!p)return;
  if(p.kind==='exit'){
-  if(ORG[p.k].ref){const y=Math.max(.05,Math.min(.95,yesShare(p.k)+gauss()*.03));
+  if(ORG[p.k].ref){const y=Math.max(.05,Math.min(.95,yesShare(p.k)+(p.push||0)+gauss()*.03));
    if(y>.5){openModal({kind:'msg',kick:'Referendum',t:'Vince l’uscita ('+Math.round(y*100)+'%)',tx:'Gli elettori scelgono di lasciare: '+ORG[p.k].n+'.'});exitFx(p.k)}
    else{openModal({kind:'msg',kick:'Referendum',t:'Vince il restare ('+Math.round((1-y)*100)+'%)',tx:'Gli elettori respingono l’uscita da '+ORG[p.k].n+'. La procedura si chiude.'});ch(S.me,-.35);logm('Il referendum respinge l’uscita da '+ORG[p.k].n+'.')}}
   else{exitFx(p.k);openModal({kind:'msg',kick:'Politica estera',t:'Uscita completata',tx:'Il Paese non fa più parte di: '+ORG[p.k].n+'.'})}}

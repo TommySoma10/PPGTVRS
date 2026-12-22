@@ -74,7 +74,7 @@ function dailyHtml(m){
 function dailyShareText(m){
  const r=m.r;return 'Palazzo e Piazza · Sfida del giorno '+m.key+'\n'+cntName(m.cid)+' · '+partyName(m.cid,m.pid)+'\nPunteggio '+r.score+' · '+(r.vote*100).toFixed(1).replace('.',',')+'% dei voti · '+r.seats+'/'+r.tot+' seggi';
 }
-function copyText(t){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);return true}}catch(e){}
+function copyText(t){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).catch(()=>{});return true}}catch(e){}
  try{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();return true}catch(e){return false}}
 
 /* ---------- opposizione: far cadere il governo senza farsi dare la colpa ---------- */

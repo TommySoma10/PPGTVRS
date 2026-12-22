@@ -64,10 +64,10 @@ act=function(a,v){
 const _r=render;
 render=function(){const r=_r.apply(this,arguments);try{if(typeof terrApply==='function')terrApply(document.getElementById('app'))}catch(e){}return r};
 if(typeof document!=='undefined'&&!document.getElementById('dr87')){const st=document.createElement('style');st.id='dr87';st.textContent=`
-.drsteps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.drsteps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:12px}
 .drst{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;text-align:center}
 .drst i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-weight:700;font-size:13px}
-.drst b{font-size:13px}.drst small{font-size:11px;color:var(--mut,#666);display:none}
+.drst b{font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis}.drst small{font-size:11px;color:var(--mut,#666);display:none}
 .drst.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}.drst.on i,.drst.dn i{background:var(--accent);color:#fff}
 @media(min-width:700px){.drst small{display:block}}`;document.head.appendChild(st)}
 })();
