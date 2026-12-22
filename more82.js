@@ -18,11 +18,12 @@ CA:R(0,0,30,20,'#fff')+R(0,0,7.5,20,'#d80621')+R(22.5,0,7.5,20,'#d80621')+'<poly
 GR:'<rect width="30" height="20" fill="#0d5eaf"/>'+[2.2,6.6,11,15.5].map(y=>R(0,y+.0,30,2.2,'#fff')).join('')+R(0,0,11,11,'#0d5eaf')+R(4.4,0,2.2,11,'#fff')+R(0,4.4,11,2.2,'#fff'),
 UK:R(0,0,30,20,'#012169')+'<path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.6"/>'+R(12,0,6,20,'#fff')+R(0,7,30,6,'#fff')+R(13,0,4,20,'#c8102e')+R(0,8,30,4,'#c8102e')
 };
+FL.CH=R(0,0,30,20,'#d52b1e')+R(12.5,4,5,12,'#fff')+R(9,7.5,12,5,'#fff');
 FL.US=R(0,0,30,20,'#fff')+[0,2,4,6,8,10,12].map(i=>R(0,i*20/13,30,20/13,'#b22234')).join('')+R(0,0,13,10.8,'#3c3b6e')+[1,2,3].flatMap(r=>[1,2,3,4].map(c=>`<circle cx="${c*2.9}" cy="${r*2.5}" r=".55" fill="#fff"/>`)).join('');
 const flag=(k,h)=>FL[k]?`<svg class="pflag" viewBox="0 0 30 20" height="${h||14}" width="${(h||14)*1.5}" role="img" aria-label="Bandiera" style="vertical-align:-2px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.25)">${FL[k]}</svg>`:'';
 window.flagSVG=flag;
 // due colori sobri per paese: [principale, secondario]
-const PAL={IT:['#2f6b4f','#8c3b3b'],DE:['#8a2f2f','#8f7424'],ES:['#8f2f2f','#a8862a'],UK:['#1f3a68','#8f2f35'],GR:['#2a5d8f','#6b7f8f'],PT:['#2f6a4a','#8f3434'],FR:['#2a4a7f','#8f3b3b'],NL:['#9c3b2e','#2d4a7a'],PL:['#9a2f45','#5f6b78'],AT:['#9a3030','#5f6b78'],SE:['#1f5f86','#a98a28'],BE:['#8a6d1a','#8f3030'],IE:['#2f7a54','#b86b2e'],CA:['#a32a2a','#5f6b78'],JP:['#a8323a','#4a5560'],US:['#2b3f6e','#9a3030'],DK:['#a02a3a','#5f6b78'],FI:['#2a5a8f','#6b7a8a']};
+const PAL={CH:['#a32a2a','#5f6b78'],IT:['#2f6b4f','#8c3b3b'],DE:['#8a2f2f','#8f7424'],ES:['#8f2f2f','#a8862a'],UK:['#1f3a68','#8f2f35'],GR:['#2a5d8f','#6b7f8f'],PT:['#2f6a4a','#8f3434'],FR:['#2a4a7f','#8f3b3b'],NL:['#9c3b2e','#2d4a7a'],PL:['#9a2f45','#5f6b78'],AT:['#9a3030','#5f6b78'],SE:['#1f5f86','#a98a28'],BE:['#8a6d1a','#8f3030'],IE:['#2f7a54','#b86b2e'],CA:['#a32a2a','#5f6b78'],JP:['#a8323a','#4a5560'],US:['#2b3f6e','#9a3030'],DK:['#a02a3a','#5f6b78'],FI:['#2a5a8f','#6b7a8a']};
 const DEF=['#2f5d7c','#6b7a8a'];
 const css=`
 html{--pc:${DEF[0]};--sc:${DEF[1]}}

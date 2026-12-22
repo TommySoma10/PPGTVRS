@@ -1,7 +1,7 @@
 /* ===== v119: aspetto più vivace — colori del Paese, testata colorata, schede arrotondate ===== */
 (function(){
 if(typeof document==='undefined')return;
-const PAL={IT:['#08795a','#d9482b'],DE:['#b3262a','#c98a00'],FR:['#2148b0','#d6334a'],ES:['#c0262c','#d98e04'],UK:['#1f3f94','#c8253a'],US:['#24439a','#c22f3e'],
+const PAL={CH:['#c5161d','#8a1c3a'],IT:['#08795a','#d9482b'],DE:['#b3262a','#c98a00'],FR:['#2148b0','#d6334a'],ES:['#c0262c','#d98e04'],UK:['#1f3f94','#c8253a'],US:['#24439a','#c22f3e'],
 GR:['#0b62b5','#0c8fa8'],PT:['#0a7442','#cf2f2f'],NL:['#c2471a','#1f4ea8'],PL:['#c01f4a','#7a3fb0'],AT:['#c22a35','#7a3fb0'],SE:['#0367a6','#c99400'],
 BE:['#9a6a00','#c62f34'],IE:['#10804e','#e0731c'],CA:['#c31f26','#1d5f9c'],JP:['#bc1f47','#3b4a8c'],DK:['#c1193a','#1d5f9c'],FI:['#0b4ea2','#0c8fa8']};
 let css=Object.entries(PAL).map(([k,[a,b]])=>`html[data-ctry="${k}"]{--pc:${a}!important;--sc:${b}!important}`).join('\n');
@@ -53,6 +53,7 @@ body{background-image:radial-gradient(900px 420px at 0% -60px,color-mix(in srgb,
 .gtabs .tab.on{background:var(--g);color:#fff}
 .gic{font-style:normal;font-size:19px;line-height:1.1}
 .subtabs .stab{border-radius:999px}
+@media (max-width:560px){.dock{padding-top:8px}.dock .in{flex-wrap:wrap;gap:6px}.dock .in>.note{flex:1 1 100%;text-align:center;font-size:11.5px;line-height:1.3}.dock .in>.btn{min-width:0;min-height:42px}.dock .in>.btn.pri{flex:1}}
 @media (min-width:700px){.gtabs .tab{flex-direction:row;gap:7px}}
 @media (min-width:1100px){.gtabs{background:var(--surface)}}
 `;

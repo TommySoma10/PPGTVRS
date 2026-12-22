@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 122** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 123** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -266,3 +266,11 @@ In Oggi c'è il riquadro «Le tue promesse»: stato di ognuna, pulsante per anda
 
 ## v122 — Il regime
 Dopo un colpo di Stato o con i poteri assoluti compare in Oggi il riquadro «Il regime»: controllo, resistenza, fedeltà dei vertici, paura e rancore. Le azioni (partito unico, polizia politica, censura, scuole di partito, arresti, propaganda, sussidi, nemico esterno, privilegi, amnistia, allentamento, ritorno al voto) decidono se il regime crolla per rivolta, cade per congiura, si consolida in Stato totalitario o torna alla democrazia. Provato con giocatori automatici su 20 partite per strategia: senza fare nulla o solo reprimendo il regime cade, con una gestione attenta si consolida.
+
+## v123 — Svizzera
+- Nuovo Paese: Consiglio nazionale (200 seggi), 7 aree cantonali, partiti e leader di fantasia, franco svizzero, fuori da UE, euro e NATO.
+- Consiglio federale con i quattro partiti maggiori (ripartizione 2-2-2-1), senza sfiducia né voto anticipato.
+- Referendum contro le leggi contestate e iniziative popolari, con campagna per il sì o per il no.
+- Barra inferiore più compatta sui telefoni.
+
+Limiti: dati economici, fiscali, seggi e leggi in vigore sono scritti a memoria e non verificati su fonti; il Consiglio degli Stati, la presidenza a rotazione, la doppia maggioranza dei Cantoni e le città non sono simulati; se il tuo partito è in Consiglio federale, nel gioco guidi tu il governo.

@@ -1,6 +1,6 @@
 /* ===== v101: organismi internazionali (UE, euro, NATO, WTO), uscite, adesioni e direttive europee ===== */
 (function(){
-const NATO_NO=['AT','IE','JP','SE','FI'];
+const NATO_NO=['CH','AT','IE','JP','SE','FI'];
 const ORG={
  eu:{n:'Unione europea',short:'UE',ex:'Mercato unico, fondi europei e peso nelle decisioni comuni; in cambio regole di bilancio e direttive da recepire.',quarters:4,ref:true},
  euro:{n:'Euro',short:'Euro',ex:'Moneta comune e scudo della BCE; in cambio niente politica monetaria propria.',quarters:4,ref:true},

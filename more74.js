@@ -48,12 +48,12 @@ window.trWinner=function(xs,elig){
  sc.forEach(s=>s.v*=Math.exp(gauss()*.05));sc.sort((a,b)=>b.v-a.v);return sc[0].i};
 
 /* ---------- 3. capo dello Stato ---------- */
-const HOS={IT:'Il Presidente della Repubblica',DE:'Il Presidente federale',ES:'Il Re',UK:'Il Re',GR:'Il Presidente della Repubblica',PT:'Il Presidente della Repubblica',FR:'Il Presidente della Repubblica',NL:'Il Re',PL:'Il Presidente della Repubblica',AT:'Il Presidente federale',SE:'Il Presidente del Parlamento',BE:'Il Re',IE:'Il Presidente della Repubblica',DK:'Il Re',FI:'Il Presidente della Repubblica',CA:'Il Governatore generale',JP:'L’Imperatore',US:'Il Presidente'};
+const HOS={CH:'Il Consiglio federale',IT:'Il Presidente della Repubblica',DE:'Il Presidente federale',ES:'Il Re',UK:'Il Re',GR:'Il Presidente della Repubblica',PT:'Il Presidente della Repubblica',FR:'Il Presidente della Repubblica',NL:'Il Re',PL:'Il Presidente della Repubblica',AT:'Il Presidente federale',SE:'Il Presidente del Parlamento',BE:'Il Re',IE:'Il Presidente della Repubblica',DK:'Il Re',FI:'Il Presidente della Repubblica',CA:'Il Governatore generale',JP:'L’Imperatore',US:'Il Presidente'};
 window.hosU=()=>HOS[CID()]||'Il capo dello Stato';
 
 /* ---------- 4. cultura di governo per Paese ---------- */
 // mp: quanto pesa la mancanza di maggioranza; sup: propensione agli appoggi esterni; noise: varietà delle trattative
-const GOVC={DK:{mp:.25,sup:.85,noise:7,cb:7},FI:{mp:3.4,sup:.02,noise:4},SE:{mp:.22,sup:.85,noise:8,cb:9},PT:{mp:.3,sup:.8,noise:6},ES:{mp:.35,sup:.75,noise:6,cb:7},CA:{mp:.4,sup:.8,noise:6},IE:{mp:.75,sup:.55,noise:6},FR:{mp:.6,sup:.55,noise:6},
+const GOVC={CH:{mp:0,sup:0,noise:0},DK:{mp:.25,sup:.85,noise:7,cb:7},FI:{mp:3.4,sup:.02,noise:4},SE:{mp:.22,sup:.85,noise:8,cb:9},PT:{mp:.3,sup:.8,noise:6},ES:{mp:.35,sup:.75,noise:6,cb:7},CA:{mp:.4,sup:.8,noise:6},IE:{mp:.75,sup:.55,noise:6},FR:{mp:.6,sup:.55,noise:6},
  NL:{mp:1.8,sup:.12,noise:6},JP:{mp:1.1,sup:.3,noise:5},IT:{mp:1.1,sup:.15,noise:6},UK:{mp:1.3,sup:.25,noise:4},DE:{mp:2.2,sup:.03,noise:5},AT:{mp:2.2,sup:.03,noise:5},BE:{mp:2.4,sup:.02,noise:5},GR:{mp:1.5,sup:.1,noise:4},PL:{mp:1.8,sup:.08,noise:5},US:{mp:0,sup:0,noise:0}};
 const gc=()=>Object.assign({cb:3},GOVC[CID()]||{mp:1,sup:.1,noise:4});
 // partiti che non entrano mai nel gabinetto ma possono sostenerlo dall'esterno

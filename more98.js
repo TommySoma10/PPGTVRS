@@ -158,6 +158,15 @@ BLD.IT.push(
 ['Previdenza pubblica INPS','soc','Pensioni e assicurazioni sociali gestite da un ente pubblico.',1933,0,-2,0,0,.4,0,{pen:4,lav:2}],
 ['Imposta generale sull’entrata (IGE)','eco','Imposta a cascata sulle transazioni, poi sostituita dall’IVA.',1940,1972,1,0,0,-.5,.5,{lav:2,imp:2}]);
 BLD.BE.push(['Indennità di disoccupazione limitata a due anni','lav','Dal 2026 l’indennità dura al massimo due anni, secondo gli anni lavorati.',2026,0,3,0,0,.3,0,{lav:4,pre:4,imp:-2,dip:2}]);
+BLD.CH=[
+['Assicurazione vecchiaia e superstiti (AVS)','lav','Pensione pubblica di base per tutti, pagata con contributi e imposte.',1948,0,-3,0,0,.6,0,{pen:-10,lav:-4}],
+['Assicurazione malattia obbligatoria (LAMal)','soc','Ogni residente deve assicurarsi; i premi si pagano a testa, con aiuti ai redditi bassi.',1996,0,-1,0,0,.4,0,{pen:-4,pre:-3}],
+['Freno all’indebitamento','eco','La spesa federale deve restare in equilibrio lungo il ciclo economico.',2003,0,3,1,0,0,0,{imp:-2,cet:-2}],
+['Imposta sul valore aggiunto','eco','Sostituisce l’imposta sulla cifra d’affari; aliquote tra le più basse d’Europa.',1995,0,1,0,0,0,2,{imp:1,pre:-1}],
+['Accordi bilaterali con l’Unione europea','eco','Accesso al mercato unico e libera circolazione senza aderire all’UE.',2002,0,1,-2,-3,0,0,{imp:-6,cet:-4,agr:2}],
+['Età pensionabile a 65 anni anche per le donne','lav','Riforma AVS 21, approvata dal popolo nel 2022.',2024,0,3,0,0,-.2,0,{lav:2,dip:2}],
+['Matrimonio per tutti','dir','Le coppie dello stesso sesso possono sposarsi.',2022,0,0,-4,0,0,0,{gio:-3,stu:-3,rur:2}]
+];
 BLD.PL.push(
 ['Riforma delle pensioni a 67 anni','soc','Età di pensionamento portata gradualmente a 67 anni per uomini e donne.',2012,2016,4,0,0,.4,0,{pen:4,lav:3,gio:-2}],
 ['Compromesso sull’aborto del 1993','dir','Interruzione di gravidanza consentita solo in tre casi (pericolo per la madre, stupro, malformazione grave).',1993,2020,0,4,2,0,0,{cet:-3,gio:-3,stu:-3,rur:2}],

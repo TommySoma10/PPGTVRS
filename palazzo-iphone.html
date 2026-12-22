@@ -7908,6 +7908,52 @@ mkCountry('FI',{
 /* modalità abbreviate e testi specifici dei due Paesi */
 Object.assign(GOVT,{DK:'presidente di Regione',FI:'presidente di Regione'});
 
+/* ===== v123: Svizzera — dati del Paese (modello tecnico: Germania, via mkCountry) ===== */
+ELAWS.chpr={name:'Proporzionale per cantone',desc:'Ogni cantone è una circoscrizione e ripartisce i suoi seggi in proporzione, senza soglia nazionale.',uni:0,thr:0,method:'dhondt',pr:'district',ds:12};
+mkCountry('CH',{
+ core:{name:'Svizzera',short:'Consiglio nazionale',chamber:'Consiglio nazionale',seats:200,gdp:850,instab:.6,rating:0,elaw:'chpr',thr:0,term:4,elecT:7,pmTitle:'Presidente della Confederazione',cur:'CHF',euro:false,
+  sys:'Il Consiglio federale ha sette membri, divisi tra i quattro partiti maggiori secondo la «formula magica». Non esiste la sfiducia: il governo resta in carica tutta la legislatura. Quasi ogni legge può finire davanti al popolo con un referendum. Il Consiglio degli Stati non è simulato.',
+  econ:{gpot:1.5,ustar:4.5,g:1.3,u:4.6,i:.4,debt:37,avgR:1.0,pol:.25,base:.5,basePrem:-20},
+  spend:{san:4.5,ist:5.4,pen:7,wel:5.8,inf:2.8,dif:.8,alt:6},tax:{tl:14,ti:3.2,iva:3.2,pat:2.5,tal:9.8}},
+ regions:[
+  {id:'ZH',name:'Zurigo',seats:36,mix:{gio:1.3,cet:1.3,imp:1.2,rur:.3},b:{VLB:.3,VER:.1,PSS:.05,CEN:-.3}},
+  {id:'ML',name:'Espace Mittelland (Berna, Friburgo, Soletta, Neuchâtel, Giura)',seats:43,mix:{dip:1.2,rur:1.2,agr:1.3},b:{PSS:.1,UDC:.05,CEN:-.1}},
+  {id:'LE',name:'Lemano (Ginevra, Vaud, Vallese)',seats:39,mix:{stu:1.2,gio:1.1},b:{PSS:.2,VER:.25,PLR:.15,UDC:-.3,CEN:-.05}},
+  {id:'NW',name:'Nord-ovest (Basilea, Argovia)',seats:27,mix:{lav:1.1,imp:1.1},b:{PSS:.05,UDC:.05,VLB:.05}},
+  {id:'OS',name:'Svizzera orientale e Grigioni',seats:29,mix:{rur:1.3,agr:1.4},b:{UDC:.3,CEN:.2,PSS:-.2,VER:-.2}},
+  {id:'CS',name:'Svizzera centrale',seats:18,mix:{rur:1.2,imp:1.1},b:{CEN:.7,UDC:.2,PSS:-.4,VER:-.3}},
+  {id:'TI',name:'Ticino',seats:8,mix:{pen:1.2,pre:1.1},b:{PLR:.5,CEN:.3,VLB:-.6,UDC:-.2}}],
+ parties:[
+  {id:'UDC',name:'Unione Popolare Elvetica',leader:'Marcel Dettwiler',fam:'Destra nazional-conservatrice',color:'#2f7d32',pos:[5,7,9],ch:4.5,tgt:27.9,seats:62},
+  {id:'PSS',name:'Partito Socialista Elvetico',leader:'Cédric Wermeille',fam:'Socialdemocrazia',color:'#d62d2d',pos:[-6,-6,-4],ch:4.5,tgt:18.3,seats:41},
+  {id:'PLR',name:'Liberali Radicali',leader:'Thierry Burckhalter',fam:'Centrodestra liberale',color:'#1f5fb0',pos:[6,0,0],ch:4,tgt:14.3,seats:28},
+  {id:'CEN',name:'Alleanza di Centro',leader:'Gerhard Pfisterer',fam:'Cristiano-democratici',color:'#f28c00',pos:[1,2,-1],ch:4,tgt:14.1,seats:29},
+  {id:'VER',name:'Verdi Elvetici',leader:'Lisa Mazzoleni',fam:'Verdi',color:'#7cb342',pos:[-5,-8,-6],ch:4,tgt:9.8,seats:23},
+  {id:'VLB',name:'Verdi Liberali',leader:'Jürg Grossmann',fam:'Centro ecologista',color:'#c0ca33',pos:[2,-6,-6],ch:4,tgt:7.6,seats:10},
+  {id:'PEV',name:'Partito Evangelico',leader:'Lilian Studach',fam:'Cristiano-sociali',color:'#f4c20d',pos:[-1,3,0],ch:3,tgt:1.9,seats:2},
+  {id:'UDF',name:'Unione Federale',leader:'Daniel Frischknecht',fam:'Destra religiosa',color:'#8d3f8f',pos:[3,8,7],ch:3,tgt:1.2,seats:2},
+  {id:'ALT',name:'Altre liste',leader:'—',fam:'Liste minori',color:'#9aa3ad',pos:[0,0,0],ch:3,tgt:4.9,seats:3,np:true,noseat:true}],
+ regColor:{ZH:'UDC',ML:'UDC',LE:'PSS',NW:'UDC',OS:'UDC',CS:'CEN',TI:'PLR'},rcal:[{t:7,r:['ZH','ML','LE','NW','OS','CS','TI']}],rcyc:16,
+ gov:{pm:'UDC',cab:['PSS','PLR','CEN'],sup:[],sat:55},veto:{},
+ t:{rel:{'UDC-PLR':35,'UDC-CEN':15,'UDC-PSS':-20,'PSS-PLR':0,'PSS-CEN':20,'PLR-CEN':40,'PSS-VER':55,'VER-VLB':30,'PLR-VLB':30,'CEN-VLB':30,'CEN-PEV':45,'UDC-UDF':30,'PSS-VLB':15},
+  map:{NW:[0,0],ZH:[1,0],OS:[2,0],ML:[0,1],CS:[1,1],LE:[0,2],TI:[2,2]},cities:[['Zurigo','ZH'],['Ginevra','LE'],['Basilea','NW'],['Berna','ML'],['Losanna','LE'],['Lugano','TI'],['Lucerna','CS'],['San Gallo','OS']],lagg:['TI'],
+  names:[['Lukas','Sophie','Marc','Laura','Daniel','Nadia','Andreas','Céline','Reto','Simona','Pierre','Ursula','Matteo','Regula','Fabian'],['Müller','Meier','Schmid','Keller','Weber','Favre','Rochat','Bernasconi','Bianchi','Huber','Frei','Gerber','Baumann','Dubois','Crivelli']],
+  papers:[['Gazzetta Federale',0],['Berner Bote',5],['La Voix du Léman',-5],['Wirtschaftsblatt',2,1]],poll:['Istituto Elvetico','Sondaggi Alpini','Data Berna','Politforschung'],
+  union:'l’unione sindacale',indus:'la federazione dell’economia',fp:{us:55,cn:45,ru:20},turn:.47,ep:0,
+  tax:{nm:'Imposta sul reddito',nt:18500,b:[[75000,8],[150000,18],[300000,28],[null,34]],med:80000,sh:8},prison:{cap:7400,occ:.93,c:140000},defb:.3,ccn:{a:'Il',n:'Tribunale federale'},ccp:.25,ret:65,topr:40,
+  unit:['Cantone','cantoni'],cdef:{head:'parl',premier:'parl',sen:'none',constr:false,age16:false,refProp:true,quorum:false},
+  cproc:'Ogni modifica della Costituzione va al voto popolare e richiede la maggioranza dei votanti e dei Cantoni.',size:[180,220],
+  salmin:{n:20,d:22,min:18,max:26,step:.5,u:'CHF l’ora'},k:.09,pAvg:2400,medNet:5200,cons:6000,pop:9},
+ ld:{UDC:LDK(52,'pop',['orat','terr','duro'],['sov','fam','rur'],'ZH','Guida il primo partito, tra governo e opposizione permanente sui temi europei.'),
+  PSS:LDK(42,'dial',['social','stak','orat'],['lav','soc','amb'],'ML','Voce della sinistra, usa spesso referendum e iniziative.'),
+  PLR:LDK(50,'dial',['tecn','navig','med'],['eco','lib','eur'],'LE','Avvocato, vicino al mondo delle imprese.'),
+  CEN:LDK(54,'dial',['navig','med','fedele'],['fam','eco','eur'],'CS','Mediatore di maggioranze.'),
+  VER:LDK(38,'dial',['social','med','stak'],['amb','dir','soc'],'LE','Ecologista, chiede un posto in Consiglio federale.'),
+  VLB:LDK(55,'dial',['tecn','med','navig'],['amb','eco','eur'],'ML','Imprenditore dell’energia solare.'),
+  PEV:LDK(58,'dial',['fedele','med','navig'],['fam','soc','amb'],'ML','Voce dei cristiano-sociali.'),
+  UDF:LDK(50,'aggr',['duro','orat','fedele'],['fam','sov','sic'],'ML','Guida una piccola destra religiosa.')}});
+Object.assign(GOVT,{CH:'presidente del governo cantonale'});
+
 /* ===== v61: emendamenti in aula, collegi, corruzione e accordi di voto, modalità segretario ===== */
 (function(){
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
@@ -10762,12 +10808,12 @@ window.trWinner=function(xs,elig){
  sc.forEach(s=>s.v*=Math.exp(gauss()*.05));sc.sort((a,b)=>b.v-a.v);return sc[0].i};
 
 /* ---------- 3. capo dello Stato ---------- */
-const HOS={IT:'Il Presidente della Repubblica',DE:'Il Presidente federale',ES:'Il Re',UK:'Il Re',GR:'Il Presidente della Repubblica',PT:'Il Presidente della Repubblica',FR:'Il Presidente della Repubblica',NL:'Il Re',PL:'Il Presidente della Repubblica',AT:'Il Presidente federale',SE:'Il Presidente del Parlamento',BE:'Il Re',IE:'Il Presidente della Repubblica',DK:'Il Re',FI:'Il Presidente della Repubblica',CA:'Il Governatore generale',JP:'L’Imperatore',US:'Il Presidente'};
+const HOS={CH:'Il Consiglio federale',IT:'Il Presidente della Repubblica',DE:'Il Presidente federale',ES:'Il Re',UK:'Il Re',GR:'Il Presidente della Repubblica',PT:'Il Presidente della Repubblica',FR:'Il Presidente della Repubblica',NL:'Il Re',PL:'Il Presidente della Repubblica',AT:'Il Presidente federale',SE:'Il Presidente del Parlamento',BE:'Il Re',IE:'Il Presidente della Repubblica',DK:'Il Re',FI:'Il Presidente della Repubblica',CA:'Il Governatore generale',JP:'L’Imperatore',US:'Il Presidente'};
 window.hosU=()=>HOS[CID()]||'Il capo dello Stato';
 
 /* ---------- 4. cultura di governo per Paese ---------- */
 // mp: quanto pesa la mancanza di maggioranza; sup: propensione agli appoggi esterni; noise: varietà delle trattative
-const GOVC={DK:{mp:.25,sup:.85,noise:7,cb:7},FI:{mp:3.4,sup:.02,noise:4},SE:{mp:.22,sup:.85,noise:8,cb:9},PT:{mp:.3,sup:.8,noise:6},ES:{mp:.35,sup:.75,noise:6,cb:7},CA:{mp:.4,sup:.8,noise:6},IE:{mp:.75,sup:.55,noise:6},FR:{mp:.6,sup:.55,noise:6},
+const GOVC={CH:{mp:0,sup:0,noise:0},DK:{mp:.25,sup:.85,noise:7,cb:7},FI:{mp:3.4,sup:.02,noise:4},SE:{mp:.22,sup:.85,noise:8,cb:9},PT:{mp:.3,sup:.8,noise:6},ES:{mp:.35,sup:.75,noise:6,cb:7},CA:{mp:.4,sup:.8,noise:6},IE:{mp:.75,sup:.55,noise:6},FR:{mp:.6,sup:.55,noise:6},
  NL:{mp:1.8,sup:.12,noise:6},JP:{mp:1.1,sup:.3,noise:5},IT:{mp:1.1,sup:.15,noise:6},UK:{mp:1.3,sup:.25,noise:4},DE:{mp:2.2,sup:.03,noise:5},AT:{mp:2.2,sup:.03,noise:5},BE:{mp:2.4,sup:.02,noise:5},GR:{mp:1.5,sup:.1,noise:4},PL:{mp:1.8,sup:.08,noise:5},US:{mp:0,sup:0,noise:0}};
 const gc=()=>Object.assign({cb:3},GOVC[CID()]||{mp:1,sup:.1,noise:4});
 // partiti che non entrano mai nel gabinetto ma possono sostenerlo dall'esterno
@@ -11139,7 +11185,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='122';
+window.GAME_VERSION='123';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -11199,11 +11245,12 @@ CA:R(0,0,30,20,'#fff')+R(0,0,7.5,20,'#d80621')+R(22.5,0,7.5,20,'#d80621')+'<poly
 GR:'<rect width="30" height="20" fill="#0d5eaf"/>'+[2.2,6.6,11,15.5].map(y=>R(0,y+.0,30,2.2,'#fff')).join('')+R(0,0,11,11,'#0d5eaf')+R(4.4,0,2.2,11,'#fff')+R(0,4.4,11,2.2,'#fff'),
 UK:R(0,0,30,20,'#012169')+'<path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.6"/>'+R(12,0,6,20,'#fff')+R(0,7,30,6,'#fff')+R(13,0,4,20,'#c8102e')+R(0,8,30,4,'#c8102e')
 };
+FL.CH=R(0,0,30,20,'#d52b1e')+R(12.5,4,5,12,'#fff')+R(9,7.5,12,5,'#fff');
 FL.US=R(0,0,30,20,'#fff')+[0,2,4,6,8,10,12].map(i=>R(0,i*20/13,30,20/13,'#b22234')).join('')+R(0,0,13,10.8,'#3c3b6e')+[1,2,3].flatMap(r=>[1,2,3,4].map(c=>`<circle cx="${c*2.9}" cy="${r*2.5}" r=".55" fill="#fff"/>`)).join('');
 const flag=(k,h)=>FL[k]?`<svg class="pflag" viewBox="0 0 30 20" height="${h||14}" width="${(h||14)*1.5}" role="img" aria-label="Bandiera" style="vertical-align:-2px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.25)">${FL[k]}</svg>`:'';
 window.flagSVG=flag;
 // due colori sobri per paese: [principale, secondario]
-const PAL={IT:['#2f6b4f','#8c3b3b'],DE:['#8a2f2f','#8f7424'],ES:['#8f2f2f','#a8862a'],UK:['#1f3a68','#8f2f35'],GR:['#2a5d8f','#6b7f8f'],PT:['#2f6a4a','#8f3434'],FR:['#2a4a7f','#8f3b3b'],NL:['#9c3b2e','#2d4a7a'],PL:['#9a2f45','#5f6b78'],AT:['#9a3030','#5f6b78'],SE:['#1f5f86','#a98a28'],BE:['#8a6d1a','#8f3030'],IE:['#2f7a54','#b86b2e'],CA:['#a32a2a','#5f6b78'],JP:['#a8323a','#4a5560'],US:['#2b3f6e','#9a3030'],DK:['#a02a3a','#5f6b78'],FI:['#2a5a8f','#6b7a8a']};
+const PAL={CH:['#a32a2a','#5f6b78'],IT:['#2f6b4f','#8c3b3b'],DE:['#8a2f2f','#8f7424'],ES:['#8f2f2f','#a8862a'],UK:['#1f3a68','#8f2f35'],GR:['#2a5d8f','#6b7f8f'],PT:['#2f6a4a','#8f3434'],FR:['#2a4a7f','#8f3b3b'],NL:['#9c3b2e','#2d4a7a'],PL:['#9a2f45','#5f6b78'],AT:['#9a3030','#5f6b78'],SE:['#1f5f86','#a98a28'],BE:['#8a6d1a','#8f3030'],IE:['#2f7a54','#b86b2e'],CA:['#a32a2a','#5f6b78'],JP:['#a8323a','#4a5560'],US:['#2b3f6e','#9a3030'],DK:['#a02a3a','#5f6b78'],FI:['#2a5a8f','#6b7a8a']};
 const DEF=['#2f5d7c','#6b7a8a'];
 const css=`
 html{--pc:${DEF[0]};--sc:${DEF[1]}}
@@ -11888,7 +11935,7 @@ act=function(a,v){
 
 /* ===== v101: organismi internazionali (UE, euro, NATO, WTO), uscite, adesioni e direttive europee ===== */
 (function(){
-const NATO_NO=['AT','IE','JP','SE','FI'];
+const NATO_NO=['CH','AT','IE','JP','SE','FI'];
 const ORG={
  eu:{n:'Unione europea',short:'UE',ex:'Mercato unico, fondi europei e peso nelle decisioni comuni; in cambio regole di bilancio e direttive da recepire.',quarters:4,ref:true},
  euro:{n:'Euro',short:'Euro',ex:'Moneta comune e scudo della BCE; in cambio niente politica monetaria propria.',quarters:4,ref:true},
@@ -12174,7 +12221,7 @@ function build(){
  else{nc.euro=false;nc.cur=o.sym||'Ǥ';e.basePrem+=50}
  nc.t0=S.t;nc.elecT=S.t+3;nc.id=base.id;
  C[key]=nc;const L=reg();L.push({key,def:nc});ls.set(LS,JSON.stringify(L.slice(-6)));
- const pid=s.p;S.sec=null;const POPM={IT:59,DE:83,ES:48,UK:67,FR:68,NL:17.5,PL:38,GR:10.5,PT:10.3,AT:9,SE:10.4,BE:11.6,IE:5,CA:39,JP:125,US:335,DK:5.9,FI:5.6};const info={name:nc.name,pop:(POPM[base.id]||30)*share,gdp:nc.gdp,debt:e.debt,cur:nc.cur,seats:nc.seats};
+ const pid=s.p;S.sec=null;const POPM={CH:9,IT:59,DE:83,ES:48,UK:67,FR:68,NL:17.5,PL:38,GR:10.5,PT:10.3,AT:9,SE:10.4,BE:11.6,IE:5,CA:39,JP:125,US:335,DK:5.9,FI:5.6};const info={name:nc.name,pop:(POPM[base.id]||30)*share,gdp:nc.gdp,debt:e.debt,cur:nc.cur,seats:nc.seats};
  newGame(key,pid,'now');S.screen=S.gov?'gov':'ai';S.me=pid;S.regime='dem';S.moneyKind=s.opts&&s.opts.cur;
  S.intl={eu:0,euro:0,nato:0,wto:1};S.recog=s.unil?25:60;S.vetoParent=!!s.unil;S.regime='dem';
  const nm=info.name;logm('Nasce lo Stato di '+nm+'.');
@@ -12406,7 +12453,7 @@ SE:['Re e Presidente del Parlamento','Il Re ha solo funzioni cerimoniali. È il 
 BE:['Re','Dopo le elezioni nomina un formatore tra i leader di partito e firma le leggi, senza potere politico autonomo.'],
 IE:['Presidente d’Irlanda','Eletto direttamente per 7 anni. Può rinviare una legge alla Corte suprema e può rifiutare lo scioglimento al premier in casi eccezionali.'],
 DK:['Re','Funzioni cerimoniali. Dopo le elezioni incarica un formatore, firma le leggi e scioglie il Folketing su richiesta del premier.'],
-FI:['Presidente della Repubblica','Eletto direttamente per 6 anni. Guida la politica estera con il governo e nomina il premier indicato dal Parlamento.'],
+CH:['Consiglio federale','Sette membri eletti dal Parlamento: il governo è collegiale e fa da capo dello Stato. La presidenza ruota ogni anno. Non può sciogliere le Camere né essere sfiduciato.'],FI:['Presidente della Repubblica','Eletto direttamente per 6 anni. Guida la politica estera con il governo e nomina il premier indicato dal Parlamento.'],
 CA:['Governatore generale','Rappresenta il Re. Dà l’assenso alle leggi e scioglie il Parlamento su richiesta del premier, con possibilità di rifiuto solo in casi estremi.'],
 JP:['Imperatore','Soltanto funzioni cerimoniali: nomina il premier scelto dalla Dieta e promulga le leggi.'],
 US:['Presidente','Capo dello Stato e dell’esecutivo insieme. Può porre il veto sulle leggi del Congresso, superabile con i due terzi di entrambe le Camere.']};
@@ -12583,6 +12630,15 @@ BLD.IT.push(
 ['Previdenza pubblica INPS','soc','Pensioni e assicurazioni sociali gestite da un ente pubblico.',1933,0,-2,0,0,.4,0,{pen:4,lav:2}],
 ['Imposta generale sull’entrata (IGE)','eco','Imposta a cascata sulle transazioni, poi sostituita dall’IVA.',1940,1972,1,0,0,-.5,.5,{lav:2,imp:2}]);
 BLD.BE.push(['Indennità di disoccupazione limitata a due anni','lav','Dal 2026 l’indennità dura al massimo due anni, secondo gli anni lavorati.',2026,0,3,0,0,.3,0,{lav:4,pre:4,imp:-2,dip:2}]);
+BLD.CH=[
+['Assicurazione vecchiaia e superstiti (AVS)','lav','Pensione pubblica di base per tutti, pagata con contributi e imposte.',1948,0,-3,0,0,.6,0,{pen:-10,lav:-4}],
+['Assicurazione malattia obbligatoria (LAMal)','soc','Ogni residente deve assicurarsi; i premi si pagano a testa, con aiuti ai redditi bassi.',1996,0,-1,0,0,.4,0,{pen:-4,pre:-3}],
+['Freno all’indebitamento','eco','La spesa federale deve restare in equilibrio lungo il ciclo economico.',2003,0,3,1,0,0,0,{imp:-2,cet:-2}],
+['Imposta sul valore aggiunto','eco','Sostituisce l’imposta sulla cifra d’affari; aliquote tra le più basse d’Europa.',1995,0,1,0,0,0,2,{imp:1,pre:-1}],
+['Accordi bilaterali con l’Unione europea','eco','Accesso al mercato unico e libera circolazione senza aderire all’UE.',2002,0,1,-2,-3,0,0,{imp:-6,cet:-4,agr:2}],
+['Età pensionabile a 65 anni anche per le donne','lav','Riforma AVS 21, approvata dal popolo nel 2022.',2024,0,3,0,0,-.2,0,{lav:2,dip:2}],
+['Matrimonio per tutti','dir','Le coppie dello stesso sesso possono sposarsi.',2022,0,0,-4,0,0,0,{gio:-3,stu:-3,rur:2}]
+];
 BLD.PL.push(
 ['Riforma delle pensioni a 67 anni','soc','Età di pensionamento portata gradualmente a 67 anni per uomini e donne.',2012,2016,4,0,0,.4,0,{pen:4,lav:3,gio:-2}],
 ['Compromesso sull’aborto del 1993','dir','Interruzione di gravidanza consentita solo in tre casi (pericolo per la madre, stupro, malformazione grave).',1993,2020,0,4,2,0,0,{cet:-3,gio:-3,stu:-3,rur:2}],
@@ -12763,7 +12819,8 @@ IE:{y:2025,med:40000,br:[[0,0],[20000,20],[44000,40]],vat:[23,13.5],corp:12.5},
 DK:{y:2025,med:390000,br:[[0,8],[51600,40],[611800,52]],vat:[25,25],corp:22,cur:'DKK'},
 FI:{y:2025,med:33000,br:[[0,0],[21000,20],[33000,30],[52000,42],[150000,52]],vat:[25.5,14],corp:20},
 CA:{y:2025,med:48000,br:[[0,0],[16100,20],[57400,30],[114750,38],[177900,43],[253400,50]],vat:[5,0],corp:26.5,cur:'C$'},
-JP:{y:2025,med:3200000,br:[[0,15],[1950000,20],[3300000,30],[6950000,33],[9000000,43],[18000000,50],[40000000,55]],vat:[10,8],corp:30,cur:'¥'}
+CH:{y:2025,med:80000,br:[[0,0],[18500,5],[50000,14],[100000,23],[200000,30],[750000,34]],vat:[8.1,2.6],corp:19.7},
+ JP:{y:2025,med:3200000,br:[[0,15],[1950000,20],[3300000,30],[6950000,33],[9000000,43],[18000000,50],[40000000,55]],vat:[10,8],corp:30,cur:'¥'}
 };
 const GP={stu:.12,pre:.2,gio:.3,agr:.32,rur:.38,pen:.4,lav:.48,dip:.58,cet:.78,imp:.88};
 const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -12987,7 +13044,7 @@ act=function(a,v){
 /* ===== v119: aspetto più vivace — colori del Paese, testata colorata, schede arrotondate ===== */
 (function(){
 if(typeof document==='undefined')return;
-const PAL={IT:['#08795a','#d9482b'],DE:['#b3262a','#c98a00'],FR:['#2148b0','#d6334a'],ES:['#c0262c','#d98e04'],UK:['#1f3f94','#c8253a'],US:['#24439a','#c22f3e'],
+const PAL={CH:['#c5161d','#8a1c3a'],IT:['#08795a','#d9482b'],DE:['#b3262a','#c98a00'],FR:['#2148b0','#d6334a'],ES:['#c0262c','#d98e04'],UK:['#1f3f94','#c8253a'],US:['#24439a','#c22f3e'],
 GR:['#0b62b5','#0c8fa8'],PT:['#0a7442','#cf2f2f'],NL:['#c2471a','#1f4ea8'],PL:['#c01f4a','#7a3fb0'],AT:['#c22a35','#7a3fb0'],SE:['#0367a6','#c99400'],
 BE:['#9a6a00','#c62f34'],IE:['#10804e','#e0731c'],CA:['#c31f26','#1d5f9c'],JP:['#bc1f47','#3b4a8c'],DK:['#c1193a','#1d5f9c'],FI:['#0b4ea2','#0c8fa8']};
 let css=Object.entries(PAL).map(([k,[a,b]])=>`html[data-ctry="${k}"]{--pc:${a}!important;--sc:${b}!important}`).join('\n');
@@ -13039,6 +13096,7 @@ body{background-image:radial-gradient(900px 420px at 0% -60px,color-mix(in srgb,
 .gtabs .tab.on{background:var(--g);color:#fff}
 .gic{font-style:normal;font-size:19px;line-height:1.1}
 .subtabs .stab{border-radius:999px}
+@media (max-width:560px){.dock{padding-top:8px}.dock .in{flex-wrap:wrap;gap:6px}.dock .in>.note{flex:1 1 100%;text-align:center;font-size:11.5px;line-height:1.3}.dock .in>.btn{min-width:0;min-height:42px}.dock .in>.btn.pri{flex:1}}
 @media (min-width:700px){.gtabs .tab{flex-direction:row;gap:7px}}
 @media (min-width:1100px){.gtabs{background:var(--surface)}}
 `;
@@ -13048,7 +13106,7 @@ const st=document.createElement('style');st.id='look119';st.textContent=css;docu
 /* ===== v120: moneta nazionale e banca centrale ===== */
 (function(){
 const NAMES_={IT:['Lira','₤'],DE:['Marco','DM'],FR:['Franco','FF'],ES:['Peseta','Pta'],GR:['Dracma','₯'],PT:['Escudo','Esc'],NL:['Fiorino','ƒ'],AT:['Scellino','öS'],BE:['Franco belga','FB'],IE:['Sterlina irlandese','IR£'],FI:['Marco finlandese','mk']};
-const OWN={'£':'Sterlina','$':'Dollaro','zł':'Złoty','kr':'Corona','C$':'Dollaro canadese','¥':'Yen','CHF':'Franco svizzero'};
+const OWN={'CHF':'Franco svizzero','£':'Sterlina','$':'Dollaro','zł':'Złoty','kr':'Corona','C$':'Dollaro canadese','¥':'Yen','CHF':'Franco svizzero'};
 const GOV={falco:['Falco','alza il tasso presto: meno inflazione, meno crescita',.12],neutro:['Equilibrato','segue l’inflazione',0],colomba:['Colomba','tiene il tasso basso: più lavoro, più rischio di inflazione',-.12]};
 const origCur={};
 const euro=()=>isEuro();
@@ -13262,6 +13320,69 @@ function card(){
  ${r.msg?`<p class="note wa">${esc(r.msg)}</p>`:''}${grp('s','Strutture (una volta sola)')}${grp('r','Mosse di governo')}${grp('o','Via d’uscita')}</div>`}
 window.regCard=card;
 const _td=todoCard;todoCard=function(){return card()+_td.apply(this,arguments)};
+})();
+
+/* ===== v123: Svizzera — formula magica, nessuna sfiducia, referendum e iniziative popolari ===== */
+(function(){
+const is=()=>!!S&&CID()==='CH';
+const main=()=>S.plist.filter(p=>!S.P[p].np&&!S.P[p].fixed);
+const top4=()=>main().sort((a,b)=>(S.seats[b]||0)-(S.seats[a]||0)).slice(0,4);
+const calm=()=>{if(S.gov)govPartners().forEach(p=>S.gov.psat[p]=Math.max(70,S.gov.psat[p]??70))};
+/* dopo le elezioni i quattro partiti maggiori entrano tutti in Consiglio federale */
+const _sf=startFormation;
+startFormation=function(ex){
+ if(!is())return _sf.apply(this,arguments);
+ const t=top4(),pm=t.includes(S.me)?S.me:t[0];S.presNote=null;S.form=null;
+ const nat=computeShares().nat;S.chF=[...t].sort((a,b)=>(nat[b]||0)-(nat[a]||0));formGov(pm,t.filter(p=>p!==pm),[]);calm();
+ if(S.modal&&S.modal.kick==='Giuramento')S.modal.tx='Il Parlamento elegge il Consiglio federale secondo la formula magica: entrano '+t.map(pn).join(', ')+'. '+(t.includes(S.me)?'Il tuo partito è dentro.':'Il tuo partito resta fuori: servono più seggi per entrare tra i primi quattro.')};
+const _ng=newGame;
+newGame=function(){const r=_ng.apply(this,arguments);
+ try{if(is()&&S.gov){if(S.gov.cab.includes(S.me)){S.gov.cab=[S.gov.pm,...S.gov.cab.filter(p=>p!==S.me)];S.gov.pm=S.me;if(S.screen==='ai')S.screen='gov'}calm();const tg=id=>(CO().parties.find(p=>p.id===id)||{}).tgt||0;S.chF=[S.gov.pm,...S.gov.cab].sort((a,b)=>tg(b)-tg(a));S.ch_={log:[],pending:[],next:Math.floor(S.t)+2}}}catch(x){}
+ return r};
+/* --- voto popolare --- */
+function share(l,boost){const PP=POP();let y=0,n=0;const g=expandG(l.g||{});GROUPS.forEach(x=>{const v=g[x.id]||0;y+=PP[x.id]*clamp(.5+v*.07+(S.sat[x.id]-50)*.002,.08,.92);n+=PP[x.id]});return clamp(y/(n||1)+(boost||0),.05,.95)}
+window.chShare=share;
+const st=()=>S.ch_||(S.ch_={log:[],pending:[],next:Math.floor(S.t)+2});
+const _ap=afterPass;
+afterPass=function(l){const r=_ap.apply(this,arguments);
+ try{if(is()&&l&&l.id&&l.g&&!l._pop&&!/^br_/.test(l.id)){const s=st();const sh=share(l,0);
+  const p=clamp((.62-sh)*2.2,.04,.75);
+  if(!s.pending.some(x=>x.id===l.id)&&RNG()<p){s.pending.push({id:l.id,kind:'ref',due:Math.floor(S.t)+1,push:0,lv:S.lawLv?S.lawLv[l.id]:null});logm('Raccolte le firme: «'+lawName(l)+'» va al referendum.')}}}catch(x){}
+ return r};
+const law=x=>{const b=LAWS.find(q=>q.id===x.id);if(!b)return null;return x.lv!=null?lawInst(b,x.lv):b};
+function initiative(){
+ const s=st();if(s.pending.some(x=>x.kind==='ini'))return;
+ const cand=LAWS.filter(l=>lawAvail(l)&&!l.ct&&!l.br&&!S.passed.includes(l.id)&&!S.blocked[l.id]&&l.g&&share(l,0)>.49);
+ if(!cand.length)return;const l=cand[Math.floor(RNG()*cand.length)];s.pending.push({id:l.id,kind:'ini',due:Math.floor(S.t)+2,push:0,lv:null});logm('Iniziativa popolare depositata: «'+lawName(l)+'». Si voterà tra sei mesi.')}
+function resolve(x){
+ const l=law(x);if(!l)return '';
+ const yes=clamp(share(l,x.push)+gauss()*.035,.05,.95),ok=yes>.5,pct=Math.round(yes*100);
+ if(x.kind==='ref'){if(!ok&&S.passed.includes(l.id)){revertLaw(l,1);S.passed=S.passed.filter(i=>i!==l.id);ch(S.gov.pm,-.1)}
+  return 'Referendum su «'+lawName(l)+'»: '+pct+'% di sì. '+(ok?'La legge resta.':'La legge è cancellata.')}
+ if(ok&&!S.passed.includes(l.id)){const c={...l,_pop:1};applyLaw(c);if(!S.passed.includes(l.id))S.passed.push(l.id);econDerived()}
+ return 'Iniziativa «'+lawName(l)+'»: '+pct+'% di sì. '+(ok?'Il popolo la approva: è legge.':'Respinta.')}
+const _eq=endQuarter;
+endQuarter=function(){const r=_eq.apply(this,arguments);
+ try{if(is()&&S.gov&&S.screen!=='over'){calm();const s=st(),t=Math.floor(S.t);
+  const due=s.pending.filter(x=>x.due<=t);s.pending=s.pending.filter(x=>x.due>t);
+  if(due.length){const out=due.map(resolve).filter(Boolean);out.forEach(m=>logm(m));s.log=[...out,...s.log].slice(0,6);openModal({kind:'msg',kick:'Voto popolare',t:'La Svizzera ha votato',tx:out.join(' ')})}
+  if(t>=s.next){s.next=t+3+Math.floor(RNG()*3);initiative()}
+  render()}}catch(x){console.log('ch',x.message)}
+ return r};
+const _act=act;
+act=function(a,v){
+ if(is()&&a==='chpush'){const [id,dir]=String(v).split(':');const x=st().pending.find(q=>q.id===id);
+  if(x&&S.cap>=1&&x.t!==Math.floor(S.t)){S.cap--;x.t=Math.floor(S.t);x.push+=+dir*.04;logm('Campagna '+(+dir>0?'per il sì':'per il no')+' in vista del voto popolare.')}render();return}
+ if(is()&&(a==='askResign'||a==='askSnap'||a==='resignGo'||(a==='oact'&&v==='nocon'))){openModal({kind:'msg',kick:'Svizzera',t:'Qui non si può',tx:'Il Consiglio federale non si dimette per una sfiducia e il Parlamento non si scioglie in anticipo: si vota ogni quattro anni.'});render();return}
+ return _act.apply(this,arguments)};
+function card(){
+ if(!is())return '';const s=st();
+ return `<div class="card span" style="margin-bottom:12px"><h3>Voto popolare</h3><p class="note">Consiglio federale (7 seggi): ${(S.chF||[]).map((p,i)=>esc(pn(p))+' '+(i<3?2:1)).join(' · ')}</p>${s.pending.length?s.pending.map(x=>{const l=law(x);if(!l)return '';const sh=Math.round(share(l,x.push)*100),used=x.t===Math.floor(S.t)||S.cap<1;return `<div style="margin:8px 0;padding-bottom:8px;border-bottom:1px solid var(--line)"><div class="lbl">${x.kind==='ref'?'Referendum contro la legge':'Iniziativa popolare'}</div><b>${esc(lawName(l))}</b><div class="row sp" style="margin:6px 0"><span>Sì stimato ${sh}%</span><span class="muted">si vota tra ${Math.max(1,x.due-Math.floor(S.t))} trim.</span></div><div class="meter"><i style="width:${sh}%"></i></div><div class="row" style="gap:6px;margin-top:6px"><button class="btn sm" data-a="chpush" data-v="${x.id}:1" ${used?'disabled':''}>Campagna per il sì · 1</button><button class="btn sm" data-a="chpush" data-v="${x.id}:-1" ${used?'disabled':''}>Campagna per il no · 1</button></div></div>`}).join(''):'<p class="note">Nessun voto in programma. Le leggi contestate possono finire a referendum, e i cittadini possono depositare iniziative.</p>'}${s.log.length?'<div class="lbl" style="margin-top:6px">Ultimi voti</div>'+s.log.slice(0,3).map(m=>`<p class="muted" style="margin:4px 0;font-size:13px">${esc(m)}</p>`).join(''):''}</div>`}
+window.chCard=card;
+const _td=todoCard;todoCard=function(){return _td.apply(this,arguments)+card()};
+/* niente pulsanti per dimissioni, voto anticipato o sfiducia */
+const _r=render;
+render=function(){const r=_r.apply(this,arguments);try{if(is())document.querySelectorAll('#app [data-a="askResign"],#app [data-a="askSnap"],#app [data-v="nocon"]').forEach(e=>e.remove())}catch(x){}return r};
 })();
 
 /* ===== Statistiche (v49) ===== */
