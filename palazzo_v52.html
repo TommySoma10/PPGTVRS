@@ -4889,8 +4889,9 @@ function aiCrisisResolve(){
 }
 function snapElection(){S.gov=S.gov;startCampaign(5,S.t+1)}
 function checkGameOver(){
- if(S.unity<18){S.over={why:'Il tuo partito ti ha sfiduciato: il consenso interno è crollato.'};S.screen='over'}
- else if(S.stats.lossStreak>=3){S.over={why:'Tre sconfitte di fila perdendo voti. Il partito sceglie un nuovo leader.'};S.screen='over'}
+ if(S.dopo125)return;const end=(why,k)=>{if(window.loseLead)loseLead(why,{k});else{S.over={why};S.screen='over'}};
+ if(S.unity<18)end('Il tuo partito ti ha sfiduciato: il consenso interno è crollato.','unita');
+ else if(S.stats.lossStreak>=3)end('Tre sconfitte di fila perdendo voti. Il partito sceglie un nuovo leader.','tre');
 }
 
 /* ---------- eventi ---------- */

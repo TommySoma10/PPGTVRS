@@ -3,7 +3,7 @@
 const pick=a=>a[Math.floor(RNG()*a.length)],E_=s=>esc(s);
 const W=()=>S.t*13+(S.wk||0);
 const isOpp=()=>!!(S&&S.gov&&S.gov.pm&&S.gov.pm!==S.me&&S.P[S.gov.pm]&&!S.gov.cab.includes(S.me)&&!S.gov.sup.includes(S.me));
-const on=()=>!!(S&&S.P&&S.screen==='ai'&&!S.preview&&!S.over&&!S.hot&&!CO().city&&!(S.car&&S.car.phase)&&isOpp());
+const on=()=>!!(S&&S.P&&S.screen==='ai'&&!S.preview&&!S.over&&!S.hot&&!S.min125&&!CO().city&&!(S.car&&S.car.phase)&&isOpp());
 /* ---------- scorciatoie per gli effetti ---------- */
 const all=v=>GROUPS.forEach(g=>gm(S.me,g.id,v)),g=(k,v)=>k.split(' ').forEach(x=>gm(S.me,x,v));
 const UN=v=>S.unity=clamp(S.unity+v,0,100),CR=v=>window.ORG121&&ORG121.add(S.me,'cre',v),RA=v=>window.ORG121&&ORG121.add(S.me,'rad',v),CH=v=>ch(S.me,v);

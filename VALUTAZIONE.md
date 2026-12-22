@@ -129,3 +129,15 @@ Fatto: opposizione più viva. Eventi con scelta all’anno, stando all’opposiz
 | Polonia | 7,3 | 14,6 | 33 → 16 |
 
 Prezzo: in 5 anni circa una scelta su sette (11-16%) è già stata vista. Al governo le scelte sono 9-15 l’anno.
+
+## Stato alla versione 138
+
+Fatto: persone con carattere e tre strade dopo la sconfitta. 162 partite, 3 legislature, Germania, Spagna, Polonia, senza errori. Guida del partito persa almeno una volta (partiti grandi, governo e opposizione insieme, 12 per caso):
+
+| Stile | Facile | Normale | Difficile |
+|---|---|---|---|
+| Competente | 0% | 0% | 8% |
+| Spendaccione | 75% | 58% | 67% |
+| Inerte | 25% | 58% | 75% |
+
+In minoranza le scelte contano (96 prove per strategia): stare fermi riporta al comando nel 14% dei casi, scegliere a caso nel 39%, scegliere con criterio nel 64%. Un partito appena fondato e guidato bene passa dal 9,6% al 13,6% alla prima elezione se nasce da un partito di governo, dal 5,9% al 7,8% se nasce dall’opposizione (9 partite per caso).

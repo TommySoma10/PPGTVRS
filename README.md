@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 137** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 138** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -396,3 +396,10 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - Alcune scelte spostano seggi, regioni, partiti o fanno partire un referendum.
 - Corretto l’evento «Un deputato della maggioranza bussa alla porta»: prometteva un voto in più, ma il seggio non si spostava.
 - Prove: `bots/prova-regole.js` preme ogni scelta di ogni tappa; `bots/conta-eventi.js` conta eventi e ripetizioni; misure in `bots/misura-v137-opposizione.txt`.
+
+## v138 — Persone vere, e perdere non è la fine
+- **Le persone intorno a te** (`more124.js`): nella scheda Partito fino a dieci figure con carattere (sette tipi), ambizione, statura e rapporto con te. Si può parlare, promettere un incarico (va mantenuto entro un anno), affidarne uno, indicare un erede, mettere alle strette, allontanare. Chi trama fino in fondo diventa il tuo sfidante; chi ti è fedele pesa in un congresso. Dieci scene nate dai caratteri.
+- **Perdere il partito non chiude la partita** (`more125.js`): puoi restare in minoranza e preparare il congresso successivo mentre il partito lo guida il computer, fondare un nuovo partito con chi ti segue, continuare nei panni di chi ti succede, oppure chiudere. L’erede può ricevere il testimone quando vuoi tu.
+- Punteggio: perdere la guida −150, riprendersela +250, fondare un partito +50. Tre traguardi nuovi.
+- Il gioco finisce da solo soltanto se il partito resta senza seggi per 2-3 elezioni di fila, o con un colpo di Stato o una secessione falliti.
+- Prove: `node bots/prova-sconfitta.js` (ogni strada in otto Paesi), `node bots/prova-regole.js`; i bot accettano `INIZIO=min|new|succ`; misure in `bots/misura-v138-persone.txt`.

@@ -1,10 +1,11 @@
 /* Giocatori automatici: usano gli stessi comandi dei pulsanti (act) e rispondono a tutte le finestre.
    Uso:  node bots/gioca.js [index.html] [LEG=2] [SEEDS=4] [DIFF=easy,norm,hard] [ST=stili] [CS=paesi] [SZ=grande,piccolo,opposizione] [RITMO=w|q] [OUT=file.json]
+   INIZIO=min|new|succ: la partita comincia con la guida del partito già persa.
    Stili: inerte, competente, spendaccione, impopolare, ripetitivo, opportunista. */
 const path=require('path'),fs=require('fs'),cp=require('child_process'),os=require('os');
 const arg=(k,d)=>{const x=process.argv.find(a=>a.startsWith(k+'='));return x?x.slice(k.length+1):(process.env[k]||d)};
 const FILE=path.resolve(process.argv.slice(2).find(a=>/\.html$/.test(a))||path.join(__dirname,'..','index.html'));
-const J={leg:+arg('LEG','2'),seeds:+arg('SEEDS','4'),cs:arg('CS','IT,DE,UK,ES,FR,PL').split(','),ritmo:arg('RITMO','w')};
+const J={leg:+arg('LEG','2'),seeds:+arg('SEEDS','4'),cs:arg('CS','IT,DE,UK,ES,FR,PL').split(','),ritmo:arg('RITMO','w'),inizio:arg('INIZIO','')};
 const DIFF=arg('DIFF','easy,norm,hard').split(','),ST=arg('ST','inerte,competente,spendaccione,impopolare,ripetitivo,opportunista').split(','),SZ=arg('SZ','grande,piccolo').split(',');
 
 if(process.env.BOT_JOB){const job=JSON.parse(process.env.BOT_JOB);global.JOB=job;
@@ -22,7 +23,7 @@ if(process.env.BOT_JOB){const job=JSON.parse(process.env.BOT_JOB);global.JOB=job
   DIFF.forEach(d=>ST.forEach(s=>SZ.forEach(z=>{const g=res.filter(x=>x.j.diff===d&&x.j.st===s&&x.j.sz===z).flatMap(x=>x.r);if(!g.length)return;all.push(...g.map(x=>({d,s,z,...x})));
    const n=g.length,av=f=>g.reduce((a,x)=>a+(+f(x)||0),0)/n,pc=f=>Math.round(100*g.filter(f).length/n);const L1=g.filter(x=>x.el.length);const why={};g.filter(x=>x.over).forEach(x=>{const k=x.over.slice(0,26);why[k]=(why[k]||0)+1});
    const lv=(f)=>L1.length?(L1.reduce((a,x)=>a+f(x),0)/L1.length):NaN;
-   T[`${d} ${s} ${z}`]={n,'voti inizio':(av(x=>x.sh0)*100).toFixed(1),'1ª elez.':(lv(x=>x.el[0].v)*100).toFixed(1),'ultima':(lv(x=>x.el[x.el.length-1].v)*100).toFixed(1),'guida dopo 1ª %':Math.round(100*L1.filter(x=>x.el[0].pm).length/(L1.length||1)),'camp ±':(lv(x=>x.el[0].v-x.el[0].c0)*100).toFixed(1),'gradim':Math.round(av(x=>x.app)),'min-max':Math.round(av(x=>x.amin))+'-'+Math.round(av(x=>x.amax)),'cade %':pc(x=>x.fell),'PERSE %':pc(x=>x.over),'anni':g.some(x=>x.over)?(g.filter(x=>x.over).reduce((a,x)=>a+x.yrs,0)/g.filter(x=>x.over).length).toFixed(1):'-','impegni':av(x=>x.conti).toFixed(1),'mancati':av(x=>x.rotti).toFixed(1),'vicende':(av(x=>x.arc||0)).toFixed(1),'ultim.':av(x=>x.ult).toFixed(1),'resa':av(x=>x.resa).toFixed(1),'sfide':av(x=>x.sfide).toFixed(1),'leggi':av(x=>x.laws).toFixed(0),'senza risp.':g.reduce((a,x)=>a+x.unans,0),'err':g.reduce((a,x)=>a+x.err.length,0)};
+   T[`${d} ${s} ${z}`]={n,'voti inizio':(av(x=>x.sh0)*100).toFixed(1),'1ª elez.':(lv(x=>x.el[0].v)*100).toFixed(1),'ultima':(lv(x=>x.el[x.el.length-1].v)*100).toFixed(1),'guida dopo 1ª %':Math.round(100*L1.filter(x=>x.el[0].pm).length/(L1.length||1)),'camp ±':(lv(x=>x.el[0].v-x.el[0].c0)*100).toFixed(1),'gradim':Math.round(av(x=>x.app)),'min-max':Math.round(av(x=>x.amin))+'-'+Math.round(av(x=>x.amax)),'cade %':pc(x=>x.fell),'PERSE %':pc(x=>x.over||x.lost),'anni':g.some(x=>x.over||x.lost)?(g.filter(x=>x.over||x.lost).reduce((a,x)=>a+(x.y1!=null?x.y1:x.yrs),0)/g.filter(x=>x.over||x.lost).length).toFixed(1):'-','finite %':pc(x=>x.over),'dopo':['min','new','succ'].map(k=>g.reduce((a,x)=>a+((x.dopo||{})[k]||0),0)).join('/'),'tornati':g.reduce((a,x)=>a+(x.back||0),0),'persone':(av(x=>x.pers||0)).toFixed(1),'impegni':av(x=>x.conti).toFixed(1),'mancati':av(x=>x.rotti).toFixed(1),'vicende':(av(x=>x.arc||0)).toFixed(1),'ultim.':av(x=>x.ult).toFixed(1),'resa':av(x=>x.resa).toFixed(1),'sfide':av(x=>x.sfide).toFixed(1),'leggi':av(x=>x.laws).toFixed(0),'senza risp.':g.reduce((a,x)=>a+x.unans,0),'err':g.reduce((a,x)=>a+x.err.length,0)};
    if(Object.keys(why).length)T[`${d} ${s} ${z}`]['perché']=Object.entries(why).map(x=>x[0]+':'+x[1]).join('|')})));
   console.table(T);const er={};all.forEach(x=>x.err.forEach(e=>er[e]=(er[e]||0)+1));const un={};all.forEach(x=>x.unk.forEach(e=>un[e]=(un[e]||0)+1));
   if(Object.keys(er).length)console.log('ERRORI',er);if(Object.keys(un).length)console.log('FINESTRE SENZA RISPOSTA',un);
