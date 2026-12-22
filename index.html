@@ -2327,8 +2327,8 @@ function guideCard(k){if(!S||!S.tut||S.tut[k]||!GUIDE[k])return '';const [t,x]=G
 function helpModal(){const sec=[['Come si vince','Non c’è un’unica vittoria: accumuli punti storici governando, vincendo elezioni, mantenendo le promesse e raggiungendo gli obiettivi di carriera (scheda Partito). La carriera finisce se il partito ti sfiducia, se perdi tre elezioni di fila, se resti senza seggi per due elezioni o se uno sfidante interno ti batte al congresso. Lo sfidante cresce quando i sondaggi sono sotto l’ultimo risultato, quando il partito è diviso e quando resti a lungo fuori dal governo: in «Da fare ora» compare l’avviso in tempo.'],
  ['Quanto si può crescere','Più voti hai guadagnato dall’inizio della legislatura, meno rende la mossa successiva. Le perdite invece contano per intero. Il margine rimasto è nella scheda Elettorato e dipende dalla difficoltà. Dopo il voto i sondaggi ripartono dal risultato delle urne.'],
  ['Settimane e capitale politico','Il gioco va a settimane, tredici per trimestre. Il capitale politico serve per leggi, bilancio e iniziative: quello che non usi resta, fino a 7. «Avanza» salta le settimane vuote e si ferma quando c’è una decisione da prendere, una legge in votazione o una scadenza.'],
- ['Campagna','Otto settimane, tre azioni ciascuna. Comizi, spot, temi, attacchi e occasioni spostano i voti regione per regione. A metà campagna c’è il dibattito TV.'],
- ['Parlamento','Le leggi passano in commissione, dove gli alleati chiedono emendamenti. Nel voto alcuni parlamentari della maggioranza possono ribellarsi; in Italia, sulle leggi istituzionali e sui diritti, il voto è segreto. La questione di fiducia ricompatta la maggioranza ma logora gli alleati. In Italia, Spagna e Grecia puoi governare per decreto, ma il Parlamento deve convertirlo.'],
+ ['Campagna','Otto settimane, tre azioni ciascuna. Comizi, spot, temi, attacchi e occasioni spostano i voti regione per regione. A metà campagna c’è il dibattito TV. Nella prima settimana si decidono liste, stile, slogan e programma: il riquadro «Da decidere» elenca quello che manca. Dopo il voto, «Perché è andata così» mostra in quali gruppi hai guadagnato o perso, con la causa.'],
+ ['Parlamento','Le leggi passano in commissione, dove gli alleati chiedono emendamenti. Nel voto alcuni parlamentari della maggioranza possono ribellarsi; in Italia, sulle leggi istituzionali e sui diritti, il voto è segreto. La questione di fiducia ricompatta la maggioranza ma logora gli alleati. In Italia, Spagna e Grecia puoi governare per decreto, ma il Parlamento deve convertirlo. Nella scheda Leggi puoi cercare per parola; «Da valutare adesso» propone tre testi vicini al tuo partito che oggi avrebbero i voti. Le frecce indicano quanto un gruppo sarà contento o scontento.'],
  ['Governo','Bilancio, ministri, parti sociali, crisi in più tappe ed eventi. Gli alleati hanno un indice di fiducia: sotto 18 possono lasciare. Le opposizioni possono sfiduciare singoli ministri.'],
  ['Consenso','Ripetere la stessa mossa rende sempre meno: interviste, tavoli, attacchi e comizi funzionano se li alterni. Ogni nuova legge popolare rende meno della precedente, quelle che colpiscono qualcuno pesano di più. Governare logora col tempo. Se lasci salire il deficit molto oltre il livello che hai trovato, i mercati e gli elettori presentano il conto.'],
  ['Elezioni intermedie','Ogni primavera si vota in due grandi città, ogni cinque anni per il Parlamento europeo; in alcuni Paesi ci sono anche regionali. Sono un test per il governo.'],
@@ -5230,7 +5230,7 @@ function hemi(seats,ord,total){
 function stripBar(){if(!S)return '';const tot=Object.values(S.seats).reduce((a,b)=>a+b,0)||1;return '<div class="strip" aria-hidden="true">'+order().map(p=>`<i style="width:${(S.seats[p]||0)/tot*100}%;background:${col(p)}"></i>`).join('')+'</div>'}
 function pbars(sh,ids,prev){const mx=Math.max(...ids.map(p=>sh[p]||0));return '<div class="stack" style="gap:6px">'+ids.map(p=>{const v=sh[p]||0;const d=prev?v-(prev[p]||0):null;
  return `<div class="pbar"><span class="row" style="gap:6px">${sym(p)}<b style="font-weight:600">${esc(lab(p))}</b></span><span class="tr"><i style="width:${v/mx*100}%;background:${col(p)}"></i></span><span class="v">${pct(v)}${d!==null&&Math.abs(d)>.002?`<br><small class="${d>0?'ok':'ko'}">${d>0?'+':''}${fmt1(d*100)}</small>`:''}</span></div>`}).join('')+'</div>'}
-function sparkline(arr,good){if(arr.length<2)return '<svg></svg>';const mn=Math.min(...arr),mx=Math.max(...arr);const rg=mx-mn||1;const w=100,h=28;
+function sparkline(arr,good){if(arr.length<2)return '';const mn=Math.min(...arr),mx=Math.max(...arr);const rg=mx-mn||1;const w=100,h=28;
  const pts=arr.map((v,i)=>[i/(arr.length-1)*w,h-3-(v-mn)/rg*(h-6)]);const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');const l=pts[pts.length-1];
  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><circle cx="${l[0]}" cy="${l[1]}" r="2.2" fill="var(--accent)"/></svg>`}
 function pollChart(){
@@ -10261,8 +10261,8 @@ function momentRows(){
  const H=S.hist||[];if(H.length<3)return [];
  const d=[];for(let i=1;i<H.length;i++)d.push({i,t:H[i].t,v:(H[i].sh[S.me]||0)-(H[i-1].sh[S.me]||0)});
  const up=[...d].sort((a,b)=>b.v-a.v).slice(0,3).filter(x=>x.v>.002);const dn=[...d].sort((a,b)=>a.v-b.v).slice(0,3).filter(x=>x.v<-.002);
- const why=t=>{const c=(S.chron||[]).filter(x=>x.t===t||x.t===t-1).slice(-2).map(x=>x.s);return c.length?c.join(' · '):''};
- return [...up.map(x=>({...x,s:why(x.t)})),...dn.map(x=>({...x,s:why(x.t)}))];
+ const why=(t,v)=>window.momentWhy?momentWhy(t,v):'';
+ return [...up.map(x=>({...x,s:why(x.t,x.v)})),...dn.map(x=>({...x,s:why(x.t,x.v)}))];
 }
 function statsCard(){
  const H=S.hist||[];if(H.length<2)return '';
@@ -10273,12 +10273,12 @@ function statsCard(){
  const mr=momentRows();
  if(mr.length)h+='<div class="lbl" style="margin-top:6px">Momenti decisivi</div><div class="stack" style="gap:6px">'+mr.map(x=>`<div class="row sp wrapr" style="gap:8px;font-size:14px"><span style="flex:1;min-width:160px"><b>${esc(seasonLabel(x.t))}</b>${x.s?'<br><span class="note">'+esc(x.s)+'</span>':''}</span><span class="mono ${x.v>0?'ok':'ko'}">${x.v>0?'▲':'▼'} ${sgn(x.v*100)} punti</span></div>`).join('')+'</div>';
  if(S.share0&&S.sat0){
-  const now=computeShares().nat;const rows=[];
+  const now=S.over&&S.lastRes&&S.lastRes.nat&&S.lastRes.t===S.t?S.lastRes.nat:computeShares().nat;const rows=[];
   rows.push(['Voti del tuo partito',pct(S.share0[S.me]||0),pct(now[S.me]||0),(now[S.me]||0)-(S.share0[S.me]||0),.003,0,100]);
   if(S.seats0)rows.push(['Seggi',S.seats0[S.me]||0,S.seats[S.me]||0,(S.seats[S.me]||0)-(S.seats0[S.me]||0),3,0,1]);
   if(S.econ0){[['Disoccupazione','u'],['Inflazione','i'],['Deficit','def']].forEach(([n,k])=>{if(S.econ0[k]!=null&&E()[k]!=null)rows.push([n,fmt1(S.econ0[k])+'%',fmt1(E()[k])+'%',E()[k]-S.econ0[k],.1,1,1])})}
   const gd=GROUPS.map(g=>({n:g.name,a:S.sat0[g.id],b:S.sat[g.id],d:S.sat[g.id]-S.sat0[g.id]})).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,3);
-  h+='<div class="lbl" style="margin-top:6px">Dalla partenza a oggi</div><table class="tbl"><thead><tr><th></th><th class="r">Inizio</th><th class="r">Ora</th><th class="r">Δ</th></tr></thead><tbody>'+rows.map(([n,a,b,d,th,inv,pctDelta])=>{const good=inv?-d:d;const dd=pctDelta===100?sgn(d*100)+' pt':sgn(d);return `<tr><td>${n}</td><td class="r">${a}</td><td class="r">${b}</td><td class="r ${cls(good,th)}">${arr(good,th)} ${dd}</td></tr>`}).join('')+'</tbody></table>';
+  h+='<div class="lbl" style="margin-top:6px">Dalla partenza a oggi</div><table class="tbl"><thead><tr><th></th><th class="r">Inizio</th><th class="r">Ora</th><th class="r">Δ</th></tr></thead><tbody>'+rows.map(([n,a,b,d,th,inv,pctDelta])=>{const good=inv?-d:d;const dd=pctDelta===100?sgn(d*100)+' pt':n==='Seggi'?(d>0?'+':'')+d:sgn(d);return `<tr><td>${n}</td><td class="r">${a}</td><td class="r">${b}</td><td class="r ${cls(good,th)}">${arr(good,th)} ${dd}</td></tr>`}).join('')+'</tbody></table>';
   h+='<div class="lbl" style="margin-top:6px">I gruppi che sono cambiati di più</div>'+gd.map(g=>`<div class="row sp" style="font-size:14px"><span>${esc(g.n)}</span><span class="mono ${cls(g.d,.5)}">${Math.round(g.a)} → ${Math.round(g.b)}</span></div>`).join('');
  }
  h+=`<div class="row wrapr" style="gap:8px;margin-top:10px"><button class="btn" data-a="shopen">Condividi la partita</button><button class="btn" data-a="rpopen">Rivedi la partita</button></div></div>`;
@@ -11193,7 +11193,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='130';
+window.GAME_VERSION='131';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -11395,7 +11395,7 @@ programCard=function(){const pr=S.prog;
  ${sec('goal','Obiettivi economici','Traguardi su disoccupazione, crescita, prezzi, deficit e debito.',goals,false,nG)}
  ${sec('law','Leggi che prometti di approvare','Ordinate per gradimento tra i tuoi elettori. Se governi, dovrai farle approvare.',laws,true,nL)}
  ${refs?sec('ref','Riforme costituzionali','Cambiamenti alle istituzioni che i tuoi elettori vedono bene.',refs,false,nR):''}
- <div class="sub">${d.length?`<details class="rev" data-det="rev" ${getDet('rev')?'open':''}><summary>Rivedi le tue ${d.length} ${d.length===1?'scelta':'scelte'}</summary><div class="list">${d.map(id=>`<button data-rm="${E(pkey(id))}" aria-label="Togli: ${E(promName(id))}"><span>${E(promName(id))}</span><b>Togli ✕</b></button>`).join('')}</div></details>`:''}<div class="t"><b>${d.length?`${d.length} ${d.length===1?'promessa scelta':'promesse scelte'}`:'Nessuna promessa scelta'}</b>${left>0?`Ne puoi aggiungere ancora ${left}.`:'Hai raggiunto il massimo: togline una per sceglierne un’altra.'}</div><button class="btn pri" data-a="progok" ${d.length?'':'disabled'}>Presenta il programma</button></div></div>`};
+ <div class="sub">${d.length?`<details class="rev" data-det="rev" ${getDet('rev')?'open':''}><summary>Rivedi le tue ${d.length} ${d.length===1?'scelta':'scelte'}</summary><div class="list">${d.map(id=>`<button data-rm="${E(pkey(id))}" aria-label="Togli: ${E(promName(id))}"><span>${E(promName(id))}</span><b>Togli ✕</b></button>`).join('')}</div></details>`:''}<div class="t"><b>${d.length?`${d.length} ${d.length===1?'promessa scelta':'promesse scelte'}`:'Nessuna promessa scelta'}</b>${left>0?`Ne puoi aggiungere ancora ${left}.`:'Hai raggiunto il massimo: togline una per sceglierne un’altra.'}</div>${d.length&&d.length<PROG_MAX?'<p class="note wa">Dopo averlo presentato non si può più cambiare.</p>':''}<button class="btn pri" data-a="progok" ${d.length?'':'disabled'}>Presenta il programma (${d.length} su ${PROG_MAX})</button></div></div>`};
 document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.matches&&t.matches('.pg details[data-det]')&&typeof S!=='undefined'&&S){S.ui.pdet=S.ui.pdet||{};S.ui.pdet[t.getAttribute('data-det')]=t.open}},true);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rm]');if(!b||typeof S==='undefined'||!S)return;const k=b.getAttribute('data-rm');S.progDraft=(S.progDraft||[]).filter(x=>pkey(x)!==k);const y=window.scrollY;render();window.scrollTo(0,y)},true);
 })();
@@ -11672,7 +11672,7 @@ function draftPage(){
  else if(st===2){body=`<div class="card"><h3>Clausole ed emendamenti</h3><p class="note">Aggiungi clausole per ottenere più voti o per orientare la legge. Quelle scelte sono elencate sotto il pulsante.</p>${clauseUI(l0)}</div>`}
  else if(st===3){const vt=voteLaw(l);const money=(l.cost?`<span class="chip">${l.cost>0?'Costa':'Risparmia'} ${fmt1(Math.abs(l.cost))}% PIL</span>`:'')+(l.rev?`<span class="chip">${l.rev>0?'Gettito +':'Gettito −'}${fmt1(Math.abs(l.rev))}% PIL</span>`:'');
   body=`<div class="card"><h3>Conti</h3><div class="row wrapr" style="gap:6px">${money||'<span class="note">Nessun impatto diretto sul bilancio.</span>'}</div></div><div class="card"><h3>Gruppi sociali</h3><div class="row wrapr" style="gap:5px">${fxAll||'<span class="note">Nessun effetto marcato.</span>'}</div></div><div class="card"><h3>Previsione di voto</h3>${voteBar(vt)}<p class="note" style="margin-top:6px">${vt.pass?'Con queste scelte la legge passerebbe.':'Con queste scelte la legge non avrebbe i numeri: cambia livello, clausole o cerca alleati.'}</p></div>`}
- else{body=`<div class="card"><h3>Pronta per il Parlamento</h3><p class="note">Scegli come presentarla: ordinaria, decreto o con fiducia, dove previsti.</p></div>`+lawCardInner(l,'pm','')}
+ else{body=`<div class="card"><h3>Pronta per il Parlamento</h3><p class="note">Alla presentazione vedi le richieste degli alleati e scegli se seguire l’iter ordinario, usare un decreto o porre la fiducia.</p></div>`+lawCardInner(l,'pm','').replace(/<button class="btn sm" data-a="law" data-v="[^"]*:(dl|fid)"[^>]*>[^<]*<\/button>/g,'').replace(/(data-v="[^"]*:ddl"[^>]*>)(Disegno di legge|Presenta) ·/,'$1Presenta al Parlamento ·')}
  const prev=st>0?`<button class="btn" data-a="drstep" data-v="${st-1}">← Indietro</button>`:'<span></span>';
  const next=st<STEPS.length-1?`<button class="btn pri" data-a="drstep" data-v="${st+1}">Avanti: ${STEPS[st+1][0]} →</button>`:'';
  return `<div class="drpage"><div class="row sp wrapr" style="margin:10px 0"><button class="btn sm" data-a="drclose">← Tutte le leggi</button><span class="note">Fascicolo del disegno di legge · fase ${st+1} di ${STEPS.length}</span></div>${nav}<div class="stack">${body}</div><div class="row sp" style="margin:14px 0 70px;gap:8px">${prev}${next}</div></div>`}
@@ -12284,10 +12284,12 @@ if(typeof document!=='undefined'&&!document.getElementById('lr96')){const st=doc
 .lrow .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
 .lrow .dot.y{background:var(--good)}.lrow .dot.n{background:var(--bad)}.lrow .dot.a{background:var(--line)}
 @media(max-width:560px){.lrow .lm .chip.cat{display:none}}`;document.head.appendChild(st)}
-const f2=x=>Math.abs(x)<.1?Math.abs(x).toFixed(2).replace('.',','):fmt1(Math.abs(x));
-function moneyTag(l){const n=(l.cost||0)-(l.rev||0);return Math.abs(n)<.004?'':`<span class="chip">${n>0?'Costa':'Rende'} ${E(f2(n))}% PIL</span>`}
-function allFx(l){const f=Object.entries(l.g||{}).filter(x=>x[1]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));return f.length?`<div class="lbl" style="margin-top:10px">Effetti sui gruppi</div><div class="row wrapr" style="gap:5px">${f.map(([g,v])=>`<span class="chip ${v>0?'up':'dn'}">${v>0?'+':'−'} ${E(GN[g]?GN[g].name:g)}</span>`).join('')}</div>`:''}
-function pmFoot(l0,l){let vt=null;try{vt=voteLaw(l)}catch(e){}return (vt?`<div class="lbl">Previsione del voto</div>${voteBar(vt)}`:'')+(window.covUI?covUI(l0,l):'')+`<div class="row wrapr" style="gap:6px;margin-top:10px"><button class="btn pri" data-a="dropen" data-v="${l0.id}">Apri il fascicolo e presenta →</button></div>`}
+const f2=x=>Math.abs(x)<.005?'meno di 0,01':Math.abs(x)<.1?Math.abs(x).toFixed(2).replace('.',','):fmt1(Math.abs(x));
+function moneyTag(l){try{if(parOf(l))l=composeLaw(l,curLv(l.id),clsOf(l.id))}catch(e){}const n=(l.cost||0)-(l.rev||0);if(Math.abs(n)<.004)return '';const t=n>0?(!l.cost?'Meno entrate':'Costa'):(!l.rev?'Risparmia':'Rende');return `<span class="chip ${n>0?'dn':'up'}">${t} ${E(f2(n))}% PIL</span>`}
+/* forza dell'effetto: una, due o tre frecce */
+const arw=v=>(v>0?'▲':'▼').repeat(Math.abs(v)<3?1:Math.abs(v)<6?2:3);
+function allFx(l){const f=Object.entries(l.g||{}).filter(x=>x[1]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));return f.length?`<div class="lbl" style="margin-top:10px">Effetti sui gruppi</div><div class="row wrapr" style="gap:5px">${f.map(([g,v])=>`<span class="chip ${v>0?'up':'dn'}">${arw(v)} ${E(GN[g]?GN[g].name:g)}</span>`).join('')}</div>`:''}
+function pmFoot(l0,l){let vt=null;try{vt=voteLaw(l)}catch(e){}return (vt?`<div class="lbl">Previsione del voto</div>${voteBar(vt)}`:'')+(window.covUI?covUI(l0,l):'')+`<div class="row wrapr" style="gap:6px;margin-top:10px"><button class="btn pri" data-a="law" data-v="${l0.id}:ddl" ${S.cap<(l.cap||1)?'disabled':''}>${S.cap<(l.cap||1)?'Serve più capitale politico':'Presenta'} · ${l.cap||1}</button><button class="btn" data-a="dropen" data-v="${l0.id}">Modifica il testo</button></div>`}
 function lrow(l0,mode,dot){
  const open=S.ui.lo===l0.id;let body='';
  if(open){let l=l0;try{l=composeLaw(l0,parOf(l0)?curLv(l0.id):null,clsOf(l0.id))}catch(e){}
@@ -12322,18 +12324,33 @@ function forceView(){
  if(!all.length)return '<p class="note">Non hai ancora approvato leggi in questa partita.</p>'+baseView();
  const by={};all.forEach(l=>(by[l.cat]=by[l.cat]||[]).push(l));
  return `<p class="note" style="margin:0 0 10px">Le leggi in vigore nel tuo Paese: quelle di partenza e quelle approvate in partita. Aprine una per vedere gli effetti, modificarla o proporne l’abrogazione.</p>`+CATS.filter(([k])=>by[k]).map(([k,n])=>`<h3 style="margin:14px 0 6px">${E(n)} <span class="note">(${by[k].length})</span></h3>`+by[k].map(rowForce).join('')).join('')+baseView()}
+/* tre proposte utili adesso: promesse da mantenere, gruppi scontenti, numeri in Parlamento, costo sostenibile */
+let SG={k:'',v:[]};
+function suggest(){const k=[S.t,S.wk||0,S.passed.length,(S.pipe||[]).length,S.me,CID(),S.gid].join('|');if(SG.k===k)return SG.v;
+ const prom=new Set((S.prog&&S.prog.ruled!==false&&S.prog.list||[]).filter(x=>x.startsWith('law:')).map(x=>x.split(':')[1]));const inPipe=new Set((S.pipe||[]).map(x=>x.l&&x.l.id));const pop=POP();
+ const c=[];LAWS.forEach(l=>{if(!lawAvail(l)||l.ct||S.passed.includes(l.id)||inPipe.has(l.id)||S.blocked[l.id])return;const s=support(S.me,l);if(s<=1&&!prom.has(l.id))return;
+  let v=0,bg=null,bv=0;Object.entries(l.g||{}).forEach(([g,x])=>{const need=1+Math.max(0,55-(S.sat[g]||50))/20,q=x*(pop[g]||.1)*need;v+=q;if(x>0&&q>bv){bv=q;bg=g}});
+  const net=(l.cost||0)-(l.rev||0);v-=net*(E_().def>4?6:3);if(prom.has(l.id))v+=4;c.push({l,v,bg,net,pr:prom.has(l.id)})});
+ c.sort((a,b)=>b.v-a.v);const out=[];for(const x of c.slice(0,24)){let ok=false;try{ok=voteLaw(x.l,null,{prev:true}).pass}catch(e){}if(!ok&&!x.pr)continue;if(!x.pr&&out.some(y=>y.l.cat===x.l.cat||y.bg===x.bg))continue;x.ok=ok;out.push(x);if(out.length===3)break}
+ SG={k,v:out};return out}
+const E_=()=>M()&&S.econ?S.econ:{def:3};
+function sugCard(){let v=[];try{v=suggest()}catch(e){return ''}if(!v.length)return '';
+ return `<div class="card" style="margin:0 0 12px;border-color:var(--accent)"><h3>Da valutare adesso</h3><p class="note" style="margin:0 0 6px">Vicine al tuo partito e con un effetto utile oggi. Non sono obblighi.</p>${v.map(x=>`<button class="btn" data-a="lsug" data-v="${x.l.id}" style="width:100%;text-align:left;margin-top:6px"><b>${E(lawName(x.l))}</b><span>${[x.pr?'promessa elettorale':'',x.bg?'piace a: '+E(GN[x.bg].name.toLowerCase())+' (soddisfazione '+Math.round(S.sat[x.bg])+')':'',x.ok?'oggi passerebbe':'oggi non ha i voti',x.net>.004?(x.l.cost?'costa ':'toglie entrate per ')+E(f2(x.net))+'% PIL':x.net<-.004?'migliora i conti di '+E(f2(x.net))+'% PIL':'non pesa sui conti'].filter(Boolean).join(' · ')}</span></button>`).join('')}</div>`}
 function propView(){
  const ls=LAWS.filter(l=>lawAvail(l)&&!l.ct&&!S.passed.includes(l.id)&&(!S.ui.lcat||l.cat===S.ui.lcat)&&lpass(l));
  let open=ls.map(l=>({l,s:support(S.me,l)})).sort((a,b)=>b.s-a.s).map(x=>x.l);
  const vf=LF().vote;if(vf)open=open.filter(l=>{try{return !!voteLaw(l).pass===(vf==='y')}catch(e){return false}});
+ const sug=nF()||S.ui.lmore>PAGE||(LF().sort&&LF().sort!=='prog')?'':sugCard();
  open=lsort(open);if(S.ui.lbump){const i=open.findIndex(x=>x.id===S.ui.lbump);if(i>0)open.unshift(open.splice(i,1)[0]);S.ui.lbump=null}
  const n=S.ui.lmore||PAGE;const shown=open.slice(0,n);
  const ct=CO().bicam?LAWS.filter(l=>lawAvail(l)&&l.ct&&!S.passed.includes(l.id)&&(!S.ui.lcat||l.cat===S.ui.lcat)):[];
- return `<div class="lrow ${S.ui.lo==='_elaw'?'open':''}"><button class="lh" data-a="lopen" data-v="_elaw"><span class="ln">Legge elettorale</span><span class="lm"><span class="chip">${E(LAWK(S.elaw).name)}</span></span><span class="lc">›</span></button>${S.ui.lo==='_elaw'?'<div class="lb">'+elawCard()+'</div>':''}</div>`+`<p class="note" style="margin:0 0 10px">${open.length} leggi${nF()?' con i filtri scelti':' ancora da fare'}. La previsione di voto tiene conto di posizioni, alleati e veti.${SEN()&&S.const.sen==='perfetto'?' Ogni legge deve passare identica alla Camera e al Senato.':''}</p>`+shown.map(l=>lrow(l,'pm',fdot(l))).join('')+
+ return `<div class="lrow ${S.ui.lo==='_elaw'?'open':''}"><button class="lh" data-a="lopen" data-v="_elaw"><span class="ln">Legge elettorale</span><span class="lm"><span class="chip">${E(LAWK(S.elaw).name)}</span></span><span class="lc">›</span></button>${S.ui.lo==='_elaw'?'<div class="lb">'+elawCard()+'</div>':''}</div>`+sug+`<p class="note" style="margin:0 0 10px">${open.length} leggi${nF()?' con i filtri scelti':' ancora da fare'}. La previsione di voto tiene conto di posizioni, alleati e veti.${SEN()&&S.const.sen==='perfetto'?' Ogni legge deve passare identica alla Camera e al Senato.':''}</p>`+shown.map(l=>lrow(l,'pm',fdot(l))).join('')+
  (open.length>n?`<div class="row" style="justify-content:center;margin:12px 0"><button class="btn" data-a="lmore" data-v="${n+PAGE}">Mostra altre ${Math.min(PAGE,open.length-n)} (${open.length-n} restanti)</button></div>`:(n>PAGE?`<div class="row" style="justify-content:center;margin:12px 0"><button class="btn sm" data-a="lmore" data-v="${PAGE}">Mostra meno</button></div>`:''))+
  (ct.length?`<h3 style="margin:16px 0 6px">Riforme costituzionali <span class="note">(${ct.length})</span></h3><p class="note">Hanno un iter proprio: si gestiscono dalla scheda Costituzione.</p>`:'')}
 const LF=()=>(S.ui.lf=S.ui.lf||{});
-function lpass(l){const f=LF();if(f.grp&&!((l.g||{})[f.grp]>0))return false;if(f.pen&&((l.g||{})[f.pen]<0))return false;
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ');
+function lpass(l){const f=LF();if(f.q){const t=norm(lawName(l)+' '+(l.d||'')+' '+catName(l.cat));if(!norm(f.q).split(/\s+/).filter(Boolean).every(w=>t.includes(w)))return false}
+ if(f.grp&&!((l.g||{})[f.grp]>0))return false;if(f.pen&&((l.g||{})[f.pen]<0))return false;
  if(f.bud==='cost'&&!(l.cost>0))return false;if(f.bud==='save'&&!(l.cost<0))return false;if(f.bud==='rev'&&!(l.rev>0))return false;if(f.bud==='neutral'&&(l.cost||l.rev))return false;
  if(f.dl&&!l.dl)return false;return true}
 function lsort(a){const f=LF();const k=f.sort||'prog';
@@ -12342,12 +12359,13 @@ function lsort(a){const f=LF();const k=f.sort||'prog';
  if(k==='grp'&&f.grp)return a.slice().sort((x,y)=>(y.g[f.grp]||0)-(x.g[f.grp]||0));
  if(k==='az')return a.slice().sort((x,y)=>lawName(x).localeCompare(lawName(y),'it'));
  return a}
-function nF(){const f=LF();return ['grp','pen','bud','vote','dl'].filter(k=>f[k]).length+(S.ui.lcat?1:0)}
+function nF(){const f=LF();return ['q','grp','pen','bud','vote','dl'].filter(k=>f[k]).length+(S.ui.lcat?1:0)}
 function ch(k,v,t){const f=LF();const on=(f[k]||'')===v;return `<button class="btn sm ${on?'on pri':''}" data-a="lf" data-v="${k}:${v}">${t}</button>`}
+const srch=()=>`<div style="margin:0 0 10px;position:relative"><input type="search" data-lq id="lq96" value="${E(LF().q||'')}" placeholder="Cerca una legge: pensioni, affitti, scuola…" aria-label="Cerca una legge" autocomplete="off" enterkeyhint="search" style="width:100%;box-sizing:border-box;min-height:46px;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)"></div>`;
 function filt(){const f=LF();const G=GROUPS.map(g=>[g.id,g.name]);
  const row=(t,b)=>`<div style="margin:8px 0 2px"><span class="note">${t}</span></div><div class="row wrapr" style="gap:6px">${b}</div>`;
- const n=nF();
- return `<details class="lfilt" style="margin:0 0 10px"${n?' open':''}><summary class="btn sm" style="display:inline-block">Filtri${n?' ('+n+' attivi)':''} ▾</summary><div class="card" style="margin-top:6px">`+
+ const n=nF()-(f.q?1:0);
+ return srch()+`<details class="lfilt" style="margin:0 0 10px"${n?' open':''}><summary class="btn sm" style="display:inline-block">Filtri${n?' ('+n+' attivi)':''} ▾</summary><div class="card" style="margin-top:6px">`+
  row('Tema',`<button class="btn sm ${!S.ui.lcat?'on pri':''}" data-a="lcat" data-v="">Tutti</button>`+CATS.map(([k,nn])=>`<button class="btn sm ${S.ui.lcat===k?'on pri':''}" data-a="lcat" data-v="${k}">${E(nn)}</button>`).join(''))+
  row('Favorisce',ch('grp','','Chiunque')+G.map(([k,nn])=>ch('grp',k,E(nn))).join(''))+
  row('Non penalizza',ch('pen','','Nessun vincolo')+G.map(([k,nn])=>ch('pen',k,E(nn))).join(''))+
@@ -12384,11 +12402,13 @@ act=function(a,v){
  if(a==='lsub'){S.ui.lsub=v;S.ui.lmore=0;render();return}
  if(a==='lmore'){S.ui.lmore=+v;render();return}
  if(a==='brep'){S.ui.lsub='prop';S.ui.lf={};S.ui.lcat='';S.ui.lo=v;const R=LAWS.find(x=>x.id===v);S.ui.lbump=v;render();return}
+ if(a==='lsug'){S.ui.lo=v;S.ui.lbump=v;S.ui.lmore=0;render();const e=typeof document!=='undefined'&&document.querySelector('.lrow.open');if(e&&e.scrollIntoView)e.scrollIntoView({block:'start'});return}
  if(a==='lopen'){S.ui.lo=S.ui.lo===v?null:v;render();return}
  if(a==='vopen'){S.ui.vopen=S.ui.vopen||{};S.ui.vopen[v]=!S.ui.vopen[v];render();return}
  if(a==='lcat'){S.ui.lmore=0}
  if(a==='lf'){const [k,x]=String(v).split(':');const f=LF();if(k==='reset'){S.ui.lf={};S.ui.lcat=''}else{f[k]=x;if(k==='grp'&&!x&&f.sort==='grp')f.sort=''}S.ui.lmore=0;render();return}
  return _act.apply(this,arguments)};
+if(typeof document!=='undefined'&&document.addEventListener){let tm=0;document.addEventListener('input',e=>{const t=e.target;if(!t||!t.matches||!t.matches('[data-lq]')||!S)return;LF().q=t.value;S.ui.lmore=0;clearTimeout(tm);tm=setTimeout(()=>{const y=window.scrollY;render();window.scrollTo(0,y);const n=document.getElementById('lq96');if(n){n.focus();try{n.setSelectionRange(n.value.length,n.value.length)}catch(x){}}},250)},true)}
 })();
 
 /* ===== v110: scheda «Aula» (Parlamento e voto) e Capo dello Stato in ogni Paese ===== */
@@ -12883,7 +12903,7 @@ window.taxCard=function(){
  h+=d.br.map((x,i)=>{const hi=i+1<d.br.length?d.br[i+1][0]:null;return line(`${i?'Da '+money(x[0]):'Fino a '+money(hi||0)}${i&&hi?' a '+money(hi):i?' in su':''}`,`<span class="row wrapr" style="gap:10px">${pm&&i?`<span class="row" style="gap:4px"><span class="note">soglia</span><button class="btn sm" data-a="tax" data-v="t:${i}:-1" aria-label="Abbassa la soglia">−</button><button class="btn sm" data-a="tax" data-v="t:${i}:1" aria-label="Alza la soglia">+</button></span>`:''}${stepper('r',i,num(x[1])+'%',!pm)}</span>`)}).join('');
  if(pm)h+=`<div class="row wrapr" style="gap:6px;margin-top:8px"><button class="btn sm" data-a="tax" data-v="add:0:0" ${d.br.length>=8?'disabled':''}>Aggiungi uno scaglione in alto</button><button class="btn sm" data-a="tax" data-v="del:0:0" ${d.br.length<=2?'disabled':''}>Togli lo scaglione più alto</button><button class="btn sm" data-a="tax" data-v="flat:0:0">Aliquota unica</button></div>`;
  h+=`<div class="lbl" style="margin-top:14px">Consumi e imprese</div>`;
- if(d.vat)h+=line('IVA ordinaria',stepper('v',0,num(d.vat[0])+'%',!pm))+line('IVA ridotta',stepper('v',1,num(d.vat[1])+'%',!pm));
+ const ivaL=S.passed.includes('iva')?(S.lawLv&&S.lawLv.iva!=null?+S.lawLv.iva:2):0;if(d.vat)h+=line('IVA ordinaria'+(ivaL?` <span class="note">· di cui −${num(ivaL)} per la legge approvata</span>`:''),stepper('v',0,num(Math.max(0,d.vat[0]-ivaL))+'%',!pm))+line('IVA ridotta',stepper('v',1,num(d.vat[1])+'%',!pm));
  else h+=line('IVA','<span class="note">Non esiste un’IVA nazionale</span>');
  h+=line('Imposta sui profitti delle imprese',stepper('c',0,num(d.corp)+'%',!pm));
  h+=`<div class="lbl" style="margin-top:14px">Quanto si paga di imposta sul reddito</div><table class="tbl"><tbody>${[['Reddito basso',.2],['Reddito mediano',.5],['Reddito alto',.9],['Il 1% più ricco',.99]].map(([l,p])=>{const y=inc(p),t0=taxOf(now.br,y),t1=taxOf(d.br,y);return `<tr><td>${l}<br><small class="muted">${money(y)}</small></td><td class="r">${money(t1)}<br><small class="${t1<t0-1?'ok':t1>t0+1?'ko':'muted'}">${num(t1/y*100)}% medio${Math.abs(t1-t0)>1?' ('+(t1>t0?'+':'−')+money(Math.abs(t1-t0))+')':''}</small></td></tr>`}).join('')}</tbody></table>`;
@@ -13617,7 +13637,7 @@ function diff(a,b){const c=[];const push=(n,d,min,dec,inv)=>{if(Math.abs(d)>=min
  const pd=Object.keys(b.ps).filter(p=>p!==S.me&&a.ps[p]!=null&&S.P[p]).map(p=>[p,b.ps[p]-a.ps[p]]).filter(x=>Math.abs(x[1])>=1).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])).slice(0,2);pd.forEach(([p,d])=>push('Fiducia '+(typeof lab==='function'?lab(p):p),d,1,0));
  return c}
 function show(lines,chips,cls){if(typeof document==='undefined'||!document.body||(!lines.length&&!chips.length))return;let t=document.getElementById('toast113');if(!t){t=document.createElement('div');t.id='toast113';t.setAttribute('role','status');t.setAttribute('aria-live','polite');t.addEventListener('click',()=>t.classList.remove('on'));document.body.appendChild(t)}
- t.innerHTML=lines.map(x=>'<p>'+E_(x)+'</p>').join('')+(chips.length?'<div>'+chips.join('')+'</div>':'');t.className='on '+(cls||'');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),Math.min(9000,3600+lines.join('').length*32))}
+ t.innerHTML=lines.map(x=>'<p>'+E_(x)+'</p>').join('')+(chips.length?'<div>'+chips.join('')+'</div>':'');t.className='on '+(cls||'');t.dataset.s=S.screen;clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),Math.min(9000,3600+lines.join('').length*32))}
 window.toast113=show;
 function newLog(a){const out=[];for(const x of S.log){if(x===a.l0)break;out.push(x.s);if(out.length>=12)break}return out}
 let depth=0;
@@ -13627,7 +13647,9 @@ act=function(a,v){
  const pre=meter();depth++;let r;try{r=_act.apply(this,arguments)}finally{depth--}
  try{after(a,pre)}catch(e){}
  return r};
-function after(a,pre){if(!pre||!S||S.modal)return;const now=meter();if(!now||now.scr!==pre.scr)return;
+function after(a,pre){if(!pre||!S)return;
+ if(S.modal){const m=S.modal;if(a==='evc'&&m.kind==='event'&&m.res!=null&&m.fx==null){const n=meter();if(n){m.fx=diff(pre,n).map(x=>x.replace('class="tc ','class="chip ').replace(/>([^<]*)</,'>$1<')).join('')||'<span class="note">Nessun effetto immediato sui sondaggi</span>';render()}}return}
+ const now=meter();if(!now||now.scr!==pre.scr)return;
  if(playing()){const L=newLog(pre);if(a==='endq'||a==='avanza113')return;const ch=diff(pre,now);if(L.length||ch.length)show(L.slice(0,2),ch)}
  else if(S.screen==='campaign'&&S.camp===pre.camp&&a!=='endweek'){const L=S.camp.wlog.slice(pre.wn);const ch=diff(pre,now);if(L.length||now.act!==pre.act)show(L.slice(-2),ch)}}
 
@@ -13661,12 +13683,12 @@ function deco(){if(typeof document==='undefined'||!S)return;const d=document.que
   if(playing()&&weekly()){
    if(!d.querySelector('[data-a=avanza113]')){const b=document.createElement('button');b.className='btn sm';b.setAttribute('data-a','avanza113');b.innerHTML='Avanza ▸▸';b.title='Fa passare le settimane finché non succede qualcosa';if(S.modal)b.disabled=true;d.insertBefore(b,d.querySelector('[data-a=endq]'))}}
   }
- const t=document.getElementById('toast113');if(t){const k=document.querySelector('.dock');if(k)t.style.bottom=(k.offsetHeight+8)+'px';if(S.modal)t.classList.remove('on')}}
+ const t=document.getElementById('toast113');if(t){const k=document.querySelector('.dock');if(k)t.style.bottom=(k.offsetHeight+8)+'px';if(S.modal||t.dataset.s!==S.screen)t.classList.remove('on')}}
 /* il capitale si vede tutto, e il tuo partito compare sempre accanto al gradimento */
 const _gh=govHeader;govHeader=function(){let h=_gh.apply(this,arguments);try{
  const mx=CAPMAX();h=h.replace(/<div class="pips">[\s\S]*?<\/div>/,`<div class="pips" title="${S.cap} su ${mx}">${Array.from({length:Math.max(3,S.cap)},(_,i)=>`<i class="${i<S.cap?'f':''}"></i>`).join('')}</div>`);
  const sh=(computeShares().nat[S.me]||0)*100,el=S.lastRes&&S.lastRes.nat?(S.lastRes.nat[S.me]||0)*100:null,d=el!=null?sh-el:null;
- const i=h.lastIndexOf('</div></div>');h=h.slice(0,i)+`<div><div class="lbl">Il tuo partito</div><b class="big" style="font-size:30px">${fmt1(sh)}%</b>${d!=null&&Math.abs(d)>=.05?` <span class="mono ${d>0?'ok':'ko'}" style="font-size:12px" title="rispetto alle ultime elezioni">${d>0?'▲':'▼'}${fmt1(Math.abs(d))}</span>`:''}</div>`+h.slice(i)}catch(e){}return h};
+ const i=h.lastIndexOf('</div></div>');h=h.slice(0,i)+`<div><div class="lbl">Il tuo partito</div><b class="big" style="font-size:30px">${fmt1(sh)}%</b>${d!=null&&Math.abs(d)>=.05?` <span class="mono ${d>0?'ok':'ko'}" style="font-size:12px" title="rispetto alle ultime elezioni">${d>0?'▲':'▼'}${fmt1(Math.abs(d))}</span>`:''}</div>`+h.slice(i);h=h.replace(/<div class="row"( style="[^"]*")?>(\s*<div>\s*<div class="lbl">[^<]*<\/div>\s*<div class="pips")/,'<div class="row hd113"$1>$2')}catch(e){}return h};
 
 if(typeof document!=='undefined'&&!document.getElementById('st113')){const st=document.createElement('style');st.id='st113';st.textContent=`
 #toast113{position:fixed;left:12px;right:12px;bottom:calc(112px + env(safe-area-inset-bottom,0px));z-index:45;max-width:560px;margin:0 auto;background:var(--ink);color:var(--surface);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.35;box-shadow:0 10px 30px rgba(0,0,0,.28);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .2s,transform .2s}
@@ -13798,6 +13820,113 @@ const _rm=renderModal;renderModal=function(){let h=_rm.apply(this,arguments);
 /* ---------- lo si legge nella scheda Elettorato ---------- */
 const _et=electTab;electTab=function(){let h=_et.apply(this,arguments);try{const i=brakeInfo();if(i){const room=Math.max(0,i.soft-Math.max(0,i.gain)),p=clamp(i.gain/i.soft*100,0,100);
  const c=`<div class="card" style="margin-bottom:12px"><h3>Quanto puoi ancora crescere</h3><div class="row sp"><span>Punto di partenza</span><b class="mono">${fmt1(i.b*100)}%</b></div><div class="row sp"><span>Adesso</span><b class="mono">${fmt1(i.now*100)}%</b></div><div class="meter" style="margin:8px 0"><i style="width:${p}%"></i></div><p class="note">${i.gain<=0?'Sei sotto il punto di partenza: ogni mossa giusta rende per intero.':p<50?'Hai ancora spazio: circa '+fmt1(room*100)+' punti da qui al voto.':p<85?'Stai arrivando agli elettori più lontani da te: le stesse mosse rendono meno.':'Hai convinto quasi tutti quelli che potevano ascoltarti: ora conta non perderli.'} Gli errori invece costano sempre per intero.</p></div>`;h=c+h}}catch(e){}return h};
+})();
+
+/* ===== v131: capire perché si vince o si perde, voglia di rigiocare, campagna senza dimenticanze ===== */
+(function(){
+const E=s=>esc(s);
+const f1=x=>fmt1(Math.abs(x)),sg=x=>(x>0?'+':x<0?'−':'')+f1(x);
+/* fotografia del voto: quota del tuo partito in totale e in ogni gruppo sociale */
+function photo(){const c=CO(),PL=S.plist.map(id=>S.P[id]);const gs={},gw={};let W=0,tot=0;GROUPS.forEach(g=>{gs[g.id]=0;gw[g.id]=0});
+ c.regions.forEach(r=>{if(r.fixed)return;const mix=mixOf(r),ps=PL.filter(p=>regionPresent(p,r)),k=ps.findIndex(p=>p.id===S.me);W+=r.seats;
+  GROUPS.forEach(g=>{gw[g.id]+=r.seats*mix[g.id];if(k<0)return;const us=ps.map(p=>util(p,g,r)),mx=Math.max(...us),ex=us.map(u=>Math.exp(u-mx));const v=ex[k]/ex.reduce((a,b)=>a+b,0);gs[g.id]+=r.seats*mix[g.id]*v;tot+=r.seats*mix[g.id]*v})});
+ const o={t:S.t,v:tot/W,g:{},s:{...S.sat},ch:me().ch,role:S.gov?govRole(S.me):0,pm:S.gov?S.gov.pm:null,nat:computeShares().nat};GROUPS.forEach(g=>o.g[g.id]=[gs[g.id]/W,gw[g.id]/W]);return o}
+window.voteoPhoto=photo;
+const slim=o=>{const x={...o};x.nat=Object.fromEntries(Object.entries(o.nat).filter(q=>q[1]>.004).map(q=>[q[0],+q[1].toFixed(4)]));return x};
+/* le tue leggi approvate dopo il voto precedente che hanno toccato di più quel gruppo */
+function lawFor(g,sign,t0){let best=null;Object.entries(S.lawDates||{}).forEach(([id,d])=>{if(d.by!==S.me||d.t<t0||!S.passed.includes(id))return;const l=getLaw(id);const v=l&&l.g&&l.g[g];if(v&&v*sign>0&&(!best||Math.abs(v)>Math.abs(best.v)))best={id,v,n:lawName(l)}});return best}
+function whyG(g,d,a){const sign=d>0?1:-1;const ds=(a.end.s[g]||50)-(a.prev.s[g]||50),camp=a.c0?(a.end.g[g][0]-a.c0.g[g][0])*100:0;
+ if(a.end.role>0){const l=lawFor(g,sign,a.prev.t);if(l&&ds*sign>0)return (sign>0?'hanno apprezzato «':'hanno pagato «')+l.n+'»';if(Math.abs(ds)>=3&&ds*sign>0)return 'soddisfazione da '+Math.round(a.prev.s[g])+' a '+Math.round(a.end.s[g])}
+ if(camp*sign>.15&&Math.abs(camp)>Math.abs(d)*.5)return sign>0?'convinti in campagna elettorale':'persi durante la campagna';
+ if(a.end.role===0&&a.end.pm&&S.P[a.end.pm]){const u=(a.end.s[g]||50)<46;return sign>0?(u?'scontenti del governo '+S.P[a.end.pm].leader.split(' ').pop():'attratti dall’opposizione'):(u?'scontenti, ma hanno scelto altri partiti':'soddisfatti del governo in carica')}
+ return sign>0?'più vicini alle tue posizioni':'attratti da altri partiti'}
+function analyse(prev,c0,end,res){const a={prev,c0,end};const rows=GROUPS.map(g=>({g:g.id,w:end.g[g.id][1],d:(end.g[g.id][0]-(prev.g[g.id]?prev.g[g.id][0]:0))*100})).sort((x,y)=>y.d-x.d);
+ const up=rows.filter(x=>x.d>.08).slice(0,3),dn=rows.filter(x=>x.d<-.08).slice(-3).reverse();
+ const mk=x=>({g:x.g,d:+x.d.toFixed(2),y:whyG(x.g,x.d,a)});
+ let gain=null;Object.keys(res).forEach(p=>{if(p===S.me||!S.P[p]||S.P[p].np||S.P[p].fixed)return;const d=(res[p]||0)-((prev.nat||{})[p]||0);if(!gain||d>gain.d)gain={p,d}});
+ const v=res[S.me]||0,b=c0?c0.v:end.v;
+ let tip=null;const k=dn[0]||rows.slice().sort((x,y)=>(end.s[x.g]||50)-(end.s[y.g]||50))[0];
+ if(k){const l=LAWS.filter(l=>lawAvail(l)&&!l.ct&&!S.passed.includes(l.id)&&(l.g||{})[k.g]>=3&&support(S.me,l)>1).sort((x,y)=>y.g[k.g]-x.g[k.g])[0];tip={g:k.g,w:Math.round(k.w*100),l:l?lawName(l):null}}
+ return {v:+v.toFixed(4),tot:+((v-prev.v)*100).toFixed(1),pre:+((b-prev.v)*100).toFixed(1),camp:+((v-b)*100).toFixed(1),up:up.map(mk),dn:dn.map(mk),gain:gain&&gain.d>.004?{p:gain.p,d:+(gain.d*100).toFixed(1)}:null,tip,role:end.role}}
+const ensure=()=>{if(S&&S.P&&S.plist&&S.me&&!S.preview&&!S.ra&&S.screen!=='setup'){S.ra={prev:slim(photo()),h:[]}}};
+const _sc=startCampaign;startCampaign=function(){try{ensure()}catch(e){}const r=_sc.apply(this,arguments);try{ensure();S.ra.c0=slim(photo())}catch(e){}return r};
+const _re=runElection;runElection=function(){let end=null;try{ensure();end=slim(photo())}catch(e){}
+ const r=_re.apply(this,arguments);
+ try{if(end&&S.lastRes&&S.lastRes.nat){const an=analyse(S.ra.prev,S.ra.c0,end,S.lastRes.nat);S.lastRes.an=an;S.ra.h.push({t:S.t,v:an.v,d:an.tot,s:S.lastRes.seats[S.me]||0,y:(an.tot<0?an.dn[0]:an.up[0])||null});if(S.ra.h.length>20)S.ra.h.shift();end.v=an.v;S.ra.prev=end;S.ra.c0=null}}catch(e){console.log('analisi',e.message)}
+ return r};
+function anCard(R){const a=R.an;if(!a)return '';
+ const row=x=>`<div class="row sp" style="gap:8px;padding:5px 0;border-bottom:1px solid var(--line)"><span style="min-width:0"><b>${E(GN[x.g].name)}</b><br><span class="note">${E(x.y)}</span></span><span class="mono ${x.d>0?'ok':'ko'}" style="white-space:nowrap">${sg(x.d)}</span></div>`;
+ return `<div class="card span"><h3>Perché è andata così</h3><p class="lead"><b>${Math.abs(a.tot)<.05?'Stesso risultato':sg(a.tot)+' punti'}</b> rispetto al punto di partenza${a.prev?'':''}: ${sg(a.pre)||'0'} prima della campagna, ${sg(a.camp)||'0'} in campagna.${a.gain?' Chi cresce di più: '+E(pn(a.gain.p))+' ('+sg(a.gain.d)+').':''}</p><div class="grid g2" style="margin-top:8px">${a.up.length?`<div><div class="lbl">Dove hai guadagnato</div>${a.up.map(row).join('')}</div>`:''}${a.dn.length?`<div><div class="lbl">Dove hai perso</div>${a.dn.map(row).join('')}</div>`:''}</div><p class="note" style="margin-top:8px">I numeri sono punti sul totale dei voti.${a.tip?` Per la prossima volta: ${a.tip.w}% degli elettori sono «${E(GN[a.tip.g].name.toLowerCase())}»${a.tip.l?`, e «${E(a.tip.l)}» è una legge vicina a te che apprezzano`:''}.`:''}</p></div>`}
+const _rr=renderResults;renderResults=function(){let h=_rr.apply(this,arguments);try{
+ const m=h.match(/<div class="card span"><h3>Il tuo risultato<\/h3>[\s\S]*?<\/p><\/div>/);
+ if(m){h=h.replace(m[0],'');const i=h.indexOf('<div class="grid g2">');if(i>=0)h=h.slice(0,i)+'<div class="stack" style="margin-bottom:12px">'+m[0]+anCard(S.lastRes)+'</div>'+h.slice(i)}}catch(e){}return h};
+
+/* ---------- momenti decisivi: la causa è la mossa o il fatto che ha spostato di più i voti in quella stagione ---------- */
+window.noteMove=function(d,lab){if(!S||Math.abs(d)<.0008||!lab)return;S.mv=S.mv||{};const k=S.t,a=S.mv[k]=S.mv[k]||[];const s=String(lab).replace(/^Settimana \d+: /,'');const x=a.find(q=>q.s===s);if(x)x.d+=d;else a.push({s:s.slice(0,130),d});
+ a.sort((p,q)=>Math.abs(q.d)-Math.abs(p.d));S.mv[k]=a.slice(0,4);const ks=Object.keys(S.mv);if(ks.length>80)delete S.mv[ks[0]]};
+window.momentWhy=function(t,v){const a=[...((S.mv||{})[t-1]||[]),...((S.mv||{})[t]||[])].filter(x=>x.d*v>0).sort((p,q)=>Math.abs(q.d)-Math.abs(p.d))[0];
+ if(a)return a.s;const e=(S.ra&&S.ra.h||[]).find(x=>x.t===t||x.t===t-1);if(e&&e.y&&e.y.d*v>0)return GN[e.y.g].name+': '+e.y.y;
+ return v>0?'Andamento lento dell’opinione pubblica a tuo favore':'Logoramento: nessun singolo fatto, una discesa continua'};
+const NOISE=/Sondaggio della settimana|mancano \d+ settimane|Mancano \d+ settimane/;
+const top=l0=>{for(const x of S.log){if(x===l0)break;if(!NOISE.test(x.s))return x.s}return null};
+const watch=fn=>function(){let a=null,l0=null;try{if(S&&S.P&&(S.screen==='gov'||S.screen==='ai')){ensure();a=computeShares().nat[S.me]||0;l0=S.log[0]}}catch(e){}
+ const r=fn.apply(this,arguments);try{if(a!=null&&S&&(S.screen==='gov'||S.screen==='ai'))noteMove((computeShares().nat[S.me]||0)-a,top(l0))}catch(e){}return r};
+closeWeek=window.closeWeek=watch(closeWeek);
+
+/* ---------- fine partita: tre modi di ripartire ---------- */
+const _act=act;let inside=0;
+act=function(a,v){
+ if(a==='start'){const su={cid:SETUP.cid,pid:SETUP.pid,mode:SETUP.mode,diff:SETUP.diff||'norm'};const r=_act.apply(this,arguments);try{if(S){S.su=su;ensure()}}catch(e){}return r}
+ if(a==='again'){const u=S&&S.su;if(!u)return _act.call(this,'newgame');SETUP.cid=u.cid;SETUP.mode=u.mode;SETUP.pid=u.pid;SETUP.diff=u.diff;
+  if(v==='opp'){SETUP.pid=rivalOf();SETUP.mode='now'}if(v==='hard')SETUP.diff={easy:'norm',norm:'hard'}[u.diff]||'hard';if(v==='easy')SETUP.diff={hard:'norm',norm:'easy'}[u.diff]||'easy';
+  const r=act('start');if(typeof window.scrollTo==='function')window.scrollTo(0,0);return r}
+ if(a==='endweek'&&S&&S.camp&&S.screen==='campaign'&&S.camp.week===1&&!S.camp.chk){S.camp.chk=1;const L=missing().filter(x=>x.once);if(L.length&&typeof document!=='undefined'){S.modal={kind:'chk116'};render();return}}
+ if(a==='chkgo'){S.modal=null;const cm=CM();cm.tab='pro';render();window.scrollTo(0,0);return}
+ if(a==='chkend'){S.modal=null;return act('endweek')}
+ if(inside||!S||!S.P||!(S.screen==='gov'||S.screen==='ai')||/^(tab|sub|lopen|lf|lcat|lmore|lsub|dropen|drstep|drclose|home|theme|mclose|avanza113|endq)$/.test(a))return _act.apply(this,arguments);
+ inside++;let s0=null,l0=S.log[0];try{s0=computeShares().nat[S.me]||0}catch(e){}
+ try{const r=_act.apply(this,arguments);if(s0!=null&&S&&S.P&&(S.screen==='gov'||S.screen==='ai'))noteMove((computeShares().nat[S.me]||0)-s0,top(l0));return r}finally{inside--}};
+/* il partito più forte che non era al governo con te */
+function rivalOf(){const me_=S.su.pid;const l=S.plist.filter(p=>p!==me_&&S.P[p]&&!S.P[p].np&&!S.P[p].fixed&&(C[S.su.cid].parties||[]).some(q=>(q[0]||q.id)===p));const g=C[S.su.cid].gov||{};const o=l.filter(p=>g.pm!==p&&!(g.cab||[]).includes(p));const nat=S.lastRes&&S.lastRes.nat||computeShares().nat;const P=(o.length?o:l).sort((a,b)=>(S.P[b].tgt||nat[b]||0)-(S.P[a].tgt||nat[a]||0));return P[0]||me_}
+const DN={easy:'facile',norm:'normale',hard:'difficile'};
+function againCard(){const u=S.su;if(!u||!C[u.cid])return '';const riv=rivalOf(),harder=u.diff!=='hard';const bad=(S.stats.won||0)===0;
+ const b=(v,t,d,p)=>`<button class="btn ${p?'pri':''}" data-a="again" data-v="${v}"><b>${t}</b><span>${d}</span></button>`;
+ return `<div class="lbl" style="margin-top:8px">Ci riprovi?</div><div class="stack" style="gap:8px">${b('same','Ricomincia da qui',E(pn(u.pid)||'')+' · '+E(C[u.cid].name)+' · '+DN[u.diff],1)}${riv&&riv!==u.pid?b('opp','Passa dall’altra parte','Guida '+E(pn(riv))+' nello stesso Paese'):''}${harder&&!bad?b('hard','Più difficile','Stesso partito, livello '+DN[{easy:'norm',norm:'hard'}[u.diff]]):u.diff!=='easy'?b('easy','Più facile','Stesso partito, livello '+DN[{hard:'norm',norm:'easy'}[u.diff]]):''}</div>`}
+function electCard(){const h=(S.ra&&S.ra.h)||[];if(!h.length)return '';
+ return `<div class="lbl" style="margin-top:8px">Le tue elezioni</div><table class="tbl"><tbody>${h.map(x=>`<tr><td>${E(seasonLabel(x.t))}${x.y?`<br><span class="note">${E(GN[x.y.g].name)}: ${E(x.y.y)}</span>`:''}</td><td class="r">${pct(x.v)}<br><span class="note">${x.s} seggi</span></td><td class="r ${x.d>0?'ok':'ko'}">${sg(x.d)}</td></tr>`).join('')}</tbody></table>`}
+const _ro=renderOver;renderOver=function(){let h=_ro.apply(this,arguments);try{
+ h=h.replace(/(<p class="lead">[\s\S]*?<\/p>)/,(m)=>m+againCard()).replace('<div class="lbl">La tua parabola nei sondaggi</div>',electCard()+'<div class="lbl">La tua parabola nei sondaggi</div>').replace('data-a="newgame">Nuova partita','data-a="newgame">Scegli un altro Paese')}catch(e){}return h};
+
+/* ---------- campagna: che cosa resta da decidere ---------- */
+function missing(){const c=S.camp,cm=CM(),L=[];if(!c)return L;const w1=c.week===1;
+ if(w1&&!c.lists)L.push({n:'Le liste',d:'chi candidi in Parlamento',once:1});
+ if(w1&&!c.style)L.push({n:'Lo stile della campagna',d:'cambia il rendimento di tutte le azioni',once:1});
+ if(cm.slog==null)L.push({n:'Lo slogan',d:'rende un po’ ogni settimana',once:1});
+ if(!(S.prog&&S.prog.t===S.t))L.push({n:'Il programma',d:'fino a '+PROG_MAX+' promesse agli elettori',once:1});
+ if(w1&&S.coal&&myCoal().length<2)L.push({n:'La coalizione',d:'puoi proporre un’alleanza, costa un’azione'});
+ return L}
+function todoCamp(){const L=missing();if(!L.length)return '';const c=S.camp;
+ return `<div class="card" style="margin-bottom:12px;border-color:var(--accent)"><h3>Da decidere${c.week===1?' questa settimana':''}</h3>${L.map(x=>`<div class="row sp" style="gap:8px;padding:4px 0"><span><b>${x.n}</b> <span class="note">· ${x.d}</span></span></div>`).join('')}<button class="btn sm pri" style="margin-top:8px" data-a="cmtab" data-v="pro">Vai a «Programma»</button></div>`}
+const _rc=renderCampaign;renderCampaign=function(){let h=_rc.apply(this,arguments);try{if(CM().tab==='az'||!CM().tab){const i=h.indexOf('<div class="grid g2">');if(i>=0)h=h.slice(0,i)+todoCamp()+h.slice(i)}}catch(e){}return h};
+const _rm=renderModal;renderModal=function(){
+ if(S&&S.modal&&S.modal.kind==='chk116'){const L=missing().filter(x=>x.once);
+  return `<div class="modal" role="dialog" aria-modal="true"><div class="box"><div class="kick">Campagna</div><h2>Ti manca qualcosa</h2><p style="margin:10px 0">Queste scelte sono gratuite. Liste e stile si decidono solo questa settimana.</p><div class="stack" style="gap:6px">${L.map(x=>`<div><b>${x.n}</b> <span class="note">· ${x.d}</span></div>`).join('')}</div><button class="btn pri" data-a="chkgo" style="width:100%;margin-top:14px">Torna a decidere</button><button class="btn" data-a="chkend" style="width:100%;margin-top:8px">Chiudi lo stesso la settimana</button></div></div>`}
+ let h=_rm.apply(this,arguments);
+ try{const m=S&&S.modal;
+  if(m&&m.kind==='event'&&m.res!=null&&m.fx)h=h.replace('<button class="btn pri" data-a="mclose"',`<div class="row wrapr fx116" style="gap:6px;margin-top:10px">${m.fx}</div><button class="btn pri" data-a="mclose"`);
+  if(m&&m.kind==='refcamp')h=refPoll(m,h)}catch(e){}
+ return h};
+/* ---------- referendum: sondaggio prima di schierarsi ---------- */
+function refBase(m){const l=getLaw(m.rt==='conf'?m.id:m.r.id);if(!l)return null;const L2=lawSupportShare(l,m.r&&m.r.by);
+ if(m.rt==='conf')return {y:clamp(L2+(approval()-50)*.005,.2,.8),t:.535,dt:.085};
+ if(m.rt==='prop')return {y:clamp(L2+.03,.15,.85),t:.44,dt:.11};
+ return {y:clamp(1-L2,.2,.85),t:clamp(.44+(.5-L2)*.12,.12,.75),dt:.08}}
+function refPoll(m,h){const b=refBase(m);if(!b)return h;const I=refInfo(m),strong=!!S.ui.refStrong&&S.cap>=1;const e=s=>refEffect({side:s,strong},b.y,b.t);const p=x=>Math.round(x*100)+'%';
+ const box=`<div class="lbl" style="margin-top:10px">Sondaggio</div><p style="margin:4px 0"><b>Sì ${p(b.y)}</b> · No ${p(1-b.y)} · affluenza attesa ${p(Math.max(.05,b.t-b.dt))}–${p(b.t+b.dt)}</p><p class="note">Margine di errore: circa 6 punti. Sotto ogni scelta c’è la stima con il tuo impegno.</p>`;
+ h=h.replace('<div class="lbl" style="margin-top:10px">La tua posizione</div>',box+'<div class="lbl" style="margin-top:10px">La tua posizione</div>');
+ const add=(k,t)=>{h=h.replace(new RegExp('(data-a="refside" data-v="'+k+'"><b>[^<]*</b><span>)([^<]*)'),'$1$2 · '+t)};
+ add('y','Sì al '+p(e('y')[0]));add('n','Sì al '+p(e('n')[0]));if(I.q)add('abst','affluenza '+p(e('abst')[1]));return h}
+if(typeof document!=='undefined'&&document.head&&!document.getElementById('st116')){const st=document.createElement('style');st.id='st116';st.textContent='.note:empty{background:none!important;border:0!important;padding:0!important;margin:0!important;min-height:0!important;box-shadow:none!important}.hd113{flex-wrap:wrap;row-gap:6px}html[data-fs="2"] .hd113,html[data-fs="3"] .hd113{gap:12px!important}html[data-fs="3"] .row.sp,html[data-fs="2"] .row.sp{flex-wrap:wrap}.lh .lm .chip{white-space:nowrap}html[data-fs="2"] .lrow>button.lh,html[data-fs="3"] .lrow>button.lh{flex-wrap:wrap}html[data-fs="2"] .lh .ln,html[data-fs="3"] .lh .ln{flex:1 1 70%}html[data-fs="2"] .chip,html[data-fs="3"] .chip{white-space:normal!important}html[data-fs="2"] .card .row,html[data-fs="3"] .card .row{flex-wrap:wrap!important}';document.head.appendChild(st)}
 })();
 
 /* ===== Statistiche (v49) ===== */

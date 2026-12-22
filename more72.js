@@ -19,8 +19,8 @@ function momentRows(){
  const H=S.hist||[];if(H.length<3)return [];
  const d=[];for(let i=1;i<H.length;i++)d.push({i,t:H[i].t,v:(H[i].sh[S.me]||0)-(H[i-1].sh[S.me]||0)});
  const up=[...d].sort((a,b)=>b.v-a.v).slice(0,3).filter(x=>x.v>.002);const dn=[...d].sort((a,b)=>a.v-b.v).slice(0,3).filter(x=>x.v<-.002);
- const why=t=>{const c=(S.chron||[]).filter(x=>x.t===t||x.t===t-1).slice(-2).map(x=>x.s);return c.length?c.join(' · '):''};
- return [...up.map(x=>({...x,s:why(x.t)})),...dn.map(x=>({...x,s:why(x.t)}))];
+ const why=(t,v)=>window.momentWhy?momentWhy(t,v):'';
+ return [...up.map(x=>({...x,s:why(x.t,x.v)})),...dn.map(x=>({...x,s:why(x.t,x.v)}))];
 }
 function statsCard(){
  const H=S.hist||[];if(H.length<2)return '';
@@ -31,12 +31,12 @@ function statsCard(){
  const mr=momentRows();
  if(mr.length)h+='<div class="lbl" style="margin-top:6px">Momenti decisivi</div><div class="stack" style="gap:6px">'+mr.map(x=>`<div class="row sp wrapr" style="gap:8px;font-size:14px"><span style="flex:1;min-width:160px"><b>${esc(seasonLabel(x.t))}</b>${x.s?'<br><span class="note">'+esc(x.s)+'</span>':''}</span><span class="mono ${x.v>0?'ok':'ko'}">${x.v>0?'▲':'▼'} ${sgn(x.v*100)} punti</span></div>`).join('')+'</div>';
  if(S.share0&&S.sat0){
-  const now=computeShares().nat;const rows=[];
+  const now=S.over&&S.lastRes&&S.lastRes.nat&&S.lastRes.t===S.t?S.lastRes.nat:computeShares().nat;const rows=[];
   rows.push(['Voti del tuo partito',pct(S.share0[S.me]||0),pct(now[S.me]||0),(now[S.me]||0)-(S.share0[S.me]||0),.003,0,100]);
   if(S.seats0)rows.push(['Seggi',S.seats0[S.me]||0,S.seats[S.me]||0,(S.seats[S.me]||0)-(S.seats0[S.me]||0),3,0,1]);
   if(S.econ0){[['Disoccupazione','u'],['Inflazione','i'],['Deficit','def']].forEach(([n,k])=>{if(S.econ0[k]!=null&&E()[k]!=null)rows.push([n,fmt1(S.econ0[k])+'%',fmt1(E()[k])+'%',E()[k]-S.econ0[k],.1,1,1])})}
   const gd=GROUPS.map(g=>({n:g.name,a:S.sat0[g.id],b:S.sat[g.id],d:S.sat[g.id]-S.sat0[g.id]})).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,3);
-  h+='<div class="lbl" style="margin-top:6px">Dalla partenza a oggi</div><table class="tbl"><thead><tr><th></th><th class="r">Inizio</th><th class="r">Ora</th><th class="r">Δ</th></tr></thead><tbody>'+rows.map(([n,a,b,d,th,inv,pctDelta])=>{const good=inv?-d:d;const dd=pctDelta===100?sgn(d*100)+' pt':sgn(d);return `<tr><td>${n}</td><td class="r">${a}</td><td class="r">${b}</td><td class="r ${cls(good,th)}">${arr(good,th)} ${dd}</td></tr>`}).join('')+'</tbody></table>';
+  h+='<div class="lbl" style="margin-top:6px">Dalla partenza a oggi</div><table class="tbl"><thead><tr><th></th><th class="r">Inizio</th><th class="r">Ora</th><th class="r">Δ</th></tr></thead><tbody>'+rows.map(([n,a,b,d,th,inv,pctDelta])=>{const good=inv?-d:d;const dd=pctDelta===100?sgn(d*100)+' pt':n==='Seggi'?(d>0?'+':'')+d:sgn(d);return `<tr><td>${n}</td><td class="r">${a}</td><td class="r">${b}</td><td class="r ${cls(good,th)}">${arr(good,th)} ${dd}</td></tr>`}).join('')+'</tbody></table>';
   h+='<div class="lbl" style="margin-top:6px">I gruppi che sono cambiati di più</div>'+gd.map(g=>`<div class="row sp" style="font-size:14px"><span>${esc(g.n)}</span><span class="mono ${cls(g.d,.5)}">${Math.round(g.a)} → ${Math.round(g.b)}</span></div>`).join('');
  }
  h+=`<div class="row wrapr" style="gap:8px;margin-top:10px"><button class="btn" data-a="shopen">Condividi la partita</button><button class="btn" data-a="rpopen">Rivedi la partita</button></div></div>`;

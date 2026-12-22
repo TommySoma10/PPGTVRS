@@ -49,7 +49,7 @@ function diff(a,b){const c=[];const push=(n,d,min,dec,inv)=>{if(Math.abs(d)>=min
  const pd=Object.keys(b.ps).filter(p=>p!==S.me&&a.ps[p]!=null&&S.P[p]).map(p=>[p,b.ps[p]-a.ps[p]]).filter(x=>Math.abs(x[1])>=1).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])).slice(0,2);pd.forEach(([p,d])=>push('Fiducia '+(typeof lab==='function'?lab(p):p),d,1,0));
  return c}
 function show(lines,chips,cls){if(typeof document==='undefined'||!document.body||(!lines.length&&!chips.length))return;let t=document.getElementById('toast113');if(!t){t=document.createElement('div');t.id='toast113';t.setAttribute('role','status');t.setAttribute('aria-live','polite');t.addEventListener('click',()=>t.classList.remove('on'));document.body.appendChild(t)}
- t.innerHTML=lines.map(x=>'<p>'+E_(x)+'</p>').join('')+(chips.length?'<div>'+chips.join('')+'</div>':'');t.className='on '+(cls||'');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),Math.min(9000,3600+lines.join('').length*32))}
+ t.innerHTML=lines.map(x=>'<p>'+E_(x)+'</p>').join('')+(chips.length?'<div>'+chips.join('')+'</div>':'');t.className='on '+(cls||'');t.dataset.s=S.screen;clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),Math.min(9000,3600+lines.join('').length*32))}
 window.toast113=show;
 function newLog(a){const out=[];for(const x of S.log){if(x===a.l0)break;out.push(x.s);if(out.length>=12)break}return out}
 let depth=0;
@@ -59,7 +59,9 @@ act=function(a,v){
  const pre=meter();depth++;let r;try{r=_act.apply(this,arguments)}finally{depth--}
  try{after(a,pre)}catch(e){}
  return r};
-function after(a,pre){if(!pre||!S||S.modal)return;const now=meter();if(!now||now.scr!==pre.scr)return;
+function after(a,pre){if(!pre||!S)return;
+ if(S.modal){const m=S.modal;if(a==='evc'&&m.kind==='event'&&m.res!=null&&m.fx==null){const n=meter();if(n){m.fx=diff(pre,n).map(x=>x.replace('class="tc ','class="chip ').replace(/>([^<]*)</,'>$1<')).join('')||'<span class="note">Nessun effetto immediato sui sondaggi</span>';render()}}return}
+ const now=meter();if(!now||now.scr!==pre.scr)return;
  if(playing()){const L=newLog(pre);if(a==='endq'||a==='avanza113')return;const ch=diff(pre,now);if(L.length||ch.length)show(L.slice(0,2),ch)}
  else if(S.screen==='campaign'&&S.camp===pre.camp&&a!=='endweek'){const L=S.camp.wlog.slice(pre.wn);const ch=diff(pre,now);if(L.length||now.act!==pre.act)show(L.slice(-2),ch)}}
 
@@ -93,12 +95,12 @@ function deco(){if(typeof document==='undefined'||!S)return;const d=document.que
   if(playing()&&weekly()){
    if(!d.querySelector('[data-a=avanza113]')){const b=document.createElement('button');b.className='btn sm';b.setAttribute('data-a','avanza113');b.innerHTML='Avanza ▸▸';b.title='Fa passare le settimane finché non succede qualcosa';if(S.modal)b.disabled=true;d.insertBefore(b,d.querySelector('[data-a=endq]'))}}
   }
- const t=document.getElementById('toast113');if(t){const k=document.querySelector('.dock');if(k)t.style.bottom=(k.offsetHeight+8)+'px';if(S.modal)t.classList.remove('on')}}
+ const t=document.getElementById('toast113');if(t){const k=document.querySelector('.dock');if(k)t.style.bottom=(k.offsetHeight+8)+'px';if(S.modal||t.dataset.s!==S.screen)t.classList.remove('on')}}
 /* il capitale si vede tutto, e il tuo partito compare sempre accanto al gradimento */
 const _gh=govHeader;govHeader=function(){let h=_gh.apply(this,arguments);try{
  const mx=CAPMAX();h=h.replace(/<div class="pips">[\s\S]*?<\/div>/,`<div class="pips" title="${S.cap} su ${mx}">${Array.from({length:Math.max(3,S.cap)},(_,i)=>`<i class="${i<S.cap?'f':''}"></i>`).join('')}</div>`);
  const sh=(computeShares().nat[S.me]||0)*100,el=S.lastRes&&S.lastRes.nat?(S.lastRes.nat[S.me]||0)*100:null,d=el!=null?sh-el:null;
- const i=h.lastIndexOf('</div></div>');h=h.slice(0,i)+`<div><div class="lbl">Il tuo partito</div><b class="big" style="font-size:30px">${fmt1(sh)}%</b>${d!=null&&Math.abs(d)>=.05?` <span class="mono ${d>0?'ok':'ko'}" style="font-size:12px" title="rispetto alle ultime elezioni">${d>0?'▲':'▼'}${fmt1(Math.abs(d))}</span>`:''}</div>`+h.slice(i)}catch(e){}return h};
+ const i=h.lastIndexOf('</div></div>');h=h.slice(0,i)+`<div><div class="lbl">Il tuo partito</div><b class="big" style="font-size:30px">${fmt1(sh)}%</b>${d!=null&&Math.abs(d)>=.05?` <span class="mono ${d>0?'ok':'ko'}" style="font-size:12px" title="rispetto alle ultime elezioni">${d>0?'▲':'▼'}${fmt1(Math.abs(d))}</span>`:''}</div>`+h.slice(i);h=h.replace(/<div class="row"( style="[^"]*")?>(\s*<div>\s*<div class="lbl">[^<]*<\/div>\s*<div class="pips")/,'<div class="row hd113"$1>$2')}catch(e){}return h};
 
 if(typeof document!=='undefined'&&!document.getElementById('st113')){const st=document.createElement('style');st.id='st113';st.textContent=`
 #toast113{position:fixed;left:12px;right:12px;bottom:calc(112px + env(safe-area-inset-bottom,0px));z-index:45;max-width:560px;margin:0 auto;background:var(--ink);color:var(--surface);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.35;box-shadow:0 10px 30px rgba(0,0,0,.28);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .2s,transform .2s}

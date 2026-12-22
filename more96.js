@@ -15,10 +15,12 @@ if(typeof document!=='undefined'&&!document.getElementById('lr96')){const st=doc
 .lrow .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
 .lrow .dot.y{background:var(--good)}.lrow .dot.n{background:var(--bad)}.lrow .dot.a{background:var(--line)}
 @media(max-width:560px){.lrow .lm .chip.cat{display:none}}`;document.head.appendChild(st)}
-const f2=x=>Math.abs(x)<.1?Math.abs(x).toFixed(2).replace('.',','):fmt1(Math.abs(x));
-function moneyTag(l){const n=(l.cost||0)-(l.rev||0);return Math.abs(n)<.004?'':`<span class="chip">${n>0?'Costa':'Rende'} ${E(f2(n))}% PIL</span>`}
-function allFx(l){const f=Object.entries(l.g||{}).filter(x=>x[1]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));return f.length?`<div class="lbl" style="margin-top:10px">Effetti sui gruppi</div><div class="row wrapr" style="gap:5px">${f.map(([g,v])=>`<span class="chip ${v>0?'up':'dn'}">${v>0?'+':'−'} ${E(GN[g]?GN[g].name:g)}</span>`).join('')}</div>`:''}
-function pmFoot(l0,l){let vt=null;try{vt=voteLaw(l)}catch(e){}return (vt?`<div class="lbl">Previsione del voto</div>${voteBar(vt)}`:'')+(window.covUI?covUI(l0,l):'')+`<div class="row wrapr" style="gap:6px;margin-top:10px"><button class="btn pri" data-a="dropen" data-v="${l0.id}">Apri il fascicolo e presenta →</button></div>`}
+const f2=x=>Math.abs(x)<.005?'meno di 0,01':Math.abs(x)<.1?Math.abs(x).toFixed(2).replace('.',','):fmt1(Math.abs(x));
+function moneyTag(l){try{if(parOf(l))l=composeLaw(l,curLv(l.id),clsOf(l.id))}catch(e){}const n=(l.cost||0)-(l.rev||0);if(Math.abs(n)<.004)return '';const t=n>0?(!l.cost?'Meno entrate':'Costa'):(!l.rev?'Risparmia':'Rende');return `<span class="chip ${n>0?'dn':'up'}">${t} ${E(f2(n))}% PIL</span>`}
+/* forza dell'effetto: una, due o tre frecce */
+const arw=v=>(v>0?'▲':'▼').repeat(Math.abs(v)<3?1:Math.abs(v)<6?2:3);
+function allFx(l){const f=Object.entries(l.g||{}).filter(x=>x[1]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));return f.length?`<div class="lbl" style="margin-top:10px">Effetti sui gruppi</div><div class="row wrapr" style="gap:5px">${f.map(([g,v])=>`<span class="chip ${v>0?'up':'dn'}">${arw(v)} ${E(GN[g]?GN[g].name:g)}</span>`).join('')}</div>`:''}
+function pmFoot(l0,l){let vt=null;try{vt=voteLaw(l)}catch(e){}return (vt?`<div class="lbl">Previsione del voto</div>${voteBar(vt)}`:'')+(window.covUI?covUI(l0,l):'')+`<div class="row wrapr" style="gap:6px;margin-top:10px"><button class="btn pri" data-a="law" data-v="${l0.id}:ddl" ${S.cap<(l.cap||1)?'disabled':''}>${S.cap<(l.cap||1)?'Serve più capitale politico':'Presenta'} · ${l.cap||1}</button><button class="btn" data-a="dropen" data-v="${l0.id}">Modifica il testo</button></div>`}
 function lrow(l0,mode,dot){
  const open=S.ui.lo===l0.id;let body='';
  if(open){let l=l0;try{l=composeLaw(l0,parOf(l0)?curLv(l0.id):null,clsOf(l0.id))}catch(e){}
@@ -53,18 +55,33 @@ function forceView(){
  if(!all.length)return '<p class="note">Non hai ancora approvato leggi in questa partita.</p>'+baseView();
  const by={};all.forEach(l=>(by[l.cat]=by[l.cat]||[]).push(l));
  return `<p class="note" style="margin:0 0 10px">Le leggi in vigore nel tuo Paese: quelle di partenza e quelle approvate in partita. Aprine una per vedere gli effetti, modificarla o proporne l’abrogazione.</p>`+CATS.filter(([k])=>by[k]).map(([k,n])=>`<h3 style="margin:14px 0 6px">${E(n)} <span class="note">(${by[k].length})</span></h3>`+by[k].map(rowForce).join('')).join('')+baseView()}
+/* tre proposte utili adesso: promesse da mantenere, gruppi scontenti, numeri in Parlamento, costo sostenibile */
+let SG={k:'',v:[]};
+function suggest(){const k=[S.t,S.wk||0,S.passed.length,(S.pipe||[]).length,S.me,CID(),S.gid].join('|');if(SG.k===k)return SG.v;
+ const prom=new Set((S.prog&&S.prog.ruled!==false&&S.prog.list||[]).filter(x=>x.startsWith('law:')).map(x=>x.split(':')[1]));const inPipe=new Set((S.pipe||[]).map(x=>x.l&&x.l.id));const pop=POP();
+ const c=[];LAWS.forEach(l=>{if(!lawAvail(l)||l.ct||S.passed.includes(l.id)||inPipe.has(l.id)||S.blocked[l.id])return;const s=support(S.me,l);if(s<=1&&!prom.has(l.id))return;
+  let v=0,bg=null,bv=0;Object.entries(l.g||{}).forEach(([g,x])=>{const need=1+Math.max(0,55-(S.sat[g]||50))/20,q=x*(pop[g]||.1)*need;v+=q;if(x>0&&q>bv){bv=q;bg=g}});
+  const net=(l.cost||0)-(l.rev||0);v-=net*(E_().def>4?6:3);if(prom.has(l.id))v+=4;c.push({l,v,bg,net,pr:prom.has(l.id)})});
+ c.sort((a,b)=>b.v-a.v);const out=[];for(const x of c.slice(0,24)){let ok=false;try{ok=voteLaw(x.l,null,{prev:true}).pass}catch(e){}if(!ok&&!x.pr)continue;if(!x.pr&&out.some(y=>y.l.cat===x.l.cat||y.bg===x.bg))continue;x.ok=ok;out.push(x);if(out.length===3)break}
+ SG={k,v:out};return out}
+const E_=()=>M()&&S.econ?S.econ:{def:3};
+function sugCard(){let v=[];try{v=suggest()}catch(e){return ''}if(!v.length)return '';
+ return `<div class="card" style="margin:0 0 12px;border-color:var(--accent)"><h3>Da valutare adesso</h3><p class="note" style="margin:0 0 6px">Vicine al tuo partito e con un effetto utile oggi. Non sono obblighi.</p>${v.map(x=>`<button class="btn" data-a="lsug" data-v="${x.l.id}" style="width:100%;text-align:left;margin-top:6px"><b>${E(lawName(x.l))}</b><span>${[x.pr?'promessa elettorale':'',x.bg?'piace a: '+E(GN[x.bg].name.toLowerCase())+' (soddisfazione '+Math.round(S.sat[x.bg])+')':'',x.ok?'oggi passerebbe':'oggi non ha i voti',x.net>.004?(x.l.cost?'costa ':'toglie entrate per ')+E(f2(x.net))+'% PIL':x.net<-.004?'migliora i conti di '+E(f2(x.net))+'% PIL':'non pesa sui conti'].filter(Boolean).join(' · ')}</span></button>`).join('')}</div>`}
 function propView(){
  const ls=LAWS.filter(l=>lawAvail(l)&&!l.ct&&!S.passed.includes(l.id)&&(!S.ui.lcat||l.cat===S.ui.lcat)&&lpass(l));
  let open=ls.map(l=>({l,s:support(S.me,l)})).sort((a,b)=>b.s-a.s).map(x=>x.l);
  const vf=LF().vote;if(vf)open=open.filter(l=>{try{return !!voteLaw(l).pass===(vf==='y')}catch(e){return false}});
+ const sug=nF()||S.ui.lmore>PAGE||(LF().sort&&LF().sort!=='prog')?'':sugCard();
  open=lsort(open);if(S.ui.lbump){const i=open.findIndex(x=>x.id===S.ui.lbump);if(i>0)open.unshift(open.splice(i,1)[0]);S.ui.lbump=null}
  const n=S.ui.lmore||PAGE;const shown=open.slice(0,n);
  const ct=CO().bicam?LAWS.filter(l=>lawAvail(l)&&l.ct&&!S.passed.includes(l.id)&&(!S.ui.lcat||l.cat===S.ui.lcat)):[];
- return `<div class="lrow ${S.ui.lo==='_elaw'?'open':''}"><button class="lh" data-a="lopen" data-v="_elaw"><span class="ln">Legge elettorale</span><span class="lm"><span class="chip">${E(LAWK(S.elaw).name)}</span></span><span class="lc">›</span></button>${S.ui.lo==='_elaw'?'<div class="lb">'+elawCard()+'</div>':''}</div>`+`<p class="note" style="margin:0 0 10px">${open.length} leggi${nF()?' con i filtri scelti':' ancora da fare'}. La previsione di voto tiene conto di posizioni, alleati e veti.${SEN()&&S.const.sen==='perfetto'?' Ogni legge deve passare identica alla Camera e al Senato.':''}</p>`+shown.map(l=>lrow(l,'pm',fdot(l))).join('')+
+ return `<div class="lrow ${S.ui.lo==='_elaw'?'open':''}"><button class="lh" data-a="lopen" data-v="_elaw"><span class="ln">Legge elettorale</span><span class="lm"><span class="chip">${E(LAWK(S.elaw).name)}</span></span><span class="lc">›</span></button>${S.ui.lo==='_elaw'?'<div class="lb">'+elawCard()+'</div>':''}</div>`+sug+`<p class="note" style="margin:0 0 10px">${open.length} leggi${nF()?' con i filtri scelti':' ancora da fare'}. La previsione di voto tiene conto di posizioni, alleati e veti.${SEN()&&S.const.sen==='perfetto'?' Ogni legge deve passare identica alla Camera e al Senato.':''}</p>`+shown.map(l=>lrow(l,'pm',fdot(l))).join('')+
  (open.length>n?`<div class="row" style="justify-content:center;margin:12px 0"><button class="btn" data-a="lmore" data-v="${n+PAGE}">Mostra altre ${Math.min(PAGE,open.length-n)} (${open.length-n} restanti)</button></div>`:(n>PAGE?`<div class="row" style="justify-content:center;margin:12px 0"><button class="btn sm" data-a="lmore" data-v="${PAGE}">Mostra meno</button></div>`:''))+
  (ct.length?`<h3 style="margin:16px 0 6px">Riforme costituzionali <span class="note">(${ct.length})</span></h3><p class="note">Hanno un iter proprio: si gestiscono dalla scheda Costituzione.</p>`:'')}
 const LF=()=>(S.ui.lf=S.ui.lf||{});
-function lpass(l){const f=LF();if(f.grp&&!((l.g||{})[f.grp]>0))return false;if(f.pen&&((l.g||{})[f.pen]<0))return false;
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ');
+function lpass(l){const f=LF();if(f.q){const t=norm(lawName(l)+' '+(l.d||'')+' '+catName(l.cat));if(!norm(f.q).split(/\s+/).filter(Boolean).every(w=>t.includes(w)))return false}
+ if(f.grp&&!((l.g||{})[f.grp]>0))return false;if(f.pen&&((l.g||{})[f.pen]<0))return false;
  if(f.bud==='cost'&&!(l.cost>0))return false;if(f.bud==='save'&&!(l.cost<0))return false;if(f.bud==='rev'&&!(l.rev>0))return false;if(f.bud==='neutral'&&(l.cost||l.rev))return false;
  if(f.dl&&!l.dl)return false;return true}
 function lsort(a){const f=LF();const k=f.sort||'prog';
@@ -73,12 +90,13 @@ function lsort(a){const f=LF();const k=f.sort||'prog';
  if(k==='grp'&&f.grp)return a.slice().sort((x,y)=>(y.g[f.grp]||0)-(x.g[f.grp]||0));
  if(k==='az')return a.slice().sort((x,y)=>lawName(x).localeCompare(lawName(y),'it'));
  return a}
-function nF(){const f=LF();return ['grp','pen','bud','vote','dl'].filter(k=>f[k]).length+(S.ui.lcat?1:0)}
+function nF(){const f=LF();return ['q','grp','pen','bud','vote','dl'].filter(k=>f[k]).length+(S.ui.lcat?1:0)}
 function ch(k,v,t){const f=LF();const on=(f[k]||'')===v;return `<button class="btn sm ${on?'on pri':''}" data-a="lf" data-v="${k}:${v}">${t}</button>`}
+const srch=()=>`<div style="margin:0 0 10px;position:relative"><input type="search" data-lq id="lq96" value="${E(LF().q||'')}" placeholder="Cerca una legge: pensioni, affitti, scuola…" aria-label="Cerca una legge" autocomplete="off" enterkeyhint="search" style="width:100%;box-sizing:border-box;min-height:46px;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)"></div>`;
 function filt(){const f=LF();const G=GROUPS.map(g=>[g.id,g.name]);
  const row=(t,b)=>`<div style="margin:8px 0 2px"><span class="note">${t}</span></div><div class="row wrapr" style="gap:6px">${b}</div>`;
- const n=nF();
- return `<details class="lfilt" style="margin:0 0 10px"${n?' open':''}><summary class="btn sm" style="display:inline-block">Filtri${n?' ('+n+' attivi)':''} ▾</summary><div class="card" style="margin-top:6px">`+
+ const n=nF()-(f.q?1:0);
+ return srch()+`<details class="lfilt" style="margin:0 0 10px"${n?' open':''}><summary class="btn sm" style="display:inline-block">Filtri${n?' ('+n+' attivi)':''} ▾</summary><div class="card" style="margin-top:6px">`+
  row('Tema',`<button class="btn sm ${!S.ui.lcat?'on pri':''}" data-a="lcat" data-v="">Tutti</button>`+CATS.map(([k,nn])=>`<button class="btn sm ${S.ui.lcat===k?'on pri':''}" data-a="lcat" data-v="${k}">${E(nn)}</button>`).join(''))+
  row('Favorisce',ch('grp','','Chiunque')+G.map(([k,nn])=>ch('grp',k,E(nn))).join(''))+
  row('Non penalizza',ch('pen','','Nessun vincolo')+G.map(([k,nn])=>ch('pen',k,E(nn))).join(''))+
@@ -115,9 +133,11 @@ act=function(a,v){
  if(a==='lsub'){S.ui.lsub=v;S.ui.lmore=0;render();return}
  if(a==='lmore'){S.ui.lmore=+v;render();return}
  if(a==='brep'){S.ui.lsub='prop';S.ui.lf={};S.ui.lcat='';S.ui.lo=v;const R=LAWS.find(x=>x.id===v);S.ui.lbump=v;render();return}
+ if(a==='lsug'){S.ui.lo=v;S.ui.lbump=v;S.ui.lmore=0;render();const e=typeof document!=='undefined'&&document.querySelector('.lrow.open');if(e&&e.scrollIntoView)e.scrollIntoView({block:'start'});return}
  if(a==='lopen'){S.ui.lo=S.ui.lo===v?null:v;render();return}
  if(a==='vopen'){S.ui.vopen=S.ui.vopen||{};S.ui.vopen[v]=!S.ui.vopen[v];render();return}
  if(a==='lcat'){S.ui.lmore=0}
  if(a==='lf'){const [k,x]=String(v).split(':');const f=LF();if(k==='reset'){S.ui.lf={};S.ui.lcat=''}else{f[k]=x;if(k==='grp'&&!x&&f.sort==='grp')f.sort=''}S.ui.lmore=0;render();return}
  return _act.apply(this,arguments)};
+if(typeof document!=='undefined'&&document.addEventListener){let tm=0;document.addEventListener('input',e=>{const t=e.target;if(!t||!t.matches||!t.matches('[data-lq]')||!S)return;LF().q=t.value;S.ui.lmore=0;clearTimeout(tm);tm=setTimeout(()=>{const y=window.scrollY;render();window.scrollTo(0,y);const n=document.getElementById('lq96');if(n){n.focus();try{n.setSelectionRange(n.value.length,n.value.length)}catch(x){}}},250)},true)}
 })();

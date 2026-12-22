@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 130** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 131** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -316,3 +316,11 @@ Errore corretto: l'equilibrio delle versioni 128 e 129 era stato misurato con pa
 
 ### Giocatori automatici
 `node bots/gioca.js index.html LEG=2 SEEDS=2 DIFF=easy,norm,hard ST=inerte,competente,spendaccione,impopolare,ripetitivo,opportunista CS=IT,DE,UK SZ=grande,piccolo` gioca partite intere a settimane e risponde a tutte le finestre. `bots/misura-*.txt` contiene le misure; la valutazione completa è in `VALUTAZIONE.md`.
+
+## v131 — Capire e riprovare
+- Risultati: il tuo risultato in cima e «Perché è andata così», con i gruppi guadagnati e persi, la causa e un consiglio.
+- Fine carriera: elezione per elezione con la causa, momenti decisivi con la causa vera, e tre modi di ripartire (stesso partito, l'avversario, altra difficoltà).
+- Leggi: ricerca per parola, tre proposte «Da valutare adesso», costo o minori entrate sempre indicati, forza dell'effetto con le frecce, presentazione in tre tocchi. Il testo si modifica ancora dal fascicolo.
+- Campagna: riquadro «Da decidere» e avviso se chiudi la prima settimana senza liste, stile, slogan o programma.
+- Referendum: sondaggio con affluenza e stima dell'effetto di ogni posizione. Eventi: dopo la scelta si vede che cosa è cambiato.
+- La legge sull'IVA si riflette nella scheda Imposte.
