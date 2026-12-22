@@ -38,7 +38,7 @@ const _cl=constLaw;constLaw=function(k){return k.startsWith('f:')?law(k.slice(2)
 const _cr=cReforms;cReforms=function(){
  const L=_cr.apply(this,arguments).filter(x=>!/^C:(premier=|head=|back=)/.test(x));const c=C_(),g=govNow(),P=c.pend||{};const out=[];
  const busy=P.head!=null||P.premier!=null;
- if(!busy)Object.keys(GOV).filter(k=>k!==g).forEach(k=>out.push('C:f:gov:'+k));
+ if(!busy)Object.keys(GOV).filter(k=>k!==g&&!(k==='premier'&&S.costit&&S.costit['C:premier=direct'])).forEach(k=>out.push('C:f:gov:'+k));
  out.push('C:f:mon:'+(c.mon?0:1));
  Object.keys(TERR).filter(k=>k!==c.terr).forEach(k=>out.push('C:f:terr:'+k));
  out.push('C:f:dd:'+(c.dd?0:1));
