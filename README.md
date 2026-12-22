@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 120** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 121** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -260,3 +260,6 @@ Sfondo caldo, testata colorata con i colori del Paese, riquadri arrotondati con 
 
 ## v120 — Moneta e banca centrale
 Scheda Economia → Moneta per i Paesi con moneta propria: tasso, governatore, obiettivo d'inflazione, indipendenza, cambio (libero, controllato, fisso), riserve, controlli sui capitali, acquisto di titoli, stampa di moneta. **Corretto:** uscendo dall'euro il gioco continuava a trattare il Paese come se fosse dentro. I coefficienti sono stime, non calibrati su dati storici.
+
+## v121 — Promesse in vista
+In Oggi c'è il riquadro «Le tue promesse»: stato di ognuna, pulsante per andare dove si realizza, e punti di voto che il conto varrebbe oggi o mantenendole tutte. A fine legislatura il messaggio elenca cosa è stato mantenuto.
