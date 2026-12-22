@@ -88,3 +88,19 @@ Con 12 partite (normale, opposizione, 4 legislature, tre Paesi) e un competente 
 Trovati strada facendo: 95 leggi su 487 (partito di destra svizzero) costavano più di 3 punti di unità del proprio partito senza alcun avviso. Ora la riga compare prima di presentare la legge.
 
 Da rivedere: in normale lo spendaccione al governo non ha perso il posto in 4 partite su 4 (scende da 27,5% a 18,5%); le leggi già in vigore di fatto negli altri Paesi esteri possono ancora essere proposte.
+
+## Stato alla versione 135
+
+Fatti: personalità dei leader e dei parlamentari verificate una per una, caratteristiche del partito.
+
+Guida persa in normale entro 3 legislature (Italia e Germania, 10 partite per caso), v134 → v135:
+
+| Stile | Al governo | All'opposizione |
+|---|---|---|
+| Competente | 0% → 0% | 30% → 20% |
+| Spendaccione | 0% → 0% | 30% → 40% |
+| Inerte | 10% → 0% | 50% → 60% |
+
+Radicamento 20 contro 80: circa 2,7 punti in una campagna. Credibilità e chi paga: pochi decimi di punto in campagna, ma cambiano alleanze, unità e inchieste.
+
+Da rivedere: chi governa male perde voti ma non la guida del partito (0 su 20 tra spendaccione e inerte al governo in normale).

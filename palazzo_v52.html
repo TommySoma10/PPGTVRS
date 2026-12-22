@@ -1631,7 +1631,7 @@ const STORIES=[
    ch:[['Nazionalizzazione d’urgenza',c=>{tempCost(.5,4);E().dem-=.3;return ['Lo Stato entra nel capitale. La corsa si ferma, il conto è salato.',null]}],
        ['Lascia fallire la banca',c=>{E().dem-=.8;satG({pen:-6,cet:-4});regGov(c.r,-.25);return ['La banca chiude. Il colpo all’economia si sente in tutto il Paese.',null]}]]}]},
  {id:'appalti',gov:true,needMin:'inf',stages:[
-  {t:c=>'Un’inchiesta giornalistica sugli appalti',tx:c=>S.chars.jour+' pubblica documenti su appalti gonfiati al ministero delle Infrastrutture, guidato da '+(S.gov.team&&S.gov.team.inf?S.gov.team.inf.nm:'un tuo ministro')+'.',
+  {t:c=>'Un’inchiesta giornalistica sugli appalti',tx:c=>S.chars.jour+' pubblica documenti su appalti gonfiati al ministero delle Infrastrutture, guidato da '+(S.gov&&S.gov.team&&S.gov.team.inf?S.gov.team.inf.nm:'un tuo ministro')+'.',
    ch:[['Apri un’indagine interna',c=>{ch(S.gov.pm,.05);return RNG()<.5?['L’indagine interna non trova irregolarità gravi.',null]:['L’indagine interna conferma alcune anomalie. Si muove la procura.',1,2]}],
        ['Attacca il giornalista',c=>{ch(S.gov.pm,-.1);return RNG()<.6?['Lo scontro con la stampa alimenta il caso. Si muove la procura.',1,1]:['Il caso si sgonfia.',null]}],
        ['Ignora',c=>['Il silenzio non basta: la procura apre un fascicolo.',1,2]]]},
@@ -2394,7 +2394,7 @@ function quarterJustice(){S.probes=S.probes||[];const act=S.probes.filter(x=>x.s
     if(x.def==='gar')ch(S.me,-.15);if(x.def==='att')ch(S.me,-.25);if(x.def==='passo')ch(S.me,.05)}
    else{if(x.k==='lea')ch(x.p,.1);if(x.p===S.me&&x.k==='lea')unlock('clean');if(x.def==='gar'||x.def==='att')ch(S.me,.08);if(x.def==='passo')ch(S.me,-.06)}}});
  if(act.length>=3)return;const rate=(CID()==='IT'?.14:.1);if(RNG()>rate)return;
- const pool=[];S.plist.forEach(p=>{const P=S.P[p];if(P.np||P.fixed||p==='TEC')return;pool.push({k:'lea',p,name:P.leader,w:(p===S.me?.4:(S.gov&&govParties().includes(p)?1.5:1))*(hasT(p,'scand')?2.5:1)})});
+ const pool=[];S.plist.forEach(p=>{const P=S.P[p];if(P.np||P.fixed||p==='TEC')return;pool.push({k:'lea',p,name:P.leader,w:(p===S.me?.4:(S.gov&&govParties().includes(p)?1.5:1))*(hasT(p,'scand')?2.5:1)*(window.ORG121?ORG121.inq(p):1)})});
  if(S.gov&&S.gov.team)Object.values(S.gov.team).forEach(t=>pool.push({k:'min',p:t.p,m:t.m,name:t.nm,w:1.1}));
  Object.entries(S.govs||{}).forEach(([r,g])=>pool.push({k:'gov',p:g.p,r,name:g.name,w:.7}));
  const busy=new Set(act.map(x=>x.name));const L=pool.filter(x=>!busy.has(x.name));if(!L.length)return;let W=L.reduce((a,x)=>a+x.w,0)*RNG();let x=L[0];for(const y of L){W-=y.w;if(W<=0){x=y;break}}
@@ -2603,7 +2603,7 @@ PL|49|aggr|orat,tv,duro|sov,fam,sic|LAZ|Cresciuta nella militanza giovanile roma
 LEGA|53|aggr|pop,social,gaff|sic,aut,sov|LOM|Ex consigliere comunale milanese, vive in diretta sui social. Le uscite estemporanee sono il suo marchio e il suo rischio.
 FP|73|dial|med,navig,fedele|eco,eur,fam|LAZ|Ex giornalista ed ex presidente del Parlamento europeo, moderato di lungo corso: tiene unito il centrodestra liberale.
 NM|67|dial|med,navig,camal|fam,eco|LOM|Ex ministro milanese, centrista cattolico: piccolo partito, ma quasi sempre al governo.
-PDP|41|dial|social,duro,stak|dir,soc,amb|EMR|Ex vicepresidente dell’Emilia-Romagna arrivata dai movimenti, ha spostato il partito a sinistra. Instancabile, poco incline ai compromessi.
+PDP|41|aggr|social,duro,stak|dir,soc,amb|EMR|Ex vicepresidente dell’Emilia-Romagna arrivata dai movimenti, ha spostato il partito a sinistra. Instancabile, poco incline ai compromessi.
 MC|62|pop|tv,camal,pop|soc,leg,ist|PUG|Avvocato e professore pugliese, ex presidente del Consiglio arrivato dalla società civile: popolare al Sud, abile a cambiare registro.
 AVS|54|aggr|orat,duro,terr|amb,soc,dir|PUG|Ex assessore regionale in Puglia, militante di lungo corso e oratore da comizio vecchio stile.
 IR|51|aggr|tv,stra,scand|eco,ist,eur|TOS|Ex premier rottamatore: brillante in televisione e stratega di Palazzo, ma inseguito dalle polemiche.
@@ -2680,7 +2680,7 @@ FN|30|aggr|social,duro,gaff|sov,fam|NH|Giovanissima erede del fondatore alla gui
 CP|47|dial|fedele,terr|fam,ist|ZEE|Voce della Bibbia Belt, protestante ortodosso misurato e coerente.
 BBP|59|pop|terr,pop,camal|aut,eco|OVE|Ex giornalista agricola, ha guidato la rivolta delle campagne.
 SVP|45|pop|orat,fedele,pop|soc,lav|GRO|Ex consigliere di Groninga, «combattente di strada» socialista, concreto e diretto.
-PDN|49|dial|social,duro|amb,dir|UT|Attivista animalista, intransigente sulla tutela della natura.
+PDN|49|aggr|social,duro|amb,dir|UT|Attivista animalista, intransigente sulla tutela della natura.
 SV|35|dial|terr,social|dir,soc|ZH|Giovane avvocato di Rotterdam, voce delle comunità di origine migrante.
 ## PL
 KOE|69|aggr|stra,tv,navig|eur,lib,eco|PM|Veterano europeo di Danzica, ex presidente del Consiglio europeo: stratega navigato e combattivo.
@@ -4488,7 +4488,7 @@ function quarterCourt(){if(!S.ccq||!S.ccq.length)return;const due=S.ccq.filter(q
   const cut=ccTrim(l,(q.k||[]).slice(0,2));if(pm){ch(pm,-.15);if(!mine)partnersSat(-1)}logm(N.a+' '+N.n+' dichiara illegittime alcune parti di '+nm+(cut.length?': '+cut.map(c=>'«'+c+'»').join(', '):'')+'.');newsAdd('consulta',{n:nm},1.6);
   openModal({kind:'msg',kick,t:'Bocciata in parte',tx:'Alcune norme di '+nm+' sono state giudicate in contrasto con la Costituzione'+(cut.length?': cadono '+cut.map(c=>'«'+c+'»').join(' e ')+'.':'. Gli effetti della legge si riducono.')+' Il resto resta in vigore.'})})}
 
-function popModal(){S.modal=null;while(!S.modal&&S.queue.length){const m=S.queue.shift();if(m.kind==='squad'&&(!S.ui.squad||!S.gov||S.gov.pm!==S.me))continue;if(m.kind==='story'){const a=(S.stories||[]).find(x=>x.id===m.sid);if(!a)continue;a.t=S.t;S.modal={kind:'story',sid:m.sid,res:null};continue}if(m.kind==='presStart')startPresElection();else if(m.kind==='evq'){if(m.ctx&&m.ctx.m&&!(S.gov&&S.gov.pm===S.me&&S.gov.team&&S.gov.team[m.ctx.m]))continue;if(['g','u'].includes(m.ek)&&!(S.gov&&S.gov.pm===S.me)&&m.id!=='comm')continue;openEvent(evById(m.id),m.ek);if(m.ctx&&S.modal)S.modal.ctx=m.ctx}else S.modal=m}}
+function popModal(){S.modal=null;while(!S.modal&&S.queue.length){const m=S.queue.shift();if(m.kind==='squad'&&(!S.ui.squad||!S.gov||S.gov.pm!==S.me))continue;if(m.kind==='story'){const a=(S.stories||[]).find(x=>x.id===m.sid);if(!a)continue;if(storyById(a.id).gov&&!(S.gov&&S.gov.pm===S.me)){S.stories=S.stories.filter(x=>x!==a);continue}a.t=S.t;S.modal={kind:'story',sid:m.sid,res:null};continue}if(m.kind==='presStart')startPresElection();else if(m.kind==='evq'){if(m.ctx&&m.ctx.m&&!(S.gov&&S.gov.pm===S.me&&S.gov.team&&S.gov.team[m.ctx.m]))continue;if(['g','u'].includes(m.ek)&&!(S.gov&&S.gov.pm===S.me)&&m.id!=='comm')continue;openEvent(evById(m.id),m.ek);if(m.ctx&&S.modal)S.modal.ctx=m.ctx}else S.modal=m}}
 
 /* ---------- leggi e voti ---------- */
 function lawSupportShare(l){const sh=computeShares().nat;let y=0;PIDS().forEach(p=>{const s=support(p,l);y+=(sh[p]||0)*(s>1?.8:s<-1?.2:.5)});return y}
@@ -4514,7 +4514,7 @@ function voteLaw(l,proposer,opts){
  if(opts.opp&&S.gov){const bg=GROUPS.filter(g=>((l.g||{})[g.id]||0)>0),avg=bg.length?bg.reduce((a,g)=>a+S.sat[g.id],0)/bg.length:55,pop=clamp((55-avg)/200,-.05,.15);
   govParties().concat(S.gov.sup).forEach(p=>{if(p===S.me||!S.P[p]||by[p]!=='y')return;const s=support(p,l,proposer,opts);if(s>8)return;const ps=S.gov.psat[p]??55;let pf=.03+Math.max(0,s-1)*.02+clamp((55-ps)/300,-.05,.2)+pop;if(p===S.gov.pm)pf*=.4;if(!opts.prev&&RNG()<clamp(pf,0,.4))return;by[p]='n';let f=.04+Math.max(0,s-1)*.03+clamp((55-ps)/250,-.05,.2)+pop;if(p===S.gov.pm)f*=.55;f=clamp(f,0,.5)*(opts.prev?1:.4+RNG()*1.2);if(f>.01)rfy[p]=clamp(f,0,.6)})}/* la maggioranza vota contro le proposte dell'opposizione, salvo quelle che ama davvero */
  const rf={};const sec=(CID()==='IT'&&['dir','ist'].includes(l.cat))||!!(S.const&&S.const.secret);
- if((opts.real||opts.prev)&&S.gov&&!opts.fid&&!proposer){govParties().concat(S.gov.sup).forEach(p=>{if(by[p]!=='y'||!S.P[p])return;const s=support(p,l);let r=p===S.gov.pm?(p===S.me?clamp((62-S.unity)/260,0,.12):.015):clamp(.01+(55-(S.gov.psat[p]??55))/350,0,.15);r+=clamp((5-s)*.008,0,.05);if(sec)r*=1.8;r*=DIFF().ins;if(opts.real)r*=.4+RNG()*1.2;rf[p]=clamp(r,0,.3)})}
+ if((opts.real||opts.prev)&&S.gov&&!opts.fid&&!proposer){govParties().concat(S.gov.sup).forEach(p=>{if(by[p]!=='y'||!S.P[p])return;const s=support(p,l);let r=p===S.gov.pm?(p===S.me?clamp((62-S.unity)/260,0,.12):.015):clamp(.01+(55-(S.gov.psat[p]??55))/350,0,.15);r+=clamp((5-s)*.008,0,.05);if(p===S.me&&window.mpReb)r=Math.max(0,r+mpReb());if(sec)r*=1.8;r*=DIFF().ins;if(opts.real)r*=.4+RNG()*1.2;rf[p]=clamp(r,0,.3)})}
  const ch=chambersList().filter(c=>!opts.only||opts.only.includes(c.k)).map(c=>{let yes=0,no=0,abs=0,reb=0;
   PIDS().forEach(p=>{const n=c.seats[p]||0;if(!n)return;const v=by[p];if(v==='y'){const k=Math.round(n*(rf[p]||0));yes+=n-k;no+=k;reb+=k}else if(v==='n'){const k=Math.round(n*(rfy[p]||0));yes+=k;no+=n-k}else abs+=n});
   const pass=opts.absMaj?yes>=Math.floor(c.tot/2)+1:yes>no;return {k:c.k,name:c.name,yes,no,abs,reb,tot:c.tot,pass,two:yes>=Math.ceil(c.tot*2/3)}});

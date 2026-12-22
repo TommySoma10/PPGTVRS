@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 134** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 135** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -367,3 +367,20 @@ Tra un'esecuzione e l'altra i valori cambiano di circa un punto.
 - Con il testo più grande le finestre lunghe uscivano dallo schermo e il titolo non si poteva raggiungere.
 - Nei dettagli di una legge si legge quanta unità costa al tuo partito, prima di presentarla. Se la approvi contro la sua linea il partito può arrivare a sfiduciarti: prima non c'era alcun avviso.
 - Misure in `bots/misura-v134-opposizione.txt`.
+
+## v135 — Personalità che contano e carta d'identità del partito
+**Leader** (`more121.js`)
+- Misurati uno per uno tratti, stili e temi: lo stakanovista non aveva alcun effetto (il punto in più veniva cancellato a fine trimestre), oratore, competente, mediatore, navigatore, fedele e intransigente erano quasi impercettibili. Ora ogni tratto ha un effetto visibile e la descrizione riporta il numero vero.
+- Lo stile del tuo leader conta: dialogante e combattivo nelle trattative e negli attacchi, populista e tecnocrate in campagna. Prima valeva solo per gli altri partiti.
+- Temi: se il Paese parla dei temi del leader il partito guadagna voti; una legge su quei temi dà unità e credibilità. Legalità, Europa, sovranità, famiglia e libertà ora pesano sulle leggi.
+- I leader nuovi hanno uno stile coerente con i tratti; corretti due leader che si contraddicevano.
+
+**Parlamentari**
+- La fedeltà del gruppo cambia il numero dei ribelli (prima decideva solo chi si ribellava). I tre incarichi hanno effetti diversi e si scelgono.
+
+**Partito**
+- Radicamento, credibilità, chi paga, chi decide: per il tuo partito nella scheda Partito, per gli altri in Rapporti. Tutto spiegato nella Guida.
+
+**Correzione**: una vicenda su un ministro poteva bloccarsi se il governo era appena caduto.
+
+Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita.js` (simulazione), misure in `bots/misura-v135-personalita.txt`.
