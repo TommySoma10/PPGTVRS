@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 114** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 115** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -239,3 +239,6 @@ Nella scheda «Conti»: scaglioni dell'imposta sul reddito (aliquote e soglie, a
 ## v114 — Controllo di leggi in vigore, poteri e imposte
 Corretti, con controllo parziale su Wikipedia e ricerche sul web: scala mobile (fino al 1992), uscita dal nucleare tedesca (dal 2002), salario minimo USA (dal 1938), TCJA (reso permanente), pensioni francesi (avanzamento sospeso), AOW olandese, aborto in Polonia (2021), sanità polacca, tassa sul carbonio canadese (abolita nel 2025), limite ai due figli britannico (abolito nel 2026), disoccupazione belga (limitata dal 2026, con la nuova norma), Finlandia (assegno di base al posto dell'esperimento di reddito di base), pensioni danesi, cittadinanza greca, salario minimo spagnolo; poteri del re olandese; scaglioni greci 2026.
 Non tutte le voci sono state controllate su una fonte: restano a memoria in particolare molte di Spagna, Regno Unito, Irlanda, Danimarca, Svezia, Belgio e diverse descrizioni dei poteri e degli scaglioni.
+
+## v115 — Interfaccia più semplice
+Le schede sono raccolte in cinque gruppi (Oggi, Parlamento, Economia, Politica, Archivio) con le sezioni sotto. «Da fare ora» vale anche per l'opposizione. Alla prima partita compare «Primi passi». Provato con Chromium a 390 px: nessuno sbordo orizzontale; non provato su Safari.
