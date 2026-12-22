@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 116** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 117** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -248,3 +248,6 @@ Le schede sono raccolte in cinque gruppi (Oggi, Parlamento, Economia, Politica, 
 - In recessione le entrate calano e il deficit sale.
 - «Storia economica» (opzione attiva di serie): crisi del 2008-09, debito europeo 2011-13, pandemia 2020, inflazione 2022 alla loro data.
 - Confronto su 9 scenari con governo controllato dal computer: andamenti vicini al vero per Stati Uniti 2008, Spagna 2011, Grecia 2012, Italia 2008 e Regno Unito 2010; meno per Irlanda (debito troppo alto), Germania 2005 (la disoccupazione non cala) e Italia 2018 (deficit troppo basso dopo la pandemia).
+
+## v117 — Sfide storiche
+Sei sfide (Londra 2010, Parigi 2012, Madrid 2011, Dublino 2011, Washington 2008, Atene 2012): vinci le elezioni, governa e raggiungi tre obiettivi in quattro anni. Nell'area euro, con spread altissimo il costo medio del debito smette di salire (fondo salva-Stati). Provato l'avvio e la sconfitta di tutte e sei con un giocatore automatico; che ogni sfida sia davvero vincibile non è verificato.

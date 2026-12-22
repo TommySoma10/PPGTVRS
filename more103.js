@@ -17,7 +17,10 @@ econStep=function(){
  try{if(OPT('real')>0){const e=E(),y=2026+Math.floor(S.t/4),q=((Math.floor(S.t)%4)+4)%4;
   SH.forEach(([sy,sq,d,p,who,msg,du,tc])=>{if(sy!==y||sq!==q||(who&&!who.includes(CID())))return;e.dem+=d;e.shockI+=p;
    if(du)e.u=clamp(e.u+du*(UW[CID()]??.6),1.5,30);if(tc)S.temp.push({c:tc[0],q:tc[1]});if(msg)logm(msg)})}}catch(x){}
- return _es.apply(this,arguments)};
+ const r=_es.apply(this,arguments);
+ /* area euro: con spread altissimo interviene il fondo salva-Stati e il costo medio del debito smette di salire */
+ try{const e=E();if(isEuro()&&e.yld>5&&e.avgR>4)e.avgR=Math.max(4,e.avgR-.06*(e.yld-5))}catch(x){}
+ return r};
 /* stabilizzatori automatici: in recessione le entrate calano e il deficit sale */
 const _ed=econDerived;
 econDerived=function(){_ed.apply(this,arguments);
