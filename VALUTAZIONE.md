@@ -155,3 +155,19 @@ Fatto: piani degli altri leader, informazione e disinformazione. 162 partite, 3 
 In nove anni chi risponde ai piani ne subisce circa uno, chi li ignora nove. Mentire sempre costa (40 partite per caso, otto Paesi, partito di governo, due legislature): gradimento medio da 48,3 a 41,7, seconda elezione da 28,5% (±1,1) a 25,5% (±1,3), guida persa in 6 partite su 40 contro nessuna. Prima della correzione mentire non costava nulla.
 
 Resta aperto: chi gioca bene non perde quasi mai la guida del partito nemmeno in difficile, anche se può perdere le elezioni.
+
+## Stato alla versione 141
+
+Fatto: schermate a elenco. Lunghezza in schermi di telefono (390×844) e parole visibili, Italia, al governo:
+
+| Schermata | Prima | Dopo |
+|---|---|---|
+| Partito | 8,7 schermi, 1.178 parole | 1,9 schermi, 192 parole |
+| Oggi | 5,1 schermi, 723 parole | 3,0 schermi, 331 parole |
+| Costituzione | 5,7 schermi, 750 parole | 2,1 schermi, 224 parole |
+| Dati | 6,0 schermi, 524 parole | 2,2 schermi, 193 parole |
+| Rapporti | 4,1 schermi | 1,8 schermi |
+| Media | 3,8 schermi | 2,3 schermi |
+| Esteri | 3,6 schermi | 2,0 schermi |
+
+Restano lunghe: Bilancio (4,0 schermi), Ministri (3,3), Economia (3,1), Leggi (2,7-3,1), Notizie (2,8-3,2).

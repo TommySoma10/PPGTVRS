@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 140** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 141** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -414,3 +414,10 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 ## v140 — Rifiniture
 - Persone: nei partiti piccolissimi due figure potevano avere lo stesso nome, o quello del leader (circa 1 lista su 100). Corretto, con una prova sui tre partiti più piccoli di ogni Paese.
 - `bots/prova-pulsanti.js` non scambia più per blocco una trattativa di governo lunga.
+
+## v141 — Schermate più leggere
+- `more128.js`: Oggi, Partito, Rapporti, Media, Esteri, Costituzione e Dati mostrano prima le decisioni, poi un elenco di voci. Ogni riga ha un riassunto con i dati del momento e si apre al tocco; quelle con un avviso («Attenzione», «Da seguire») salgono in cima. Le voci aperte restano aperte.
+- Rapporti: la scheda delle trattative si apre sotto il nome del partito, non in fondo alla pagina. Il gruppo parlamentare mostra cinque nomi, gli altri a richiesta.
+- «Da fare ora»: prima le cose urgenti, e la manovra compare una volta sola.
+- Nulla è stato tolto: su 160 schermate di otto Paesi i pulsanti erano 3.772 e sono 3.764; gli otto in meno sono il doppione della manovra.
+- Prove: `node bots/prova-schermate.js` (telefono, iPad e Mac, 11 Paesi).
