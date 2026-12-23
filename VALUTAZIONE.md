@@ -219,6 +219,11 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 151
+Le leggi si scelgono per argomento (21 argomenti, 5 gruppi) invece che da un elenco unico di circa 500.
+Misurato con `bots/prova-argomenti.js`: 8 Paesi più 17 fra città e scenari, 1.276 argomenti aperti, 15.090 leggi viste, nessuna doppia o mancante.
+Resta da fare: controllo degli effetti e degli emendamenti di tutte le leggi; la scelta del programma usa ancora le otto categorie vecchie.
+
 ## Stato alla versione 150
 
 Fatto: le trattative con gli altri partiti (scheda Rapporti) funzionano; prima nessun pulsante aveva effetto, in nessun tipo di partita. I controlli precedenti guardavano solo che la schermata si aprisse senza errori: `bots/prova-morti.js` ora tocca ogni pulsante e pretende che cambi qualcosa; sulla v149 trova il guasto.

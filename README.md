@@ -110,7 +110,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 150** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 151** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -499,3 +499,13 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - Costituzione: «Aggiungi alla lista delle riforme» senza titolo ora avvisa invece di non fare nulla.
 - Prove: `NODE_PATH=$(npm root -g) node bots/prova-rapporti.js`; `node bots/prova-morti.js [CS=IT,DE,UK,FR]` tocca ogni pulsante acceso (anche quelli che compaiono dopo un tocco) in partite da governo, opposizione, campagna, segretario, sindaco e carriera, e segnala quelli che non cambiano nulla.
 - Giocatori automatici: `TRATTA=si|compra` in `bots/gioca.js`. Misure in `bots/misura-v150-trattative.txt`.
+
+## v151 — Le leggi divise per argomento
+- **Parlamento › Leggi** non è più un elenco unico (501 leggi in Italia): si sceglie prima un argomento fra 21, raccolti in cinque gruppi (Soldi e lavoro, Persone, Territorio, Sicurezza ed estero, Diritti e Stato). Vale per governo, opposizione e leggi in vigore.
+- Dentro un argomento le leggi sono in ordine alfabetico, in tre blocchi: quelle che oggi hanno i voti, quelle che non li hanno, le abrogazioni. Un tocco apre i dettagli, come prima.
+- La ricerca guarda in tutti gli argomenti. La voce «Tema» dei filtri è stata tolta, perché ora è la navigazione; l'ordine iniziale è per nome.
+- La legge elettorale e le riforme costituzionali stanno in fondo, sotto «Le regole del gioco».
+- Difetto corretto: sei leggi con una categoria non prevista (giustizia, governo, sanità) una volta approvate sparivano da «In vigore».
+- Nuova prova `bots/prova-argomenti.js`: ogni legge sta in un argomento solo e nessuna sparisce (`TUTTI` per tutti i Paesi, le città e gli scenari).
+- File: `more141.js` (argomenti), `more96.js` (schermate).
+
