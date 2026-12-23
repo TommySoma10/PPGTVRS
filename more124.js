@@ -12,7 +12,7 @@ const roleTx=p=>{const x=minOf(p),m=mpOf(p);return x?'Ministero: '+MINN[x.m]:m&&
 const busy=p=>!!(minOf(p)||(mpOf(p)||{}).role);
 const mk=(n,o)=>{const L=S.ppl||[],cnt=k=>L.filter(x=>x.tr===k).length,free=KEYS.filter(k=>cnt(k)<2);const tr=o.tr||pick(L.length<7?KEYS.filter(k=>!cnt(k)):free.length?free:KEYS);
  return {n,tr,am:tr==='amb'?4+Math.floor(RNG()*2):tr==='leal'?1+Math.floor(RNG()*2):1+Math.floor(RNG()*5),b:clamp(Math.round((o.loy||3)*11+15+gauss()*7),20,80),st:clamp(Math.round(14+(o.sk||3)*6+RNG()*12),10,60),sk:o.sk||3,plot:0}};
-function fill(){if(!S.ppl)S.ppl=[];try{syncMPs()}catch(e){}const has=n=>S.ppl.some(p=>p.n===n)||(S.rival&&S.rival.name===n);const cap=clamp(S.seats[S.me]||0,4,10);
+function fill(){if(!S.ppl)S.ppl=[];try{syncMPs()}catch(e){}const has=n=>n===me().leader||S.ppl.some(p=>p.n===n)||(S.rival&&S.rival.name===n);const cap=clamp(S.seats[S.me]||0,4,10);
  const cand=[...(S.gov&&S.gov.team?Object.values(S.gov.team).filter(x=>x.p===S.me).map(x=>({n:x.nm,sk:x.comp,loy:x.loy,w:20+x.comp})):[]),...(S.mps||[]).map(m=>({n:m.n,sk:m.sk,loy:m.loy,w:(m.role?30:0)+(m.star?6:0)+m.sk}))].filter(c=>c.n&&!has(c.n)).sort((a,b)=>b.w-a.w);
  while(S.ppl.length<cap&&cand.length){const c=cand.shift();if(!has(c.n))S.ppl.push(mk(c.n,c))}
  let k=0;while(S.ppl.length<4&&k++<200){const n=newName();if(!has(n)&&n!==me().leader)S.ppl.push(mk(n,{}))}return S.ppl}

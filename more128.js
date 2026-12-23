@@ -19,6 +19,7 @@ if(typeof document!=='undefined'&&document.createElement&&document.head){const s
 .rel128 .btn{padding:8px 10px;min-height:46px}.rel128 .stack>.btn>span.row,.rel128 .stack>.btn b.row{display:flex!important;flex-wrap:nowrap;align-items:center;color:var(--ink)}.rel128 .stack>.btn b.row{font-size:14.5px;text-align:left}.rel128 .stack>.btn b.row>span{display:inline}.rel128 .btn .mono{flex:none;font-size:12.5px}
 .rd128{border:2px solid var(--accent);border-top:0;border-radius:0 0 8px 8px;padding:12px;margin:-8px 0 6px}
 .td128{gap:10px;align-items:center;border-top:1px solid var(--line);padding:9px 0;flex-wrap:nowrap}.td128:first-of-type{border-top:0}.td128>span{flex:1;min-width:0;line-height:1.4}.td128 .chip{margin-right:4px}.td128 .btn{flex:none}
+.dos128{gap:8px;align-items:center;flex-wrap:nowrap;border-top:1px solid var(--line);padding-top:8px}.dos128>span:first-child{min-width:0}.dos128>span:last-child{flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:60%}
 @media (max-width:430px){.subtabs{gap:5px}.subtabs .stab{padding:8px 10px;font-size:13.5px}}
 @media (prefers-reduced-motion:reduce){.fd128>summary::after{transition:none}}
 `;document.head.appendChild(st)}
@@ -70,19 +71,28 @@ const IT=[
  {m:/^Istituti di sondaggio/,k:'isti',s:()=>['La media ti dà al '+fmt1(((S.lastPoll||{})[S.me]||0)*100)+'%','']},
  {m:/^Personaggi$/,k:'char',s:()=>['Chi incontrerai in dossier, scioperi e inchieste','']},
  {m:/^Unione europea/,k:'ue',s:()=>[S.eu?'Rapporto con Bruxelles: '+R(S.eu.rel)+' su 100':'Partiti e Parlamento europeo',S.eu&&S.eu.rel<25?'dn':S.eu&&S.eu.rel<38?'wa':'']},
- {m:/^Organismi internazionali/,k:'orgi',s:x=>{const n=(x.match(/>Membro</g)||[]).length,p=/Nessuna direttiva in sospeso/.test(x);return ['Membro di '+n+(n===1?' organismo':' organismi')+(p?'':' · direttive da recepire'),p?'':'wa']}}];
+ {m:/^Organismi internazionali/,k:'orgi',s:x=>{const n=(x.match(/>Membro</g)||[]).length,p=/Nessuna direttiva in sospeso/.test(x);return ['Membro di '+n+(n===1?' organismo':' organismi')+(p?'':' · direttive da recepire'),p?'':'wa']}},
+ /* Campagna: programma */
+ {m:/^La tua coalizione/,k:'cco',s:()=>{const L=myCoal().filter(p=>p!==S.me);return L.length?['Con '+L.map(pn).join(', '),'']:['Nessun alleato: le liste si chiudono questa settimana','wa','Da decidere']}},
+ {m:/^(Programma elettorale|Il tuo programma)/,k:'cpr',s:()=>S.prog&&S.prog.t===S.t?[S.prog.list.length+' promesse agli elettori','']:['Fino a '+PROG_MAX+' promesse agli elettori','wa','Da decidere']},
+ {m:/^Le tue liste/,k:'cli',s:()=>S.camp.lists?[{con:'Gli uscenti confermati',rin:'Volti nuovi',fed:'Le persone più fedeli'}[S.camp.lists],'']:['Chi candidi: si sceglie solo questa settimana','wa','Da decidere']},
+ {m:/^(Che campagna vuoi fare|Strategia)/,k:'cst',s:()=>S.camp.style?[CSTY[S.camp.style][0],'']:['Cambia il rendimento di tutte le azioni','wa','Da decidere']},
+ {m:/^Slogan/,k:'csl',s:()=>CM().slog!=null?[CM_SLOG[CM().slog][0],'']:['Rende un po’ ogni settimana','wa','Da decidere']},
+ {m:/^Posizionamento/,k:'cpo',s:()=>[AXES.map((a,i)=>a+' '+(me().pos[i]>0?'+':'')+me().pos[i]).join(' · '),'']}];
 const find=t=>IT.find(i=>i.m.test(t));
 const WORD={dn:'Attenzione',wa:'Da seguire'};
 /* una voce chiusa contiene comunque tutto: i pulsanti restano nella pagina */
 function row(i,c){let s=['',''];try{s=i.s(c.x)||s}catch(e){console.log('128',i.k,e.message)}const F=(S.ui&&S.ui.fold)||{},open=F[i.k]!=null?!!F[i.k]:s[1]==='dn';
  const body=c.x.replace(/^<div\b[^>]*>/,'').replace(/<\/div>$/,'').replace(/<h3[^>]*>[\s\S]*?<\/h3>/,'');
- return `<details class="fd128" ${open?'open':''}><summary data-a="fold128" data-v="${i.k}"><span><b>${E_(i.t||c.t)}</b><small>${E_(s[0]||'')}</small></span>${s[1]?`<span class="chip ${s[1]}">${WORD[s[1]]}</span>`:''}</summary><div class="fb">${body}</div></details>`}
+ /* le classi proprie del riquadro restano, altrimenti perde il suo stile */
+ const cls=((/^<div\b[^>]*class="([^"]*)"/.exec(c.x)||[])[1]||'').split(/\s+/).filter(x=>x&&!['card','span'].includes(x)).join(' ');
+ return `<details class="fd128" ${open?'open':''}><summary data-a="fold128" data-v="${i.k}"><span><b>${E_(i.t||c.t)}</b><small>${E_(s[0]||'')}</small></span>${s[1]?`<span class="chip ${s[1]}">${s[2]||WORD[s[1]]}</span>`:''}</summary><div class="fb ${cls}">${body}</div></details>`}
 const list=(title,rows,cls)=>rows.length?`<div class="card list128 ${cls||''}"><h3>${title}</h3>${rows.join('')}</div>`:'';
 /* toglie dal testo i riquadri conosciuti e li restituisce a parte */
 function pull(h,keys){const got={},C=split(h).filter(c=>c.t).map(c=>({c,i:find(c.t)})).filter(o=>o.i&&keys.includes(o.i.k)&&!got[o.i.k]&&(got[o.i.k]=o));
  C.sort((a,b)=>b.c.a-a.c.a).forEach(o=>{h=h.slice(0,o.c.a)+h.slice(o.c.b)});return [h.replace(/<div class="grid g2">\s*<\/div>/g,''),got]}
 /* prima le voci con un avviso */
-const rows=(got,keys)=>{const w=h=>/<span class="chip dn">Attenzione/.test(h.slice(0,900))?0:/<span class="chip wa">Da seguire/.test(h.slice(0,900))?1:2;return keys.filter(k=>got[k]).map(k=>row(got[k].i,got[k].c)).map((h,n)=>[h,w(h),n]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0])};
+const rows=(got,keys)=>{const w=h=>/<span class="chip dn">Attenzione/.test(h.slice(0,900))?0:/<span class="chip wa">/.test(h.slice(0,900))?1:2;return keys.filter(k=>got[k]).map(k=>row(got[k].i,got[k].c)).map((h,n)=>[h,w(h),n]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0])};
 const inject=(h,x)=>{const i=h.lastIndexOf('</div>');return /<div class="grid g2">/.test(h)&&i>=0?h.slice(0,i)+x+h.slice(i):h+'<div class="grid g2" style="align-items:start">'+x+'</div>'};
 
 /* ---------- Partito ---------- */
@@ -124,6 +134,10 @@ const _rt=rapTab;rapTab=function(){const h0=_rt.apply(this,arguments);try{const 
 /* ---------- Da fare ora: testo largo, una sola voce sulla manovra, prima le urgenti ---------- */
 const _ti=todoItems;todoItems=function(){let L=_ti.apply(this,arguments);if(L.some(x=>/sessione di bilancio/.test(x[1])))L=L.filter(x=>!/^La manovra va approvata entro/.test(x[1]));const w=x=>x[0]==='dn'?0:x[0]==='ok'?2:1;return L.map((x,i)=>[x,w(x),i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0])};
 const _tc=todoCard;todoCard=function(){return _tc.apply(this,arguments).replace(/<div class="row" style="gap:8px;align-items:flex-start;margin:8px 0">(<span class="chip[^>]*>[^<]*<\/span>)<span style="flex:1">([^<]*)<\/span>/g,'<div class="row td128"><span>$1 $2</span>')};
+/* ---------- Campagna: programma a elenco, dossier su una riga ---------- */
+const _cp=cmTabPro;cmTabPro=function(){const h0=_cp.apply(this,arguments);try{const K=['cco','cpr','cli','cst','csl','cpo'],[h,g]=pull(h0,K),L=rows(g,K);return L.length?inject(h,list('Le scelte della campagna',L,'span')):h0}catch(e){console.log('128p',e.message);return h0}};
+/* senza dossier non c'è niente da rendere pubblico: il pulsante compare quando serve */
+const _ca=cmTabAvv;cmTabAvv=function(){return _ca.apply(this,arguments).replace(/<div class="row sp wrapr">(<span><b class="row"[\s\S]*?)<button class="btn sm" data-a="cmleak" data-v="([^"]*)" (disabled)?>Rendi pubblico<\/button>/g,(m,a,p,d)=>'<div class="row sp dos128">'+a+((CM().dos[p]||0)<1?'':'<button class="btn sm" data-a="cmleak" data-v="'+p+'" '+(d||'')+'>Rendi pubblico</button>'))};
 const _hm=helpModal;helpModal=function(){let h=_hm.apply(this,arguments);const i=h.indexOf('<div><b>Le persone intorno a te</b>');if(i>=0)h=h.slice(0,i)+'<div><b>Leggere le schermate</b><p class="note" style="margin-top:2px">In alto trovi quello che puoi decidere, sotto le voci da consultare: ogni riga riassume la situazione e si apre toccandola. «Attenzione» e «Da seguire» segnalano dove guardare prima, e quelle righe salgono in cima. In Rapporti le trattative si aprono sotto il nome del partito.</p></div>'+h.slice(i);return h};
 window.FOLD128={IT,split,find};
 const _ac=act;act=function(a,v){if(a==='fold128'){if(!S||!S.ui)return;const F=S.ui.fold||(S.ui.fold={}),el=typeof document!=='undefined'&&document.querySelector&&document.querySelector('summary[data-a="fold128"][data-v="'+v+'"]');F[v]=el&&el.parentNode?(el.parentNode.open?0:1):(F[v]?0:1);return}

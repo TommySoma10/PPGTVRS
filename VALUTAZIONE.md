@@ -171,3 +171,33 @@ Fatto: schermate a elenco. Lunghezza in schermi di telefono (390×844) e parole 
 | Esteri | 3,6 schermi | 2,0 schermi |
 
 Restano lunghe: Bilancio (4,0 schermi), Ministri (3,3), Economia (3,1), Leggi (2,7-3,1), Notizie (2,8-3,2).
+
+## Stato alla versione 142
+
+Fatto: campagna viva, avversari più bravi, sfidante interno che si muove.
+
+Punti guadagnati o persi in una campagna di otto settimane, partito grande, sei Paesi, 12 campagne per caso:
+
+| Difficoltà | Versione | Gioca bene | A caso | Sempre la stessa mossa | Non fa nulla |
+|---|---|---|---|---|---|
+| Normale | 141 | +4,7 | +0,7 | −2,1 | −2,5 |
+| Normale | 142 | +4,5 | +0,4 | −1,5 | −3,8 |
+| Difficile | 141 | +2,5 | −1,5 | −2,0 | −3,6 |
+| Difficile | 142 | +2,5 | −2,2 | −3,6 | −4,4 |
+
+Errore di ogni valore: circa ±1 punto. Con un partito grande al governo la campagna in difficile rende quindi come prima a chi gioca bene, anche se ora le sue mosse non sono più ridotte: sono gli avversari a compensare. La differenza si vede dall'opposizione (chi gioca bene: da +2,7 a +0,9; chi non fa nulla: da −6,0 a −9,0) e nelle partite intere.
+
+Partite intere (tre legislature, giocatore bravo, otto Paesi, 8 partite per caso, nessun errore):
+
+| Difficoltà | Parte da | Al governo dopo il voto | Guida del partito persa |
+|---|---|---|---|
+| Facile | governo | 63% | 0 su 8 |
+| Facile | opposizione | 63% | 0 su 8 |
+| Normale | governo | 67% | 0 su 8 |
+| Normale | opposizione | 40% | 0 su 8 |
+| Difficile | governo | 52% | 2 su 8 |
+| Difficile | opposizione | 21% | 1 su 8 |
+
+Con otto partite per caso l'incertezza è larga (circa ±17 punti sulle percentuali): vale l'ordine tra le difficoltà, non la cifra esatta. Alla versione 141, in difficile, su altre 16 partite: al governo 63% e 36%, guida persa 0 e 1.
+
+Resta aperto: in difficile chi parte dall'opposizione governa dopo un voto su cinque. È una scelta, ma va provata da una persona.

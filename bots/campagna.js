@@ -1,14 +1,24 @@
-// Curva della campagna settimana per settimana (punti nazionali): chi sceglie bene, a caso, ripete, non fa niente. Uso: node bots/campagna.js
-const k=+(process.argv[2]||1),th=+(process.argv[3]||1);const R=require('path').join(__dirname,'..');
-require(R+'/th.js')(R+'/index.html',`
-Object.keys(CONS.dm).forEach(d=>CONS.dm[d]*=${k});const TH=${th};
-const _x=campAction;campAction=function(a,v){const s0=[...S.sal];_x.apply(this,arguments);if(a==='theme')S.sal=S.sal.map((x,i)=>x>s0[i]?s0[i]+(x-s0[i])*TH:x)};
-const mine=()=>computeShares().nat[S.me];const R={};
-for(const d of ['easy','norm','hard'])for(const st of ['bene','caso','uguale','niente'])for(const cid of ['IT','DE','UK','ES'])for(let k=0;k<2;k++){SETUP.cid=cid;SETUP.pid=C[cid].gov.pm;SETUP.mode='camp';SETUP.diff=d;act('start');S.modal=null;S.queue=[];const w=[mine()];const L=CO().regions.filter(r=>!r.fixed&&regionPresent(me(),r)).sort((p,q)=>q.seats-p.seats);const riv=S.plist.filter(p=>p!==S.me&&!S.P[p].np&&!S.P[p].fixed);
- const mv=()=>[...L.slice(0,5).map(r=>['campAction','rally',r.id]),...L.slice(0,3).map(r=>['campAction2','door',r.id]),...riv.slice(0,4).map(p=>['campAction','attack',p]),[ 'campAction','theme',0],['campAction','theme',1],['campAction','theme',2],['campAction2','social','gio']];
+/* Curva della campagna settimana per settimana (punti nazionali), rispondendo a tutte le finestre.
+   bene = sceglie la mossa e la risposta migliori; caso = a caso; uguale = sempre lo stesso comizio; niente = non fa nulla.
+   Uso: node bots/campagna.js [index.html] [DIFF=easy,norm,hard] [CS=IT,DE,UK,ES,FR,PL] [K=2] [SZ=grande|opposizione|piccolo] [ST=bene,caso,uguale,niente] */
+const path=require('path'),R=path.join(__dirname,'..'),cp=require('child_process');const arg=(k,d)=>{const x=process.argv.find(a=>a.startsWith(k+'='));return x?x.slice(k.length+1):d};
+const F=path.resolve(process.argv.slice(2).find(a=>/\.html$/.test(a))||R+'/index.html'),DI=arg('DIFF','easy,norm,hard').split(','),J={cs:arg('CS','IT,DE,UK,ES,FR,PL').split(','),k:+arg('K','2'),sz:arg('SZ','grande'),st:arg('ST','bene,caso,uguale,niente').split(',')};
+if(!process.env.CJOB){let i=0,run=0;const jobs=DI.flatMap(d=>J.st.map(s=>({...J,d,st:[s]}))),out={};const go=()=>{while(run<4&&i<jobs.length){const j=jobs[i++];run++;cp.execFile(process.execPath,[__filename,F],{env:{...process.env,CJOB:JSON.stringify(j)},maxBuffer:1e7},(e,o,er)=>{run--;out[jobs.indexOf(j)]=(o||'').trim()||('ERRORE '+String(er).slice(0,300));go()})}if(!run&&i>=jobs.length){console.log(J.sz.padEnd(13)+' n    sett.1  2     4     6    voto   ±err');jobs.forEach((j,k)=>console.log(out[k]))}};go();return}
+global.JB=JSON.parse(process.env.CJOB);
+require(R+'/th.js')(F,`
+const mine=()=>computeShares().nat[S.me];const R0=n=>{let s=n>>>0;Math.random=()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296}};
+const bt=h=>[...String(h).matchAll(/<button\\b([^>]*)>/g)].filter(m=>!/\\sdisabled(\\s|=|>|$)/.test(m[1])).map(m=>({a:(/data-a="([^"]*)"/.exec(m[1])||[])[1],v:(/data-v="([^"]*)"/.exec(m[1])||[])[1]})).filter(b=>b.a&&!/^(home|help|opts|theme)$/.test(b.a));
+const st=JB.st[0],d=JB.d;const T=[];
+const answer=()=>{let g=0;while(S.modal&&g++<40&&S.screen==='campaign'){const m=S.modal,h=renderModal();if(S.modal!==m)continue;let B=bt(h);if(m.res==null&&B.length>1)B=B.filter(b=>b.a!=='mclose'||m.kind==='att127'||m.kind==='piano126');if(!B.length){popModal();continue}let b=B[Math.floor(Math.random()*B.length)];
+  if(st==='bene'&&B.length>1&&B.length<9){const js=JSON.stringify(S),rnd=Math.random;let bv=-9;B.forEach(q=>{let v=0;for(let k=1;k<=3;k++){R0(k*77773);try{act(q.a,q.v);v+=mine()+(S.camp?S.camp.act*.002:0)+S.unity*.0002}catch(e){v-=1}S=JSON.parse(js)}if(v>bv){bv=v;b=q}});Math.random=rnd}
+  act(b.a,b.v)}};
+JB.cs.forEach((cid,ci)=>{for(let k=1;k<=JB.k;k++){R0(k*7919+ci*331);SETUP.cid=cid;const ps=C[cid].parties.filter(p=>!p.np&&!p.fixed),og=C[cid].gov;const fu=ps.filter(p=>p.id!==og.pm&&!og.cab.includes(p.id)).sort((a,b)=>b.tgt-a.tgt)[0];SETUP.pid=JB.sz==='grande'?og.pm:JB.sz==='opposizione'?fu.id:(ps.filter(p=>p.tgt>=4&&p.tgt<9&&p.id!==og.pm)[0]||ps[ps.length-1]).id;SETUP.mode='camp';SETUP.diff=d;act('start');S.diff=d;S.modal=null;S.queue=[];const w=[mine()];const L=CO().regions.filter(r=>!r.fixed&&regionPresent(me(),r)).sort((p,q)=>q.seats-p.seats);
+ const mv=()=>{const riv=S.plist.filter(p=>p!==S.me&&S.P[p]&&!S.P[p].np&&!S.P[p].fixed);return [...L.slice(0,5).map(r=>['campAction','rally',r.id]),...L.slice(0,3).map(r=>['campAction2','door',r.id]),...riv.slice(0,4).map(p=>['campAction','attack',p]),['campAction','theme',0],['campAction','theme',1],['campAction','theme',2],['campAction2','social','gio']]};
  const go=m=>(m[0]==='campAction'?campAction:campAction2)(m[1],m[2]);let g=0;
- while(S.screen==='campaign'&&g++<12){if(st!=='niente'){let h=0;while(S.camp.act>0&&h++<6){let m;if(st==='bene'){const M=mv();let bv=-9;const js=JSON.stringify(S);M.forEach(x=>{S=JSON.parse(js);try{go(x);const v=mine();if(v>bv){bv=v;m=x}}catch(e){}});S=JSON.parse(js)}else if(st==='caso'){const M=mv();m=M[Math.floor(RNG()*M.length)]}else m=['campAction','rally',L[0].id];go(m);S.modal=null}
+ while(S.screen==='campaign'&&g++<12){if(st!=='niente'){let h=0;
+   if(st==='bene'){/* chi gioca bene risponde anche agli indizi */const X=(S.plans||[]).filter(x=>x.cl>0&&x.pr>=40).sort((a,b)=>b.pr-a.pr)[0];if(X&&S.camp.act>1){act('pi126','apri:'+X.p);if(S.modal&&S.modal.kind==='piano126')act('pi126',X.cl>=2||X.kn?'c':'s');S.modal=null}}
+   while(S.camp&&S.camp.act>0&&h++<6){let m;if(st==='bene'){const M=mv();let bv=-9;const js=JSON.stringify(S);M.forEach(x=>{S=JSON.parse(js);try{go(x);const v=mine();if(v>bv){bv=v;m=x}}catch(e){}});S=JSON.parse(js)}else if(st==='caso'){const M=mv();m=M[Math.floor(Math.random()*M.length)]}else m=['campAction','rally',L[0].id];go(m);S.modal=null}
    while(st==='bene'&&S.camp.funds>=2){const gg=GROUPS[(g+h++)%GROUPS.length].id;const f=S.camp.funds;campAction('spot',gg);if(S.camp.funds===f)break}}
-  S.modal=null;S.queue=[];if(S.camp.week===S.camp.N)w.push(mine());endWeek();S.modal=null;if(S.camp)w.push(mine())}
- const key=d+' '+st;(R[key]=R[key]||[]).push(w.map(x=>(x-w[0])*100))}
-Object.entries(R).forEach(([k,v])=>{const n=v[0].length;console.log(k.padEnd(12),[1,2,4,6,n-1].map(i=>(v.reduce((a,b)=>a+(b[i]??b[b.length-1]),0)/v.length).toFixed(1).padStart(5)).join(' '))});`);
+  S.modal=null;if(S.camp.week===S.camp.N)w.push(mine());endWeek();answer();if(S.camp)w.push(mine())}
+ const e=S.lastRes&&S.lastRes.nat&&S.screen!=='campaign'?S.lastRes.nat[S.me]:w[w.length-1];T.push([...w.slice(0,8),e].map(x=>(x-w[0])*100))}});
+const n=T.length,av=i=>T.reduce((a,b)=>a+(b[Math.min(i,b.length-1)]),0)/n,m=av(8),se=Math.sqrt(T.reduce((a,b)=>a+(b[b.length-1]-m)**2,0)/n/Math.max(1,n-1));console.log((d+' '+st).padEnd(13),String(n).padEnd(4),[1,2,4,6,8].map(i=>av(i).toFixed(1).padStart(5)).join(' '),'  ±'+se.toFixed(1));`);

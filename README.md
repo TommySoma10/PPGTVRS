@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 141** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 142** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -421,3 +421,13 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - «Da fare ora»: prima le cose urgenti, e la manovra compare una volta sola.
 - Nulla è stato tolto: su 160 schermate di otto Paesi i pulsanti erano 3.772 e sono 3.764; gli otto in meno sono il doppione della manovra.
 - Prove: `node bots/prova-schermate.js` (telefono, iPad e Mac, 11 Paesi).
+
+## v142 — Campagna viva e difficile davvero difficile
+- `more126.js`, `more127.js`: piani dei leader e voci continuano in campagna, con il ritmo delle settimane e il costo in azioni. Quattro obiettivi nuovi solo per la campagna: assalto a una regione, voto sprecato, trappola nel dibattito, patto a due.
+- `more129.js`: nove colpi di scena nelle ultime tre settimane (chi si ritira, la telefonata segreta, i conti del programma, i pirati informatici…). L'accordo segreto conta davvero nelle consultazioni, e tradirlo si paga. Riquadro «Da tenere d'occhio» nella scheda Azioni.
+- Avversari: prima tutti facevano comizio nella stessa regione ogni settimana; ora si dividono il territorio. In difficile seguono le tue regioni e i tuoi gruppi, attaccano chi è in testa e scelgono i piani sui tuoi punti deboli.
+- Difficile senza trucchi: in campagna le mosse del giocatore valgono quanto in normale (prima valevano meno). Cambiano solo gli avversari.
+- `more130.js`: chi vuole il tuo posto si muove ogni pochi mesi e lo si vede nella scheda Partito. Dare spazio o isolare la stessa persona rende ogni volta meno (10, 7, 4, 2). Da 30 di forza puoi chiamare tu il congresso, con la probabilità scritta. Dopo un voto andato male chiede subito il congresso: da 40 di forza in difficile, da 55 in normale, mai in facile.
+- Scheda Programma a elenco: da 9,1 schermi di telefono a 1.
+- Corretto: nei partiti piccoli una figura poteva avere lo stesso nome del leader (trovato in Irlanda).
+- Prove: `node bots/prova-regole.js` (48 regole), `node bots/campagna.js [SZ=grande|opposizione|piccolo]`; misure in `bots/misura-v142-campagna-difficile.txt`.

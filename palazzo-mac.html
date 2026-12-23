@@ -11174,7 +11174,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='141';
+window.GAME_VERSION='142';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -11359,7 +11359,7 @@ programCard=function(){const pr=S.prog;
  if(pr&&pr.t===S.t)return `<div class="card span pg"><h3>Il tuo programma è stato presentato</h3><div class="sel">${pr.list.map(id=>`<span class="pchip" style="cursor:default"><span>${E(promName(id))}</span></span>`).join('')}</div><p class="note" style="margin-top:8px">Se andrai al governo, alla fine della legislatura gli elettori conteranno le promesse mantenute e quelle tradite. Chi ne beneficia ti premia ora, in proporzione a quanto quei temi pesano nel dibattito.</p></div>`;
  const d=S.progDraft||[];const c=S.ui.pcat||'';const ls=progCands();const lim=S.ui.pmore?80:14;
  const cnt=keys=>d.filter(x=>keys(pkey(x))).length;
- const sec=(k,t,desc,body,open,n)=>{const o=getDet(k);const isOpen=o==null?open:o;return `<details data-det="${k}" ${isOpen?'open':''}><summary><span>${t}</span><span class="cnt ${n?'has':''}">${n?n+' scelte':'nessuna'}</span></summary><div class="sbody"><p class="sdesc">${desc}</p>${body}</div></details>`};
+ const sec=(k,t,desc,body,open,n)=>{const o=getDet(k);const isOpen=o==null?open:o;return `<details data-det="${k}" ${isOpen?'open':''}><summary><span>${t}</span><span class="cnt ${n?'has':''}">${n?n+(n===1?' scelta':' scelte'):'nessuna'}</span></summary><div class="sbody"><p class="sdesc">${desc}</p>${body}</div></details>`};
  const fixed=['tax_no'].map(k=>progRow(k,PFIX[k].name)).join('')+Object.keys(SPEND).map(k=>progRow('spendN:'+k)).join('')+Object.keys(TAX).map(k=>progRow('taxcut:'+k)).join('');
  const goals=['unemp','growth','infl','def','debt'].map(k=>progRow('goal:'+k)).join('');
  const chips=`<div class="cats"><button class="btn sm ${!c?'on':''}" data-a="pcat" data-v="">Tutte</button>${CATS.map(([k,n])=>`<button class="btn sm ${c===k?'on':''}" data-a="pcat" data-v="${k}">${E(n)}</button>`).join('')}</div>`;
@@ -11372,11 +11372,11 @@ programCard=function(){const pr=S.prog;
  <div class="pips2" aria-hidden="true">${pips}</div>
  <ol class="how"><li><b>1</b><span>Apri una sezione e <strong>spunta</strong> le promesse che vuoi fare (al massimo ${PROG_MAX}).</span></li><li><b>2</b><span>Se compare un cursore, scegli <strong>di quanto</strong>: promesse più grandi piacciono di più, costano di più e, se le tradisci, fanno perdere più credibilità.</span></li><li><b>3</b><span>Premi <strong>Presenta il programma</strong>: gli elettori che ne beneficiano ti premiano subito, ma se governi dovrai mantenerle.</span></li></ol>
  ${d.length?`<div class="lbl">Le tue promesse (tocca per toglierle)</div><div class="sel">${d.map(id=>`<button class="pchip" data-rm="${E(pkey(id))}" aria-label="Togli: ${E(promName(id))}"><span>${E(promName(id))}</span><i aria-hidden="true">×</i></button>`).join('')}</div>`:''}
- ${sec('fix','Conti pubblici: tasse e spesa','Quanto spendere e quali tasse tagliare.',fixed,true,nF)}
+ ${sec('fix','Conti pubblici: tasse e spesa','Quanto spendere e quali tasse tagliare.',fixed,false,nF)}
  ${sec('goal','Obiettivi economici','Traguardi su disoccupazione, crescita, prezzi, deficit e debito.',goals,false,nG)}
- ${sec('law','Leggi che prometti di approvare','Ordinate per gradimento tra i tuoi elettori. Se governi, dovrai farle approvare.',laws,true,nL)}
+ ${sec('law','Leggi che prometti di approvare','Ordinate per gradimento tra i tuoi elettori. Se governi, dovrai farle approvare.',laws,false,nL)}
  ${refs?sec('ref','Riforme costituzionali','Cambiamenti alle istituzioni che i tuoi elettori vedono bene.',refs,false,nR):''}
- <div class="sub">${d.length?`<details class="rev" data-det="rev" ${getDet('rev')?'open':''}><summary>Rivedi le tue ${d.length} ${d.length===1?'scelta':'scelte'}</summary><div class="list">${d.map(id=>`<button data-rm="${E(pkey(id))}" aria-label="Togli: ${E(promName(id))}"><span>${E(promName(id))}</span><b>Togli ✕</b></button>`).join('')}</div></details>`:''}<div class="t"><b>${d.length?`${d.length} ${d.length===1?'promessa scelta':'promesse scelte'}`:'Nessuna promessa scelta'}</b>${left>0?`Ne puoi aggiungere ancora ${left}.`:'Hai raggiunto il massimo: togline una per sceglierne un’altra.'}</div>${d.length&&d.length<PROG_MAX?'<p class="note wa">Dopo averlo presentato non si può più cambiare.</p>':''}<button class="btn pri" data-a="progok" ${d.length?'':'disabled'}>Presenta il programma (${d.length} su ${PROG_MAX})</button></div></div>`};
+ <div class="sub">${d.length?`<details class="rev" data-det="rev" ${getDet('rev')?'open':''}><summary>${d.length===1?'Rivedi la tua scelta':'Rivedi le tue '+d.length+' scelte'}</summary><div class="list">${d.map(id=>`<button data-rm="${E(pkey(id))}" aria-label="Togli: ${E(promName(id))}"><span>${E(promName(id))}</span><b>Togli ✕</b></button>`).join('')}</div></details>`:''}<div class="t"><b>${d.length?`${d.length} ${d.length===1?'promessa scelta':'promesse scelte'}`:'Nessuna promessa scelta'}</b>${left>0?`Ne puoi aggiungere ancora ${left}.`:'Hai raggiunto il massimo: togline una per sceglierne un’altra.'}</div>${d.length&&d.length<PROG_MAX?'<p class="note wa">Dopo averlo presentato non si può più cambiare.</p>':''}<button class="btn pri" data-a="progok" ${d.length?'':'disabled'}>Presenta il programma (${d.length} su ${PROG_MAX})</button></div></div>`};
 document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.matches&&t.matches('.pg details[data-det]')&&typeof S!=='undefined'&&S){S.ui.pdet=S.ui.pdet||{};S.ui.pdet[t.getAttribute('data-det')]=t.open}},true);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rm]');if(!b||typeof S==='undefined'||!S)return;const k=b.getAttribute('data-rm');S.progDraft=(S.progDraft||[]).filter(x=>pkey(x)!==k);const y=window.scrollY;render();window.scrollTo(0,y)},true);
 })();
@@ -14683,7 +14683,7 @@ const roleTx=p=>{const x=minOf(p),m=mpOf(p);return x?'Ministero: '+MINN[x.m]:m&&
 const busy=p=>!!(minOf(p)||(mpOf(p)||{}).role);
 const mk=(n,o)=>{const L=S.ppl||[],cnt=k=>L.filter(x=>x.tr===k).length,free=KEYS.filter(k=>cnt(k)<2);const tr=o.tr||pick(L.length<7?KEYS.filter(k=>!cnt(k)):free.length?free:KEYS);
  return {n,tr,am:tr==='amb'?4+Math.floor(RNG()*2):tr==='leal'?1+Math.floor(RNG()*2):1+Math.floor(RNG()*5),b:clamp(Math.round((o.loy||3)*11+15+gauss()*7),20,80),st:clamp(Math.round(14+(o.sk||3)*6+RNG()*12),10,60),sk:o.sk||3,plot:0}};
-function fill(){if(!S.ppl)S.ppl=[];try{syncMPs()}catch(e){}const has=n=>S.ppl.some(p=>p.n===n)||(S.rival&&S.rival.name===n);const cap=clamp(S.seats[S.me]||0,4,10);
+function fill(){if(!S.ppl)S.ppl=[];try{syncMPs()}catch(e){}const has=n=>n===me().leader||S.ppl.some(p=>p.n===n)||(S.rival&&S.rival.name===n);const cap=clamp(S.seats[S.me]||0,4,10);
  const cand=[...(S.gov&&S.gov.team?Object.values(S.gov.team).filter(x=>x.p===S.me).map(x=>({n:x.nm,sk:x.comp,loy:x.loy,w:20+x.comp})):[]),...(S.mps||[]).map(m=>({n:m.n,sk:m.sk,loy:m.loy,w:(m.role?30:0)+(m.star?6:0)+m.sk}))].filter(c=>c.n&&!has(c.n)).sort((a,b)=>b.w-a.w);
  while(S.ppl.length<cap&&cand.length){const c=cand.shift();if(!has(c.n))S.ppl.push(mk(c.n,c))}
  let k=0;while(S.ppl.length<4&&k++<200){const n=newName();if(!has(n)&&n!==me().leader)S.ppl.push(mk(n,{}))}return S.ppl}
@@ -14945,13 +14945,15 @@ const _hm=helpModal;helpModal=function(){let h=_hm.apply(this,arguments);const i
 /* ===== v139: avversari con un piano — ogni leader rivale vuole qualcosa, lascia indizi e si può anticipare ===== */
 (function(){
 const E_=s=>esc(s),pick=a=>a[Math.floor(RNG()*a.length)];
-const on=()=>!!(S&&S.P&&S.P[S.me]&&(S.screen==='gov'||S.screen==='ai')&&S.gov&&S.gov.pm&&!S.preview&&!S.over&&!S.dopo125&&!S.min125&&!S.seg&&!S.hot&&!CO().city&&!(S.car&&S.car.phase)&&(!S.regime||S.regime==='dem'));
-const pm=()=>S.gov.pm===S.me,L_=p=>S.P[p].leader,all=v=>GROUPS.forEach(g=>gm(S.me,g.id,v)),UN=v=>S.unity=clamp(S.unity+v,0,100),CR=v=>window.ORG121&&ORG121.add(S.me,'cre',v),cre=()=>window.ORG121?ORG121.get(S.me).cre:54;
-const PS=(p,v)=>{if(S.gov.psat&&S.gov.psat[p]!=null)S.gov.psat[p]=clamp(S.gov.psat[p]+v,0,100)},RE=(p,v)=>S.rel[p]=clamp((S.rel[p]||0)+v,-60,60);
+const inC=()=>!!(S&&S.screen==='campaign'&&S.camp);/* v142: anche in campagna */
+const CAP=()=>inC()?S.camp.act:S.cap,PAY=n=>{if(!n)return;if(inC()){S.camp.act-=n;try{CM().en=Math.max(0,CM().en-n)}catch(e){}}else S.cap-=n},T=()=>inC()?S.t+S.camp.week/100:S.t;
+const on=()=>!!(S&&S.P&&S.P[S.me]&&(((S.screen==='gov'||S.screen==='ai')&&S.gov&&S.gov.pm)||inC())&&!S.preview&&!S.over&&!S.dopo125&&!S.min125&&!S.seg&&!S.hot&&!CO().city&&!(S.car&&S.car.phase)&&(!S.regime||S.regime==='dem'));
+const pm=()=>!!S.gov&&S.gov.pm===S.me,L_=p=>S.P[p].leader,all=v=>GROUPS.forEach(g=>gm(S.me,g.id,v)),UN=v=>S.unity=clamp(S.unity+v,0,100),CR=v=>window.ORG121&&ORG121.add(S.me,'cre',v),cre=()=>window.ORG121?ORG121.get(S.me).cre:54;
+const PS=(p,v)=>{if(S.gov&&S.gov.psat&&S.gov.psat[p]!=null)S.gov.psat[p]=clamp(S.gov.psat[p]+v,0,100)},RE=(p,v)=>S.rel[p]=clamp((S.rel[p]||0)+v,-60,60);
 const real=p=>S.P[p]&&!S.P[p].np&&!S.P[p].fixed&&!S.P[p].abst&&p!=='TEC';
 const CT=()=>30+Math.round(RNG()*20);
 const GN=g=>(GROUPS.find(x=>x.id===g)||{}).name||'';
-const partners=()=>govPartners().filter(p=>p!==S.me&&p!==S.gov.pm&&real(p));
+const partners=()=>S.gov?govPartners().filter(p=>p!==S.me&&p!==S.gov.pm&&real(p)):[];
 const weak=()=>partners().sort((a,b)=>(S.gov.psat[a]??50)-(S.gov.psat[b]??50))[0];
 /* il gruppo sociale che il rivale può strapparti: vicino a entrambi */
 const groupOf=p=>GROUPS.map(g=>({g:g.id,d:[0,1,2].reduce((a,i)=>a+Math.abs(g.ideal[i]-S.P[p].pos[i])+Math.abs(g.ideal[i]-me().pos[i]),0)+RNG()*5})).sort((a,b)=>a.d-b.d)[0].g;
@@ -14960,47 +14962,47 @@ const clean=()=>{const r={};PIDS().forEach(p=>{if(real(p)&&p!==S.me)r[p]=1});ret
 /* ---------- gli obiettivi ----------
    n nome, c condizione, w peso per stile, tg bersaglio, i indizi (vago, chiaro), hit colpo finale {t,tx,ch}, ctr contromossa specifica */
 const PL={
-cad:{n:'Far cadere il tuo governo',c:p=>pm()&&!govPartners().includes(p)&&!!weak(),w:{aggr:3,pop:2,dial:1,tec:1},tg:()=>({q:weak()}),
+cad:{n:'Far cadere il tuo governo',fit:()=>(58-(S.gov.psat[weak()]??50))/25,c:p=>pm()&&!govPartners().includes(p)&&!!weak(),w:{aggr:3,pop:2,dial:1,tec:1},tg:()=>({q:weak()}),
  i:[x=>'Tre visite in un mese: '+L_(x.p)+' frequenta la sede di un partito della tua maggioranza.',x=>L_(x.p)+' offre a '+L_(x.q)+' un posto sicuro se '+pn(x.q)+' ti toglie la fiducia.'],
  ctr:x=>['Rassicura '+pn(x.q),'Fiducia di '+pn(x.q)+' +8, il piano arretra',()=>{PS(x.q,8);x.pr-=CT();return 'Una lunga telefonata con '+L_(x.q)+'. Qualche garanzia, molta pazienza.'}],
  hit:{t:x=>'Un alleato sulla porta',tx:x=>'Mesi di incontri tra '+L_(x.p)+' e '+L_(x.q)+' arrivano al dunque: '+pn(x.q)+' annuncia che «così non si può andare avanti».',ch:x=>[
   ['Concedi quello che chiede','La maggioranza regge, il tuo partito mugugna',()=>{PS(x.q,-4);UN(-6);all(-.006);return pn(x.q)+' resta. Nel tuo partito c’è chi conta quanto è costato.'}],
   ['«Chi vuole andare, vada»','Il partito è con te, l’alleato no',()=>{PS(x.q,-26);UN(5);ch(S.me,.08);return 'I tuoi applaudono. '+L_(x.q)+' non risponde più al telefono.'}],
   ['Chiama gli altri alleati','Costa un’azione: isoli chi tradisce',()=>{PS(x.q,-14);partners().forEach(q=>{if(q!==x.q)PS(q,6)});return 'Gli altri si stringono attorno a te. '+pn(x.q)+' resta in mezzo, più debole.'},1]]}},
-all:{n:'Portarti via un alleato',c:p=>!pm()&&!govParties().includes(p)&&!!friend(p),w:{dial:3,tec:2,pop:1,aggr:1},tg:p=>({q:friend(p)}),
+all:{n:'Portarti via un alleato',fit:p=>.5-(S.rel[friend(p)]||0)/80,c:p=>!pm()&&!govParties().includes(p)&&!!friend(p),w:{dial:3,tec:2,pop:1,aggr:1},tg:p=>({q:friend(p)}),
  i:[x=>L_(x.p)+' ha smesso di criticare '+pn(x.q)+'. Non succedeva da anni.',x=>L_(x.p)+' prepara un accordo con '+pn(x.q)+': vuole presentarsi al voto al posto tuo.'],
  ctr:x=>['Invita '+L_(x.q)+' a pranzo','Il rapporto migliora, il piano arretra',()=>{RE(x.q,9);x.pr-=CT();return 'Tre ore, due bottiglie d’acqua e un programma scritto a metà.'}],
  hit:{t:x=>'Una foto a due',tx:x=>L_(x.p)+' e '+L_(x.q)+' si fanno fotografare insieme. Il titolo è facile: «Nasce l’alternativa». Tu non sei nella foto.',ch:x=>[
   ['Rilancia con una proposta migliore','Serve carisma',()=>{if(ROLL()<clamp(.45+(me().ch-5)*.09,.15,.85)){RE(x.q,6);all(.008);return L_(x.q)+' torna a parlarti. La foto invecchia in fretta.'}RE(x.q,-14);all(-.012);return 'La proposta arriva tardi. L’accordo è già firmato.'},1],
   ['«Auguri a tutti e due»','Perdi un amico, non la faccia',()=>{RE(x.q,-16);RE(x.p,-6);CR(2);UN(3);return 'La battuta fa ridere anche loro. Il partito capisce che si corre da soli.'}]]}},
-vot:{n:'Prendersi i tuoi elettori',c:()=>true,w:{pop:3,aggr:2,dial:1,tec:1},tg:p=>({g:groupOf(p)}),
+vot:{n:'Prendersi i tuoi elettori',fit:p=>1-dist(p,S.me)/9,camp:2,c:()=>true,w:{pop:3,aggr:2,dial:1,tec:1},tg:p=>({g:groupOf(p)}),
  i:[x=>L_(x.p)+' gira il Paese senza avvisare i giornalisti.',x=>L_(x.p)+' prepara una campagna su misura per un gruppo che oggi vota te: '+GN(x.g).toLowerCase()+'.'],
  ctr:x=>['Parla tu a questo gruppo','Consensi tra: '+GN(x.g).toLowerCase(),()=>{gm(S.me,x.g,.03);x.pr-=CT();return 'Arrivi prima. Le stesse sedie, le stesse domande, ma stavolta rispondi tu.'}],
  hit:{t:x=>'Caccia ai tuoi elettori',tx:x=>'Manifesti, comizi, promesse: '+L_(x.p)+' punta tutto su un solo pubblico, '+GN(x.g).toLowerCase()+'. E funziona.',ch:x=>[
   ['Rincorri con una promessa più grande','Limiti i danni, perdi credibilità',()=>{gm(S.P[x.p]?x.p:S.me,x.g,.04);gm(S.me,x.g,-.015);CR(-5);return 'Prometti il doppio. Molti restano, qualcuno fa i conti.'}],
   ['Resta sulle tue idee','Perdi voti in quel gruppo, guadagni credibilità',()=>{gm(x.p,x.g,.08);gm(S.me,x.g,-.07);CR(4);return 'Non insegui nessuno. Alcuni se ne vanno, chi resta si fida di più.'}],
   ['Vai a parlare con loro','Costa un’azione',()=>{gm(x.p,x.g,.03);if(ROLL()<.6){gm(S.me,x.g,.015);return 'Due settimane di incontri. '+L_(x.p)+' trova le sale mezze vuote.'}gm(S.me,x.g,-.025);return 'Ti ascoltano con educazione. Hanno già deciso.'},1]]}},
-imm:{n:'Rovinare la tua immagine',c:()=>true,w:{aggr:3,tec:2,pop:2,dial:0},tg:()=>({}),
+imm:{n:'Rovinare la tua immagine',fit:()=>(66-cre())/36,camp:2,c:()=>true,w:{aggr:3,tec:2,pop:2,dial:0},tg:()=>({}),
  i:[x=>'Due persone vicine a '+L_(x.p)+' fanno domande sul tuo passato.',x=>L_(x.p)+' prepara una campagna contro di te: vecchie frasi, vecchie foto, qualche invenzione.'],
  ctr:x=>['Prepara la risposta','Documenti pronti, il piano arretra',()=>{x.pr-=CT();x.rd=1;return 'Una cartella con date, ricevute e testimoni. Speri di non aprirla mai.'}],
  hit:{t:x=>'La campagna contro di te',tx:x=>'In una sera la tua faccia è ovunque, con frasi tagliate a metà. Dietro c’è '+L_(x.p)+'.'+(x.rd?' Per fortuna avevi preparato la risposta.':''),ch:x=>[
   ['Rispondi punto per punto','Conta la tua credibilità ('+Math.round(cre())+')',()=>{if(RNG()<clamp(.2+cre()*.006+(x.rd?.25:0),.2,.92)){CR(3);gm(x.p,'cet',-.03);all(.006);return 'Ogni frase torna intera, con la data. '+L_(x.p)+' cambia argomento.'}CR(-7);all(-.03);return 'Spieghi troppo. Il giorno dopo tutti ricordano solo l’accusa.'}],
   ['Non rispondere','Il rumore passa, qualcosa resta',()=>{CR(-3);all(-.016);return 'Dopo due settimane non ne parla quasi più nessuno. Quasi.'}]]}},
-opp:{n:'Diventare il volto dell’opposizione',c:p=>!pm()&&!govParties().includes(p)&&!govParties().includes(S.me)&&(S.seats[p]||0)>=(S.seats[S.me]||0)*.3,w:{pop:3,aggr:2,tec:1,dial:1},tg:()=>({}),
+opp:{n:'Diventare il volto dell’opposizione',fit:p=>.5+(S.P[p].ch-me().ch)*.15,c:p=>!pm()&&!govParties().includes(p)&&!govParties().includes(S.me)&&(S.seats[p]||0)>=(S.seats[S.me]||0)*.3,w:{pop:3,aggr:2,tec:1,dial:1},tg:()=>({}),
  i:[x=>L_(x.p)+' chiede sempre la parola un minuto prima di te.',x=>L_(x.p)+' vuole prendere il tuo posto alla testa dell’opposizione: prepara un grande evento.'],
  ctr:x=>['Occupa tu la scena','Un appuntamento pubblico, prima del suo',()=>{all(.007);x.pr-=CT();return 'Il tuo evento esce sui giornali il giorno prima del suo.'}],
  hit:{t:x=>'Chi guida l’opposizione?',tx:x=>L_(x.p)+' riempie la piazza più grande della capitale e dal palco dice: «L’opposizione siamo noi».',ch:x=>[
   ['Accetta un confronto pubblico','Il tuo carisma '+fmt1(me().ch)+' contro '+fmt1(S.P[x.p].ch),()=>{if(ROLL()<clamp(.5+(me().ch-S.P[x.p].ch)*.1,.12,.88)){all(.028);ch(S.me,.12);return 'Dopo mezz’ora la domanda non se la fa più nessuno.'}GROUPS.forEach(g=>gm(x.p,g.id,.018));all(-.01);return 'Stavolta il pubblico ha scelto l’altro palco.'},1],
   ['Lascia correre','La piazza conta, ma passa',()=>{GROUPS.forEach(g=>gm(x.p,g.id,.018));all(-.013);return 'I giornali parlano di «sorpasso» per dieci giorni.'}],
   ['Proponi di lavorare insieme','Rapporto migliore, meno protagonismo',()=>{RE(x.p,12);GROUPS.forEach(g=>gm(x.p,g.id,.007));UN(-3);return 'Due palchi, una sola locandina. Nel partito c’è chi storce il naso.'}]]}},
-iso:{n:'Lasciarti senza alleati',c:p=>!pm()&&!govParties().includes(S.me)&&p===S.gov.pm,w:{dial:2,tec:3,aggr:2,pop:1},tg:()=>({}),
+iso:{n:'Lasciarti senza alleati',fit:()=>.35,c:p=>!pm()&&!govParties().includes(S.me)&&p===S.gov.pm,w:{dial:2,tec:3,aggr:2,pop:1},tg:()=>({}),
  i:[x=>L_(x.p)+' riceve uno alla volta gli altri leader. Tutti tranne te.',x=>L_(x.p)+' offre qualcosa a ogni partito, purché nessuno firmi con te.'],
  ctr:x=>['Fai il giro dei leader','Rapporti migliori con gli altri partiti',()=>{others(x.p).slice(0,3).forEach(q=>RE(q,5));x.pr-=CT();return 'Tre incontri in tre giorni. Nessuno promette, tutti ascoltano.'}],
  hit:{t:x=>'Il cordone',tx:x=>'Alla conferenza dei gruppi nessuno appoggia le tue richieste. '+L_(x.p)+' ha parlato con tutti prima di te.',ch:x=>[
   ['«Siamo gli unici fuori dal gioco»','Un’occasione, se sei credibile',()=>{others(x.p).forEach(q=>RE(q,-7));if(ROLL()<.5){all(.016);UN(5);return 'La frase funziona: chi è stanco di tutti guarda verso di te.'}UN(2);return 'Suona bene, ma in aula resti senza voti.'}],
   ['Ricuci con i più vicini','Costa un’azione',()=>{const L=others(x.p).sort((a,b)=>dist(a,S.me)-dist(b,S.me));L.slice(0,2).forEach(q=>RE(q,8));L.slice(2).forEach(q=>RE(q,-6));return 'Due porte si riaprono. Le altre restano chiuse.'},1],
   ['Tratta con '+L_(x.p),'Meno isolamento, meno opposizione',()=>{RE(x.p,10);UN(-5);all(-.008);return 'Un caffè a Palazzo. I tuoi elettori lo vengono a sapere.'}]]}},
-pes:{n:'Contare di più nella maggioranza',c:p=>pm()&&govPartners().includes(p),w:{dial:2,tec:2,aggr:2,pop:2},tg:()=>({}),
+pes:{n:'Contare di più nella maggioranza',fit:p=>(60-S.unity)/30,c:p=>pm()&&govPartners().includes(p),w:{dial:2,tec:2,aggr:2,pop:2},tg:()=>({}),
  i:[x=>L_(x.p)+' vota con te, ma ogni volta aggiunge un «però».',x=>L_(x.p)+' aspetta il momento giusto per chiederti qualcosa di grosso.'],
  ctr:x=>['Ascolta '+L_(x.p)+' adesso','Fiducia +7, il piano arretra',()=>{PS(x.p,7);x.pr-=CT();return 'Meglio un’ora oggi che una notte il mese prossimo.'}],
  hit:{t:x=>'Il conto dell’alleato',tx:x=>'Alla vigilia di un voto importante '+L_(x.p)+' ti mette davanti un foglio: «O così, o i nostri voti non ci sono».',ch:x=>[
@@ -15013,12 +15015,16 @@ function others(p){return PIDS().filter(q=>q!==S.me&&q!==p&&real(q)&&(S.seats[q]
 
 /* ---------- motore ---------- */
 const plans=()=>S.plans||(S.plans=[]);
-const okp=x=>S.P[x.p]&&real(x.p)&&x.p!==S.me&&PIDS().includes(x.p)&&PL[x.k]&&PL[x.k].c(x.p)&&(!x.q||(real(x.q)&&(x.k!=='cad'||govPartners().includes(x.q))));
-function addPlan(){const L=plans(),sh=computeShares().nat,busy=L.map(x=>x.p),cool=S.planC||{};const P=PIDS().filter(p=>p!==S.me&&real(p)&&!busy.includes(p)&&!(cool[p]>S.t)&&(sh[p]>=.035||govPartners().includes(p)));if(!P.length)return;
- const w=p=>(sh[p]||0)*(p===S.gov.pm?1.6:1)+(govPartners().includes(p)?.05:0)+Math.max(0,5-dist(p,S.me))*.02+RNG()*.09;const p=P.sort((a,b)=>w(b)-w(a))[0],sty=S.P[p].sty||'dial';
- const K=Object.keys(PL).filter(k=>PL[k].c(p)&&!L.some(x=>x.k===k)&&(S.planL||{})[p]!==k).flatMap(k=>Array(PL[k].w[sty]||0).fill(k));if(!K.length)return;const k=pick(K);L.push({p,k,pr:4+RNG()*8,cl:0,t:S.t,...PL[k].tg(p)});S.planL=S.planL||{};S.planL[p]=k}
-const end=(x,c)=>{S.plans=plans().filter(y=>y!==x);S.planC=S.planC||{};S.planC[x.p]=S.t+c};
-function tick(){if(!on()){return}const D={easy:.72,norm:1,hard:1.28}[S.diff||'norm'];
+/* camp: 1 solo in campagna, 2 sempre, assente solo tra un voto e l'altro */
+const ph=k=>PL[k].camp===2||!!PL[k].camp===inC();
+/* quanto un obiettivo colpisce un punto debole vero (0-1): gli avversari abili lo guardano, gli altri vanno a istinto */
+const SK=()=>({easy:0,norm:.2,hard:.8}[S.diff||'norm']),fit=(k,p)=>{try{return clamp(PL[k].fit?PL[k].fit(p):.3,0,1)}catch(e){return .3}};
+const okp=x=>S.P[x.p]&&real(x.p)&&x.p!==S.me&&PIDS().includes(x.p)&&PL[x.k]&&ph(x.k)&&PL[x.k].c(x.p,x)&&(!x.q||(real(x.q)&&(x.k!=='cad'||govPartners().includes(x.q))));
+function addPlan(){const L=plans(),sh=computeShares().nat,busy=L.map(x=>x.p),cool=S.planC||{};const P=PIDS().filter(p=>p!==S.me&&real(p)&&!busy.includes(p)&&!(cool[p]>T())&&(sh[p]>=.035||partners().includes(p)));if(!P.length)return;
+ const w=p=>(sh[p]||0)*(S.gov&&p===S.gov.pm?1.6:1)+(partners().includes(p)&&!inC()?.05:0)+Math.max(0,5-dist(p,S.me))*.02+RNG()*.09;const p=P.sort((a,b)=>w(b)-w(a))[0],sty=S.P[p].sty||'dial';
+ const K=Object.keys(PL).filter(k=>ph(k)&&PL[k].c(p)&&!L.some(x=>x.k===k)&&(S.planL||{})[p]!==k).flatMap(k=>Array(Math.round((PL[k].w[sty]||0)*2*(1-SK()*.5+SK()*2*fit(k,p)))).fill(k));if(!K.length)return;const k=pick(K);L.push({p,k,pr:inC()?6+RNG()*18:4+RNG()*8,cl:0,t:S.t,...PL[k].tg(p)});S.planL=S.planL||{};S.planL[p]=k}
+const end=(x,c)=>{S.plans=plans().filter(y=>y!==x);S.planC=S.planC||{};S.planC[x.p]=inC()?T()+c/100:S.t+c};
+function tick(){if(!on()||inC()){return}const D={easy:.72,norm:1,hard:1.28}[S.diff||'norm'];
  plans().slice().forEach(x=>{if(!okp(x))S.plans=S.plans.filter(y=>y!==x)});
  if(S.elecT-S.t<=1)return;
  if(plans().length<3&&S.t>=(S.planN||0)){addPlan();S.planN=S.t+1}
@@ -15029,24 +15035,24 @@ function tick(){if(!on()){return}const D={easy:.72,norm:1,hard:1.28}[S.diff||'no
 function foil(x){end(x,3);ch(x.p,-.1);CR(2);S.planF=(S.planF||0)+1;logm('Il piano di '+L_(x.p)+' è andato in fumo. L’obiettivo era: '+PL[x.k].n.toLowerCase()+'.')}
 const box=(k,t,b)=>`<div class="modal" role="dialog" aria-modal="true"><div class="box"><div class="kick">${k}</div><h2>${t}</h2>${b}</div></div>`;
 const res=m=>`<p style="margin:10px 0">${m.lab?`<b>${E_(m.lab)}.</b> `:''}${E_(m.res)}</p>${m.fx?`<div class="row wrapr" style="gap:6px;margin-bottom:10px">${m.fx}</div>`:''}<button class="btn pri" data-a="mclose" style="width:100%">Continua</button>`;
-const B=(v,t,d,n,dis)=>`<button class="btn" style="text-align:left" data-a="pi126" data-v="${v}" ${dis||S.cap<(n||0)?'disabled':''}><b>${E_(t)}${n?' · '+n:''}</b>${d?`<span>${E_(d)}${n&&S.cap<n?' · azioni insufficienti':''}</span>`:''}</button>`;
+const B=(v,t,d,n,dis)=>`<button class="btn" style="text-align:left" data-a="pi126" data-v="${v}" ${dis||CAP()<(n||0)?'disabled':''}><b>${E_(t)}${n?' · '+n:''}</b>${d?`<span>${E_(d)}${n&&CAP()<n?' · azioni insufficienti':''}</span>`:''}</button>`;
 const fx=f=>{const a=window.FX123?FX123.read():null,r=f();return [r,a?FX123.chips(a,FX123.read()):'']};
-function hitModal(){const m=S.modal,x=m.x,h=PL[x.k].hit;if(m.res!=null)return box('La mossa di '+E_(L_(x.p)),E_(m.t),res(m));return box('La mossa di '+E_(L_(x.p)),E_(h.t(x)),`<p class="lead" style="margin:10px 0 12px">${E_(h.tx(x))}</p><div class="stack">${h.ch(x).map((o,i)=>B('h:'+i,o[0],o[1],o[3])).join('')}</div>`)}
-function doHit(i){const m=S.modal;if(!m||m.kind!=='colpo126'||m.res!=null)return;const x=m.x,h=PL[x.k].hit,o=h.ch(x)[i];if(!o||S.cap<(o[3]||0))return;S.cap-=o[3]||0;m.t=h.t(x);m.lab=o[0];[m.res,m.fx]=fx(o[2]);logm(m.t+': '+o[0].toLowerCase()+'.')}
+function hitModal(){const m=S.modal,x=m.x,h=PL[x.k].hit;if(m.res!=null)return box('La mossa di '+E_(L_(x.p)),E_(m.t),res(m));return box('La mossa di '+E_(L_(x.p)),E_(h.t(x)),`<p class="lead" style="margin:10px 0 12px">${E_(h.tx(x))}</p><div class="stack">${h.ch(x).map((o,i)=>B('h:'+i,o[0],o[1],o[3],o[4]&&!o[4]())).join('')}</div>`)}
+function doHit(i){const m=S.modal;if(!m||m.kind!=='colpo126'||m.res!=null)return;const x=m.x,h=PL[x.k].hit,o=h.ch(x)[i];if(!o||CAP()<(o[3]||0)||(o[4]&&!o[4]()))return;PAY(o[3]||0);m.t=h.t(x);m.lab=o[0];[m.res,m.fx]=fx(o[2]);logm(m.t+': '+o[0].toLowerCase()+'.')}
 /* contromosse */
 const antP=x=>clamp(.3+cre()*.005+(x.cl>=2||x.kn?.12:-.12),.15,.85);
 function planModal(){const m=S.modal,x=plans().find(y=>y.p===m.p);if(m.res!=null)return box('I piani degli altri leader',E_(m.t),res(m));if(!x)return box('I piani degli altri leader','Niente in vista',res({res:'Per ora questo leader non prepara nulla contro di te.'}));
  const kn=x.cl>=2||x.kn,c=PL[x.k].ctr(x);
- return box('I piani degli altri leader',E_(L_(x.p)),`<p class="lead" style="margin:10px 0">${E_(kn?PL[x.k].n+'. '+PL[x.k].i[1](x):x.cl?PL[x.k].i[0](x)+' Che cosa vuole, ancora non lo sai.':'Qualcosa si muove, ma non sai che cosa.')}</p><div class="meter" style="margin-bottom:10px"><i style="width:${Math.round(kn||x.cl?x.pr:12)}%;background:${x.pr>=62?'var(--bad)':'var(--warn)'}"></i></div><div class="stack">${kn?B('c',c[0],c[1],1,x.ct===S.t):B('s','Scopri che cosa prepara','Saprai l’obiettivo e il tempo che resta',1)}${kn?B('a','Rivela il piano in pubblico','Possibilità che ti credano: circa '+Math.round(antP(x)*100)+'%. Se funziona il piano salta, se no perdi credibilità',0,x.at===S.t):''}<button class="btn" data-a="mclose">Lascia fare, per ora</button></div>`)}
+ return box('I piani degli altri leader',E_(L_(x.p)),`<p class="lead" style="margin:10px 0">${E_(kn?PL[x.k].n+'. '+PL[x.k].i[1](x):x.cl?PL[x.k].i[0](x)+' Che cosa vuole, ancora non lo sai.':'Qualcosa si muove, ma non sai che cosa.')}</p><div class="meter" style="margin-bottom:10px"><i style="width:${Math.round(kn||x.cl?x.pr:12)}%;background:${x.pr>=62?'var(--bad)':'var(--warn)'}"></i></div><div class="stack">${kn?B('c',c[0],c[1],1,x.ct===T()):B('s','Scopri che cosa prepara','Saprai l’obiettivo e il tempo che resta',1)}${kn?B('a','Rivela il piano in pubblico','Possibilità che ti credano: circa '+Math.round(antP(x)*100)+'%. Se funziona il piano salta, se no perdi credibilità',0,x.at===T()):''}<button class="btn" data-a="mclose">Lascia fare, per ora</button></div>`)}
 function doPlan(k){const m=S.modal;if(!m||m.kind!=='piano126'||m.res!=null)return;const x=plans().find(y=>y.p===m.p);if(!x)return;const kn=x.cl>=2||x.kn;
- if(k==='s'&&!kn){if(S.cap<1)return;S.cap--;x.kn=1;m.t=L_(x.p);m.lab=PL[x.k].n;m.res=PL[x.k].i[1](x)+' '+when(x)}
- else if(k==='c'&&kn){if(S.cap<1||x.ct===S.t)return;S.cap--;x.ct=S.t;const c=PL[x.k].ctr(x);m.t=L_(x.p);m.lab=c[0];[m.res,m.fx]=fx(c[2]);if(x.pr<=12){foil(x);m.res+=' Il piano di '+L_(x.p)+' è saltato.'}else m.res+=' Il piano rallenta, ma non è finito.';logm('Contromossa: '+c[0].toLowerCase()+'.')}
- else if(k==='a'&&kn){if(x.at===S.t)return;x.at=S.t;m.t=L_(x.p);m.lab='Rivela il piano in pubblico';if(RNG()<antP(x)){[m.res,m.fx]=fx(()=>{gm(x.p,'cet',-.02);all(.006);foil(x);return 'Racconti tutto prima che accada. '+L_(x.p)+' nega, e intanto il piano salta.'})}else{[m.res,m.fx]=fx(()=>{CR(-4);x.pr+=9;return '«Complottismo», rispondono. Le prove non bastano e adesso '+L_(x.p)+' sa che sai.'})}}}
-const when=x=>{const q=Math.max(1,Math.ceil((100-x.pr)/(10.5+(S.P[x.p].ch||5)*.75)));return x.pr>=100?'È questione di giorni.':'Se nessuno fa nulla, si muoverà tra circa '+(q===1?'un trimestre':q+' trimestri')+'.'};
+ if(k==='s'&&!kn){if(CAP()<1)return;PAY(1);x.kn=1;m.t=L_(x.p);m.lab=PL[x.k].n;m.res=PL[x.k].i[1](x)+' '+when(x)}
+ else if(k==='c'&&kn){if(CAP()<1||x.ct===T())return;PAY(1);x.ct=T();const c=PL[x.k].ctr(x);m.t=L_(x.p);m.lab=c[0];[m.res,m.fx]=fx(c[2]);if(x.pr<=12){foil(x);m.res+=' Il piano di '+L_(x.p)+' è saltato.'}else m.res+=' Il piano rallenta, ma non è finito.';logm('Contromossa: '+c[0].toLowerCase()+'.')}
+ else if(k==='a'&&kn){if(x.at===T())return;x.at=T();m.t=L_(x.p);m.lab='Rivela il piano in pubblico';if(RNG()<antP(x)){[m.res,m.fx]=fx(()=>{gm(x.p,'cet',-.02);all(.006);foil(x);return 'Racconti tutto prima che accada. '+L_(x.p)+' nega, e intanto il piano salta.'})}else{[m.res,m.fx]=fx(()=>{CR(-4);x.pr+=9;return '«Complottismo», rispondono. Le prove non bastano e adesso '+L_(x.p)+' sa che sai.'})}}}
+const when=x=>{if(inC())return window.CAMP129?CAMP129.when(x):'';const q=Math.max(1,Math.ceil((100-x.pr)/(10.5+(S.P[x.p].ch||5)*.75)));return x.pr>=100?'È questione di giorni.':'Se nessuno fa nulla, si muoverà tra circa '+(q===1?'un trimestre':q+' trimestri')+'.'};
 const sm='font-size:13px;line-height:1.35;color:var(--muted)';
 function card(){if(!on())return '';const L=plans().filter(okp).sort((a,b)=>b.pr-a.pr);
  return `<div class="card span" style="margin-bottom:12px"><h3>I piani degli altri leader</h3>${L.length?`<div class="stack" style="gap:10px">${L.map(x=>{const kn=x.cl>=2||x.kn;return `<div style="border-top:1px solid var(--line);padding-top:9px"><div class="row sp" style="gap:8px;align-items:center"><div style="min-width:0"><b>${E_(L_(x.p))}</b> <span style="${sm}">${E_(lab(x.p))}</span><div style="${sm}">${E_(kn?PL[x.k].n+'. '+when(x):x.cl?PL[x.k].i[0](x):'Tutto tranquillo. Forse troppo.')}</div></div><button class="btn sm" data-a="pi126" data-v="apri:${x.p}" aria-label="Rispondi al piano di ${E_(L_(x.p))}">${kn?'Rispondi':'Indaga'}</button></div>${kn||x.cl?`<div class="meter" style="margin-top:6px"><i style="width:${Math.round(clamp(x.pr,3,100))}%;background:${x.pr>=62?'var(--bad)':'var(--warn)'}"></i></div>`:''}</div>`}).join('')}</div>`:'<p>Nessuno sembra preparare qualcosa contro di te. Non durerà.</p>'}${S.planS||S.planF?`<p style="${sm};margin-top:10px">Finora: ${S.planF||0} ${S.planF===1?'piano sventato':'piani sventati'}, ${S.planS||0} ${S.planS===1?'andato':'andati'} a segno.</p>`:''}</div>`}
-window.PLAN126={PL,plans,tick,addPlan,foil,end};
+window.PLAN126={PL,plans,tick,addPlan,foil,end,okp,SK,fit,on,inC,CAP,PAY,T,card,CT,groupOf,near:(n)=>GROUPS.map(g=>({g:g.id,d:[0,1,2].reduce((a,i)=>a+Math.abs(g.ideal[i]-me().pos[i])*g.w[i],0)})).sort((a,b)=>a.d-b.d).map(x=>x.g).slice(0,n)};
 const _rt=rapTab;rapTab=function(){let h=_rt.apply(this,arguments);try{h=card()+h}catch(e){console.log('126',e.message)}return h};
 const _td=todoItems;todoItems=function(){const L=_td.apply(this,arguments);try{if(on()){const x=plans().filter(okp).sort((a,b)=>b.pr-a.pr)[0];if(x&&x.pr>=58&&(x.cl>=2||x.kn))L.push(['wa',L_(x.p)+': '+PL[x.k].n.toLowerCase()+'. Puoi ancora rispondere','rap','Rapporti'])}}catch(e){}return L};
 const stale=()=>S&&S.modal&&S.modal.kind==='colpo126'&&S.modal.res==null&&(!on()||!okp(S.modal.x));
@@ -15059,10 +15065,12 @@ const _hm=helpModal;helpModal=function(){let h=_hm.apply(this,arguments);const i
 
 /* ===== v139: informazione e disinformazione — voci vere e false su di te, fonti da scoprire, armi sporche e un clima che riguarda tutti ===== */
 (function(){
-const E_=s=>esc(s),pick=a=>a[Math.floor(RNG()*a.length)];
-const on=()=>!!(S&&S.P&&S.P[S.me]&&(S.screen==='gov'||S.screen==='ai')&&S.gov&&S.gov.pm&&!S.preview&&!S.over&&!S.dopo125&&!S.min125&&!S.seg&&!S.hot&&!CO().city&&!(S.car&&S.car.phase)&&(!S.regime||S.regime==='dem'));
-const pm=()=>S.gov.pm===S.me,L_=p=>S.P[p].leader,ALL=(p,v)=>GROUPS.forEach(g=>gm(p,g.id,v)),UN=v=>S.unity=clamp(S.unity+v,0,100),CR=(p,v)=>window.ORG121&&ORG121.add(p,'cre',v),cre=()=>window.ORG121?ORG121.get(S.me).cre:54;
-const real=p=>S.P[p]&&!S.P[p].np&&!S.P[p].fixed&&!S.P[p].abst&&p!=='TEC',riv=()=>{const sh=computeShares().nat;return PIDS().filter(p=>p!==S.me&&real(p)&&(sh[p]>=.03||govPartners().includes(p))).sort((a,b)=>sh[b]-sh[a])};
+const E_=s=>esc(s),pick=a=>a[Math.floor(RNG()*a.length)],PER=()=>inC()?'a settimana':'a trimestre';
+const inC=()=>!!(S&&S.screen==='campaign'&&S.camp);/* v142: anche in campagna */
+const CAP=()=>inC()?S.camp.act:S.cap,PAY=n=>{if(!n)return;if(inC()){S.camp.act-=n;try{CM().en=Math.max(0,CM().en-n)}catch(e){}}else S.cap-=n},T=()=>inC()?S.t+S.camp.week/100:S.t;
+const on=()=>!!(S&&S.P&&S.P[S.me]&&(((S.screen==='gov'||S.screen==='ai')&&S.gov&&S.gov.pm)||inC())&&!S.preview&&!S.over&&!S.dopo125&&!S.min125&&!S.seg&&!S.hot&&!CO().city&&!(S.car&&S.car.phase)&&(!S.regime||S.regime==='dem'));
+const pm=()=>!!S.gov&&S.gov.pm===S.me,L_=p=>S.P[p].leader,ALL=(p,v)=>GROUPS.forEach(g=>gm(p,g.id,v)),UN=v=>S.unity=clamp(S.unity+v,0,100),CR=(p,v)=>window.ORG121&&ORG121.add(p,'cre',v),cre=()=>window.ORG121?ORG121.get(S.me).cre:54;
+const real=p=>S.P[p]&&!S.P[p].np&&!S.P[p].fixed&&!S.P[p].abst&&p!=='TEC',riv=()=>{const sh=computeShares().nat;return PIDS().filter(p=>p!==S.me&&real(p)&&(sh[p]>=.03||(S.gov&&govPartners().includes(p)))).sort((a,b)=>sh[b]-sh[a])};
 const GN=g=>((GROUPS.find(x=>x.id===g)||{}).name||'').toLowerCase(),RE=(p,v)=>S.rel[p]=clamp((S.rel[p]||0)+v,-60,60),HT=p=>(S.P[p].tr||[]).includes('scand');
 const NOISE=()=>{const sh=computeShares().nat;return 20+48*PIDS().filter(real).reduce((a,p)=>a+(['pop','aggr'].includes(S.P[p].sty)?(sh[p]||0):0),0)};
 const I=()=>S.inf127||(S.inf127={cl:NOISE(),ris:0,sh:0,net:0,v:null,cd:S.t+1,use:0,exp:0,ok:0,seen:[],dos:{}});
@@ -15095,8 +15103,8 @@ const pTrue=()=>clamp(.3+(54-cre())*.006+(HT(S.me)?.18:0)-(shield()?.06:0),.08,.
 
 function born(){const i=I(),fr=VO.filter(x=>!i.seen.includes(x.id));if(!fr.length){i.seen=i.seen.slice(-4)}const x=pick(fr.length?fr:VO.filter(y=>!i.seen.includes(y.id)));i.seen.push(x.id);
  const im=(S.plans||[]).find(y=>y.k==='imm'&&S.P[y.p]&&y.p!==S.me),R=riv().filter(p=>['pop','aggr'].includes(S.P[p].sty)||RNG()<.35);const src=im?im.p:R.length&&RNG()<.72?pick(R.slice(0,4)):null,tr=RNG()<pTrue();
- i.v={id:x.id,tr,h:RNG()<.76?tr:!tr,hi:Math.floor(RNG()*3),st:clamp(34+RNG()*18+i.cl*.12,20,65),src,t:S.t};if(S.gov.pm!==S.me||RNG()<.6)newsAdd('event',{t:x.t,c:'La voce riguarda '+me().leader},1.5);logm('Una voce su di te: '+x.t.replace(/[«»]/g,'').toLowerCase()+'.');openModal({kind:'voce127',res:null})}
-function tick(){if(!on())return;const i=I();i.cl+=.12*(NOISE()-i.cl);i.ris=Math.max(0,i.ris-2.5);Object.keys(i.dos).forEach(p=>{if(i.dos[p]<0)i.dos[p]=Math.min(0,i.dos[p]+.2)});
+ i.v={id:x.id,tr,h:RNG()<.76?tr:!tr,hi:Math.floor(RNG()*3),st:clamp(34+RNG()*18+i.cl*.12,20,65),src,t:S.t};if(inC())i.cw=(i.cw||0)+1;if(!pm()||RNG()<.6)newsAdd('event',{t:x.t,c:'La voce riguarda '+me().leader},1.5);logm('Una voce su di te: '+x.t.replace(/[«»]/g,'').toLowerCase()+'.');openModal({kind:'voce127',res:null})}
+function tick(){if(!on()||inC())return;const i=I();i.cw=0;i.cl+=.12*(NOISE()-i.cl);i.ris=Math.max(0,i.ris-2.5);Object.keys(i.dos).forEach(p=>{if(i.dos[p]<0)i.dos[p]=Math.min(0,i.dos[p]+.2)});
  /* sotto 25 di credibilità si perdono voti ogni trimestre: vale per tutti */
  PIDS().filter(real).forEach(p=>{const c=window.ORG121?ORG121.get(p).cre:54;if(c<25)ALL(p,-(25-c)*.0013)});
  if(i.cl>66)PIDS().filter(real).forEach(p=>CR(p,-.35));
@@ -15113,18 +15121,18 @@ function tick(){if(!on())return;const i=I();i.cl+=.12*(NOISE()-i.cl);i.ris=Math.
 /* ---------- finestre ---------- */
 const box=(k,t,b)=>`<div class="modal" role="dialog" aria-modal="true"><div class="box"><div class="kick">${k}</div><h2>${t}</h2>${b}</div></div>`;
 const res=m=>`<p style="margin:10px 0">${m.lab?`<b>${E_(m.lab)}.</b> `:''}${E_(m.res)}</p>${m.fx?`<div class="row wrapr" style="gap:6px;margin-bottom:10px">${m.fx}</div>`:''}<button class="btn pri" data-a="mclose" style="width:100%">Continua</button>`;
-const B=(v,t,d,n,dis)=>`<button class="btn" style="text-align:left" data-a="in127" data-v="${v}" ${dis||S.cap<(n||0)?'disabled':''}><b>${E_(t)}${n?' · '+n:''}</b>${d?`<span>${E_(d)}${n&&S.cap<n?' · azioni insufficienti':''}</span>`:''}</button>`;
+const B=(v,t,d,n,dis)=>`<button class="btn" style="text-align:left" data-a="in127" data-v="${v}" ${dis||CAP()<(n||0)?'disabled':''}><b>${E_(t)}${n?' · '+n:''}</b>${d?`<span>${E_(d)}${n&&CAP()<n?' · azioni insufficienti':''}</span>`:''}</button>`;
 const fx=f=>{const a=window.FX123?FX123.read():null,r=f();return [r,a?FX123.chips(a,FX123.read()):'']},P_=x=>Math.round(x*100)+'%';
 const meter=(v,c)=>`<div class="meter" style="margin:4px 0 10px"><i style="width:${Math.round(clamp(v,2,100))}%;background:${c}"></i></div>`,sm='font-size:13px;line-height:1.35;color:var(--muted)';
 function voceModal(){const m=S.modal,v=I().v;if(m.res!=null)return box('Informazione',E_(m.t),res(m));if(!v)return box('Informazione','Nessuna voce in giro',res({res:'Di te, per ora, si parla solo per quello che fai.'}));const x=vo(v);
  if(m.out)return box('La smentita smentita',E_(x.t),`<p class="lead" style="margin:10px 0 12px">Avevi detto che era falso. Adesso ci sono le prove: ${E_(x.v.charAt(0).toLowerCase()+x.v.slice(1))}</p><div class="stack">${B('o:scusa','Chiedi scusa, senza giri di parole','Perdi credibilità, ma la storia finisce qui')}${B('o:altri','«Mi avevano informato male»','Paga chi lavora con te: unità più bassa')}${B('o:nega','Insisti: è tutto falso','Quasi nessuno ti crede. I fedelissimi sì')}</div>`);
  const kn=v.kn||(x&&v.lie);
- return box(m.ex?'La voce è ovunque':'Una voce su di te',E_(x.t),`<p class="lead" style="margin:10px 0">${E_(x.d)}</p><p style="${sm};margin-bottom:8px">${v.kn?(v.tr?'<b>È vera.</b> '+E_(x.v):'<b>È falsa.</b> '+E_(x.f)):E_((v.h?HV:HF)[v.hi])+' Non sai ancora se è vera.'}${v.src2&&v.src?' La fonte è vicina a '+E_(L_(v.src))+'.':''}</p><div style="${sm}">Diffusione: ${v.st>=65?'altissima':v.st>=45?'alta':v.st>=28?'media':'bassa'}</div>${meter(v.st,v.st>=55?'var(--bad)':'var(--warn)')}<div class="stack">${v.kn?'':B('ver','Verifica prima di parlare','Saprai se è vera. Intanto la voce corre',1)}${B('den',v.kn&&v.tr?'Smentisci lo stesso':'«È falso»',v.kn&&v.tr?'La voce cala subito. Se escono le prove, paghi il doppio':'Se è falsa ti credono al '+P_(pDen(v))+'. Se è vera, prima o poi può venire fuori')}${B('amm',v.kn&&!v.tr?'Chiedi scusa comunque':'Ammetti e spiega',v.kn&&!v.tr?'Sembrerà una confessione':'Costa qualche voto, ma guadagni credibilità se la voce è vera')}${v.src2||v.sq===S.t?'':B('src','Cerca chi c’è dietro','Possibilità di riuscirci: '+P_(pSrc()),1)}${v.src2&&v.src?B('acc','Fai il nome di '+L_(v.src),'Danno alla fonte; se la voce è vera, conta meno'):''}${m.ex?'':B('ign','Lascia correre','Può spegnersi da sola, o crescere')}</div>`)}
-const fin=(i,c)=>{i.v=null;i.cd=S.t+c};
+ return box(m.ex?'La voce è ovunque':'Una voce su di te',E_(x.t),`<p class="lead" style="margin:10px 0">${E_(x.d)}</p><p style="${sm};margin-bottom:8px">${v.kn?(v.tr?'<b>È vera.</b> '+E_(x.v):'<b>È falsa.</b> '+E_(x.f)):E_((v.h?HV:HF)[v.hi])+' Non sai ancora se è vera.'}${v.src2&&v.src?' La fonte è vicina a '+E_(L_(v.src))+'.':''}</p><div style="${sm}">Diffusione: ${v.st>=65?'altissima':v.st>=45?'alta':v.st>=28?'media':'bassa'}</div>${meter(v.st,v.st>=55?'var(--bad)':'var(--warn)')}<div class="stack">${v.kn?'':B('ver','Verifica prima di parlare','Saprai se è vera. Intanto la voce corre',1)}${B('den',v.kn&&v.tr?'Smentisci lo stesso':'«È falso»',v.kn&&v.tr?'La voce cala subito. Se escono le prove, paghi il doppio':'Se è falsa ti credono al '+P_(pDen(v))+'. Se è vera, prima o poi può venire fuori')}${B('amm',v.kn&&!v.tr?'Chiedi scusa comunque':'Ammetti e spiega',v.kn&&!v.tr?'Sembrerà una confessione':'Costa qualche voto, ma guadagni credibilità se la voce è vera')}${v.src2||v.sq===T()?'':B('src','Cerca chi c’è dietro','Possibilità di riuscirci: '+P_(pSrc()),1)}${v.src2&&v.src?B('acc','Fai il nome di '+L_(v.src),'Danno alla fonte; se la voce è vera, conta meno'):''}${m.ex?'':B('ign','Lascia correre','Può spegnersi da sola, o crescere')}</div>`)}
+const fin=(i,c)=>{i.v=null;i.cd=inC()?T()+c/100:S.t+c};
 function doVoce(k){const m=S.modal;if(!m||m.kind!=='voce127'||m.res!=null)return;const i=I(),v=i.v;if(!v)return;const x=vo(v);m.t=x.t;
  if(m.out){if(!k.startsWith('o:'))return;k=k.slice(2);const R={scusa:['Chiedi scusa',()=>{CR(S.me,-7);dmg(x,.02);return 'Tre minuti davanti alle telecamere, nessuna domanda evitata. Fa male, ma una volta sola.'}],altri:['«Mi avevano informato male»',()=>{CR(S.me,-9);UN(-7);dmg(x,.016);return 'Una persona del tuo staff lascia l’incarico. Nei corridoi del partito nessuno la dimentica.'}],nega:['Insisti',()=>{CR(S.me,-14);UN(4);dmg(x,.032);CL(4);return 'Parli di complotto. Chi già ti amava applaude, tutti gli altri hanno visto le carte.'}]}[k];if(!R)return;m.lab=R[0];[m.res,m.fx]=fx(()=>{const s=R[1]();if(pm())satAll(k==='nega'?-4:-2.2);return s});fin(i,4);i.bad=(i.bad||0)+1;logm('La smentita era falsa: '+x.t.replace(/[«»]/g,'').toLowerCase()+'.');return}
- if(k==='ver'){if(v.kn||S.cap<1)return;S.cap--;v.kn=1;v.st=Math.min(76,v.st+7);return}
- if(k==='src'){if(v.src2||v.sq===S.t||S.cap<1)return;S.cap--;v.sq=S.t;m.lab='Cerca chi c’è dietro';if(RNG()<pSrc()){v.src2=1;if(v.src){const y=(S.plans||[]).find(z=>z.p===v.src);if(y)y.kn=1;m.res='I primi messaggi partono da persone vicine a '+L_(v.src)+', '+pn(v.src)+'. Ora puoi fare il nome.'+(y&&y.k==='imm'?' E non finisce qui: è un piano.':'')}else m.res='Dietro non c’è nessuno: è nata in una chat e ha camminato da sola. Smentirla sarà più facile.'}else m.res='Le tracce si fermano a un profilo senza foto. Potrai riprovare più avanti.';m.again=1;return}
+ if(k==='ver'){if(v.kn||CAP()<1)return;PAY(1);v.kn=1;v.st=Math.min(76,v.st+7);return}
+ if(k==='src'){if(v.src2||v.sq===T()||CAP()<1)return;PAY(1);v.sq=T();m.lab='Cerca chi c’è dietro';if(RNG()<pSrc()){v.src2=1;if(v.src){const y=(S.plans||[]).find(z=>z.p===v.src);if(y)y.kn=1;m.res='I primi messaggi partono da persone vicine a '+L_(v.src)+', '+pn(v.src)+'. Ora puoi fare il nome.'+(y&&y.k==='imm'?' E non finisce qui: è un piano.':'')}else m.res='Dietro non c’è nessuno: è nata in una chat e ha camminato da sola. Smentirla sarà più facile.'}else m.res='Le tracce si fermano a un profilo senza foto. Potrai riprovare più avanti.';m.again=1;return}
  let f=null;
  if(k==='den')f=['Smentita',()=>{if(!v.tr){const w=RNG()<pDen(v);if(w){fin(i,3);i.ok++;CR(S.me,2.5);ALL(S.me,.01);return x.f+' La smentita regge e la voce muore lì.'}v.st=clamp(v.st-9,10,95);CR(S.me,-1.5);dmg(x,.007);return 'Hai ragione, ma non basta: «E che altro doveva dire?». La voce continua a girare, un po’ più piano.'}
    v.lie=1;v.lt=S.t;v.kl=v.kn?1:0;v.st=20;return v.kn?'Lo dici guardando dritto in camera. La voce cala. Tu sai che le carte esistono.':'La voce cala subito. Più tardi, in sede, qualcuno abbassa gli occhi: era vera.'}];
@@ -15135,13 +15143,13 @@ function doVoce(k){const m=S.modal;if(!m||m.kind!=='voce127'||m.res!=null)return
 /* quando ti scoprono */
 function expModal(){const m=S.modal;if(m.res!=null)return box('Informazione',E_(m.t),res(m));const i=I();return box('Ti hanno scoperto',i.net?'La rete dei profili falsi':'Chi ha messo in giro quella notizia?',`<p class="lead" style="margin:10px 0 12px">${E_((S.chars&&S.chars.jour?S.chars.jour:'Un’inchiesta giornalistica')+(i.net?' pubblica l’elenco: centinaia di profili nati nello stesso giorno, tutti a tuo favore.':' ricostruisce il percorso della notizia, messaggio per messaggio. Il primo parte dal tuo staff.'))}</p><div class="stack">${B('x:scusa','Ammetti tutto','Costa credibilità e voti, ma chiudi il capitolo')}${B('x:capro','«Un’iniziativa del mio staff»','Meno danni fuori, più rabbia dentro il partito')}${B('x:nega','Nega ogni cosa','Ti credono al '+P_(pNeg())+'. Altrimenti è un disastro')}</div>`)}
 const pNeg=()=>clamp(.12+cre()*.004+I().cl*.002-I().ris*.002,.05,.5);
-function doExp(k){const m=S.modal;if(!m||m.kind!=='exp127'||m.res!=null)return;const i=I(),h=.7+i.ris/90+.5*Math.min(i.exp,4),net=i.net;/* ogni scandalo pesa più del precedente */const R={scusa:['Ammetti tutto',()=>{CR(S.me,-9*h);ALL(S.me,-.042*h);i.ris=0;return 'Spegni tutto e chiedi scusa. Per un mese ogni tua frase finisce con «sarà vero?».'}],capro:['«Un’iniziativa del mio staff»',()=>{CR(S.me,-7*h);UN(-9*h);ALL(S.me,-.027*h);i.ris*=.45;return 'Una persona perde il posto e tace. Per ora.'}],nega:['Nega ogni cosa',()=>{if(RNG()<pNeg()){CR(S.me,-3);i.ris*=.6;return 'Nel rumore generale la tua versione vale quanto le altre. Ti va bene, stavolta.'}CR(S.me,-16*h);ALL(S.me,-.075*h);UN(-6);i.ris=0;return 'Due giorni dopo escono i pagamenti. Negare è stato peggio che farlo.'}]}[k];if(!R)return;m.t='Ti hanno scoperto';m.lab=R[0];[m.res,m.fx]=fx(()=>{const s=R[1]();if(pm())satAll(-3.2*h);return s});i.net=0;i.exp++;i.mk=S.t+6;if(S.gov.psat&&(pm()||govPartners().includes(S.me)))Object.keys(S.gov.psat).forEach(p=>S.gov.psat[p]=clamp(S.gov.psat[p]-6,0,100));newsAdd('event',{t:net?'Profili falsi a favore di '+pn(S.me):'La notizia falsa partiva da '+pn(S.me),c:me().leader+' sotto accusa'},2.5);logm('Scoperti i tuoi metodi: '+R[0].replace(/[«»]/g,'').toLowerCase()+'.')}
+function doExp(k){const m=S.modal;if(!m||m.kind!=='exp127'||m.res!=null)return;const i=I(),h=.7+i.ris/90+.5*Math.min(i.exp,4),net=i.net;/* ogni scandalo pesa più del precedente */const R={scusa:['Ammetti tutto',()=>{CR(S.me,-9*h);ALL(S.me,-.042*h);i.ris=0;return 'Spegni tutto e chiedi scusa. Per un mese ogni tua frase finisce con «sarà vero?».'}],capro:['«Un’iniziativa del mio staff»',()=>{CR(S.me,-7*h);UN(-9*h);ALL(S.me,-.027*h);i.ris*=.45;return 'Una persona perde il posto e tace. Per ora.'}],nega:['Nega ogni cosa',()=>{if(RNG()<pNeg()){CR(S.me,-3);i.ris*=.6;return 'Nel rumore generale la tua versione vale quanto le altre. Ti va bene, stavolta.'}CR(S.me,-16*h);ALL(S.me,-.075*h);UN(-6);i.ris=0;return 'Due giorni dopo escono i pagamenti. Negare è stato peggio che farlo.'}]}[k];if(!R)return;m.t='Ti hanno scoperto';m.lab=R[0];[m.res,m.fx]=fx(()=>{const s=R[1]();if(pm())satAll(-3.2*h);return s});i.net=0;i.exp++;i.mk=S.t+6;if(S.gov&&S.gov.psat&&(pm()||govPartners().includes(S.me)))Object.keys(S.gov.psat).forEach(p=>S.gov.psat[p]=clamp(S.gov.psat[p]-6,0,100));newsAdd('event',{t:net?'Profili falsi a favore di '+pn(S.me):'La notizia falsa partiva da '+pn(S.me),c:me().leader+' sotto accusa'},2.5);logm('Scoperti i tuoi metodi: '+R[0].replace(/[«»]/g,'').toLowerCase()+'.')}
 /* attacchi */
 const pDos=p=>clamp(.42+(HT(p)?.2:0)+(I().dos[p]||0)*.22+(54-(window.ORG121?ORG121.get(p).cre:54))*.005,.15,.92);
-function attModal(){const m=S.modal,i=I();if(m.res!=null)return box('Informazione',E_(m.t),res(m));if(!m.p)return box('Informazione','Contro chi?',`<p style="${sm};margin:8px 0 10px">Scegli il bersaglio, poi decidi con quali mezzi.</p><div class="stack">${riv().slice(0,6).map(p=>B('t:'+p,L_(p),pn(p)+(govPartners().includes(p)&&(pm()||govPartners().includes(S.me))?' · governa con te':''))).join('')}<button class="btn" data-a="mclose">Lascia stare</button></div>`);const p=m.p,d=i.at===S.t;
- return box('Contro '+E_(lab(p)),E_(L_(p)),`<p style="${sm};margin:8px 0 10px">Un solo attacco a trimestre. Chi colpisci se lo ricorderà.${marked()?' <b>Dopo l’ultimo scandalo mezze verità e bugie valgono meno della metà fino a '+seasonLabel(i.mk).toLowerCase()+'.</b>':''}</p><div class="stack">${B('a:dos','Dossier con documenti veri','Possibilità di trovare qualcosa: '+P_(pDos(p))+'. Nessun rischio per te',2,d)}${B('a:mez','Mezza verità','Colpisce poco. Rischio di essere scoperti: +4% a trimestre',1,d)}${B('a:fal','Notizia inventata','Colpisce molto. Rischio di essere scoperti: +10% a trimestre, e clima peggiore per tutti',1,d)}<button class="btn" data-a="in127" data-v="t:">Cambia bersaglio</button><button class="btn" data-a="mclose">Lascia stare</button></div>`)}
-function doAtt(k){const m=S.modal;if(!m||m.kind!=='att127'||m.res!=null)return;const i=I();if(k.startsWith('t:')){const p=k.slice(2);m.p=p&&riv().includes(p)?p:null;return}const p=m.p;if(!p||i.at===S.t)return;k=k.slice(2);const n=k==='dos'?2:1;if(S.cap<n||!['dos','mez','fal'].includes(k))return;S.cap-=n;i.at=S.t;m.t=L_(p);const part=S.gov.psat&&S.gov.psat[p]!=null&&(pm()||govPartners().includes(S.me));
- const hw=k!=='dos'&&marked()?.4:1,hit=(v,c,r)=>{ALL(p,-v*hw);CR(p,-c*hw*clamp((window.ORG121?ORG121.get(p).cre:54)/54,.2,1));RE(p,-r);if(part)S.gov.psat[p]=clamp(S.gov.psat[p]-r*1.2,0,100)};
+function attModal(){const m=S.modal,i=I();if(m.res!=null)return box('Informazione',E_(m.t),res(m));if(!m.p)return box('Informazione','Contro chi?',`<p style="${sm};margin:8px 0 10px">Scegli il bersaglio, poi decidi con quali mezzi.</p><div class="stack">${riv().slice(0,6).map(p=>B('t:'+p,L_(p),pn(p)+(S.gov&&govPartners().includes(p)&&(pm()||govPartners().includes(S.me))?' · governa con te':''))).join('')}<button class="btn" data-a="mclose">Lascia stare</button></div>`);const p=m.p,d=i.at===T();
+ return box('Contro '+E_(lab(p)),E_(L_(p)),`<p style="${sm};margin:8px 0 10px">Un solo attacco ${inC()?'a settimana':'a trimestre'}. Chi colpisci se lo ricorderà.${marked()?' <b>Dopo l’ultimo scandalo mezze verità e bugie valgono meno della metà fino a '+seasonLabel(i.mk).toLowerCase()+'.</b>':''}</p><div class="stack">${B('a:dos','Dossier con documenti veri','Possibilità di trovare qualcosa: '+P_(pDos(p))+'. Nessun rischio per te',2,d)}${B('a:mez','Mezza verità','Colpisce poco. Rischio di essere scoperti: +4% '+PER(),1,d)}${B('a:fal','Notizia inventata','Colpisce molto. Rischio di essere scoperti: +10% '+PER()+', e clima peggiore per tutti',1,d)}<button class="btn" data-a="in127" data-v="t:">Cambia bersaglio</button><button class="btn" data-a="mclose">Lascia stare</button></div>`)}
+function doAtt(k){const m=S.modal;if(!m||m.kind!=='att127'||m.res!=null)return;const i=I();if(k.startsWith('t:')){const p=k.slice(2);m.p=p&&riv().includes(p)?p:null;return}const p=m.p;if(!p||i.at===T())return;k=k.slice(2);const n=k==='dos'?2:1;if(CAP()<n||!['dos','mez','fal'].includes(k))return;PAY(n);i.at=T();if(inC()&&k!=='dos')i.ris=clamp(i.ris+8,0,100);/* in campagna gli occhi sono tutti addosso */m.t=L_(p);const part=S.gov&&S.gov.psat&&S.gov.psat[p]!=null&&(pm()||govPartners().includes(S.me));
+ const hw=(k!=='dos'&&marked()?.4:1)*(inC()?1.6:1),hit=(v,c,r)=>{ALL(p,-v*hw);CR(p,-c*hw*clamp((window.ORG121?ORG121.get(p).cre:54)/54,.2,1));RE(p,-r);if(part)S.gov.psat[p]=clamp(S.gov.psat[p]-r*1.2,0,100)};
  if(k==='dos'){m.lab='Dossier con documenti veri';if(RNG()<pDos(p)){[m.res,m.fx]=fx(()=>{hit(.036,7,9);CR(S.me,1.5);ALL(S.me,.004);i.dos[p]=-1.4;return pick(['Contratti, date, firme: '+L_(p)+' deve rispondere per una settimana intera.','Un appalto e troppe coincidenze. Le carte parlano da sole e tu non alzi mai la voce.','Le ricevute sono quelle giuste. '+L_(p)+' annulla tre interviste.'])})}else{i.dos[p]=(i.dos[p]||0)+1;m.res='Settimane di archivi, e niente che regga davvero. Però ora sai dove cercare: la prossima volta sarà più facile.'}}
  else if(k==='mez'){m.lab='Mezza verità';i.use++;i.ris=clamp(i.ris+10,0,100);CL(1.5);[m.res,m.fx]=fx(()=>{hit(.019,2,7);return pick(['Una frase vera, tagliata nel punto giusto. '+L_(p)+' passa due giorni a spiegare il resto.','I numeri sono corretti, il confronto no. Se ne accorgono in pochi.'])})}
  else{m.lab='Notizia inventata';i.use++;i.ris=clamp(i.ris+24,0,100);CL(5);[m.res,m.fx]=fx(()=>{hit(.042,4,12);return pick(['In una notte la leggono in milioni. La smentita di '+L_(p)+' la leggono in pochi.','Nessuno sa da dove arrivi. Tu sì, e lo sanno anche quattro persone del tuo staff.'])})}
@@ -15149,14 +15157,14 @@ function doAtt(k){const m=S.modal;if(!m||m.kind!=='att127'||m.res!=null)return;c
 /* azioni della scheda */
 function doCard(k){if(S.modal||!on())return;const i=I();
  if(k==='voce'&&i.v&&!i.v.lie)openModal({kind:'voce127',res:null});else if(k==='att')openModal({kind:'att127',p:null,res:null});
- else if(k==='sh'){if(S.cap<1||shield())return;S.cap--;i.sh=S.t+4;logm('Nasce una squadra che verifica le voci e risponde in poche ore. Resta attiva per un anno.')}
- else if(k==='net'){if(i.net){i.net=0;logm('Spegni la rete dei profili falsi. Le tracce restano per un po’.')}else{if(S.cap<1)return;S.cap--;i.net=1;i.use++;i.ris=clamp(i.ris+6,0,100);logm('Parte la rete dei profili falsi.')}}
- else if(k==='edu'){if(!pm()||S.cap<1||i.gt>S.t)return;S.cap--;i.gt=S.t+4;CL(-11);tempCost(.01,4);satG({stu:1});logm('Lezioni nelle scuole e fondi alla stampa locale: il clima dell’informazione migliora.')}
- else if(k==='rim'){if(!pm()||S.cap<1||i.gt>S.t)return;S.cap--;i.gt=S.t+4;CL(-20);satG({stu:-3,gio:-2,cet:-1});CR(S.me,-3);PIDS().filter(p=>real(p)&&p!==S.me&&!govParties().includes(p)).forEach(p=>RE(p,-4));newsAdd('event',{t:'Il governo potrà far togliere le notizie dalla rete',c:'Le opposizioni gridano alla censura'},2);logm('Nuovi poteri per rimuovere le notizie: il clima migliora, ma si parla di censura.')}}
+ else if(k==='sh'){if(CAP()<1||shield())return;PAY(1);i.sh=S.t+4;logm('Nasce una squadra che verifica le voci e risponde in poche ore. Resta attiva per un anno.')}
+ else if(k==='net'){if(i.net){i.net=0;logm('Spegni la rete dei profili falsi. Le tracce restano per un po’.')}else{if(CAP()<1)return;PAY(1);i.net=1;i.use++;i.ris=clamp(i.ris+6,0,100);logm('Parte la rete dei profili falsi.')}}
+ else if(k==='edu'){if(!pm()||inC()||S.cap<1||i.gt>S.t)return;S.cap--;i.gt=S.t+4;CL(-11);tempCost(.01,4);satG({stu:1});logm('Lezioni nelle scuole e fondi alla stampa locale: il clima dell’informazione migliora.')}
+ else if(k==='rim'){if(!pm()||inC()||S.cap<1||i.gt>S.t)return;S.cap--;i.gt=S.t+4;CL(-20);satG({stu:-3,gio:-2,cet:-1});CR(S.me,-3);PIDS().filter(p=>real(p)&&p!==S.me&&!govParties().includes(p)).forEach(p=>RE(p,-4));newsAdd('event',{t:'Il governo potrà far togliere le notizie dalla rete',c:'Le opposizioni gridano alla censura'},2);logm('Nuovi poteri per rimuovere le notizie: il clima migliora, ma si parla di censura.')}}
 const clw=c=>c>=66?'avvelenato':c>=48?'teso':c>=30?'nella norma':'sereno';
-function card(){if(!on())return '';const i=I(),v=i.v,b=(k,t,d,n,dis,cls)=>`<button class="btn ${cls||''}" data-a="in127" data-v="c:${k}" ${dis||S.cap<(n||0)?'disabled':''}><b>${t}${n?' · '+n:''}</b><span>${d}</span></button>`;
- return `<div class="card span"><h3>Informazione e notizie false</h3><div style="${sm}">Clima dell’informazione: <b style="color:var(--ink)">${clw(i.cl)}</b> (${Math.round(i.cl)} su 100). ${i.cl>=48?'Le smentite valgono meno e le voci girano di più, per tutti.':'Chi mente rischia più di quanto guadagna.'}</div>${meter(i.cl,i.cl>=66?'var(--bad)':i.cl>=48?'var(--warn)':'var(--good)')}${v&&!v.lie?`<div class="row sp" style="gap:8px;align-items:center;margin-bottom:10px"><div style="min-width:0"><b>${E_(vo(v).t)}</b><div style="${sm}">Voce su di te, ancora in giro</div></div><button class="btn sm pri" data-a="in127" data-v="c:voce">Rispondi</button></div>`:v&&v.lie&&v.kn?`<p style="${sm};margin-bottom:10px">Hai smentito una cosa vera. Se escono le prove lo saprai per ultimo.</p>`:''}<div class="opts">${b('att','Attacca un avversario','Documenti veri, mezze verità o bugie',0,i.at===S.t)}${b('sh',shield()?'Squadra di risposta attiva':'Squadra di risposta rapida',shield()?'Fino a '+seasonLabel(i.sh).toLowerCase():'Per un anno le voci girano meno e le smentite reggono di più',shield()?0:1,shield())}${b('net',i.net?'Spegni i profili falsi':'Rete di profili falsi',i.net?'Ogni trimestre porta consensi e aumenta il rischio':'Consensi ogni trimestre tra chi ti è vicino. Se ti scoprono, paghi caro',i.net?0:1,0,i.net?'on':'')}${pm()?b('edu','Scuola e stampa locale','Clima −11, piccolo costo per il bilancio',1,i.gt>S.t)+b('rim','Potere di far togliere le notizie','Clima −20, ma studenti e opposizioni parlano di censura',1,i.gt>S.t):''}</div>${i.ris>=3?`<div style="${sm};margin-top:10px">Rischio che ti scoprano: <b style="color:${i.ris>=40?'var(--bad)':'var(--ink)'}">circa ${Math.max(1,Math.round(i.ris*.42))}% a trimestre</b></div>`:''}</div>`}
-window.INF127={I,VO,card,tick,born,pDen,pTrue,pNeg,pDos,on};
+function card(){if(!on())return '';const i=I(),v=i.v,b=(k,t,d,n,dis,cls)=>`<button class="btn ${cls||''}" data-a="in127" data-v="c:${k}" ${dis||CAP()<(n||0)?'disabled':''}><b>${t}${n?' · '+n:''}</b><span>${d}</span></button>`;
+ return `<div class="card span"><h3>Informazione e notizie false</h3><div style="${sm}">Clima dell’informazione: <b style="color:var(--ink)">${clw(i.cl)}</b> (${Math.round(i.cl)} su 100). ${i.cl>=48?'Le smentite valgono meno e le voci girano di più, per tutti.':'Chi mente rischia più di quanto guadagna.'}</div>${meter(i.cl,i.cl>=66?'var(--bad)':i.cl>=48?'var(--warn)':'var(--good)')}${v&&!v.lie?`<div class="row sp" style="gap:8px;align-items:center;margin-bottom:10px"><div style="min-width:0"><b>${E_(vo(v).t)}</b><div style="${sm}">Voce su di te, ancora in giro</div></div><button class="btn sm pri" data-a="in127" data-v="c:voce">Rispondi</button></div>`:v&&v.lie&&v.kn?`<p style="${sm};margin-bottom:10px">Hai smentito una cosa vera. Se escono le prove lo saprai per ultimo.</p>`:''}<div class="opts">${b('att','Attacca un avversario','Documenti veri, mezze verità o bugie',0,i.at===T())}${b('sh',shield()?'Squadra di risposta attiva':'Squadra di risposta rapida',shield()?'Fino a '+seasonLabel(i.sh).toLowerCase():'Per un anno le voci girano meno e le smentite reggono di più',shield()?0:1,shield())}${b('net',i.net?'Spegni i profili falsi':'Rete di profili falsi',i.net?'Porta consensi e aumenta il rischio '+PER():'Consensi ogni '+(inC()?'settimana':'trimestre')+' tra chi ti è vicino. Se ti scoprono, paghi caro',i.net?0:1,0,i.net?'on':'')}${pm()&&!inC()?b('edu','Scuola e stampa locale','Clima −11, piccolo costo per il bilancio',1,i.gt>S.t)+b('rim','Potere di far togliere le notizie','Clima −20, ma studenti e opposizioni parlano di censura',1,i.gt>S.t):''}</div>${i.ris>=3?`<div style="${sm};margin-top:10px">Rischio che ti scoprano: <b style="color:${i.ris>=40?'var(--bad)':'var(--ink)'}">circa ${Math.max(1,Math.round(i.ris*(inC()?.17:.42)))}% ${inC()?'a settimana':'a trimestre'}</b></div>`:''}</div>`}
+window.INF127={I,VO,card,tick,born,pDen,pTrue,pNeg,pDos,on,inC,T,dmg,vo,shield,marked,riv,NOISE,CL};
 const _mt=mediaTab;mediaTab=function(){let h=_mt.apply(this,arguments);try{const c=card(),k='<div class="grid g2">',i=h.indexOf(k);if(c&&i>=0)h=h.slice(0,i+k.length)+c+h.slice(i+k.length)}catch(e){console.log('127',e.message)}return h};
 const _td=todoItems;todoItems=function(){const L=_td.apply(this,arguments);try{if(on()&&S.inf127){const v=S.inf127.v;if(v&&!v.lie)L.splice(Math.min(2,L.length),0,[v.st>=50?'dn':'wa','Gira una voce su di te: '+vo(v).t.replace(/[«»]/g,'').toLowerCase(),'med','Media'])}}catch(e){}return L};
 const KD=['voce127','exp127','att127'];
@@ -15189,6 +15197,7 @@ if(typeof document!=='undefined'&&document.createElement&&document.head){const s
 .rel128 .btn{padding:8px 10px;min-height:46px}.rel128 .stack>.btn>span.row,.rel128 .stack>.btn b.row{display:flex!important;flex-wrap:nowrap;align-items:center;color:var(--ink)}.rel128 .stack>.btn b.row{font-size:14.5px;text-align:left}.rel128 .stack>.btn b.row>span{display:inline}.rel128 .btn .mono{flex:none;font-size:12.5px}
 .rd128{border:2px solid var(--accent);border-top:0;border-radius:0 0 8px 8px;padding:12px;margin:-8px 0 6px}
 .td128{gap:10px;align-items:center;border-top:1px solid var(--line);padding:9px 0;flex-wrap:nowrap}.td128:first-of-type{border-top:0}.td128>span{flex:1;min-width:0;line-height:1.4}.td128 .chip{margin-right:4px}.td128 .btn{flex:none}
+.dos128{gap:8px;align-items:center;flex-wrap:nowrap;border-top:1px solid var(--line);padding-top:8px}.dos128>span:first-child{min-width:0}.dos128>span:last-child{flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:60%}
 @media (max-width:430px){.subtabs{gap:5px}.subtabs .stab{padding:8px 10px;font-size:13.5px}}
 @media (prefers-reduced-motion:reduce){.fd128>summary::after{transition:none}}
 `;document.head.appendChild(st)}
@@ -15240,19 +15249,28 @@ const IT=[
  {m:/^Istituti di sondaggio/,k:'isti',s:()=>['La media ti dà al '+fmt1(((S.lastPoll||{})[S.me]||0)*100)+'%','']},
  {m:/^Personaggi$/,k:'char',s:()=>['Chi incontrerai in dossier, scioperi e inchieste','']},
  {m:/^Unione europea/,k:'ue',s:()=>[S.eu?'Rapporto con Bruxelles: '+R(S.eu.rel)+' su 100':'Partiti e Parlamento europeo',S.eu&&S.eu.rel<25?'dn':S.eu&&S.eu.rel<38?'wa':'']},
- {m:/^Organismi internazionali/,k:'orgi',s:x=>{const n=(x.match(/>Membro</g)||[]).length,p=/Nessuna direttiva in sospeso/.test(x);return ['Membro di '+n+(n===1?' organismo':' organismi')+(p?'':' · direttive da recepire'),p?'':'wa']}}];
+ {m:/^Organismi internazionali/,k:'orgi',s:x=>{const n=(x.match(/>Membro</g)||[]).length,p=/Nessuna direttiva in sospeso/.test(x);return ['Membro di '+n+(n===1?' organismo':' organismi')+(p?'':' · direttive da recepire'),p?'':'wa']}},
+ /* Campagna: programma */
+ {m:/^La tua coalizione/,k:'cco',s:()=>{const L=myCoal().filter(p=>p!==S.me);return L.length?['Con '+L.map(pn).join(', '),'']:['Nessun alleato: le liste si chiudono questa settimana','wa','Da decidere']}},
+ {m:/^(Programma elettorale|Il tuo programma)/,k:'cpr',s:()=>S.prog&&S.prog.t===S.t?[S.prog.list.length+' promesse agli elettori','']:['Fino a '+PROG_MAX+' promesse agli elettori','wa','Da decidere']},
+ {m:/^Le tue liste/,k:'cli',s:()=>S.camp.lists?[{con:'Gli uscenti confermati',rin:'Volti nuovi',fed:'Le persone più fedeli'}[S.camp.lists],'']:['Chi candidi: si sceglie solo questa settimana','wa','Da decidere']},
+ {m:/^(Che campagna vuoi fare|Strategia)/,k:'cst',s:()=>S.camp.style?[CSTY[S.camp.style][0],'']:['Cambia il rendimento di tutte le azioni','wa','Da decidere']},
+ {m:/^Slogan/,k:'csl',s:()=>CM().slog!=null?[CM_SLOG[CM().slog][0],'']:['Rende un po’ ogni settimana','wa','Da decidere']},
+ {m:/^Posizionamento/,k:'cpo',s:()=>[AXES.map((a,i)=>a+' '+(me().pos[i]>0?'+':'')+me().pos[i]).join(' · '),'']}];
 const find=t=>IT.find(i=>i.m.test(t));
 const WORD={dn:'Attenzione',wa:'Da seguire'};
 /* una voce chiusa contiene comunque tutto: i pulsanti restano nella pagina */
 function row(i,c){let s=['',''];try{s=i.s(c.x)||s}catch(e){console.log('128',i.k,e.message)}const F=(S.ui&&S.ui.fold)||{},open=F[i.k]!=null?!!F[i.k]:s[1]==='dn';
  const body=c.x.replace(/^<div\b[^>]*>/,'').replace(/<\/div>$/,'').replace(/<h3[^>]*>[\s\S]*?<\/h3>/,'');
- return `<details class="fd128" ${open?'open':''}><summary data-a="fold128" data-v="${i.k}"><span><b>${E_(i.t||c.t)}</b><small>${E_(s[0]||'')}</small></span>${s[1]?`<span class="chip ${s[1]}">${WORD[s[1]]}</span>`:''}</summary><div class="fb">${body}</div></details>`}
+ /* le classi proprie del riquadro restano, altrimenti perde il suo stile */
+ const cls=((/^<div\b[^>]*class="([^"]*)"/.exec(c.x)||[])[1]||'').split(/\s+/).filter(x=>x&&!['card','span'].includes(x)).join(' ');
+ return `<details class="fd128" ${open?'open':''}><summary data-a="fold128" data-v="${i.k}"><span><b>${E_(i.t||c.t)}</b><small>${E_(s[0]||'')}</small></span>${s[1]?`<span class="chip ${s[1]}">${s[2]||WORD[s[1]]}</span>`:''}</summary><div class="fb ${cls}">${body}</div></details>`}
 const list=(title,rows,cls)=>rows.length?`<div class="card list128 ${cls||''}"><h3>${title}</h3>${rows.join('')}</div>`:'';
 /* toglie dal testo i riquadri conosciuti e li restituisce a parte */
 function pull(h,keys){const got={},C=split(h).filter(c=>c.t).map(c=>({c,i:find(c.t)})).filter(o=>o.i&&keys.includes(o.i.k)&&!got[o.i.k]&&(got[o.i.k]=o));
  C.sort((a,b)=>b.c.a-a.c.a).forEach(o=>{h=h.slice(0,o.c.a)+h.slice(o.c.b)});return [h.replace(/<div class="grid g2">\s*<\/div>/g,''),got]}
 /* prima le voci con un avviso */
-const rows=(got,keys)=>{const w=h=>/<span class="chip dn">Attenzione/.test(h.slice(0,900))?0:/<span class="chip wa">Da seguire/.test(h.slice(0,900))?1:2;return keys.filter(k=>got[k]).map(k=>row(got[k].i,got[k].c)).map((h,n)=>[h,w(h),n]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0])};
+const rows=(got,keys)=>{const w=h=>/<span class="chip dn">Attenzione/.test(h.slice(0,900))?0:/<span class="chip wa">/.test(h.slice(0,900))?1:2;return keys.filter(k=>got[k]).map(k=>row(got[k].i,got[k].c)).map((h,n)=>[h,w(h),n]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0])};
 const inject=(h,x)=>{const i=h.lastIndexOf('</div>');return /<div class="grid g2">/.test(h)&&i>=0?h.slice(0,i)+x+h.slice(i):h+'<div class="grid g2" style="align-items:start">'+x+'</div>'};
 
 /* ---------- Partito ---------- */
@@ -15294,11 +15312,274 @@ const _rt=rapTab;rapTab=function(){const h0=_rt.apply(this,arguments);try{const 
 /* ---------- Da fare ora: testo largo, una sola voce sulla manovra, prima le urgenti ---------- */
 const _ti=todoItems;todoItems=function(){let L=_ti.apply(this,arguments);if(L.some(x=>/sessione di bilancio/.test(x[1])))L=L.filter(x=>!/^La manovra va approvata entro/.test(x[1]));const w=x=>x[0]==='dn'?0:x[0]==='ok'?2:1;return L.map((x,i)=>[x,w(x),i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0])};
 const _tc=todoCard;todoCard=function(){return _tc.apply(this,arguments).replace(/<div class="row" style="gap:8px;align-items:flex-start;margin:8px 0">(<span class="chip[^>]*>[^<]*<\/span>)<span style="flex:1">([^<]*)<\/span>/g,'<div class="row td128"><span>$1 $2</span>')};
+/* ---------- Campagna: programma a elenco, dossier su una riga ---------- */
+const _cp=cmTabPro;cmTabPro=function(){const h0=_cp.apply(this,arguments);try{const K=['cco','cpr','cli','cst','csl','cpo'],[h,g]=pull(h0,K),L=rows(g,K);return L.length?inject(h,list('Le scelte della campagna',L,'span')):h0}catch(e){console.log('128p',e.message);return h0}};
+/* senza dossier non c'è niente da rendere pubblico: il pulsante compare quando serve */
+const _ca=cmTabAvv;cmTabAvv=function(){return _ca.apply(this,arguments).replace(/<div class="row sp wrapr">(<span><b class="row"[\s\S]*?)<button class="btn sm" data-a="cmleak" data-v="([^"]*)" (disabled)?>Rendi pubblico<\/button>/g,(m,a,p,d)=>'<div class="row sp dos128">'+a+((CM().dos[p]||0)<1?'':'<button class="btn sm" data-a="cmleak" data-v="'+p+'" '+(d||'')+'>Rendi pubblico</button>'))};
 const _hm=helpModal;helpModal=function(){let h=_hm.apply(this,arguments);const i=h.indexOf('<div><b>Le persone intorno a te</b>');if(i>=0)h=h.slice(0,i)+'<div><b>Leggere le schermate</b><p class="note" style="margin-top:2px">In alto trovi quello che puoi decidere, sotto le voci da consultare: ogni riga riassume la situazione e si apre toccandola. «Attenzione» e «Da seguire» segnalano dove guardare prima, e quelle righe salgono in cima. In Rapporti le trattative si aprono sotto il nome del partito.</p></div>'+h.slice(i);return h};
 window.FOLD128={IT,split,find};
 const _ac=act;act=function(a,v){if(a==='fold128'){if(!S||!S.ui)return;const F=S.ui.fold||(S.ui.fold={}),el=typeof document!=='undefined'&&document.querySelector&&document.querySelector('summary[data-a="fold128"][data-v="'+v+'"]');F[v]=el&&el.parentNode?(el.parentNode.open?0:1):(F[v]?0:1);return}
  if(a==='rapsel'&&S&&S.ui&&S.ui.rapSel===v){S.ui.rapSel='';render();return}
  if(a==='mp128'){S.ui.mp128=!S.ui.mp128;render();return}return _ac.apply(this,arguments)};
+})();
+
+/* ===== v142: campagna viva — piani degli altri leader, voci e colpi di scena fino all'ultima settimana; avversari che giocano meglio ===== */
+(function(){
+const P6=PLAN126,I7=INF127,E_=s=>esc(s),pick=a=>a[Math.floor(RNG()*a.length)],CT=P6.CT,SK=P6.SK;
+const on=()=>P6.inC()&&P6.on();
+const L_=p=>S.P[p].leader,all=v=>GROUPS.forEach(g=>gm(S.me,g.id,v)),ALL=(p,v)=>GROUPS.forEach(g=>gm(p,g.id,v)),near=(n,v)=>P6.near(n).forEach(g=>gm(S.me,g,v));
+const UN=v=>S.unity=clamp(S.unity+v,0,100),CR=(v,p)=>window.ORG121&&ORG121.add(p||S.me,'cre',v),cre=()=>window.ORG121?ORG121.get(S.me).cre:54,RE=(p,v)=>S.rel[p]=clamp((S.rel[p]||0)+v,-60,60);
+const real=p=>S.P[p]&&!S.P[p].np&&!S.P[p].fixed&&!S.P[p].abst&&p!=='TEC',nat=()=>computeShares().nat,PC=x=>Math.round(clamp(x,0,1)*100)+'%';
+const left=()=>S.camp.N-S.camp.week,riv=()=>{const sh=nat();return PIDS().filter(p=>p!==S.me&&real(p)&&sh[p]>=.02).sort((a,b)=>sh[b]-sh[a])};
+const ally=p=>(S.coal||[]).some(c=>c.includes(S.me)&&c.includes(p)),MLN=()=>' mln '+CO().cur;
+const RN=r=>(CO().regions.find(x=>x.id===r)||{name:''}).name;
+/* probabilità legate al leader e alla credibilità, sempre scritte sul pulsante */
+const pCh=(b,k)=>clamp(b+(me().ch-5)*(k||.09)+((S.unity??60)-60)*.0015,.1,.9),pCr=(b,k)=>clamp(b+(cre()-54)*(k||.007),.1,.92);
+
+/* ---------- gli obiettivi di campagna ---------- */
+/* la regione in cui hai più da perdere, dove quel partito è presente */
+const land=p=>{const rs=computeShares().reg,L=CO().regions.filter(r=>!r.fixed&&regionPresent(me(),r)&&regionPresent(S.P[p],r));return (L.map(r=>[r.id,((rs[r.id]||{})[S.me]||0)*r.seats*(.6+((rs[r.id]||{})[p]||0)*2)]).sort((a,b)=>b[1]-a[1])[0]||[])[0]};
+const mate=p=>{const sh=nat();return riv().filter(q=>q!==p&&!ally(q)&&sh[q]>=.04).sort((a,b)=>dist(a,p)-dist(b,p))[0]};
+const lead_=()=>{const sh=nat(),o=riv()[0];return (sh[S.me]||0)-(o?sh[o]:0)};
+Object.assign(P6.PL,{
+cter:{n:'Prendersi la regione dove sei più forte',camp:1,c:p=>!ally(p)&&!!land(p),w:{aggr:2,pop:3,dial:2,tec:1},tg:p=>({r:land(p)}),
+ fit:p=>{const x=closeRegs().find(y=>y.r.id===land(p));return x?1-Math.abs(x.gap)/.15:.3},
+ i:[x=>'Lo staff di '+L_(x.p)+' prenota sale e palchi per tre settimane. Nessuno dice dove.',x=>L_(x.p)+' punta tutto su una tua regione, '+RN(x.r)+': sedi nuove, volontari e un grande comizio.'],
+ ctr:x=>['Presidia '+RN(x.r),'Consenso nella regione, il piano arretra',()=>{camp(S.me,x.r,.07);x.pr-=CT();return 'Due giorni tra sedi, mercati e furgoni. Chi arriva dopo trova i muri già occupati.'}],
+ hit:{t:x=>'Assalto a: '+RN(x.r),tx:x=>'Pullman da tutto il Paese, la piazza più grande e un solo messaggio: «Qui cambia tutto». '+L_(x.p)+' gioca la sua campagna in casa tua.',ch:x=>[
+  ['Riempi un’altra piazza, la stessa sera','Possibilità di reggere: '+PC(pCh(.5)),()=>{if(RNG()<pCh(.5)){camp(x.p,x.r,.05);camp(S.me,x.r,.04);return 'Le telecamere inquadrano due piazze. La tua fa più rumore.'}camp(x.p,x.r,.26);camp(S.me,x.r,-.14);return 'Il confronto tra le due foto è impietoso, e non a tuo favore.'},1],
+  ['Tappezza la regione di pubblicità','Costa 3'+MLN()+': limiti i danni',()=>{S.camp.funds=Math.max(0,Math.round((S.camp.funds-3)*10)/10);camp(x.p,x.r,.1);camp(S.me,x.r,-.03);return 'Nessuna piazza, ma il tuo volto è su ogni autobus.'},0,()=>S.camp.funds>=3],
+  ['Lascia quella regione e gioca altrove','Perdi lì, cresci nelle due regioni più in bilico',()=>{camp(x.p,x.r,.22);camp(S.me,x.r,-.16);closeRegs().filter(y=>y.r.id!==x.r).slice(0,2).forEach(y=>camp(S.me,y.r.id,.1));return 'Mentre l’avversario festeggia, tu sei da un’altra parte a stringere mani.'}]]}},
+cutl:{n:'Convincere i tuoi che il voto per te è sprecato',camp:1,c:p=>{const sh=nat();return !ally(p)&&sh[p]>(sh[S.me]||0)*1.25&&dist(p,S.me)<9},w:{pop:1,aggr:2,dial:3,tec:2},tg:()=>({}),
+ fit:()=>1-(nat()[S.me]||0)/.18,
+ i:[x=>L_(x.p)+' ripete in ogni intervista la stessa parola: «utile».',x=>L_(x.p)+' vuole convincere chi sceglie te che il voto andrà sprecato.'],
+ ctr:x=>['Spiega a che cosa serve il voto per te','Consensi tra chi ti è vicino, il piano arretra',()=>{near(3,.03);x.pr-=CT();return 'Tre esempi, tre risultati, nessun insulto. Chi era in dubbio ascolta fino in fondo.'}],
+ hit:{t:x=>'«Non sprecate il voto»',tx:x=>'In prima serata '+L_(x.p)+' mostra due schede: una vince, sull’altra c’è il tuo simbolo. «Scegliete quella che conta.»',ch:x=>[
+  ['«Decidono gli elettori, non i sondaggi»','Possibilità che funzioni: '+PC(pCh(.48)),()=>{if(RNG()<pCh(.48)){all(.008);ch(S.me,.08);return 'La frase finisce sulle magliette. Il ricatto non attacca.'}all(-.034);return 'Bella frase. Ma in molti hanno già fatto i conti.'},1],
+  ['Racconta che cosa hai ottenuto','Conta la tua credibilità: '+PC(pCr(.5)),()=>{if(RNG()<pCr(.5)){all(-.004);CR(2);return 'Un elenco breve, verificabile. Chi ti ha scelto resta.'}all(-.028);return 'L’elenco è corto, e qualcuno controlla. Non torna tutto.'}],
+  ['Proponi un accordo per il dopo voto','Perdi meno voti, ma il partito non gradisce',()=>{RE(x.p,10);UN(-6);all(-.012);return 'Dici che il tuo voto servirà a quel governo. I tuoi dirigenti lo scoprono in televisione.'}]]}},
+cdib:{n:'Tenderti una trappola nel dibattito TV',camp:1,c:()=>S.camp.week<S.camp.debate,w:{tec:3,aggr:2,dial:1,pop:1},tg:()=>({}),
+ fit:()=>(70-cre())/45,
+ i:[x=>'Qualcuno vicino a '+L_(x.p)+' ha chiesto l’archivio di tutti i tuoi interventi.',x=>L_(x.p)+' prepara una domanda per il dibattito: una tua frase di qualche anno fa, che oggi suona molto male.'],
+ ctr:x=>['Prova le risposte con lo staff','Arrivi in studio con qualcosa da dire',()=>{x.rd=1;x.pr-=CT();return 'Quattro ore di domande cattive in una stanza senza finestre. Alla fine sai che cosa rispondere.'}],
+ hit:{t:x=>'La domanda che non aspettavi',tx:x=>'A metà del dibattito '+L_(x.p)+' tira fuori un foglio e legge. «Questa frase è tua.» In studio cala il silenzio.'+(x.rd?' Ma tu hai già preparato la risposta.':''),ch:x=>[
+  ['«Ho cambiato idea, e spiego perché»','Credibilità in salita, '+(x.rd?'e la risposta è pronta':'qualche voto in meno'),()=>{CR(4);all(x.rd?.006:-.01);return 'Nessun giro di parole. Metà studio annuisce, l’altra metà prende appunti.'}],
+  ['«È tagliata a metà»','Possibilità che ti credano: '+PC(pCr(.34+(x.rd?.3:0))),()=>{if(RNG()<pCr(.34+(x.rd?.3:0))){all(.012);ALL(x.p,-.012);return 'Leggi la frase intera. Il foglio dell’avversario torna in tasca.'}CR(-6);all(-.03);return 'In regia trovano il video completo. Dice esattamente quello.'}],
+  ['Rispondi con una battuta','Possibilità che funzioni: '+PC(pCh(.45)),()=>{if(RNG()<pCh(.45)){ch(S.me,.12);all(.008);return 'Ridono anche i tecnici. La domanda resta lì, senza risposta, ma non importa più a nessuno.'}ch(S.me,-.15);all(-.018);return 'Non ride nessuno. Il silenzio dura quattro secondi, in televisione sono tantissimi.'}]]}},
+cpat:{n:'Mettersi d’accordo contro di te',camp:1,c:p=>!ally(p)&&riv().indexOf(p)<4&&(nat()[S.me]||0)>=.12&&!!mate(p),w:{dial:3,tec:2,aggr:2,pop:1},tg:p=>({q:mate(p)}),
+ fit:()=>.35+lead_()/.12,
+ i:[x=>L_(x.p)+' e '+L_(x.q)+' non si attaccano più da giorni.',x=>L_(x.p)+' e '+L_(x.q)+' hanno un patto: fino al voto parlano male soltanto di te.'],
+ ctr:x=>['Telefona a '+L_(x.q),'Rapporto migliore, il patto si indebolisce',()=>{RE(x.q,8);x.pr-=CT();return 'Una chiacchierata senza testimoni. Il giorno dopo '+L_(x.q)+' cambia tono, ma solo un po’.'}],
+ hit:{t:x=>'Due contro uno',tx:x=>'Stessa sera, due canali diversi, le stesse parole. '+L_(x.p)+' e '+L_(x.q)+' raccontano un Paese in cui l’unico problema sei tu.',ch:x=>[
+  ['Accetta lo scontro','I tuoi si compattano, gli incerti si allontanano',()=>{UN(6);near(3,.035);GROUPS.filter(g=>!P6.near(3).includes(g.id)).forEach(g=>gm(S.me,g.id,-.045));return 'I comizi si riempiono di gente convinta. Chi non lo era cambia canale.'}],
+  ['Mostra che si sono messi d’accordo','Possibilità che ti credano: '+PC(pCr(.45)),()=>{if(RNG()<pCr(.45)){ALL(x.p,-.02);ALL(x.q,-.02);all(.006);return 'Metti in fila le frasi uguali, parola per parola. L’effetto è comico, per loro molto meno.'}CR(-2);all(-.032);return '«Fa la vittima», rispondono insieme. Anche questa volta con le stesse parole.'}],
+  ['Parla d’altro','Perdi poco e scegli tu il tema',()=>{all(-.017);const a=axis();S.sal[a]=Math.min(1.7,S.sal[a]+.1);return 'Non li nomini mai. Porti il discorso su '+AXES[a].toLowerCase()+', e un po’ alla volta ti seguono.'}]]}}
+});
+/* l'asse su cui la tua posizione è più vicina agli elettori rispetto agli altri */
+const axis=()=>{const PP=POP(),d=(p,a)=>GROUPS.reduce((s,g)=>s+(PP[g.id]||0)*Math.abs(g.ideal[a]-S.P[p].pos[a]),0),R=riv().slice(0,3);return [0,1,2].map(a=>[a,R.reduce((s,p)=>s+d(p,a),0)/Math.max(1,R.length)-d(S.me,a)]).sort((x,y)=>y[1]-x[1])[0][0]};
+const okC=x=>P6.okp(x)&&(!x.q||real(x.q))&&(!x.r||!!RN(x.r));
+
+/* ---------- ogni settimana ---------- */
+const st=()=>S.camp.v129||(S.camp.v129={tw:0,hits:0});
+const DF=()=>({easy:.75,norm:.92,hard:1.05}[S.diff||'norm']),MAXP=()=>({easy:1,norm:2,hard:3}[S.diff||'norm']);
+const busy=()=>(S.modal&&S.modal.kind!=='msg'?1:0)+(S.queue||[]).filter(m=>m.kind!=='msg').length;
+function start(){if(!on())return;const v=st();if(v.on)return;v.on=1;
+ /* chi stava lavorando contro di te non smette perché si vota: cambia bersaglio */
+ P6.plans().slice().forEach(x=>{if(okC(x)){x.pr=Math.min(x.pr,45);x.cl=x.pr>=30?x.cl:0}else{S.plans=S.plans.filter(y=>y!==x);const K=['cpat','cter','cutl'].filter(k=>P6.PL[k].c(x.p)&&!P6.plans().some(y=>y.k===k));if(K.length&&P6.plans().length<MAXP()&&!P6.plans().some(y=>y.p===x.p)){const k=K[0];S.plans.push({p:x.p,k,pr:Math.min(x.pr*.4,28),cl:0,t:S.t,...P6.PL[k].tg(x.p)})}}});
+ S.plans=P6.plans().slice(0,MAXP());
+ while(P6.plans().length<Math.max(1,MAXP()-1)){const n=P6.plans().length;P6.addPlan();if(P6.plans().length===n)break}}
+const pace=()=>8/Math.max(4,S.camp.N);
+function weekPlans(){const c=S.camp,D=DF();P6.plans().slice().forEach(x=>{if(!okC(x))S.plans=S.plans.filter(y=>y!==x)});
+ if(P6.plans().length<MAXP()&&left()>=2&&RNG()<.3+SK()*.25)P6.addPlan();
+ let free=2-busy();
+ P6.plans().slice().sort((a,b)=>b.pr-a.pr).forEach(x=>{x.pr+=(11+(S.P[x.p].ch||5)*1.1+RNG()*10)*D*pace();
+  if(x.pr<=0){P6.foil(x);return}
+  const k=x.pr>=58?2:x.pr>=28?1:0;if(k>x.cl){x.cl=k;logm('Voci di campagna. '+P6.PL[x.k].i[k-1](x))}
+  const due=x.k==='cdib'?c.week===c.debate&&x.pr>=45:x.pr>=100||(left()<=0&&x.pr>=72);
+  if(x.k==='cdib'&&c.week>c.debate){P6.end(x,3);return}
+  if(due&&free>0){free--;P6.end(x,3);S.planS=(S.planS||0)+1;st().hits++;openModal({kind:'colpo126',x,res:null})}})}
+/* le voci: più veloci che tra un voto e l'altro, e chi attacca sceglie il momento */
+function weekVoice(){const i=I7.I(),v=i.v,c=S.camp,D=DF()*pace();
+ i.ris=Math.max(0,i.ris-.8);if(i.net){P6.near(3).forEach(g=>gm(S.me,g,I7.marked()?.003:.008));I7.CL(.6);i.ris=clamp(i.ris+3,0,100)}
+ if(v){const x=I7.vo(v);
+  if(v.lie){if(RNG()<(.05+i.cl*.0005+(v.src?.04:0)+(left()<=1?.06:0))*D){v.lie=0;v.out=1;openModal({kind:'voce127',out:1,res:null});return}}
+  else{v.st+=gauss()*7-3+i.cl*.06+(v.src&&!v.src2?4:0)-(I7.shield()?5:0);I7.dmg(x,v.st*.00011);if(v.st<14){logm('La voce si è spenta da sola: '+x.t.replace(/[«»]/g,'').toLowerCase()+'.');i.v=null;i.cd=I7.T()+.02}else if(v.st>=76&&!v.ex){v.ex=1;openModal({kind:'voce127',ex:1,res:null})}}}
+ else if(I7.T()>=(i.cd>S.t+.5?0:i.cd)&&(i.cw||0)<2&&busy()<2&&RNG()<(.09+i.cl*.0013+((S.plans||[]).some(y=>y.k==='imm')?.14:0)+(left()<=2?SK()*.12:0))*D)I7.born();
+ if(i.ris>4&&RNG()<i.ris*.0017)openModal({kind:'exp127',res:null})}
+/* gli obiettivi che valgono solo in campagna finiscono con il voto */
+const clean=()=>{if(S&&S.plans)S.plans=S.plans.filter(x=>P6.PL[x.k]&&P6.PL[x.k].camp!==1);if(S&&S.inf127)S.inf127.cw=0};
+
+/* ---------- colpi di scena delle ultime settimane ----------
+   c condizione, x contesto, t titolo, tx testo, ch scelte [titolo, spiegazione, effetto, azioni, condizione] */
+const small=()=>{const sh=nat();return riv().filter(p=>sh[p]>=.02&&sh[p]<=.065&&(!S.coal||!ally(p))).sort((a,b)=>dist(a,S.me)-dist(b,S.me))};
+const top=()=>riv()[0];
+const PRC=()=>{const l=(S.prog&&S.prog.list||[]).map(id=>getLaw(id)).filter(Boolean),k=l.reduce((a,x)=>a+Math.max(0,(x.cost||0)-(x.rev||0)),0),b=l.slice().sort((a,b)=>((b.cost||0)-(b.rev||0))-((a.cost||0)-(a.rev||0)))[0];return {l,k,b}};
+const TW=[
+{id:'ritiro',c:()=>small().length>0,x:()=>({p:small()[0],v:nat()[small()[0]]}),t:c=>'Un simbolo in meno',tx:c=>L_(c.p)+' rinuncia a pochi giorni dal voto: «Non ce la facciamo, scegliete voi». '+pn(c.p)+' valeva il '+fmt1(c.v*100)+'%, e adesso quei voti sono di tutti.',ch:c=>{const go=()=>ALL(c.p,-1.9);return [
+  ['Offri un posto nella squadra a '+L_(c.p),'Porti a casa una parte dei voti, ma il partito mugugna',()=>{go();near(4,.05);UN(-5);RE(c.p,12);return 'Una foto insieme, due sorrisi un po’ tirati. Una parte di quei voti arriva, i tuoi candidati contano i posti rimasti.'}],
+  ['Vai a parlare ai suoi elettori','Possibilità di convincerli: '+PC(pCh(.5)),()=>{go();if(RNG()<pCh(.5)){near(5,.06);return 'Entri nella loro sede con le sedie ancora in cerchio. Esci tre ore dopo con molti numeri di telefono.'}near(5,-.01);return 'Ti ascoltano in silenzio. Sembri lì per i voti, ed è vero.'},1],
+  ['Non chiedere niente','Nessun rischio, un po’ di rispetto',()=>{go();CR(3);return 'Ringrazi '+L_(c.p)+' e basta. In giorni così, la misura si nota.'}]]}},
+{id:'segreto',c:()=>!S.pact129&&riv().some(p=>nat()[p]>=.04&&!ally(p)&&dist(p,S.me)<8&&!vetoed(p,S.me)),x:()=>({p:riv().filter(p=>nat()[p]>=.04&&!ally(p)&&dist(p,S.me)<8&&!vetoed(p,S.me)).sort((a,b)=>dist(a,S.me)-dist(b,S.me))[0]}),t:c=>'Una telefonata a mezzanotte',tx:c=>L_(c.p)+' ti chiama da un numero che non conosci. «Dopo il voto posso stare con te. Voglio un ministero, e voglio saperlo adesso.»',ch:c=>[
+  ['«D’accordo, ma resta tra noi»','Più facile averli al governo. Se si viene a sapere, paghi',()=>{S.pact129={p:c.p,t:S.t};RE(c.p,10);if(RNG()<.28){all(-.028);CR(-5);return 'Due giorni dopo la registrazione è su tutti i telefoni. L’accordo resta, la figuraccia pure.'}return 'Nessuna firma, nessun testimone. Dopo il voto '+pn(c.p)+' risponderà alla tua chiamata.'}],
+  ['Annuncialo tu, davanti a tutti','Chiarezza: credibilità su, qualche elettore se ne va',()=>{S.pact129={p:c.p,t:S.t};RE(c.p,4);CR(4);all(-.012);gm(c.p,'cet',-.02);return 'Dici con chi vuoi governare e perché. Qualcuno se ne va, chi resta sa che cosa sceglie.'}],
+  ['«Ne parliamo dopo il voto»','Mani libere, ma se lo ricorderà',()=>{RE(c.p,-9);return 'Dall’altra parte un silenzio, poi la linea cade.'}]]},
+{id:'conti',c:()=>PRC().l.length>=2&&PRC().k>=.4,x:()=>{const q=PRC();return {k:q.k,b:q.b.id,n:q.b.n||''}},t:c=>'I conti del tuo programma',tx:c=>'Un gruppo di economisti pubblica una tabella di mezza pagina: le tue promesse costano il '+fmt1(c.k)+'% del PIL all’anno. In fondo, una domanda: «Chi paga?».',ch:c=>[
+  ['Rispondi con i numeri','Conta la tua credibilità: '+PC(pCr(.55-c.k*.08)),()=>{if(RNG()<pCr(.55-c.k*.08)){CR(4);all(.012);return 'Una lavagna, sette righe, nessuno slogan. Alla fine è l’intervistatore a fare confusione.'}CR(-3);all(-.03);return 'Alla terza domanda le cifre non tornano. Il video dura ventidue secondi e gira ovunque.'}],
+  ['Rinuncia alla promessa più cara','Esce «'+lawName(getLaw(c.b))+'»: deludi chi la aspettava',()=>{const l=getLaw(c.b);S.prog.list=S.prog.list.filter(x=>x!==c.b);Object.entries(expandG(l.g||{})).filter(x=>x[1]>1).forEach(x=>gm(S.me,x[0],-.03));CR(5);return 'Dici che quella promessa oggi non si può mantenere. Qualcuno fischia, molti si fidano di più.'}],
+  ['«Pagheranno i furbi»','Applausi subito, dubbi dopo',()=>{near(3,.02);CR(-6);return 'La sala applaude. Gli economisti anche, ma ironicamente.'}]]},
+{id:'testa',c:()=>{const sh=nat(),t=top();return t&&!ally(t)&&Math.abs((sh[t]||0)-(sh[S.me]||0))<.03},x:()=>({p:top()}),t:c=>'Testa a testa',tx:c=>'L’ultimo sondaggio prima del silenzio: tu e '+pn(c.p)+' siete pari. Resta tempo per un solo messaggio.',ch:c=>[
+  ['«Tutti a votare»: chiama i tuoi','Conta l’unità del partito ('+Math.round(S.unity)+')',()=>{const u=S.unity;if(RNG()<clamp(.2+u*.007,.2,.9)){near(4,.055);return 'Telefonate, passaggi in macchina, nonni accompagnati al seggio. La macchina gira.'}near(4,-.01);return 'Metà delle sezioni non risponde. I volontari aspettano indicazioni che non arrivano.'}],
+  ['Parla agli indecisi','Conta il carisma: '+PC(pCh(.45)),()=>{if(RNG()<pCh(.45)){all(.026);return 'Cinque minuti guardando in camera, senza nominare nessuno. Funziona.'}all(-.012);return 'Cerchi di piacere a tutti, e i tuoi non ti riconoscono.'}],
+  ['Svuota i partiti più piccoli','Attiri i voti dei vicini, che se lo ricorderanno',()=>{small().slice(0,2).forEach(p=>{ALL(p,-.09);RE(p,-10)});near(3,.02);return '«Solo noi possiamo vincere.» Qualche partito vicino al tuo sparisce dai sondaggi, e tiene il conto.'}]]},
+{id:'malore',c:()=>riv().length>0,x:()=>({p:pick(riv().slice(0,3))}),t:c=>'Una sirena sotto il palco',tx:c=>L_(c.p)+' ha un malore durante un comizio. Non è grave, ma per una sera la politica si ferma. Quasi tutta.',ch:c=>[
+  ['Sospendi la campagna per due giorni','Perdi un’azione la prossima settimana, guadagni rispetto',()=>{S.camp.v129.no=1;CR(5);RE(c.p,14);all(.006);return 'Spegni il palco e mandi un messaggio privato. Che poi diventa pubblico, non per colpa tua.'}],
+  ['Un messaggio di auguri, poi si riparte','La via di mezzo',()=>{CR(1);RE(c.p,4);return 'Due righe gentili. Il giorno dopo ricomincia tutto da dove si era fermato.'}],
+  ['Tieni il comizio lo stesso','Hai il campo libero, ma si nota',()=>{if(RNG()<.45){all(.02);RE(c.p,-10);return 'Per un giorno le telecamere sono tutte tue. Pochi hanno da ridire.'}all(-.022);CR(-3);RE(c.p,-16);return 'Il titolo è uno solo: «Senza cuore».'}]]},
+{id:'interno',c:()=>S.rival&&S.rival.str>=28,x:()=>({n:S.rival.name}),t:c=>'«Se si perde, si cambia»',tx:c=>c.n+', che vuole il tuo posto nel partito, rilascia un’intervista a una settimana dal voto. Il titolo parla già del dopo.',ch:c=>[
+  ['Offri un ruolo dopo il voto','La polemica si spegne, ma il tuo sfidante conta di più',()=>{S.rival.str=clamp(S.rival.str+7,0,100);UN(5);return 'Una stretta di mano davanti ai fotografi. Il prezzo lo vedrai dopo.'}],
+  ['Rispondi in pubblico','Possibilità di zittire tutti: '+PC(pCh(.5)),()=>{if(RNG()<pCh(.5)){S.rival.str=clamp(S.rival.str-14,0,100);ch(S.me,.1);return '«Io penso a vincere, qualcuno pensa a perdere.» In sede parte un applauso, lungo.'}UN(-8);all(-.02);return 'Per tre giorni si parla solo del vostro litigio.'}],
+  ['Non commentare','Il partito resta diviso',()=>{UN(-5);all(-.007);S.rival.str=clamp(S.rival.str+4,0,100);return 'Dici che non hai letto l’intervista. Non ci crede nessuno.'}]]},
+{id:'mercati',c:()=>E().debt>=85,x:()=>({}),t:c=>'I mercati hanno paura del voto',tx:c=>'Gli interessi sul debito salgono per il quinto giorno di fila. Un quotidiano economico scrive: «Dipende da chi vince».',ch:c=>[
+  ['Prometti conti in ordine','Imprese e ceto medio con te, meno chi aspetta nuove spese',()=>{gm(S.me,'imp',.06);gm(S.me,'cet',.04);gm(S.me,'lav',-.025);gm(S.me,'pre',-.025);M().prem=Math.max(0,(M().prem||0)-6);return 'Due impegni scritti e una data. Gli interessi scendono un po’, gli applausi anche.'}],
+  ['«Qui decide chi vota, non la Borsa»','Piace a molti, ma gli interessi salgono',()=>{gm(S.me,'lav',.05);gm(S.me,'pre',.045);gm(S.me,'rur',.03);gm(S.me,'imp',-.05);gm(S.me,'cet',-.03);M().prem=(M().prem||0)+12;return 'La piazza è in piedi. Chi compra il debito pubblico, seduto, vende.'}],
+  ['Lascia parlare chi si occupa di economia','Nessun rischio, poco da guadagnare',()=>{CR(1);all(-.004);return 'Un’intervista tecnica a pagina diciotto. La leggono in pochi, ma quelli giusti.'}]]},
+{id:'hacker',c:()=>true,x:()=>({}),t:c=>'Il sito delle elezioni non risponde',tx:c=>'Per sei ore nessuno riesce a sapere dove votare. Gira la parola «brogli», e qualcuno dice che è stata una potenza straniera.',ch:c=>[
+  ['«Il voto è al sicuro, andate alle urne»','Credibilità su, clima più calmo per tutti',()=>{CR(4);I7.CL(-6);return 'Lo dici insieme agli altri leader, nella stessa sala. Succede una volta ogni dieci anni.'}],
+  ['«Qualcuno vuole rubarci il voto»','I tuoi si mobilitano, il clima peggiora',()=>{near(3,.04);CR(-6);I7.CL(9);if(RNG()<.35){all(-.02);return 'Il guasto era un tubo rotto. La tua frase resta nei titoli molto più del tubo.'}return 'I tuoi corrono a controllare i seggi. Gli altri scuotono la testa.'}],
+  ['Chiedi conto a chi governa',S.gov&&S.gov.pm===S.me?'Governi tu: colpa dei tecnici':'Colpisci il governo',()=>{if(S.gov&&S.gov.pm===S.me){CR(-3);all(-.008);return 'Dai la colpa a chi gestisce i sistemi. Che lavora per te.'}if(S.gov&&S.gov.pm&&S.P[S.gov.pm])ALL(S.gov.pm,-.022);return '«Non sanno tenere acceso un sito.» La battuta gira più del sito.'}]]},
+{id:'blocco',c:()=>{const r=riv();return r.length>=3&&!ally(r[0])&&!ally(r[1])},x:()=>{const r=riv();return {a:r[0],b:r.slice(1).sort((x,y)=>dist(x,r[0])-dist(y,r[0]))[0]}},t:c=>'Governeranno insieme',tx:c=>L_(c.a)+' e '+L_(c.b)+' annunciano che dopo il voto governeranno insieme. «Adesso sapete che cosa scegliete.» Tocca a te rispondere.',ch:c=>{const boost=()=>{ALL(c.a,.018);ALL(c.b,.012)};return [
+  ['Presenta anche tu la tua alleanza','Rapporto migliore con i vicini, ma fai promesse a tutti',()=>{boost();riv().filter(p=>p!==c.a&&p!==c.b).sort((x,y)=>dist(x,S.me)-dist(y,S.me)).slice(0,2).forEach(p=>RE(p,9));all(.016);UN(-4);return 'Due proposte di governo, una contro l’altra. Il voto diventa una scelta semplice.'}],
+  ['Attacca il più debole dei due','Conta il carisma: '+PC(pCh(.5)),()=>{boost();if(RNG()<pCh(.5)){ALL(c.b,-.06);all(.012);return 'Chiedi a '+L_(c.b)+' tre cose su cui non sono d’accordo. Non arriva nemmeno una risposta.'}ALL(c.b,.012);all(-.012);return L_(c.b)+' risponde punto per punto, e ne esce meglio di te.'},1],
+  ['«Noi non facciamo ammucchiate»','I tuoi apprezzano, gli altri meno',()=>{boost();near(3,.028);riv().slice(0,5).forEach(p=>RE(p,-5));return 'Applausi nella tua sede. Nelle altre prendono nota.'}]]}}];
+function twist(){const c=S.camp,v=st(),l=left();if(l>2||v.tw>=2||c.week<3)return;if(!(l<=1&&!v.tw)&&RNG()>(v.tw?.3:.5))return;
+ const old=S.tw129||(S.tw129=[]);let L=TW.filter(x=>{try{return !old.includes(x.id)&&x.c()}catch(e){return false}});if(!L.length){S.tw129=old.slice(-2);L=TW.filter(x=>{try{return !S.tw129.includes(x.id)&&x.c()}catch(e){return false}})}if(!L.length)return;
+ const x=pick(L);v.tw++;S.tw129.push(x.id);if(S.tw129.length>6)S.tw129.shift();const ctx=x.x();newsAdd('event',{t:x.t(ctx).replace(/[«»]/g,''),c:'Mancano '+(l<=0?'pochi giorni':l+(l===1?' settimana':' settimane'))+' al voto'},2);openModal({kind:'scena129',id:x.id,c:ctx,res:null})}
+const fx=f=>{const a=window.FX123?FX123.read():null,r=f();return [r,a?FX123.chips(a,FX123.read()):'']};
+const box=(k,t,b)=>`<div class="modal" role="dialog" aria-modal="true"><div class="box"><div class="kick">${k}</div><h2>${t}</h2>${b}</div></div>`;
+function sceneModal(){const m=S.modal,x=TW.find(y=>y.id===m.id);if(m.res!=null)return box('Colpo di scena',E_(m.t),`<p style="margin:10px 0"><b>${E_(m.lab)}.</b> ${E_(m.res)}</p>${m.fx?`<div class="row wrapr" style="gap:6px;margin-bottom:10px">${m.fx}</div>`:''}<button class="btn pri" data-a="mclose" style="width:100%">Continua</button>`);
+ return box('Colpo di scena · '+(left()<=0?'ultima settimana':'settimana '+S.camp.week+' di '+S.camp.N),E_(x.t(m.c)),`<p class="lead" style="margin:10px 0 12px">${E_(x.tx(m.c))}</p><div class="stack">${x.ch(m.c).map((o,i)=>{const n=o[3]||0,d=S.camp.act<n||(o[4]&&!o[4]());return `<button class="btn" style="text-align:left" data-a="sc129" data-v="${i}" ${d?'disabled':''}><b>${E_(o[0])}${n?' · '+n:''}</b><span>${E_(o[1])}${n&&S.camp.act<n?' · azioni insufficienti':''}</span></button>`}).join('')}</div>`)}
+function doScene(i){const m=S.modal;if(!m||m.kind!=='scena129'||m.res!=null||!S.camp)return;const x=TW.find(y=>y.id===m.id),o=x.ch(m.c)[i];if(!o)return;const n=o[3]||0;if(S.camp.act<n||(o[4]&&!o[4]()))return;P6.PAY(n);m.t=x.t(m.c);m.lab=o[0];[m.res,m.fx]=fx(o[2]);logm(m.t.replace(/[«»]/g,'')+': '+o[0].replace(/[«»]/g,'').toLowerCase()+'.')}
+/* il patto segreto pesa quando si forma il governo; chi lo tradisce lo paga */
+const live=()=>S.pact129&&S.lastRes&&S.pact129.t===S.lastRes.t&&S.P[S.pact129.p];
+const _fw=formW;formW=function(p){const r=_fw.apply(this,arguments);try{if(live()&&S.pact129.p===p&&r&&typeof r.w==='number')r.w=clamp(r.w+18,0,100)}catch(e){}return r};
+const _fg=formGov;formGov=function(){const r=_fg.apply(this,arguments);try{if(live()){const p=S.pact129.p;S.pact129=null;if(S.gov&&S.gov.pm===S.me&&!S.gov.cab.includes(p)){RE(p,-28);CR(-7);logm(L_(p)+' racconta l’accordo che non hai rispettato.');openModal({kind:'msg',kick:'La promessa',t:'«Avevamo un accordo»',tx:L_(p)+' racconta ai giornali la telefonata di quella notte: un ministero promesso, e poi niente. Rapporto −28, credibilità −7.'})}}}catch(e){console.log('129f',e.message)}return r};
+
+/* ---------- avversari che giocano meglio ----------
+   Stesse mosse e stesse regole del giocatore: cambia quanto sono scelte bene. Facile: a istinto. Difficile: leggono i dati, si dividono il territorio e rispondono a te. */
+const _ac0=aiCampaign;aiCampaign=function(){const c=S.camp,k=SK();if(!on())return _ac0.apply(this,arguments);
+ const rs=computeShares(),sh=rs.nat,PP=POP(),v=st(),used={},focus={},D=DIFF().ai;
+ /* che cosa hai fatto questa settimana: regioni e gruppi su cui hai puntato */
+ const g0=v.g0||{},r0=v.r0||{},P=S.P[S.me],up=(o,b)=>Object.keys(o).map(x=>[x,(o[x]||0)-(b[x]||0)]).filter(x=>x[1]>.015).sort((a,b)=>b[1]-a[1]).map(x=>x[0]),myR=up(P.camp,r0),myG=up(P.gm,g0);
+ const _c=camp,_g=gm;let who=null,first={};
+ /* il territorio: niente ammucchiate nella stessa regione, più attenzione a quelle che contano per quel partito */
+ camp=function(p,r,val){if(p===S.me||val<=0||!S.P[p]||S.P[p].np)return _c(p,r,val);who=p;
+  const reg=x=>CO().regions.find(y=>y.id===x),ok=CO().regions.filter(y=>!y.fixed&&regionPresent(S.P[p],y));if(ok.length<2)return _c(p,r,val);
+  const w=y=>{const q=rs.reg[y.id]||{},mine=q[p]||0,riv_=Math.max(...Object.keys(q).filter(o=>o!==p&&S.P[o]&&!S.P[o].np).map(o=>q[o]),0),close=1+Math.max(0,.1-Math.abs(mine-riv_))*6,chase=myR.includes(y.id)&&!ally(p)&&dist(p,S.me)<9?1+k*.9:1;
+   return Math.pow(y.seats,.75)*(.35+mine/Math.max(.01,sh[p]||.01))*close*chase*Math.pow(.62,used[y.id]||0)*Math.pow(.6,(first[p]||{})[y.id]||0)*(1-(1-k)*.45+RNG()*(1-k*.6)*.9)};
+  const y=ok.map(z=>[z,w(z)]).sort((a,b)=>b[1]-a[1])[0][0];used[y.id]=(used[y.id]||0)+1;(first[p]=first[p]||{})[y.id]=1;(focus[p]=focus[p]||[]).push(y.name);return _c(p,y.id,val)};
+ let r;try{r=_ac0.apply(this,arguments)}finally{camp=_c;gm=_g}
+ /* il diario racconta le regioni davvero scelte */
+ (c.alog||[]).forEach(x=>{const f=(focus[x.p]||[]).slice();x.t=x.t.map(s=>/^comizio in /.test(s)&&f.length?'comizio in '+f.shift():s)});
+ if(k>0)try{smart(k,sh,PP,myG,D)}catch(e){console.log('129s',e.message)}
+ return r};
+/* le mosse ragionate: quante e quanto buone dipende dalla difficoltà */
+function smart(k,sh,PP,myG,D){const c=S.camp,R=riv().filter(p=>!ally(p)),mine=sh[S.me]||0,L=x=>(c.alog||[]).find(y=>y.p===x),say=(p,t)=>{const y=L(p);if(y&&y.t.length<5)y.t.push(t)};
+ const d3=(p,g)=>[0,1,2].reduce((a,i)=>a+Math.abs(g.ideal[i]-S.P[p].pos[i]),0)/3;
+ const gov=S.gov&&(S.gov.pm===S.me||(S.gov.cab||[]).includes(S.me));
+ /* 1. chi ti è vicino ti segue sui gruppi a cui hai parlato tu */
+ R.filter(p=>dist(p,S.me)<8.5).slice(0,3).forEach(p=>{const G=myG.map(id=>GROUPS.find(g=>g.id===id)).filter(g=>g&&d3(p,g)<7)[0];if(G&&RNG()<k*.75){gm(p,G.id,.05*D*k);say(p,'ti insegue tra '+G.name.toLowerCase())}});
+ /* 2. se governi, l'avversario più forte parla ai gruppi scontenti di te */
+ if(gov){const p=R[0],B=GROUPS.slice().sort((a,b)=>(S.sat[a.id]-50)*(PP[a.id]||0)-(S.sat[b.id]-50)*(PP[b.id]||0)).slice(0,3).filter(g=>S.sat[g.id]<50).sort((a,b)=>p?d3(p,a)-d3(p,b):0)[0];if(p&&B&&RNG()<k*.8){gm(p,B.id,.05*D*k);gm(S.me,B.id,-.035*D*k);say(p,'incontra chi è scontento del governo: '+B.name.toLowerCase())}}
+ /* 3. chi è in testa finisce nel mirino di tutti: vale per te e per gli altri */
+ const T=[S.me,...R].sort((a,b)=>(sh[b]||0)-(sh[a]||0)),t=T[0],gap=(sh[t]||0)-(sh[T[1]]||0);const H=R.filter(p=>p!==t).slice(0,3);const pr=clamp(.25+gap*5,.15,.8)*k;H.forEach(p=>{if(RNG()<pr*(S.P[p].sty==='aggr'?1.2:.7)){ALL(t,-.016*D*(t===S.me&&c.shield?.5:1));GROUPS.filter(g=>d3(p,g)<5).forEach(g=>gm(p,g.id,.01*D));say(p,t===S.me?'ti attacca perché sei in testa':'attacca chi è in testa: '+pn(t));if(t===S.me&&L(p))L(p).me=true}});
+ /* 4. il tema: spostano il dibattito dove la tua linea è più lontana dagli elettori */
+ const q=R[0];if(q&&RNG()<k*.6){const d=(p,a)=>GROUPS.reduce((s,g)=>s+(PP[g.id]||0)*Math.abs(g.ideal[a]-S.P[p].pos[a]),0),a=[0,1,2].map(a=>[a,d(S.me,a)-d(q,a)]).sort((x,y)=>y[1]-x[1])[0];if(a[1]>.3){S.sal[a[0]]=Math.min(1.7,S.sal[a[0]]+.07*k);say(q,'porta il dibattito su '+AXES[a[0]].toLowerCase())}}
+ /* 5. ultime due settimane: chiamano a raccolta i loro */
+ if(left()<=1)R.slice(0,4).forEach(p=>{if(RNG()<k*.7){GROUPS.slice().sort((a,b)=>d3(p,a)-d3(p,b)).slice(0,3).forEach(g=>gm(p,g.id,.03*D*k));say(p,'mobilitazione finale')}})}
+const mark=()=>{const v=st(),P=S.P[S.me];v.g0={...P.gm};v.r0={...P.camp}};
+
+/* ---------- la settimana ---------- */
+const _ew=endWeek;endWeek=function(){let a=false;try{a=on();if(a)start()}catch(e){console.log('129a',e.message)}const r=_ew.apply(this,arguments);
+ try{if(a&&on()){weekPlans();weekVoice();twist();mark();const v=st();if(v.no){v.no=0;S.camp.act=Math.max(1,S.camp.act-1)}}else if(a)clean()}catch(e){console.log('129',e.message,(e.stack||'').split('\n')[1])}return r};
+/* le vecchie notizie false generiche tacciono se in questa campagna ne gira già una vera e propria */
+CEV.filter(e=>['fakenews','fake','c5fake'].includes(e.id)).forEach(e=>{const o=e.cond;e.cond=()=>!(S.inf127&&S.inf127.cw)&&(!o||o())});
+const _rc=renderCampaign;renderCampaign=function(){try{if(on())start()}catch(e){console.log('129r',e.message)}let h=_rc.apply(this,arguments);try{if(on()&&(CM().tab==='az'||!CM().tab)){const i=h.indexOf('<div class="grid g2">');if(i>=0)h=h.slice(0,i)+watch()+h.slice(i)}}catch(e){console.log('129r',e.message)}return h};
+const _av=cmTabAvv;cmTabAvv=function(){let h=_av.apply(this,arguments);try{if(on()){const k='<div class="grid g2">',i=h.indexOf(k);if(i>=0)h=h.slice(0,i+k.length)+P6.card()+I7.card()+h.slice(i+k.length)}}catch(e){console.log('129v',e.message)}return h};
+/* da tenere d'occhio: due righe al massimo, in cima alle azioni */
+const sm='font-size:13px;line-height:1.35;color:var(--muted)';
+const when=x=>x.k==='cdib'?'Succederà nel dibattito TV, settimana '+S.camp.debate+'.':(()=>{const w=Math.max(1,Math.ceil((100-x.pr)/((16+(S.P[x.p].ch||5)*1.1)*DF()*pace())));return w>left()+1?'Forse non farà in tempo prima del voto.':'Se nessuno fa nulla, si muoverà tra circa '+(w===1?'una settimana':w+' settimane')+'.'})();
+function watch(){const L=P6.plans().filter(okC).filter(x=>x.cl>0||x.kn).sort((a,b)=>b.pr-a.pr).slice(0,2),v=I7.I().v,o=[];
+ if(v&&!v.lie)o.push([v.st>=50?'dn':'wa','Gira una voce su di te',I7.vo(v).t,'in127','c:voce','Rispondi']);
+ L.forEach(x=>{const k=x.cl>=2||x.kn;o.push([x.pr>=58?'dn':'wa',L_(x.p),k?P6.PL[x.k].n+'. '+when(x):P6.PL[x.k].i[0](x),'pi126','apri:'+x.p,k?'Rispondi':'Indaga'])});
+ if(!o.length)return '';return `<div class="card" style="margin-bottom:12px"><h3>Da tenere d’occhio</h3>${o.slice(0,3).map(x=>`<div class="row td128"><span><span class="chip ${x[0]}">${x[0]==='dn'?'Attenzione':'Da seguire'}</span> <b>${E_(x[1])}</b><br><span style="${sm}">${E_(x[2])}</span></span><button class="btn sm" data-a="${x[3]}" data-v="${E_(x[4])}" aria-label="${E_(x[5]+': '+x[1])}">${x[5]}</button></div>`).join('')}</div>`}
+const _rm=renderModal;renderModal=function(){return S&&S.modal&&S.modal.kind==='scena129'?sceneModal():_rm.apply(this,arguments)};
+/* una finestra di campagna rimasta in coda dopo il voto non ha più senso */
+const stale=()=>S&&S.modal&&S.modal.kind==='scena129'&&S.modal.res==null&&!on();
+const _pm=popModal;popModal=function(){const r=_pm.apply(this,arguments);let n=0;while(n++<5&&stale())_pm();return r};
+const _ac=act;act=function(a,v){if(a!=='sc129')return _ac.apply(this,arguments);doScene(+v);render()};
+/* in difficile le mosse del giocatore valgono come in normale: a fare la differenza sono gli avversari */
+CONS.dm.hard=CONS.dm.norm;BR.camp.hard=BR.camp.norm;const _cp=CPB;CPB=function(){return S&&S.diff==='hard'?1.7:_cp()};
+const _di=DIFF;DIFF=function(){const d=_di.apply(this,arguments);return S&&S.diff==='hard'?{...d,ai:d.ai/1.2}:d};
+const _sc=startCampaign;startCampaign=function(){const r=_sc.apply(this,arguments);try{if(S.camp&&S.diff==='hard')S.camp.funds+=1}catch(e){}return r};
+const _a0=act;act=function(a){const r=_a0.apply(this,arguments);if(a==='start'&&S&&S.camp&&S.camp.week===1&&S.diff==='hard')S.camp.funds+=1;return r};
+window.CAMP129={TW,when,start,weekPlans,weekVoice,twist,watch,st,on,smart,axis,land,mate};
+const _hm=helpModal;helpModal=function(){let h=_hm.apply(this,arguments);const i=h.indexOf('<div><b>Le persone intorno a te</b>');if(i>=0)h=h.slice(0,i)+'<div><b>Una campagna fino all’ultimo giorno</b><p class="note" style="margin-top:2px">I piani degli altri leader e le voci su di te continuano in campagna: li trovi in «Da tenere d’occhio» e nella scheda Avversari. Un leader può puntare alla tua regione più forte, convincere i tuoi che il voto è sprecato, prepararti una trappola nel dibattito TV o accordarsi con un altro contro di te. Le contromosse costano un’azione. Nelle ultime tre settimane arriva almeno un colpo di scena: un partito che si ritira, una telefonata segreta, i conti del tuo programma. Le probabilità sono scritte sui pulsanti.</p></div><div><b>Che cosa cambia con la difficoltà</b><p class="note" style="margin-top:2px">In campagna le tue mosse valgono uguale in normale e in difficile, in facile un po’ di più. Cambiano gli avversari: in facile vanno a istinto e ne hai contro uno alla volta; in normale due; in difficile tre, leggono i dati, ti seguono nelle regioni e tra i gruppi a cui parli, attaccano chi è in testa e mirano ai tuoi punti deboli. Tra un voto e l’altro, in difficile il partito ha meno pazienza, alleati e mercati sono più nervosi e in una legislatura si cresce al massimo di circa cinque punti, contro sette in normale e dieci in facile.</p></div>'+h.slice(i);return h};
+})();
+
+/* v142: lo sfidante interno si muove, tenere buona la stessa persona rende sempre meno, e puoi andare tu al congresso prima che sia forte */
+(function(){
+if(typeof S==='undefined')return;
+const on=()=>!!(S&&(S.screen==='gov'||S.screen==='ai')&&on0());
+const on0=()=>!!(S&&S.P&&S.P[S.me]&&!S.preview&&!S.over&&!S.seg&&!S.hot&&!S.min125&&!S.dopo125&&!CO().city&&!(S.car&&S.car.phase)&&(!S.regime||S.regime==='dem'));
+const E_=s=>esc(String(s)),RN=Math.round,UN=v=>S.unity=clamp(S.unity+v,0,100),RV=v=>S.rival.str=clamp(S.rival.str+v,0,100);
+const D=()=>S.diff||'norm',FREQ={easy:.12,norm:.25,hard:.42};
+/* quanto rende ancora dare spazio o isolare la stessa persona: ogni anno senza farlo si recupera un gradino */
+const COI=[10,7,4,2],ISO=[15,10,6,3];
+const steps=k=>{const u=S.rival&&S.rival.use130&&S.rival.use130[k];return u?Math.max(0,u.n-Math.floor((S.t-u.t)/4)):0};
+const gain=k=>(k==='coinv'?COI:ISO)[Math.min(3,steps(k))],split=()=>5+2*Math.min(3,steps('isola'));
+const mark=k=>{const R=S.rival,n=steps(k)+1;R.use130={...(R.use130||{}),[k]:{n:Math.min(4,n),t:S.t}}};
+const _ra=rivalAct;rivalAct=function(k){if(!on()||(k!=='coinv'&&k!=='isola'))return _ra.apply(this,arguments);if(S.cap<1)return;initRival();S.cap--;const R=S.rival,g=gain(k),u=split();mark(k);RV(-g);
+ if(k==='coinv'){UN(3);logm('Dai spazio a '+R.name+' nella segreteria: la sua area perde '+g+' punti di forza.')}else{UN(-u);logm('Isoli '+R.name+': la sua area perde '+g+' punti di forza, ma il partito si divide.')}};
+
+/* ---------- le mosse dello sfidante: sceglie il tuo punto debole ---------- */
+const MV={
+ sez:{w:()=>1,s:5,tx:()=>'ha passato il trimestre nelle sezioni, a stringere mani e raccogliere numeri di telefono.',f:()=>{}},
+ int:{w:()=>S.gov&&S.gov.pm===S.me&&approval()<42?3:1,s:3,tx:()=>'ha dato un’intervista in cui dice tutto quello che, secondo i tuoi, non si può dire. Unità −3.',f:()=>UN(-3)},
+ cena:{w:()=>S.unity<55?3:.6,s:6,tx:()=>'ha riunito a cena una parte dei tuoi parlamentari. Unità −2.',f:()=>UN(-2)},
+ num:{w:()=>{const l=S.lastRes&&S.lastRes.nat?S.lastRes.nat[S.me]||0:0;return l&&(computeShares().nat[S.me]||0)<l*.9?3.5:0},s:7,tx:()=>'gira per il partito con il foglio dei sondaggi: «Eravamo più su».',f:()=>{}}};
+/* dopo un voto andato male chi ti sfida non aspetta: in difficile gli basta poca forza, in normale di più, in facile aspetta sempre */
+const MOM={easy:999,norm:55,hard:40};
+function moment(){const L=S.lastRes;if(!L||!L.nat||S.mom130===L.t)return false;if(S.t-L.t>2){S.mom130=L.t;return false}if(S.ult||S.conto)return false;const p0=L.prevNat?L.prevNat[S.me]||0:0,v=L.nat[S.me]||0,lost=!!S.pm130&&govRole(S.me)<.5;
+ if(!(lost||p0&&v<p0*.93)||S.rival.str<MOM[D()]||[S.modal,...S.queue].some(m=>m&&(m.kind==='sfida'||m.kind==='resa122')))return false;S.mom130=L.t;if(D()==='hard')S.viceT=S.vn130=L.t;
+ S.rival.mv130={k:'mom',t:S.t,tx:'ha chiesto il congresso subito dopo il voto: «Se non ora, quando?»',s:0};
+ openModal({kind:'msg',kick:'Il tuo partito',t:'«Se non ora, quando?»',tx:S.rival.name+' non aspetta che le acque si calmino. '+(lost?'Hai perso il governo':'Hai perso voti')+', e le firme per il congresso arrivano in una settimana.'});openModal({kind:'sfida',res:null});return true}
+function step(){if(!on()||!S.rival||S.modal&&S.modal.kind==='sfida')return;if(moment())return;if(S.rival.str<18)return;if(RNG()>=FREQ[D()])return;const K=Object.keys(MV),W=K.map(k=>Math.max(0,MV[k].w())*(k===(S.rival.mv130||{}).k?.4:1)),tot=W.reduce((a,b)=>a+b,0);let r=RNG()*tot,k=K[0];
+ /* in difficile non tira a indovinare: va dove sei più debole */
+ if(D()==='hard')k=K[W.indexOf(Math.max(...W))];else for(let i=0;i<K.length;i++){r-=W[i];if(r<=0){k=K[i];break}}
+ const m=MV[k];RV(m.s);m.f();S.rival.ch=clamp(S.rival.ch+.12,0,8.5);S.rival.mv130={k,t:S.t,tx:m.tx(),s:m.s};logm(S.rival.name+' '+m.tx())}
+/* eri al governo prima del voto? serve per capire se è andato male */
+const _sc=startCampaign;startCampaign=function(){try{S.pm130=govRole(S.me)>=.5}catch(e){}return _sc.apply(this,arguments)};
+const _fg=formGov;formGov=function(){const r=_fg.apply(this,arguments);try{if(on0()&&S.rival&&S.lastRes&&S.lastRes.t===S.t&&!(S.modal&&S.modal.kind==='sfida'))moment()}catch(e){console.log('130f',e.message)}return r};
+const _qr=quarterRival;quarterRival=function(){const r=_qr.apply(this,arguments);try{step()}catch(e){console.log('130',e.message)}return r};
+
+/* ---------- il congresso anticipato: lo chiami tu, quando ti conviene ---------- */
+const can=()=>on()&&S.rival&&S.rival.str>=30&&S.t-(S.cong130==null?-99:S.cong130)>=6&&S.elecT-S.t>2&&!S.ult&&!S.conto;
+const why=()=>S.rival.str<30?'Finché la sua area è sotto 30 nessuno capirebbe un congresso.':S.t-(S.cong130==null?-99:S.cong130)<6?'Un congresso c’è appena stato.':S.elecT-S.t<=2?'Troppo vicino al voto.':'Prima chiudi la verifica in corso nel partito.';
+function decide(k){const m=S.modal;if(!m||m.kind!=='cong130'||m.res)return;const R=S.rival;if(k==='no'){S.modal=null;popModal();return}
+ if(S.cap<1||!can())return;S.cap--;S.cong130=S.t;const p=congP();
+ if(RNG()<p){R.str=clamp(R.str*.3,5,20);S.congMod=0;UN(8);ch(S.me,.1);S.ppl&&S.ppl.forEach(x=>{x.plot=(x.plot||0)*.5});unlock('congress');m.res='I delegati votano per tre ore. Vinci tu, e '+R.name+' lo riconosce dal palco. Per un po’ nessuno parlerà più di successione.';m.fx='Unità +8 · sfidante a '+RN(R.str);logm('Chiami il congresso in anticipo e lo vinci contro '+R.name+'.')}
+ else{m.res='Hai voluto tu la conta, e la conta dà ragione a '+R.name+'.';window.loseLead?loseLead('Hai chiamato tu il congresso e l’hai perso: '+R.name+' è alla guida di '+me().name+'.',{n:R.name,k:'cong'}):(S.over={why:m.res},S.screen='over')}}
+function modal(){const m=S.modal,R=S.rival,p=RN(congP()*100);return `<div class="modal" role="dialog" aria-modal="true"><div class="box"><div class="kick">Il tuo partito</div><h2>${m.res?'I delegati hanno votato':'Chiamare il congresso adesso?'}</h2>`+(m.res?`<p class="lead" style="margin:10px 0">${E_(m.res)}</p>${m.fx?`<p><span class="chip up">${E_(m.fx)}</span></p>`:''}<button class="btn pri" data-a="mclose" style="width:100%;margin-top:12px">Continua</button>`
+ :`<p class="lead" style="margin:10px 0">${E_(R.name)} oggi ha una forza di ${RN(R.str)} su 100. Se aspetti può crescere, se vai ora decidi tu il momento.</p><div class="stack"><button class="btn" data-a="cong130" data-v="si" ${S.cap<1?'disabled':''}><b>Chiama il congresso · 1</b><span>Possibilità di vincere: circa ${p}%. Se perdi, il partito cambia guida</span></button><button class="btn" data-a="cong130" data-v="no"><b>Non ora</b><span>Resta tutto com’è</span></button></div>`)+'</div></div>'}
+const _rm=renderModal;renderModal=function(){const m=S&&S.modal;if(m&&m.kind==='sfida'&&!m.res&&S.vn130!=null&&S.vn130===S.viceT)return _rm.apply(this,arguments).replace('L’hai già offerta in questa legislatura: stavolta vuole la guida','Non cerca un posto accanto a te: vuole il tuo');if(!m||m.kind!=='cong130')return _rm.apply(this,arguments);if(!m.res&&!can()){S.modal=null;popModal();return renderModal()}return modal()};
+const _a=act;act=function(a,v){if(a!=='cong130')return _a.apply(this,arguments);if(v==='apri'){if(can()){S.modal={kind:'cong130',res:null}}}else decide(v);render()};
+
+/* ---------- la scheda ---------- */
+const _pt=partyTab;partyTab=function(){let h=_pt.apply(this,arguments);if(!on()||!S.rival)return h;
+ const no=S.cap<1?'disabled':'',R=S.rival,mv=R.mv130&&S.t-R.mv130.t<=2?`<p style="margin-top:8px"><b>Ultima mossa.</b> ${E_(R.name)} ${E_(R.mv130.tx)} ${R.mv130.s?`<span class="chip dn">Forza +${R.mv130.s}</span>`:''}</p>`:'';
+ return h.replace(/<button class="btn sm" data-a="rival" data-v="coinv"[^>]*>[\s\S]*?<\/button>\s*<button class="btn sm" data-a="rival" data-v="isola"[^>]*>[\s\S]*?<\/button>/,()=>`<button class="btn sm" data-a="rival" data-v="coinv" ${no}>Dai spazio · 1</button><button class="btn sm" data-a="rival" data-v="isola" ${no}>Isola · 1</button><button class="btn sm" data-a="cong130" data-v="apri" ${can()?'':'disabled'}>Vai al congresso</button></div>${mv}<p class="note" style="margin-top:8px">Dare spazio: forza −${gain('coinv')}, unità +3. Isolare: forza −${gain('isola')}, unità −${split()}. Rifarlo con la stessa persona rende ogni volta meno; dopo un anno torna a rendere di più. ${D()!=='easy'&&S.rival.str<65?'Un voto andato male gli darebbe almeno altri '+(D()==='hard'?12:10)+' punti, e da '+MOM[D()]+' chiederebbe subito il congresso. ':''}${can()?'Il congresso oggi: vinceresti circa '+RN(congP()*100)+' volte su 100.':E_(why())}</p><div>`)};
+const _hm=helpModal;helpModal=function(){let h=_hm.apply(this,arguments);const i=h.indexOf('<div><b>Le persone intorno a te</b>');if(i>=0)h=h.slice(0,i)+'<div><b>Chi vuole il tuo posto</b><p class="note" style="margin-top:2px">Nel partito c’è sempre qualcuno che punta alla guida, e non aspetta: gira le sezioni, dà interviste, invita a cena i parlamentari, sfrutta i sondaggi in calo. In facile si muove di rado, in difficile quasi un trimestre su due e sempre dove sei più debole. Dopo un voto andato male può chiedere subito il congresso: in difficile gli bastano 40 di forza, in normale 55. Puoi dare spazio alla sua area o isolarla, ma con la stessa persona rende ogni volta meno. Da 30 di forza in su puoi anche chiamare tu il congresso: prima è, più è facile vincerlo.</p></div>'+h.slice(i);return h};
+window.RIV130={MV,MOM,moment,step,gain,split,can,steps,on};
 })();
 
 /* ===== Statistiche (v49) ===== */

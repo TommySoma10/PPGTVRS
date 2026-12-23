@@ -1,0 +1,60 @@
+Versione 142 — campagna viva, avversari, sfidante interno
+
+== Campagna, partito: grande
+grande        n    sett.1  2     4     6    voto   ±err
+norm bene     12     2.9   3.1   2.7   5.7   4.5   ±0.8
+norm caso     12     0.5   0.0  -0.1   0.5   0.4   ±1.0
+norm uguale   12     0.2  -0.2  -0.8   0.0  -1.5   ±1.0
+norm niente   12    -0.9  -1.7  -3.2  -2.7  -3.8   ±1.4
+hard bene     12     1.7   1.7   1.1   3.8   2.5   ±0.9
+hard caso     12     0.3  -0.5  -2.0  -1.1  -2.2   ±1.4
+hard uguale   12    -0.4  -1.2  -3.6  -2.2  -3.6   ±1.4
+hard niente   12    -1.2  -2.4  -4.1  -3.1  -4.4   ±1.4
+
+== Campagna, partito: opposizione
+opposizione   n    sett.1  2     4     6    voto   ±err
+norm bene     12     3.0   3.0   2.1   4.8   3.1   ±0.5
+norm caso     12    -0.7  -1.5  -2.2  -2.8  -3.6   ±0.9
+norm uguale   12    -0.4  -1.9  -4.2  -4.6  -5.5   ±1.3
+norm niente   12    -1.9  -3.0  -4.8  -5.4  -6.1   ±1.7
+hard bene     12     2.1   1.2   0.1   3.9   0.9   ±0.6
+hard caso     12    -1.3  -2.7  -4.8  -5.3  -7.2   ±1.5
+hard uguale   12    -1.5  -2.9  -5.8  -5.6  -7.6   ±1.5
+hard niente   12    -1.6  -3.7  -6.4  -6.8  -9.0   ±1.8
+
+== Campagna, partito: piccolo
+piccolo       n    sett.1  2     4     6    voto   ±err
+norm bene     12     2.7   3.3   3.3   3.4   3.3   ±0.5
+norm caso     12     0.0   0.1   0.6   0.6  -0.0   ±0.5
+norm uguale   12     0.0  -0.2  -0.7  -1.0  -1.4   ±0.3
+norm niente   12    -0.5  -0.8  -1.3  -1.4  -1.5   ±0.3
+hard bene     12     2.7   3.1   2.9   3.4   2.9   ±0.4
+hard caso     12     0.1   0.2   0.3   0.1  -0.3   ±0.4
+hard uguale   12     0.1  -0.1  -1.0  -1.4  -1.7   ±0.4
+hard niente   12    -0.5  -0.8  -1.4  -1.7  -1.9   ±0.4
+
+== Partite intere, 3 legislature (v141 prima; v142a-c tentativi intermedi; v142f-g versione pubblicata)
+b141a   compet hard grande       governo 63% voto 26.3 24.5 22.0 camp -1.9 perse 0/8 err 0 cong 0
+b141a   compet hard opposizione  governo 36% voto 28.4 25.4 25.3 camp 0.2 perse 1/8 err 0 cong 0
+v142a   compet norm grande       governo 76% voto 28.5 26.0 22.7 camp -1.2 perse 1/8 err 0 cong 0
+v142a   compet norm opposizione  governo 64% voto 29.4 28.0 23.1 camp -1.0 perse 1/8 err 0 cong 0
+v142a   compet hard grande       governo 29% voto 24.1 24.0 21.3 camp -4.7 perse 2/8 err 0 cong 0
+v142a   compet hard opposizione  governo 25% voto 24.0 21.2 20.7 camp -2.4 perse 2/8 err 0 cong 0
+v142b   compet easy grande       governo 80% voto 31.4 27.4 23.6 camp -0.2 perse 0/8 err 0 cong 0
+v142b   compet easy opposizione  governo 67% voto 32.5 30.4 28.8 camp 1.4 perse 0/8 err 0 cong 0
+v142b   compet norm grande       governo 58% voto 27.8 24.2 23.1 camp -1.8 perse 0/8 err 0 cong 0
+v142b   compet norm opposizione  governo 44% voto 30.1 27.0 24.3 camp 0.4 perse 2/8 err 0 cong 0
+v142b   compet hard grande       governo 44% voto 24.1 24.7 20.8 camp -4.3 perse 0/8 err 0 cong 0
+v142b   compet hard opposizione  governo 36% voto 25.2 25.2 24.2 camp -1.4 perse 1/8 err 0 cong 0
+v142c   compet hard grande       governo 58% voto 28.1 27.4 26.7 camp -0.4 perse 0/4 err 0 cong 0
+v142c   compet hard opposizione  governo 46% voto 19.7 23.4 21.2 camp -3.3 perse 0/4 err 0 cong 0
+v142c   spenda hard grande       governo 42% voto 22.9 19.5 20.1 camp -3.0 perse 3/4 err 0 cong 0
+v142c   spenda hard opposizione  governo 0% voto 17.1 19.1 17.8 camp -4.7 perse 1/4 err 0 cong 0
+v142c   inerte hard grande       governo 25% voto 18.0 20.5 22.5 camp -6.7 perse 4/4 err 0 cong 0
+v142c   inerte hard opposizione  governo 0% voto 13.4 11.8 12.8 camp -8.1 perse 3/4 err 0 cong 0
+v142f   compet hard grande       governo 52% voto 26.3 26.7 22.6 camp -2.7 perse 2/8 err 0 cong 0
+v142f   compet hard opposizione  governo 21% voto 22.4 23.4 23.5 camp -2.2 perse 1/8 err 0 cong 0
+v142g   compet easy grande       governo 63% voto 33.4 29.7 25.5 camp 1.2 perse 0/8 err 0 cong 0
+v142g   compet easy opposizione  governo 63% voto 30.9 29.4 29.9 camp 1.5 perse 0/8 err 0 cong 0
+v142g   compet norm grande       governo 67% voto 28.9 27.9 26.1 camp -0.4 perse 0/8 err 0 cong 0
+v142g   compet norm opposizione  governo 40% voto 27.3 24.7 25.0 camp -0.9 perse 0/8 err 0 cong 0
