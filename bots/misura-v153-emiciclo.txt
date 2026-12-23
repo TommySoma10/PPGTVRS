@@ -1,0 +1,16 @@
+v153, emiciclo e proposte dell'opposizione
+
+Giocatori automatici: stile competente, 2 legislature, 6 Paesi, 12 partite per casella. Prima (v152) -> dopo (v153)
+diff  partito      voto 1a elezione % (err.)  voto ultima %     gradimento        leggi approvate proposte altrui votate a partita
+easy  grande       35.7 -> 36.6 (3.2)         29.1 -> 30.9     51.2 -> 52.9      71 ->  78      7.1 -> 9.6
+easy  piccolo       8.1 ->  7.7 (1.1)          8.6 ->  8.2      nan ->  nan       0 ->   0      5.4 -> 7.6
+easy  opposizione  34.7 -> 35.7 (2.3)         34.0 -> 33.9     58.6 -> 57.5      34 ->  40      5.3 -> 8.0
+norm  grande       31.6 -> 31.0 (2.6)         27.5 -> 24.8     50.7 -> 50.8      54 ->  70      4.8 -> 8.9
+norm  piccolo       6.7 ->  6.6 (1.0)          7.3 ->  8.3      nan ->  nan       0 ->   0      4.5 -> 8.3
+norm  opposizione  29.0 -> 30.0 (2.1)         28.0 -> 28.2     56.5 -> 55.3      21 ->  27      5.3 -> 8.5
+hard  grande       26.2 -> 26.7 (2.3)         24.6 -> 25.5     48.0 -> 49.2      37 ->  48      5.8 -> 8.1
+hard  piccolo       5.3 ->  5.3 (0.7)          4.8 ->  5.1      nan ->  nan       0 ->   0      3.9 -> 6.8
+hard  opposizione  25.7 -> 24.8 (1.8)         23.1 -> 23.9     54.2 -> 55.6      11 ->  23      4.8 -> 8.5
+partite chiuse prima: 1 -> 2 su 108; errori: []
+PROVA EMICICLO: votazioni 5872, puntini contati 2564328, gruppi divisi al loro interno 11489, proposte dell’opposizione approvate: 48 su 263 se governi, 67 su 330 se sei all’opposizione
+FALLITE 0

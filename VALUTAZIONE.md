@@ -219,6 +219,12 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 153
+Il voto in aula si vede: un puntino per parlamentare, verde, rosso o grigio, dissidenti compresi. Le proposte degli altri partiti, che esistevano dalla v147 ma si notavano poco, arrivano da subito e compaiono in «Da fare ora», in Aula e fra le notizie.
+Misurato con `bots/prova-emiciclo.js`: 5.872 votazioni in 24 Paesi e scenari e 6 città, 2,5 milioni di puntini, colori e gruppi sempre uguali ai totali. Proposte dell'opposizione approvate quando si governa: circa una su cinque, fra il 17% e il 24% nelle diverse prove (prima circa quattro su cinque).
+Equilibrio (108 partite prima e 108 dopo, `bots/misura-v153-emiciclo.txt`): voto alle prime elezioni entro il margine d'errore in tutte le nove caselle; proposte altrui votate da circa 5 a circa 8 a partita.
+Non misurato: partite senza seggi in Parlamento (provato solo che le proposte arrivano e hanno un esito). Negli Stati Uniti chi è all'opposizione non vede proposte altrui, perché non ci sono altri partiti di opposizione con seggi.
+
 ## Stato alla versione 152
 Ogni legge è stata controllata: segno e misura degli effetti, emendamenti, clausole, testi del Paese giusto.
 Misurato con `bots/prova-emendamenti.js`: 19 Paesi e 12 città (11.173 leggi, 1.621 diverse, 55.030 voci), 44 scenari storici (21.292 leggi), tutte le 274 città (37.142 leggi): 0 segnalazioni. La stessa prova sulla v151 (primo gruppo) trova fra l'altro 3.719 voci senza effetto, 3.846 voci che ribaltavano i conti, 2.132 casi con meno di tre voci.
