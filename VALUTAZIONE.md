@@ -219,6 +219,20 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 149
+
+Fatto: le tre difficoltà sono diverse davvero in campagna. Punti guadagnati al voto (4 Paesi, 8 campagne per casella, margine circa ±1,5):
+
+| Chi gioca bene | Facile prima → ora | Normale (invariato) | Difficile prima → ora |
+|---|---|---|---|
+| Partito grande | +7,9 → +10,6 | +3,5 | +1,4 → 0,0 (nessuna modifica: variazione casuale) |
+| Opposizione | +8,3 → +9,8 | +4,0 | +0,6 → +1,6 (nessuna modifica: variazione casuale) |
+| Partito piccolo | +4,3 → +7,0 | +3,4 | +3,1 → +1,7 |
+
+Partite intere (due legislature, 108 per versione): alle prime elezioni facile 33,3 / 35,7 / 7,7%, normale 31,5 / 30,4 / 6,8%, difficile 27,5 / 26,1 / 5,6% (grande / opposizione / piccolo). Partite perse 1, 3 e 7 su 36. Errori 0.
+
+Da tenere d'occhio: in difficile il partito piccolo perde 4 volte su 12 (prima 2): 12 partite sono poche per un giudizio.
+
 ## Stato alla versione 148
 
 Fatto: il nome del segretario si sceglie ogni volta che si crea un partito (menu, partita in corso, dopo aver perso il partito, carriera). `bots/prova-crea.js`: 167 controlli in 8 Paesi e scenari, 0 falliti. Nessun numero di gioco è cambiato.

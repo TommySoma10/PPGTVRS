@@ -1,0 +1,67 @@
+Versione 149 — tre difficoltà in campagna
+
+== PRIMA (v148): punti guadagnati, IT DE ES PL
+grande      easy bene 7.9 caso 0.8 niente -2.0 | norm bene 4.2 caso -1.3 niente -4.0 | hard bene 1.4 caso -4.0 niente -6.6
+opposizione easy bene 8.3 caso -0.1 niente -4.8 | norm bene 5.1 caso -2.3 niente -6.6 | hard bene 0.6 caso -3.7 niente -6.9
+piccolo     easy bene 4.3 caso 0.7 niente -1.7 | norm bene 3.6 caso -0.3 niente -1.6 | hard bene 3.1 caso -0.3 niente -2.4
+
+== DOPO (v149); ALTRI = UK FR SE PT
+grande        n    sett.1  2     4     6    voto   ±err
+easy bene     8      6.4   8.1   8.7  10.9  10.6   ±1.5
+easy consiglio 8      4.9   6.1   7.3   9.2   8.8   ±1.5
+easy caso     8      1.7   3.3   4.1   6.4   4.9   ±1.7
+easy niente   8     -0.7  -1.3  -1.8  -0.7  -1.2   ±0.8
+norm bene     8      3.2   3.9   2.8   4.8   3.5   ±0.7
+norm consiglio 8      0.2  -0.5  -2.4  -1.5  -3.4   ±1.6
+norm caso     8      0.3  -0.1  -0.5   2.6   1.5   ±1.1
+norm niente   8     -1.3  -2.2  -3.7  -3.4  -4.3   ±1.1
+hard bene     8      1.8   0.9  -1.0   2.6  -0.0   ±1.0
+hard consiglio 8     -1.0  -1.8  -3.7  -3.1  -4.6   ±1.5
+hard caso     8     -0.1  -1.3  -2.9  -2.4  -3.6   ±1.3
+hard niente   8     -1.3  -2.9  -5.1  -5.8  -7.3   ±1.9
+opposizione   n    sett.1  2     4     6    voto   ±err
+easy bene     8      6.5   8.3   9.0  10.4   9.8   ±1.3
+easy consiglio 8      6.6   8.1  10.2  11.3  11.2   ±1.5
+easy caso     8      1.8   1.9   2.3   2.7   2.3   ±1.3
+easy niente   8     -0.5  -1.1  -2.2  -0.8  -1.9   ±1.1
+norm bene     8      3.5   4.0   2.9   5.4   4.0   ±1.1
+norm consiglio 8     -0.4  -1.0  -2.3  -2.8  -4.3   ±1.9
+norm caso     8      0.3  -0.3  -0.2  -0.7  -1.3   ±1.7
+norm niente   8     -1.3  -2.0  -3.8  -5.4  -6.3   ±1.9
+hard bene     8      2.3   2.2   1.5   3.8   1.6   ±0.4
+hard consiglio 8     -0.9  -1.7  -4.3  -5.5  -6.6   ±1.7
+hard caso     8     -0.9  -1.7  -3.2  -4.0  -5.4   ±1.6
+hard niente   8     -1.7  -2.9  -4.3  -6.1  -7.2   ±1.8
+ALTRI
+grande        n    sett.1  2     4     6    voto   ±err
+easy bene     8      4.8   6.4   7.5   9.9   9.8   ±1.9
+easy caso     8      1.0   1.8   3.4   5.2   4.7   ±1.2
+easy niente   8     -0.8  -1.0  -1.3   1.0   0.4   ±0.9
+norm bene     8      2.7   2.7   2.2   4.8   2.7   ±0.4
+norm caso     8     -0.5  -0.2   0.6   1.1   0.3   ±0.7
+norm niente   8     -0.9  -1.5  -2.9  -1.0  -2.0   ±1.0
+hard bene     8      2.2   1.8   1.5   3.9   1.7   ±0.5
+hard caso     8     -0.9  -1.0  -1.7  -1.0  -1.2   ±1.0
+hard niente   8     -1.4  -2.2  -3.8  -2.5  -3.9   ±1.2
+piccolo (misurato quando in facile la prima settimana aveva ancora 3 azioni: easy è una stima prudente)
+easy bene 7.0 consiglio 5.6 caso 2.0 niente -1.4 | norm bene 3.4 caso 0.5 niente -1.9 | hard bene 1.7 caso -1.3 niente -2.9
+
+== PARTITE INTERE, 2 legislature, IT DE UK ES FR PL, 108 per versione
+easy grande        v148 n 12 voto 1ª 32.5±4.0 ultima 29.1±4.9 guida 83% gradim 52±2 leggi 62±25 perse 0 senza risposta 0 errori 0
+easy grande        v149 n 12 voto 1ª 33.3±4.3 ultima 29.6±3.9 guida 75% gradim 52±2 leggi 72±23 perse 0 senza risposta 0 errori 0
+easy piccolo       v148 n 12 voto 1ª 7.1±1.4 ultima 7.1±2.1 guida 0% gradim 0±0 leggi 0±0 perse 0 senza risposta 0 errori 0
+easy piccolo       v149 n 12 voto 1ª 7.7±1.6 ultima 8.3±2.2 guida 0% gradim 0±0 leggi 0±0 perse 1 senza risposta 0 errori 0
+easy opposizione   v148 n 12 voto 1ª 32.8±3.0 ultima 30.5±4.2 guida 63% gradim 59±3 leggi 33±15 perse 0 senza risposta 0 errori 0
+easy opposizione   v149 n 12 voto 1ª 35.7±3.2 ultima 32.6±4.1 guida 68% gradim 57±3 leggi 31±14 perse 0 senza risposta 0 errori 0
+norm grande        v148 n 12 voto 1ª 31.4±3.8 ultima 27.4±4.0 guida 71% gradim 50±2 leggi 62±23 perse 0 senza risposta 0 errori 0
+norm grande        v149 n 12 voto 1ª 31.5±3.3 ultima 27.2±3.1 guida 75% gradim 50±3 leggi 61±23 perse 2 senza risposta 0 errori 0
+norm piccolo       v148 n 12 voto 1ª 6.5±1.2 ultima 6.5±1.5 guida 0% gradim 0±0 leggi 0±0 perse 1 senza risposta 0 errori 0
+norm piccolo       v149 n 12 voto 1ª 6.8±1.4 ultima 6.3±1.9 guida 0% gradim 0±0 leggi 0±0 perse 0 senza risposta 0 errori 0
+norm opposizione   v148 n 12 voto 1ª 29.5±2.6 ultima 28.7±4.6 guida 36% gradim 56±3 leggi 17±15 perse 1 senza risposta 0 errori 0
+norm opposizione   v149 n 12 voto 1ª 30.4±2.9 ultima 27.1±4.2 guida 63% gradim 56±2 leggi 30±13 perse 1 senza risposta 0 errori 0
+hard grande        v148 n 12 voto 1ª 26.9±3.7 ultima 23.7±3.3 guida 63% gradim 49±2 leggi 47±19 perse 2 senza risposta 0 errori 0
+hard grande        v149 n 12 voto 1ª 27.5±3.2 ultima 28.7±3.4 guida 58% gradim 48±2 leggi 38±19 perse 0 senza risposta 0 errori 0
+hard piccolo       v148 n 12 voto 1ª 5.9±1.3 ultima 7.0±1.7 guida 0% gradim 0±0 leggi 0±0 perse 2 senza risposta 0 errori 0
+hard piccolo       v149 n 12 voto 1ª 5.6±1.1 ultima 6.0±1.7 guida 0% gradim 0±0 leggi 0±0 perse 4 senza risposta 0 errori 0
+hard opposizione   v148 n 12 voto 1ª 24.9±2.7 ultima 25.6±3.4 guida 29% gradim 54±3 leggi 9±9 perse 1 senza risposta 0 errori 0
+hard opposizione   v149 n 12 voto 1ª 26.1±3.2 ultima 25.9±4.2 guida 52% gradim 55±2 leggi 22±13 perse 3 senza risposta 0 errori 0
