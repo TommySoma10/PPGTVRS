@@ -31,7 +31,7 @@ function windows(){let g=0;const seen={};
   if((k==='ult122'||k==='resa122')&&smart&&!m.res){const w=['ult:rimpasto','ult:passo','resa:svolta','resa:cong'].map(v=>P.find(b=>b.v===v)).find(Boolean);if(w)P=[w]}
   if(k==='pers124'&&m.res==null)X.pers=(X.pers||0)+1;
   /* voto del gruppo: chi sa giocare segue la linea, salvo quando un no fa cadere un testo del governo altrui; gli altri a volte sbagliano */
-  if(k==='voto136'){X.voti=(X.voti||0)+1;X.vsrc=X.vsrc||{};X.vsrc[m.src]=(X.vsrc[m.src]||0)+1;const n=B.find(b=>b.a==='voto136'&&b.v===m.nt);P=B.filter(b=>b.a==='voto136');if(n&&(st==='competente'||Math.random()<.7))P=[n]}
+  if(k==='voto136'){X.voti=(X.voti||0)+1;X.vsrc=X.vsrc||{};X.vsrc[m.src]=(X.vsrc[m.src]||0)+1;const n=B.find(b=>b.a==='voto136'&&b.v===m.nt);P=['y','a','n'].map(v=>({a:'voto136',v,t:''}));if(n&&(st==='competente'||Math.random()<.7))P=[n]}
   if(k==='pm137'||k==='rot137'){X.premier=(X.premier||0)+1;const pb=B.filter(b=>b.a==='pm137');const w=k==='rot137'?'rispetta':'io';const n=pb.find(b=>b.v===w);P=n&&(st==='competente'||st==='opportunista'||Math.random()<.7)?[n]:pb.length?pb:P}
   if(k==='colpo126'&&m.res==null)X.colpi=(X.colpi||0)+1;if(k==='scena129'&&m.res==null)X.scene=(X.scene||0)+1;if(k==='voce127'&&m.res==null&&!m.out&&!m.gia){m.gia=1;X.voci=(X.voci||0)+1}if(k==='exp127'&&m.res==null)X.scop=(X.scop||0)+1;
   if(k==='voce127'&&m.res==null&&!m.out&&smart){/* verifica se può, poi dice la verità */const v=S.inf127.v,w=!v.kn&&(S.camp?S.camp.act:S.cap)>1?'ver':v.kn?(v.tr?'amm':'den'):(v.h?'amm':'den'),b=B.find(b=>b.v===w);if(b)P=[b]}

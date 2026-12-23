@@ -44,7 +44,7 @@ const CO133={cab:.5,out:1.6,abs:.7};
 const _vl=voteLaw;voteLaw=function(l,prop,opts){const r=_vl.apply(this,arguments);const d=r&&r.ch&&sec();if(!d)return r;const s=r.ch.find(x=>x.k==='S'),c=r.ch.find(x=>x.k==='C');if(!s||!c)return r;
  const k=CID();opts=opts||{};
  /* in Svizzera ci si astiene di rado: chi non è convinto vota contro */
- if(k==='CH'&&window.collegial110&&collegial110()&&l.id!=='_budget'){S.plist.forEach(p=>{if(r.by[p]!=='a'||S.P[p].np||S.P[p].abst||support(p,l,prop,opts)>=CO133.abs)return;r.by[p]='n';[[c,S.seats],[s,S.sseats]].forEach(([x,m])=>{const n=m[p]||0;x.abs-=n;x.no+=n})});
+ if(k==='CH'&&window.collegial110&&collegial110()&&l.id!=='_budget'){S.plist.forEach(p=>{if(r.by[p]!=='a'||S.P[p].np||S.P[p].abst||support(p,l,prop,opts)>=CO133.abs)return;r.by[p]='n';[[c,S.seats],[s,S.sseats]].forEach(([x,m])=>{const n=m[p]||0;x.abs-=n;x.no+=n;if(x.pv&&n)x.pv[p]=[0,n,0]})});
   [c,s].forEach(x=>x.pass=opts.absMaj?x.yes>=Math.floor(x.tot/2)+1:x.yes>x.no);r.pass=c.pass&&s.pass;r.yes=c.yes;r.no=c.no;r.abs=c.abs}
  /* sul bilancio la seconda camera non ferma il governo: vale la cifra più bassa (CH), decide la prima (JP), per prassi non si oppone (NL) */
  if(l.id==='_budget'){s.pass=true;s.adv=1;r.pass=c.pass;return r}

@@ -110,7 +110,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 152** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 153** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -521,3 +521,14 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - Scenari storici: niente fondi o istituzioni europee prima dell'ingresso nell'Unione; in Germania garantire le pensioni al 48% ora costa e piace ai pensionati (prima li scontentava).
 - Nuove prove: `node bots/prova-emendamenti.js [index.html] [CS=IT,DE…] [LISTA=1|2]` e, nel browser, `NODE_PATH=$(npm root -g) node bots/prova-testo-legge.js`.
 - File: `more142.js`, `more141.js` (argomenti), `more96.js` (costi e filtri).
+
+## v153 — L'emiciclo del voto e le proposte dell'opposizione
+- **Voto in aula con l'emiciclo.** Ogni puntino è un parlamentare: verde se vota sì, rosso se vota no, grigio se si astiene o è assente, dissidenti compresi. L'arco esterno mostra i partiti, il tuo è più spesso.
+- Toccando Sì, Astensione o No l'aula cambia colore prima di votare; poi si conferma con «Vota». Lo stesso emiciclo compare nell'esito e nella scheda Aula. Negli elenchi delle leggi resta la barra breve.
+- Nel **voto segreto** si vedono i numeri, non chi ha votato. In Germania il Bundesrat è colorato per Land.
+- **Proposte degli altri partiti ben visibili:** la prima arriva a inizio partita; ognuna compare in «Da fare ora», nella scheda «Aula (1)» e fra le notizie. In Aula restano gli esiti delle ultime otto.
+- **Esito credibile:** prima, quando governavi tu, passavano quasi tutte, perché la linea del tuo partito risultava sempre favorevole. Ora chi governa le sostiene solo se le condivide davvero.
+- Chi non ha seggi in Parlamento vede comunque le proposte e il loro esito, anche se non vota.
+- Nuova prova: `node bots/prova-emiciclo.js [index.html]`.
+- File: `more143.js` (emiciclo, visibilità), `more136.js` (finestra di voto, proposte), `palazzo_v52.html`, `more60.js`, `more133.js` (voti per gruppo).
+

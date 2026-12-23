@@ -39,7 +39,7 @@ const _vl=voteLaw;voteLaw=function(l,proposer,opts){
  const pres=S.gov.pm,sponsor=proposer||pres,CL=chambersList();
  const h=r.ch.find(x=>x.k==='C'),sn=r.ch.find(x=>x.k==='S');if(!h)return r;
  /* polarizzazione: chi non è del partito che propone vota contro se la legge non lo convince davvero */
- r.ch.forEach(x=>{const cl=CL.find(c=>c.k===x.k);if(!cl)return;PIDS().forEach(p=>{if(p===sponsor||S.P[p].abst||S.P[p].np||r.by[p]!=='a'||opts.dl)return;const n=cl.seats[p]||0;if(!n)return;if(support(p,l,proposer,opts)<.8){x.abs-=n;x.no+=n}});
+ r.ch.forEach(x=>{const cl=CL.find(c=>c.k===x.k);if(!cl)return;PIDS().forEach(p=>{if(p===sponsor||S.P[p].abst||S.P[p].np||r.by[p]!=='a'||opts.dl)return;const n=cl.seats[p]||0;if(!n)return;if(support(p,l,proposer,opts)<.8){x.abs-=n;x.no+=n;if(x.pv)x.pv[p]=[0,n,0]}});
   x.pass=opts.absMaj?x.yes>=Math.floor(x.tot/2)+1:x.yes>x.no;x.two=x.yes>=Math.ceil(x.tot*2/3)});
  let pass=h.pass,note=null;
  if(sn&&!(opts.only&&!opts.only.includes('S'))){

@@ -1887,7 +1887,7 @@ function chambersList(){const c=CO();const L=[{k:'C',name:c.short,seats:S.seats,
  else if(c.id==='UK'&&sm!=='none')L.push({k:'S',name:'Lord',seats:S.sseats,tot:Object.values(S.sseats).reduce((a,b)=>a+b,0)});
  return L}
 function needsConsent(l){return !!((l.cost&&l.cost>0)||l.rev||l.reg)}
-function bundesrat(l,proposer,opts){let yes=0;CO().regions.forEach(r=>{const g=S.landGov[r.id]||[];if(g.length&&g.every(p=>S.plist.includes(p)&&support(p,l,proposer,opts)>1))yes+=BRV[r.id]});return {k:'BR',name:'Bundesrat',yes,no:69-yes,abs:0,tot:69,pass:yes>=35}}
+function bundesrat(l,proposer,opts){let yes=0;const lands=[];CO().regions.forEach(r=>{const g=S.landGov[r.id]||[];if(g.length&&g.every(p=>S.plist.includes(p)&&support(p,l,proposer,opts)>1)){yes+=BRV[r.id];lands.push([r.id,BRV[r.id],1])}else lands.push([r.id,BRV[r.id],0])});return {k:'BR',lands,name:'Bundesrat',yes,no:69-yes,abs:0,tot:69,pass:yes>=35}}
 const voteSum=vt=>vt.ch.map(c=>(vt.ch.length>1?c.name+' ':'')+c.yes+' sì, '+c.no+' no').join(' · ');
 function semestre(){return !!(CO().bicam&&S.pres&&S.t>=S.pres.until-2&&S.t<S.pres.until)}
 const totalSeats=()=>CS();
@@ -4549,9 +4549,9 @@ function voteLaw(l,proposer,opts){
   govParties().concat(S.gov.sup).forEach(p=>{if(p===S.me||!S.P[p]||by[p]!=='y')return;const s=support(p,l,proposer,opts);if(s>8)return;const ps=S.gov.psat[p]??55;let pf=.03+Math.max(0,s-1)*.02+clamp((55-ps)/300,-.05,.2)+pop;if(p===S.gov.pm)pf*=.4;if(!opts.prev&&RNG()<clamp(pf,0,.4))return;by[p]='n';let f=.04+Math.max(0,s-1)*.03+clamp((55-ps)/250,-.05,.2)+pop;if(p===S.gov.pm)f*=.55;f=clamp(f,0,.5)*(opts.prev?1:.4+RNG()*1.2);if(f>.01)rfy[p]=clamp(f,0,.6)})}/* la maggioranza vota contro le proposte dell'opposizione, salvo quelle che ama davvero */
  const rf={};const sec=(CID()==='IT'&&['dir','ist'].includes(l.cat))||!!(S.const&&S.const.secret);
  if((opts.real||opts.prev)&&S.gov&&!opts.fid&&!proposer){govParties().concat(S.gov.sup).forEach(p=>{if(by[p]!=='y'||!S.P[p])return;const s=support(p,l);let r=p===S.gov.pm?(p===S.me?clamp((62-S.unity)/260,0,.12):.015):clamp(.01+(55-(S.gov.psat[p]??55))/350,0,.15);r+=clamp((5-s)*.008,0,.05);if(p===S.me&&window.mpReb)r=Math.max(0,r+mpReb());if(sec)r*=1.8;r*=DIFF().ins;if(opts.real)r*=.4+RNG()*1.2;rf[p]=clamp(r,0,.3)})}
- const ch=chambersList().filter(c=>!opts.only||opts.only.includes(c.k)).map(c=>{let yes=0,no=0,abs=0,reb=0;
-  PIDS().forEach(p=>{const n=c.seats[p]||0;if(!n)return;const v=by[p];if(v==='y'){const k=Math.round(n*(rf[p]||0));yes+=n-k;no+=k;reb+=k}else if(v==='n'){const k=Math.round(n*(rfy[p]||0));yes+=k;no+=n-k}else abs+=n});
-  const pass=opts.absMaj?yes>=Math.floor(c.tot/2)+1:yes>no;return {k:c.k,name:c.name,yes,no,abs,reb,tot:c.tot,pass,two:yes>=Math.ceil(c.tot*2/3)}});
+ const ch=chambersList().filter(c=>!opts.only||opts.only.includes(c.k)).map(c=>{let yes=0,no=0,abs=0,reb=0;const pv={};
+  PIDS().forEach(p=>{const n=c.seats[p]||0;if(!n)return;const v=by[p];if(v==='y'){const k=Math.round(n*(rf[p]||0));yes+=n-k;no+=k;reb+=k;pv[p]=[n-k,k,0]}else if(v==='n'){const k=Math.round(n*(rfy[p]||0));yes+=k;no+=n-k;pv[p]=[k,n-k,0]}else{abs+=n;pv[p]=[0,0,n]}});
+  const pass=opts.absMaj?yes>=Math.floor(c.tot/2)+1:yes>no;return {k:c.k,name:c.name,yes,no,abs,reb,pv,tot:c.tot,pass,two:yes>=Math.ceil(c.tot*2/3)}});
  const c=CO();let pass,delay=0,note=null;
  if(c.bicam||opts.only)pass=ch.every(x=>x.pass||(x.k==='S'&&c.bicam&&!opts.only&&S.const&&S.const.sen==='regioni'&&!(l.ct||l.reg)));
  else{const lo=ch[0];pass=lo.pass;
@@ -5686,7 +5686,7 @@ function renderModal(){
   else h+=`<p class="lead" style="margin:12px 0">${esc(m.res)}</p><button class="btn pri" data-a="debnext" style="width:100%">${m.i<2?'Prossima domanda':'Fine del dibattito'}</button>`;
  }
  if(m.kind==='vote'){const l=m.lname?{name:m.lname}:m.l==='_budget'?{name:'Legge di bilancio'}:getLaw(m.l);
-  h=`<div class="kick">Voto in aula</div><h2>${esc(l.id?lawName(l):l.name)}</h2><p class="lead ${m.vt.pass?'ok':'ko'}" style="margin-top:8px"><b>${m.vt.pass?'Approvata':'Respinta'}</b></p>${voteBar(m.vt)}${m.vt.reb?`<p class="note wa" style="margin-top:10px">${m.vt.sec?m.vt.reb+' franchi tiratori nel voto segreto.':m.vt.reb+' parlamentari della maggioranza votano contro.'}</p>`:''}${m.vt.myReb&&m.vt.myReb.length?`<p class="note" style="margin-top:6px">Nel tuo gruppo ${m.vt.sec?'si sospetta di':'hanno votato contro'}: <b>${esc(m.vt.myReb.join(', '))}</b>.</p>`+(m.reb?`<p class="note">${esc(m.reb)}</p>`:`<div class="row wrapr" style="gap:6px;margin-top:6px"><button class="btn sm" data-a="expel" data-v="1">Espelli i ribelli</button><button class="btn sm" data-a="expel" data-v="0">Chiudi un occhio</button></div>`):''}${m.note?`<p class="note" style="margin-top:10px">${esc(m.note)}</p>`:''}${rlNoteHtml(m.vt)}<button class="btn pri" data-a="mclose" style="margin-top:14px;width:100%">Continua</button>`}
+  h=`<div class="kick">Voto in aula</div><h2>${esc(l.id?lawName(l):l.name)}</h2><p class="lead ${m.vt.pass?'ok':'ko'}" style="margin-top:8px"><b>${m.vt.pass?'Approvata':'Respinta'}</b></p>${voteBar(m.vt)}${m.vt.reb?`<p class="note wa" style="margin-top:10px">${m.vt.sec?m.vt.reb+(m.vt.reb===1?' franco tiratore':' franchi tiratori')+' nel voto segreto.':m.vt.reb+(m.vt.reb===1?' parlamentare della maggioranza vota contro.':' parlamentari della maggioranza votano contro.')}</p>`:''}${m.vt.myReb&&m.vt.myReb.length?`<p class="note" style="margin-top:6px">Nel tuo gruppo ${m.vt.sec?'si sospetta di':'hanno votato contro'}: <b>${esc(m.vt.myReb.join(', '))}</b>.</p>`+(m.reb?`<p class="note">${esc(m.reb)}</p>`:`<div class="row wrapr" style="gap:6px;margin-top:6px"><button class="btn sm" data-a="expel" data-v="1">Espelli i ribelli</button><button class="btn sm" data-a="expel" data-v="0">Chiudi un occhio</button></div>`):''}${m.note?`<p class="note" style="margin-top:10px">${esc(m.note)}</p>`:''}${rlNoteHtml(m.vt)}<button class="btn pri" data-a="mclose" style="margin-top:14px;width:100%">Continua</button>`}
  if(m.kind==='msg')h=`<div class="kick">${esc(m.kick||'')}</div><h2>${esc(m.t)}</h2><p class="lead" style="margin:10px 0 14px">${esc(m.tx)}</p><button class="btn pri" data-a="mclose" style="width:100%">Continua</button>`;
  if(m.kind==='ref'){const l=getLaw(m.id);const q=m.q!==false;
   h=`<div class="kick">${m.conf?'Referendum confermativo':m.prop?'Referendum propositivo':'Referendum abrogativo'}</div><h2>${esc(lawName(l))}</h2><div class="kpis" style="margin:12px 0"><div class="kpi"><div class="lbl">Sì</div><div class="n">${pct(m.y)}</div></div><div class="kpi"><div class="lbl">No</div><div class="n">${pct(1-m.y)}</div></div><div class="kpi"><div class="lbl">Affluenza</div><div class="n">${pct(m.turn)}</div></div></div>
@@ -6697,6 +6697,8 @@ GUIDE.leg=['Come si fa una legge','1) Scegli una legge e personalizzala. 2) «Pr
 GUIDE.gov[1]='Ogni trimestre hai qualche punto di capitale politico. Proponi leggi dalla scheda Leggi: ogni testo segue un iter (commissione, aula, firma) che puoi seguire passo per passo. Prepara il bilancio, tieni contenti gli alleati: se la loro fiducia scende troppo il governo cade. Quando hai finito, chiudi il trimestre.';
 
 /* ---- 1. maggioranza: assenze e frenate degli alleati poco convinti ---- */
+/* chi, dentro ogni gruppo, lascia il sì: k voti, di cui n contrari e gli altri astenuti */
+function pvMove(c,p,k,n){const v=c.pv&&c.pv[p];if(!v)return;v[0]-=k;v[1]+=n;v[2]+=k-n}
 const piOldVote=voteLaw;
 voteLaw=function(l,proposer,opts){
  const r=piOldVote(l,proposer,opts);
@@ -6717,11 +6719,11 @@ voteLaw=function(l,proposer,opts){
     let s=4;try{s=support(p,l,proposer,{norl:1})}catch(e){}
     let fr=Math.max(0,(4.4-s)*.02)*(p===S.gov.pm?.5:1)*ins*(fid?.3:1);
     fr=Math.min(.3,fr)*(.6+rnd()*.8);
-    const k=Math.round(n*fr);loss+=k;no+=Math.floor(k/3);abs+=k-Math.floor(k/3);tDef+=k;
+    const k=Math.round(n*fr);loss+=k;no+=Math.floor(k/3);abs+=k-Math.floor(k/3);tDef+=k;pvMove(c,p,k,Math.floor(k/3));
    });
    const gseats=gp.reduce((a,p)=>a+((chb.seats[p]||0)*(r.by[p]==='y'?1:0)),0);
    ab=Math.round(gseats*(fid?.008:.012+.018*rnd())*ins);
-   loss+=ab;abs+=ab;tAb+=ab;
+   loss+=ab;abs+=ab;tAb+=ab;{let q=ab;const L=gp.filter((p,i)=>gp.indexOf(p)===i&&r.by[p]==='y'&&c.pv&&c.pv[p]&&c.pv[p][0]>0).sort((a,b)=>c.pv[b][0]-c.pv[a][0]),z=L.reduce((a,p)=>a+c.pv[p][0],0)||1;L.forEach((p,i)=>{const k=i===L.length-1?q:Math.min(q,Math.round(ab*c.pv[p][0]/z));q-=k;pvMove(c,p,k,0)})}
    if(!loss)return;
    const was=c.pass;
    c.yes=Math.max(0,c.yes-loss);c.no+=no;c.abs+=abs;c.reb=(c.reb||0)+no;
@@ -7774,7 +7776,7 @@ const _vl=voteLaw;voteLaw=function(l,proposer,opts){
  const pres=S.gov.pm,sponsor=proposer||pres,CL=chambersList();
  const h=r.ch.find(x=>x.k==='C'),sn=r.ch.find(x=>x.k==='S');if(!h)return r;
  /* polarizzazione: chi non è del partito che propone vota contro se la legge non lo convince davvero */
- r.ch.forEach(x=>{const cl=CL.find(c=>c.k===x.k);if(!cl)return;PIDS().forEach(p=>{if(p===sponsor||S.P[p].abst||S.P[p].np||r.by[p]!=='a'||opts.dl)return;const n=cl.seats[p]||0;if(!n)return;if(support(p,l,proposer,opts)<.8){x.abs-=n;x.no+=n}});
+ r.ch.forEach(x=>{const cl=CL.find(c=>c.k===x.k);if(!cl)return;PIDS().forEach(p=>{if(p===sponsor||S.P[p].abst||S.P[p].np||r.by[p]!=='a'||opts.dl)return;const n=cl.seats[p]||0;if(!n)return;if(support(p,l,proposer,opts)<.8){x.abs-=n;x.no+=n;if(x.pv)x.pv[p]=[0,n,0]}});
   x.pass=opts.absMaj?x.yes>=Math.floor(x.tot/2)+1:x.yes>x.no;x.two=x.yes>=Math.ceil(x.tot*2/3)});
  let pass=h.pass,note=null;
  if(sn&&!(opts.only&&!opts.only.includes('S'))){
@@ -11215,7 +11217,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='152';
+window.GAME_VERSION='153';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -15845,7 +15847,7 @@ const CO133={cab:.5,out:1.6,abs:.7};
 const _vl=voteLaw;voteLaw=function(l,prop,opts){const r=_vl.apply(this,arguments);const d=r&&r.ch&&sec();if(!d)return r;const s=r.ch.find(x=>x.k==='S'),c=r.ch.find(x=>x.k==='C');if(!s||!c)return r;
  const k=CID();opts=opts||{};
  /* in Svizzera ci si astiene di rado: chi non è convinto vota contro */
- if(k==='CH'&&window.collegial110&&collegial110()&&l.id!=='_budget'){S.plist.forEach(p=>{if(r.by[p]!=='a'||S.P[p].np||S.P[p].abst||support(p,l,prop,opts)>=CO133.abs)return;r.by[p]='n';[[c,S.seats],[s,S.sseats]].forEach(([x,m])=>{const n=m[p]||0;x.abs-=n;x.no+=n})});
+ if(k==='CH'&&window.collegial110&&collegial110()&&l.id!=='_budget'){S.plist.forEach(p=>{if(r.by[p]!=='a'||S.P[p].np||S.P[p].abst||support(p,l,prop,opts)>=CO133.abs)return;r.by[p]='n';[[c,S.seats],[s,S.sseats]].forEach(([x,m])=>{const n=m[p]||0;x.abs-=n;x.no+=n;if(x.pv&&n)x.pv[p]=[0,n,0]})});
   [c,s].forEach(x=>x.pass=opts.absMaj?x.yes>=Math.floor(x.tot/2)+1:x.yes>x.no);r.pass=c.pass&&s.pass;r.yes=c.yes;r.no=c.no;r.abs=c.abs}
  /* sul bilancio la seconda camera non ferma il governo: vale la cifra più bassa (CH), decide la prima (JP), per prassi non si oppone (NL) */
  if(l.id==='_budget'){s.pass=true;s.adv=1;r.pass=c.pass;return r}
@@ -16438,7 +16440,9 @@ GUIDE131.push(()=>{const d=D(),m=S&&S.cid&&CO().mon;const e=era();return [['Tass
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const E_=s=>esc(s),SN={y:'Sì',a:'Astensione',n:'No'},SP={y:1,a:0,n:-1},f1=v=>(v>0?'+':'−')+String(Math.abs(v)).replace('.',',');
 const seats=()=>((S.seats&&S.seats[S.me])||0)+((S.sseats&&S.sseats[S.me])||0);
-const on=()=>!!(S&&S.P&&S.P[S.me]&&(S.screen==='gov'||S.screen==='ai')&&S.gov&&!S.preview&&!S.over&&!S.hot&&!S.min125&&!S.dopo125&&seats()>0);
+/* chi non ha seggi non vota, ma il Parlamento lavora lo stesso */
+const live=()=>!!(S&&S.P&&S.P[S.me]&&(S.screen==='gov'||S.screen==='ai')&&S.gov&&!S.preview&&!S.over&&!S.hot&&!S.min125&&!S.dopo125);
+const on=()=>live()&&seats()>0;
 const pmMe=()=>!!(S.gov&&S.gov.pm===S.me),part=()=>!!(S.gov&&!pmMe()&&[...S.gov.cab,...S.gov.sup].includes(S.me));
 const MODE={all:'Sempre',dec:'Solo se cambia l’esito',no:'Mai: segui la linea'};
 const mode=()=>S.askv||(S.askv=MODE[ls.get('pp_askv')]?ls.get('pp_askv'):'all');
@@ -16462,7 +16466,7 @@ const decisive=F=>!!(F.y&&F.n&&(F.y.pass!==F.n.pass||(F.a&&F.a.pass!==F.y.pass))
 /* ---------- che cosa costa ogni scelta ---------- */
 function groups(l,sg){const g=expandG(l.g||{}),L=GROUPS.map(x=>[x.id,(g[x.id]||0)*sg]).filter(x=>Math.abs(x[1])>=1).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
  const up=L.filter(x=>x[1]>0).slice(0,3),dn=L.filter(x=>x[1]<0).slice(0,3);return {up,dn}}
-const nm=a=>a.map(x=>GN[x[0]].name.toLowerCase()).join(', ');
+const nm=a=>a.map(x=>GN[x[0]].name.toLowerCase().replace(/\biva\b/,'IVA')).join(', ');
 function fx(m,k,F){const l=m.l,own=OWN[m.src],R=[],add=(t,c,f)=>R.push({t,c,f}),U=v=>add('Unità '+f1(v),v>0?'up':'dn',()=>{S.unity=clamp(S.unity+v,0,100)}),
   C=v=>add('Credibilità '+f1(v),v>0?'up':'dn',()=>{if(window.ORG121)ORG121.add(S.me,'cre',v)}),
   RL=(p,v)=>{if(S.P[p]&&p!=='TEC'&&p!==S.me)add('Rapporti con '+lab(p)+' '+f1(v),v>0?'up':'dn',()=>{S.rel[p]=(S.rel[p]||0)+v})},
@@ -16539,7 +16543,7 @@ const _as=apipeStep;apipeStep=function(){
  due.forEach(it=>ask({src:'apipe',id:it.id,l:it.sc!==1?pScale(it.l,it.sc):it.l,p:null,by:it.pm}))};
 const _pa=proposeLawAI;proposeLawAI=function(l){if(on()&&!pmMe()&&l&&l.elec){ask({src:'elec',id:l.id,l,by:S.gov.pm});return false}return _pa.apply(this,arguments)};
 /* ---------- nuove: le proposte degli altri partiti arrivano davvero in aula ---------- */
-function draftBill(){if(!on()||S.obill||(S.regime&&S.regime!=='dem')||(S.elecT!=null&&S.elecT-S.t<2)||RNG()>.5)return;
+function draftBill(sure){if(!live()||S.obill||(S.regime&&S.regime!=='dem')||(S.elecT!=null&&S.elecT-S.t<2)||(!sure&&(S.ob0||[]).length&&RNG()>.75))return;
  const gp=[S.gov.pm,...govPartners()],ok=p=>p!==S.me&&p!=='TEC'&&!S.P[p].np&&!S.P[p].abst&&!S.P[p].indep&&(S.seats[p]||0)>0;
  const al=pmMe()?govPartners().filter(ok):[],op=PIDS().filter(p=>ok(p)&&!gp.includes(p)),ally=al.length>0&&(!op.length||RNG()<.35),L=ally?al:op;if(!L.length)return;
  let r=RNG()*L.reduce((a,p)=>a+Math.sqrt(S.seats[p]),0),p=L[0];for(const q of L){r-=Math.sqrt(S.seats[q]);if(r<=0){p=q;break}}
@@ -16547,36 +16551,41 @@ function draftBill(){if(!on()||S.obill||(S.regime&&S.regime!=='dem')||(S.elecT!=
  const c=LAWS.filter(l=>lawAvail(l)&&!S.passed.includes(l.id)&&!l.ct&&!l.elec&&!l.br&&!l.rep&&l.g&&!S.blocked[l.id]&&!busy(l.id)).map(l=>({l,s:support(p,l,p)+RNG()*2})).sort((a,b)=>b.s-a.s).slice(0,8);
  if(!c.length||c[0].s<6)return;const b=c[Math.floor(RNG()*c.length)].l,l=aiDraft(b,p);
  S.obill={id:l.id,l,p,ally:ally?1:0,t0:S.t,due:S.t+1};S.ob0=[l.id,...(S.ob0||[])].slice(0,12);
- logm(pn(p)+' porta in Parlamento «'+lawName(l)+'». Si vota alla fine del prossimo trimestre: decidi il voto del tuo gruppo dall’Aula.')}
+ logm(pn(p)+' porta in Parlamento «'+lawName(l)+'». Si vota alla fine del prossimo trimestre: '+(on()?'decidi il voto del tuo gruppo dall’Aula.':'non hai seggi, quindi non voti.'));newsAdd('event',{t:pn(p)+' presenta una legge in Parlamento',c:lawName(l)},1)}
 function stepBill(){const b=S.obill;if(!b)return;if(!S.gov||!S.P[b.p]||S.passed.includes(b.id)||(b.ally?!(pmMe()&&govPartners().includes(b.p)):[S.gov.pm,...govPartners()].includes(b.p))){S.obill=null;return}
+ if(S.t>=b.due&&live()&&!on())return runOb(b,'a',[]);
  if(S.t>=b.due&&on())ask({src:'ob',id:b.id,l:b.l,p:b.p,ally:b.ally})}
-function runOb(b,k,R){const l=b.l,vt=voteLaw(l,b.p,b.ally?{real:true}:{opp:true,real:true});S.obill=null;let n='Il tuo gruppo: '+SN[k].toLowerCase()+'. ';
+function runOb(b,k,R){const l=b.l,vt=voteLaw(l,b.p,b.ally?{real:true}:{opp:true,real:true});S.obill=null;{const c=vt.ch[0];S.obh=[{n:lawName(l),p:b.p,ally:b.ally,t:S.t,ok:vt.pass?1:0,y:c.yes,no:c.no},...(S.obh||[])].slice(0,8)}let n='Il tuo gruppo: '+SN[k].toLowerCase()+'. ';
  if(vt.pass){applyLaw(l,false);afterPass(l);ch(b.p,.12);if(!b.ally)ch(S.gov.pm,-.08);n+=b.ally?'La proposta di '+pn(b.p)+' diventa legge.':'Passa una legge che il governo non aveva scritto.';logm('Passa la proposta di '+pn(b.p)+': '+lawName(l)+'.');newsAdd('event',{t:'Passa la legge di '+S.P[b.p].name,c:lawName(l)},1.6)}
  else{n+=vt.note||('La proposta di '+pn(b.p)+' è respinta.');logm('Respinta la proposta di '+pn(b.p)+' su «'+lawName(l)+'».')}
- if(mode()==='no')return;if(S.vover)S.vover[l.id]=k;openModal({kind:'vote',l:l.id,vt,lname:lawName(l),note:n})}
+ if(mode()==='no'||!on())return;if(S.vover)S.vover[l.id]=k;openModal({kind:'vote',l:l.id,vt,lname:lawName(l),note:n})}
 const _q=quarterPendLaws;quarterPendLaws=function(){const r=_q.apply(this,arguments);try{stepBill();draftBill()}catch(e){console.log('136q',e.message)}return r};
 /* ---------- la finestra ---------- */
 const stale=()=>{const m=S&&S.modal;if(!m||m.kind!=='voto136')return false;return !on()||!itOf(m)||((m.src==='pipe'||m.src==='conv'||m.src==='cost')&&!pmMe())||((m.src==='apipe'||m.src==='elec')&&S.gov.pm!==m.by)};
 const who=m=>m.src==='conv'?'Decreto del tuo governo da convertire':m.src==='cost'?'Riforma costituzionale del tuo governo':m.src==='pipe'?'Legge del tuo governo':m.src==='mia'?'La tua proposta':m.src==='ob'?'Proposta di '+pn(m.p)+(m.ally?', tuo alleato':', opposizione'):'Testo del governo · '+pn(m.by);
 const modeRow=()=>`<div class="note" style="margin-top:14px">Quando vuoi decidere tu il voto?</div><div class="row wrapr" style="gap:6px;margin-top:6px">${Object.keys(MODE).map(k=>`<button class="btn sm ${mode()===k?'on pri':''}" data-a="vmode136" data-v="${k}">${MODE[k]}</button>`).join('')}</div>`;
 function win(){const m=S.modal,l=m.l,F=fore(m),d=decisive(F),sz=(S.seats[S.me]||0),b=getLaw(l.id)||l;
- const box=k=>{const v=F[k],R=fx(m,k,F);return `<button class="btn ${k===m.nt?'pri':''}" data-a="voto136" data-v="${k}" style="text-align:left;display:block;width:100%"><div class="row sp wrapr"><b>${SN[k]}</b>${v?`<span class="chip" style="background:#fff;color:${v.pass?'#1d6b2f':'#a81d1d'};border-color:currentColor">${v.pass?'Passa':'Non passa'}</span>`:''}</div>${v?`<span style="display:block">${v.ch.map(c=>E_(c.name)+': '+c.yes+' sì, '+c.no+' no'+(c.abs?', '+c.abs+' ast.':'')).join(' · ')}</span>`:''}<span style="display:block;margin-top:4px">${k===m.nt?'Linea del partito. ':''}${R.length?R.map(x=>E_(x.t)).join(' · '):'Nessuna conseguenza interna.'}</span></button>`};
- return `<div class="kick">Aula · voto</div><h2>${E_(lawName(l))}</h2><p class="note" style="margin:4px 0 0">${E_(who(m))}</p><p class="lead" style="margin:10px 0">${E_(b.d||l.d||'')}</p><p class="note" style="margin-bottom:10px">Come vota il tuo gruppo (${sz} ${sz===1?'seggio':'seggi'})? ${d?'<b>I tuoi voti decidono l’esito.</b>':'I tuoi voti non cambiano l’esito, ma il Paese guarda come voti.'} I conteggi sono previsioni.</p><div class="stack" style="gap:8px">${['y','a','n'].map(box).join('')}</div>${m.src==='mia'||m.src==='cost'?'<button class="btn" data-a="mclose" style="width:100%;margin-top:8px">Ripensaci: non si vota</button>':''}${modeRow()}`}
+ const k=SN[m.sel]?m.sel:m.nt,v=F[k],R=fx(m,k,F);
+ const seg=x=>{const w=F[x];return `<button class="vs143 ${x} ${x===k?'on':''}" data-a="vsel136" data-v="${x}" aria-pressed="${x===k}"><b>${SN[x]}</b><small>${w?(w.pass?'passa':'non passa'):'—'}</small></button>`};
+ return `<div class="kick">Aula · voto · ${E_(who(m))}</div><h2>${E_(lawName(l))}</h2><div class="tx143" style="margin:4px 0 0">${E_(b.d||l.d||'')}</div>${v?window.hemi143(v,{prev:1}):''}<div class="tx143" style="margin-top:6px">È una previsione: qualche voto può cambiare.</div><div class="st143"><div style="margin-bottom:8px"><b>Come vota il tuo gruppo?</b> <span class="tx143">${sz} ${sz===1?'seggio':'seggi'} · ${d?'<b>decidono l’esito</b>':'l’esito non cambia'}</span></div><div class="vg143" role="group" aria-label="Come vota il tuo gruppo">${['y','a','n'].map(seg).join('')}</div><div class="tx143" style="margin:8px 0">${k===m.nt?'<b>Linea del partito.</b> ':''}${R.length?R.map(x=>E_(x.t)).join(' · '):'Nessuna conseguenza interna.'}</div><button class="btn pri" data-a="voto136" data-v="${k}" style="width:100%">Vota: ${SN[k]}</button></div>${m.src==='mia'||m.src==='cost'?'<button class="btn" data-a="mclose" style="width:100%;margin-top:8px">Ripensaci: non si vota</button>':''}${modeRow()}`}
 const _rm=renderModal;renderModal=function(){if(stale()){popModal();return renderModal()}return S&&S.modal&&S.modal.kind==='voto136'?'<div class="modal" role="dialog" aria-modal="true"><div class="box">'+win()+'</div></div>':_rm.apply(this,arguments)};
 const _a=act;act=function(a,v){
  if(a==='voto136'){const m=S.modal;if(m&&m.kind==='voto136'&&SN[v]){S.modal=null;if(!(!on()||!itOf(m)))cast(m,v);if(!S.modal)popModal()}render();return}
+ if(a==='vsel136'){if(S.modal&&S.modal.kind==='voto136'&&SN[v])S.modal.sel=v;render();return}
  if(a==='vmode136'){if(MODE[v]){S.askv=v;ls.set('pp_askv',v)}render();return}
  if(a==='vstance'&&S&&on()){const i=String(v).lastIndexOf(':'),id=v.slice(0,i),k=v.slice(i+1),it=(S.pipe||[]).concat(S.apipe||[],S.obill?[S.obill]:[]).find(x=>(x.l||x.l0||{}).id===id),l=it?it.l||it.l0:getLaw(id);if(!l||!SN[k])return;
   const nt=nat(l,S.obill&&S.obill.id===id?S.obill.p:null);S.vdec=S.vdec||{};S.vdec[id]=k;force(l,k,nt);if(it){delete it.vch}render();return}
  return _a.apply(this,arguments)};
 /* ---------- scheda Aula ---------- */
-function obCard(){const b=S.obill;if(!b||!S.P[b.p])return '';const m={src:'ob',id:b.id,l:b.l,p:b.p,ally:b.ally};m.nt=nat(b.l,b.p);const F=fore(m),k=(S.vdec&&S.vdec[b.id])||m.nt,v=F[k],bs=getLaw(b.id)||b.l;
- return `<h3 style="margin:16px 0 8px">Proposte degli altri partiti</h3><div class="card" style="margin-bottom:10px"><div class="row sp wrapr"><b>${E_(lawName(b.l))}</b><span class="chip">Si vota entro ${E_(seasonLabel(b.due).toLowerCase())}</span></div><div class="note">${E_(bs.d||'')}</div><div class="row wrapr" style="gap:5px;margin:6px 0"><span class="chip">${E_(pn(b.p))}${b.ally?' · alleato':' · opposizione'}</span>${v?`<span class="chip ${v.pass?'up':'dn'}">Previsione: ${v.pass?'passa':'non passa'}</span>`:''}</div>${v?voteBar(v):''}<div class="row wrapr" style="gap:6px;margin-top:8px;align-items:center"><span class="note">Il tuo gruppo vota:</span>${['y','a','n'].map(x=>`<button class="btn sm ${k===x?'on pri':''}" data-a="vstance" data-v="${b.id}:${x}">${SN[x]}</button>`).join('')}</div><p class="note" style="margin-top:6px">${fx(m,k,F).map(x=>E_(x.t)).join(' · ')||'Nessuna conseguenza interna.'}</p></div>`}
-const _au=window.aulaTab;window.aulaTab=function(){const h=_au.apply(this,arguments);if(!on())return h;const i=h.lastIndexOf('<h3 style="margin:16px 0 8px">Ultimi voti');const x=obCard();
+const obHist=()=>{const H=S.obh||[];return H.length?`<table class="tbl"><tbody>${H.map(x=>`<tr><td>${E_(x.n)}<br><small class="muted">${E_(S.P[x.p]?pn(x.p):'')}${x.ally?' · alleato':' · opposizione'} · ${E_(seasonLabel(x.t))}</small></td><td class="r"><b class="${x.ok?'ok':'ko'}">${x.ok?'Approvata':'Respinta'}</b><br><small>${x.y} sì · ${x.no} no</small></td></tr>`).join('')}</tbody></table>`:''};
+const OBT='<h3 style="margin:16px 0 8px">Proposte degli altri partiti</h3>';
+function obCard(){const b=S.obill;if(!b||!S.P[b.p])return OBT+`<p class="note">${S.elecT!=null&&S.elecT-S.t<2?'Nessuna: a ridosso del voto il Parlamento non esamina altri testi.':'Nessuna in esame adesso. Quando un partito ne presenta una, la trovi qui e in «Da fare ora».'}</p>`+obHist();const m={src:'ob',id:b.id,l:b.l,p:b.p,ally:b.ally};m.nt=nat(b.l,b.p);const F=fore(m),k=(S.vdec&&S.vdec[b.id])||m.nt,v=F[k],bs=getLaw(b.id)||b.l;
+ return OBT+`<div class="card" style="margin-bottom:10px"><div class="row sp wrapr"><b>${E_(lawName(b.l))}</b><span class="chip">Si vota entro ${E_(seasonLabel(b.due).toLowerCase())}</span></div><div class="note">${E_(bs.d||'')}</div><div class="row wrapr" style="gap:5px;margin:6px 0"><span class="chip">${E_(pn(b.p))}${b.ally?' · alleato':' · opposizione'}</span>${v?`<span class="chip ${v.pass?'up':'dn'}">Previsione: ${v.pass?'passa':'non passa'}</span>`:''}</div>${v?voteBar(v):''}<div class="row wrapr" style="gap:6px;margin-top:8px;align-items:center"><span class="note">Il tuo gruppo vota:</span>${['y','a','n'].map(x=>`<button class="btn sm ${k===x?'on pri':''}" data-a="vstance" data-v="${b.id}:${x}">${SN[x]}</button>`).join('')}</div><p class="note" style="margin-top:6px">${fx(m,k,F).map(x=>E_(x.t)).join(' · ')||'Nessuna conseguenza interna.'}</p></div>`+obHist()}
+const _au=window.aulaTab;window.aulaTab=function(){const h=_au.apply(this,arguments);if(!on()){const o=S&&S.obill,x=live()?(o&&S.P[o.p]?OBT+`<div class="card"><b>${E_(lawName(o.l))}</b><p class="note">${E_(pn(o.p))} · si vota entro ${E_(seasonLabel(o.due).toLowerCase())}. Non hai seggi in Parlamento, quindi non voti.</p></div>`+obHist():obCard()):'';const i=h.lastIndexOf('<h3 style="margin:16px 0 8px">Ultimi voti');return i<0?h+x:h.slice(0,i)+x+h.slice(i)}const i=h.lastIndexOf('<h3 style="margin:16px 0 8px">Ultimi voti');const x=obCard();
  return `<div class="card" style="margin-bottom:10px"><h3>Il voto del tuo gruppo</h3><p class="note">Prima di ogni voto scegli tra sì, astensione e no. Se decidi già qui sotto, la finestra non si apre.</p>${modeRow()}</div>`+(i<0?h+x:h.slice(0,i)+x+h.slice(i))};
 if(typeof calItems==='function'){const _ci=calItems;calItems=function(){const L=_ci.apply(this,arguments);const b=S&&S.obill;if(b&&S.P[b.p]&&b.due>=S.t){L.push({t:b.due,k:'Aula',txt:'Voto sulla proposta di '+pn(b.p)+': '+lawName(b.l)});L.sort((x,y)=>x.t-y.t)}return L}}
-window.VOTO136={nat,fore,fx,on,mode,ask,draftBill,stepBill,decisive};
-GUIDE131.push(()=>[['Come vota il tuo gruppo: sì, astensione, no','Prima di ogni voto in aula si apre una finestra: vale per le leggi del tuo governo, per le tue proposte dall’opposizione, per i testi del governo altrui, per le riforme costituzionali e per le proposte che gli altri partiti portano in Parlamento. Per ogni scelta vedi se il testo passa e che cosa ti costa. La «linea del partito» è il voto che i tuoi si aspettano: andarci contro toglie unità. Votare contro una legge tua si può, ma alleati e giornali non lo capiranno. Se sei alleato di governo, un no guasta i rapporti con chi lo guida; se sei all’opposizione e i tuoi voti fanno cadere un testo, il colpo è tutto tuo. Dalla scheda Aula puoi decidere in anticipo e scegliere quando essere avvisato: sempre, solo se i tuoi voti cambiano l’esito, oppure mai. Sulla questione di fiducia il tuo gruppo vota sempre sì, perché un no farebbe cadere il tuo governo: per lasciare ci sono le dimissioni.']]);
+window.VOTO136={live,nat,fore,fx,on,mode,ask,draftBill,stepBill,decisive};
+GUIDE131.push(()=>[['Come vota il tuo gruppo: sì, astensione, no','Prima di ogni voto in aula si apre una finestra con l’emiciclo: ogni puntino è un parlamentare, verde se vota sì, rosso se vota no, grigio se si astiene o è assente. Nel voto segreto si vedono i numeri, non chi ha votato. L’arco esterno mostra i partiti, il tuo è più spesso. Tocca Sì, Astensione o No per vedere come cambia l’aula, poi conferma. La finestra vale per le leggi del tuo governo, per le tue proposte dall’opposizione, per i testi del governo altrui, per le riforme costituzionali e per le proposte che gli altri partiti portano in Parlamento. Per ogni scelta vedi se il testo passa e che cosa ti costa. La «linea del partito» è il voto che i tuoi si aspettano: andarci contro toglie unità. Votare contro una legge tua si può, ma alleati e giornali non lo capiranno. Se sei alleato di governo, un no guasta i rapporti con chi lo guida; se sei all’opposizione e i tuoi voti fanno cadere un testo, il colpo è tutto tuo. Dalla scheda Aula puoi decidere in anticipo e scegliere quando essere avvisato: sempre, solo se i tuoi voti cambiano l’esito, oppure mai. Sulla questione di fiducia il tuo gruppo vota sempre sì, perché un no farebbe cadere il tuo governo: per lasciare ci sono le dimissioni.']]);
 })();
 
 /* ===== v147: chi guida il governo — la scelta del premier, con le regole di ogni Paese ===== */
@@ -17534,6 +17543,63 @@ const NOTIN={industriadif:'US JP CA CH UK',basi:'US JP CH IE AT',trenninotte:'US
 const _la=lawAvail;lawAvail=function(l){if(l&&/^(industriadif|esercitoeu|mareNostrum)$/.test(l.id)&&!inEU(bc()))return false;if(l&&NOTIN[l.id]&&NOTIN[l.id].split(' ').includes(bc()))return false;return _la.apply(this,arguments)};
 
 GUIDE131.push(()=>[['Emendamenti e clausole','Apri una legge, tocca «Modifica il testo» e poi «Misure»: trovi le scelte adatte a quella legge. Accanto a ognuna c’è scritto a chi piace, chi scontenta e quanto costa. Le abrogazioni hanno condizioni proprie, per esempio uscire in tre anni o lasciare il diritto a chi ce l’ha già. In «Clausole» compaiono solo quelle che hanno senso per quella legge: un divieto può essere graduale, un ponte no. Come pagare la spesa si decide nella copertura finanziaria.']]);
+})();
+
+/* ===== v153: l'emiciclo del voto (verde chi vota sì, rosso chi vota no) e le proposte dell'opposizione ben visibili ===== */
+(function(){
+const E=s=>esc(s);
+/* posti dell'emiciclo: stessa disposizione della scheda Parlamento */
+const GEO=new Map();
+function geo(n){if(GEO.has(n))return GEO.get(n);const R=n>500?11:n>380?9:n>130?8:n<=24?2:n<=60?3:n<=95?4:5,r0=n>130?.4:R<4?.55:.47,T=180,rows=[];let q=0;for(let i=0;i<R;i++){const r=r0+(1-r0)*i/(R-1);rows.push(r);q+=r}
+ const c=rows.map(r=>Math.round(n*r/q));c[R-1]+=n-c.reduce((a,b)=>a+b,0);const P=[];rows.forEach((r,i)=>{for(let j=0;j<c[i];j++)P.push({a:Math.PI*(1-(c[i]===1?.5:j/(c[i]-1))),r})});P.sort((x,y)=>y.a-x.a||x.r-y.r);
+ const d=Math.min(T*(1-r0)/(R-1)*.86,T*Math.PI/Math.max(8,c[R-1])*.86,24),o={d,P:P.map(p=>[(200+Math.cos(p.a)*T*p.r).toFixed(1),(206-Math.sin(p.a)*T*p.r).toFixed(1)])};GEO.set(n,o);return o}
+const V=['y','a','n'],VN={y:'sì',a:'astenuti',n:'no'};
+/* i voti di ogni gruppo, dissidenti compresi; se una regola speciale ha cambiato i totali, i conti tornano comunque */
+function split(c){
+ if(c.lands)return c.lands.map(([id,n,y])=>({nm:rname(id),y:y?n:0,a:0,n:y?0:n}));
+ const L=order().filter(p=>c.pv&&c.pv[p]).map(p=>({p,nm:pn(p),y:c.pv[p][0],n:c.pv[p][1],a:c.pv[p][2]}));Object.keys(c.pv||{}).forEach(p=>{if(!L.some(x=>x.p===p))L.push({p,nm:pn(p),y:c.pv[p][0],n:c.pv[p][1],a:c.pv[p][2]})});
+ const s=k=>L.reduce((a,x)=>a+x[k],0);return L.length&&s('y')===c.yes&&s('n')===c.no&&s('a')===(c.abs||0)?L:null}
+const arc=(a,b,r)=>{const f=x=>[(200+Math.cos(x)*r).toFixed(1),(206-Math.sin(x)*r).toFixed(1)].join(' ');return `M${f(a)}A${r} ${r} 0 0 1 ${f(b)}`};
+function one(c,o){const n=c.yes+c.no+(c.abs||0);if(!n)return '';const G=geo(n);let L=o.sec?null:split(c);const party=!!L;if(!L)L=[{nm:'',y:c.yes,a:c.abs||0,n:c.no}];
+ let i=0,h='',ring='';L.forEach((x,j)=>{const i0=i;V.forEach(k=>{if(!x[k])return;let d='';for(let z=0;z<x[k];z++){const p=G.P[i++];d+='M'+p[0]+' '+p[1]+'h.01'}h+=`<path class="h${k}" d="${d}" stroke-width="${G.d.toFixed(1)}"${o.anim?` style="animation-delay:${(j*.09).toFixed(2)}s"`:''}><title>${E(x.nm?x.nm+': ':'')}${x[k]} ${VN[k]}</title></path>`});
+  if(party&&i>i0){const g=.006,a=Math.PI*(1-i0/n)-g,b=Math.PI*(1-i/n)+g,me=x.p===S.me;if(a>b)ring+=`<path d="${arc(a,b,me?197:195)}" stroke="${x.p?col(x.p):'var(--muted)'}" stroke-width="${me?9:4}"/>`;
+   if(me){const m=(a+b)/2;ring+=`<text x="${(200+Math.cos(m)*212).toFixed(1)}" y="${(210-Math.sin(m)*211).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">tu</text>`}}});
+ const T=(x,v,k,t)=>`<text x="${x}" y="190" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="800" font-size="29" fill="var(--v${k})">${v}</text><text x="${x}" y="205" text-anchor="middle" font-size="12.5" fill="var(--muted)">${t}</text>`;
+ return `<div class="hw143">${o.head?`<div class="row sp"><span class="lbl">${E(c.name)}</span><b class="${c.pass?'ok':'ko'}" style="font-size:12px">${c.pass?'passa':'non passa'}</b></div>`:''}<svg class="hemi hv143 ${o.anim?'an':''}" viewBox="-20 -16 440 ${Math.round(226+G.d/2)}" role="img" aria-label="${E(c.name||'Aula')}: ${c.yes} sì, ${c.no} no, ${c.abs||0} astenuti"><g fill="none">${ring.replace(/<text[\s\S]*?<\/text>/g,'')}</g><g fill="none" stroke-linecap="round">${h}</g>${(ring.match(/<text[\s\S]*?<\/text>/g)||[]).join('')}${T(171,c.yes,'y','sì')}${T(229,c.no,'n','no')}</svg>${c.abs||c.need?`<div class="tx143" style="text-align:center">${[c.abs?`<i class="dt143"></i>${c.abs} ${c.abs===1?'astenuto o assente':'astenuti o assenti'}`:'',c.need?'servono '+c.need+' sì':''].filter(Boolean).join(' · ')}</div>`:''}</div>`}
+function hemi143(vt,o){o=o||{};const sec=!!(vt.sec&&!o.prev),many=vt.ch.length>1;
+ const D={};vt.ch.forEach(c=>{if(c.pv)Object.keys(c.pv).forEach(p=>{const b=vt.by[p],v=c.pv[p],x=D[p]=D[p]||{y:0,n:0,a:0};if(b!=='y')x.y+=v[0];if(b!=='n')x.n+=v[1];if(b!=='a')x.a+=v[2]})});
+ const leg=sec?'<div class="tx143" style="margin-top:8px">Voto segreto: si vede quanti hanno votato sì e no, non chi. Queste erano le posizioni dichiarate.</div>':'';
+ const more=p=>{const x=D[p];if(sec||!x)return '';const t=[x.y?x.y+' sì':'',x.n?x.n+' no':'',x.a?x.a+' ast.':''].filter(Boolean);return t.length?` <small class="muted">(${t.join(', ')})</small>`:''};
+ return `<div class="hs143">${vt.ch.map((c,i)=>o.aula&&i?`<div class="row sp tx143"><span>${E(c.name)}: ${c.yes} sì, ${c.no} no${c.abs?', '+c.abs+' ast.':''}</span><b class="${c.pass?'ok':'ko'}">${c.pass?'passa':'non passa'}</b></div>`:one(c,{sec,anim:o.anim,head:many})).join('')}</div>${leg}<div class="legend" style="margin-top:8px">${order().filter(p=>vt.by[p]&&((S.seats[p]||0)+((S.sseats&&S.sseats[p])||0))>0).map(p=>`<span>${sym(p)}${E(lab(p))} <b class="${vt.by[p]==='y'?'ok':vt.by[p]==='n'?'ko':'muted'}">${{y:'sì',n:'no',a:'ast.'}[vt.by[p]]}</b>${more(p)}</span>`).join('')}</div>`}
+window.hemi143=hemi143;window.split143=split;
+/* nelle finestre di voto e in Aula l'emiciclo prende il posto della barra; negli elenchi delle leggi resta la barra, più breve */
+let BIG=null;const _vb=voteBar;voteBar=function(vt){return BIG&&vt&&vt.ch&&vt.ch.length?hemi143(vt,BIG):_vb.apply(this,arguments)};
+const big=(o,f)=>{const b=BIG;BIG=o;try{return f()}finally{BIG=b}};
+let SEEN=null;const _rm=renderModal;renderModal=function(){const m=S&&S.modal,a=arguments;if(!m)SEEN=null;if(!m||m.kind==='voto136')return _rm.apply(this,a);const v=m.kind==='vote';const an=v&&SEEN!==m.vt;if(v)SEEN=m.vt;return big({prev:v?0:1,anim:an},()=>_rm.apply(this,a))};
+const _at=window.aulaTab;window.aulaTab=function(){return big({prev:1,aula:1},()=>_at.apply(this,arguments))};try{aulaTab=window.aulaTab}catch(e){}
+
+/* ---------- le proposte dell'opposizione ---------- */
+/* chi governa non sostiene i testi dell'opposizione solo perché governa: vota sì soltanto se li condivide davvero */
+const collegial=()=>!!(window.collegial110&&collegial110());
+const OB={si:3.75,forse:3};window.OB143=OB;
+const _su=support;support=function(pid,l,pr){const s=_su.apply(this,arguments),b=S&&S.obill;
+ if(!b||b.ally||!l||l.id!==b.id||pr!==b.p||pid===b.p||!S.gov||collegial()||(S.vover&&S.vover[l.id]&&pid===S.me))return s;
+ const g=pid===S.gov.pm?6:S.gov.cab.includes(pid)?2.5*clamp((S.gov.psat[pid]||0)/60,0,1.4):S.gov.sup.includes(pid)?1.2:null;if(g==null)return s;
+ const x=s-g;return x>OB.si?(pid===S.me?3:9):x>OB.forse?(pid===S.me?0:1.5):-3};
+const has=()=>!!(S&&S.gov&&S.obill&&S.P[S.obill.p]&&window.VOTO136&&VOTO136.on());
+const _ti=todoItems;todoItems=function(){const L=_ti.apply(this,arguments);if(!has()||(S.vdec&&S.vdec[S.obill.id]))return L;const b=S.obill,i=L.findIndex(x=>x[0]==='ok');L.splice(i<0?L.length:i,0,['',pn(b.p)+(b.ally?', tuo alleato,':', all’opposizione,')+' propone «'+lawName(b.l)+'». Decidi come vota il tuo gruppo.','aula','Vai in Aula']);return L};
+const _tb=tabs;tabs=function(list){return _tb(has()?list.map(t=>t[0]==='aula'?[t[0],'Aula (1)']:t):list)};
+/* la prima proposta arriva subito, a inizio partita */
+const _a=act;act=function(a){const r=_a.apply(this,arguments);if(a==='start'&&S&&!S.preview&&!S.obill&&!(S.ob0||[]).length&&window.VOTO136&&VOTO136.live()){try{VOTO136.draftBill(1);if(S.obill&&typeof render==='function')render()}catch(e){console.log('143',e.message)}}return r};
+if(typeof document!=='undefined'&&document.createElement&&document.head){const st=document.createElement('style');st.id='st143';st.textContent=`:root{--vy:#1f8a43;--vn:#d0281e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--vy:#4fd07a;--vn:#ff5a4d}}:root[data-theme=dark]{--vy:#4fd07a;--vn:#ff5a4d}
+.hv143 .hy{stroke:var(--vy)}.hv143 .hn{stroke:var(--vn)}.hv143 .ha{stroke:var(--muted);opacity:.45}
+.hw143{margin:8px auto 0;max-width:560px}.hw143+.hw143{max-width:min(76%,430px)}
+.dt143{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);opacity:.45;margin-right:5px}
+.tx143{font-size:14px;line-height:1.4;color:var(--muted)}.tx143 b{color:var(--ink)}.tx143 b.ok{color:var(--good)}.tx143 b.ko{color:var(--bad)}
+.st143{position:sticky;bottom:-1px;z-index:2;background:var(--surface);margin:10px 0 0;padding:10px 0 12px;border-top:1px solid var(--line)}
+.vg143{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.vs143{min-height:56px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.vs143 small{color:var(--muted);font-size:12.5px}.vs143.y.on{border-color:var(--vy);background:color-mix(in srgb,var(--vy) 14%,var(--surface))}.vs143.n.on{border-color:var(--vn);background:color-mix(in srgb,var(--vn) 12%,var(--surface))}.vs143.a.on{border-color:var(--muted);background:color-mix(in srgb,var(--muted) 14%,var(--surface))}
+@keyframes vh143{from{stroke:var(--line);opacity:.5}}@media (prefers-reduced-motion:no-preference){.hv143.an path[class]{animation:vh143 .45s ease-out both}}`;document.head.appendChild(st)}
 })();
 
 /* ===== Statistiche (v49) ===== */
