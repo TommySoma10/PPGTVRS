@@ -102,7 +102,7 @@ const out=[];
 JOB.cs.forEach(cid=>{for(let k=1;k<=JOB.seeds;k++){JOB.k=k;R0(k*7919+cid.charCodeAt(0)*31+cid.charCodeAt(1)*7);
  const ps=C[cid].parties.filter(p=>!p.np&&!p.fixed);const og=C[cid].gov,fuori=ps.filter(p=>p.id!==og.pm&&!og.cab.includes(p.id)&&!(og.sup||[]).includes(p.id)).sort((a,b)=>b.tgt-a.tgt)[0];const pid=JOB.sz==='grande'?og.pm:JOB.sz==='opposizione'&&fuori?fuori.id:(ps.filter(p=>p.tgt>=4&&p.tgt<9&&p.id!==C[cid].gov.pm)[0]||ps[ps.length-1]).id;
  X={dopo:{},sfide:0,err:[],unk:[],unans:0,win:0,summit:{},c0:null};const el=[];let fell=false,aS=0,aN=0,amin=100,amax=0,t0,sh0;
- try{SETUP.cid=cid;SETUP.pid=pid;SETUP.mode='now';SETUP.diff=JOB.diff;act('start');S.diff=JOB.diff;S.wkmode=JOB.ritmo;S.wk=0;S.ui.tut=null;S.ui.intro101=0;t0=S.t;X.t0=t0;if(JOB.inizio)loseLead('Prova.',{k:'cong'});if(JOB.inizio==='new')windows();sh0=mine();
+ try{SETUP.cid=cid;SETUP.pid=pid;SETUP.mode=JOB.modo||'now';SETUP.diff=JOB.diff;act('start');S.diff=JOB.diff;S.wkmode=JOB.ritmo;S.wk=0;S.ui.tut=null;S.ui.intro101=0;t0=S.t;X.t0=t0;if(JOB.inizio)loseLead('Prova.',{k:'cong'});if(JOB.inizio==='new')windows();sh0=mine();
   let g=0,last=null;while(g++<9000&&S.screen!=='over'){
    windows();if(S.screen==='over')break;if(S.min125){minority();continue}
    if(S.screen==='gov'||S.screen==='ai'){if(last&&last.pm==null){last.pm=pmMe();if(el.length>=JOB.leg)break}

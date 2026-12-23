@@ -2,7 +2,7 @@
 (function(){
 if(typeof S==='undefined')return;
 const on=()=>!!(S&&(S.screen==='gov'||S.screen==='ai')&&on0());
-const on0=()=>!!(S&&S.P&&S.P[S.me]&&!S.preview&&!S.over&&!S.seg&&!S.hot&&!S.min125&&!S.dopo125&&!CO().city&&!(S.car&&S.car.phase)&&(!S.regime||S.regime==='dem'));
+const on0=()=>!!(S&&S.P&&S.P[S.me]&&!S.preview&&!S.over&&!S.hot&&!S.min125&&!S.dopo125&&!CO().city&&!(S.car&&S.car.phase==='loc')&&(!S.regime||S.regime==='dem'));
 const E_=s=>esc(String(s)),RN=Math.round,UN=v=>S.unity=clamp(S.unity+v,0,100),RV=v=>S.rival.str=clamp(S.rival.str+v,0,100);
 const D=()=>S.diff||'norm',FREQ={easy:.12,norm:.25,hard:.42};
 /* quanto rende ancora dare spazio o isolare la stessa persona: ogni anno senza farlo si recupera un gradino */

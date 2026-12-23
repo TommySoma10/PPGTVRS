@@ -1,7 +1,7 @@
 /* ===== v138: persone, non numeri — fino a dieci figure del partito con carattere, ambizione e memoria ===== */
 (function(){
 const E_=s=>esc(s),pick=a=>a[Math.floor(RNG()*a.length)];
-const on=()=>!!(S&&S.P&&S.P[S.me]&&(S.screen==='gov'||S.screen==='ai')&&!S.preview&&!S.over&&!S.seg&&!S.hot&&!S.min125&&!CO().city&&!(S.car&&S.car.phase));
+const on=()=>!!(S&&S.P&&S.P[S.me]&&(S.screen==='gov'||S.screen==='ai')&&!S.preview&&!S.over&&!S.hot&&!S.min125&&!CO().city&&!(S.car&&S.car.phase==='loc'));
 const TR={leal:['Lealtà di ferro','Frena chi trama contro di te e pesa a tuo favore in un congresso'],amb:['Grande ambizione','Cresce in fretta. Se si sente fuori dai giochi, punta al tuo posto'],omb:['Gioco d’ombra','Sa tutto di tutti: utile se è con te, un pericolo se non lo è'],
  tec:['Testa da tecnico','Porta credibilità, ma non firma quello in cui non crede'],pia:['Voce di piazza','Porta radicamento, ma parla senza chiedere permesso'],pru:['Passo prudente','Tiene unito il partito'],pri:['Principi saldi','Porta credibilità e non perdona le promesse tradite']};
 const KEYS=Object.keys(TR);

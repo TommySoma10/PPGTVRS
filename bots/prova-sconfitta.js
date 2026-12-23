@@ -1,11 +1,12 @@
 /* Che cosa succede dopo aver perso il partito (v138): ogni strada, in più Paesi, al governo e all'opposizione.
-   Uso: node bots/prova-sconfitta.js [index.html] [CS=IT,DE] */
+   Uso: node bots/prova-sconfitta.js [index.html] [CS=IT,DE] [MODO=seg]   (seg: la stessa cosa giocando da segretario) */
 const path=require('path');const FILE=path.resolve(process.argv.slice(2).find(a=>/\.html$/.test(a))||path.join(__dirname,'..','index.html'));
 const cs=(process.argv.find(a=>/^CS=/.test(a))||'CS=IT,DE,ES,UK,FR,PL,GR,SE').slice(3);
+const modo=(process.argv.find(a=>/^MODO=/.test(a))||'MODO=now').slice(5);
 require(path.join(__dirname,'..','th.js'))(FILE,`
 let bad=0;const T={};const ok=(n,c,x)=>{const o=T[n]=T[n]||{ok:0,no:[]};if(c)o.ok++;else{bad++;o.no.push(x)}};
 const R0=n=>{let s=n>>>0;Math.random=()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296}};
-const go=(cid,gov,seed)=>{R0(seed);const inn=[C[cid].gov.pm,...C[cid].gov.cab,...(C[cid].gov.sup||[])];SETUP.cid=cid;SETUP.pid=gov?C[cid].gov.pm:C[cid].parties.filter(p=>!p.np&&!p.fixed&&!inn.includes(p.id)).sort((a,b)=>b.tgt-a.tgt)[0].id;SETUP.mode='now';act('start');S.modal=null;S.queue=[];S.wkmode='q';S.elecT=S.t+14;PPL124.list()};
+const go=(cid,gov,seed)=>{R0(seed);const inn=[C[cid].gov.pm,...C[cid].gov.cab,...(C[cid].gov.sup||[])];SETUP.cid=cid;SETUP.pid=gov?C[cid].gov.pm:C[cid].parties.filter(p=>!p.np&&!p.fixed&&!inn.includes(p.id)).sort((a,b)=>b.tgt-a.tgt)[0].id;SETUP.mode='${modo}';act('start');S.modal=null;S.queue=[];S.wkmode='q';S.elecT=S.t+14;PPL124.list()};
 const tot=()=>Object.values(S.seats).reduce((a,b)=>a+b,0);
 const clean=()=>!JSON.stringify(S).includes('"ZZ"');
 const html=()=>{const h=(S.screen==='gov'?renderGov():S.screen==='ai'?renderAI():'')+(S.modal?renderModal():'');return !/undefined|NaN|\\[object/.test(h)};
@@ -27,6 +28,12 @@ const errs=[];const E0=console.log;
  st('rinuncia',()=>{loseLead('Prova.',{k:'cong'});press('min');press('molla');ok('rinuncia: torna la scelta',S.modal&&S.modal.kind==='dopo125'&&clean(),tag);press('fine');ok('chiudi: bilancio finale',S.screen==='over'&&/Prova|rinunciato/.test(S.over.why),tag)});
  st('erede',()=>{const h=PPL124.list()[0];h.her=1;h.st=70;h.b=80;passa125(h);ok('erede: gioco nei suoi panni',me().leader===h.n&&S.modal.res&&html(),tag);act('mclose');some(3);ok('erede: si continua',S.screen!=='over',tag)});
  st('salvataggio',()=>{loseLead('Prova.',{k:'cong'});press('min');press('mv:giro');S=JSON.parse(JSON.stringify(S));press('avanti');ok('minoranza: si può salvare e riaprire',!!S.min125&&S.min125.t0<S.t,tag)});
+
+ if('${modo}'==='seg'){const viva=()=>S.seg&&S.seg.on&&!S.seg.sus&&S.seg.conf>=50&&S.seg.cong>S.t&&Object.values(S.seg.loc).every(x=>x>=0&&x<=100);
+  st('seg sfiducia',()=>{S.seg.conf=5;S.unity=5;S.rival=null;initRival();S.rival.str=95;S.modal={kind:'segm',k:'dir'};forza(0,()=>act('seg','dir:fight'));ok('segretario: la sfiducia apre la scelta',S.modal&&S.modal.kind==='dopo125'&&S.screen!=='over'&&html(),tag);press('succ');act('mclose');ok('segretario: chi arriva ha una segreteria viva',viva(),tag);S.tab='par';ok('segretario: scheda leggibile',html(),tag)});
+  st('seg congresso',()=>{initRival();S.rival.str=95;S.modal={kind:'segm',k:'cong'};forza(0,()=>act('seg','cong:uni'));ok('segretario: il congresso perso apre la scelta',S.modal&&S.modal.kind==='dopo125',tag);press('min');ok('segretario: in minoranza la segreteria si ferma',S.min125&&!S.seg.on,tag);const c0=S.seg.conf;minor(tag,1);drain();ok('segretario: ripreso il partito, la segreteria riparte',S.screen==='campaign'||viva(),tag+' '+c0)});
+  st('seg nuovo',()=>{if((S.seats[S.me]||0)<3)return;const m0=S.seg.mem;S.modal={kind:'segm',k:'dir'};act('seg','dir:resign');ok('segretario: anche le dimissioni aprono la scelta',S.modal&&S.modal.kind==='dopo125',tag);press('new');press('fonda');drain();ok('segretario: il nuovo partito parte con meno iscritti',viva()&&S.seg.mem<m0,tag+' '+m0+' → '+S.seg.mem);S.tab='par';ok('segretario: scheda leggibile',html(),tag);some(3);ok('segretario: si continua',S.screen!=='over',tag)});
+  st('seg vinto',()=>{initRival();S.rival.str=50;S.seg.conf=40;S.cap=3;act('cong130','apri');forza(1,()=>act('cong130','si'));ok('segretario: vincere il congresso rassicura la direzione',S.seg.conf>=53,tag+' '+S.seg.conf)});}
 }));
 Object.entries(T).forEach(([n,o])=>console.log((o.no.length?'NO  ':'OK  ')+n+' · '+o.ok+' su '+(o.ok+o.no.length)+(o.no.length?' · '+o.no.slice(0,4).join(' | '):'')));
 errs.slice(0,12).forEach(e=>console.log('ERRORE '+e));console.log('FALLITE '+(bad+errs.length));

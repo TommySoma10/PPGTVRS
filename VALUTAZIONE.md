@@ -205,3 +205,16 @@ Resta aperto: in difficile chi parte dall'opposizione governa dopo un voto su ci
 ## Stato alla versione 143
 
 Fatto: spiegazioni di due righe la prima volta che si incontra una novità; Guida a indice invece di una pagina di circa 2.200 parole. Controllato con le prove automatiche (una volta sola, mai con la guida spenta, ogni finestra spiegata esiste) e a occhio su telefono e iPad, chiaro e scuro. Non provato con una persona che gioca per la prima volta: è la prova che conta di più.
+
+## Stato alla versione 144
+
+Fatto: le novità delle ultime versioni valgono anche da segretario e in carriera. Da segretario, due legislature, partito grande, sei Paesi, una partita per Paese:
+
+| Stile | Difficoltà | Guida persa v142 | Guida persa v144 |
+|---|---|---|---|
+| Gioca bene | Normale | 2 su 6 | 0 su 6 |
+| Gioca bene | Difficile | non misurato | 3 su 6 |
+| Non fa nulla | Normale | 2 su 6 | 3 su 6 |
+| Non fa nulla | Difficile | non misurato | 4 su 6 |
+
+Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.

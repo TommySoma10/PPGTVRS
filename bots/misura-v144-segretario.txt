@@ -1,0 +1,7 @@
+Versione 144 — modalità segretario, due legislature
+v142     compet norm grande       governo 80% voto 30.4 32.3 - camp 0.6 perse 2/6 err 0 cong 0
+v142     inerte norm grande       governo 30% voto 21.8 23.8 - camp -3.6 perse 2/6 err 0 cong 0
+v144     compet norm grande       governo 83% voto 28.9 29.3 - camp -0.1 perse 0/6 err 0 cong 0
+v144     compet hard grande       governo 33% voto 26.2 23.5 - camp -1.6 perse 3/6 err 0 cong 0
+v144     inerte norm grande       governo 17% voto 18.9 20.6 - camp -4.2 perse 3/6 err 0 cong 0
+v144     inerte hard grande       governo 8% voto 18.9 18.8 26.5 camp -6.8 perse 4/6 err 0 cong 0

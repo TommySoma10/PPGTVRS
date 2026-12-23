@@ -40,6 +40,7 @@ const IT=[
  {m:/^Com’è fatto il partito/,k:'orga',s:()=>{const o=ORG121.get(S.me);return ['Radicamento '+R(o.rad)+' · credibilità '+R(o.cre),o.cre<25?'dn':o.cre<35||o.rad<25?'wa':'']}},
  {m:/^Il tuo leader/,k:'lead',s:()=>[me().leader+' · carisma '+fmt1(me().ch),'']},
  {m:/^Le promesse/,k:'prom',s:()=>{const L=S.prog&&S.prog.list;if(!L)return ['Si presentano in campagna elettorale',''];const k=L.filter(i=>/^kept/.test(promStatus(i))).length,b=L.filter(i=>/^broken/.test(promStatus(i))).length;return [k+' mantenute su '+L.length+(b?' · '+b+(b===1?' tradita':' tradite'):''),b?'wa':'']}},
+ {m:/^Sul territorio/,k:'terr',s:()=>{const L=Object.entries(S.seg.loc).sort((a,b)=>a[1]-b[1]),n=id=>(CO().regions.find(r=>r.id===id)||{name:''}).name;return ['Radicamento medio '+R(L.reduce((a,x)=>a+x[1],0)/L.length)+' · il più debole: '+n(L[0][0])+', '+R(L[0][1]),'']}},
  {m:/^Obiettivi di carriera/,k:'obie',s:()=>[Object.keys(S.goalsDone||{}).length+' raggiunti su '+(S.goals||[]).length,'']},
  {m:/^Carriera$/,k:'carr',t:'La tua carriera',s:()=>[fmt0(careerScore())+' punti storici','']},
  {m:/^Piazza e potere/,k:'piaz',s:()=>['Tensione sociale '+R(S.unrest||0)+' su 100',S.unrest>60?'dn':S.unrest>40?'wa':'']},
@@ -96,7 +97,7 @@ const rows=(got,keys)=>{const w=h=>/<span class="chip dn">Attenzione/.test(h.sli
 const inject=(h,x)=>{const i=h.lastIndexOf('</div>');return /<div class="grid g2">/.test(h)&&i>=0?h.slice(0,i)+x+h.slice(i):h+'<div class="grid g2" style="align-items:start">'+x+'</div>'};
 
 /* ---------- Partito ---------- */
-const PA=[['Chi conta nel partito',['conto','giud','pers','sfid','corr','grup']],['Il tuo partito',['orga','lead','prom']],['La tua storia',['obie','carr']],['Piazza e territori',['piaz','indi','rico']]];
+const PA=[['La tua segreteria',['terr']],['Chi conta nel partito',['conto','giud','pers','sfid','corr','grup']],['Il tuo partito',['orga','lead','prom']],['La tua storia',['obie','carr']],['Piazza e territori',['piaz','indi','rico']]];
 const _pt=partyTab;partyTab=function(){const h0=_pt.apply(this,arguments);try{const [h,g]=pull(h0,PA.flatMap(x=>x[1]));return inject(h,PA.map(([t,k])=>list(t,rows(g,k))).join(''))}catch(e){console.log('128 par',e.message);return h0}};
 /* il gruppo parlamentare: righe basse, prima i più in vista */
 const _mc=mpsCard;mpsCard=function(){const h=_mc.apply(this,arguments);if(!h)return h;try{const note=(/<p class="note"[\s\S]*?<\/p>/.exec(h)||[''])[0],L=S.mps,free=Object.keys(MPROLE).some(r=>!L.some(x=>x.role===r)),v=m=>(m.role?20:0)+(m.star?10:0)+m.sk,all=S.ui.mp128;

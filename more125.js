@@ -1,7 +1,7 @@
 /* ===== v138: perdere il partito non è la fine — minoranza interna, nuovo partito, passaggio di consegne ===== */
 (function(){
 const E_=s=>esc(s),pick=a=>a[Math.floor(RNG()*a.length)],pc=x=>fmt1(x*100)+'%',Z='ZZ';
-const can=()=>!!(S&&S.P&&S.P[S.me]&&!S.preview&&!S.seg&&!S.hot&&!CO().city&&!(S.car&&S.car.phase)&&(!S.regime||S.regime==='dem'));
+const can=()=>!!(S&&S.P&&S.P[S.me]&&!S.preview&&!S.hot&&!CO().city&&!(S.car&&S.car.phase==='loc')&&(!S.regime||S.regime==='dem'));
 const A=()=>S&&S.min125,share=p=>computeShares().nat[p]||0;
 const PF=['sty','tr','val','age','home','bio'];const prof=P=>{const o={};PF.forEach(k=>o[k]=P[k]===undefined?null:JSON.parse(JSON.stringify(P[k])));return o};
 const you=()=>({nm:me().leader,ch:me().ch,prof:prof(me())});

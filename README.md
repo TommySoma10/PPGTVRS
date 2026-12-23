@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 143** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 144** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -436,3 +436,10 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - `more131.js`: la prima volta che apri una finestra o una scheda nuova compaiono due righe che la spiegano, poi non tornano più (vale per tutte le partite sul dispositivo). 21 finestre, 12 schede di gioco, 7 schede di campagna. Con i consigli della guida spenti non compaiono.
 - La Guida è un indice: sei gruppi e 32 voci da aprire al tocco. In fondo, «Rivedi le spiegazioni della prima volta».
 - Prove: `node bots/prova-regole.js` (52 regole; `PARTE=1` e `PARTE=2` girano insieme).
+
+## v144 — Le novità anche da segretario, in carriera e in città
+- `more132.js`: chi gioca da segretario (o in carriera, dopo le primarie) non chiude più la partita con una sfiducia, un congresso perso o le dimissioni. Si può restare in minoranza, fondare un partito o continuare nei panni di chi arriva; la segreteria si ferma e riparte di conseguenza.
+- Piani degli altri leader, voci e notizie false, persone del partito e sfidante interno arrivano anche in queste modalità. In città arrivano le voci adatte a chi amministra, non i piani. Nelle sfide storiche c'era già tutto dalla v139.
+- Congresso ordinario del segretario: contava troppo il caso (chi guidava bene perdeva circa una volta su tre). Ora conta come hai guidato il partito, e la probabilità è scritta sui pulsanti.
+- Guida: tolta la frase superata su quando finisce la carriera. Scheda Partito del segretario: le regioni stanno in una riga da aprire.
+- Prove: `node bots/prova-sconfitta.js MODO=seg`, `node bots/gioca.js MODO=seg`.

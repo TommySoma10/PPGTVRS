@@ -161,24 +161,29 @@ function segAct(v){const g=S.seg;if(!g||!g.on)return;const p=v.split(':');const 
  else if(k==='cong'){segCongDecide(p[1])}
  render()}
 window.segAct=segAct;
+/* probabilità: si leggono sui pulsanti, e dipendono da come hai guidato il partito */
+const locM=()=>avg(Object.values(S.seg.loc));
+const segCongP=c=>{const g=S.seg,R=(initRival(),S.rival);return clamp(.5+(g.conf-45)/85+(locM()-45)/250-(R.str-20)/160+(c==='uni'?.04:.09),.08,.95)};
+const segDirP=c=>{const g=S.seg,R=(initRival(),S.rival);return c==='fight'?clamp(g.conf/100+(S.unity-50)/200-R.str/400+.08,.05,.88):clamp(.3+locM()/200+(S.unity-50)/250+g.mem/4000-R.str/400,.08,.85)};
+window.SEGP={cong:segCongP,dir:segDirP};
 function segDirDecide(c){const g=S.seg;const m=S.modal;
  if(c==='resign'){S.over={why:'Ti sei dimesso da segretario di '+me().name+'.'};S.screen='over';S.modal=null;return}
  const R=(initRival(),S.rival);let pw;
- if(c==='fight')pw=clamp(g.conf/100+(S.unity-50)/200-R.str/400+.08,.05,.88);
- else{if(S.cap<2)return;S.cap-=2;pw=clamp(.3+avg(Object.values(g.loc))/200+(S.unity-50)/250+g.mem/4000-R.str/400,.08,.85)}
+ if(c==='fight')pw=segDirP('fight');
+ else{if(S.cap<2)return;S.cap-=2;pw=segDirP('cong')}
  const ok=RNG()<pw;
  if(ok){g.conf=clamp(g.conf+24,0,100);g.low=0;S.unity=clamp(S.unity+4,0,100);S.modal={kind:'segm',k:'res',t:'Resisti',tx:(c==='fight'?'La direzione ti conferma con il voto di '+Math.round(pw*100)+'% dei consiglieri: per ora sei ancora segretario.':'La base ti dà ragione al congresso: per ora sei ancora segretario.')+' La fiducia risale.'};logm('Superi il voto di sfiducia.')}
  else{S.over={why:c==='fight'?'La direzione nazionale ti ha sfiduciato: non sei più segretario di '+me().name+'.':'Il congresso straordinario ti ha mandato a casa: non sei più segretario di '+me().name+'.'};S.screen='over';S.modal=null}}
 function segCongDecide(c){const g=S.seg;const R=(initRival(),S.rival);
- let pw=clamp(.5+(g.conf-50)/120+(avg(Object.values(g.loc))-45)/300-R.str/220+(c==='uni'?.04:0),.1,.92);
- if(c==='open'){if(S.cap<1)return;S.cap--;pw=clamp(pw+.08,.1,.93)}
+ const pw=segCongP(c);
+ if(c==='open'){if(S.cap<1)return;S.cap--}
  const ok=RNG()<pw;g.cong=S.t+12;
- if(ok){g.conf=clamp(g.conf+15,0,100);R.str=Math.max(8,R.str-15);S.unity=clamp(S.unity+(c==='open'?3:5),0,100);S.modal={kind:'segm',k:'res',t:'Vinci il congresso',tx:'Il congresso ti rieleggerà segretario con il '+Math.round(pw*100)+'% dei delegati. Il partito è più unito.'};logm('Rieletto segretario al congresso.')}
+ if(ok){g.conf=clamp(g.conf+15,0,100);R.str=Math.max(8,R.str-15);S.unity=clamp(S.unity+(c==='open'?3:5),0,100);S.modal={kind:'segm',k:'res',t:'Vinci il congresso',tx:'Il congresso ti conferma alla segreteria con il '+Math.round(pw*100)+'% dei delegati. Il partito è più unito.'};logm('Rieletto segretario al congresso.')}
  else{S.over={why:'Hai perso il congresso: '+R.name+' è il nuovo segretario di '+me().name+'.'};S.screen='over';S.modal=null}}
 window.segModal=function(m){
  if(m.k==='res')return `<div class="kick">Partito</div><h2>${esc(m.t)}</h2><p class="lead" style="margin:10px 0">${esc(m.tx)}</p><button class="btn pri" data-a="mclose" style="width:100%">Continua</button>`;
- if(m.k==='dir'){const g=S.seg;return `<div class="kick">Direzione nazionale</div><h2>Mozione di sfiducia al segretario</h2><p class="lead" style="margin:10px 0">Dopo i risultati e le tensioni interne, la minoranza raccoglie le firme per chiedere le tue dimissioni. Fiducia attuale: ${Math.round(g.conf)} su 100, unità del partito ${Math.round(S.unity)}.</p><div class="stack"><button class="btn" data-a="seg" data-v="dir:fight"><b>Affronta la direzione</b><span>Si vota subito. Più alta è la fiducia, più è facile</span></button><button class="btn" data-a="seg" data-v="dir:cong" ${S.cap<2?'disabled':''}><b>Appellati ai militanti · 2</b><span>Congresso straordinario: conta il radicamento</span></button><button class="btn" data-a="seg" data-v="dir:resign"><b>Dimettiti</b><span>Lasci con dignità. Fine della partita</span></button></div>`}
- if(m.k==='cong'){const g=S.seg;return `<div class="kick">Congresso nazionale</div><h2>Si vota per la segreteria</h2><p class="lead" style="margin:10px 0">Ogni tre anni i delegati scelgono il segretario. Sfida ${esc((initRival(),S.rival).name)}, forte del ${Math.round(S.rival.str)} per cento nella sua area. Fiducia: ${Math.round(g.conf)}, radicamento medio ${Math.round(avg(Object.values(g.loc)))}.</p><div class="stack"><button class="btn" data-a="seg" data-v="cong:uni"><b>Mozione unitaria</b><span>Cerchi l’accordo con le correnti</span></button><button class="btn" data-a="seg" data-v="cong:open" ${S.cap<1?'disabled':''}><b>Sfida aperta con la base · 1</b><span>Più rischi di spaccature, più voti dai militanti</span></button></div>`}
+ if(m.k==='dir'){const g=S.seg;return `<div class="kick">Direzione nazionale</div><h2>Mozione di sfiducia al segretario</h2><p class="lead" style="margin:10px 0">Dopo i risultati e le tensioni interne, la minoranza raccoglie le firme per chiedere le tue dimissioni. Fiducia attuale: ${Math.round(g.conf)} su 100, unità del partito ${Math.round(S.unity)}.</p><div class="stack"><button class="btn" data-a="seg" data-v="dir:fight"><b>Affronta la direzione</b><span>Possibilità di farcela: circa ${Math.round(segDirP('fight')*100)}%. Conta la fiducia</span></button><button class="btn" data-a="seg" data-v="dir:cong" ${S.cap<2?'disabled':''}><b>Appellati ai militanti · 2</b><span>Possibilità di farcela: circa ${Math.round(segDirP('cong')*100)}%. Conta il radicamento</span></button><button class="btn" data-a="seg" data-v="dir:resign"><b>Dimettiti</b><span>Lasci la guida, poi scegli tu come continuare</span></button></div>`}
+ if(m.k==='cong'){const g=S.seg;return `<div class="kick">Congresso nazionale</div><h2>Si vota per la segreteria</h2><p class="lead" style="margin:10px 0">Ogni tre anni i delegati scelgono il segretario. Sfida ${esc((initRival(),S.rival).name)}, forte del ${Math.round(S.rival.str)} per cento nella sua area. Fiducia: ${Math.round(g.conf)}, radicamento medio ${Math.round(avg(Object.values(g.loc)))}.</p><div class="stack"><button class="btn" data-a="seg" data-v="cong:uni"><b>Mozione unitaria</b><span>Possibilità di vincere: circa ${Math.round(segCongP('uni')*100)}%. Unità +5</span></button><button class="btn" data-a="seg" data-v="cong:open" ${S.cap<1?'disabled':''}><b>Sfida aperta con la base · 1</b><span>Possibilità di vincere: circa ${Math.round(segCongP('open')*100)}%. Unità +3</span></button></div>`}
  return ''};
 const _sc=startCampaign;startCampaign=function(){if(S&&S.seg&&S.seg.on){const aq=avg(Object.values(S.seg.lq));S.P[S.me].base+=(aq-50)/800;const lm=avg(Object.values(S.seg.loc));S.P[S.me].base+=(lm-45)/1600;logm('Le liste e la struttura sul territorio pesano sul voto: liste '+Math.round(aq)+', radicamento '+Math.round(lm)+'.')}return _sc.apply(this,arguments)};
 

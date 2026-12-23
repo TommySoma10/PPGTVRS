@@ -3,7 +3,7 @@
 const E_=s=>esc(s),pick=a=>a[Math.floor(RNG()*a.length)];
 const inC=()=>!!(S&&S.screen==='campaign'&&S.camp);/* v142: anche in campagna */
 const CAP=()=>inC()?S.camp.act:S.cap,PAY=n=>{if(!n)return;if(inC()){S.camp.act-=n;try{CM().en=Math.max(0,CM().en-n)}catch(e){}}else S.cap-=n},T=()=>inC()?S.t+S.camp.week/100:S.t;
-const on=()=>!!(S&&S.P&&S.P[S.me]&&(((S.screen==='gov'||S.screen==='ai')&&S.gov&&S.gov.pm)||inC())&&!S.preview&&!S.over&&!S.dopo125&&!S.min125&&!S.seg&&!S.hot&&!CO().city&&!(S.car&&S.car.phase)&&(!S.regime||S.regime==='dem'));
+const on=()=>!!(S&&S.P&&S.P[S.me]&&(((S.screen==='gov'||S.screen==='ai')&&S.gov&&S.gov.pm)||inC())&&!S.preview&&!S.over&&!S.dopo125&&!S.min125&&!S.hot&&!CO().city&&!(S.car&&S.car.phase==='loc')&&(!S.regime||S.regime==='dem'));
 const pm=()=>!!S.gov&&S.gov.pm===S.me,L_=p=>S.P[p].leader,all=v=>GROUPS.forEach(g=>gm(S.me,g.id,v)),UN=v=>S.unity=clamp(S.unity+v,0,100),CR=v=>window.ORG121&&ORG121.add(S.me,'cre',v),cre=()=>window.ORG121?ORG121.get(S.me).cre:54;
 const PS=(p,v)=>{if(S.gov&&S.gov.psat&&S.gov.psat[p]!=null)S.gov.psat[p]=clamp(S.gov.psat[p]+v,0,100)},RE=(p,v)=>S.rel[p]=clamp((S.rel[p]||0)+v,-60,60);
 const real=p=>S.P[p]&&!S.P[p].np&&!S.P[p].fixed&&!S.P[p].abst&&p!=='TEC';

@@ -8132,24 +8132,29 @@ function segAct(v){const g=S.seg;if(!g||!g.on)return;const p=v.split(':');const 
  else if(k==='cong'){segCongDecide(p[1])}
  render()}
 window.segAct=segAct;
+/* probabilità: si leggono sui pulsanti, e dipendono da come hai guidato il partito */
+const locM=()=>avg(Object.values(S.seg.loc));
+const segCongP=c=>{const g=S.seg,R=(initRival(),S.rival);return clamp(.5+(g.conf-45)/85+(locM()-45)/250-(R.str-20)/160+(c==='uni'?.04:.09),.08,.95)};
+const segDirP=c=>{const g=S.seg,R=(initRival(),S.rival);return c==='fight'?clamp(g.conf/100+(S.unity-50)/200-R.str/400+.08,.05,.88):clamp(.3+locM()/200+(S.unity-50)/250+g.mem/4000-R.str/400,.08,.85)};
+window.SEGP={cong:segCongP,dir:segDirP};
 function segDirDecide(c){const g=S.seg;const m=S.modal;
  if(c==='resign'){S.over={why:'Ti sei dimesso da segretario di '+me().name+'.'};S.screen='over';S.modal=null;return}
  const R=(initRival(),S.rival);let pw;
- if(c==='fight')pw=clamp(g.conf/100+(S.unity-50)/200-R.str/400+.08,.05,.88);
- else{if(S.cap<2)return;S.cap-=2;pw=clamp(.3+avg(Object.values(g.loc))/200+(S.unity-50)/250+g.mem/4000-R.str/400,.08,.85)}
+ if(c==='fight')pw=segDirP('fight');
+ else{if(S.cap<2)return;S.cap-=2;pw=segDirP('cong')}
  const ok=RNG()<pw;
  if(ok){g.conf=clamp(g.conf+24,0,100);g.low=0;S.unity=clamp(S.unity+4,0,100);S.modal={kind:'segm',k:'res',t:'Resisti',tx:(c==='fight'?'La direzione ti conferma con il voto di '+Math.round(pw*100)+'% dei consiglieri: per ora sei ancora segretario.':'La base ti dà ragione al congresso: per ora sei ancora segretario.')+' La fiducia risale.'};logm('Superi il voto di sfiducia.')}
  else{S.over={why:c==='fight'?'La direzione nazionale ti ha sfiduciato: non sei più segretario di '+me().name+'.':'Il congresso straordinario ti ha mandato a casa: non sei più segretario di '+me().name+'.'};S.screen='over';S.modal=null}}
 function segCongDecide(c){const g=S.seg;const R=(initRival(),S.rival);
- let pw=clamp(.5+(g.conf-50)/120+(avg(Object.values(g.loc))-45)/300-R.str/220+(c==='uni'?.04:0),.1,.92);
- if(c==='open'){if(S.cap<1)return;S.cap--;pw=clamp(pw+.08,.1,.93)}
+ const pw=segCongP(c);
+ if(c==='open'){if(S.cap<1)return;S.cap--}
  const ok=RNG()<pw;g.cong=S.t+12;
- if(ok){g.conf=clamp(g.conf+15,0,100);R.str=Math.max(8,R.str-15);S.unity=clamp(S.unity+(c==='open'?3:5),0,100);S.modal={kind:'segm',k:'res',t:'Vinci il congresso',tx:'Il congresso ti rieleggerà segretario con il '+Math.round(pw*100)+'% dei delegati. Il partito è più unito.'};logm('Rieletto segretario al congresso.')}
+ if(ok){g.conf=clamp(g.conf+15,0,100);R.str=Math.max(8,R.str-15);S.unity=clamp(S.unity+(c==='open'?3:5),0,100);S.modal={kind:'segm',k:'res',t:'Vinci il congresso',tx:'Il congresso ti conferma alla segreteria con il '+Math.round(pw*100)+'% dei delegati. Il partito è più unito.'};logm('Rieletto segretario al congresso.')}
  else{S.over={why:'Hai perso il congresso: '+R.name+' è il nuovo segretario di '+me().name+'.'};S.screen='over';S.modal=null}}
 window.segModal=function(m){
  if(m.k==='res')return `<div class="kick">Partito</div><h2>${esc(m.t)}</h2><p class="lead" style="margin:10px 0">${esc(m.tx)}</p><button class="btn pri" data-a="mclose" style="width:100%">Continua</button>`;
- if(m.k==='dir'){const g=S.seg;return `<div class="kick">Direzione nazionale</div><h2>Mozione di sfiducia al segretario</h2><p class="lead" style="margin:10px 0">Dopo i risultati e le tensioni interne, la minoranza raccoglie le firme per chiedere le tue dimissioni. Fiducia attuale: ${Math.round(g.conf)} su 100, unità del partito ${Math.round(S.unity)}.</p><div class="stack"><button class="btn" data-a="seg" data-v="dir:fight"><b>Affronta la direzione</b><span>Si vota subito. Più alta è la fiducia, più è facile</span></button><button class="btn" data-a="seg" data-v="dir:cong" ${S.cap<2?'disabled':''}><b>Appellati ai militanti · 2</b><span>Congresso straordinario: conta il radicamento</span></button><button class="btn" data-a="seg" data-v="dir:resign"><b>Dimettiti</b><span>Lasci con dignità. Fine della partita</span></button></div>`}
- if(m.k==='cong'){const g=S.seg;return `<div class="kick">Congresso nazionale</div><h2>Si vota per la segreteria</h2><p class="lead" style="margin:10px 0">Ogni tre anni i delegati scelgono il segretario. Sfida ${esc((initRival(),S.rival).name)}, forte del ${Math.round(S.rival.str)} per cento nella sua area. Fiducia: ${Math.round(g.conf)}, radicamento medio ${Math.round(avg(Object.values(g.loc)))}.</p><div class="stack"><button class="btn" data-a="seg" data-v="cong:uni"><b>Mozione unitaria</b><span>Cerchi l’accordo con le correnti</span></button><button class="btn" data-a="seg" data-v="cong:open" ${S.cap<1?'disabled':''}><b>Sfida aperta con la base · 1</b><span>Più rischi di spaccature, più voti dai militanti</span></button></div>`}
+ if(m.k==='dir'){const g=S.seg;return `<div class="kick">Direzione nazionale</div><h2>Mozione di sfiducia al segretario</h2><p class="lead" style="margin:10px 0">Dopo i risultati e le tensioni interne, la minoranza raccoglie le firme per chiedere le tue dimissioni. Fiducia attuale: ${Math.round(g.conf)} su 100, unità del partito ${Math.round(S.unity)}.</p><div class="stack"><button class="btn" data-a="seg" data-v="dir:fight"><b>Affronta la direzione</b><span>Possibilità di farcela: circa ${Math.round(segDirP('fight')*100)}%. Conta la fiducia</span></button><button class="btn" data-a="seg" data-v="dir:cong" ${S.cap<2?'disabled':''}><b>Appellati ai militanti · 2</b><span>Possibilità di farcela: circa ${Math.round(segDirP('cong')*100)}%. Conta il radicamento</span></button><button class="btn" data-a="seg" data-v="dir:resign"><b>Dimettiti</b><span>Lasci la guida, poi scegli tu come continuare</span></button></div>`}
+ if(m.k==='cong'){const g=S.seg;return `<div class="kick">Congresso nazionale</div><h2>Si vota per la segreteria</h2><p class="lead" style="margin:10px 0">Ogni tre anni i delegati scelgono il segretario. Sfida ${esc((initRival(),S.rival).name)}, forte del ${Math.round(S.rival.str)} per cento nella sua area. Fiducia: ${Math.round(g.conf)}, radicamento medio ${Math.round(avg(Object.values(g.loc)))}.</p><div class="stack"><button class="btn" data-a="seg" data-v="cong:uni"><b>Mozione unitaria</b><span>Possibilità di vincere: circa ${Math.round(segCongP('uni')*100)}%. Unità +5</span></button><button class="btn" data-a="seg" data-v="cong:open" ${S.cap<1?'disabled':''}><b>Sfida aperta con la base · 1</b><span>Possibilità di vincere: circa ${Math.round(segCongP('open')*100)}%. Unità +3</span></button></div>`}
  return ''};
 const _sc=startCampaign;startCampaign=function(){if(S&&S.seg&&S.seg.on){const aq=avg(Object.values(S.seg.lq));S.P[S.me].base+=(aq-50)/800;const lm=avg(Object.values(S.seg.loc));S.P[S.me].base+=(lm-45)/1600;logm('Le liste e la struttura sul territorio pesano sul voto: liste '+Math.round(aq)+', radicamento '+Math.round(lm)+'.')}return _sc.apply(this,arguments)};
 
@@ -11174,7 +11179,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='143';
+window.GAME_VERSION='144';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -14299,7 +14304,7 @@ function card(){const o=org(S.me),A=S.orgA||{},cap=S.cap,busy=S.orgT!=null&&S.t-
  const up=t=>E_(t[0].toUpperCase()+t.slice(1));
  const ch=(t,k,T)=>`<div style="border-top:1px solid var(--line);padding-top:8px;margin-top:10px"><div class="lbl">${t}</div><b>${E_(T[o[k]][0])}</b><p style="margin:2px 0 6px;font-size:.88em;color:var(--muted)">${up(T[o[k]][1])}.</p>${busy?'':`<details><summary style="cursor:pointer;padding:8px 0;color:var(--accent);font-weight:600">Cambia${c?' · 2':' · gratis'}</summary><div class="stack" style="gap:6px;margin-top:4px">${Object.keys(T).filter(x=>x!==o[k]).map(x=>`<button class="btn" data-a="org121" data-v="${k}:${x}" ${cap<c?'disabled':''} style="text-align:left"><b>${E_(T[x][0])}</b><span>${up(T[x][1])}.</span></button>`).join('')}</div></details>`}</div>`;
  return `<div class="card"><h3>Com’è fatto il partito</h3><div class="stack">${m('Radicamento',o.rad,wd(o.rad),'Circoli e iscritti: in campagna i militanti portano voti ogni settimana e i comizi rendono di più; dopo, i voti conquistati scappano meno. Senza cura cala piano.','rad','Apri nuovi circoli')}${m('Credibilità',o.cre,wdF(o.cre),'Sale con promesse mantenute e leggi sui tuoi temi, scende se cambi linea o tradisci un impegno. Pesa su campagna e alleanze.','cre','Giornata di trasparenza')}</div>${ch('Chi paga','fin',FIN)}${ch('Chi decide','gui',GUI)}<p class="note" style="margin-top:8px">${free()?'Nel primo trimestre puoi cambiare gratis.':busy?'Hai già cambiato le regole quest’anno: si potrà di nuovo tra '+(4-(S.t-S.orgT))+' trimestri.':'Cambiare costa 2 azioni e 5 punti di unità, una volta l’anno.'}</p></div>`}
-const _pt=partyTab;partyTab=function(){let h=_pt.apply(this,arguments);try{if(!CO().city&&!(S.car&&S.car.phase)){const i=h.indexOf('<div class="card"><h3>Il tuo leader');if(i>=0)h=h.slice(0,i)+card()+h.slice(i)}}catch(e){console.log('121',e.message)}return h};
+const _pt=partyTab;partyTab=function(){let h=_pt.apply(this,arguments);try{if(!CO().city&&!(S.car&&S.car.phase==='loc')){const i=h.indexOf('<div class="card"><h3>Il tuo leader');if(i>=0)h=h.slice(0,i)+card()+h.slice(i)}}catch(e){console.log('121',e.message)}return h};
 const _ac=act;act=function(a,v){if(a==='mp'&&/^promo:/.test(v)){const [,i,k]=v.split(':'),m=S.mps&&S.mps[+i];if(!m||m.role||S.cap<1)return;if(!k){openModal({kind:'mprole121',i:+i});render();return}
   if(!ROLE[k]||inR(k))return;S.cap--;m.role=k;m.loy=clamp(m.loy+1,1,5);logm('Affidi a '+m.n+' il ruolo di '+ROLE[k][0].toLowerCase()+'.');if(S.modal&&S.modal.kind==='mprole121')popModal();render();return}
  if(a!=='org121')return _ac.apply(this,arguments);
@@ -14410,7 +14415,7 @@ const _hm=helpModal;helpModal=function(){let h=_hm.apply(this,arguments);const i
 const pick=a=>a[Math.floor(RNG()*a.length)],E_=s=>esc(s);
 const W=()=>S.t*13+(S.wk||0);
 const isOpp=()=>!!(S&&S.gov&&S.gov.pm&&S.gov.pm!==S.me&&S.P[S.gov.pm]&&!S.gov.cab.includes(S.me)&&!S.gov.sup.includes(S.me));
-const on=()=>!!(S&&S.P&&S.screen==='ai'&&!S.preview&&!S.over&&!S.hot&&!S.min125&&!CO().city&&!(S.car&&S.car.phase)&&isOpp());
+const on=()=>!!(S&&S.P&&S.screen==='ai'&&!S.preview&&!S.over&&!S.hot&&!S.min125&&!CO().city&&!(S.car&&S.car.phase==='loc')&&isOpp());
 /* ---------- scorciatoie per gli effetti ---------- */
 const all=v=>GROUPS.forEach(g=>gm(S.me,g.id,v)),g=(k,v)=>k.split(' ').forEach(x=>gm(S.me,x,v));
 const UN=v=>S.unity=clamp(S.unity+v,0,100),CR=v=>window.ORG121&&ORG121.add(S.me,'cre',v),RA=v=>window.ORG121&&ORG121.add(S.me,'rad',v),CH=v=>ch(S.me,v);
@@ -14672,7 +14677,7 @@ const tr=OEV.find(e=>e.id==='o7transfuga');if(tr)tr.ch[0]=['Accoglilo',()=>{gm(S
 /* ===== v138: persone, non numeri — fino a dieci figure del partito con carattere, ambizione e memoria ===== */
 (function(){
 const E_=s=>esc(s),pick=a=>a[Math.floor(RNG()*a.length)];
-const on=()=>!!(S&&S.P&&S.P[S.me]&&(S.screen==='gov'||S.screen==='ai')&&!S.preview&&!S.over&&!S.seg&&!S.hot&&!S.min125&&!CO().city&&!(S.car&&S.car.phase));
+const on=()=>!!(S&&S.P&&S.P[S.me]&&(S.screen==='gov'||S.screen==='ai')&&!S.preview&&!S.over&&!S.hot&&!S.min125&&!CO().city&&!(S.car&&S.car.phase==='loc'));
 const TR={leal:['Lealtà di ferro','Frena chi trama contro di te e pesa a tuo favore in un congresso'],amb:['Grande ambizione','Cresce in fretta. Se si sente fuori dai giochi, punta al tuo posto'],omb:['Gioco d’ombra','Sa tutto di tutti: utile se è con te, un pericolo se non lo è'],
  tec:['Testa da tecnico','Porta credibilità, ma non firma quello in cui non crede'],pia:['Voce di piazza','Porta radicamento, ma parla senza chiedere permesso'],pru:['Passo prudente','Tiene unito il partito'],pri:['Principi saldi','Porta credibilità e non perdona le promesse tradite']};
 const KEYS=Object.keys(TR);
@@ -14806,7 +14811,7 @@ const _hm=helpModal;helpModal=function(){let h=_hm.apply(this,arguments);const i
 /* ===== v138: perdere il partito non è la fine — minoranza interna, nuovo partito, passaggio di consegne ===== */
 (function(){
 const E_=s=>esc(s),pick=a=>a[Math.floor(RNG()*a.length)],pc=x=>fmt1(x*100)+'%',Z='ZZ';
-const can=()=>!!(S&&S.P&&S.P[S.me]&&!S.preview&&!S.seg&&!S.hot&&!CO().city&&!(S.car&&S.car.phase)&&(!S.regime||S.regime==='dem'));
+const can=()=>!!(S&&S.P&&S.P[S.me]&&!S.preview&&!S.hot&&!CO().city&&!(S.car&&S.car.phase==='loc')&&(!S.regime||S.regime==='dem'));
 const A=()=>S&&S.min125,share=p=>computeShares().nat[p]||0;
 const PF=['sty','tr','val','age','home','bio'];const prof=P=>{const o={};PF.forEach(k=>o[k]=P[k]===undefined?null:JSON.parse(JSON.stringify(P[k])));return o};
 const you=()=>({nm:me().leader,ch:me().ch,prof:prof(me())});
@@ -14947,7 +14952,7 @@ const _hm=helpModal;helpModal=function(){let h=_hm.apply(this,arguments);const i
 const E_=s=>esc(s),pick=a=>a[Math.floor(RNG()*a.length)];
 const inC=()=>!!(S&&S.screen==='campaign'&&S.camp);/* v142: anche in campagna */
 const CAP=()=>inC()?S.camp.act:S.cap,PAY=n=>{if(!n)return;if(inC()){S.camp.act-=n;try{CM().en=Math.max(0,CM().en-n)}catch(e){}}else S.cap-=n},T=()=>inC()?S.t+S.camp.week/100:S.t;
-const on=()=>!!(S&&S.P&&S.P[S.me]&&(((S.screen==='gov'||S.screen==='ai')&&S.gov&&S.gov.pm)||inC())&&!S.preview&&!S.over&&!S.dopo125&&!S.min125&&!S.seg&&!S.hot&&!CO().city&&!(S.car&&S.car.phase)&&(!S.regime||S.regime==='dem'));
+const on=()=>!!(S&&S.P&&S.P[S.me]&&(((S.screen==='gov'||S.screen==='ai')&&S.gov&&S.gov.pm)||inC())&&!S.preview&&!S.over&&!S.dopo125&&!S.min125&&!S.hot&&!CO().city&&!(S.car&&S.car.phase==='loc')&&(!S.regime||S.regime==='dem'));
 const pm=()=>!!S.gov&&S.gov.pm===S.me,L_=p=>S.P[p].leader,all=v=>GROUPS.forEach(g=>gm(S.me,g.id,v)),UN=v=>S.unity=clamp(S.unity+v,0,100),CR=v=>window.ORG121&&ORG121.add(S.me,'cre',v),cre=()=>window.ORG121?ORG121.get(S.me).cre:54;
 const PS=(p,v)=>{if(S.gov&&S.gov.psat&&S.gov.psat[p]!=null)S.gov.psat[p]=clamp(S.gov.psat[p]+v,0,100)},RE=(p,v)=>S.rel[p]=clamp((S.rel[p]||0)+v,-60,60);
 const real=p=>S.P[p]&&!S.P[p].np&&!S.P[p].fixed&&!S.P[p].abst&&p!=='TEC';
@@ -15068,7 +15073,7 @@ const _hm=helpModal;helpModal=function(){let h=_hm.apply(this,arguments);const i
 const E_=s=>esc(s),pick=a=>a[Math.floor(RNG()*a.length)],PER=()=>inC()?'a settimana':'a trimestre';
 const inC=()=>!!(S&&S.screen==='campaign'&&S.camp);/* v142: anche in campagna */
 const CAP=()=>inC()?S.camp.act:S.cap,PAY=n=>{if(!n)return;if(inC()){S.camp.act-=n;try{CM().en=Math.max(0,CM().en-n)}catch(e){}}else S.cap-=n},T=()=>inC()?S.t+S.camp.week/100:S.t;
-const on=()=>!!(S&&S.P&&S.P[S.me]&&(((S.screen==='gov'||S.screen==='ai')&&S.gov&&S.gov.pm)||inC())&&!S.preview&&!S.over&&!S.dopo125&&!S.min125&&!S.seg&&!S.hot&&!CO().city&&!(S.car&&S.car.phase)&&(!S.regime||S.regime==='dem'));
+const on=()=>!!(S&&S.P&&S.P[S.me]&&(((S.screen==='gov'||S.screen==='ai')&&S.gov&&S.gov.pm)||inC())&&!S.preview&&!S.over&&!S.dopo125&&!S.min125&&!S.hot&&!(CO().city&&S.car)&&!(S.car&&S.car.phase==='loc')&&(!S.regime||S.regime==='dem'));
 const pm=()=>!!S.gov&&S.gov.pm===S.me,L_=p=>S.P[p].leader,ALL=(p,v)=>GROUPS.forEach(g=>gm(p,g.id,v)),UN=v=>S.unity=clamp(S.unity+v,0,100),CR=(p,v)=>window.ORG121&&ORG121.add(p,'cre',v),cre=()=>window.ORG121?ORG121.get(S.me).cre:54;
 const real=p=>S.P[p]&&!S.P[p].np&&!S.P[p].fixed&&!S.P[p].abst&&p!=='TEC',riv=()=>{const sh=computeShares().nat;return PIDS().filter(p=>p!==S.me&&real(p)&&(sh[p]>=.03||(S.gov&&govPartners().includes(p)))).sort((a,b)=>sh[b]-sh[a])};
 const GN=g=>((GROUPS.find(x=>x.id===g)||{}).name||'').toLowerCase(),RE=(p,v)=>S.rel[p]=clamp((S.rel[p]||0)+v,-60,60),HT=p=>(S.P[p].tr||[]).includes('scand');
@@ -15101,7 +15106,9 @@ const pDen=v=>clamp(.36+cre()*.0065+(shield()?.14:0)-I().cl*.0032-v.st*.0016+(v.
 const pSrc=()=>clamp(.5+(shield()?.2:0)-I().cl*.001,.2,.85);
 const pTrue=()=>clamp(.3+(54-cre())*.006+(HT(S.me)?.18:0)-(shield()?.06:0),.08,.7);
 
-function born(){const i=I(),fr=VO.filter(x=>!i.seen.includes(x.id));if(!fr.length){i.seen=i.seen.slice(-4)}const x=pick(fr.length?fr:VO.filter(y=>!i.seen.includes(y.id)));i.seen.push(x.id);
+/* in città restano le voci che riguardano chi amministra una città */
+const URB=['cassa','audio','laurea','casa','parente','foto','cene','spesa','patto'];
+function born(){const i=I(),VL=CO().city?VO.filter(x=>URB.includes(x.id)):VO,fr=VL.filter(x=>!i.seen.includes(x.id));if(!fr.length){i.seen=i.seen.slice(-4)}const x=pick(fr.length?fr:VL.filter(y=>!i.seen.includes(y.id)));i.seen.push(x.id);
  const im=(S.plans||[]).find(y=>y.k==='imm'&&S.P[y.p]&&y.p!==S.me),R=riv().filter(p=>['pop','aggr'].includes(S.P[p].sty)||RNG()<.35);const src=im?im.p:R.length&&RNG()<.72?pick(R.slice(0,4)):null,tr=RNG()<pTrue();
  i.v={id:x.id,tr,h:RNG()<.76?tr:!tr,hi:Math.floor(RNG()*3),st:clamp(34+RNG()*18+i.cl*.12,20,65),src,t:S.t};if(inC())i.cw=(i.cw||0)+1;if(!pm()||RNG()<.6)newsAdd('event',{t:x.t,c:'La voce riguarda '+me().leader},1.5);logm('Una voce su di te: '+x.t.replace(/[«»]/g,'').toLowerCase()+'.');openModal({kind:'voce127',res:null})}
 function tick(){if(!on()||inC())return;const i=I();i.cw=0;i.cl+=.12*(NOISE()-i.cl);i.ris=Math.max(0,i.ris-2.5);Object.keys(i.dos).forEach(p=>{if(i.dos[p]<0)i.dos[p]=Math.min(0,i.dos[p]+.2)});
@@ -15218,6 +15225,7 @@ const IT=[
  {m:/^Com’è fatto il partito/,k:'orga',s:()=>{const o=ORG121.get(S.me);return ['Radicamento '+R(o.rad)+' · credibilità '+R(o.cre),o.cre<25?'dn':o.cre<35||o.rad<25?'wa':'']}},
  {m:/^Il tuo leader/,k:'lead',s:()=>[me().leader+' · carisma '+fmt1(me().ch),'']},
  {m:/^Le promesse/,k:'prom',s:()=>{const L=S.prog&&S.prog.list;if(!L)return ['Si presentano in campagna elettorale',''];const k=L.filter(i=>/^kept/.test(promStatus(i))).length,b=L.filter(i=>/^broken/.test(promStatus(i))).length;return [k+' mantenute su '+L.length+(b?' · '+b+(b===1?' tradita':' tradite'):''),b?'wa':'']}},
+ {m:/^Sul territorio/,k:'terr',s:()=>{const L=Object.entries(S.seg.loc).sort((a,b)=>a[1]-b[1]),n=id=>(CO().regions.find(r=>r.id===id)||{name:''}).name;return ['Radicamento medio '+R(L.reduce((a,x)=>a+x[1],0)/L.length)+' · il più debole: '+n(L[0][0])+', '+R(L[0][1]),'']}},
  {m:/^Obiettivi di carriera/,k:'obie',s:()=>[Object.keys(S.goalsDone||{}).length+' raggiunti su '+(S.goals||[]).length,'']},
  {m:/^Carriera$/,k:'carr',t:'La tua carriera',s:()=>[fmt0(careerScore())+' punti storici','']},
  {m:/^Piazza e potere/,k:'piaz',s:()=>['Tensione sociale '+R(S.unrest||0)+' su 100',S.unrest>60?'dn':S.unrest>40?'wa':'']},
@@ -15274,7 +15282,7 @@ const rows=(got,keys)=>{const w=h=>/<span class="chip dn">Attenzione/.test(h.sli
 const inject=(h,x)=>{const i=h.lastIndexOf('</div>');return /<div class="grid g2">/.test(h)&&i>=0?h.slice(0,i)+x+h.slice(i):h+'<div class="grid g2" style="align-items:start">'+x+'</div>'};
 
 /* ---------- Partito ---------- */
-const PA=[['Chi conta nel partito',['conto','giud','pers','sfid','corr','grup']],['Il tuo partito',['orga','lead','prom']],['La tua storia',['obie','carr']],['Piazza e territori',['piaz','indi','rico']]];
+const PA=[['La tua segreteria',['terr']],['Chi conta nel partito',['conto','giud','pers','sfid','corr','grup']],['Il tuo partito',['orga','lead','prom']],['La tua storia',['obie','carr']],['Piazza e territori',['piaz','indi','rico']]];
 const _pt=partyTab;partyTab=function(){const h0=_pt.apply(this,arguments);try{const [h,g]=pull(h0,PA.flatMap(x=>x[1]));return inject(h,PA.map(([t,k])=>list(t,rows(g,k))).join(''))}catch(e){console.log('128 par',e.message);return h0}};
 /* il gruppo parlamentare: righe basse, prima i più in vista */
 const _mc=mpsCard;mpsCard=function(){const h=_mc.apply(this,arguments);if(!h)return h;try{const note=(/<p class="note"[\s\S]*?<\/p>/.exec(h)||[''])[0],L=S.mps,free=Object.keys(MPROLE).some(r=>!L.some(x=>x.role===r)),v=m=>(m.role?20:0)+(m.star?10:0)+m.sk,all=S.ui.mp128;
@@ -15530,7 +15538,7 @@ const _hm=helpModal;helpModal=function(){let h=_hm.apply(this,arguments);const i
 (function(){
 if(typeof S==='undefined')return;
 const on=()=>!!(S&&(S.screen==='gov'||S.screen==='ai')&&on0());
-const on0=()=>!!(S&&S.P&&S.P[S.me]&&!S.preview&&!S.over&&!S.seg&&!S.hot&&!S.min125&&!S.dopo125&&!CO().city&&!(S.car&&S.car.phase)&&(!S.regime||S.regime==='dem'));
+const on0=()=>!!(S&&S.P&&S.P[S.me]&&!S.preview&&!S.over&&!S.hot&&!S.min125&&!S.dopo125&&!CO().city&&!(S.car&&S.car.phase==='loc')&&(!S.regime||S.regime==='dem'));
 const E_=s=>esc(String(s)),RN=Math.round,UN=v=>S.unity=clamp(S.unity+v,0,100),RV=v=>S.rival.str=clamp(S.rival.str+v,0,100);
 const D=()=>S.diff||'norm',FREQ={easy:.12,norm:.25,hard:.42};
 /* quanto rende ancora dare spazio o isolare la stessa persona: ogni anno senza farlo si recupera un gradino */
@@ -15670,6 +15678,35 @@ if(typeof document!=='undefined'&&document.createElement&&document.head){const s
 .box .tip131{margin:10px 0 6px}
 .g131{margin:18px 0 2px}.g131:first-child{margin-top:0}`;document.head.appendChild(st)}
 window.TIP131={TM,TT,TC,seen,mark,reset:()=>{V={};keep()}};
+})();
+
+/* v144: in segreteria e in carriera perdere il partito non chiude la partita, e il congresso anticipato conta anche lì */
+(function(){
+if(typeof S==='undefined')return;
+const seg=()=>S&&S.seg?S.seg:null,avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const sh=()=>(computeShares().nat||{})[S.me]||0;
+const reg=r=>{try{return (computeShares().reg[r]||{})[S.me]||0}catch(e){return .1}};
+/* chi guida la segreteria ricomincia: fiducia nuova, congresso ordinario tra due anni e mezzo */
+function fresh(conf){const g=seg();if(!g)return;g.on=true;g.sus=0;g.conf=conf;g.low=0;g.warned=0;g.cong=S.t+10;g.base0=null;g.prevSh=sh();g.evalT=S.lastRes?S.lastRes.t:-1}
+function split(k){const g=seg();if(!g)return;const f=clamp(k,.05,.6);g.mem=Math.max(5,Math.round(g.mem*f));g.funds=2;CO().regions.filter(r=>!r.fixed).forEach(r=>{g.loc[r.id]=Math.round(clamp(reg(r.id)*140+6,5,70));g.lq[r.id]=50});fresh(70)}
+/* sfiducia, congresso ordinario e dimissioni passano dalla stessa porta della sconfitta */
+function door(why,k){if(!window.loseLead||!MIN125.can())return;initRival();S.over=null;S.screen=S.gov&&S.gov.pm===S.me?'gov':'ai';S.modal=null;loseLead(why,{n:S.rival.name,k})}
+const _a=act;act=function(a,v){
+ if(!seg())return _a.apply(this,arguments);
+ const me0=S.me,ov=!!S.over,wd=!!S.dopo125,wm=!!S.min125,mod=S.modal,t0=S.stats&&S.stats.lost125||0,seats0=S.seats[S.me]||0,mk=mod&&mod.kind,done=mod&&mod.res;
+ const r=_a.apply(this,arguments);
+ try{
+  if(!seg())return r;
+  if(a==='seg'&&!ov&&S.over&&!S.over.by){door(S.over.why,/dimess/.test(S.over.why)?'lascia':'cong');render()}
+  if(S.min125){if(seg().on){seg().on=false;seg().sus=1}}
+  else if((wd||wm)&&!S.dopo125&&!S.over){if(S.me!==me0&&!wm)split((S.seats[S.me]||0)/Math.max(1,seats0));else fresh(wm?66:58);if(S.car&&S.car.phase==='nat'){S.car.name=me().leader;S.car.cand=null}render()}
+  /* un congresso straordinario vinto rassicura la direzione */
+  else if((mk==='sfida'||mk==='cong130')&&!done&&mod.res&&!S.dopo125&&!S.over&&S.rival&&S.rival.str<=20){const g=seg();g.conf=clamp(g.conf+14,0,100);g.low=0;g.cong=Math.max(g.cong,S.t+8)}
+ }catch(e){console.log('132',e.message)}
+ return r};
+const _ps=window.passa125;if(_ps)window.passa125=function(){const r=_ps.apply(this,arguments);if(seg())fresh(62);return r};
+const _hm=helpModal;helpModal=function(){let h=_hm.apply(this,arguments);h=h.replace(/La carriera finisce se il partito ti sfiducia,[^.]*\./,'Se il partito ti sfiducia, se perdi tre elezioni di fila o se uno sfidante interno ti batte al congresso perdi la guida, ma scegli tu come continuare. La partita finisce solo se il tuo partito resta senza seggi per due elezioni.');return h.replace(/(<b>Perdere il partito non è la fine<\/b>[\s\S]*?<p class="note"[^>]*>)/,'$1Vale anche per chi gioca da segretario o in carriera, dopo una sfiducia o un congresso perso. ')};
+window.SEG132={fresh,split,door};
 })();
 
 /* ===== Statistiche (v49) ===== */

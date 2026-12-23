@@ -1,5 +1,5 @@
 /* Prove esatte delle regole nuove (v136 e seguenti): situazioni costruite, risultato atteso.
-   Uso: node bots/prova-regole.js [index.html] [PARTE=1|2] */
+   Uso: node bots/prova-regole.js [index.html] [PARTE=1|2] [DA=8: solo dalla sezione 8 in poi] */
 const path=require('path');const FILE=path.resolve(process.argv[2]||path.join(__dirname,'..','index.html'));
 global.require_=require;global.FILE_=FILE;
 const SRC=`
@@ -96,8 +96,15 @@ const BAD=h=>h.includes('undefined')||h.includes('NaN')||h.includes('[object')||
  T.reset();S.tut=null;S.modal=null;act('tab','par');if(has(renderGov()))no.push('guida spenta');ok('spiegazioni: una volta sola, e mai con la guida spenta',!no.length,no.slice(0,6).join(' | '))}
 {const src=require_('fs').readFileSync(FILE_,'utf8'),no=Object.keys(TIP131.TM).filter(k=>!new RegExp("kind:'"+k+"'|kind=='"+k+"'|kind==='"+k+"'").test(src));ok('spiegazioni: ogni finestra spiegata esiste nel gioco',!no.length,no.join(', '))}
 {go('IT',true,'norm');S.modal={kind:'help'};const h=renderModal(),n=(h.match(/<details class="fd128">/g)||[]).length,w=h.replace(/<[^>]*>/g,' ').split(/\\s+/).length;ok('Guida: a elenco e completa',n>=32&&w>2000&&(h.match(/class="g131"/g)||[]).length===6,n+' voci, '+w+' parole')}
+/* 10. segretario */
+{R0(5);SETUP.cid='IT';SETUP.pid=C.IT.gov.pm;SETUP.mode='seg';SETUP.diff='norm';act('start');S.modal=null;S.queue=[];initRival();S.rival.str=22;S.seg.conf=55;const b=JSON.stringify(S),no=[];['cong:uni','cong:open','dir:fight','dir:cong'].forEach(v=>{const [k,c]=v.split(':');let w=0,p=0;const N=250;for(let i=0;i<N;i++){S=JSON.parse(b);R0(i*7919+3);S.cap=3;S.modal={kind:'segm',k};p=SEGP[k](c);if(!i&&!renderModal().includes('circa '+Math.round(p*100)+'%'))no.push(v+' non scritta');act('seg',v);if(!S.dopo125)w++}if(Math.abs(w/N-p)>.07)no.push(v+' '+Math.round(p*100)+' contro '+Math.round(w/N*100))});ok('segretario: le probabilità scritte sono quelle vere',!no.length,no.join(' | '));
+ S=JSON.parse(b);S.seg.conf=80;S.rival.str=15;const g=SEGP.cong('uni');S.seg.conf=35;S.rival.str=60;const m=SEGP.cong('uni');ok('segretario: chi ha guidato bene vince quasi sempre il congresso',g>.88&&m<.3,Math.round(g*100)+'% contro '+Math.round(m*100)+'%')}
+{go('IT',true,'norm');S.modal={kind:'help'};const h=renderModal();ok('Guida: niente frasi superate sulla fine della carriera',!/carriera finisce/.test(h)&&/scegli tu come continuare/.test(h))}
+{const no=[];Object.keys(C).filter(c=>C[c].city).slice(0,12).forEach((c,i)=>{R0(9+i);const ps=C[c].parties.filter(p=>!p.np&&!p.fixed);SETUP.cid=c;SETUP.pid=(C[c].gov&&C[c].gov.pm)||ps[0].id;SETUP.mode='now';act('start');S.modal=null;S.queue=[];for(let k=0;k<6;k++){INF127.born();const v=S.modal&&S.modal.kind==='voce127'?INF127.I().v:null;if(!v||['estero','pens','tassa','libro','clinica'].includes(v.id)||BAD(renderModal()))no.push(c+' '+(v&&v.id));S.modal=null;INF127.I().v=null}});ok('città: le voci sono adatte a chi amministra',!no.length,no.slice(0,5).join(' | '))}
 /*ALTRE*/
 console.log('FALLITE '+bad);`;
 /* PARTE=1 o PARTE=2: le due metà sono indipendenti e possono girare insieme. Senza, girano tutte */
 const P=(process.argv.find(a=>a.startsWith('PARTE='))||'').slice(6),k=SRC.indexOf('/* 7. campagna viva */'),a=SRC.search(/^\{/m),z=SRC.indexOf('/*ALTRE*/');if(k<0||a<0||z<0)throw new Error('segnaposto mancante');
-require(path.join(__dirname,'..','th.js'))(FILE,P==='1'?SRC.slice(0,k)+SRC.slice(z):P==='2'?SRC.slice(0,a)+SRC.slice(k):SRC);
+const D=(process.argv.find(a=>a.startsWith('DA='))||'').slice(3),d=D?SRC.indexOf('/* '+D+'. '):-1,HP=SRC.slice(k).split('\n').slice(1,5).filter(l=>l.startsWith('const ')).join('\n')+'\n';
+if(D&&d<0)throw new Error('sezione inesistente');
+require(path.join(__dirname,'..','th.js'))(FILE,D?SRC.slice(0,a)+(d>k?HP:'')+SRC.slice(d):P==='1'?SRC.slice(0,k)+SRC.slice(z):P==='2'?SRC.slice(0,a)+SRC.slice(k):SRC);
