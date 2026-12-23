@@ -24,7 +24,10 @@ if(typeof document!=='undefined'&&!document.getElementById('lr96')){const st=doc
 .lsec{margin-top:12px;background:transparent}.lsb{margin:0 0 4px}
 @media(max-width:560px){.lrow .lm .chip.cat{display:none}}`;document.head.appendChild(st)}
 const f2=x=>Math.abs(x)<.005?'meno di 0,01':Math.abs(x)<.1?Math.abs(x).toFixed(2).replace('.',','):fmt1(Math.abs(x));
-function moneyTag(l){try{if(parOf(l))l=composeLaw(l,curLv(l.id),clsOf(l.id))}catch(e){}const n=(l.cost||0)-(l.rev||0);if(Math.abs(n)<.004)return '';const t=n>0?(!l.cost?'Meno entrate':'Costa'):(!l.rev?'Risparmia':'Rende');return `<span class="chip ${n>0?'dn':'up'}">${t} ${E(f2(n))}% PIL</span>`}
+function moneyTag(l){try{l=composeLaw(l,parOf(l)?curLv(l.id):null,clsOf(l.id))}catch(e){}const n=(l.cost||0)-(l.rev||0);if(Math.abs(n)<.004)return '';const t=n>0?(!l.cost?'Meno entrate':'Costa'):(!l.rev?'Risparmia':'Rende');return `<span class="chip ${n>0?'dn':'up'}">${t} ${E(f2(n))}% PIL</span>`}
+window.moneyTag96=moneyTag;
+/* effetti e costi veri della proposta di base: il testo grezzo non conta le voci già attive */
+const RV=new Map();function rv(l){const k=CID()+l.id+(S.t||0);let v=RV.get(k);if(!v){if(RV.size>4000)RV.clear();try{const c=composeLaw(l,parOf(l)?defLv(l):null,[],AMD[l.id]?emDef(l.id):null);v={g:c.g||{},cost:c.cost||0,rev:c.rev||0}}catch(e){v={g:l.g||{},cost:l.cost||0,rev:l.rev||0}}RV.set(k,v)}return v}
 /* forza dell'effetto: una, due o tre frecce */
 const arw=v=>(v>0?'▲':'▼').repeat(Math.abs(v)<3?1:Math.abs(v)<6?2:3);
 function allFx(l){const f=Object.entries(l.g||{}).filter(x=>x[1]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));return f.length?`<div class="lbl" style="margin-top:10px">Effetti sui gruppi</div><div class="row wrapr" style="gap:5px">${f.map(([g,v])=>`<span class="chip ${v>0?'up':'dn'}">${arw(v)} ${E(GN[g]?GN[g].name:g)}</span>`).join('')}</div>`:''}
@@ -112,13 +115,14 @@ function propView(){
 const LF=()=>(S.ui.lf=S.ui.lf||{});
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ');
 function lpass(l){const f=LF();if(f.q){const t=norm(lawName(l)+' '+(l.d||'')+' '+catName(TH(l)));if(!norm(f.q).split(/\s+/).filter(Boolean).every(w=>t.includes(w)))return false}
- if(f.grp&&!((l.g||{})[f.grp]>0))return false;if(f.pen&&((l.g||{})[f.pen]<0))return false;
- if(f.bud==='cost'&&!(l.cost>0))return false;if(f.bud==='save'&&!(l.cost<0))return false;if(f.bud==='rev'&&!(l.rev>0))return false;if(f.bud==='neutral'&&(l.cost||l.rev))return false;
+ if(!(f.grp||f.pen||f.bud))return !(f.dl&&!l.dl);const V=rv(l);
+ if(f.grp&&!(V.g[f.grp]>0))return false;if(f.pen&&(V.g[f.pen]<0))return false;
+ if(f.bud==='cost'&&!(V.cost>0))return false;if(f.bud==='save'&&!(V.cost<0))return false;if(f.bud==='rev'&&!(V.rev>0))return false;if(f.bud==='neutral'&&(V.cost||V.rev))return false;
  if(f.dl&&!l.dl)return false;return true}
 function lsort(a){const f=LF();const k=f.sort||'az';
- if(k==='cost')return a.slice().sort((x,y)=>(x.cost||0)-(y.cost||0));
- if(k==='rev')return a.slice().sort((x,y)=>(y.rev||0)-(x.rev||0));
- if(k==='grp'&&f.grp)return a.slice().sort((x,y)=>(y.g[f.grp]||0)-(x.g[f.grp]||0));
+ if(k==='cost')return a.slice().sort((x,y)=>rv(x).cost-rv(y).cost);
+ if(k==='rev')return a.slice().sort((x,y)=>rv(y).rev-rv(x).rev);
+ if(k==='grp'&&f.grp)return a.slice().sort((x,y)=>(rv(y).g[f.grp]||0)-(rv(x).g[f.grp]||0));
  if(k==='az')return a.slice().sort((x,y)=>lawName(x).localeCompare(lawName(y),'it'));
  return a}
 function nF(){const f=LF();return ['q','grp','pen','bud','vote','dl'].filter(k=>f[k]).length+(S.ui.lcat?1:0)}

@@ -110,7 +110,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 151** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 152** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -509,3 +509,14 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - Nuova prova `bots/prova-argomenti.js`: ogni legge sta in un argomento solo e nessuna sparisce (`TUTTI` per tutti i Paesi, le città e gli scenari).
 - File: `more141.js` (argomenti), `more96.js` (schermate).
 
+## v152 — Effetti ed emendamenti controllati, legge per legge
+- **Emendamenti pensati per quella legge.** Prima quasi ogni legge aveva le stesse voci generiche, abrogazioni comprese, e molte non cambiavano nulla. Ora ogni legge ha almeno tre voci adatte: le abrogazioni hanno condizioni di uscita («Chi ne gode già conserva il diritto», «Uscita in tre anni»…), le leggi delle città hanno voci scritte per tipo di provvedimento, 63 leggi di singoli Paesi hanno ricevuto voci proprie.
+- **Clausole solo dove hanno senso.** Un divieto può essere graduale, un ponte no; una legge della città non mostra la quota per le aree in ritardo. Il costo di una clausola segue la taglia della legge.
+- **Accanto a ogni voce** c'è scritto a chi piace, chi scontenta e quanto costa. Non compare più un «oggi» impossibile.
+- **Effetti corretti:** segni sbagliati (rientro del Regno Unito nell'UE, canone per i tavolini, ricongiungimenti familiari, amnistia, bevande zuccherate), IVA e imposte abolite a un costo irreale, università e pensioni calcolate nei Paesi nuovi con numeri della Germania. Nessun gruppo si sposta più di quanto faccia una grande riforma.
+- **Costo mostrato = costo applicato** in tutto l'elenco; anche i filtri usano gli effetti veri.
+- **Testi del Paese giusto:** niente ISEE, Regioni o fondi europei dove non esistono.
+- **Argomenti:** circa quaranta leggi che la v151 aveva messo nel posto sbagliato ora stanno in quello giusto.
+- Le partite salvate continuano a valere: le voci tolte dagli elenchi mantengono il loro effetto.
+- Nuova prova: `node bots/prova-emendamenti.js [index.html] [CS=IT,DE…] [LISTA=1|2]`.
+- File: `more142.js`, `more141.js` (argomenti), `more96.js` (costi e filtri).

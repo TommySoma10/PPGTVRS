@@ -9,6 +9,18 @@ const N={};G.forEach(g=>g[1].forEach(t=>N[t[0]]=t));
 /* la prima regola che riconosce il titolo decide; se nessuna lo riconosce, vale l'argomento di partenza */
 const R=[
 /* eccezioni: titoli che una parola isolata manderebbe nel posto sbagliato */
+/* v152: titoli che la v151 aveva messo nel posto sbagliato */
+['lav',/flessicurezza/],
+['tax',/tax cuts and jobs|imposta cantonale sulla sostanza|precompilata|fattura elettronica|fatturazione elettronica|irs jovem|imposizione individuale|business rates|infrastructure levy|cosap|taglio della tari|assorbenti/],
+['pen',/vecchiaia e superstiti|al 48% del salario|tredicesima mensilita/],
+['ban',/indebitamento|avanzo strutturale|troika|austerita|dodd-frank|glass.steagall|btp italia|cassa depositi/],
+['ope',/illuminazione pubblica nelle/],['ene',/miniere di carbone|inflation reduction|trivellazioni|sul clima|efficientamento energetico/],
+['imm',/corsi di italiano|cittadinanza onoraria/],['dir',/registro comunale delle unioni|sul matrimonio egualitario|chiesa di stato/],
+['giu',/legittima difesa|whistleblower/],['sic',/reati sessuali|omicidio stradale|centri antiviolenza/],
+['tra',/bajas emisiones|treno veloce|deutschlandticket|abbonamento unico nazionale|biglietto per il clima|pubblico (gratuito|a tariffa ridotta) per giovani|radentscheid|umweltzone|limiti ai camion/],
+['cul',/wi-fi/],['san',/zanzara|slot machine|gioco d azzardo|estensione dei sussidi federali/],
+['pa',/forni crematori|bagni pubblici|perequazione/],['amb',/strade fresche|regie publique/],['dif',/riserva volontaria/],
+['fam',/cura dei bambini|sussidio per i figli|sussidio per tutti i figli|sussidi per il terzo f/],['imp',/accoglienza turistica/],
 ['pen',/salario di cittadinanza ai|quota 100|pflegevers|ingreso minimo|universal credit|social security|servizio civile volontario|bagni pubblici|forni crematori/],
 ['san',/affordable care|medicare|piano dentale|cassa malati|droghe|benessere animale non/],
 ['cas',/mais habita|housing sociale|gruppi immobiliari|appartamenti turistici|alojamentos|quartieri a rischio/],
