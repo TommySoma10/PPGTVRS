@@ -1,6 +1,8 @@
 /* ===== v101: organismi internazionali (UE, euro, NATO, WTO), uscite, adesioni e direttive europee ===== */
 (function(){
-const NATO_NO=['CH','AT','IE','JP','SE','FI'];
+const NATO_NO=['CH','AT','IE','JP'];
+/* Finlandia nella NATO dal 2023, Svezia dal 2024; l’alleanza nasce nel 1949 */
+const natoNo=c=>NATO_NO.includes(c)||YR0()<1949||(c==='FI'&&YR0()<2023)||(c==='SE'&&YR0()<2024);
 const ORG={
  eu:{n:'Unione europea',short:'UE',ex:'Mercato unico, fondi europei e peso nelle decisioni comuni; in cambio regole di bilancio e direttive da recepire.',quarters:4,ref:true},
  euro:{n:'Euro',short:'Euro',ex:'Moneta comune e scudo della BCE; in cambio niente politica monetaria propria.',quarters:4,ref:true},
@@ -11,7 +13,7 @@ const tw=()=>S.t+(S.wk||0)/13;
 const CIDB=()=>CID();
 function init(){
  if(S.intl)return;const c=CIDB();
- S.intl={eu:(typeof isEU==='function'&&isEU())?1:0,euro:CO().euro?1:0,nato:(!NATO_NO.includes(c)&&c!=='UK1')?1:0,wto:1};
+ S.intl={eu:(typeof isEU==='function'&&isEU())?1:0,euro:CO().euro?1:0,nato:(!natoNo(c)&&c!=='UK1')?1:0,wto:1};
  S.intlPend=null;S.dirs=[];S.dirN=0;S.dirNext=S.t+1}
 const isIn=k=>{init();return !!S.intl[k]};
 window.intlIn=isIn;
@@ -55,8 +57,13 @@ function resolveProc(){const p=S.intlPend;if(!p)return;
   else{openModal({kind:'msg',kick:'Politica estera',t:'Adesione respinta',tx:'La richiesta per '+ORG[p.k].n+' viene respinta: '+why+'.'});logm('Adesione a '+ORG[p.k].n+' respinta.')}}
  S.intlPend=null}
 /* direttive europee */
+/* solo materie che l'Unione regola davvero; prima degli anni Duemila l'elenco è più corto */
+const DU0='animali fitofarm economiacirc aria depuratori biologico etichetta privacy telemark termine ispettori paternita donnelav disab concorr evasione logistica accessib acquedotti subappalti maternitaaut'.split(' '),
+ DU1='rinnov auto suolo efficienza elettrodotti cauzione riparazione microplastiche plasticatax impollinatori ecomafie comunitaen idrogeno ccs fotovolt caldaie oralegale querele ddlviolenza violgen classaction whistle sicuroweb minori salmin rider notte caporalato tirocini crypto pagapa crisimp banda 5g digitpa colonnine merci trenninotte busel affittibrevi'.split(' ');
+const DIRUE=()=>new Set(YR0()<2006?DU0:YR0()<2018?DU0.concat('rinnov efficienza cauzione elettrodotti ecomafie classaction whistle banda digitpa merci pagapa comunitaen'.split(' ')):DU0.concat(DU1));
+window.DIR92={pick:()=>pickDirective(),set:DIRUE};
 function pickDirective(){
- const pool=LAWS.filter(l=>lawAvail(l)&&!S.passed.includes(l.id)&&!l.ct&&['amb','dir','lav','eco','inf'].includes(l.cat)&&!S.dirs.some(d=>d.id===l.id));
+ const pool=LAWS.filter(l=>lawAvail(l)&&!l.rep&&!l.only&&!S.passed.includes(l.id)&&!l.ct&&DIRUE().has(l.id)&&!S.dirs.some(d=>d.id===l.id));
  if(!pool.length)return;const l=pool[Math.floor(RNG()*pool.length)];
  S.dirs.push({id:l.id,due:tw()+2,n:++S.dirN,waived:0});
  logm('La Commissione europea propone una direttiva: «'+lawName(l)+'». Va recepita entro 26 settimane.');

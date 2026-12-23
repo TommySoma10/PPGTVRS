@@ -94,7 +94,7 @@ const _rm=renderModal;renderModal=function(){
  return h};
 /* ---------- referendum: sondaggio prima di schierarsi ---------- */
 function refBase(m){const l=getLaw(m.rt==='conf'?m.id:m.r.id);if(!l)return null;const L2=lawSupportShare(l,m.r&&m.r.by);
- if(m.rt==='conf')return {y:clamp(L2+(approval()-50)*.005,.2,.8),t:.535,dt:.085};
+ if(m.rt==='conf')return {y:clamp(L2-(window.CAM133?CAM133.wary(l):0)+(approval()-50)*.005,.2,.8),t:.535,dt:.085};
  if(m.rt==='prop')return {y:clamp(L2+.03,.15,.85),t:.44,dt:.11};
  return {y:clamp(1-L2,.2,.85),t:clamp(.44+(.5-L2)*.12,.12,.75),dt:.08}}
 function refPoll(m,h){const b=refBase(m);if(!b)return h;const I=refInfo(m),strong=!!S.ui.refStrong&&S.cap>=1;const e=s=>refEffect({side:s,strong},b.y,b.t);const p=x=>Math.round(x*100)+'%';

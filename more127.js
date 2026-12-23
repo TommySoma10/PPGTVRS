@@ -13,7 +13,7 @@ const CL=v=>{const i=I();i.cl=clamp(i.cl+v,5,95)};
 
 /* ---------- le voci: t titolo, d che cosa si dice, v se è vera, f se è falsa, g peso, k gruppi più colpiti ---------- */
 const VO=[
-{id:'cassa',t:'Contanti nella sede del partito',d:'Un documento con cifre e iniziali gira di telefono in telefono: soldi mai registrati.',v:'Chi teneva i conti in una sezione ha davvero incassato ottomila euro senza ricevuta.',f:'La firma sul documento appartiene a una persona morta da anni.',g:1.3,k:['cet','pen']},
+{id:'cassa',t:'Contanti nella sede del partito',d:'Un documento con cifre e iniziali gira di telefono in telefono: soldi mai registrati.',v:'Chi teneva i conti in una sezione ha davvero incassato soldi senza ricevuta.',f:'La firma sul documento appartiene a una persona morta da anni.',g:1.3,k:['cet','pen']},
 {id:'audio',t:'L’audio rubato',d:'In un audio di dodici secondi la tua voce insulta chi non ti vota.',v:'La frase l’hai detta davvero, a microfono spento.',f:'La voce è costruita al computer: il respiro è sempre identico.',g:1.2,k:['lav','gio']},
 {id:'clinica',t:'«Sta male e lo nasconde»',d:'Un sito racconta di visite notturne in una clinica privata.',v:'C’è stato un piccolo intervento, e il partito non ne ha mai parlato.',f:'In quella clinica non ci hai mai messo piede.',g:.8,k:['pen']},
 {id:'laurea',t:'Il titolo che non c’è',d:'Qualcuno confronta il tuo curriculum con gli archivi dell’università.',v:'Il master citato nel curriculum non è mai stato finito.',f:'Hanno cercato nell’università sbagliata.',g:.9,k:['stu','cet']},

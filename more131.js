@@ -72,13 +72,17 @@ const _a=act;act=function(a,v){
 
 /* ---------- la Guida a elenco ---------- */
 const G=[['Per cominciare',/^(Come si vince|Leggere le schermate|Settimane e capitale|Quanto si può crescere|Che cosa cambia con la difficoltà|Salvataggi|Scenari e traguardi)/],
- ['Governare',/^(Governo|Parlamento$|Bilancio|Emendamenti|Trattative di governo|Consenso|Il partito ti giudica)/],
+ ['Governare',/^(Governo|Parlamento$|La seconda camera|Cambiare la Costituzione|Popolo e Cantoni|Leggi già in vigore|Bilancio|Emendamenti|Trattative di governo|Consenso|Il partito ti giudica)/],
  ['Stare all’opposizione',/^(All’opposizione|Le vicende dell’opposizione)/],
  ['Il partito e le persone',/^(Le persone|Chi vuole il tuo posto|Perdere il partito|Leader|Com’è fatto il partito|Parlamentari)/],
  ['Campagna ed elezioni',/^(Campagna|Una campagna|I piani degli altri|Informazione e notizie|Elezioni intermedie|Media)/],
  ['Il Paese e il mondo',/./]];
-const _hm=helpModal;helpModal=function(){const h=_hm.apply(this,arguments);try{const RX=/<div><b>([\s\S]*?)<\/b><p class="note"[^>]*>([\s\S]*?)<\/p><\/div>/g,L=[...h.matchAll(RX)];if(L.length<8)return h;
+/* voci aggiunte dai moduli successivi: ognuno mette qui una funzione che restituisce [titolo, testo] */
+window.GUIDE131=[];let NEW=new Set();
+const _hm=helpModal;helpModal=function(){let h=_hm.apply(this,arguments);try{const o=h.indexOf('<div><b>All’opposizione</b>'),at=o>=0?o:h.indexOf('<div><b>Le persone intorno a te</b>');if(at>=0){let n='';NEW=new Set();GUIDE131.forEach(f=>f().forEach(([t,x])=>{NEW.add(t);n+=`<div><b>${t}</b><p class="note">${x}</p></div>`}));h=h.slice(0,at)+n+h.slice(at)}
+ const RX=/<div><b>([\s\S]*?)<\/b><p class="note"[^>]*>([\s\S]*?)<\/p><\/div>/g,L=[...h.matchAll(RX)];if(L.length<8)return h;
  const a=L[0].index,z=L[L.length-1].index+L[L.length-1][0].length,B=G.map(g=>[]);L.forEach(m=>B[G.findIndex(g=>g[1].test(m[1].replace(/<[^>]*>/g,'')))].push(m));
+ B.forEach((x,i)=>B[i]=x.filter(m=>!NEW.has(m[1])).concat(x.filter(m=>NEW.has(m[1]))));
  const body='<div>'+G.map((g,i)=>B[i].length?`<h3 class="g131">${g[0]}</h3>`+B[i].map(m=>`<details class="fd128"><summary><span><b>${m[1]}</b></span></summary><div class="fb"><p class="note">${m[2]}</p></div></details>`).join(''):'').join('')+'</div>';
  return h.slice(0,a)+body+h.slice(z).replace('<button class="btn pri" data-a="mclose"','<button class="btn" data-a="rivedi131" style="width:100%;margin-bottom:8px">Rivedi le spiegazioni della prima volta</button><button class="btn pri" data-a="mclose"')}catch(e){console.log('131g',e.message);return h}};
 if(typeof document!=='undefined'&&document.createElement&&document.head){const st=document.createElement('style');st.id='tip131';st.textContent=`

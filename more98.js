@@ -126,7 +126,7 @@ DK:[
 ['Tassa sul carbonio e sull’energia','amb','Imposta su benzina e combustibili con gettito destinato alla transizione.',1992,0,-2,-2,0,.3,-.1,{imp:2,rur:-1}],
 ],
 FI:[
-['Sistema sanitario municipale','soc','Sanità pubblica gestita da comuni e regioni.',1972,0,-3,0,0,.5,0,{pen:3,lav:2}],
+['Sistema sanitario municipale','soc','Sanità pubblica gestita dai comuni.',1972,2022,-3,0,0,.5,0,{pen:3,lav:2}],
 ['Pensione a 65 anni con adeguamento alla speranza di vita','soc','Età di pensionamento legata alla speranza di vita.',2017,0,3,0,0,.3,0,{pen:3,lav:2,gio:-2}],
 ['Assegno di disoccupazione di base (Kela)','soc','Sostegno di base dello Stato per i disoccupati senza indennità legata al reddito.',1984,0,-2,0,0,.2,0,{pre:-2,lav:-1}],
 ['Scuola pubblica unica','soc','Scuola dell’obbligo statale con forte autonomia dei comuni.',1970,0,-3,0,0,.3,0,{gio:3,cet:2}],

@@ -1,0 +1,60 @@
+Versione 145 — più realismo all'estero
+Giocatore competente, due legislature. Prima = v144, dopo = v145.
+
+== Svizzera, Giappone, Paesi Bassi, normale (8 partite per caso; prima della correzione alle direttive europee)
+CH norm compe grande             A prima n 8 leggi 50.5 voto 31.0 governo 100% gradim 64 perse 0 err 0
+CH norm compe grande             A dopo   n 8 leggi 51.3 voto 31.2 governo 100% gradim 63 perse 0 err 0
+CH norm compe opposizione        A prima n 8 leggi 17.5 voto 12.4 governo 31% gradim 15 perse 0 err 0
+CH norm compe opposizione        A dopo   n 8 leggi 0.0 voto 13.1 governo 38% gradim 0 perse 0 err 0
+JP norm compe grande             A prima n 8 leggi 104.6 voto 30.5 governo 81% gradim 54 perse 1 err 0
+JP norm compe grande             A dopo   n 8 leggi 104.1 voto 27.2 governo 88% gradim 51 perse 3 err 0
+JP norm compe opposizione        A prima n 8 leggi 50.4 voto 21.5 governo 50% gradim 43 perse 0 err 0
+JP norm compe opposizione        A dopo   n 8 leggi 17.5 voto 22.0 governo 38% gradim 35 perse 2 err 0
+NL norm compe grande             A prima n 8 leggi 35.1 voto 16.8 governo 44% gradim 48 perse 0 err 0
+NL norm compe grande             A dopo   n 8 leggi 42.1 voto 15.7 governo 31% gradim 50 perse 0 err 0
+NL norm compe opposizione        A prima n 8 leggi 8.0 voto 20.1 governo 31% gradim 13 perse 0 err 0
+NL norm compe opposizione        A dopo   n 8 leggi 20.8 voto 20.7 governo 50% gradim 47 perse 0 err 0
+
+== Svizzera, Giappone, Paesi Bassi, difficile (4 partite per caso; idem)
+CH hard compe grande             B prima n 4 leggi 48.8 voto 25.6 governo 100% gradim 63 perse 1 err 0
+CH hard compe grande             B dopo   n 4 leggi 49.3 voto 25.4 governo 100% gradim 61 perse 1 err 0
+CH hard compe opposizione        B prima n 4 leggi 0.0 voto 12.3 governo 13% gradim 0 perse 0 err 0
+CH hard compe opposizione        B dopo   n 4 leggi 4.5 voto 11.4 governo 25% gradim 14 perse 0 err 0
+JP hard compe grande             B prima n 4 leggi 61.0 voto 28.3 governo 75% gradim 54 perse 2 err 0
+JP hard compe grande             B dopo   n 4 leggi 84.8 voto 26.1 governo 63% gradim 51 perse 0 err 0
+JP hard compe opposizione        B prima n 4 leggi 46.0 voto 20.3 governo 50% gradim 34 perse 0 err 0
+JP hard compe opposizione        B dopo   n 4 leggi 5.0 voto 19.8 governo 38% gradim 11 perse 0 err 0
+NL hard compe grande             B prima n 4 leggi 24.3 voto 14.5 governo 25% gradim 44 perse 0 err 0
+NL hard compe grande             B dopo   n 4 leggi 28.8 voto 14.6 governo 13% gradim 48 perse 1 err 0
+NL hard compe opposizione        B prima n 4 leggi 18.3 voto 19.4 governo 25% gradim 27 perse 0 err 0
+NL hard compe opposizione        B dopo   n 4 leggi 8.5 voto 18.7 governo 13% gradim 13 perse 0 err 0
+
+== Cinque Paesi grandi, normale (4 partite per caso, codice finale)
+DE norm compe grande             D prima n 4 leggi 62.3 voto 24.9 governo 75% gradim 47 perse 0 err 0
+DE norm compe grande             D dopo   n 4 leggi 68.3 voto 24.0 governo 75% gradim 48 perse 0 err 0
+DE norm compe piccolo            D prima n 4 leggi 0.0 voto 5.5 governo 0% gradim 0 perse 0 err 0
+DE norm compe piccolo            D dopo   n 4 leggi 0.0 voto 6.0 governo 0% gradim 0 perse 0 err 0
+ES norm compe grande             D prima n 4 leggi 29.0 voto 36.0 governo 75% gradim 53 perse 0 err 0
+ES norm compe grande             D dopo   n 4 leggi 23.8 voto 33.6 governo 75% gradim 54 perse 0 err 0
+ES norm compe piccolo            D prima n 4 leggi 0.0 voto 7.5 governo 0% gradim 0 perse 0 err 0
+ES norm compe piccolo            D dopo   n 4 leggi 0.0 voto 7.9 governo 0% gradim 0 perse 0 err 0
+FR norm compe grande             D prima n 4 leggi 26.0 voto 21.1 governo 100% gradim 47 perse 0 err 0
+FR norm compe grande             D dopo   n 4 leggi 26.3 voto 18.2 governo 75% gradim 46 perse 0 err 0
+FR norm compe piccolo            D prima n 4 leggi 0.0 voto 10.2 governo 0% gradim 0 perse 0 err 0
+FR norm compe piccolo            D dopo   n 4 leggi 0.0 voto 9.9 governo 0% gradim 0 perse 0 err 0
+IT norm compe grande             D prima n 4 leggi 58.0 voto 30.3 governo 38% gradim 53 perse 0 err 0
+IT norm compe grande             D dopo   n 4 leggi 65.3 voto 31.0 governo 63% gradim 54 perse 1 err 0
+IT norm compe piccolo            D prima n 4 leggi 0.0 voto 6.3 governo 0% gradim 0 perse 0 err 0
+IT norm compe piccolo            D dopo   n 4 leggi 0.0 voto 6.4 governo 0% gradim 0 perse 0 err 0
+UK norm compe grande             D prima n 4 leggi 74.3 voto 29.5 governo 88% gradim 39 perse 0 err 0
+UK norm compe grande             D dopo   n 4 leggi 78.0 voto 28.4 governo 88% gradim 39 perse 0 err 0
+UK norm compe piccolo            D prima n 4 leggi 0.0 voto 2.6 governo 0% gradim 0 perse 0 err 0
+UK norm compe piccolo            D dopo   n 4 leggi 0.0 voto 2.4 governo 0% gradim 0 perse 0 err 0
+
+== Svizzera, referendum e iniziative
+riforme ordinarie: il popolo dice sì 76%, i Cantoni ne fermano 9%, approvate 67%
+riforme fondamentali: 36% / 8% / 28%; abolizione della seconda camera: 0%
+iniziative popolari in 96 partite di quattro anni: 52 approvate su 348 (15%)
+
+== Abrogazioni in 8 Paesi: con i voti per passare
+senza resistenza 271 su 344; con resistenza ed effetti corretti 63 su 343; pilastri 0 su 23

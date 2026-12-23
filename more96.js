@@ -43,7 +43,7 @@ function fxChips(l,n){return Object.entries(l.g||{}).sort((a,b)=>Math.abs(b[1])-
 function origin(id){const d=S.lawDates&&S.lawDates[id];if(!d)return '<span class="chip">Già in vigore all’inizio</span>';return `<span class="chip">Approvata ${E(seasonLabel(d.t).toLowerCase())}${d.by?' · '+E(pn(d.by)):''}</span>`}
 function rowBase(l0){
  const open=S.ui.lo===l0.id;const R=window.BLAW&&BLAW.rep(l0.id);
- const body=open?`<div class="lb"><p style="margin:10px 0 4px">${E(l0.d)}</p><div class="row wrapr" style="gap:5px;margin:6px 0"><span class="chip">${E(catName(l0.cat))}</span><span class="chip">In vigore dal ${l0.y0}${l0.y1?' al '+l0.y1:''}</span></div>${R?`<div class="lbl" style="margin-top:10px">Se la abroghi</div>${allFx(R)}<div class="row wrapr" style="gap:5px;margin-top:6px">${R.cost?`<span class="chip">${R.cost>0?'Spesa':'Risparmio'} ${E(f2(R.cost))}% PIL</span>`:''}${R.rev?`<span class="chip">${R.rev>0?'Gettito +':'Gettito −'}${E(f2(R.rev))}% PIL</span>`:''}</div><div class="row" style="margin-top:12px"><button class="btn pri" data-a="brep" data-v="${R.id}">Proponi l’abrogazione →</button></div>`:''}</div>`:'';
+ const body=open?`<div class="lb"><p style="margin:10px 0 4px">${E(l0.d)}</p><div class="row wrapr" style="gap:5px;margin:6px 0"><span class="chip">${E(catName(l0.cat))}</span><span class="chip">In vigore ${l0.yt||'dal '+l0.y0}</span></div>${R?`<div class="lbl" style="margin-top:10px">Se la abroghi</div>${allFx(R)}<div class="row wrapr" style="gap:5px;margin-top:6px">${R.cost?`<span class="chip">${R.cost>0?'Spesa':'Risparmio'} ${E(f2(R.cost))}% PIL</span>`:''}${R.rev?`<span class="chip">${R.rev>0?'Gettito +':'Gettito −'}${E(f2(R.rev))}% PIL</span>`:''}</div><div class="row" style="margin-top:12px"><button class="btn pri" data-a="brep" data-v="${R.id}">Proponi l’abrogazione →</button></div>`:''}</div>`:'';
  return `<div class="lrow ${open?'open':''}"><button class="lh" data-a="lopen" data-v="${l0.id}" aria-expanded="${open}"><span class="ln">${E(lawName(l0))}</span><span class="lm"><span class="chip cat">${E(catName(l0.cat))}</span><span class="chip up">In vigore</span></span><span class="lc">›</span></button>${body}</div>`}
 function rowForce(l0){
  if(l0.base)return rowBase(l0);
@@ -55,9 +55,10 @@ function rowForce(l0){
  return `<div class="lrow ${open?'open':''}"><button class="lh" data-a="lopen" data-v="${l0.id}" aria-expanded="${open}"><span class="ln">${E(nm)}</span><span class="lm"><span class="chip up">In vigore</span></span><span class="lc">›</span></button>${body}</div>`}
 function forceView(){
  const all=lsort(inForce().filter(l=>(!S.ui.lcat||l.cat===S.ui.lcat)&&lpass(l)));
- if(!all.length)return '<p class="note">Non hai ancora approvato leggi in questa partita.</p>'+baseView();
+ if(!all.length)return '<p class="note">'+(nF()?'Nessuna legge in vigore con questi filtri.':'Non ci sono leggi in vigore.')+'</p>'+baseView();
+ const fo=S.ui.fo||{},wide=nF()>0||all.length<=14;
  const by={};all.forEach(l=>(by[l.cat]=by[l.cat]||[]).push(l));
- return `<p class="note" style="margin:0 0 10px">Le leggi in vigore nel tuo Paese: quelle di partenza e quelle approvate in partita. Aprine una per vedere gli effetti, modificarla o proporne l’abrogazione.</p>`+CATS.filter(([k])=>by[k]).map(([k,n])=>`<h3 style="margin:14px 0 6px">${E(n)} <span class="note">(${by[k].length})</span></h3>`+by[k].map(rowForce).join('')).join('')+baseView()}
+ return `<p class="note" style="margin:0 0 10px">Le leggi in vigore: quelle di partenza e quelle approvate in partita. Aprine una per vederne gli effetti, cambiarla o proporne l’abrogazione.</p>`+CATS.filter(([k])=>by[k]).map(([k,n])=>{const on=wide||fo[k]||by[k].some(l=>l.id===S.ui.lo);return wide?`<h3 style="margin:14px 0 6px">${E(n)} <span class="note">(${by[k].length})</span></h3>`+by[k].map(rowForce).join(''):`<div class="lrow lcat"><button class="lh" data-a="lfc" data-v="${k}" aria-expanded="${!!on}"><span class="ln">${E(n)}</span><span class="lm"><span class="chip">${by[k].length} ${by[k].length===1?'legge':'leggi'}</span></span><span class="lc"${on?' style="transform:rotate(90deg)"':''}>›</span></button></div>${on?`<div style="margin:0 0 14px 10px">${by[k].map(rowForce).join('')}</div>`:''}`}).join('')+baseView()}
 /* tre proposte utili adesso: promesse da mantenere, gruppi scontenti, numeri in Parlamento, costo sostenibile */
 let SG={k:'',v:[]};
 function suggest(){const k=[S.t,S.wk||0,S.passed.length,(S.pipe||[]).length,S.me,CID(),S.gid].join('|');if(SG.k===k)return SG.v;
@@ -78,7 +79,7 @@ function propView(){
  open=lsort(open);if(S.ui.lbump){const i=open.findIndex(x=>x.id===S.ui.lbump);if(i>0)open.unshift(open.splice(i,1)[0]);S.ui.lbump=null}
  const n=S.ui.lmore||PAGE;const shown=open.slice(0,n);
  const ct=CO().bicam?LAWS.filter(l=>lawAvail(l)&&l.ct&&!S.passed.includes(l.id)&&(!S.ui.lcat||l.cat===S.ui.lcat)):[];
- return `<div class="lrow ${S.ui.lo==='_elaw'?'open':''}"><button class="lh" data-a="lopen" data-v="_elaw"><span class="ln">Legge elettorale</span><span class="lm"><span class="chip">${E(LAWK(S.elaw).name)}</span></span><span class="lc">›</span></button>${S.ui.lo==='_elaw'?'<div class="lb">'+elawCard()+'</div>':''}</div>`+sug+`<p class="note" style="margin:0 0 10px">${open.length} leggi${nF()?' con i filtri scelti':' ancora da fare'}. La previsione di voto tiene conto di posizioni, alleati e veti.${SEN()&&S.const.sen==='perfetto'?' Ogni legge deve passare identica alla Camera e al Senato.':''}</p>`+shown.map(l=>lrow(l,'pm',fdot(l))).join('')+
+ return `<div class="lrow ${S.ui.lo==='_elaw'?'open':''}"><button class="lh" data-a="lopen" data-v="_elaw"><span class="ln">Legge elettorale</span><span class="lm"><span class="chip">${E(LAWK(S.elaw).name)}</span></span><span class="lc">›</span></button>${S.ui.lo==='_elaw'?'<div class="lb">'+elawCard()+'</div>':''}</div>`+sug+`<p class="note" style="margin:0 0 10px">${open.length} ${open.length===1?"legge":"leggi"}${nF()?' con i filtri scelti':' ancora da fare'}. La previsione di voto tiene conto di posizioni, alleati e veti.${SEN()&&S.const.sen==='perfetto'?' Ogni legge deve passare identica alla Camera e al Senato.':''}</p>`+shown.map(l=>lrow(l,'pm',fdot(l))).join('')+
  (open.length>n?`<div class="row" style="justify-content:center;margin:12px 0"><button class="btn" data-a="lmore" data-v="${n+PAGE}">Mostra altre ${Math.min(PAGE,open.length-n)} (${open.length-n} restanti)</button></div>`:(n>PAGE?`<div class="row" style="justify-content:center;margin:12px 0"><button class="btn sm" data-a="lmore" data-v="${PAGE}">Mostra meno</button></div>`:''))+
  (ct.length?`<h3 style="margin:16px 0 6px">Riforme costituzionali <span class="note">(${ct.length})</span></h3><p class="note">Hanno un iter proprio: si gestiscono dalla scheda Costituzione.</p>`:'')}
 const LF=()=>(S.ui.lf=S.ui.lf||{});
@@ -119,7 +120,7 @@ function oppProp(partner){
  let open=ls.map(l=>({l,s:support(S.me,l)})).sort((a,b)=>b.s-a.s).map(x=>x.l);
  const vf=LF().vote;if(vf)open=open.filter(l=>{try{return !!voteLaw(l,S.me,{prev:true,opp:true}).pass===(vf==='y')}catch(e){return false}});
  open=lsort(open);const n=S.ui.lmore||PAGE;
- return `<p class="note" style="margin:0 0 10px">${partner?'Da alleato puoi chiedere al premier di portare in aula le tue leggi. Se passano, il merito è anche tuo.':'All’opposizione puoi presentare una proposta di legge (2 azioni): passa solo se in aula trovi i voti, anche tra i partiti di governo. Anche se viene bocciata, parli ai tuoi elettori.'} ${open.length} leggi${nF()?' con i filtri scelti':''}.</p>`+open.slice(0,n).map(l=>lrow(l,'demand',fdot(l,{me:1,opp:!partner}))).join('')+
+ return `<p class="note" style="margin:0 0 10px">${partner?'Da alleato puoi chiedere al premier di portare in aula le tue leggi. Se passano, il merito è anche tuo.':'All’opposizione puoi presentare una proposta di legge (2 azioni): passa solo se in aula trovi i voti, anche tra i partiti di governo. Anche se viene bocciata, parli ai tuoi elettori.'} ${open.length} ${open.length===1?"legge":"leggi"}${nF()?' con i filtri scelti':''}.</p>`+open.slice(0,n).map(l=>lrow(l,'demand',fdot(l,{me:1,opp:!partner}))).join('')+
  (open.length>n?`<div class="row" style="justify-content:center;margin:12px 0"><button class="btn" data-a="lmore" data-v="${n+PAGE}">Mostra altre ${Math.min(PAGE,open.length-n)} (${open.length-n} restanti)</button></div>`:(n>PAGE?`<div class="row" style="justify-content:center;margin:12px 0"><button class="btn sm" data-a="lmore" data-v="${PAGE}">Mostra meno</button></div>`:''))}
 function oppForce(){
  const all=lsort(inForce().filter(l=>(!S.ui.lcat||l.cat===S.ui.lcat)&&lpass(l)));
@@ -135,6 +136,7 @@ const _act=act;
 act=function(a,v){
  if(a==='lsub'){S.ui.lsub=v;S.ui.lmore=0;render();return}
  if(a==='lmore'){S.ui.lmore=+v;render();return}
+ if(a==='lfc'){const o=S.ui.fo=S.ui.fo||{};if(o[v]){delete o[v];S.ui.lo=null}else o[v]=1;render();return}
  if(a==='brep'){S.ui.lsub='prop';S.ui.lf={};S.ui.lcat='';S.ui.lo=v;const R=LAWS.find(x=>x.id===v);S.ui.lbump=v;render();return}
  if(a==='lsug'){S.ui.lo=v;S.ui.lbump=v;S.ui.lmore=0;render();const e=typeof document!=='undefined'&&document.querySelector('.lrow.open');if(e&&e.scrollIntoView)e.scrollIntoView({block:'start'});return}
  if(a==='lopen'){S.ui.lo=S.ui.lo===v?null:v;render();return}

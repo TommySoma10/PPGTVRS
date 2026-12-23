@@ -38,6 +38,4 @@ abroad('ticket','Abolizione della quota a carico del paziente');
 abroad('caporalato','Lotta allo sfruttamento dei braccianti');
 abroad('statutocontribuente','Più garanzie per chi paga le tasse');
 const pn=byId.previdenza;if(pn){pn.n=pn.n||{};pn.n.CH='Pilastro 3a con versamento automatico'}
-/* Svizzera: la seconda camera esiste, il gioco però conta solo il Consiglio nazionale */
-if(typeof senText==='function'){const _s=senText;senText=function(v){return v==='none'&&CID()==='CH'?'Consiglio degli Stati, 46 seggi: esiste, ma il gioco conta solo i voti del Consiglio nazionale':_s.apply(this,arguments)}}
 })();

@@ -1,8 +1,8 @@
 /* ===== v123: Svizzera — dati del Paese (modello tecnico: Germania, via mkCountry) ===== */
 ELAWS.chpr={name:'Proporzionale per cantone',desc:'Ogni cantone è una circoscrizione e ripartisce i suoi seggi in proporzione, senza soglia nazionale.',uni:0,thr:0,method:'dhondt',pr:'district',ds:12};
 mkCountry('CH',{
- core:{name:'Svizzera',short:'Consiglio nazionale',chamber:'Consiglio nazionale',seats:200,gdp:882,instab:.6,rating:0,elaw:'chpr',thr:0,term:4,elecT:7,pmTitle:'Presidente della Confederazione',cur:'CHF',euro:false,
-  sys:'Il Consiglio federale ha sette membri, divisi tra i quattro partiti maggiori secondo la «formula magica». Non esiste la sfiducia: il governo resta in carica tutta la legislatura. Quasi ogni legge può finire davanti al popolo con un referendum. Il Consiglio degli Stati non è simulato.',
+ core:{name:'Svizzera',short:'Consiglio nazionale',chamber:'Consiglio nazionale',seats:200,gdp:882,instab:.6,rating:0,elaw:'chpr',thr:0,term:4,elecT:7,pmTitle:'Guida del Consiglio federale',cur:'CHF',euro:false,
+  sys:'Il Consiglio federale ha sette membri, divisi tra i quattro partiti maggiori secondo la «formula magica». Non esiste la sfiducia: il governo resta in carica tutta la legislatura. Ogni legge deve passare anche dal Consiglio degli Stati, e poi può finire davanti al popolo con un referendum. Iniziative e riforme costituzionali richiedono la doppia maggioranza, del popolo e dei Cantoni.',
   econ:{gpot:1.5,ustar:4.6,g:1.6,u:5.2,i:.7,debt:40.7,avgR:.9,pol:0,base:.6,basePrem:-20},
   spend:{san:2.2,ist:5.6,pen:6.8,wel:5.6,inf:2.8,dif:.8,alt:7.5},tax:{tl:14,ti:3.2,iva:3.1,pat:2.5,tal:9.3}},
  regions:[

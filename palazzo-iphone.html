@@ -1180,7 +1180,7 @@ function gauss(){let u=0,v=0;while(!u)u=RNG();while(!v)v=RNG();return Math.sqrt(
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const CO=()=>C[S.cid];
 const CID=()=>CO().id;
-const isEuro=()=>(S&&S.intl&&S.intl.euro!=null)?!!S.intl.euro:!!CO().euro;
+const YR0=()=>{const m=/(\d{4})$/.exec(String((S&&S.cid)||''));return m?+m[1]:2026};const isEuro=()=>(S&&S.intl&&S.intl.euro!=null)?!!S.intl.euro:!!CO().euro;
 const E=()=>S.econ; const M=()=>S.mod;
 const me=()=>S.P[S.me];
 const pn=id=>S.P[id]?S.P[id].name:id;
@@ -1634,7 +1634,7 @@ const STORIES=[
   {t:c=>'Una banca regionale in difficoltà',tx:c=>'La Banca Popolare di '+rname(c.r)+' ha chiuso il semestre con perdite pesanti. Il governatore della banca centrale, '+S.chars.bank+', chiede rassicurazioni ai correntisti.',
    ch:[['Garanzia pubblica sui depositi',c=>{tempCost(.1,4);M().prem-=5;return ['I correntisti si calmano, ma la banca resta fragile.',1,2]}],
        ['Lascia fare al mercato',c=>RNG()<.55?['Nessuno compra: in pochi giorni la situazione precipita.',2,1]:['Un fondo estero rileva la banca a prezzo di saldo. Pericolo scampato.',null]]]},
-  {t:c=>'Serve una ricapitalizzazione',tx:c=>'Alla Banca Popolare di '+rname(c.r)+' mancano capitali per '+mld(.15)+'. Bruxelles vigila sugli aiuti di Stato.',
+  {t:c=>'Serve una ricapitalizzazione',tx:c=>'Alla Banca Popolare di '+rname(c.r)+' mancano capitali per '+mld(.15)+'. '+(isEU()?'Bruxelles vigila sugli aiuti di Stato.':'Un salvataggio pubblico va spiegato ai contribuenti.'),
    ch:[['Salvataggio con soldi pubblici',c=>{tempCost(.3,4);satG({cet:-2,lav:-1});M().prem-=8;return ['La banca è salva. Le opposizioni parlano di regalo ai banchieri.',null]}],
        ['Bail-in: pagano azionisti e obbligazionisti',c=>{satG({pen:-5,cet:-4});regGov(c.r,-.15);M().prem+=8;return ['Migliaia di risparmiatori perdono i loro risparmi. A '+rname(c.r)+' è rivolta.',null]}]]},
   {t:c=>'Corsa agli sportelli',tx:c=>'Code davanti alle filiali della Banca Popolare di '+rname(c.r)+'. Il contagio rischia di estendersi ad altre banche.',
@@ -1694,7 +1694,7 @@ const STORIES=[
   {t:c=>'Petroliera sequestrata',tx:c=>'Una petroliera diretta nei porti del Paese è stata sequestrata in uno stretto strategico. I prezzi dell’energia salgono.',
    ch:[['Invia la marina con gli alleati',c=>{tempCost(.05,4);initForeign();S.fp.us=clamp(S.fp.us+5,0,100);return ROLL()<.6?['La missione navale riapre la rotta.',null]:['Incidente in mare: la tensione sale.',1,1]}],
        ['Via diplomatica',c=>{E().shockI+=.3;return ['Lunghi negoziati, mentre bollette e carburanti rincarano.',1,2]}],
-       ['Lascia gestire all’Unione europea',c=>{if(S.eu)S.eu.rel=clamp(S.eu.rel+3,0,100);E().shockI+=.2;return ['Bruxelles prende tempo.',1,2]}]]},
+       ['Lascia fare ai mediatori internazionali',c=>{if(S.eu)S.eu.rel=clamp(S.eu.rel+3,0,100);E().shockI+=.2;return ['I mediatori prendono tempo.',1,2]}]]},
   {t:c=>'Energia alle stelle',tx:c=>'La crisi nello stretto si prolunga: gas e petrolio ai massimi da anni.',
    ch:[['Tetto ai prezzi per famiglie e imprese',c=>{tempCost(.25,4);satAll(2);return ['Le bollette restano sotto controllo, il deficit no.',null]}],
        ['Riserve strategiche e nuovi fornitori',c=>{tempCost(.1,4);M().gpot+=.005;return ['Diversifichi le forniture: più sicuri nel lungo periodo.',null]}]]}]}];
@@ -2577,7 +2577,7 @@ function refcampModal(m){const I=refInfo(m);const kick=m.rt==='conf'?'Referendum
 const EPG={PPE:['Popolari (PPE)','#3a6fc4'],SD:['Socialisti (S&D)','#d6303f'],REN:['Liberali (Renew)','#f2b400'],VER:['Verdi e regionalisti','#3fa34d'],SIN:['Sinistra','#9b1b30'],ECR:['Conservatori (ECR)','#1f3d7a'],PFE:['Patrioti (PfE)','#2b2b6b'],ESN:['Sovranisti (ESN)','#5a3a1a'],NI:['Non iscritti','#9aa3ad']};
 const EPBASE={PPE:188,SD:136,PFE:84,ECR:78,REN:77,VER:53,SIN:46,ESN:25,NI:33};
 const EPSEATS={IT:76,DE:96,ES:61,FR:81,PL:53,NL:31,GR:21,PT:21};
-const isEU=()=>isEuro()||CID()==='PL'||CID()==='SE';
+const isEU=()=>isEuro()||['PL','SE','DK'].includes(CID())||(CID()==='UK'&&YR0()<2020)||(CID()==='IT'&&YR0()>=1993);
 function epGroup(p){const P=S.P[p];if(!P||P.np||P.fixed)return 'NI';const f=(P.fam||'').toLowerCase();const q=P.pos;
  if(/autonom|indipendent|regional|minoranz|nazionalismo basco/.test(f))return q[0]<0?'VER':'REN';
  if(/verd|ecolog|animal/.test(f)&&!/sinistra radicale/.test(f))return 'VER';
@@ -7926,8 +7926,8 @@ Object.assign(GOVT,{DK:'presidente di Regione',FI:'presidente di Regione'});
 /* ===== v123: Svizzera — dati del Paese (modello tecnico: Germania, via mkCountry) ===== */
 ELAWS.chpr={name:'Proporzionale per cantone',desc:'Ogni cantone è una circoscrizione e ripartisce i suoi seggi in proporzione, senza soglia nazionale.',uni:0,thr:0,method:'dhondt',pr:'district',ds:12};
 mkCountry('CH',{
- core:{name:'Svizzera',short:'Consiglio nazionale',chamber:'Consiglio nazionale',seats:200,gdp:882,instab:.6,rating:0,elaw:'chpr',thr:0,term:4,elecT:7,pmTitle:'Presidente della Confederazione',cur:'CHF',euro:false,
-  sys:'Il Consiglio federale ha sette membri, divisi tra i quattro partiti maggiori secondo la «formula magica». Non esiste la sfiducia: il governo resta in carica tutta la legislatura. Quasi ogni legge può finire davanti al popolo con un referendum. Il Consiglio degli Stati non è simulato.',
+ core:{name:'Svizzera',short:'Consiglio nazionale',chamber:'Consiglio nazionale',seats:200,gdp:882,instab:.6,rating:0,elaw:'chpr',thr:0,term:4,elecT:7,pmTitle:'Guida del Consiglio federale',cur:'CHF',euro:false,
+  sys:'Il Consiglio federale ha sette membri, divisi tra i quattro partiti maggiori secondo la «formula magica». Non esiste la sfiducia: il governo resta in carica tutta la legislatura. Ogni legge deve passare anche dal Consiglio degli Stati, e poi può finire davanti al popolo con un referendum. Iniziative e riforme costituzionali richiedono la doppia maggioranza, del popolo e dei Cantoni.',
   econ:{gpot:1.5,ustar:4.6,g:1.6,u:5.2,i:.7,debt:40.7,avgR:.9,pol:0,base:.6,basePrem:-20},
   spend:{san:2.2,ist:5.6,pen:6.8,wel:5.6,inf:2.8,dif:.8,alt:7.5},tax:{tl:14,ti:3.2,iva:3.1,pat:2.5,tal:9.3}},
  regions:[
@@ -10493,7 +10493,7 @@ const GEV73=[
   ch:[['Espulsioni e linea dura',()=>{S.eu.rel+=2;satG({cet:2,pen:2});return 'Il governo esce forte dalla crisi.'}],['Riservatezza e canali diplomatici',()=>{satG({cet:1});return 'La stampa insiste, ma il caso si raffredda.'}],['Commissione di inchiesta',()=>{partnersSat(-2);satG({cet:1,gio:1});return 'Si cerca la verità, e gli alleati si innervosiscono.'}]]},
  {id:'e7inter',cat:'scan',t:'Intercettazioni pubblicate sui giornali',tx:()=>'Escono i dialoghi di un tuo collaboratore: parla di «sistemare» una nomina pubblica.',
   ch:[['Allontanalo subito',()=>{ch(S.me,-.1);S.unity-=3;return 'Il collaboratore va, il danno resta limitato.'}],['Querela per violazione del segreto',()=>{if(ROLL()<.4){ch(S.me,.05);return 'Passi alla controffensiva e la storia si ridimensiona.'}ch(S.me,-.2);return 'Sembra una difesa d’ufficio e la storia cresce.'}],['Tutto regolare, conferenza stampa',()=>{if(ROLL()<.5)return 'La versione regge.';ch(S.me,-.3);satG({cet:-3,gio:-2});return 'I fatti ti smentiscono.'}]]},
- {id:'e7consul',cat:'scan',t:'La consulenza d’oro',tx:()=>'Si scopre che un ex portavoce ha ottenuto una consulenza da centinaia di migliaia di euro da una società pubblica.',
+ {id:'e7consul',cat:'scan',t:'La consulenza d’oro',tx:()=>'Si scopre che un ex portavoce ha ottenuto una consulenza pagata a peso d’oro da una società pubblica.',
   ch:[['Revoca l’incarico',()=>{satG({cet:2,gio:1,imp:-1});return 'Il contratto salta, la polemica si spegne.'}],['Difendi la scelta',()=>{ch(S.me,-.2);satG({cet:-3,gio:-2,dip:-1});return 'La difesa è debole e le opposizioni ringraziano.'}],['Ordina un’ispezione interna',()=>{if(ROLL()<.55){ch(S.me,.05);return 'L’ispezione chiude il caso senza irregolarità.'}ch(S.me,-.15);return 'L’ispezione trova più di quanto volessi.'}]]},
  {id:'e7rimpasto',cat:'scan',t:'Un alleato chiede un rimpasto',cond:()=>S.gov&&S.gov.sup&&govPartners().length>0,tx:()=>'Un partner di governo minaccia di staccare la spina se non ottiene un ministero più importante.',
   ch:[['Cedi un dicastero',()=>{partnersSat(8);S.unity-=4;return 'Il partner si calma. Nel tuo partito qualcuno brontola.'}],['Rifiuta',()=>{partnersSat(-6);if(ROLL()<.25){S.unity-=3;return 'Il partner ricorda a tutti che i numeri sono pochi.'}return 'La minaccia rientra: nessuno vuole elezioni anticipate.'}],['Promettilo per dopo',()=>{partnersSat(2);return 'Compri tempo, ma resta un debito.'}]]},
@@ -10613,7 +10613,7 @@ const sum=(id,t,tx,A,B)=>({id,t,tx:()=>tx,ch:[A,B].map(a=>[a[0],()=>{initForeign
  ['n7ind','Vertice NATO: appalti congiunti per le armi','Si discute di acquisti comuni di sistemi d’arma per ridurre i costi.',['Scegli i fornitori europei',-2,.06,{imp:2,lav:2,cet:0},'Commesse alle aziende del continente: lavoro in patria, malumori a Washington.',3],['Compra dagli alleati d’oltre oceano',4,.06,{imp:-1,lav:-1},'Tecnologia più avanzata, ma pochi benefici per l’industria nazionale.',-2]],
  ['n7new','Vertice NATO: nuovi candidati all’ingresso','Un Paese confinante chiede di entrare nell’Alleanza. La decisione richiede l’unanimità.',['Sostieni l’adesione',3,.02,{rur:-1,gio:1,cet:1},'Un voto di principio che consolida l’asse con i partner dell’Est.'],['Chiedi un rinvio',-3,0,{rur:1,pen:1},'Prudenza diplomatica, ma i candidati restano delusi.']],
  ['n7art','Vertice NATO: spazio e satelliti','Nasce l’idea di un’agenzia alleata per l’osservazione satellitare.',['Partecipa con fondi nazionali',3,.05,{imp:2,stu:1,cet:1},'I laboratori nazionali entrano nel progetto.'],['Tira il freno a mano',-1,0,{gio:0,cet:0},'Rinvii la spesa a tempi migliori.']],
- ['n7mar','Vertice NATO: sicurezza nel Mediterraneo','Il vertice affronta pirateria, traffici e rotte energetiche nel Mediterraneo.',['Offri le basi navali',5,.04,{rur:1,pen:1,gio:-1},'Il Paese diventa un hub della sicurezza marittima.'],['Proponi una missione europea',-1,.03,{cet:1,gio:1},'Un’alternativa che piace a Bruxelles.',2]],
+ ['n7mar','Vertice NATO: sicurezza nel Mediterraneo','Il vertice affronta pirateria, traffici e rotte energetiche nel Mediterraneo.',['Offri le basi navali',5,.04,{rur:1,pen:1,gio:-1},'Il Paese diventa un hub della sicurezza marittima.'],['Proponi una missione internazionale',-1,.03,{cet:1,gio:1},'Un’alternativa che piace agli alleati.',2]],
  ['n7mil','Vertice NATO: servizio militare','Alcuni alleati reintroducono la leva. Si chiede un impegno uniforme.',['Reintroduci la leva volontaria',3,.08,{pen:2,rur:2,gio:-3,stu:-3},'Una scelta che divide: forte sentimento patriottico, forte opposizione giovanile.'],['Resta con le forze professionali',-2,0,{gio:1,stu:1},'La leva resta un tabù.']],
  ['n7clima','Vertice NATO: sicurezza e clima','Si discute di come le crisi ambientali cambieranno le missioni dell’Alleanza.',['Sostieni il documento',2,.03,{gio:2,stu:2,rur:-1},'Il comunicato guarda ai rischi del clima.'],['Rinvia: «non è compito della NATO»',-1,0,{rur:1,pen:1,gio:-1},'Evita impegni, ma le associazioni ambientaliste protestano.']],
  ['n7nuc','Vertice NATO: deterrenza nucleare','Il vertice aggiorna la dottrina della deterrenza e chiede di rinnovare le infrastrutture condivise.',['Rinnova gli impegni',5,.07,{pen:1,gio:-3,stu:-3,lav:-1},'Le piazze pacifiste protestano, ma la linea atlantica regge.'],['Chiedi più trasparenza',-2,0,{gio:2,stu:2,pen:-1},'Un messaggio rassicurante per l’opinione pubblica.']],
@@ -11179,7 +11179,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='144';
+window.GAME_VERSION='145';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -11936,7 +11936,9 @@ act=function(a,v){
 
 /* ===== v101: organismi internazionali (UE, euro, NATO, WTO), uscite, adesioni e direttive europee ===== */
 (function(){
-const NATO_NO=['CH','AT','IE','JP','SE','FI'];
+const NATO_NO=['CH','AT','IE','JP'];
+/* Finlandia nella NATO dal 2023, Svezia dal 2024; l’alleanza nasce nel 1949 */
+const natoNo=c=>NATO_NO.includes(c)||YR0()<1949||(c==='FI'&&YR0()<2023)||(c==='SE'&&YR0()<2024);
 const ORG={
  eu:{n:'Unione europea',short:'UE',ex:'Mercato unico, fondi europei e peso nelle decisioni comuni; in cambio regole di bilancio e direttive da recepire.',quarters:4,ref:true},
  euro:{n:'Euro',short:'Euro',ex:'Moneta comune e scudo della BCE; in cambio niente politica monetaria propria.',quarters:4,ref:true},
@@ -11947,7 +11949,7 @@ const tw=()=>S.t+(S.wk||0)/13;
 const CIDB=()=>CID();
 function init(){
  if(S.intl)return;const c=CIDB();
- S.intl={eu:(typeof isEU==='function'&&isEU())?1:0,euro:CO().euro?1:0,nato:(!NATO_NO.includes(c)&&c!=='UK1')?1:0,wto:1};
+ S.intl={eu:(typeof isEU==='function'&&isEU())?1:0,euro:CO().euro?1:0,nato:(!natoNo(c)&&c!=='UK1')?1:0,wto:1};
  S.intlPend=null;S.dirs=[];S.dirN=0;S.dirNext=S.t+1}
 const isIn=k=>{init();return !!S.intl[k]};
 window.intlIn=isIn;
@@ -11991,8 +11993,13 @@ function resolveProc(){const p=S.intlPend;if(!p)return;
   else{openModal({kind:'msg',kick:'Politica estera',t:'Adesione respinta',tx:'La richiesta per '+ORG[p.k].n+' viene respinta: '+why+'.'});logm('Adesione a '+ORG[p.k].n+' respinta.')}}
  S.intlPend=null}
 /* direttive europee */
+/* solo materie che l'Unione regola davvero; prima degli anni Duemila l'elenco è più corto */
+const DU0='animali fitofarm economiacirc aria depuratori biologico etichetta privacy telemark termine ispettori paternita donnelav disab concorr evasione logistica accessib acquedotti subappalti maternitaaut'.split(' '),
+ DU1='rinnov auto suolo efficienza elettrodotti cauzione riparazione microplastiche plasticatax impollinatori ecomafie comunitaen idrogeno ccs fotovolt caldaie oralegale querele ddlviolenza violgen classaction whistle sicuroweb minori salmin rider notte caporalato tirocini crypto pagapa crisimp banda 5g digitpa colonnine merci trenninotte busel affittibrevi'.split(' ');
+const DIRUE=()=>new Set(YR0()<2006?DU0:YR0()<2018?DU0.concat('rinnov efficienza cauzione elettrodotti ecomafie classaction whistle banda digitpa merci pagapa comunitaen'.split(' ')):DU0.concat(DU1));
+window.DIR92={pick:()=>pickDirective(),set:DIRUE};
 function pickDirective(){
- const pool=LAWS.filter(l=>lawAvail(l)&&!S.passed.includes(l.id)&&!l.ct&&['amb','dir','lav','eco','inf'].includes(l.cat)&&!S.dirs.some(d=>d.id===l.id));
+ const pool=LAWS.filter(l=>lawAvail(l)&&!l.rep&&!l.only&&!S.passed.includes(l.id)&&!l.ct&&DIRUE().has(l.id)&&!S.dirs.some(d=>d.id===l.id));
  if(!pool.length)return;const l=pool[Math.floor(RNG()*pool.length)];
  S.dirs.push({id:l.id,due:tw()+2,n:++S.dirN,waived:0});
  logm('La Commissione europea propone una direttiva: «'+lawName(l)+'». Va recepita entro 26 settimane.');
@@ -12304,7 +12311,7 @@ function fxChips(l,n){return Object.entries(l.g||{}).sort((a,b)=>Math.abs(b[1])-
 function origin(id){const d=S.lawDates&&S.lawDates[id];if(!d)return '<span class="chip">Già in vigore all’inizio</span>';return `<span class="chip">Approvata ${E(seasonLabel(d.t).toLowerCase())}${d.by?' · '+E(pn(d.by)):''}</span>`}
 function rowBase(l0){
  const open=S.ui.lo===l0.id;const R=window.BLAW&&BLAW.rep(l0.id);
- const body=open?`<div class="lb"><p style="margin:10px 0 4px">${E(l0.d)}</p><div class="row wrapr" style="gap:5px;margin:6px 0"><span class="chip">${E(catName(l0.cat))}</span><span class="chip">In vigore dal ${l0.y0}${l0.y1?' al '+l0.y1:''}</span></div>${R?`<div class="lbl" style="margin-top:10px">Se la abroghi</div>${allFx(R)}<div class="row wrapr" style="gap:5px;margin-top:6px">${R.cost?`<span class="chip">${R.cost>0?'Spesa':'Risparmio'} ${E(f2(R.cost))}% PIL</span>`:''}${R.rev?`<span class="chip">${R.rev>0?'Gettito +':'Gettito −'}${E(f2(R.rev))}% PIL</span>`:''}</div><div class="row" style="margin-top:12px"><button class="btn pri" data-a="brep" data-v="${R.id}">Proponi l’abrogazione →</button></div>`:''}</div>`:'';
+ const body=open?`<div class="lb"><p style="margin:10px 0 4px">${E(l0.d)}</p><div class="row wrapr" style="gap:5px;margin:6px 0"><span class="chip">${E(catName(l0.cat))}</span><span class="chip">In vigore ${l0.yt||'dal '+l0.y0}</span></div>${R?`<div class="lbl" style="margin-top:10px">Se la abroghi</div>${allFx(R)}<div class="row wrapr" style="gap:5px;margin-top:6px">${R.cost?`<span class="chip">${R.cost>0?'Spesa':'Risparmio'} ${E(f2(R.cost))}% PIL</span>`:''}${R.rev?`<span class="chip">${R.rev>0?'Gettito +':'Gettito −'}${E(f2(R.rev))}% PIL</span>`:''}</div><div class="row" style="margin-top:12px"><button class="btn pri" data-a="brep" data-v="${R.id}">Proponi l’abrogazione →</button></div>`:''}</div>`:'';
  return `<div class="lrow ${open?'open':''}"><button class="lh" data-a="lopen" data-v="${l0.id}" aria-expanded="${open}"><span class="ln">${E(lawName(l0))}</span><span class="lm"><span class="chip cat">${E(catName(l0.cat))}</span><span class="chip up">In vigore</span></span><span class="lc">›</span></button>${body}</div>`}
 function rowForce(l0){
  if(l0.base)return rowBase(l0);
@@ -12316,9 +12323,10 @@ function rowForce(l0){
  return `<div class="lrow ${open?'open':''}"><button class="lh" data-a="lopen" data-v="${l0.id}" aria-expanded="${open}"><span class="ln">${E(nm)}</span><span class="lm"><span class="chip up">In vigore</span></span><span class="lc">›</span></button>${body}</div>`}
 function forceView(){
  const all=lsort(inForce().filter(l=>(!S.ui.lcat||l.cat===S.ui.lcat)&&lpass(l)));
- if(!all.length)return '<p class="note">Non hai ancora approvato leggi in questa partita.</p>'+baseView();
+ if(!all.length)return '<p class="note">'+(nF()?'Nessuna legge in vigore con questi filtri.':'Non ci sono leggi in vigore.')+'</p>'+baseView();
+ const fo=S.ui.fo||{},wide=nF()>0||all.length<=14;
  const by={};all.forEach(l=>(by[l.cat]=by[l.cat]||[]).push(l));
- return `<p class="note" style="margin:0 0 10px">Le leggi in vigore nel tuo Paese: quelle di partenza e quelle approvate in partita. Aprine una per vedere gli effetti, modificarla o proporne l’abrogazione.</p>`+CATS.filter(([k])=>by[k]).map(([k,n])=>`<h3 style="margin:14px 0 6px">${E(n)} <span class="note">(${by[k].length})</span></h3>`+by[k].map(rowForce).join('')).join('')+baseView()}
+ return `<p class="note" style="margin:0 0 10px">Le leggi in vigore: quelle di partenza e quelle approvate in partita. Aprine una per vederne gli effetti, cambiarla o proporne l’abrogazione.</p>`+CATS.filter(([k])=>by[k]).map(([k,n])=>{const on=wide||fo[k]||by[k].some(l=>l.id===S.ui.lo);return wide?`<h3 style="margin:14px 0 6px">${E(n)} <span class="note">(${by[k].length})</span></h3>`+by[k].map(rowForce).join(''):`<div class="lrow lcat"><button class="lh" data-a="lfc" data-v="${k}" aria-expanded="${!!on}"><span class="ln">${E(n)}</span><span class="lm"><span class="chip">${by[k].length} ${by[k].length===1?'legge':'leggi'}</span></span><span class="lc"${on?' style="transform:rotate(90deg)"':''}>›</span></button></div>${on?`<div style="margin:0 0 14px 10px">${by[k].map(rowForce).join('')}</div>`:''}`}).join('')+baseView()}
 /* tre proposte utili adesso: promesse da mantenere, gruppi scontenti, numeri in Parlamento, costo sostenibile */
 let SG={k:'',v:[]};
 function suggest(){const k=[S.t,S.wk||0,S.passed.length,(S.pipe||[]).length,S.me,CID(),S.gid].join('|');if(SG.k===k)return SG.v;
@@ -12339,7 +12347,7 @@ function propView(){
  open=lsort(open);if(S.ui.lbump){const i=open.findIndex(x=>x.id===S.ui.lbump);if(i>0)open.unshift(open.splice(i,1)[0]);S.ui.lbump=null}
  const n=S.ui.lmore||PAGE;const shown=open.slice(0,n);
  const ct=CO().bicam?LAWS.filter(l=>lawAvail(l)&&l.ct&&!S.passed.includes(l.id)&&(!S.ui.lcat||l.cat===S.ui.lcat)):[];
- return `<div class="lrow ${S.ui.lo==='_elaw'?'open':''}"><button class="lh" data-a="lopen" data-v="_elaw"><span class="ln">Legge elettorale</span><span class="lm"><span class="chip">${E(LAWK(S.elaw).name)}</span></span><span class="lc">›</span></button>${S.ui.lo==='_elaw'?'<div class="lb">'+elawCard()+'</div>':''}</div>`+sug+`<p class="note" style="margin:0 0 10px">${open.length} leggi${nF()?' con i filtri scelti':' ancora da fare'}. La previsione di voto tiene conto di posizioni, alleati e veti.${SEN()&&S.const.sen==='perfetto'?' Ogni legge deve passare identica alla Camera e al Senato.':''}</p>`+shown.map(l=>lrow(l,'pm',fdot(l))).join('')+
+ return `<div class="lrow ${S.ui.lo==='_elaw'?'open':''}"><button class="lh" data-a="lopen" data-v="_elaw"><span class="ln">Legge elettorale</span><span class="lm"><span class="chip">${E(LAWK(S.elaw).name)}</span></span><span class="lc">›</span></button>${S.ui.lo==='_elaw'?'<div class="lb">'+elawCard()+'</div>':''}</div>`+sug+`<p class="note" style="margin:0 0 10px">${open.length} ${open.length===1?"legge":"leggi"}${nF()?' con i filtri scelti':' ancora da fare'}. La previsione di voto tiene conto di posizioni, alleati e veti.${SEN()&&S.const.sen==='perfetto'?' Ogni legge deve passare identica alla Camera e al Senato.':''}</p>`+shown.map(l=>lrow(l,'pm',fdot(l))).join('')+
  (open.length>n?`<div class="row" style="justify-content:center;margin:12px 0"><button class="btn" data-a="lmore" data-v="${n+PAGE}">Mostra altre ${Math.min(PAGE,open.length-n)} (${open.length-n} restanti)</button></div>`:(n>PAGE?`<div class="row" style="justify-content:center;margin:12px 0"><button class="btn sm" data-a="lmore" data-v="${PAGE}">Mostra meno</button></div>`:''))+
  (ct.length?`<h3 style="margin:16px 0 6px">Riforme costituzionali <span class="note">(${ct.length})</span></h3><p class="note">Hanno un iter proprio: si gestiscono dalla scheda Costituzione.</p>`:'')}
 const LF=()=>(S.ui.lf=S.ui.lf||{});
@@ -12380,7 +12388,7 @@ function oppProp(partner){
  let open=ls.map(l=>({l,s:support(S.me,l)})).sort((a,b)=>b.s-a.s).map(x=>x.l);
  const vf=LF().vote;if(vf)open=open.filter(l=>{try{return !!voteLaw(l,S.me,{prev:true,opp:true}).pass===(vf==='y')}catch(e){return false}});
  open=lsort(open);const n=S.ui.lmore||PAGE;
- return `<p class="note" style="margin:0 0 10px">${partner?'Da alleato puoi chiedere al premier di portare in aula le tue leggi. Se passano, il merito è anche tuo.':'All’opposizione puoi presentare una proposta di legge (2 azioni): passa solo se in aula trovi i voti, anche tra i partiti di governo. Anche se viene bocciata, parli ai tuoi elettori.'} ${open.length} leggi${nF()?' con i filtri scelti':''}.</p>`+open.slice(0,n).map(l=>lrow(l,'demand',fdot(l,{me:1,opp:!partner}))).join('')+
+ return `<p class="note" style="margin:0 0 10px">${partner?'Da alleato puoi chiedere al premier di portare in aula le tue leggi. Se passano, il merito è anche tuo.':'All’opposizione puoi presentare una proposta di legge (2 azioni): passa solo se in aula trovi i voti, anche tra i partiti di governo. Anche se viene bocciata, parli ai tuoi elettori.'} ${open.length} ${open.length===1?"legge":"leggi"}${nF()?' con i filtri scelti':''}.</p>`+open.slice(0,n).map(l=>lrow(l,'demand',fdot(l,{me:1,opp:!partner}))).join('')+
  (open.length>n?`<div class="row" style="justify-content:center;margin:12px 0"><button class="btn" data-a="lmore" data-v="${n+PAGE}">Mostra altre ${Math.min(PAGE,open.length-n)} (${open.length-n} restanti)</button></div>`:(n>PAGE?`<div class="row" style="justify-content:center;margin:12px 0"><button class="btn sm" data-a="lmore" data-v="${PAGE}">Mostra meno</button></div>`:''))}
 function oppForce(){
  const all=lsort(inForce().filter(l=>(!S.ui.lcat||l.cat===S.ui.lcat)&&lpass(l)));
@@ -12396,6 +12404,7 @@ const _act=act;
 act=function(a,v){
  if(a==='lsub'){S.ui.lsub=v;S.ui.lmore=0;render();return}
  if(a==='lmore'){S.ui.lmore=+v;render();return}
+ if(a==='lfc'){const o=S.ui.fo=S.ui.fo||{};if(o[v]){delete o[v];S.ui.lo=null}else o[v]=1;render();return}
  if(a==='brep'){S.ui.lsub='prop';S.ui.lf={};S.ui.lcat='';S.ui.lo=v;const R=LAWS.find(x=>x.id===v);S.ui.lbump=v;render();return}
  if(a==='lsug'){S.ui.lo=v;S.ui.lbump=v;S.ui.lmore=0;render();const e=typeof document!=='undefined'&&document.querySelector('.lrow.open');if(e&&e.scrollIntoView)e.scrollIntoView({block:'start'});return}
  if(a==='lopen'){S.ui.lo=S.ui.lo===v?null:v;render();return}
@@ -12622,7 +12631,7 @@ DK:[
 ['Tassa sul carbonio e sull’energia','amb','Imposta su benzina e combustibili con gettito destinato alla transizione.',1992,0,-2,-2,0,.3,-.1,{imp:2,rur:-1}],
 ],
 FI:[
-['Sistema sanitario municipale','soc','Sanità pubblica gestita da comuni e regioni.',1972,0,-3,0,0,.5,0,{pen:3,lav:2}],
+['Sistema sanitario municipale','soc','Sanità pubblica gestita dai comuni.',1972,2022,-3,0,0,.5,0,{pen:3,lav:2}],
 ['Pensione a 65 anni con adeguamento alla speranza di vita','soc','Età di pensionamento legata alla speranza di vita.',2017,0,3,0,0,.3,0,{pen:3,lav:2,gio:-2}],
 ['Assegno di disoccupazione di base (Kela)','soc','Sostegno di base dello Stato per i disoccupati senza indennità legata al reddito.',1984,0,-2,0,0,.2,0,{pre:-2,lav:-1}],
 ['Scuola pubblica unica','soc','Scuola dell’obbligo statale con forte autonomia dei comuni.',1970,0,-3,0,0,.3,0,{gio:3,cet:2}],
@@ -13389,6 +13398,8 @@ newGame=function(){const r=_ng.apply(this,arguments);
 /* --- voto popolare --- */
 function share(l,boost){const PP=POP();let y=0,n=0;const g=expandG(l.g||{});GROUPS.forEach(x=>{const v=g[x.id]||0;y+=PP[x.id]*clamp(.5+v*.07+(S.sat[x.id]-50)*.002,.08,.92);n+=PP[x.id]});return clamp(y/(n||1)+(boost||0),.05,.95)}
 window.chShare=share;
+/* le iniziative partono in salita: nella realtà ne passa una su dieci */
+const ini=x=>x.kind==='ini'&&CID()==='CH'?INI110.k:0;window.INI110={k:.11};
 const st=()=>S.ch_||(S.ch_={log:[],pending:[],next:Math.floor(S.t)+2});
 const _ap=afterPass;
 afterPass=function(l){const r=_ap.apply(this,arguments);
@@ -13403,11 +13414,11 @@ function initiative(){
  if(!cand.length)return;const l=cand[Math.floor(RNG()*cand.length)];s.pending.push({id:l.id,kind:'ini',due:Math.floor(S.t)+2,push:0,lv:null});logm('Iniziativa popolare depositata: «'+lawName(l)+'». Si voterà tra sei mesi.')}
 function resolve(x){
  const l=law(x);if(!l)return '';
- const yes=clamp(share(l,x.push)+gauss()*.035,.05,.95),ok=yes>.5,pct=Math.round(yes*100);
+ const yes=clamp(share(l,x.push-ini(x))+gauss()*.035,.05,.95),cc=x.kind==='ini'&&window.cant133?cant133(l,yes,1):null,ok=yes>.5&&(!cc||cc.ok),pct=Math.round(yes*100),ct=cc?' e '+cantTx133(cc).replace('Cantoni a favore: ','Cantoni a favore ').replace(', ne servono',' (ne servono')+')':'';
  if(x.kind==='ref'){if(!ok&&S.passed.includes(l.id)){revertLaw(l,1);S.passed=S.passed.filter(i=>i!==l.id);ch(S.gov.pm,-.1)}
   return 'Referendum su «'+lawName(l)+'»: '+pct+'% di sì. '+(ok?'La legge resta.':'La legge è cancellata.')}
  if(ok&&!S.passed.includes(l.id)){const c={...l,_pop:1};applyLaw(c);if(!S.passed.includes(l.id))S.passed.push(l.id);econDerived()}
- return 'Iniziativa «'+lawName(l)+'»: '+pct+'% di sì. '+(ok?'Il popolo la approva: è legge.':'Respinta.')}
+ return 'Iniziativa «'+lawName(l)+'»: '+pct+'% di sì'+ct+'. '+(ok?(cc?'Popolo e Cantoni la approvano: è legge.':'Il popolo la approva: è legge.'):cc&&yes>.5?'Il popolo dice sì, ma i Cantoni la fermano.':'Respinta.')}
 const _eq=endQuarter;
 endQuarter=function(){const r=_eq.apply(this,arguments);
  try{if(is()&&S.gov&&S.screen!=='over'){if(coll())calm();const s=st(),t=Math.floor(S.t);
@@ -13424,7 +13435,7 @@ act=function(a,v){
  return _act.apply(this,arguments)};
 function card(){
  if(!is())return '';const s=st();if(!S.chF&&S.gov)S.chF=[S.gov.pm,...S.gov.cab];
- return `<div class="card span" style="margin-bottom:12px"><h3>${dd()?'Voto popolare':'Governo direttoriale'}</h3>${coll()?`<p class="note">${CID()==='CH'?'Consiglio federale':'Direttorio'} (7 seggi): ${(S.chF||[]).map((p,i)=>esc(pn(p))+' '+(i<3?2:1)).join(' · ')}</p>`:''}${!dd()?'':s.pending.length?s.pending.map(x=>{const l=law(x);if(!l)return '';const sh=Math.round(share(l,x.push)*100),used=x.t===Math.floor(S.t)||S.cap<1;return `<div style="margin:8px 0;padding-bottom:8px;border-bottom:1px solid var(--line)"><div class="lbl">${x.kind==='ref'?'Referendum contro la legge':'Iniziativa popolare'}</div><b>${esc(lawName(l))}</b><div class="row sp" style="margin:6px 0"><span>Sì stimato ${sh}%</span><span class="muted">si vota tra ${Math.max(1,x.due-Math.floor(S.t))} trim.</span></div><div class="meter"><i style="width:${sh}%"></i></div><div class="row" style="gap:6px;margin-top:6px"><button class="btn sm" data-a="chpush" data-v="${x.id}:1" ${used?'disabled':''}>Campagna per il sì · 1</button><button class="btn sm" data-a="chpush" data-v="${x.id}:-1" ${used?'disabled':''}>Campagna per il no · 1</button></div></div>`}).join(''):'<p class="note">Nessun voto in programma. Le leggi contestate possono finire a referendum, e i cittadini possono depositare iniziative.</p>'}${s.log.length?'<div class="lbl" style="margin-top:6px">Ultimi voti</div>'+s.log.slice(0,3).map(m=>`<p class="muted" style="margin:4px 0;font-size:13px">${esc(m)}</p>`).join(''):''}</div>`}
+ return `<div class="card span" style="margin-bottom:12px"><h3>${dd()?'Voto popolare':'Governo direttoriale'}</h3>${coll()?`<p class="note">${CID()==='CH'?'Consiglio federale':'Direttorio'} (7 seggi): ${(S.chF||[]).map((p,i)=>esc(pn(p))+' '+(i<3?2:1)).join(' · ')}${window.presTx133&&presTx133()?'<br>'+esc(presTx133()):''}</p>`:''}${!dd()?'':s.pending.length?s.pending.map(x=>{const l=law(x);if(!l)return '';const sh=Math.round(share(l,x.push-ini(x))*100),used=x.t===Math.floor(S.t)||S.cap<1;return `<div style="margin:8px 0;padding-bottom:8px;border-bottom:1px solid var(--line)"><div class="lbl">${x.kind==='ref'?'Referendum contro la legge':'Iniziativa popolare'}</div><b>${esc(lawName(l))}</b><div class="row sp" style="margin:6px 0"><span>Sì stimato ${sh}%</span><span class="muted">si vota tra ${Math.max(1,x.due-Math.floor(S.t))} trim.</span></div><div class="meter"><i style="width:${sh}%"></i></div>${x.kind==='ini'&&window.cant133&&cant133(l,share(l,x.push-ini(x)))?`<p class="note">${cantTx133(cant133(l,share(l,x.push-ini(x))))}: servono tutte e due le maggioranze.</p>`:''}<div class="row" style="gap:6px;margin-top:6px"><button class="btn sm" data-a="chpush" data-v="${x.id}:1" ${used?'disabled':''}>Campagna per il sì · 1</button><button class="btn sm" data-a="chpush" data-v="${x.id}:-1" ${used?'disabled':''}>Campagna per il no · 1</button></div></div>`}).join(''):'<p class="note">Nessun voto in programma. Le leggi contestate possono finire a referendum, e i cittadini possono depositare iniziative.</p>'}${s.log.length?'<div class="lbl" style="margin-top:6px">Ultimi voti</div>'+s.log.slice(0,3).map(m=>`<p class="muted" style="margin:4px 0;font-size:13px">${esc(m)}</p>`).join(''):''}</div>`}
 window.chCard=card;
 const _td=todoCard;todoCard=function(){return _td.apply(this,arguments)+card()};
 /* niente pulsanti per dimissioni, voto anticipato o sfiducia */
@@ -13930,7 +13941,7 @@ const _rm=renderModal;renderModal=function(){
  return h};
 /* ---------- referendum: sondaggio prima di schierarsi ---------- */
 function refBase(m){const l=getLaw(m.rt==='conf'?m.id:m.r.id);if(!l)return null;const L2=lawSupportShare(l,m.r&&m.r.by);
- if(m.rt==='conf')return {y:clamp(L2+(approval()-50)*.005,.2,.8),t:.535,dt:.085};
+ if(m.rt==='conf')return {y:clamp(L2-(window.CAM133?CAM133.wary(l):0)+(approval()-50)*.005,.2,.8),t:.535,dt:.085};
  if(m.rt==='prop')return {y:clamp(L2+.03,.15,.85),t:.44,dt:.11};
  return {y:clamp(1-L2,.2,.85),t:clamp(.44+(.5-L2)*.12,.12,.75),dt:.08}}
 function refPoll(m,h){const b=refBase(m);if(!b)return h;const I=refInfo(m),strong=!!S.ui.refStrong&&S.cap>=1;const e=s=>refEffect({side:s,strong},b.y,b.t);const p=x=>Math.round(x*100)+'%';
@@ -14206,8 +14217,6 @@ abroad('ticket','Abolizione della quota a carico del paziente');
 abroad('caporalato','Lotta allo sfruttamento dei braccianti');
 abroad('statutocontribuente','Più garanzie per chi paga le tasse');
 const pn=byId.previdenza;if(pn){pn.n=pn.n||{};pn.n.CH='Pilastro 3a con versamento automatico'}
-/* Svizzera: la seconda camera esiste, il gioco però conta solo il Consiglio nazionale */
-if(typeof senText==='function'){const _s=senText;senText=function(v){return v==='none'&&CID()==='CH'?'Consiglio degli Stati, 46 seggi: esiste, ma il gioco conta solo i voti del Consiglio nazionale':_s.apply(this,arguments)}}
 })();
 
 /* ===== v135: personalità che contano e carta d'identità del partito ===== */
@@ -15083,7 +15092,7 @@ const CL=v=>{const i=I();i.cl=clamp(i.cl+v,5,95)};
 
 /* ---------- le voci: t titolo, d che cosa si dice, v se è vera, f se è falsa, g peso, k gruppi più colpiti ---------- */
 const VO=[
-{id:'cassa',t:'Contanti nella sede del partito',d:'Un documento con cifre e iniziali gira di telefono in telefono: soldi mai registrati.',v:'Chi teneva i conti in una sezione ha davvero incassato ottomila euro senza ricevuta.',f:'La firma sul documento appartiene a una persona morta da anni.',g:1.3,k:['cet','pen']},
+{id:'cassa',t:'Contanti nella sede del partito',d:'Un documento con cifre e iniziali gira di telefono in telefono: soldi mai registrati.',v:'Chi teneva i conti in una sezione ha davvero incassato soldi senza ricevuta.',f:'La firma sul documento appartiene a una persona morta da anni.',g:1.3,k:['cet','pen']},
 {id:'audio',t:'L’audio rubato',d:'In un audio di dodici secondi la tua voce insulta chi non ti vota.',v:'La frase l’hai detta davvero, a microfono spento.',f:'La voce è costruita al computer: il respiro è sempre identico.',g:1.2,k:['lav','gio']},
 {id:'clinica',t:'«Sta male e lo nasconde»',d:'Un sito racconta di visite notturne in una clinica privata.',v:'C’è stato un piccolo intervento, e il partito non ne ha mai parlato.',f:'In quella clinica non ci hai mai messo piede.',g:.8,k:['pen']},
 {id:'laurea',t:'Il titolo che non c’è',d:'Qualcuno confronta il tuo curriculum con gli archivi dell’università.',v:'Il master citato nel curriculum non è mai stato finito.',f:'Hanno cercato nell’università sbagliata.',g:.9,k:['stu','cet']},
@@ -15664,13 +15673,17 @@ const _a=act;act=function(a,v){
 
 /* ---------- la Guida a elenco ---------- */
 const G=[['Per cominciare',/^(Come si vince|Leggere le schermate|Settimane e capitale|Quanto si può crescere|Che cosa cambia con la difficoltà|Salvataggi|Scenari e traguardi)/],
- ['Governare',/^(Governo|Parlamento$|Bilancio|Emendamenti|Trattative di governo|Consenso|Il partito ti giudica)/],
+ ['Governare',/^(Governo|Parlamento$|La seconda camera|Cambiare la Costituzione|Popolo e Cantoni|Leggi già in vigore|Bilancio|Emendamenti|Trattative di governo|Consenso|Il partito ti giudica)/],
  ['Stare all’opposizione',/^(All’opposizione|Le vicende dell’opposizione)/],
  ['Il partito e le persone',/^(Le persone|Chi vuole il tuo posto|Perdere il partito|Leader|Com’è fatto il partito|Parlamentari)/],
  ['Campagna ed elezioni',/^(Campagna|Una campagna|I piani degli altri|Informazione e notizie|Elezioni intermedie|Media)/],
  ['Il Paese e il mondo',/./]];
-const _hm=helpModal;helpModal=function(){const h=_hm.apply(this,arguments);try{const RX=/<div><b>([\s\S]*?)<\/b><p class="note"[^>]*>([\s\S]*?)<\/p><\/div>/g,L=[...h.matchAll(RX)];if(L.length<8)return h;
+/* voci aggiunte dai moduli successivi: ognuno mette qui una funzione che restituisce [titolo, testo] */
+window.GUIDE131=[];let NEW=new Set();
+const _hm=helpModal;helpModal=function(){let h=_hm.apply(this,arguments);try{const o=h.indexOf('<div><b>All’opposizione</b>'),at=o>=0?o:h.indexOf('<div><b>Le persone intorno a te</b>');if(at>=0){let n='';NEW=new Set();GUIDE131.forEach(f=>f().forEach(([t,x])=>{NEW.add(t);n+=`<div><b>${t}</b><p class="note">${x}</p></div>`}));h=h.slice(0,at)+n+h.slice(at)}
+ const RX=/<div><b>([\s\S]*?)<\/b><p class="note"[^>]*>([\s\S]*?)<\/p><\/div>/g,L=[...h.matchAll(RX)];if(L.length<8)return h;
  const a=L[0].index,z=L[L.length-1].index+L[L.length-1][0].length,B=G.map(g=>[]);L.forEach(m=>B[G.findIndex(g=>g[1].test(m[1].replace(/<[^>]*>/g,'')))].push(m));
+ B.forEach((x,i)=>B[i]=x.filter(m=>!NEW.has(m[1])).concat(x.filter(m=>NEW.has(m[1]))));
  const body='<div>'+G.map((g,i)=>B[i].length?`<h3 class="g131">${g[0]}</h3>`+B[i].map(m=>`<details class="fd128"><summary><span><b>${m[1]}</b></span></summary><div class="fb"><p class="note">${m[2]}</p></div></details>`).join(''):'').join('')+'</div>';
  return h.slice(0,a)+body+h.slice(z).replace('<button class="btn pri" data-a="mclose"','<button class="btn" data-a="rivedi131" style="width:100%;margin-bottom:8px">Rivedi le spiegazioni della prima volta</button><button class="btn pri" data-a="mclose"')}catch(e){console.log('131g',e.message);return h}};
 if(typeof document!=='undefined'&&document.createElement&&document.head){const st=document.createElement('style');st.id='tip131';st.textContent=`
@@ -15707,6 +15720,485 @@ const _a=act;act=function(a,v){
 const _ps=window.passa125;if(_ps)window.passa125=function(){const r=_ps.apply(this,arguments);if(seg())fresh(62);return r};
 const _hm=helpModal;helpModal=function(){let h=_hm.apply(this,arguments);h=h.replace(/La carriera finisce se il partito ti sfiducia,[^.]*\./,'Se il partito ti sfiducia, se perdi tre elezioni di fila o se uno sfidante interno ti batte al congresso perdi la guida, ma scegli tu come continuare. La partita finisce solo se il tuo partito resta senza seggi per due elezioni.');return h.replace(/(<b>Perdere il partito non è la fine<\/b>[\s\S]*?<p class="note"[^>]*>)/,'$1Vale anche per chi gioca da segretario o in carriera, dopo una sfiducia o un congresso perso. ')};
 window.SEG132={fresh,split,door};
+})();
+
+/* v145: seconde camere che contano davvero, doppia maggioranza, presidenza a turno, riforme costituzionali con la procedura del Paese */
+(function(){
+const sum=o=>Object.values(o||{}).reduce((a,b)=>a+(b||0),0);
+/* composizioni: Svizzera dopo il voto del 2023, Paesi Bassi aprile 2026, Giappone inizio 2026; scenari alla data d'inizio */
+const D={
+CH:{v:'stati',n:'Consiglio degli Stati',tot:46,mem:'consiglieri agli Stati',a:'Il',da:'dal',al:'al',seats:{CEN:15,PLR:11,PSS:9,UDC:6,VER:3,VLB:1,ALT:1},sc:{},
+ full:'Consiglio degli Stati, 46 seggi: ogni legge deve passare anche da qui',
+ how:'Ogni legge deve passare anche da qui. I seggi sono due per Cantone (uno per i sei semicantoni), eletti quasi ovunque con il maggioritario: vincono i partiti moderati.'},
+NL:{v:'eerste',n:'Eerste Kamer',tot:75,mem:'senatori',a:'La',da:'dalla',al:'alla',seats:{GLA:14,BBP:11,LVP:9,DP:7,CDV:6,CP:5,PVN:4,SVP:3,FN:3,RV:2,PDN:2,SV:0,ALT:9},
+ sc:{NL2012:{LVP:16,GLA:19,CDV:11,PVN:10,SVP:8,DP:5,CP:3,ALT:3},NL2017:{LVP:13,CDV:12,DP:10,PVN:9,SVP:9,PVA:8,GLA:4,CP:5,PDN:2,ALT:3}},m0:5,m:16,half:0,pw:1,gov:.95,
+ full:'Eerste Kamer, 75 seggi: ogni legge deve passare anche da qui',
+ how:'Ogni legge deve passare anche da qui. La scelgono i consigli provinciali, non i cittadini, e non si rinnova insieme alla Tweede Kamer.'},
+JP:{v:'consiglieri',n:'Camera dei consiglieri',tot:248,mem:'consiglieri',a:'La',da:'dalla',al:'alla',seats:{LDP:101,CDP:61,DPP:25,ISH:19,SAN:15,JCP:7,REW:6,MIR:1,ALT:13},
+ sc:{JP2009:{CDP:109,LDP:83,KMT:20,JCP:7,REW:5,MIN:0,ALT:18},JP2012:{CDP:86,LDP:84,KMT:19,MIN:13,JCP:6,ISH:3,ALT:31}},m0:10,m:12,half:1,pw:1.3,gov:.96,
+ full:'Camera dei consiglieri, 248 seggi: se respinge una legge servono i due terzi della Camera dei rappresentanti',
+ how:'Può respingere le leggi: la Camera dei rappresentanti le riapprova solo con i due terzi. Metà dei seggi si rinnova ogni tre anni.'}};
+Object.keys(D).forEach(k=>{if(CONST_DEF[k])CONST_DEF[k].sen=D[k].v});
+/* dove la seconda camera esiste ma non decide, lo diciamo */
+const TX={FR:'Senato, 348 seggi: può rallentare una legge, ma l’ultima parola è dell’Assemblée. Il gioco conta solo i voti dell’Assemblée',
+PL:'Senat, 100 seggi: può respingere una legge, ma il Sejm lo supera a maggioranza assoluta. Il gioco conta solo i voti del Sejm',
+AT:'Bundesrat dei Länder: può solo rinviare quasi tutte le leggi. Il gioco conta solo i voti del Nationalrat',
+BE:'Senato, 60 seggi: si occupa quasi solo di riforme istituzionali. Il gioco conta solo i voti della Camera',
+IE:'Seanad, 60 seggi: può rallentare una legge, non fermarla. Il gioco conta solo i voti del Dáil',
+CA:'Senato, 105 membri nominati: di rado ferma una legge dei Comuni. Il gioco conta solo i voti dei Comuni',
+US:'Senato, 100 seggi, due per Stato: per le leggi che non toccano la spesa servono 60 voti',
+SE:'Nessuna: il Riksdag ha una sola camera dal 1971',DK:'Nessuna: il Folketing ha una sola camera dal 1953',FI:'Nessuna: l’Eduskunta ha una sola camera'};
+const kk=()=>{if(!S||!S.const)return null;const k=CID();return D[k]&&CO().regions.length>2?k:null};
+const live=p=>!S.P[p].fixed&&!S.P[p].noseat;
+function pr(sh,n,pw,k){const v={};S.plist.forEach(p=>{if(live(p)){const x=Math.pow(Math.max(0,sh[p]||0),pw||1)*(k?k(p):1);if(x>0)v[p]=x}});const t=sum(v)||1;Object.keys(v).forEach(p=>{if(v[p]/t<.5/n)delete v[p]});const o={};S.plist.forEach(p=>o[p]=0);Object.assign(o,largestRem(v,n));return o}
+function init(k){const d=D[k],s=S.cid===k?d.seats:d.sc[S.cid];const o={};S.plist.forEach(p=>o[p]=0);
+ if(s&&Object.keys(s).filter(p=>s[p]>0).every(p=>S.P[p])){Object.keys(s).forEach(p=>o[p]=s[p]);return o}
+ return pr(computeShares().nat,d.tot,1)}
+/* la seconda camera di oggi, o null; i vecchi salvataggi la ricevono qui */
+function sec(){const k=kk();if(!k)return null;if(!S.c2){S.c2={t:S.t};if(S.const.sen==='none')S.const.sen=D[k].v;S.sseats=init(k)}
+ if(S.const.sen==='none')return null;if(!S.sseats||!sum(S.sseats))S.sseats=k==='CH'?states(computeShares(),null):init(k);return D[k]}
+const _cl=chambersList;chambersList=function(){const L=_cl.apply(this,arguments),d=sec();if(d)L.push({k:'S',name:d.n,seats:S.sseats,tot:CS2()});return L};
+const _ng=newGame;newGame=function(){const r=_ng.apply(this,arguments);try{sec();const c=pres();if(c)c.y=year()}catch(e){console.log('133n',e.message)}return r};
+
+/* ---------- il voto nelle due camere ---------- */
+/* in Svizzera i quattro partiti di governo non sono una coalizione: ognuno vota secondo le sue idee, e chi è fuori non vota contro per principio */
+const _sp=support;support=function(pid,l){const s=_sp.apply(this,arguments);if(!S.gov||!l||l.id==='_budget'||pid===S.gov.pm||kk()!=='CH'||!window.collegial110||!collegial110())return s;
+ if(S.gov.cab.includes(pid))return s-2.5*clamp((S.gov.psat[pid]||0)/60,0,1.4)+CO133.cab;return S.gov.sup.includes(pid)?s:s+CO133.out};
+const CO133={cab:.5,out:1.6,abs:.7};
+const _vl=voteLaw;voteLaw=function(l,prop,opts){const r=_vl.apply(this,arguments);const d=r&&r.ch&&sec();if(!d)return r;const s=r.ch.find(x=>x.k==='S'),c=r.ch.find(x=>x.k==='C');if(!s||!c)return r;
+ const k=CID();opts=opts||{};
+ /* in Svizzera ci si astiene di rado: chi non è convinto vota contro */
+ if(k==='CH'&&window.collegial110&&collegial110()&&l.id!=='_budget'){S.plist.forEach(p=>{if(r.by[p]!=='a'||S.P[p].np||S.P[p].abst||support(p,l,prop,opts)>=CO133.abs)return;r.by[p]='n';[[c,S.seats],[s,S.sseats]].forEach(([x,m])=>{const n=m[p]||0;x.abs-=n;x.no+=n})});
+  [c,s].forEach(x=>x.pass=opts.absMaj?x.yes>=Math.floor(x.tot/2)+1:x.yes>x.no);r.pass=c.pass&&s.pass;r.yes=c.yes;r.no=c.no;r.abs=c.abs}
+ /* sul bilancio la seconda camera non ferma il governo: vale la cifra più bassa (CH), decide la prima (JP), per prassi non si oppone (NL) */
+ if(l.id==='_budget'){s.pass=true;s.adv=1;r.pass=c.pass;return r}
+ if(opts.absMaj){r.pass=c.pass&&s.pass;return r}
+ if(c.pass&&!s.pass){const two=k==='JP'&&c.yes>=Math.ceil(c.tot*2/3);
+  if(two){r.pass=true;r.note=d.a+' '+d.n+' la respinge ('+s.yes+' sì, '+s.no+' no), ma la Camera dei rappresentanti la riapprova con i due terzi.'}
+  else{r.pass=false;const need=s.no-s.yes+1;r.note=d.a+' '+d.n+' la respinge: '+s.yes+' sì e '+s.no+' no. '+(k==='CH'?'Dopo tre letture e la conferenza di conciliazione la legge cade':k==='NL'?'Senza il suo sì la legge non passa':'Per superarla servivano i due terzi della Camera dei rappresentanti')+'. '+who(r,need)}}
+ else if(!c.pass)r.pass=false;
+ return r};
+/* chi potrebbe cambiare il voto nella seconda camera */
+function who(r,need){const L=S.plist.filter(p=>r.by[p]&&r.by[p]!=='y'&&p!==S.me&&(S.sseats[p]||0)>0&&!S.P[p].np).map(p=>({p,n:S.sseats[p]*(r.by[p]==='n'?2:1)})).filter(x=>x.n>=need).sort((a,b)=>(r.by[a.p]==='a'?0:1)-(r.by[b.p]==='a'?0:1)||(S.rel[b.p]||0)-(S.rel[a.p]||0)).slice(0,2);
+ return L.length?'Basterebbe il sì di '+L.map(x=>pn(x.p)).join(' o di ')+'.':'Servirebbe il sì di più partiti.'}
+
+/* ---------- come si rinnova ---------- */
+/* i 26 Cantoni: voto cantonale (i semicantoni valgono mezzo) e quanto sono più conservatori della loro regione */
+const K=[['Zurigo','ZH',1,-.3],['Berna','ML',1,0],['Lucerna','CS',1,.3],['Uri','CS',1,.8],['Svitto','CS',1,1],['Obvaldo','CS',.5,.8],['Nidvaldo','CS',.5,.7],['Glarona','OS',1,.5],['Zugo','CS',1,.3],['Friburgo','ML',1,0],['Soletta','ML',1,.3],['Basilea Città','NW',.5,-1],['Basilea Campagna','NW',.5,0],['Sciaffusa','OS',1,.3],['Appenzello Esterno','OS',.5,.6],['Appenzello Interno','OS',.5,1],['San Gallo','OS',1,.5],['Grigioni','OS',1,.1],['Argovia','NW',1,.4],['Turgovia','OS',1,.7],['Ticino','TI',1,.2],['Vaud','LE',1,-.6],['Vallese','LE',1,.3],['Neuchâtel','ML',1,-.7],['Ginevra','LE',1,-.8],['Giura','ML',1,-.7]];
+const far=p=>{const q=S.P[p].pos;return (Math.abs(q[0])+Math.abs(q[1])+Math.abs(q[2]))/3};
+/* maggioritario a due turni: chi è lontano dal centro perde i ballottaggi; metà degli uscenti resta */
+function states(sh,old){const out={};S.plist.forEach(p=>out[p]=0);const R={};K.forEach(c=>R[c[1]]=(R[c[1]]||0)+c[2]*2);let tot=0;
+ CO().regions.forEach(r=>{const n=Math.round(R[r.id]||0);if(!n)return;tot+=n;const v={};S.plist.forEach(p=>{if(live(p)&&!S.P[p].np){const x=Math.pow((sh.reg[r.id]||{})[p]||0,1.15)*Math.exp(-.25*far(p));if(x>0)v[p]=x}});addTo(out,largestRem(v,n))});
+ if(old&&sum(old)>0){const f=tot/sum(old),m={};S.plist.forEach(p=>{const x=.5*(old[p]||0)*f+.5*out[p];if(x>.6)m[p]=x});const o={};S.plist.forEach(p=>o[p]=0);return Object.assign(o,largestRem(m,tot))}
+ return out}
+const _al=allocate;allocate=function(sh){const o=_al.apply(this,arguments);if(o&&o.seats&&kk()==='CH'&&S.const.sen!=='none')o.sseats=states(sh,S.sseats);return o};
+const nextR=()=>{const d=D[kk()||''];if(!d||!d.m)return null;let t=d.m0;while(t>S.t)t-=d.m;while(t<=S.t)t+=d.m;return t};
+const govN=()=>S.gov?[...new Set([S.gov.pm,...S.gov.cab,...S.gov.sup])].reduce((a,p)=>a+(S.sseats[p]||0),0):0;
+function renew(){const k=kk(),d=sec();if(!d||!d.m||S.c2.t===S.t)return;S.c2.t=S.t;const sh=computeShares().nat,old={...S.sseats},tot=sum(old)||d.tot,G=S.gov?govParties():[];
+ const f=p=>(G.includes(p)?d.gov:1)*Math.exp(gauss()*.05);
+ if(d.half){const h=Math.floor(tot/2),stay=largestRem(old,tot-h),nw=pr(sh,h,d.pw,f),o={};S.plist.forEach(p=>o[p]=(stay[p]||0)+(nw[p]||0));S.sseats=o}else S.sseats=pr(sh,tot,d.pw,f);
+ const ch_=S.plist.map(p=>({p,d:(S.sseats[p]||0)-(old[p]||0)})).filter(x=>x.d).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,5);
+ const g=govN(),mj=Math.floor(tot/2)+1,me_=S.sseats[S.me]||0;
+ const t=g>=mj?'Il governo ha la maggioranza anche qui':'Il governo è in minoranza '+d.al+' '+d.n;
+ logm((k==='NL'?'I consigli provinciali eleggono la Eerste Kamer':'Si rinnova metà della Camera dei consiglieri')+': il governo ha '+g+' seggi su '+tot+'.');newsAdd('event',{t:'Rinnovo: '+d.n,c:'Governo a '+g+' seggi su '+tot},2);
+ openModal({kind:'msg',kick:k==='NL'?'Elezione della Eerste Kamer':'Rinnovo di metà della Camera dei consiglieri',t,tx:(k==='NL'?'I nuovi consigli provinciali hanno scelto i 75 senatori. ':'Si è votato per metà dei seggi. ')+ch_.map(x=>pn(x.p)+' '+(old[x.p]||0)+' → '+(S.sseats[x.p]||0)).join(', ')+'. Governo: '+g+' seggi su '+tot+', la maggioranza è '+mj+'. '+(g>=mj?'Le leggi del governo hanno la strada libera.':'Ogni legge del governo dovrà trovare voti fuori dalla maggioranza.')+(me_&&!G.includes(S.me)?' Il tuo partito ne ha '+me_+': qui i tuoi voti pesano.':'')})}
+const _qp=quarterPendLaws;quarterPendLaws=function(){const r=_qp.apply(this,arguments);try{const d=D[kk()||''];if(d&&d.m&&S.t>-900&&(S.t-d.m0)%d.m===0&&S.t<S.elecT&&S.const.sen!=='none')renew()}catch(e){console.log('133q',e.message)}return r};
+
+/* ---------- schermate ---------- */
+const collegio=()=>!!(CID()==='CH'&&window.collegial110&&collegial110());
+const US_=()=>CID()==='US'&&S.sseats&&sum(S.sseats)>0?{n:'Senato',how:'Due senatori per Stato. Le leggi che non toccano la spesa hanno bisogno di 60 voti su 100.'}:null;
+function card(cls){const d=sec()||US_();if(!d)return '';const g=govN(),tot=CS2(),mj=Math.floor(tot/2)+1,nx=nextR();
+ return `<div class="card ${cls||''}" style="margin-top:10px"><h3>${esc(d.n)} · ${tot} seggi, maggioranza a ${mj}</h3>${hemi(S.sseats,order(),tot)}<div class="legend" style="justify-content:center">${order().filter(p=>S.sseats[p]).map(p=>`<span>${sym(p)}${lab(p)} ${S.sseats[p]}</span>`).join('')}</div><p class="note">${!S.gov?'':collegio()?'I quattro partiti di governo hanno '+g+' seggi, ma ognuno vota per conto proprio. ':'Governo e alleati: '+g+' seggi'+(g>=mj?', maggioranza':', in minoranza')+'. '}${esc(d.how)}${nx?' Prossimo rinnovo: '+seasonLabel(nx).toLowerCase()+'.':''}</p></div>`}
+const _at=window.aulaTab;if(_at)window.aulaTab=function(){let h=_at.apply(this,arguments);if(collegio())h=h.replace('Il governo ha da solo la maggioranza.','I partiti di governo votano ognuno per conto proprio: la maggioranza si trova legge per legge.');const c=card();if(!c)return h;const i=h.indexOf('<h3 style="margin:16px 0 8px">');return i<0?h+c:h.slice(0,i)+c+h.slice(i)};
+if(typeof aulaTab==='function'&&window.aulaTab!==aulaTab)try{aulaTab=window.aulaTab}catch(e){}
+const _cc=chambersCard;chambersCard=function(){return _cc.apply(this,arguments)+card('span')};
+const _st=senText;senText=function(v){const k=CID();if(D[k]&&v===D[k].v)return D[k].full;if(v==='none'&&TX[k]&&CO().regions.length>2)return TX[k];if(v==='none'&&D[k])return 'Abolita';return _st.apply(this,arguments)};
+const _hd=headText;headText=function(){const h=_hd.apply(this,arguments);return window.collegial110&&collegial110()&&typeof h==='string'?h.replace('Parlamentare: il governo dipende dalla fiducia','Direttoriale: sette membri dei quattro partiti maggiori, eletti dal Parlamento per tutta la legislatura'):h};
+const _ct=constTab;constTab=function(){let h=_ct.apply(this,arguments);if(window.collegial110&&collegial110())h=h.replace(/(<td>Sfiducia<\/td><td>)[^<]*/,'$1Non prevista');if(S.const.dd)h=h.replace(/(<td>Referendum<\/td><td>)[^<]*/,'$1Obbligatorio per la Costituzione, contro le leggi con la raccolta di firme, e iniziative dei cittadini');return h};
+/* abolirla o ripristinarla: una riforma costituzionale come le altre */
+const _cf=cReforms;cReforms=function(){const L=_cf.apply(this,arguments),k=kk();if(k){const c=S.const,v=(c.pend&&c.pend.sen)||c.sen;L.push('C:sen='+(v==='none'?D[k].v:'none'))}return L};
+const _cw=constLaw;constLaw=function(key){const k=kk(),v=/^sen=/.test(key)?key.slice(4):null;if(!k||!v)return _cw.apply(this,arguments);const L=_cw(v==='none'?'sen=none':'sen=senado'),d=D[k];L.id='C:'+key;L.inst={sen:v};L.fund=v==='none';
+ L.name=(v==='none'?'Abolizione: ':'Ripristino: ')+d.n;L.d=v==='none'?'Dalle prossime elezioni ogni legge passa da una sola camera.':d.a+' '+d.n+' torna con i poteri di prima, dalle prossime elezioni.';
+ if(v==='none'&&k==='CH'){L.g={cet:1,imp:1,rur:-4};['CEN','UDC'].forEach(p=>L.party[p]=(L.party[p]||0)-3)}return L};
+const _rr=renderResults;renderResults=function(){const h=_rr.apply(this,arguments);try{const d=sec()||US_(),R=S.lastRes;if(!d||!R||!R.sseats||!sum(R.sseats)||typeof h!=='string')return h;const tot=sum(R.sseats),o=R.prevS||{};
+ const c=`<div class="card" style="margin-top:12px"><h3>${esc(d.n)}</h3>${hemi(R.sseats,order(),tot)}<p>${order().filter(p=>R.sseats[p]||o[p]).map(p=>{const x=(R.sseats[p]||0)-(o[p]||0);return esc(pn(p))+' <b>'+(R.sseats[p]||0)+'</b>'+(x?' ('+(x>0?'+':'−')+Math.abs(x)+')':'')}).join(' · ')}</p><p class="note">${esc(d.how)}</p></div>`;return h+c}catch(e){console.log('133r',e.message);return h}};
+const _ci=calItems;calItems=function(){const L=_ci.apply(this,arguments);try{const n=ccN();if(CID()!=='IT')L.forEach(x=>Object.keys(x).forEach(f=>{if(typeof x[f]==='string')x[f]=x[f].replace('La Consulta',n.a+' '+n.n)}));
+ const nx=sec()&&nextR();if(nx&&nx-S.t<=8){L.push(mk(nx));L.sort((a,b)=>a.t-b.t)}}catch(e){console.log('133c',e.message)}return L};
+const mk=t=>{const d=sec();return {t,k:'Elezioni',txt:'Rinnovo: '+d.n,u:t-S.t<=1}};
+
+/* ---------- riforme costituzionali con la procedura del Paese ---------- */
+Object.assign(CPROC_TXT,{
+CH:'Servono il sì delle due Camere e poi il voto popolare, con la doppia maggioranza: la maggioranza dei votanti e almeno 12 dei 23 voti cantonali.',
+IE:'Basta la maggioranza del Dáil, ma poi decide sempre un referendum popolare.',
+SE:'Servono due decisioni identiche del Riksdag, a maggioranza semplice, con le elezioni nel mezzo.',
+DK:'Il Folketing approva, si va alle elezioni e il nuovo Folketing conferma. Poi serve un referendum: vince il Sì solo se ha la maggioranza e almeno il 40% di tutti gli elettori.',
+FI:'Prima approvazione a maggioranza semplice, poi le elezioni, poi i due terzi della nuova Eduskunta. Con i cinque sesti si può fare subito.',
+BE:'Articolo 195: la Camera dichiara a maggioranza che c’è motivo di rivedere la Costituzione, poi si vota e la nuova Camera decide con i due terzi.',
+AT:'Articolo 44: servono i due terzi del Nationalrat. Una revisione totale della Costituzione richiede anche un referendum.',
+NL:'Articolo 137: Tweede Kamer ed Eerste Kamer approvano la proposta a maggioranza semplice, poi si vota. La nuova Tweede Kamer e la Eerste Kamer devono confermarla con i due terzi.',
+JP:'Servono i due terzi di entrambe le Camere e poi un referendum popolare.',
+CA:'Formula 7/50: servono i Comuni e almeno sette province su dieci con metà della popolazione.'});
+const both=()=>sec()?['C','S']:['C'];
+const mark=(vt,f)=>{vt.ch.forEach(c=>{c.need=Math.ceil(c.tot*cfx(f)-1e-9);c.pass=c.yes>=c.need});vt.pass=vt.ch.every(c=>c.pass);return vt};
+const simple=l=>{const vt=voteLaw(l,null,{only:both()});vt.ch.forEach(c=>c.pass=c.yes>c.no);vt.pass=vt.ch.every(c=>c.pass);vt.note=null;return vt};
+const two=l=>mark(voteLaw(l,null,{only:both()}),2/3);
+const FAM={CH:1,IE:1,SE:1,DK:1,FI:1,BE:1,AT:1,NL:1,JP:1};
+const fams=()=>FAM[CID()]&&CO().regions.length>2&&!(S.const&&S.const.cfrac)?CID():null;
+const _pv=cVotePreview;cVotePreview=function(l){const k=fams();if(!k)return _pv.apply(this,arguments);const st=S.costit[l.id]||{stage:1};
+ if(k==='AT'||k==='JP')return two(l);if(st.stage==='next2'&&['FI','BE','NL'].includes(k))return two(l);return simple(l)};
+const _cs=costitStep;costitStep=function(id){const k=fams();if(!k)return _cs.apply(this,arguments);
+ const l=getLaw(id);if(!l)return;const st=S.costit[id]||{stage:1,done:[]},cost=l.cap||2;
+ if(S.cap<cost||!S.gov||S.gov.pm!==S.me||['ref','refc','wait','next','ratify'].includes(st.stage))return;S.cap-=cost;
+ const show=(vt,note)=>S.modal={kind:'vote',l:id,vt,note};
+ const done=(vt,note)=>{delete S.costit[id];applyLaw(l,true);unlock('const');newsAdd('const',{n:lawName(l),ok:true},2.4);logm('Riforma costituzionale approvata: '+lawName(l)+'.');show(vt,note)};
+ const fail=(vt,note)=>{delete S.costit[id];ch(S.me,-.3);logm('Riforma costituzionale respinta: '+lawName(l)+'.');const s=vt.ch.find(c=>!c.pass);show(vt,note+(vt.ch.length>1&&s?' A dire no è '+(s.k==='S'?D[k].a.toLowerCase()+' '+D[k].n:({CH:'il ',NL:'la ',JP:'la '}[k]||'')+CO().short)+'.':''))};
+ const ref=(vt,note)=>{S.costit[id]={stage:'ref',t:S.t+1};logm(lawName(l)+': si terrà il referendum.');show(vt,note)};
+ const next=(vt,note)=>{S.costit[id]={stage:'next'};logm('Primo sì alla riforma: '+lawName(l)+'.');show(vt,note)};
+ const again=st.stage==='next2';let vt;
+ if(k==='IE'){vt=simple(l);return vt.pass?ref(vt,'Approvata dal Dáil. Ora decidono i cittadini, il prossimo trimestre.'):fail(vt,'Il Dáil vota contro.')}
+ if(k==='CH'){vt=simple(l);return vt.pass?ref(vt,vt.ch.length>1?'Approvata dalle due Camere. Il prossimo trimestre decidono il popolo e i Cantoni: servono tutte e due le maggioranze.':'Approvata dal Consiglio nazionale. Il prossimo trimestre decidono il popolo e i Cantoni.'):fail(vt,'Manca la maggioranza.')}
+ if(k==='JP'){vt=two(l);return vt.pass?ref(vt,'Approvata con i due terzi. Il prossimo trimestre decide il referendum.'):fail(vt,vt.ch.length>1?'Servivano i due terzi di entrambe le Camere.':'Servivano i due terzi della Camera.')}
+ if(k==='AT'){vt=two(l);if(!vt.pass)return fail(vt,'Servivano i due terzi del Nationalrat.');return l.fund?ref(vt,'Approvata con i due terzi. È una revisione totale: il prossimo trimestre decide il referendum.'):done(vt,'Approvata con i due terzi del Nationalrat.')}
+ if(!again){vt=simple(l);if(!vt.pass)return fail(vt,'Manca la maggioranza per la prima approvazione.');
+  if(k==='FI'&&vt.ch[0].yes>=Math.ceil(vt.ch[0].tot*5/6))return done(vt,'Approvata con i cinque sesti: è dichiarata urgente ed entra in vigore senza aspettare le elezioni.');
+  return next(vt,k==='SE'?'Primo sì del Riksdag. Dopo le elezioni il nuovo Riksdag dovrà votare lo stesso testo.':k==='DK'?'Primo sì del Folketing. Dopo le elezioni il nuovo Folketing dovrà confermarlo, poi si terrà il referendum.':k==='BE'?'La Camera dichiara aperta la revisione. Dopo le elezioni la nuova Camera deciderà con i due terzi.':k==='NL'?'Prima lettura approvata. Dopo le elezioni serviranno i due terzi.':'Primo sì dell’Eduskunta. Dopo le elezioni serviranno i due terzi.')}
+ if(k==='SE'){vt=simple(l);return vt.pass?done(vt,'Il nuovo Riksdag conferma lo stesso testo: la riforma è in vigore.'):fail(vt,'Il nuovo Riksdag non conferma il testo.')}
+ if(k==='DK'){vt=simple(l);return vt.pass?ref(vt,'Il nuovo Folketing conferma. Il prossimo trimestre c’è il referendum: serve anche il sì del 40% di tutti gli elettori.'):fail(vt,'Il nuovo Folketing non conferma il testo.')}
+ vt=two(l);return vt.pass?done(vt,'Confermata con i due terzi: la riforma è in vigore.'):fail(vt,'Dopo le elezioni servivano i due terzi.')};
+
+/* ---------- doppia maggioranza ---------- */
+function cant(l,y,rnd){const sh=computeShares(),ids=S.plist.filter(p=>!S.P[p].np&&!S.P[p].fixed),v={};ids.forEach(p=>{const s=idea(p,l);v[p]=s>1?.8:s<-1?.2:.5});
+ const m=w=>{let a=0,b=0;ids.forEach(p=>{a+=(w[p]||0)*v[p];b+=w[p]||0});return b?a/b:.5};const n=m(sh.nat);
+ let dir=0,t=0;ids.forEach(p=>{const q=(S.P[p].pos[1]+S.P[p].pos[2])/14;dir+=(sh.nat[p]||0)*(v[p]-.5)*q*4;t+=sh.nat[p]||0});dir=clamp(dir/(t||1)*2,-1,1);
+ /* i Cantoni piccoli non rinunciano alla camera dove pesano quanto Zurigo */
+ const own=l.id==='C:sen=none',tour=S.ch_&&S.ch_.tour>S.t?.02:0,L=K.filter(c=>sh.reg[c[1]]).map(c=>({n:c[0],w:c[2],y:clamp(y+(m(sh.reg[c[1]])-n)+.07*c[3]*dir+tour-(own?.06+.12*Math.max(0,c[3]+.2):0)+(rnd?gauss()*.015:0),.03,.97)}));
+ const tot=L.reduce((a,c)=>a+c.w,0),yes=L.reduce((a,c)=>a+(c.y>.5?c.w:0),0);return {L,tot,yes,need:Math.floor(tot/2)+1,ok:yes>tot/2}}
+/* nel voto popolare un partito dà l’indicazione che viene dalle sue idee: chi guida il governo non difende ogni testo */
+function idea(p,l){return support(p,l)-(CID()==='CH'&&S.gov&&p===S.gov.pm?5.5:0)}
+const _lss=lawSupportShare;lawSupportShare=function(l){if(CID()!=='CH')return _lss.apply(this,arguments);const sh=computeShares().nat;let y=0;PIDS().forEach(p=>{const s=idea(p,l);y+=(sh[p]||0)*(s>1?.8:s<-1?.2:.5)});return y};
+/* gli svizzeri diffidano delle novità: passa circa il 73% dei referendum obbligatori e l'11% delle iniziative */
+const wary=l=>CID()!=='CH'?0:l.id==='C:sen=none'?.25:l.fund?.155:.125;
+const cn=x=>String(x).replace('.5',',5').replace(/^0,5$/,'mezzo');
+window.cant133=(l,y,rnd)=>CID()==='CH'&&CO().regions.length>2?cant(l,y,rnd):null;
+window.cantTx133=c=>'Cantoni a favore: '+cn(c.yes)+' su '+cn(c.tot)+', ne servono '+c.need;
+const _rc=runConfRef;runConfRef=function(id,st){const k=fams();if(k!=='CH'&&k!=='DK')return _rc.apply(this,arguments);const l=getLaw(id),sh=computeShares().nat;let y=0;
+ PIDS().forEach(p=>{const s=idea(p,l);y+=(sh[p]||0)*(s>1?.8:s<-1?.2:.5)});const pm=S.gov?S.gov.pm:null;y=clamp(y-wary(l)+(approval()-50)*.005+gauss()*.03,.2,.85);let turn=k==='DK'?.55+RNG()*.17:.4+RNG()*.15;[y,turn]=refEffect(st,y,turn);delete S.costit[id];
+ const c=k==='CH'?cant(l,y,1):null,all=y*turn,pop=y>.5,pass=pop&&(c?c.ok:all>=.4);refOutcome(st,pass?'y':'n');
+ if(pass){applyLaw(l,pm===S.me);if(pm)ch(pm,.3)}else{S.blocked[id]='Respinta dal voto popolare di '+seasonLabel(S.t).toLowerCase()+'.';if(pm){ch(pm,-.6);partnersSat(-4)}if(pm===S.me)S.unity-=5}
+ const why=c?(pop&&!c.ok?'Il popolo dice sì, i Cantoni no':pass?'Popolo e Cantoni dicono sì':!pop&&c.ok?'I Cantoni dicono sì, il popolo no':'Popolo e Cantoni dicono no'):pass?'Il Sì vince e supera il 40% degli elettori':pop?'Il Sì vince, ma non arriva al 40% degli elettori':'Vince il No';
+ newsAdd('ref',{t:why+': «'+lawName(l)+'»',x:'Affluenza al '+pct(turn)},2.3);logm('Voto popolare su «'+lawName(l)+'»: '+pct(y)+' di sì'+(c?', '+cn(c.yes)+' Cantoni su '+cn(c.tot):', pari al '+pct(all)+' di tutti gli elettori')+'. '+(pass?'Approvata.':'Respinta.'));
+ openModal({kind:'cant133',t:why,n:lawName(l),y,turn,pass,all,c:c&&{yes:c.yes,tot:c.tot,need:c.need,L:c.L.map(x=>[x.n,x.w,Math.round(x.y*100)])}})};
+function cantModal(m){const c=m.c;return `<div class="kick">Voto popolare</div><h2>${esc(m.t)}</h2><p class="lead" style="margin:8px 0">«${esc(m.n)}» è ${m.pass?'approvata':'respinta'}.</p>
+ <div class="row sp"><span>Sì dei votanti</span><b class="${m.y>.5?'ok':'ko'}">${pct(m.y)}</b></div>${c?`<div class="row sp" style="margin-top:6px"><span>Voti cantonali a favore (ne servono ${c.need})</span><b class="${c.yes>c.tot/2?'ok':'ko'}">${cn(c.yes)} su ${cn(c.tot)}</b></div><div class="ct133">${c.L.slice().sort((a,b)=>b[2]-a[2]).map(x=>`<span class="${x[2]>50?'y':'n'}">${esc(x[0])}${x[1]<1?' ½':''} <b>${x[2]}%</b></span>`).join('')}</div>`:`<div class="row sp" style="margin-top:6px"><span>Sì su tutti gli elettori (ne serve il 40%)</span><b class="${m.all>=.4?'ok':'ko'}">${pct(m.all)}</b></div>`}
+ <p class="note" style="margin-top:8px">Affluenza ${pct(m.turn)}.</p><button class="btn pri" data-a="mclose" style="width:100%;margin-top:10px">Continua</button>`}
+/* prima del voto: dove siamo con i Cantoni e con il 40% */
+const _rf=refcampModal;refcampModal=function(m){let h=_rf.apply(this,arguments);try{const k=fams();if(m.rt==='conf'&&(k==='CH'||k==='DK')){const l=getLaw(m.id),sh=computeShares().nat;let y=0;PIDS().forEach(p=>{const s=idea(p,l);y+=(sh[p]||0)*(s>1?.8:s<-1?.2:.5)});y=clamp(y-wary(l)+(approval()-50)*.005,.2,.85);
+ h=h.replace('Non serve il quorum: decide chi va a votare.',k==='CH'?'Doppia maggioranza: servono la maggioranza dei votanti e quella dei Cantoni. '+cantTx133(cant(l,y))+'.':'Il Sì deve avere la maggioranza e almeno il 40% di tutti gli elettori: oggi sarebbe circa al '+Math.round(y*.635*100)+'%.').replace('Referendum costituzionale',k==='CH'?'Voto popolare e dei Cantoni':'Referendum costituzionale')}}catch(e){console.log('133f',e.message)}return h};
+
+/* ---------- la presidenza della Confederazione gira ogni anno ---------- */
+const year=()=>2026+Math.floor(S.t/4);
+function pres(){if(!S||!S.gov||!S.const||CID()!=='CH'||!window.collegial110||!collegial110()||CO().regions.length<3)return null;const h=S.ch_||(S.ch_={log:[],pending:[],next:Math.floor(S.t)+2});
+ if(!h.pr)h.pr={y:year(),p:S.gov.pm==='UDC'||(S.chF||[]).includes('UDC')?'UDC':S.gov.pm,q:['PLR','UDC','PSS','PSS','CEN','PLR']};
+ const F=(S.chF&&S.chF.length?S.chF:[S.gov.pm,...S.gov.cab]).filter(p=>S.P[p]);h.pr.q=h.pr.q.filter(p=>F.includes(p));F.forEach(p=>{if(!h.pr.q.includes(p)&&h.pr.p!==p)h.pr.q.push(p)});
+ while(h.pr.q.length<3&&F.length>1){const o=F.filter(p=>p!==h.pr.q[h.pr.q.length-1]);h.pr.q.push(...o)}return h.pr}
+function turn(){const r=pres();if(!r||r.y>=year())return;r.y=year();let i=r.q.findIndex(p=>p!==r.p);if(i<0)i=0;r.p=r.q.splice(i,1)[0]||r.p;pres();const mine=r.p===S.me&&[S.gov.pm,...S.gov.cab].includes(S.me);
+ logm('Dal 1° gennaio '+r.y+' la presidenza della Confederazione tocca a '+pn(r.p)+'.');newsAdd('event',{t:'Presidenza della Confederazione '+r.y,c:'Tocca a '+pn(r.p)},1.6);
+ if(mine){ch(S.me,.1);openModal({kind:'pres133',y:r.y})}else ch(r.p,.05)}
+const O={cant:['Il giro dei 26 Cantoni','Per un anno ogni voto popolare parte due punti più in alto nei Cantoni, e il partito cresce un po’ nelle zone rurali',()=>{S.ch_.tour=S.t+4;S.sat.rur=clamp(S.sat.rur+2,0,100);return 'Incontri sindaci, consorzi e scuole dal Lemano ai Grigioni. Fino a '+seasonLabel(S.t+4).toLowerCase()+' i Cantoni ascoltano di più il Consiglio federale.'}],
+eur:['Il dossier con l’Unione europea','Imprese più contente e un po’ di crescita; le zone rurali non gradiscono',()=>{S.sat.imp=clamp(S.sat.imp+3,0,100);S.sat.rur=clamp(S.sat.rur-2,0,100);S.econ.dem=(S.econ.dem||0)+.12;return 'Riapri i negoziati sull’accesso al mercato unico. Le imprese applaudono, nelle campagne si teme per la sovranità.'}],
+soc:['Il tavolo tra imprese e sindacati','Lavoratori e pensionati più contenti',()=>{S.sat.lav=clamp(S.sat.lav+3,0,100);S.sat.pen=clamp(S.sat.pen+2,0,100);return 'Porti le parti sociali a un’intesa su salari e contratti collettivi.'}]};
+function presModal(m){return `<div class="kick">Presidenza della Confederazione</div><h2>Il ${m.y} tocca al tuo partito</h2>`+(m.res?`<p class="lead" style="margin:10px 0">${esc(m.res)}</p><button class="btn pri" data-a="mclose" style="width:100%">Continua</button>`:`<p class="lead" style="margin:10px 0">Chi presiede guida le riunioni e rappresenta il Paese per un anno, senza più poteri degli altri sei. A che cosa dedichi l’anno?</p><div class="stack">${Object.keys(O).map(k=>`<button class="btn" data-a="pres133" data-v="${k}"><b>${O[k][0]}</b><span>${O[k][1]}</span></button>`).join('')}</div>`)}
+const _eq=endQuarter;endQuarter=function(){const r=_eq.apply(this,arguments);try{if(S&&S.gov&&!S.over&&S.screen!=='over'&&kk()==='CH')turn()}catch(e){console.log('133p',e.message)}return r};
+const _a=act;act=function(a,v){if(a==='pres133'){const m=S.modal;if(m&&m.kind==='pres133'&&!m.res&&O[v]){m.res=O[v][2]();logm('Anno presidenziale: '+O[v][0].toLowerCase()+'.')}render();return}return _a.apply(this,arguments)};
+window.presTx133=()=>{const r=pres();return r?'Presidenza '+r.y+': '+pn(r.p)+' · '+(r.y+1)+': '+pn(r.q.find(p=>p!==r.p)||r.q[0]||r.p):''};
+
+GUIDE131.push(()=>{const n=[],k=CID();
+ n.push(['La seconda camera','In Italia, Stati Uniti, Svizzera, Paesi Bassi e Giappone una legge può passare in una camera e cadere nell’altra. '+(D[k]?D[k].how+' ':'')+'I Paesi Bassi rinnovano la Eerste Kamer nella primavera del 2027 e poi ogni quattro anni, il Giappone metà dei consiglieri nell’estate del 2028 e poi ogni tre: dopo quel voto il governo può trovarsi in minoranza. Sul bilancio la seconda camera non ti ferma. Trovi i seggi in Parlamento, scheda Aula.']);
+ n.push(['Cambiare la Costituzione','Ogni Paese ha la sua procedura, scritta nella scheda Costituzione. In Danimarca, Svezia, Finlandia, Belgio e Paesi Bassi servono due approvazioni con le elezioni nel mezzo: la seconda la voterà il Parlamento nuovo. In Irlanda, Danimarca, Giappone e Svizzera decide poi un referendum.']);
+ if(k==='CH')n.push(['Popolo e Cantoni','In Svizzera i partiti di governo non sono una coalizione: ognuno vota secondo le sue idee, legge per legge. Riforme costituzionali e iniziative popolari richiedono la maggioranza dei votanti e quella dei Cantoni, 12 voti su 23: i Cantoni piccoli e rurali pesano quanto Zurigo. Contro una legge ordinaria basta la maggioranza dei votanti. La presidenza della Confederazione gira ogni anno: quando tocca a te scegli a che cosa dedicarla.']);
+ return n});
+
+/* emiciclo leggibile anche per le camere piccole (e per i consigli comunali) */
+const _he=hemi;hemi=function(seats,ord,total){if(!(total>0&&total<=130))return _he.apply(this,arguments);const R=total<=24?2:total<=60?3:total<=95?4:5,r0=R<4?.55:.45,rows=[];let q=0;for(let i=0;i<R;i++){const r=r0+(1-r0)*i/(R-1);rows.push(r);q+=r}
+ const n=rows.map(r=>Math.round(total*r/q));n[R-1]+=total-n.reduce((a,b)=>a+b,0);const P=[];rows.forEach((r,i)=>{for(let j=0;j<n[i];j++)P.push({a:Math.PI*(1-(n[i]===1?.5:j/(n[i]-1))),r})});P.sort((x,y)=>y.a-x.a||x.r-y.r);
+ const L=[];ord.forEach(p=>{for(let k=0;k<(seats[p]||0);k++)L.push(p)});const T=182,rd=Math.min(T*(1-r0)/(R-1)*.42,T*Math.PI/Math.max(8,n[R-1])*.42,13);
+ return `<svg class="hemi" viewBox="0 0 400 212" role="img" aria-label="Emiciclo">`+P.map((p,i)=>`<circle cx="${(200+Math.cos(p.a)*T*p.r).toFixed(1)}" cy="${(196-Math.sin(p.a)*T*p.r).toFixed(1)}" r="${rd.toFixed(2)}" fill="${L[i]?col(L[i]):'var(--line)'}"/>`).join('')+`<text x="200" y="196" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="800" font-size="34" fill="var(--ink)">${total}</text></svg>`};
+
+/* ---------- finestre e stile ---------- */
+const _rm=renderModal;renderModal=function(){const m=S&&S.modal;if(m&&(m.kind==='cant133'||m.kind==='pres133'))return '<div class="modal" role="dialog" aria-modal="true"><div class="box">'+(m.kind==='cant133'?cantModal(m):presModal(m))+'</div></div>';return _rm.apply(this,arguments)};
+if(typeof document!=='undefined'&&document.createElement&&document.head){const st=document.createElement('style');st.id='st133';st.textContent='.ct133{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.ct133 span{font-size:13px;padding:3px 9px;border-radius:999px;border:1px solid var(--line)}.ct133 .y{background:color-mix(in srgb,var(--good) 16%,transparent)}.ct133 .n{background:color-mix(in srgb,var(--bad) 14%,transparent)}';document.head.appendChild(st)}
+window.CAM133={wary,idea,D,CO133,TX,sec,states,renew,nextR,cant,pres,turn,K,init};
+})();
+
+/* ===== v145: ogni Paese parte con le leggi che ha davvero =====
+   Una proposta generica («matrimonio egualitario», «cauzione sulle bottiglie»…) non si può proporre come nuova
+   dove è già in vigore: compare tra le leggi in vigore, si può abrogare e solo allora torna proponibile. */
+(function(){
+const EU=['IT','DE','ES','GR','PT','FR','NL','PL','AT','SE','BE','IE','DK','FI'],ALL=EU.concat(['UK','CA','JP','US','CH']);
+const G={};LAWS.forEach(l=>{if(!G[l.id])G[l.id]=l});
+/* righe: [leggi generiche coperte, nome, descrizione, dove e da quando, opzioni]
+   dove: «CC:anno», «CC:<anno» (da prima), «CC:anno-anno» (poi finita), «CC>n» (legge in vigore già descritta in more98), «=Nome» nome locale, «!» non dipende da una legge nazionale
+   opzioni: eu = regola europea; rn = la proposta resta, con questo nome, dove la legge c’è già (rc = solo in questi Paesi) */
+const R=[
+/* diritti */
+['unioni','Matrimonio egualitario','Le coppie dello stesso sesso possono sposarsi.','NL:2001;BE:2003;ES>5;CA>2;SE:2009;PT:2010;DK:2012;FR:2013;UK:2014;US:2015;IE>2;FI:2017;DE:2017;AT:2019;GR:2024'],
+['unioni','Unioni civili','Le coppie dello stesso sesso possono registrare la loro unione, con diritti simili al matrimonio.','UK:2005-2013;IE:2011-2014;AT:2010-2018'],
+['adozioni','Adozione aperta a tutte le coppie','Anche le coppie dello stesso sesso possono adottare.','NL:2001;SE:2003;ES>5;UK:2005;BE:2006;DK:2010;FR:2013;AT:2016;PT:2016;US:2016;FI:2017;DE:2017;IE:2017;GR:2024;CA:<2012'],
+['omofobia','Aggravanti per i reati d’odio omofobo','Le violenze e l’istigazione all’odio per l’orientamento sessuale sono punite in modo più severo.','CA:1996;ES:1995;NL:1992;DK:1987;SE:2003;BE:2003;FR:2004;UK:2005;PT:2007;US:2009;FI:2011;AT:2012;GR:2014;DE:2023;IE:2024'],
+['consenso','Violenza sessuale: conta la mancanza di consenso','Il reato non richiede più violenza o minaccia.','CA:1992;UK:2004;DE:2016;IE:2017;SE:2018;GR:2019;PT:2019;DK:2021;BE:2022;ES:2022;FI:2023;JP:2023;NL:2024;PL:2025;FR:2025'],
+['transiz','Riconoscimento del genere senza intervento chirurgico','Il cambio di nome e genere non richiede operazioni.','UK:2005;ES:2007;AT:<2010;PT:2011;SE:2013;DK:2014;NL:2014;IE:2015;FR:2017;GR:2017;CA:2017;BE:2018;FI:2023;DE:2024'],
+['finevita eutanasia','Assistenza medica a morire','Chi ha una malattia grave e senza cura può chiedere aiuto a morire, con garanzie e controlli.','NL>2;BE>2;ES>4;CA:2016'],
+['finevita','Suicidio assistito regolato','Chi è malato in modo grave può chiedere aiuto a morire, dopo colloqui medici e un periodo di attesa.','AT:2022;FR:2026=Diritto all’aiuto a morire'],
+['divorzio','Divorzio rapido','Si divorzia di comune accordo senza anni di separazione.','JP:<1950;NL:1971;SE:1974;FI:1988;CH:2000;ES:2005;BE:2007;PT:2008;DK:2013;FR:2017;GR:2017;UK:2022=Divorzio senza colpa'],
+['gpa','Maternità surrogata reato universale','È punita anche se praticata all’estero.','IT:2024'],
+['femminic','Reato di femminicidio','L’omicidio di una donna per motivi di genere è un reato a sé, punito con l’ergastolo.','IT:2025'],
+['cittgiovani','Cittadinanza a chi nasce o cresce nel Paese','I figli di stranieri nati o cresciuti qui diventano cittadini, con regole diverse sulla residenza dei genitori.','US:1868=Cittadinanza per nascita;CA:1947=Cittadinanza per nascita;FR:1889;ES:1982;UK:1983;NL:1985;BE:1992;DE:2000;IE:2005;PT:2006;GR>4'],
+['riciclocitt','Cittadinanza dopo cinque anni','Chi risiede in modo regolare da cinque anni può chiedere la cittadinanza.','FR:1945;US:1952;IE:1956;CA:1977=Cittadinanza dopo pochi anni di residenza;UK:1983;NL:1985;SE:2001-2025;BE:2013;DE:2024'],
+['votostranieri','Voto locale agli stranieri residenti','Chi risiede da alcuni anni vota alle elezioni comunali.','IE:1963;SE:1975;DK:1981;NL:1985;FI:1991;BE:2004'],
+['giuria','Cittadini nelle giurie','Cittadini sorteggiati o designati decidono insieme ai giudici i processi più gravi.','UK:<1900;US:<1900;CA:<1900;IE:<1948;FR:1791;BE:1831;AT:<1950;DK:<1950;SE:<1950;DE:<1950;IT:1951=Corte d’assise con giudici popolari;GR:<1990;ES:1995;JP:2009'],
+['disabdir','Legge quadro sulla disabilità','Vieta le discriminazioni e riconosce il diritto alla vita indipendente.','US>8;UK>7;IT:2024=Riforma della disabilità e progetto di vita'],
+['moschee','Controlli sui luoghi di culto','Trasparenza sui finanziamenti esteri e regole per i ministri di culto.','AT:2015=Legge sull’Islam;FR:2021=Legge sui princìpi della Repubblica'],
+['ergastolo','Nessun ergastolo','La pena massima è di 25 anni.','PT:<1900'],
+/* sicurezza e giustizia */
+['servmil','Leva obbligatoria','I giovani svolgono il servizio militare o, se obiettori, quello civile.','FI:<1950;DK:<1950;GR:<1950;AT:1955;SE:2017'],
+['legdifesa','Legittima difesa in casa','La difesa in casa propria è considerata sempre proporzionata.','IT:2019'],
+['braccial','Braccialetto elettronico per chi perseguita','Controllo a distanza di chi ha un divieto di avvicinamento.','ES:2009;IT:2023'],
+['castraz','Trattamento farmacologico per i reati sessuali','Il giudice può disporlo dopo la pena.','PL:2010'],
+['omstrad','Omicidio stradale','Pene più severe per chi uccide guidando ubriaco, drogato o a folle velocità.','IT:2016;FR:2025'],
+['codice','Riforma del codice della strada','Multe più alte per il telefono alla guida e regole per i monopattini.','IT:2024'],
+['reatiamb','Reati contro l’ambiente','Inquinamento e disastro ambientale sono delitti.','IT:2015'],
+['corruz','Agente sotto copertura contro la corruzione','La legge «spazzacorrotti» permette le operazioni sotto copertura.','IT:2019'],
+['caporalato','Legge contro il caporalato','Punisce chi sfrutta i braccianti e chi li recluta.','IT:2016',{rn:'Più controlli contro il caporalato'}],
+['armi','Divieto di portare coltelli','È vietato portare lame in pubblico senza motivo.','UK:1988;DE:2024'],
+['sicurezzalav','Omicidio colposo d’impresa','Le imprese rispondono penalmente delle morti causate da gravi negligenze.','UK:2008'],
+['mediazione','Mediazione obbligatoria','Prima di molte cause civili si tenta un accordo.','IT:2013;ES:2025'],
+['riservisti','Riserva volontaria','Cittadini addestrati e richiamabili in caso di crisi.','UK:<1950;US:<1950;CA:<1950;DK:<1950;SE:<1950;NL:<1950;JP:1954;DE:<1970;FR:2016;PL:2017=Difesa territoriale'],
+/* istituzioni */
+['voto16','Voto a sedici anni','Si vota a tutte le elezioni dai sedici anni.','AT:2007'],
+['votoposta','Voto per posta o dall’estero','Chi è lontano può votare senza rientrare.','DE:1957;FR:1976;PT:<1980;SE:<1980;US:<1980;DK:<1990;NL:<1990;ES:1985;CA:1993;JP:2000;UK:2001;BE:2002;IT:2001;PL:<2006;AT:2007;FI:2019;GR:2019'],
+['finpartiti','Finanziamento pubblico ai partiti','Lo Stato versa ai partiti un contributo legato ai voti.','SE:1965;DE:1967;FI:1969;AT:1975;PT:1977;GR:1984;DK:1987;ES:1987;FR:1988;BE:1989;JP:1995;IE:1997;PL:1997;NL:1999;IT:1974-1992;CA:2004-2014'],
+['finpartiti','Rimborsi elettorali ai partiti','Un rimborso per ogni voto ricevuto.','IT:1994-2013'],
+['foia','Accesso ai documenti pubblici','Chiunque può chiedere atti e dati delle amministrazioni.','SE:1766;US:1967;DK:1970;FR:1978;NL:1980;CA:1983;GR:1986;PT:1993;BE:1994;IE:1998;FI:1999;JP:2001;PL:2002;UK:2005;DE:2006;CH:2006;ES:2014;IT:2016;AT:2025'],
+['whistleblower','Tutela di chi denuncia illeciti','Chi segnala irregolarità sul lavoro è protetto dalle ritorsioni.','US:1989;UK:1999;JP:2006;CA:2007'],
+['whistleblower','Tutela di chi denuncia illeciti','Canali sicuri di segnalazione e divieto di ritorsioni.','SE:2021;DK:2021;PT:2022;GR:2022;FR:2016;IE:2014;NL:2016;IT:2017;BE:2023;AT:2023;FI:2023;DE:2023;ES:2023;PL:2024',{eu:1}],
+['lobby lobbyreg','Registro dei lobbisti','Chi incontra ministri e parlamentari per conto di altri deve registrarsi.','CA:1989;US:1995;PL:2006;AT:2013;IE:2015;UK:2015;FR:2017;BE:2018;GR:2021;DE:2022;FI:2024;PT:2026'],
+['quoterosa','Quote di genere nelle liste','Una parte dei posti in lista spetta a ciascun genere.','FR:2000;BE:2002;PT:2006;ES:2007;GR:<2012;PL:2011;IE:2012;IT:2017'],
+['riduzioneparl','Parlamento più piccolo','Meno seggi rispetto al passato.','IT:2020=Taglio dei parlamentari da 945 a 600;DE:2023=Bundestag ridotto a 630 seggi'],
+['incandidabilita','Incandidabilità dei condannati','La legge Severino esclude dalle cariche chi ha condanne definitive gravi.','IT:2012'],
+['stipmanager','Tetto agli stipendi dei dirigenti pubblici','Un limite alle retribuzioni pagate dallo Stato.','IT:2012'],
+['identita','Identità digitale','Un documento elettronico per i servizi pubblici online.','NL:<2006;FI:<2005;BE:2004;AT:<2010;SE:<2010;ES:2006;PT:2007;DK:2010;IT:2016;JP:2016=My Number;PL:2023'],
+['lingua','Legge sulla lingua nazionale','Obbligo della lingua nazionale negli atti pubblici, nella pubblicità e nei contratti.','FR:1994;PL:1999'],
+['palestina','Riconoscimento dello Stato di Palestina','Relazioni diplomatiche piene con lo Stato di Palestina.','PL:1988;SE:2014;ES:2024;IE:2024;UK:2025;CA:2025;PT:2025;FR:2025'],
+['aiutisvil','Aiuti allo sviluppo sopra lo 0,7% del PIL','Un impegno mantenuto da decenni.','SE:<1980;DK:<1980'],
+/* economia */
+['minimum','Imposta minima del 15% sulle multinazionali','I grandi gruppi pagano almeno il 15% sugli utili.','UK:2024;CA:2024;JP:2024'],
+['minimum','Imposta minima del 15% sulle multinazionali','I grandi gruppi pagano almeno il 15% sugli utili.','IT:2024;DE:2024;FR:2024;NL:2024;BE:2024;AT:2024;SE:2024;DK:2024;FI:2024;IE:2024;GR:2024;ES:2024;PT:2024;PL:2025',{eu:1}],
+['dazi','Dazi sulle auto elettriche cinesi','Tariffe aggiuntive contro i sussidi di Pechino.','US:2024'],
+['dazi','Dazi europei sulle auto elettriche cinesi','Tariffe aggiuntive contro i sussidi di Pechino.',EU.map(c=>c+':2024').join(';'),{eu:1}],
+['webtax','Imposta sui servizi digitali','Un prelievo sui ricavi delle grandi piattaforme.','FR:2019;IT:2020;UK:2020;AT:2020;ES:2021',{rn:'Web tax più alta sui giganti digitali'}],
+['tobin','Imposta sulle transazioni finanziarie','Un piccolo prelievo su chi compra azioni.','UK:1986=Imposta di bollo sulle azioni;FR:2012;IT:2013;ES:2021',{rn:'Tassa più alta sulle transazioni finanziarie'}],
+['succ','Imposta di successione','Si paga una parte di quanto si eredita, con franchigie per i familiari stretti.','FR:1901;DE:1906;US:1916;BE:1936;FI:1940;JP:1950;NL:1956;IE:1976;UK:1986;ES:1987;DK:1995;GR:2001;IT:2006',{rn:'Imposta di successione più alta sui grandi patrimoni'}],
+['patrim','Imposta sul patrimonio','Un prelievo annuo sulle ricchezze più alte.','ES:2011;CH!:<1950=Imposta cantonale sulla sostanza;FR>4;FR>3',{rn:'Imposta più alta sui grandi patrimoni',rc:'ES CH FR'}],
+['evasione','Tetto ai pagamenti in contanti','Oltre una soglia si paga solo con strumenti tracciabili.','IT:1991;ES:2012;BE:2014;FR:2015;GR:2017;PT:2017;NL:2026',{rn:'Tetto ai contanti più basso'}],
+['zucchero','Tassa sulle bevande zuccherate','Un’imposta che cresce con lo zucchero.','FR:2012;BE:2016;PT:2017;UK:2018;IE:2018;PL:2021',{rn:'Tassa più alta sulle bevande zuccherate'}],
+['plasticatax','Imposta sugli imballaggi di plastica','Un prelievo sulla plastica non riciclata.','UK:2022;ES:2023'],
+['ivaridotta','IVA ridotta sugli alimentari','Pane, latte e pasta pagano un’aliquota più bassa.','DE:1968;NL:1969;FR:<1970;BE:1971;AT:1973;PT:1986;GR:1987;IT:1973;ES:1993;PL:1993;FI:<1995;SE:1996;JP:2019',{rn:'IVA ancora più bassa su pane, latte e pasta'}],
+['ivaridotta tampontax','Alimentari e beni essenziali senza IVA','I beni di prima necessità sono esenti o ad aliquota zero.','UK:1973;IE:<1980;CA:1991'],
+['precompilata','Dichiarazione precompilata','Il fisco compila la dichiarazione, basta confermarla.','DK:1988;SE:1995;ES:2003;FR:2006;FI:<2008;BE:2011;NL:<2012;IT:2015;AT:2017;PT:2017;PL:2019'],
+['fattele','Fattura elettronica obbligatoria','Le fatture passano da un sistema controllato dal fisco.','PT:2013;IT:2019;PL:2026;BE:2026;FR:2026'],
+['quozientefam','Quoziente familiare','L’imposta si calcola sul reddito della famiglia, diviso per i suoi componenti.','FR:1945'],
+['bancapub','Banca pubblica di investimento','Presta a imprese e comuni per progetti di interesse pubblico.','IT:<1948=Cassa depositi e prestiti;PL:<1948;DE:1948=Banca pubblica KfW;CA:1944;JP:1951;ES:1971;SE:1994;BE:<1995;FI:1999;DK:<2000;AT:2002;FR:2012;IE:2014;GR:2019;NL:2020;PT:2020;UK:2021'],
+['banche','Separazione delle attività bancarie','I risparmi delle famiglie sono separati dalle attività rischiose.','US>11;UK:2019'],
+['sovrano','Fondo sovrano','Un fondo pubblico investe per le generazioni future.','IE:2014'],
+['btpfamiglie','Titoli di Stato per i risparmiatori','Titoli pensati per le famiglie, con rendimento garantito.','US:1935;UK:<1960;PT:<1965;BE:1996;JP:2003;IT:2012=BTP Italia e BTP Valore'],
+['assicurazioni','Copertura obbligatoria contro le catastrofi','Un sistema pubblico copre i danni di alluvioni e terremoti.','ES:1954;FR:1982;CH!:<1960=Assicurazione cantonale degli edifici'],
+['zes','Zona economica speciale','Sgravi per chi investe nelle regioni più deboli.','PL:1995;IT:2024'],
+['prezzoen','Tetto al prezzo dell’energia','Un’autorità fissa il prezzo massimo per le famiglie.','UK:2019'],
+['ia','Legge sull’intelligenza artificiale','Regole su trasparenza e uso dell’IA.','IT:2025;JP:2025'],
+['airline','Compagnia aerea a controllo pubblico','Lo Stato è il primo azionista della compagnia nazionale.','FI:<1950;PL:<1950;PT:2020'],
+['autostrade','Autostrade tornate allo Stato','Scadute le concessioni, molte tratte sono gratuite.','ES:2021'],
+['equocompenso','Equo compenso dei professionisti','Compensi minimi verso i grandi committenti.','IT:2023'],
+/* lavoro */
+['salmin','Salario minimo legale','Una paga oraria sotto la quale non si può scendere.','DE>0;ES>2;UK>0;UK>11;GR>3;PT>3;FR>5;US>4;PL>9;JP:1959;CA:1965;NL:1969;BE:1975;IE:2000',{rn:'Aumento del salario minimo',keep:'DE ES UK'}],
+['contratti','Contratti collettivi validi per tutti','I minimi firmati dai sindacati valgono per l’intero settore.','FR:1936;NL:1937;BE:1968;FI:1971;AT:1974;PT:<1980;ES:1980'],
+['partecip','Lavoratori nei consigli d’impresa','I dipendenti eleggono rappresentanti nei consigli delle grandi aziende.','DE>8;NL:1971;SE:1973;DK:1974;AT:1974;FI:1991;FR:2013;IT:2025=Partecipazione dei lavoratori all’impresa',{rn:'Lavoratori nei consigli: da facoltativo a obbligatorio',rc:'IT'}],
+['salariale','Salari legati ai prezzi','Le paghe seguono l’inflazione.','BE>0'],
+['notte','Diritto alla disconnessione','Niente obbligo di rispondere fuori orario.','FR:2017;ES:2018;GR:2021;PT:2021;IE:2021;BE:2023'],
+['rider','Tutele per chi lavora con le piattaforme','I rider sono considerati dipendenti se la piattaforma decide tempi e paghe.','ES:2021;BE:2023;PT:2023'],
+['paternita','Congedo di paternità','Giorni pagati per i neopapà.','FI:1978;SE:1980;DK:1984;NL:2001;FR:2002;BE:2002;UK:2003;ES:2007;PT:<2000;PL:2010;IT:2013;IE:2016;AT:2019;GR:2021;JP:2022;CH>10',{rn:'Congedo di paternità più lungo'}],
+['congedi','Congedo parentale pagato all’80%','Più di un anno di congedo da dividere tra i genitori.','SE:1974'],
+['congedomest','Congedo mestruale','Giorni di assenza per chi ha dolori invalidanti.','JP:1947;ES:2023'],
+['previdenza','Iscrizione automatica al fondo pensione','Una quota della paga va alla pensione integrativa, salvo rinuncia.','NL:<1960=Fondi pensione di categoria;DK:<1995=Pensioni integrative contrattuali;UK:2012;PL:2019;US:2025;IE:2026;IT:2026'],
+/* sociale, scuola, salute */
+['reddito','Reddito minimo','Un sostegno per chi è sotto la soglia di povertà.','JP:1950;CA:1966;NL:1965;BE:1974;DK:1974;AT:<1976;IE:1977;SE:1982;FI:1984;FR:1988;PT:1996;PL:2004;DE:2005;UK>1;GR:2017;ES>3',{rn:'Reddito minimo più alto'}],
+['univ','Università senza rette o quasi','Chi studia non paga, oppure non paga sotto una soglia di reddito.','SE:<1950;DK:<1950;FI:<1975;GR:1964;PL:1997;AT:2009;DE:2014;IT:2017=Esenzione dalle tasse universitarie per redditi bassi'],
+['librigratis','Libri scolastici gratuiti','La scuola fornisce i libri nell’età dell’obbligo.','UK:<1950;US!:<1950;SE:<1970;FI:<1970;DK:<1970;GR:<1970;JP:1963;FR:<1980;NL:2009;PL:2014;PT:2019;IE:2023'],
+['mensa','Mensa scolastica gratuita','Un pasto caldo gratuito per ogni alunno.','FI:1948;SE:1997'],
+['tempopieno','Scuola fino al pomeriggio','Le primarie coprono anche il pomeriggio, con mensa o attività.','FR:<1950;UK:<1950;US:<1950;JP:<1950;BE:<1950;PT:2006;DE:2026'],
+['nidi','Nido gratuito','Posti gratuiti fino ai tre anni.','PT:2022'],
+['diploma','Istruzione o formazione fino a 18 anni','Fino alla maggiore età si studia o ci si forma.','DE:<1970;BE:1983;PL:1997;NL:2007;PT:2009;UK:2015;AT:2017;FR:2020;FI:2021'],
+['cellulari','Divieto dei cellulari a scuola','Gli smartphone restano spenti o fuori dall’aula.','FR:2018;NL:2024;GR:2024;AT:2025;FI:2025;BE:2025;IT:2025;PT:2025;DK:2026;SE:2026;PL:2026',{rn:'Divieto dei cellulari anche alle superiori',rc:'AT PT DK SE PL'}],
+['scuola4','Istituti tecnici in quattro anni','La filiera 4+2 collega scuola, imprese e istituti superiori.','IT:2024'],
+['sessuale','Educazione sessuale a scuola','Fa parte dei programmi obbligatori.','SE:1955;DK:1970;AT:1970;IE:<2000;DE:<1995;FR:2001;FI:<2005;PT:2009;BE:2012;NL:2012;UK:2020'],
+['mobilitacivile','Servizio civile volontario','Un anno di servizio pagato per la comunità.','FR:2010;DE:2011;IT:2017'],
+['cultura bonuscultura','Carta cultura per i giovani','Un credito per libri, cinema, musei e concerti.','IT:2016;FR:2021;ES:2022'],
+['musei','Musei statali gratuiti','Ingresso libero, sempre o in giorni stabiliti.','UK:2001;FR:<2001;IT:2014=Prima domenica del mese gratis nei musei'],
+['vaccini','Vaccini obbligatori per la scuola','Servono per entrare al nido e a scuola.','US!:<1990;PL:<1990;IT:2017;FR:2018;DE:2020=Obbligo di vaccino contro il morbillo'],
+['organi','Donazione di organi salvo rifiuto','Tutti sono donatori, salvo chi si oppone in vita.','FR:1976;ES:1979;AT:1982;BE:1986;PT:1993;SE:1996;PL:1996;FI:2010;GR:2013;NL:2020;UK:2020;IE:2025'],
+['pma','Fecondazione assistita pubblica','Il servizio sanitario copre un certo numero di tentativi.','DK:<2000;SE:<2000;NL:<2000;AT:2000;BE:2003;UK:2004;FR:<2000;GR:2005;PT:2006;ES:2006;FI:<2010;JP:2022;IE:2023;PL:2024;IT:2025'],
+['contraccez','Contraccezione gratuita','Gratis per i giovani o per tutti, a seconda del Paese.','UK:1974;PT:1984;US:2012;SE:2017;DE:2019;BE:2020;FR:2022;IE:2022'],
+['medfam','Medici di base nel servizio pubblico','Lavorano nei centri di salute del territorio.','FI:1972;PT:1979;SE:<1980;ES:1984'],
+/* casa, ambiente, trasporti */
+['affitti','Limiti agli affitti','I canoni non possono superare un tetto nelle zone più care.','SE:1968;AT:1981;DE:2015=Freno agli affitti;IE:2016;FR:2018;ES:2023;NL:2024',{rn:'Tetto agli affitti più severo'}],
+['carbon','Tassa sulla CO2','Chi emette paga per ogni tonnellata.','FI:1990;SE:1991;DK>4;IE:2010;JP:2012;UK:2013;FR:2014;PT:2015;DE:2021;NL:2021;AT:2022',{rn:'Carbon tax più alta'}],
+['plastica','Divieto della plastica monouso','Fuori commercio piatti, posate e cannucce di plastica.','UK:2020;CA:2022'],
+['plastica','Divieto della plastica monouso','Fuori commercio piatti, posate e cannucce di plastica.',EU.map(c=>c+(c==='PL'?':2023':':2021')).join(';'),{eu:1}],
+['cauzione','Cauzione sulle bottiglie','Si paga qualche centesimo e lo si recupera restituendo il vuoto.','SE:1984;FI:<2000;DK:2002;DE:2003;NL:2021;IE:2024;AT:2025;PL:2025;PT:2026'],
+['caldaie','Niente caldaie a gas nelle case nuove','I nuovi edifici usano pompe di calore o teleriscaldamento.','DK:2013;NL:2018;FR:2022;AT:2024'],
+['voli','Tassa sui voli brevi','Chi vola su tratte corte paga di più.','AT:2020;BE:2022;FR:2025=Tassa più alta su voli e jet privati'],
+['voliCorti','Divieto dei voli brevi','Vietati i voli dove il treno impiega meno di due ore e mezza.','FR:2023'],
+['spreco','Legge contro lo spreco alimentare','I supermercati donano le eccedenze.','IT:2016;FR:2016;ES:2025'],
+['limite30','Trenta all’ora in città','È il limite nelle strade a una corsia per senso di marcia.','ES:2021'],
+['trasporti','Abbonamento unico nazionale','Un solo abbonamento per bus e treni in tutto il Paese.','AT:2021=Biglietto per il clima;DE:2023=Deutschlandticket;ES:2026'],
+/* leggi proprie di un Paese, già approvate */
+['amnistia','Amnistia per il processo catalano','Cancella i reati legati al referendum del 2017.','ES:2024'],
+['es_viv','Legge sulla casa','Permette di limitare gli affitti nelle zone più care.','ES:2023'],
+['twochild','Sussidio per tutti i figli','Il tetto dei due figli è stato abolito.','UK:2026'],
+['uk_rail','Ferrovie di nuovo pubbliche','Alla scadenza dei contratti i treni passano allo Stato.','UK:2024'],
+['de_wehr','Fondo speciale per la Bundeswehr','Cento miliardi fuori bilancio per le forze armate.','DE:2022'],
+['de_rente','Pensioni al 48% del salario','Il livello è garantito fino al 2031.','DE:2026'],
+['pt_irsjovem','IRS Jovem','Imposta ridotta sul reddito per chi ha meno di 35 anni.','PT:2025'],
+['pt_imigr','Legge sugli stranieri','Regole più strette su visti e ricongiungimenti.','PT:2025'],
+['pt_casa pt_gold','Programma Mais Habitação','Fine dei visti d’oro per chi compra casa e più alloggi pubblici.','PT:2023'],
+['nl_huur','Legge sugli affitti accessibili','Il tetto vale anche per gli alloggi di fascia media.','NL:2024'],
+['at_schul','Classi di inserimento linguistico','Chi non parla bene tedesco segue corsi separati.','AT:2018'],
+['be_atom','Proroga delle centrali nucleari','Cancellata la data di uscita dal nucleare.','BE:2025'],
+['be_plus','Imposta sulle plusvalenze','Il 10% sui guadagni finanziari oltre una franchigia.','BE:2026'],
+['dk_ghetto','Legge sulle società parallele','Trasformazione dei quartieri con più disoccupazione e criminalità.','DK:2018'],
+['dk_pens','Pensione a 70 anni dal 2040','L’età cresce con la speranza di vita.','DK:2025'],
+['dk_bro','Collegamento fisso con la Germania','Il tunnel sotto il Fehmarn Belt è in costruzione.','DK:2015'],
+['fi_hyvin','Aree del benessere','Ventuno aree gestiscono sanità e servizi sociali al posto dei comuni.','FI:2023'],
+['ca_dent','Piano dentale pubblico','Cure dentali per famiglie senza assicurazione e con reddito basso.','CA:2023'],
+['ca_stud','Tetto agli ingressi temporanei','Meno permessi per studenti e lavoratori temporanei.','CA:2024'],
+['jp_ot','Tetto agli straordinari','Massimo 45 ore al mese, salvo eccezioni.','JP:2019'],
+['us_infra','Piano nazionale per le infrastrutture','Mille miliardi per strade, ponti, reti e acquedotti.','US:2021'],
+['se_sprak','Nuovi requisiti per la cittadinanza','Otto anni di residenza, prova di lingua e di educazione civica.','SE:2026'],
+['se_atom','Garanzie di Stato per i nuovi reattori','Prestiti pubblici per costruire centrali.','SE:2025'],
+['zz_indiv','Imposizione individuale','Ogni persona compila la propria dichiarazione. Approvata dal popolo nel marzo 2026: i Cantoni hanno alcuni anni per applicarla.','CH:2026']];
+/* fuori luogo: istituti che lì non esistono */
+const only=(ids,cc)=>ids.split(' ').forEach(id=>{const l=G[id];if(l)l.not=[...new Set((l.not||[]).concat(ALL.filter(c=>!cc.split(' ').includes(c))))]});
+const no=(ids,cc)=>ids.split(' ').forEach(id=>{const l=G[id];if(l)l.not=[...new Set((l.not||[]).concat(cc.split(' ')))]});
+only('scuola4 cognome','IT');only('fuorisede','IT IE GR');
+only('presidenzialismo','IT DE GR');only('senato','IT ES UK');only('quorum','IT PL PT GR');only('proporz','IT ES PT DE');
+only('autostrade','IT FR PT GR ES');only('rai','IT DE UK IE PL PT GR AT JP CH');
+only('laicita','IT ES PT PL GR IE');only('simboli','IT DE ES PT PL AT IE BE GR CH');
+only('catasto','IT ES FR GR BE AT PT PL');only('sismica','IT GR PT ES JP US CA CH AT FR');
+no('iva ivaridotta tampontax ivacassa','US');no('oralegale','JP');no('lupi','UK IE');no('nato','PL');no('riciclocitt','JP');
+/* nomi e testi comprensibili fuori dall’Italia */
+const nm=(id,cc,n)=>{const l=G[id];if(!l)return;l.n=l.n||{};cc.split(' ').forEach(c=>{if(!l.n[c])l.n[c]=n})};
+nm('nucl','FR SE FI NL BE ES CA US JP CH','Nuovi reattori nucleari');nm('nucl','AT PT GR IE DK PL','Via libera al nucleare');
+nm('lupi','JP','Abbattimento selettivo degli orsi');nm('senato','UK','Camera alta delle nazioni e delle regioni');nm('iva','JP','Taglio dell’imposta sui consumi');
+const tx=(id,d)=>{const l=G[id];if(!l)return;const it=l.d;Object.defineProperty(l,'d',{configurable:true,enumerable:true,get(){let c='IT';try{c=CID()}catch(e){}return c!=='IT'&&ALL.includes(c)?d:it}})};
+tx('cittgiovani','I minori nati qui o arrivati da piccoli diventano cittadini dopo il ciclo di studi.');
+tx('unificapol','Tutti i corpi di polizia sotto un solo comando.');
+tx('taser','Armi a impulsi elettrici per gli agenti, con una formazione specifica.');
+tx('cellulari','Smartphone vietati in classe fino all’ultimo anno delle superiori.');
+tx('maternitaaut','Indennità piena e senza obbligo di fermarsi per chi lavora in proprio.');
+tx('flatgiovani','Aliquota agevolata per gli under 35 che si mettono in proprio.');
+tx('cassaint','Un solo sussidio di disoccupazione e per le ore ridotte, uguale in tutti i settori.');
+tx('cassaintuniv','Sostegno per le ore ridotte a tutti i lavoratori, anche nelle piccole imprese e in proprio.');
+nm('cassaintuniv',ALL.filter(c=>c!=='IT').join(' '),'Orario ridotto pagato per tutti i settori');
+
+/* ---------- leggi in vigore ---------- */
+const COV={},RN={},V=[];
+const cov=(cc,g,id)=>{const c=COV[cc]=COV[cc]||{};(c[g]=c[g]||[]).push(id)};
+const neg=(o,k)=>{const r={};Object.keys(o||{}).forEach(x=>{if(o[x])r[x]=+(-o[x]*k).toFixed(2)});return r};
+R.forEach(([gs,name,d,where,op],ri)=>{op=op||{};const ids=gs.split(' '),g0=G[ids[0]];
+ where.split(';').forEach(w=>{let m=/^([A-Z]{2})>(\d+)$/.exec(w);
+  if(m){ids.forEach(g=>cov(m[1],g,'bl_'+m[1]+m[2]));if(op.rn)rn(ids[0],m[1],op);return}
+  m=/^([A-Z]{2})(!?):(<?)(\d{4})(?:-(\d{4}))?(?:=(.+))?$/.exec(w);if(!m){console.log('more134: riga non valida '+w);return}
+  const [,cc,fix,ap,y,y1,loc]=m,id='bl_'+cc+'_'+ids[0]+(V.some(b=>b.id==='bl_'+cc+'_'+ids[0])?ri:'');
+  const dd=d+(op.eu?' È una regola europea: non si abroga con una legge nazionale.':fix?(cc==='US'?' Decidono i singoli Stati.':' Decidono i Cantoni.'):'');
+  const cat=g0?g0.cat:'eco',b={id,name:loc||name,cat,d:dd,pos:{...(g0?g0.pos:{e:-1})},g:{},base:true,only:[],y0:ap?1:+y,y1:y1?+y1:0,yt:ap?'da prima del '+y:'dal '+y,cc,v134:ids,eu:op.eu||0};
+  LAWS.push(b);V.push(b);ids.forEach(g=>cov(cc,g,id));if(op.rn)rn(ids[0],cc,op);
+  if(!fix){const r={id:'br_'+cc+'_'+id.slice(6),name:'Abrogare: '+b.name.charAt(0).toLowerCase()+b.name.slice(1),cat,d:'Abroga la norma in vigore. '+d,pos:g0?neg(g0.pos,1):{e:1},g:g0?neg(g0.g,.8):{imp:1,lav:-1},cap:2,only:[cc],rep:id,q134:1,dl:false};
+   if(/^(BTP|IVA|IRS|My )/.test(b.name))r.name='Abrogare: '+b.name;
+   const c=g0&&g0.cost?-g0.cost*.7:0,v=g0&&g0.rev?-g0.rev*.7:0;if(Math.abs(c)>.003)r.cost=+c.toFixed(3);if(Math.abs(v)>.003)r.rev=+v.toFixed(3);LAWS.push(r)}})});
+function rn(g,cc,op){if(op.rc&&!op.rc.split(' ').includes(cc))return;const l=G[g];if(!l)return;(RN[g]=RN[g]||{})[cc]=1;if(op.keep&&op.keep.split(' ').includes(cc))return;l.n=l.n||{};const old=l.n[cc];
+ if(Object.getOwnPropertyDescriptor(l.n,cc)&&Object.getOwnPropertyDescriptor(l.n,cc).get)return;
+ Object.defineProperty(l.n,cc,{configurable:true,enumerable:true,get:()=>inF(g,cc)?op.rn:old})}
+function inF(g,cc){try{const a=(COV[cc]||{})[g];return !!(a&&S&&S.passed&&a.some(id=>S.passed.includes(id)))}catch(e){return false}}
+/* la stessa legge con due nomi: approvata una, l’altra non serve più */
+const TW={};[['extra','extraprofitti'],['lobby','lobbyreg'],['cultura','bonuscultura'],['telemed','telemedicina'],['whistle','whistleblower'],['affitstud','alloggistud'],['acquedotti','retiidriche'],['logistica','merci'],['autonomie','accorpacomuni'],['attese','limiteattesa'],['ricercat','ricercatori'],['agroalim','madeinit'],['banda','fibraint'],['ddlviolenza','violgen'],['aree','borghi'],['africa','cooperazione'],['mutuogio','garanziamutui'],['difesa','riservisti'],['cassaint','cassaintuniv'],['prescriz','prescrizione'],
+ ['fr_retraite','fr_ret'],['fr_nuc','fr_epr'],['fr_isf','patrim'],['nl_stikstof','nl_stik'],['pl_nucl','pl_atom'],['uk_water','uk_acqua'],['uk_vote16','voto16'],['de_atom','nucl'],['iusscholae','cittgiovani'],['matrimonio','unioni']].forEach(([a,b])=>{(TW[a]=TW[a]||[]).push(b);(TW[b]=TW[b]||[]).push(a)});
+TW.settimana4=['settcorta'];TW.spesadif=['nato'];
+/* partite salvate prima di questa versione: si aggiungono le leggi in vigore che mancavano */
+function mig(){S.v145=1;if(!S.blKey||!S.passed)return;const [cc,y]=S.blKey.split(':');
+ V.forEach(b=>{if(b.cc===cc&&b.y0<=+y&&(!b.y1||+y<=b.y1)&&!S.passed.includes(b.id)&&!b.v134.some(g=>S.passed.includes(g)))S.passed.push(b.id)});
+ if(S.intl&&+y===2026){if(cc==='DK'&&!S.intl.eu)S.intl.eu=1;if((cc==='FI'||cc==='SE')&&!S.intl.nato)S.intl.nato=1}}
+const _la=lawAvail;
+lawAvail=function(l){if(!l)return false;if(S&&S.blKey&&!S.v145)mig();
+ if(l.q134)return !!(S&&S.passed&&S.passed.includes(l.rep)&&S.ui&&(S.ui.lbump===l.id||S.ui.lo===l.id));
+ if(!l.base&&!l.rep){const cc=CID();if(COV[cc]&&COV[cc][l.id]&&!(RN[l.id]&&RN[l.id][cc])&&inF(l.id,cc))return false;
+  if(TW[l.id]&&S&&S.passed&&TW[l.id].some(x=>S.passed.includes(x)))return false}
+ return _la(l)};
+const _ng=newGame;newGame=function(){const r=_ng.apply(this,arguments);try{if(S&&S.blKey)S.v145=1}catch(e){}return r};
+/* effetti delle abrogazioni [spesa, gettito, gruppi, posizione]: fino alla v144 quasi tutti avevano il segno sbagliato (cancellare la sanità costava soldi e piaceva ai pensionati) */
+const FX={IT4:[-1.2,0,{pen:-6,lav:-5,pre:-5,gio:-2,imp:1}],IT6:[0,-1.5,{imp:3,cet:2,lav:-3,pre:-3,pen:-2,dip:-2},{e:4}],IT7:[-.3,0],IT8:[-.4,0],IT9:[-.25,0],IT16:[-.2,0],
+IT17:[-1.5,0,{pen:-9,lav:-5,dip:-3,imp:1}],IT18:[0,-1,{lav:2,imp:2,pre:1}],DE5:[-.3,0,{imp:2,pen:1,gio:-3,stu:-2,cet:-1}],DE6:[-1,0,{pen:-6,lav:-5,pre:-5,gio:-2,imp:1}],DE7:[0,0,{imp:-1,gio:-2,stu:-2,cet:-1,pen:1,rur:2},{v:4}],DE9:[-.4,0,{pen:-5,lav:-2,cet:-1,imp:1}],
+DE10:[-1.5,0,{pen:-9,lav:-5,dip:-2,gio:1}],FR3:[0,-.1,{imp:3,cet:2,lav:-3,gio:-2,pre:-1},{e:4}],FR4:[0,-.2,{imp:3,cet:1,lav:-2,gio:-2,pre:-1}],FR6:[-.8,0,{lav:-6,pre:-6,gio:-2,imp:1}],FR7:[0,0,{pen:-2,rur:-2,cet:-1,stu:1}],ES1:[0,0,{pre:-4,lav:-3,imp:2}],
+ES3:[-.3,0],ES4:[0,0,{gio:-3,stu:-3,cet:-2,pen:1,rur:2}],ES5:[0,0,{gio:-4,stu:-3,cet:-1,pen:1,rur:2}],ES6:[-.3,0],UK1:[.4,0,{pre:3,lav:1,imp:-1}],UK2:[.15,0,{pre:3,gio:2,lav:1,imp:-1}],
+UK3:[-.1,0,{imp:2,rur:1,gio:-3,stu:-3,cet:-1}],UK5:[-.05,0,{rur:-4,gio:-1,cet:1}],UK6:[-1.5,0,{pen:-6,lav:-5,pre:-5,gio:-2,imp:1}],UK7:[0,0,{gio:-3,stu:-3,dip:-2,cet:-1,rur:2,imp:1}],UK12:[0,0,{cet:-2,gio:-2,stu:-2,rur:2,pen:1}],US0:[-.7,0,{lav:-3,pre:-5,gio:-1,imp:2}],
+US2:[-1.5,0,{pen:-9,pre:-7,lav:-3,imp:1}],US3:[-2,0,{pen:-10,lav:-5,gio:1}],US5:[0,0,{imp:2,cet:1,lav:-1}],US6:[-.3,-.1,{imp:2,rur:1,gio:-2,stu:-2,cet:-1,pen:-1}],US7:[0,0,{gio:-4,stu:-4,pre:-3,cet:-2,dip:-2,rur:1}],US8:[0,0,{pen:-3,pre:-2,cet:-1,imp:1}],
+US9:[-.2,0],US10:[0,0,{imp:3,agr:2,cet:-1,gio:-2,stu:-2}],US11:[0,0,{imp:2,cet:1,lav:-1}],GR0:[1,-.5],GR2:[0,-.5],GR4:[0,0,{imp:-1,gio:-2,stu:-2,cet:-1,pen:1,rur:2},{v:4}],
+PT0:[.8,-.4],PT2:[-.05,0,{pre:-3,pen:-2,lav:-1}],PT4:[-1.2,0,{pen:-6,lav:-5,pre:-5,gio:-2,imp:1}],NL1:[-.8,0,{pen:-6,lav:-5,pre:-5,gio:-2,imp:1},{e:2}],NL2:[0,0,{gio:-3,stu:-3,cet:-2,pen:1,rur:2}],NL3:[0,.3,{cet:-4,pen:-2,imp:-1,lav:-1,gio:2}],
+PL0:[-.9,0,{gio:-3,lav:-3,rur:-3,pre:-3,pen:-1}],PL1:[-.5,0],PL3:[0,0,{gio:4,stu:5,cet:3,rur:-3,pen:-2}],PL4:[0,-.2,{imp:3,cet:1,lav:-1}],PL6:[0,0,{gio:3,stu:3,cet:2,rur:-2,pen:-2}],PL8:[-.8,0,{pen:-6,lav:-5,pre:-5,gio:-2,imp:1}],
+AT1:[-.2,0],AT2:[0,0,{rur:-2,pen:-2,stu:2,gio:1}],AT3:[0,.1,{lav:1,imp:-2,cet:-1}],AT4:[-1.5,0,{pen:-9,lav:-5,dip:-3,imp:1}],SE0:[-1.5,0,{pen:-6,lav:-5,pre:-5,gio:-3,stu:-3,imp:1}],SE1:[-.05,0,{gio:-2,cet:-2,imp:-1,dip:2,lav:1}],
+SE4:[0,-2,{lav:3,pre:3,pen:2}],BE0:[-.4,0],BE1:[0,0,{rur:-3,dip:-1}],BE2:[0,0,{gio:-3,stu:-3,cet:-2,pen:1,rur:2}],BE4:[-.3,0],IE0:[0,.5,{imp:-5,lav:1,dip:1}],
+IE1:[.6,-.3],IE2:[0,0,{gio:-4,stu:-3,cet:-1,pen:1,rur:2}],IE3:[0,0,{gio:-4,stu:-4,cet:-2,rur:2,pen:2}],IE4:[-1,0,{pen:-6,lav:-5,pre:-5,gio:-2,imp:1},{e:3}],DK0:[-.4,0,{lav:-3,pre:-3,imp:1},{e:2}],DK1:[-1.5,0,{pen:-6,lav:-5,pre:-5,gio:-3,stu:-3,imp:1}],
+DK4:[0,-.2,{imp:2,rur:2,agr:2,gio:-2,stu:-2}],FI0:[-1,0,{pen:-6,lav:-5,pre:-5,gio:-2,imp:1}],FI2:[-.2,0,{pre:-4,lav:-1,gio:-1}],FI3:[-.5,0,{gio:-5,stu:-3,lav:-3,cet:-2}],CA0:[-1.5,0,{pen:-6,lav:-5,pre:-5,gio:-2,imp:1}],CA1:[0,-.2,{rur:3,agr:3,imp:2,gio:-3,stu:-2}],
+CA2:[0,0,{gio:-4,stu:-3,cet:-1,pen:1,rur:2}],CA3:[0,-.05,{gio:-3,stu:-2,cet:-1,pen:2,rur:1}],CA4:[-.3,0],JP0:[-1.5,0,{pen:-9,lav:-5,dip:-3,imp:1}],JP1:[0,-1.8],JP2:[-1.2,0,{pen:-6,lav:-5,pre:-5,gio:-2,imp:1}],
+JP3:[.2,0],JP4:[0,0,{lav:-3,gio:-2,imp:2}],CH0:[-1.5,0],CH1:[-.6,0,{pen:-5,pre:-5,lav:-3,gio:-1,imp:1}],CH3:[0,-2,{pre:2,lav:1,imp:1}],CH5:[.2,0],
+CH7:[-.5,0],CH9:[-.5,0],CH10:[-.1,0],CH12:[0,-.1],CH13:[-.05,0],CH16:[0,-.1],
+CH20:[-.05,0],CH21:[-.1,0],CH22:[-.35,0]};
+const FG={minimum:[0,-.02,{imp:1,lav:-1}],succ:[0,-.2,{imp:3,cet:2,pen:1,lav:-2,pre:-1}],patrim:[0,-.15,{imp:4,cet:2,lav:-3,gio:-2}],ivaridotta:[0,.4,{pre:-5,pen:-4,lav:-4,gio:-2,rur:-2}],
+prezzoen:[-.1,0,{pre:-3,pen:-3,lav:-2,imp:-1}],salmin:[0,0,{pre:-4,lav:-3,gio:-2,imp:2}],reddito:[-.3,0,{pre:-6,gio:-2,lav:-1,cet:1,imp:1}],univ:[-.2,0,{stu:-6,gio:-3,lav:-2,cet:-1}],
+tempopieno:[-.1,0,{gio:-4,lav:-3,cet:-1}],affitti:[0,0,{gio:-3,stu:-3,pre:-3,imp:2,cet:1}],de_rente:[-.2,0,{pen:-5,lav:-2,gio:1,imp:1}]};
+LAWS.forEach(l=>{if(!l.rep)return;const k=l.q134?l.id.replace(/^br_[A-Z]+_/,''):l.id.slice(3),f=l.q134?FG[k]:FX[k];if(!f)return;l.cost=f[0]||undefined;l.rev=f[1]||undefined;if(f[2])l.g={...f[2]};if(f[3])l.pos={...f[3]}});
+/* Unione europea e NATO: non basta una legge, si passa dalla scheda Esteri */
+const TRT={bl_UK4:['eu',0],bl_FI4:['nato',1]};
+Object.keys(TRT).forEach(i=>{const b=LAWS.find(l=>l.id===i);if(b)b.d+=i==='bl_UK4'?' Per rientrare serve un’adesione: si chiede dalla scheda Esteri.':' Si lascia dalla scheda Esteri, non con una legge.'});
+const syT=()=>{if(S&&S.passed&&S.intl)Object.entries(TRT).forEach(([i,[k,v]])=>{if(S.passed.includes(i)&&S.intl[k]!==v)S.passed=S.passed.filter(x=>x!==i)})};
+const _eqT=endQuarter;endQuarter=function(){const r=_eqT.apply(this,arguments);try{syT()}catch(e){}return r};
+/* una legge in vigore ha già chi la difende: abrogarla costa voti, tanto più se piace; i pilastri dello Stato sociale e dei diritti quasi nessuno li tocca */
+const PIL=new Set('IT4 IT6 IT17 SE4 CH3 DE6 DE9 DE10 FR6 UK5 UK6 UK7 UK12 PT4 NL1 PL8 SE0 AT4 BE1 IE4 DK1 FI3 CA0 JP0 JP2 US2 US3 US7 US8 CH0 CH1 CH8 CH9 CH21'.split(' ').map(x=>'br_'+x));
+const HARD=/_(unioni|foia|giuria|votoposta|librigratis|adozioni)$/;
+LAWS.forEach(l=>{if(PIL.has(l.id))l.d+=' È un pilastro del Paese: pochi partiti votano per cancellarlo.'});
+const RC={};function held(l){const k=CID()+l.id;if(RC[k]==null){const PP=POP();RC[k]=1.6+2.4*Math.max(0,-GROUPS.reduce((a,g)=>a+(PP[g.id]||0)*((l.g||{})[g.id]||0),0))+(PIL.has(l.id)?5:HARD.test(l.id)?1.5:0)}return RC[k]}
+const _su=support;support=function(p,l){const s=_su.apply(this,arguments);return l&&l.rep?s-held(l):s};
+/* le regole europee si cambiano solo fuori dall’Unione */
+const _rep=BLAW.rep;BLAW.rep=id=>{if(TRT[id])return undefined;const b=V.find(x=>x.id===id);if(b&&b.eu){let u=true;try{u=isEU()&&!(S.intl&&S.intl.eu===0)}catch(e){}if(u)return undefined}return _rep(id)};
+/* le direttive europee non abrogano leggi nazionali */
+window.LAW134={V,COV,RN,TW,inF};
+
+GUIDE131.push(()=>[['Leggi già in vigore','Ogni Paese parte con le leggi che ha davvero: le trovi in Parlamento, Leggi, «In vigore», divise per tema. Quello che c’è già non si può proporre come nuovo; se una misura si può solo rafforzare, il nome lo dice («Reddito minimo più alto»). Aprine una per abrogarla: poi potrai riproporla. Abrogare è difficile, perché chi la usa la difende, e i pilastri come sanità e pensioni non li tocca quasi nessuno. Le regole europee cambiano solo se il Paese lascia l’Unione.']]);
+/* ---------- proposte svizzere ---------- */
+[['ch_premi','Tetto ai premi di cassa malati','soc','Nessuno paga più del 10% del reddito: il resto lo mettono Confederazione e Cantoni.',{e:-4},{pre:4,lav:4,gio:3,pen:3,imp:-2,cet:-1},{cost:.35}],
+['ch_cassa','Cassa malati pubblica unica','soc','Un solo assicuratore pubblico al posto delle casse private.',{e:-6},{pre:3,lav:3,gio:2,dip:2,imp:-4,cet:-3},{cost:.05}],
+['ch_bil3','Nuovi accordi bilaterali con l’Unione europea','ist','Accesso stabile al mercato europeo in cambio dell’adozione di alcune regole comuni.',{v:-4},{imp:4,stu:4,cet:3,gio:1,rur:-4,agr:-3,pen:-2},{cost:.02}],
+['ch_limite','Freno alla crescita della popolazione','sic','Meno permessi quando gli arrivi superano una soglia, anche a costo di rivedere la libera circolazione.',{s:4,v:4},{rur:4,pen:2,agr:1,imp:-5,stu:-3,cet:-2},{}],
+['ch_esercito','Punto di IVA per l’esercito','sic','Un aumento temporaneo dell’IVA paga nuovi sistemi di difesa.',{v:2,s:1},{pen:1,imp:-1,rur:1,pre:-3,gio:-2,stu:-1},{cost:.5,rev:.5}],
+['ch_ferrovia','Ampliamento della rete ferroviaria','inf','Nuove gallerie e più treni tra le grandi città e verso le valli.',{e:-1,s:-1},{lav:2,cet:2,gio:2,stu:2,rur:1,imp:2},{cost:.15}],
+['ch_famiglia','Congedo familiare di trentasei settimane','lav','Diciotto settimane pagate per ciascun genitore.',{e:-3,s:-3},{gio:5,cet:2,dip:2,lav:2,imp:-4,agr:-1,pen:-1},{cost:.2}],
+['ch_banche','Più capitale per le grandi banche','eco','Le banche troppo grandi per fallire devono coprire del tutto le filiali estere.',{e:-3},{lav:2,pen:2,rur:2,cet:1,imp:-3},{}]
+].forEach(([id,name,cat,d,pos,g,ex])=>{if(LAWS.some(x=>x.id===id))return;LAWS.push({id,name,cat,d,pos,g,...ex,only:['CH']});
+ const k=(o,f,p)=>Object.fromEntries(Object.entries(o).filter(x=>!p||x[1]<0).map(([a,x])=>[a,+(-x*f).toFixed(2)]));
+ AMD[id]={t:'Dettagli della legge',it:[{k:'grad',nm:'Introduzione graduale in tre anni',tg:1,e:{cost:-(ex.cost||0)*.2,g:k(g,.2)},d:0},{k:'part',nm:'Consultazione di Cantoni e parti sociali',tg:1,e:{cost:.004,g:k(g,.3,1)},d:0}]}});
+
+/* ---------- eventi scritti per chi sta nell’Unione ---------- */
+try{const ev=evById('di2');if(ev){const c=ev.ch[1],f=c[1];const inn=()=>{try{return isEU()&&!(S.intl&&S.intl.eu===0)}catch(e){return true}};
+ Object.defineProperty(c,0,{configurable:true,enumerable:true,get:()=>inn()?'Appello all’Unione europea':'Ricorso all’Organizzazione mondiale del commercio'});
+ c[1]=function(){const r0=S.eu?S.eu.rel:null,r=f.apply(this,arguments);if(inn())return r;if(S.eu)S.eu.rel=r0;return 'Gli arbitri di Ginevra aprono il caso: meno protagonismo, più garanzie.'}}}catch(e){}
 })();
 
 /* ===== Statistiche (v49) ===== */

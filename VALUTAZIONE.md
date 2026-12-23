@@ -218,3 +218,22 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 | Non fa nulla | Difficile | non misurato | 4 su 6 |
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
+
+## Stato alla versione 145
+
+Fatto: seconde camere vere in Svizzera, Paesi Bassi e Giappone; popolo e Cantoni; procedure costituzionali giuste per ogni Paese; leggi già in vigore in 19 Paesi e negli scenari storici; effetti delle abrogazioni corretti; direttive europee limitate alle materie dell'Unione.
+
+| Misura (giocatore competente, normale) | v144 | v145 |
+|---|---|---|
+| Un partito grande governa, media di IT DE FR UK ES | 75% | 75% |
+| Leggi all'opposizione in Giappone, due legislature | 50 | 18 |
+| Leggi con un partito grande nei Paesi Bassi | 35 | 42 |
+| Guida persa in Giappone, partito grande | 1 su 8 | 3 su 8 |
+
+Con 4 o 8 partite per caso le differenze piccole non contano. In Giappone la guida persa va tenuta d'occhio: in difficile è scesa da 2 a 0 su 4, quindi può essere caso.
+
+Controllato: 971 schermate e 9.191 finestre in 19 Paesi, nessuna parola di un altro Paese e nessun errore.
+
+Due prove erano intermittenti e sono state corrette: una guardava solo la barra in basso, l’altra usava un campione troppo piccolo.
+
+Limiti: molti anni delle leggi più vecchie vengono da conoscenza generale e compaiono come «da prima del…»; i seggi della camera alta giapponese sono approssimati; la regola svedese dei due terzi alla seconda lettura non è confermata e il gioco usa la maggioranza semplice; gli scenari italiani prima dell'euro mostrano ancora importi in euro.

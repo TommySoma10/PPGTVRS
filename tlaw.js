@@ -1,6 +1,6 @@
 // Leggi nuove (v75): disponibilità per Paese, voto e dettagli senza errori. Uso: node tlaw.js index.html
 require('./th.js')(process.argv[2],`
-const NEW=LAWS.filter(l=>/^(at|se|be|ie|ca|jp|us|gr|pt|pl|nl|es|fr|uk|de)_/.test(l.id)&&l.only&&LAWS.indexOf(l)>=LAWS.findIndex(x=>x.id==='at_hack'));
+const NEW=LAWS.filter(l=>/^(at|se|be|ie|ca|jp|us|gr|pt|pl|nl|es|fr|uk|de|ch|dk|fi)_/.test(l.id)&&l.only&&LAWS.indexOf(l)>=LAWS.findIndex(x=>x.id==='at_hack'));
 const errs=[];let n=0,voted=0,det=0;const per={};
 const GID=GROUPS.map(g=>g.id);
 for(const l of NEW){const id=l.only[0];per[id]=(per[id]||0)+1;
@@ -9,7 +9,7 @@ for(const l of NEW){const id=l.only[0];per[id]=(per[id]||0)+1;
   if(!CATS.some(c=>c[0]===l.cat))errs.push(l.id+' categoria '+l.cat);
   if(l.reg){const rg=C[id].regions.map(r=>r.id);for(const k of Object.keys(l.reg))if(!rg.includes(k))errs.push(l.id+' regione '+k)}
   newGame(id,C[id].gov.pm,'now');S.me=S.gov.pm;S.screen='gov';S.cap=9;
-  if(!lawAvail(l))errs.push(l.id+' non disponibile nel suo Paese');
+  if(!lawAvail(l)&&!LAW134.inF(l.id,id))errs.push(l.id+' non disponibile nel suo Paese');
   const other=id==='IT'?'DE':'IT';newGame(other,C[other].gov.pm,'now');if(lawAvail(l))errs.push(l.id+' disponibile anche in '+other);
   newGame(id,C[id].gov.pm,'now');S.me=S.gov.pm;S.screen='gov';S.cap=9;
   const s=support(S.me,l);if(!isFinite(s))errs.push(l.id+' support NaN');

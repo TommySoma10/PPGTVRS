@@ -6,12 +6,13 @@ Simulatore politico in italiano, in un solo file HTML. Partiti e leader sono di 
 
 | | |
 |---|---|
-| Paesi | 18 (IT DE ES UK GR PT FR NL PL AT SE BE IE DK FI CA JP US) |
-| Partiti (esclusi «altre liste») | 154 |
+| Paesi | 19 (IT DE ES UK GR PT FR NL PL AT SE BE IE DK FI CA JP US CH) |
+| Partiti (esclusi «altre liste») | 162 |
 | Città giocabili | 274 (15 o più per Paese) |
 | Scenari storici | 44 |
-| Leggi | 891, di cui 172 specifiche di un Paese (almeno 7 per Paese) |
-| Eventi | 174 di governo, 57 di campagna, 55 di opposizione, 17 di Consiglio europeo, 14 di carriera |
+| Leggi da proporre | 899, di cui 171 specifiche di un Paese |
+| Leggi già in vigore all'inizio | da 26 (Canada) a 64 (Francia) per Paese, quasi tutte abrogabili |
+| Eventi | 175 di governo, 57 di campagna, 55 di opposizione, 17 di Consiglio europeo, 14 di carriera |
 | Sistemi elettorali | 71 varianti (leggi elettorali di Paesi e scenari) |
 
 ## Cosa c'è nel repository
@@ -109,7 +110,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 144** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 145** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -443,3 +444,14 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - Congresso ordinario del segretario: contava troppo il caso (chi guidava bene perdeva circa una volta su tre). Ora conta come hai guidato il partito, e la probabilità è scritta sui pulsanti.
 - Guida: tolta la frase superata su quando finisce la carriera. Scheda Partito del segretario: le regioni stanno in una riga da aprire.
 - Prove: `node bots/prova-sconfitta.js MODO=seg`, `node bots/gioca.js MODO=seg`.
+
+## v145 — Più realismo all'estero
+- `more133.js`: la seconda camera vota davvero in Svizzera (Consiglio degli Stati, 46), nei Paesi Bassi (Eerste Kamer, 75) e in Giappone (Camera dei consiglieri, 248), e si rinnova alle date giuste. In Giappone la Camera può superare un no con i due terzi. Il bilancio non si blocca. Negli altri Paesi il gioco non dice più che la seconda camera è «abolita»: spiega che cosa fa.
+- Svizzera: i partiti di governo votano ciascuno secondo le proprie idee; riforme costituzionali e iniziative chiedono popolo e Cantoni (12 voti su 23); la presidenza gira ogni anno, con tre temi tra cui scegliere; otto proposte di legge proprie (prima nessuna).
+- Riforme costituzionali: in Svizzera e Irlanda costavano capitale e non succedeva nulla; in Danimarca, Finlandia, Belgio, Svezia e Austria il testo spiegava una procedura diversa da quella applicata. Ora ogni Paese ha la sua.
+- `more134.js`: 847 leggi già in vigore nei 19 Paesi (e negli scenari storici, con l'anno giusto). Quello che esiste non si propone più come nuovo; se si può solo rafforzare cambia nome; dopo l'abrogazione torna proponibile. Abrogare è più difficile, e i pilastri reggono. Corretti gli effetti di circa cento abrogazioni della v111, che avevano il segno sbagliato: cancellare la sanità pubblica costava soldi e piaceva ai pensionati. Uscire dalla NATO o rientrare nell'Unione passa dalla scheda Esteri, non da una legge. Le regole europee cambiano solo fuori dall'Unione. Le leggi scritte due volte con nomi diversi si escludono.
+- L'elenco «In vigore» è diviso per tema, da aprire al tocco.
+- `more131.js`: i moduli successivi aggiungono voci alla Guida con `GUIDE131.push(()=>[[titolo,testo]])`; prima quelle nuove non comparivano.
+- Corretti: la Danimarca risultava fuori dall'Unione europea, Finlandia e Svezia fuori dalla NATO; il Regno Unito prima del 2020 era già uscito; le direttive europee potevano chiedere di abrogare una legge nazionale; eventi con Bruxelles o l'euro dove non c'entrano.
+- Partite salvate: seconde camere, leggi in vigore e alleanze si aggiungono da sole.
+- Prove: `node bots/prova-regole.js DA=11`, `node bots/prova-parole.js [CS=US,JP] [Q=36]` (gioca in 18 Paesi e segnala parole di un altro Paese); misure in `bots/misura-v145-estero.txt`.
