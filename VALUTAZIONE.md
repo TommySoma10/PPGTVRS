@@ -219,6 +219,10 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 148
+
+Fatto: il nome del segretario si sceglie ogni volta che si crea un partito (menu, partita in corso, dopo aver perso il partito, carriera). `bots/prova-crea.js`: 167 controlli in 8 Paesi e scenari, 0 falliti. Nessun numero di gioco è cambiato.
+
 ## Stato alla versione 147
 
 Fatto: voto a favore, contro o astensione su ogni legge propria e altrui; proposte degli altri partiti in aula; scelta del capo del governo con le regole di ogni Paese; nomi reali che restano per tutta la partita, con sigle e successori veri; via gli «analogo».

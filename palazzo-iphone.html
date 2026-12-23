@@ -5385,7 +5385,7 @@ function renderSetup(){
  if(SETUP.cid){const c=C[SETUP.cid];h+=`<p class="note">${esc(c.sys)}</p>`+cityPanel();
   const mine=((allCustoms()[SETUP.cid]||{}).newp||[]).filter(o=>!o.npc).map(o=>({...o,leader:((allCustoms()[SETUP.cid]||{})[o.id]||{}).leader||o.leader,name:((allCustoms()[SETUP.cid]||{})[o.id]||{}).name||o.name,fam:'Creato da te · '+famFromPos(o.pos),seats:0,mineP:true}));
   const cu=allCustoms()[SETUP.cid]||{};const withCus=p=>{const o=cu[p.id]||{};return {...p,name:o.name||p.name,leader:o.leader||p.leader,color:o.color||p.color,logo:o.logo||null}};
-  h+='<div class="row sp wrapr" style="margin-top:6px;gap:8px"><h3>2 · Scegli il tuo partito</h3><span class="row wrapr" style="gap:6px"><button class="btn sm" data-a="cusprev">Modifica partiti e simboli</button><button class="btn sm" data-a="cusprev">+ Aggiungi un partito concorrente</button></span></div><div class="opts">'+[...c.parties.filter(p=>!p.np&&!(((allCustoms()[SETUP.cid]||{}).removed)||[]).includes(p.id)),...mine].map(withCus).map(p=>`<button class="btn ${SETUP.pid===p.id?'on':''}" data-a="setp" data-v="${p.id}"><b class="row" style="gap:7px">${p.logo?`<img src="${p.logo}" alt="" style="width:22px;height:22px;object-fit:cover;border-radius:50%;flex:none;background:#fff;border:1px solid var(--line)">`:`<i class="sq" style="background:${p.color};margin-right:2px;flex:none"></i>`}${esc(p.name)}</b><span>${esc(p.leader)} · ${esc(p.fam)}</span><span class="mono">Sondaggi ${fmt1(p.tgt)}% · ${p.mineP?'nessun seggio: parte da zero':p.seats+' seggi oggi'}${c.gov.pm===p.id?' · al governo':c.gov.cab.includes(p.id)?' · in maggioranza':''}</span></button>`).join('')+'</div>';
+  h+='<div class="row sp wrapr" style="margin-top:6px;gap:8px"><h3>2 · Scegli il tuo partito</h3><span class="row wrapr" style="gap:6px"><button class="btn sm" data-a="cusprev">Modifica partiti e simboli</button><button class="btn sm" data-a="cusprev">+ Aggiungi un partito concorrente</button></span></div><div class="opts">'+[...mine,...c.parties.filter(p=>!p.np&&!(((allCustoms()[SETUP.cid]||{}).removed)||[]).includes(p.id))].map(withCus).map(p=>`<button class="btn ${SETUP.pid===p.id?'on':''}" data-a="setp" data-v="${p.id}"><b class="row" style="gap:7px">${p.logo?`<img src="${p.logo}" alt="" style="width:22px;height:22px;object-fit:cover;border-radius:50%;flex:none;background:#fff;border:1px solid var(--line)">`:`<i class="sq" style="background:${p.color};margin-right:2px;flex:none"></i>`}${esc(p.name)}</b><span>${esc(p.leader)} · ${esc(p.fam)}</span><span class="mono">Sondaggi ${fmt1(p.tgt)}% · ${p.mineP?'nessun seggio: parte da zero':p.seats+' seggi oggi'}${c.gov.pm===p.id?' · al governo':c.gov.cab.includes(p.id)?' · in maggioranza':''}</span></button>`).join('')+'</div>';
   if(SETUP.pid&&c.scen){h+=setupExtra()+`<p class="note">Partiti e leader sono di fantasia, ricalcati su quelli dell’epoca. Seggi uscenti, sistema elettorale ed economia di partenza sono quelli storici. Da qui la storia la scrivi tu.</p><button class="btn pri" data-a="start" style="margin-top:6px">Inizia: si vota in ${seasonLabel(c.elecT).toLowerCase()}</button>`}
   else if(SETUP.pid){h+='<h3 style="margin-top:6px">3 · Da dove cominci</h3><div class="opts">'+
    `<button class="btn ${SETUP.mode==='camp'?'on':''}" data-a="setm" data-v="camp"><b>Campagna elettorale</b><span>Otto settimane al voto di ${seasonLabel(c.elecT).toLowerCase()}.</span></button>`+
@@ -8925,7 +8925,7 @@ function goNat(r){const old=S;const c=S.car;const opt=old.opt,diff=old.diff;
  const P=S.P[S.me],rp=c.rep;
  S.car={...c,phase:'nat',role:r,pri:null,cand:null,act:{}};
  if(r==='cand'){P.leader=c.name;ch(S.me,clamp((rp-50)/120+.08,-.1,.5));if(S.seg)S.seg.conf=clamp(S.seg.conf+4,0,100);S.car.cand=c.name}
- else{if(S.seg){S.seg.conf=clamp(S.seg.conf+8,0,100);S.seg.funds+=3;Object.keys(S.seg.loc).forEach(k=>S.seg.loc[k]=clamp(S.seg.loc[k]+4,0,95))}}
+ else{P.leader=c.name;if(S.seg){S.seg.conf=clamp(S.seg.conf+8,0,100);S.seg.funds+=3;Object.keys(S.seg.loc).forEach(k=>S.seg.loc[k]=clamp(S.seg.loc[k]+4,0,95))}}
  S.unity=clamp(S.unity+3,0,100);
  logm((r==='cand'?'Sei il candidato premier di ':'Sei il segretario di ')+P.name+'. Il partito è nelle tue mani.')}
 const _qp=quarterPendLaws;quarterPendLaws=function(){_qp.apply(this,arguments);
@@ -11133,11 +11133,15 @@ const keys=c=>{const x=typeof C!=='undefined'&&c?C[c]:null,n=x?(x.cc||(typeof S!
 const isOn=()=>ls.get(KEY)==='1';
 const isL=c=>!!c&&c.toLowerCase()!==c.toUpperCase();
 let _k=null,M=null,RX=null;
-function build(){const c=ctx();if(c===_k&&M)return;_k=c;M=new Map();const put=(a,b,w)=>{if(!M.has(a))M.set(a,[b,w]);const A=a.toUpperCase();if(A!==a&&!M.has(A))M.set(A,[b.toUpperCase(),w])};
+/* i nomi scritti da chi gioca non si toccano mai, nemmeno se somigliano a uno di fantasia */
+const mine=c=>{const L=[];try{const cu=allCustoms()[c]||{};(cu.newp||[]).forEach(o=>L.push(o.name,o.leader));Object.keys(cu).forEach(p=>{if(cu[p]&&!Array.isArray(cu[p]))L.push(cu[p].name,cu[p].leader)});if(live())Object.values(S.P).forEach(P=>{if(P.mano)L.push(P.name,P.mano===2?P.leader:null)});if(live()&&S.car&&S.car.name)L.push(S.car.name)}catch(e){}return L.filter(Boolean)};
+let NM=-1;window.REALRESET=()=>{_k=null};
+function build(){const c=ctx(),nm=live()?Object.keys(S.P).length:0;if(c===_k&&NM===nm&&M)return;_k=c;NM=nm;M=new Map();const put=(a,b,w)=>{if(!M.has(a))M.set(a,[b,w]);const A=a.toUpperCase();if(A!==a&&!M.has(A))M.set(A,[b.toUpperCase(),w])};
  ['Partiti e leader sono di fantasia ma ricalcano le famiglie politiche reali','Partiti e leader sono di fantasia, ricalcati su quelli dell’epoca','Partiti e candidati sono di fantasia, ricalcati su quelli dell’epoca','Partiti e leader sono di fantasia'].forEach(s=>put(s,(s.includes('candidati')?'Partiti e candidati':'Partiti e leader')+' hanno nomi reali, la vicenda è inventata',0));
  const own=keys(c),scen=own[0]&&own[0].length>2;/* nello scenario valgono solo i nomi di allora */
  (scen?own.slice(0,1):own).forEach(k=>D[k].forEach(x=>put(x[0],x[1],x[2]||0)));
  const all=!live();Object.keys(D).forEach(k=>{if(!own.includes(k)&&(k.length===2||all))D[k].forEach(x=>{if(!x[2]&&x[0].length>=(scen?8:5))put(x[0],x[1],0)})});
+ mine(c).forEach(n=>{const w=n.split(' ');[n,w[w.length-1]].forEach((x,i)=>{const h=M.get(x);if(h&&(!i||h[1])){M.delete(x);M.delete(x.toUpperCase())}})});
  RX=new RegExp([...M.keys()].sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g')}
 window.realMap=()=>{if(!isOn())return [];build();return [...M].map(([a,x])=>[a,x[0],x[1]])};
 /* una passata sola: un nome già sostituito non viene toccato di nuovo */
@@ -11145,7 +11149,7 @@ window.realText=function(s){if(!isOn()||!s)return s;build();return String(s).rep
   if(x[1]&&t[i-1]===' '){let k=i-1;while(k>0&&isL(t[k-1]))k--;const pw=t.slice(k,i-1);if(pw&&pw[0]!==pw[0].toLowerCase()&&!/^(Governo|Presidente|Premier|Ministro|Cancelliere|Sindaco|Con|Per|Da|Di|A|E|Il|La|GOVERNO)$/.test(pw)&&!/[.!?:]/.test(t[k-2]||'x'))return a}
   return x[0]})};
 window.realApply=function(root){if(!isOn()||typeof document==='undefined'||!root)return 0;let n=0;const one=x=>{const p=x.parentElement;if(p&&p.closest('script,style,textarea'))return;const s=x.nodeValue;if(!s||s.length<4)return;const r=realText(s);if(r!==s){x.nodeValue=r;n++}};
- if(root.nodeType===3){one(root);return n}if(root.nodeType!==1)return 0;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode())one(x);return n};
+ if(root.nodeType===3){one(root);return n}if(root.nodeType!==1)return 0;if(root.querySelectorAll)root.querySelectorAll('input[data-cus^="name:"],input[data-cus^="leader:"]').forEach(x=>{if(x===document.activeElement)return;const r=realText(x.value);if(r!==x.value)x.value=r});const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode())one(x);return n};
 /* sigle: non si sostituiscono nel testo (PL, EL, SY sarebbero ambigue), le dà il gioco quando scrive un partito */
 window.REALAB=p=>{if(!isOn())return null;const c=ctx(),k=c&&keys(c)[0];const m=k&&SG[k];if(!m||!m[p])return null;const q=C[c]&&(C[c].parties||[]).find(x=>x.id===p);return q||C[c]&&C[c].city?m[p]:null};
 window.REALON=isOn;
@@ -11211,7 +11215,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='147';
+window.GAME_VERSION='148';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -14874,17 +14878,21 @@ const F0=()=>{const d=D();return clamp(Math.round(20+(S.unity-30)*.12+(d.you.ch-
 const crew=()=>{const n=S.seats[S.me]||0,L=(S.mps||[]).filter(m=>m.loy>=4).length/(S.mps&&S.mps.length||1),f=clamp(.08+L*.35+(D().you.ch-5)*.035+(window.PPL124?PPL124.loyal().length*.018:0),.08,.48);const k=Math.max(1,Math.round(n*f));return {f:clamp(k/Math.max(n,1),.05,.5),n:k,tot:n}};
 const heirP=()=>{const h=window.PPL124&&PPL124.heir();return h?clamp(.3+h.st*.007+(h.b-50)*.002-((S.rival&&S.rival.str||40)-50)*.004,.1,.9):0};
 const nameN=()=>{const u=Object.values(S.P).map(p=>p.name),A0=splitPool(),L=A0.filter(n=>!u.includes(n)),Q=L.length?L:A0;return Q[((D().ni||0)+S.nx)%Q.length]};
+/* nome del segretario: il tuo di sempre, o quello che scrivi */
+const RT=n=>window.realText?realText(n):n,ld125=()=>{const d=D();return d.nl||RT(d.you.nm)};
+const nl125=()=>{try{const e=document.getElementById('nl125'),d=D();if(e&&typeof e.value==='string'&&d){const v=e.value.trim().slice(0,40);d.nl=v&&v!==RT(d.you.nm)?v:null}}catch(e){}};
+const F125=(id,l,v,m)=>`<label for="${id}" style="display:block;font-weight:600;margin-bottom:4px">${l}</label><input id="${id}" value="${E_(v)}" maxlength="${m}" autocomplete="off" style="width:100%;margin-bottom:10px;padding:10px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:6px;background:var(--card,transparent);color:inherit">`;
 const box=(k,t,b)=>`<div class="modal" role="dialog" aria-modal="true"><div class="box"><div class="kick">${k}</div><h2>${t}</h2>${b}</div></div>`;
 const B=(v,t,d,dis,c)=>`<button class="btn ${c||''}" style="text-align:left" data-a="d125" data-v="${v}" ${dis?'disabled':''}><b>${t}</b>${d?`<span>${d}</span>`:''}</button>`;
 const fin=m=>box(E_(m.kk||'Il tuo partito'),E_(m.t),`<p style="margin:10px 0">${E_(m.res)}</p><button class="btn pri" data-a="mclose" style="width:100%">Continua</button>`);
 function dopo(){const m=S.modal,d=D();if(m.res)return fin(m);if(!d)return fin({t:'Si va avanti',res:'La questione è chiusa.'});
  const L=d.ldr,h=window.PPL124&&PPL124.heir(),c=crew(),v=share(S.me);
- if(m.st==='new')return box('Un nuovo partito','Come si chiama?',`<p style="margin:10px 0">Ti seguono ${c.n} parlamentari su ${c.tot} e, all’inizio, una parte dei voti: circa il ${pc(v*c.f*.8)}. ${E_(me().name)} resta a ${E_(L.n)}.</p><input id="np125" value="${E_(nameN())}" maxlength="34" aria-label="Nome del partito" style="width:100%;margin-bottom:10px;padding:10px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:6px;background:var(--card,transparent);color:inherit"><div class="stack">${B('fonda','Fonda il partito','Si riparte dall’opposizione, con chi crede in te',0,'pri')}${B('altro','Proponi un altro nome','')}${B('indietro','Torna indietro','')}</div>`);
+ if(m.st==='new')return box('Un nuovo partito','Come si chiama e chi lo guida?',`<p style="margin:10px 0">Ti seguono ${c.n} parlamentari su ${c.tot} e, all’inizio, una parte dei voti: circa il ${pc(v*c.f*.8)}. ${E_(me().name)} resta a ${E_(L.n)}.</p>${F125('np125','Nome del partito',nameN(),34)}${F125('nl125','Nome del segretario',ld125(),40)}<div class="stack">${B('fonda','Fonda il partito','Si riparte dall’opposizione, con chi crede in te',0,'pri')}${B('altro','Proponi un altro nome per il partito','')}${B('indietro','Torna indietro','')}</div>`);
  return box('Il giorno dopo',E_(L.n)+' guida il partito',`<p class="lead" style="margin:10px 0">${E_(d.tried?'Anche stavolta il partito ha scelto '+L.n+'. Ma la partita non è finita.':d.why+' Ma la partita non è finita.')}</p><div class="stack">${d.k==='lascia'&&h&&!d.tried&&!d.h?B('erede','Sostieni '+E_(h.n)+', che hai indicato come erede','Possibilità che il partito scelga chi vuoi tu: circa '+Math.round(heirP()*100)+'%. Se va bene continui nei suoi panni'):''}${B('min','Resta e prova a riprenderti il partito',minOk()?'Guidi la minoranza interna: oggi ti segue il '+F0()+'% del partito. Congresso in '+seasonLabel(due()).toLowerCase():d.tried?'Hai appena perso: il partito non riaprirà il congresso':'Si vota troppo presto: non c’è tempo per un altro congresso',!minOk())}${B('new','Fonda un nuovo partito',c.tot<3?'Servono almeno tre parlamentari':'Ti seguono '+c.n+' parlamentari su '+c.tot,c.tot<3)}${B('succ','Continua nei panni di '+E_(L.n),'Tu esci di scena, il partito resta tuo da giocare. Carisma '+fmt1(L.ch)+', '+E_(posText(L.pos)))}${B('fine','Chiudi qui la carriera','Vai al bilancio finale')}</div>`)}
 const due=()=>Math.min(Math.floor(S.t)+5,Math.floor(S.elecT)-1);
 const top=()=>{try{window.scrollTo(0,0)}catch(e){}};
 const close=(t,res,kk)=>{const sn=D()&&D().snap;S.dopo125=null;S.queue=[];S.modal={kind:'dopo125',t,res,kk};if(sn){S.snap125=sn}};
-function doD(k){const m=S.modal,d=D();if(!m||m.kind!=='dopo125'||m.res||!d)return;const L=d.ldr;
+function doD(k){const m=S.modal,d=D();if(!m||m.kind!=='dopo125'||m.res||!d)return;if(m.st==='new')nl125();const L=d.ldr;
  if(k==='new'){if((S.seats[S.me]||0)>=3)m.st='new'}
  else if(k==='indietro')m.st=null;else if(k==='altro')d.ni=(d.ni||0)+1;
  else if(k==='fine'){S.dopo125=null;S.modal=null;S.queue=[];S.over={why:d.why};S.screen='over'}
@@ -14899,7 +14907,7 @@ window.passa125=h=>{const n=h.n;passa(h);S.modal={kind:'dopo125',t:n+' prende il
 /* ---------- un nuovo partito ---------- */
 function found(name){const d=D(),old=S.me,O=S.P[old],c=crew(),pmo=S.gov&&S.gov.pm===old,ins=S.gov&&(S.gov.cab.includes(old)||S.gov.sup.includes(old)),v=share(old),lr=S.lastRes&&S.lastRes.nat?S.lastRes.nat[old]||0:v;
  const loyal=(S.mps||[]).slice().sort((a,b)=>b.loy-a.loy),rest=S.mps||[];
- const id=splitParty(old,{name,leader:d.you.nm,pos:[...O.pos],frac:c.f}),N=S.P[id];N.ch=d.you.ch;Object.assign(N,JSON.parse(JSON.stringify(d.you.prof)));N.fam=O.fam;if(!(S.seats[id]>0)&&S.seats[old]>1){S.seats[old]--;S.seats[id]=1}
+ const o0=d.you.nm;if(d.nl)d.you.nm=d.nl;const id=splitParty(old,{name,leader:d.you.nm,pos:[...O.pos],frac:c.f}),N=S.P[id];N.ch=d.you.ch;N.mano=d.nl?2:1;Object.assign(N,JSON.parse(JSON.stringify(d.you.prof)));N.fam=O.fam;if(!(S.seats[id]>0)&&S.seats[old]>1){S.seats[old]--;S.seats[id]=1}
  if(S.org&&S.org[old]){const o=JSON.parse(JSON.stringify(S.org[old]));o.rad=clamp(o.rad*.45,5,60);if(o.r0!=null)o.r0=o.rad;S.org[id]=o}
  lead(old,d.ldr);S.me=id;S.mps=loyal.slice(0,S.seats[id]);syncMPs();
  if(S.gov){S.gov.cab=S.gov.cab.filter(p=>p!==id);S.gov.sup=S.gov.sup.filter(p=>p!==id);if(S.gov.psat)delete S.gov.psat[id]}
@@ -14908,7 +14916,7 @@ function found(name){const d=D(),old=S.me,O=S.P[old],c=crew(),pmo=S.gov&&S.gov.p
  /* chi se ne va porta via voti soprattutto alla casa di prima */
  {let g=0;while(g++<40&&share(old)>v-share(id)*.7)O.base-=.02}
  const nv=share(id);S.startShare=nv;if(S.lastRes&&S.lastRes.nat){S.lastRes.nat[id]=lr*clamp(nv/Math.max(v,.001),0,1);S.lastRes.nat[old]=lr-S.lastRes.nat[id]}if(S.lastRes&&S.lastRes.seats)S.lastRes.seats[id]=S.seats[id];
- S.stats.founded=(S.stats.founded||0)+1;S.stats.noSeats=0;unlock('fonda125');screen();logm('Nasce '+name+': '+d.you.nm+' lascia '+O.name+' con '+S.seats[id]+' parlamentari.');
+ S.stats.founded=(S.stats.founded||0)+1;S.stats.noSeats=0;unlock('fonda125');screen();logm('Nasce '+name+', guidato da '+d.you.nm+': '+o0+' lascia '+O.name+' con '+S.seats[id]+' parlamentari.');
  close('Nasce '+name,'In sala ci sono metà delle sedie che servivano, ma nessuno se ne va prima della fine. Parti con '+S.seats[id]+(S.seats[id]===1?' seggio':' seggi')+' e il '+pc(nv)+' nei sondaggi. '+O.name+(pmo?' resta al governo con '+d.ldr.n+'.':ins?' resta nella maggioranza con '+d.ldr.n+'.':' adesso è di '+d.ldr.n+'.'),'Un nuovo partito')}
 
 /* ---------- la minoranza interna: il partito lo guida il computer ---------- */
@@ -16657,6 +16665,46 @@ const _a=act;act=function(a,v){if(a!=='pm137')return _a.apply(this,arguments);v=
  render()};
 window.PM137={take:pm=>PEND&&PEND.p===pm?PEND:null,ok,why,rule,opts,cands,card,tick,RU};
 GUIDE131.push(()=>[['Chi guida il governo','Quando la maggioranza è fatta scegli chi sarà a capo del governo: tu, un’altra figura del partito, il leader di un alleato oppure, dove si usa, un esterno. Puoi deciderlo già durante le trattative, perché il nome sposta gli alleati. Se governa un altro dei tuoi, meriti e colpe ti toccano un terzo in meno, ma la sua forza nel partito cresce. Un esterno ti ripara per metà e rassicura i mercati, però se il gradimento crolla se ne va. Cedere la guida a un alleato ti fa entrare come socio: utile quando da solo non ce la fai. In Italia e in Irlanda puoi accordarti su una staffetta. A governo avviato il cambio si fa dalla Panoramica, costa 2 punti di capitale e non si ripete per un anno e mezzo. Se sei tu a essere invitato, puoi chiedere un altro nome o la guida per te.'],['Regole del Paese: il capo del governo',S&&S.cid?(why()||rule().t):'Ogni Paese ha le sue: le trovi qui quando la partita è cominciata.']]);
+})();
+
+/* ===== v148: creare un partito — il nome del segretario si sceglie sempre, e quello che scrivi non si perde ===== */
+(function(){
+const E_=s=>esc(s),IDS=['np-name','np-leader','np-color','np-tgt','np-reg','np-coal','np-npc','np-perm'],el=i=>typeof document!=='undefined'&&document.getElementById?document.getElementById(i):null;
+const draft=()=>S.ui.npd||(S.ui.npd={});
+const take=x=>{if(S&&S.ui&&x&&IDS.includes(x.id))draft()[x.id]=x.type==='checkbox'?x.checked:x.value};
+const takeAll=()=>IDS.forEach(i=>{const x=el(i);if(x&&(typeof x.value==='string'||x.type==='checkbox'))take(x)});
+const put=()=>{if(!S||!S.ui||!S.ui.npd)return;IDS.forEach(i=>{const x=el(i),v=S.ui.npd[i];if(!x||v==null)return;if(x.type==='checkbox')x.checked=v;else x.value=v})};
+if(typeof document!=='undefined'&&document.addEventListener){['input','change'].forEach(t=>document.addEventListener(t,e=>{const x=e.target;if(!x)return;if(x.id==='carname')SETUP.carname=x.value;else take(x)},true));
+ const st=document.createElement('style');st.textContent='.f138{display:block;font-weight:600;margin:2px 0 4px}.f138 span{font-weight:400}.modal input[aria-invalid=true]{border-color:var(--bad,#b3261e)!important;border-width:2px!important}';document.head.appendChild(st)}
+/* un nome credibile del Paese, mai già usato */
+const taken=()=>new Set(Object.values(S.P||{}).map(p=>p.leader).concat(S.rival?[S.rival.name]:[],(S.ppl||[]).map(p=>p.n)));
+window.nome138=not=>{let n='';for(let i=0;i<40;i++){n=genName(S.me,1);if(!taken().has(n)&&n!==not)return n}return n};
+/* ---------- il modulo ---------- */
+if(typeof newPartyForm==='function'){const _n=newPartyForm;newPartyForm=function(){let h=_n.apply(this,arguments);const er=S.ui.nperr||'';
+ const inp=(id,ph)=>{const m=new RegExp('<input type="text" id="'+id+'"[^>]*>').exec(h);return m?[m[0],m[0].replace(/placeholder="[^"]*"/,'placeholder="'+ph+'" maxlength="40" autocomplete="off" value="'+E_((S.ui.npd||{})[id]||'')+'"'+(er.includes(id)?' aria-invalid="true"':'')).replace('style="','style="width:100%;font-size:16px;')]:null};
+ const a=inp('np-name','Per esempio: Partito del Sole'),b=inp('np-leader','Nome e cognome');if(!a||!b)return h;
+ h=h.replace(a[0],()=>'<div><label class="f138" for="np-name">Nome del partito</label>'+a[1]+'</div>');
+ h=h.replace(b[0],()=>'<div><label class="f138" for="np-leader">Nome del segretario <span class="muted">(il leader del partito)</span></label>'+b[1]+'<div class="row wrapr" style="gap:8px;margin-top:6px"><button class="btn sm" data-a="nome138">Proponi un nome</button><span class="muted" style="font-size:13px;flex:1;min-width:150px">'+(S.preview?'Se giochi con questo partito, sei tu.':'Guiderà il partito nel gioco.')+'</span></div>'+(er?'<p class="ko" role="alert" style="margin:8px 0 0"><b>'+(er==='np-name np-leader'?'Scrivi il nome del partito e quello del segretario.':er==='np-name'?'Manca il nome del partito.':'Manca il nome del segretario.')+'</b></p>':'')+'</div>');
+ /* dal menu il partito serve proprio per la prossima partita: senza salvarlo spariva all'inizio */
+ if(S.preview)h=h.replace(/<label class="row"[^>]*><input type="checkbox" id="np-perm" checked>[^<]*<\/label>/,'<input type="checkbox" id="np-perm" checked hidden>');
+ if(S.ui.npnew&&S.preview&&S.P[S.ui.npnew])h=h.replace('<button class="btn pri" data-a="newparty">','<button class="btn pri" data-a="mclose">Gioca con '+E_(S.P[S.ui.npnew].name)+'</button><button class="btn" data-a="newparty">').replace('>Crea il partito<','>Crea un altro partito<');
+ return h}}
+const _sc=setCustom;setCustom=function(){const r=_sc.apply(this,arguments);if(window.REALRESET)REALRESET();return r};
+const _r=render;render=function(){const r=_r.apply(this,arguments);try{put()}catch(e){}return r};
+const _a=act;act=function(a,v){
+ if(a==='nome138'){takeAll();draft()['np-leader']=nome138(draft()['np-leader']);if(S.ui.nperr)S.ui.nperr=S.ui.nperr.replace('np-leader','').trim();render();return}
+ if(a==='newparty'&&S&&S.ui){takeAll();const d=draft(),t=k=>String(d[k]||'').trim(),miss=['np-name','np-leader'].filter(k=>!t(k)).join(' ');S.ui.npnew=null;
+  if(miss){S.ui.nperr=miss;S.ui.npmsg='';render();const x=el(miss.split(' ')[0]);if(x&&x.focus){x.focus({preventScroll:true});if(x.scrollIntoView)x.scrollIntoView({block:'center'})}return}
+  S.ui.nperr='';const had=new Set(S.plist),npc=!!d['np-npc'],ld=t('np-leader');const r=_a.apply(this,arguments);const id=S.plist.find(p=>!had.has(p));
+  if(id){S.ui.npd=null;if(window.REALRESET)REALRESET();S.ui.npmsg=S.P[id].name+' è nato: lo guida '+ld+'. Entra nei sondaggi al '+fmt1(computeShares().nat[id]*100)+'%.';if(S.preview&&!npc){SETUP.pid=id;S.ui.npnew=id;S.ui.npmsg+=' È già scelto come tuo partito.'}render()}
+  return r}
+ if(a==='delparty'){const r=_a.apply(this,arguments);if(SETUP.pid===v)SETUP.pid=null;if(S&&S.ui&&S.ui.npnew===v)S.ui.npnew=null;if(window.REALRESET)REALRESET();render();return r}
+ return _a.apply(this,arguments)};
+/* ---------- carriera: il tuo nome, che diventa quello del segretario quando vinci le primarie ---------- */
+if(typeof window.carBtn==='function'){const _c=window.carBtn;window.carBtn=function(){const h=_c.apply(this,arguments);if(SETUP.mode!=='car'||!SETUP.cid)return h;
+ return h+'<div style="margin-top:10px"><label class="f138" for="carname">Il tuo nome</label><input type="text" id="carname" maxlength="40" autocomplete="off" placeholder="Se lo lasci vuoto lo sceglie il gioco" value="'+E_(SETUP.carname||'')+'" style="width:100%;font-size:16px;min-height:42px;border:1px solid var(--line);border-radius:5px;padding:6px 8px;background:var(--raised);color:var(--ink);font-family:inherit"><p class="note" style="margin-top:6px">Se vincerai le primarie sarà il nome del segretario del partito.</p></div>'}}
+const _ng=newGame;newGame=function(cid,pid,mode){const r=_ng.apply(this,arguments);if(mode==='car'&&S.car){const n=String(SETUP.carname||'').trim().slice(0,40);if(n)S.car.name=n;const L=(allCustoms()[S.car.cc]||{}).newp||[];if(L.some(o=>o.id===pid))S.car.natPid=pid}return r};
+GUIDE131.push(()=>[['Creare il tuo partito','Dal menu tocca «Crea il tuo partito»: scegli il nome, il segretario, il colore, le idee e quanto vale nei sondaggi. Il segretario è il leader: se giochi con quel partito, sei tu. Se non hai idee, «Proponi un nome» ne trova uno adatto al Paese. Il partito nuovo risulta già scelto e parte senza seggi. Puoi cambiare nome del segretario anche dopo, più in basso, in «Modifica i partiti esistenti». Se perdi il partito e ne fondi un altro durante la partita, scegli di nuovo entrambi i nomi. In carriera il nome che scrivi è il tuo: diventa quello del segretario se vinci le primarie.']]);
 })();
 
 /* ===== Statistiche (v49) ===== */

@@ -56,11 +56,15 @@ const keys=c=>{const x=typeof C!=='undefined'&&c?C[c]:null,n=x?(x.cc||(typeof S!
 const isOn=()=>ls.get(KEY)==='1';
 const isL=c=>!!c&&c.toLowerCase()!==c.toUpperCase();
 let _k=null,M=null,RX=null;
-function build(){const c=ctx();if(c===_k&&M)return;_k=c;M=new Map();const put=(a,b,w)=>{if(!M.has(a))M.set(a,[b,w]);const A=a.toUpperCase();if(A!==a&&!M.has(A))M.set(A,[b.toUpperCase(),w])};
+/* i nomi scritti da chi gioca non si toccano mai, nemmeno se somigliano a uno di fantasia */
+const mine=c=>{const L=[];try{const cu=allCustoms()[c]||{};(cu.newp||[]).forEach(o=>L.push(o.name,o.leader));Object.keys(cu).forEach(p=>{if(cu[p]&&!Array.isArray(cu[p]))L.push(cu[p].name,cu[p].leader)});if(live())Object.values(S.P).forEach(P=>{if(P.mano)L.push(P.name,P.mano===2?P.leader:null)});if(live()&&S.car&&S.car.name)L.push(S.car.name)}catch(e){}return L.filter(Boolean)};
+let NM=-1;window.REALRESET=()=>{_k=null};
+function build(){const c=ctx(),nm=live()?Object.keys(S.P).length:0;if(c===_k&&NM===nm&&M)return;_k=c;NM=nm;M=new Map();const put=(a,b,w)=>{if(!M.has(a))M.set(a,[b,w]);const A=a.toUpperCase();if(A!==a&&!M.has(A))M.set(A,[b.toUpperCase(),w])};
  ['Partiti e leader sono di fantasia ma ricalcano le famiglie politiche reali','Partiti e leader sono di fantasia, ricalcati su quelli dell’epoca','Partiti e candidati sono di fantasia, ricalcati su quelli dell’epoca','Partiti e leader sono di fantasia'].forEach(s=>put(s,(s.includes('candidati')?'Partiti e candidati':'Partiti e leader')+' hanno nomi reali, la vicenda è inventata',0));
  const own=keys(c),scen=own[0]&&own[0].length>2;/* nello scenario valgono solo i nomi di allora */
  (scen?own.slice(0,1):own).forEach(k=>D[k].forEach(x=>put(x[0],x[1],x[2]||0)));
  const all=!live();Object.keys(D).forEach(k=>{if(!own.includes(k)&&(k.length===2||all))D[k].forEach(x=>{if(!x[2]&&x[0].length>=(scen?8:5))put(x[0],x[1],0)})});
+ mine(c).forEach(n=>{const w=n.split(' ');[n,w[w.length-1]].forEach((x,i)=>{const h=M.get(x);if(h&&(!i||h[1])){M.delete(x);M.delete(x.toUpperCase())}})});
  RX=new RegExp([...M.keys()].sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&')).join('|'),'g')}
 window.realMap=()=>{if(!isOn())return [];build();return [...M].map(([a,x])=>[a,x[0],x[1]])};
 /* una passata sola: un nome già sostituito non viene toccato di nuovo */
@@ -68,7 +72,7 @@ window.realText=function(s){if(!isOn()||!s)return s;build();return String(s).rep
   if(x[1]&&t[i-1]===' '){let k=i-1;while(k>0&&isL(t[k-1]))k--;const pw=t.slice(k,i-1);if(pw&&pw[0]!==pw[0].toLowerCase()&&!/^(Governo|Presidente|Premier|Ministro|Cancelliere|Sindaco|Con|Per|Da|Di|A|E|Il|La|GOVERNO)$/.test(pw)&&!/[.!?:]/.test(t[k-2]||'x'))return a}
   return x[0]})};
 window.realApply=function(root){if(!isOn()||typeof document==='undefined'||!root)return 0;let n=0;const one=x=>{const p=x.parentElement;if(p&&p.closest('script,style,textarea'))return;const s=x.nodeValue;if(!s||s.length<4)return;const r=realText(s);if(r!==s){x.nodeValue=r;n++}};
- if(root.nodeType===3){one(root);return n}if(root.nodeType!==1)return 0;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode())one(x);return n};
+ if(root.nodeType===3){one(root);return n}if(root.nodeType!==1)return 0;if(root.querySelectorAll)root.querySelectorAll('input[data-cus^="name:"],input[data-cus^="leader:"]').forEach(x=>{if(x===document.activeElement)return;const r=realText(x.value);if(r!==x.value)x.value=r});const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode())one(x);return n};
 /* sigle: non si sostituiscono nel testo (PL, EL, SY sarebbero ambigue), le dà il gioco quando scrive un partito */
 window.REALAB=p=>{if(!isOn())return null;const c=ctx(),k=c&&keys(c)[0];const m=k&&SG[k];if(!m||!m[p])return null;const q=C[c]&&(C[c].parties||[]).find(x=>x.id===p);return q||C[c]&&C[c].city?m[p]:null};
 window.REALON=isOn;

@@ -114,7 +114,7 @@ function goNat(r){const old=S;const c=S.car;const opt=old.opt,diff=old.diff;
  const P=S.P[S.me],rp=c.rep;
  S.car={...c,phase:'nat',role:r,pri:null,cand:null,act:{}};
  if(r==='cand'){P.leader=c.name;ch(S.me,clamp((rp-50)/120+.08,-.1,.5));if(S.seg)S.seg.conf=clamp(S.seg.conf+4,0,100);S.car.cand=c.name}
- else{if(S.seg){S.seg.conf=clamp(S.seg.conf+8,0,100);S.seg.funds+=3;Object.keys(S.seg.loc).forEach(k=>S.seg.loc[k]=clamp(S.seg.loc[k]+4,0,95))}}
+ else{P.leader=c.name;if(S.seg){S.seg.conf=clamp(S.seg.conf+8,0,100);S.seg.funds+=3;Object.keys(S.seg.loc).forEach(k=>S.seg.loc[k]=clamp(S.seg.loc[k]+4,0,95))}}
  S.unity=clamp(S.unity+3,0,100);
  logm((r==='cand'?'Sei il candidato premier di ':'Sei il segretario di ')+P.name+'. Il partito è nelle tue mani.')}
 const _qp=quarterPendLaws;quarterPendLaws=function(){_qp.apply(this,arguments);

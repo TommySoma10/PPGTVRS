@@ -110,7 +110,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 147** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 148** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -444,6 +444,14 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - Congresso ordinario del segretario: contava troppo il caso (chi guidava bene perdeva circa una volta su tre). Ora conta come hai guidato il partito, e la probabilità è scritta sui pulsanti.
 - Guida: tolta la frase superata su quando finisce la carriera. Scheda Partito del segretario: le regioni stanno in una riga da aprire.
 - Prove: `node bots/prova-sconfitta.js MODO=seg`, `node bots/gioca.js MODO=seg`.
+
+## v148 — Il segretario del partito che crei
+- `more138.js`: nel modulo «Crea il tuo partito» i campi hanno un'etichetta («Nome del partito», «Nome del segretario») e il pulsante «Proponi un nome». Se manca qualcosa l'avviso sta sotto il campo e quello che hai scritto resta: prima il modulo si svuotava tutto.
+- Il partito creato dal menu è già scelto e sta in cima alla lista. Tolta dal menu la spunta «Anche nelle prossime partite»: spegnerla faceva sparire il partito all'inizio della partita.
+- Chi perde il partito e ne fonda un altro durante la partita sceglie anche il segretario (`more125.js`).
+- Carriera: si può scrivere il proprio nome, che diventa quello del segretario dopo le primarie; un partito creato da chi gioca resta anche nella fase nazionale (prima si passava a un altro). Vinte le primarie da segretario, il partito è davvero guidato da chi gioca: prima restava il vecchio leader.
+- Nomi reali: i nomi scritti a mano non vengono mai sostituiti, nemmeno se somigliano a uno di fantasia. Corretto un difetto della v147: nelle caselle «Modifica i partiti esistenti» restavano i nomi di fantasia.
+- Prove: `NODE_PATH=$(npm root -g) node bots/prova-crea.js [CS=IT,GR]` (tocca il modulo come su un telefono); `bots/prova-nomi.js` ora legge anche le caselle.
 
 ## v147 — Il voto del tuo gruppo, la scelta del premier, i nomi reali che restano
 - `more136.js`: prima di ogni voto in aula si sceglie tra sì, astensione e no. Vale per le leggi del proprio governo, la conversione dei decreti, le riforme costituzionali, le proprie proposte dall'opposizione, i testi del governo altrui e la legge elettorale. Per ogni scelta la finestra dice se il testo passa e che cosa costa (unità, credibilità, rapporti, alleati, gruppi sociali). Votare contro la linea del partito divide il gruppo.
