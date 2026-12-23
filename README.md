@@ -110,7 +110,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 148** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 149** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -483,3 +483,11 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - Corretti: la Danimarca risultava fuori dall'Unione europea, Finlandia e Svezia fuori dalla NATO; il Regno Unito prima del 2020 era già uscito; le direttive europee potevano chiedere di abrogare una legge nazionale; eventi con Bruxelles o l'euro dove non c'entrano.
 - Partite salvate: seconde camere, leggi in vigore e alleanze si aggiungono da sole.
 - Prove: `node bots/prova-regole.js DA=11`, `node bots/prova-parole.js [CS=US,JP] [Q=36]` (gioca in 18 Paesi e segnala parole di un altro Paese); misure in `bots/misura-v145-estero.txt`.
+
+## v149 — Tre difficoltà che si sentono in campagna
+- Facile (`more139.js`): quattro azioni a settimana invece di tre, una scheda «Il consiglio dello staff» con la mossa più utile e un pulsante per farla, avversari più deboli (−18% sulle loro mosse di campagna), attacchi ed errori che costano il 40% in meno. Tetto di crescita di una campagna: `BR.camp.easy` .095. Traguardo per chi gioca bene: circa 10 punti.
+- Normale: numeri invariati.
+- Difficile: per i partiti sotto il 18% ogni mossa rende meno, fino a metà per i più piccoli. Prima, per loro, difficile e normale erano quasi uguali. Per i partiti grandi nulla è cambiato.
+- Il consiglio prova le mosse su una copia della partita: guardarlo non cambia nulla.
+- Testi delle tre difficoltà e Guida riscritti con le differenze vere. Parametri in `window.LV139`.
+- Prove: `node bots/prova-regole.js index.html DA=14`; `node bots/campagna.js index.html ST=bene,consiglio,caso,niente`. Misure in `bots/misura-v149-difficolta.txt`.

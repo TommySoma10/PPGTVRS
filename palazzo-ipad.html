@@ -2015,7 +2015,7 @@ function endWeek(){
  progGlow();
  if(c.wlog.length)logm('Settimana '+c.week+': '+c.wlog.join(' '));
  c.wlog=[];
- c.week++;c.act=3;c.big=false;c.shield=false;genOpps();
+ c.week++;c.act=window.ACT139?ACT139():3;c.big=false;c.shield=false;genOpps();
  if(c.style==='pos')ch(S.me,.02);else if(c.style==='agg')ch(S.me,-.03);
  c.agenda=Math.floor(RNG()*AGENDA.length);S.sal[AGENDA[c.agenda][1]]=Math.min(1.7,S.sal[AGENDA[c.agenda][1]]+.06);
  if(c.week>c.N){runElection();return}
@@ -2323,9 +2323,9 @@ function fpTab(){initForeign();const F=S.fp;const pm=S.gov&&S.gov.pm===S.me;cons
  return h}
 
 function DIFF(){return ({easy:{ai:.8,mk:.75,ins:.75},norm:{ai:1,mk:1,ins:1},hard:{ai:1.2,mk:1.3,ins:1.3}})[(S&&S.diff)||'norm']}
-function setupExtra(){const d=SETUP.diff||'norm';return `<h3 style="margin-top:6px">Difficoltà</h3><div class="opts">${[['easy','Facile','Avversari meno aggressivi, mercati e alleati più pazienti.'],['norm','Normale','L’equilibrio pensato per il gioco.'],['hard','Difficile','Avversari agguerriti, mercati nervosi, alleati litigiosi.']].map(([k,t,x])=>`<button class="btn ${d===k?'on':''}" data-a="setd" data-v="${k}"><b>${t}</b><span>${x}</span></button>`).join('')}</div><button class="btn sm ${SETUP.tut!==false?'on':''}" data-a="sett" style="margin-top:8px">Consigli della guida: ${SETUP.tut!==false?'sì':'no'}</button>`}
+function setupExtra(){const d=SETUP.diff||'norm';return `<h3 style="margin-top:6px">Difficoltà</h3><div class="opts">${[['easy','Facile','Quattro azioni a settimana in campagna, i consigli dello staff, errori che costano meno. Avversari più deboli, mercati e alleati pazienti.'],['norm','Normale','Tre azioni a settimana e nessun consiglio: gli avversari giocano alla pari.'],['hard','Difficile','Tre azioni a settimana. Gli avversari leggono i dati e rispondono alle tue mosse; mercati nervosi, alleati litigiosi.']].map(([k,t,x])=>`<button class="btn ${d===k?'on':''}" data-a="setd" data-v="${k}"><b>${t}</b><span>${x}</span></button>`).join('')}</div><button class="btn sm ${SETUP.tut!==false?'on':''}" data-a="sett" style="margin-top:8px">Consigli della guida: ${SETUP.tut!==false?'sì':'no'}</button>`}
 const GUIDE={
- camp:['La campagna elettorale','Hai tre azioni a settimana. I comizi rendono di più nelle regioni in bilico e negli ultimi giorni; gli spot TV parlano a un gruppo sociale e costano solo fondi. Guarda le occasioni della settimana: scadono a fine turno. Quando hai finito, chiudi la settimana.'],
+ camp:['La campagna elettorale','Hai tre azioni a settimana, quattro in facile. I comizi rendono di più nelle regioni in bilico e negli ultimi giorni; gli spot TV parlano a un gruppo sociale e costano solo fondi. Guarda le occasioni della settimana: scadono a fine turno. Quando hai finito, chiudi la settimana.'],
  res:['I risultati','Ecco i seggi. Se nessuno ha la maggioranza servono le consultazioni: un partito riceve l’incarico e cerca alleati.'],
  form:['Le consultazioni','Per governare ti servono abbastanza seggi. Offri ai partiti un ruolo nel governo o un appoggio esterno: ogni partito valuta quanto è vicino a te e cosa riceve in cambio.'],
  gov:['Governare','Ogni trimestre hai qualche punto di capitale politico. Proponi leggi dalla scheda Leggi, prepara il bilancio, tieni contenti gli alleati: se la loro fiducia scende troppo il governo cade. Quando hai finito, «Avanza» salta le settimane vuote e si ferma appena serve una tua decisione.'],
@@ -5402,7 +5402,7 @@ function renderCampaign(){
  const c=S.camp;const ids=order().filter(p=>!S.P[p].fixed);
  const prev=S.hist.length?S.hist[S.hist.length-1].sh:null;
  const PR=projAll();const proj=PR.seats;
- let h=`<div class="row sp wrapr" style="margin-bottom:12px"><div><div class="lbl">Campagna elettorale</div><h2>Settimana ${c.week} di ${c.N}</h2></div><div class="row" style="gap:16px"><div><div class="lbl">Azioni</div><div class="pips">${[0,1,2].map(i=>`<i class="${i<c.act?'f':''}"></i>`).join('')}</div></div><div><div class="lbl">Fondi</div><b class="mono">${c.funds} mln ${CO().cur}</b></div></div></div>`;
+ let h=`<div class="row sp wrapr" style="margin-bottom:12px"><div><div class="lbl">Campagna elettorale</div><h2>Settimana ${c.week} di ${c.N}</h2></div><div class="row" style="gap:16px"><div><div class="lbl">Azioni</div><div class="pips">${Array.from({length:Math.max(c.act,window.ACT139?ACT139():3)},(_,i)=>i).map(i=>`<i class="${i<c.act?'f':''}"></i>`).join('')}</div></div><div><div class="lbl">Fondi</div><b class="mono">${c.funds} mln ${CO().cur}</b></div></div></div>`;
  h+=guideCard('camp')+'<div class="grid g2">';
  h+=`<div class="card"><h3>Sondaggi</h3>${pbars(c.polls,ids,prev)}<p class="note" style="margin-top:8px">Media dei sondaggi, margine d’errore ±2 punti.</p></div>`;
  h+=`<div class="card"><h3>Proiezione seggi</h3>${hemi(proj,order(),totalSeats())}<div class="legend" style="justify-content:center">${order().filter(p=>proj[p]).map(p=>`<span>${sym(p)}${lab(p)} ${proj[p]}</span>`).join('')}</div><p class="note" style="text-align:center">Maggioranza: ${majority()} seggi</p>${SEN()?senProj(PR):''}</div>`;
@@ -6398,7 +6398,7 @@ function cmTabAvv(c,ids){const cm=CM();let h='<div class="grid g2">'+rivalsCard(
  return h+'</div>'}
 renderCampaign=function(){
  const c=S.camp,cm=CM();const ids=order().filter(p=>!S.P[p].fixed);
- let h=`<div class="row sp wrapr" style="margin-bottom:12px"><div><div class="lbl">Campagna elettorale</div><h2>Settimana ${c.week} di ${c.N}</h2></div><div class="row" style="gap:16px"><div><div class="lbl">Azioni</div><div class="pips">${Array.from({length:Math.max(3,c.act)},(_,i)=>`<i class="${i<c.act?'f':''}"></i>`).join('')}</div></div><div><div class="lbl">Energia</div><b class="mono">${cm.en}/10</b></div><div><div class="lbl">Fondi</div><b class="mono">${fmt1(c.funds)} mln ${CO().cur}</b></div></div></div>`;
+ let h=`<div class="row sp wrapr" style="margin-bottom:12px"><div><div class="lbl">Campagna elettorale</div><h2>Settimana ${c.week} di ${c.N}</h2></div><div class="row" style="gap:16px"><div><div class="lbl">Azioni</div><div class="pips">${Array.from({length:Math.max(window.ACT139?ACT139():3,c.act)},(_,i)=>`<i class="${i<c.act?'f':''}"></i>`).join('')}</div></div><div><div class="lbl">Energia</div><b class="mono">${cm.en}/10</b></div><div><div class="lbl">Fondi</div><b class="mono">${fmt1(c.funds)} mln ${CO().cur}</b></div></div></div>`;
  h+=guideCard('camp')+cmTabs();
  const T={az:cmTabAz,son:cmTabSon,ter:cmTabTer,pro:cmTabPro,med:cmTabMed,sq:cmTabSq,fon:cmTabFon,avv:cmTabAvv}[cm.tab]||cmTabAz;
  h+=T(c,ids);
@@ -11215,7 +11215,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='148';
+window.GAME_VERSION='149';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -16705,6 +16705,41 @@ if(typeof window.carBtn==='function'){const _c=window.carBtn;window.carBtn=funct
  return h+'<div style="margin-top:10px"><label class="f138" for="carname">Il tuo nome</label><input type="text" id="carname" maxlength="40" autocomplete="off" placeholder="Se lo lasci vuoto lo sceglie il gioco" value="'+E_(SETUP.carname||'')+'" style="width:100%;font-size:16px;min-height:42px;border:1px solid var(--line);border-radius:5px;padding:6px 8px;background:var(--raised);color:var(--ink);font-family:inherit"><p class="note" style="margin-top:6px">Se vincerai le primarie sarà il nome del segretario del partito.</p></div>'}}
 const _ng=newGame;newGame=function(cid,pid,mode){const r=_ng.apply(this,arguments);if(mode==='car'&&S.car){const n=String(SETUP.carname||'').trim().slice(0,40);if(n)S.car.name=n;const L=(allCustoms()[S.car.cc]||{}).newp||[];if(L.some(o=>o.id===pid))S.car.natPid=pid}return r};
 GUIDE131.push(()=>[['Creare il tuo partito','Dal menu tocca «Crea il tuo partito»: scegli il nome, il segretario, il colore, le idee e quanto vale nei sondaggi. Il segretario è il leader: se giochi con quel partito, sei tu. Se non hai idee, «Proponi un nome» ne trova uno adatto al Paese. Il partito nuovo risulta già scelto e parte senza seggi. Puoi cambiare nome del segretario anche dopo, più in basso, in «Modifica i partiti esistenti». Se perdi il partito e ne fondi un altro durante la partita, scegli di nuovo entrambi i nomi. In carriera il nome che scrivi è il tuo: diventa quello del segretario se vinci le primarie.']]);
+})();
+
+/* ===== v149: tre difficoltà che si sentono in campagna ===== */
+(function(){
+const D=()=>S&&S.diff||'norm';
+/* act = azioni a settimana, ai = forza delle mosse avversarie, neg = quanto pesano su di te colpi ed errori, tip = consiglio dello staff, eco = quanto un partito piccolo fatica a farsi notare */
+const Z=window.LV139={easy:{act:4,ai:.82,neg:.6,tip:1},norm:{act:3,ai:1,neg:1,tip:0},hard:{act:3,ai:1,neg:1,tip:0,eco:.5}};
+const z=()=>Z[D()]||Z.norm,inC=()=>!!(S&&S.camp&&S.screen==='campaign'&&!S.preview);
+BR.camp.easy=.095;
+window.ACT139=()=>z().act;
+const _di=DIFF;DIFF=function(){const d=_di.apply(this,arguments),k=inC()?z().ai:1;return k===1?d:{...d,ai:d.ai*k}};
+/* in facile colpi ed errori pesano meno, ma pesano */
+const eco=()=>{const e=z().eco,b=S.camp.start;return !e||b==null?1:1-e*Math.max(0,1-b/.18)};
+const cut=(p,v)=>typeof v!=='number'||!v||p!==S.me||!inC()?v:v<0?v*z().neg:v*eco();
+const _cm=camp,_gm=gm,_ch=ch;
+camp=function(p,r,v){return _cm(p,r,cut(p,v))};gm=function(p,g,v){return _gm(p,g,cut(p,v))};ch=function(p,v){return _ch(p,cut(p,v))};
+/* le azioni della prima settimana dipendono dalla difficoltà, che si conosce solo a partita avviata */
+const first=()=>{const c=S&&S.camp;if(c&&S.diff&&c.week===1&&!c.a139&&S.screen==='campaign'&&!S.preview){c.a139=1;if(c.act===3)c.act=z().act}};
+const _a=act;act=function(a,v){
+ if(a==='staff139'){const t=tip();if(t&&t.ok){if(t.m[0]==='campAction')campAction(t.m[1],t.m[2]);else campAction2(t.m[1],t.m[2]);S.camp.t139=null}render();return}
+ const r=_a.apply(this,arguments);if(a==='start')first();return r};
+const _sc=startCampaign;startCampaign=function(){const r=_sc.apply(this,arguments);first();return r};
+/* ---------- il consiglio dello staff ----------
+   prova davvero le mosse su una copia della partita e indica la più utile adesso */
+const nat=()=>computeShares().nat[S.me]||0;
+function moves(){const L=CO().regions.filter(r=>!r.fixed&&regionPresent(me(),r)).sort((a,b)=>b.seats-a.seats).slice(0,4),R=S.plist.filter(p=>p!==S.me&&S.P[p]&&!S.P[p].np&&!S.P[p].fixed).sort((a,b)=>(S.camp.polls&&S.camp.polls[b]||0)-(S.camp.polls&&S.camp.polls[a]||0)).slice(0,2);
+ return [...L.map(r=>({m:['campAction','rally',r.id],t:'Un comizio in '+r.name})),...L.slice(0,2).map(r=>({m:['campAction2','door',r.id],t:'Porta a porta in '+r.name})),...[0,1,2].map(i=>({m:['campAction','theme',i],t:'Porta il dibattito su '+AXES[i].toLowerCase()})),...R.map(p=>({m:['campAction','attack',p],t:'Attacca '+S.P[p].name}))]}
+function tip(){const c=S.camp;if(!inC()||!z().tip||c.act<1||S.modal)return null;const k=c.week+':'+c.act+':'+c.funds;if(c.t139&&c.t139.k===k)return c.t139;
+ const js=JSON.stringify(S),keep=S,mr=Math.random;let best=null;
+ try{const v0=nat();moves().forEach(x=>{S=JSON.parse(js);let v=0;Math.random=()=>.5;try{const a0=S.camp.act;(x.m[0]==='campAction'?campAction:campAction2)(x.m[1],x.m[2]);v=S.camp.act<a0?nat()-v0:-1}catch(e){v=-1}if(!best||v>best.v)best={...x,v}})}finally{Math.random=mr;S=keep}
+ if(!best)return null;return c.t139={k,...best,ok:best.v>-.5}}
+const card=()=>{const t=tip();if(!t||!t.ok)return '';const g=t.v*100;return `<div class="card" style="margin-bottom:12px"><h3>Il consiglio dello staff</h3><div class="row sp wrapr" style="gap:8px"><span style="flex:1;min-width:180px"><b>${esc(t.t)}</b><br><span class="muted">${g>=.05?'Vale circa +'+fmt1(g)+' punti nel Paese.':'Oggi nessuna mossa sposta molto: questa è la più utile.'}</span></span><button class="btn sm pri" data-a="staff139">Fallo · 1 azione</button></div></div>`};
+const _rc=renderCampaign;renderCampaign=function(){first();let h=_rc.apply(this,arguments);try{if(inC()&&(typeof CM!=='function'||CM().tab==='az'||!CM().tab)){const i=h.indexOf('<div class="grid g2">');if(i>=0)h=h.slice(0,i)+card()+h.slice(i)}}catch(e){console.log('139',e.message)}return h};
+window.STAFF139={tip,moves,card};
+GUIDE131.push(()=>[['Le tre difficoltà in campagna','Facile: quattro azioni a settimana invece di tre, lo staff ti indica ogni volta la mossa più utile, gli avversari fanno campagna con meno forza, attacchi ed errori ti costano meno. Normale: tre azioni, nessun consiglio, avversari alla pari. Difficile: tre azioni, avversari che leggono i dati, si dividono il territorio e rispondono alle tue mosse; se il tuo partito è piccolo, giornali e TV ti notano poco e ogni mossa rende meno.']]);
 })();
 
 /* ===== Statistiche (v49) ===== */

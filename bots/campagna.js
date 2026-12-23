@@ -1,5 +1,5 @@
 /* Curva della campagna settimana per settimana (punti nazionali), rispondendo a tutte le finestre.
-   bene = sceglie la mossa e la risposta migliori; caso = a caso; uguale = sempre lo stesso comizio; niente = non fa nulla.
+   bene = sceglie la mossa e la risposta migliori; caso = a caso; uguale = sempre lo stesso comizio; niente = non fa nulla; consiglio = segue solo il consiglio dello staff (facile), risposte a caso.
    Uso: node bots/campagna.js [index.html] [DIFF=easy,norm,hard] [CS=IT,DE,UK,ES,FR,PL] [K=2] [SZ=grande|opposizione|piccolo] [ST=bene,caso,uguale,niente] */
 const path=require('path'),R=path.join(__dirname,'..'),cp=require('child_process');const arg=(k,d)=>{const x=process.argv.find(a=>a.startsWith(k+'='));return x?x.slice(k.length+1):d};
 const F=path.resolve(process.argv.slice(2).find(a=>/\.html$/.test(a))||R+'/index.html'),DI=arg('DIFF','easy,norm,hard').split(','),J={cs:arg('CS','IT,DE,UK,ES,FR,PL').split(','),k:+arg('K','2'),sz:arg('SZ','grande'),st:arg('ST','bene,caso,uguale,niente').split(',')};
@@ -17,7 +17,7 @@ JB.cs.forEach((cid,ci)=>{for(let k=1;k<=JB.k;k++){R0(k*7919+ci*331);SETUP.cid=ci
  const go=m=>(m[0]==='campAction'?campAction:campAction2)(m[1],m[2]);let g=0;
  while(S.screen==='campaign'&&g++<12){if(st!=='niente'){let h=0;
    if(st==='bene'){/* chi gioca bene risponde anche agli indizi */const X=(S.plans||[]).filter(x=>x.cl>0&&x.pr>=40).sort((a,b)=>b.pr-a.pr)[0];if(X&&S.camp.act>1){act('pi126','apri:'+X.p);if(S.modal&&S.modal.kind==='piano126')act('pi126',X.cl>=2||X.kn?'c':'s');S.modal=null}}
-   while(S.camp&&S.camp.act>0&&h++<6){let m;if(st==='bene'){const M=mv();let bv=-9;const js=JSON.stringify(S);M.forEach(x=>{S=JSON.parse(js);try{go(x);const v=mine();if(v>bv){bv=v;m=x}}catch(e){}});S=JSON.parse(js)}else if(st==='caso'){const M=mv();m=M[Math.floor(Math.random()*M.length)]}else m=['campAction','rally',L[0].id];go(m);S.modal=null}
+   while(S.camp&&S.camp.act>0&&h++<6){let m;if(st==='bene'){const M=mv();let bv=-9;const js=JSON.stringify(S);M.forEach(x=>{S=JSON.parse(js);try{go(x);const v=mine();if(v>bv){bv=v;m=x}}catch(e){}});S=JSON.parse(js)}else if(st==='caso'){const M=mv();m=M[Math.floor(Math.random()*M.length)]}else if(st==='consiglio'&&window.STAFF139&&STAFF139.tip()&&STAFF139.tip().ok)m=STAFF139.tip().m;else m=['campAction','rally',L[0].id];go(m);S.modal=null}
    while(st==='bene'&&S.camp.funds>=2){const gg=GROUPS[(g+h++)%GROUPS.length].id;const f=S.camp.funds;campAction('spot',gg);if(S.camp.funds===f)break}}
   S.modal=null;if(S.camp.week===S.camp.N)w.push(mine());endWeek();answer();if(S.camp)w.push(mine())}
  const e=S.lastRes&&S.lastRes.nat&&S.screen!=='campaign'?S.lastRes.nat[S.me]:w[w.length-1];T.push([...w.slice(0,8),e].map(x=>(x-w[0])*100))}});
