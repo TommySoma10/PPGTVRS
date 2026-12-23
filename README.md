@@ -109,7 +109,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 142** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 143** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -431,3 +431,8 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - Scheda Programma a elenco: da 9,1 schermi di telefono a 1.
 - Corretto: nei partiti piccoli una figura poteva avere lo stesso nome del leader (trovato in Irlanda).
 - Prove: `node bots/prova-regole.js` (48 regole), `node bots/campagna.js [SZ=grande|opposizione|piccolo]`; misure in `bots/misura-v142-campagna-difficile.txt`.
+
+## v143 — Imparare giocando
+- `more131.js`: la prima volta che apri una finestra o una scheda nuova compaiono due righe che la spiegano, poi non tornano più (vale per tutte le partite sul dispositivo). 21 finestre, 12 schede di gioco, 7 schede di campagna. Con i consigli della guida spenti non compaiono.
+- La Guida è un indice: sei gruppi e 32 voci da aprire al tocco. In fondo, «Rivedi le spiegazioni della prima volta».
+- Prove: `node bots/prova-regole.js` (52 regole; `PARTE=1` e `PARTE=2` girano insieme).

@@ -1,7 +1,8 @@
 /* Prove esatte delle regole nuove (v136 e seguenti): situazioni costruite, risultato atteso.
-   Uso: node bots/prova-regole.js [index.html] */
+   Uso: node bots/prova-regole.js [index.html] [PARTE=1|2] */
 const path=require('path');const FILE=path.resolve(process.argv[2]||path.join(__dirname,'..','index.html'));
-require(path.join(__dirname,'..','th.js'))(FILE,`
+global.require_=require;global.FILE_=FILE;
+const SRC=`
 let bad=0;const ok=(n,c,x)=>{if(!c)bad++;console.log((c?'OK  ':'NO  ')+n+(x!=null?' · '+x:''))};
 const R0=n=>{let s=n>>>0;Math.random=()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296}};
 const opp=cid=>{const inn=[C[cid].gov.pm,...C[cid].gov.cab,...(C[cid].gov.sup||[])];return C[cid].parties.filter(p=>!p.np&&!p.fixed&&!inn.includes(p.id)).sort((a,b)=>b.tgt-a.tgt)[0].id};
@@ -87,5 +88,16 @@ const BAD=h=>h.includes('undefined')||h.includes('NaN')||h.includes('[object')||
 {go('IT',true,'hard');initRival();const B=JSON.stringify(S);let w=0,p=0,bad=0,n=0;for(let k=0;k<400;k++){S=JSON.parse(B);R0(k*7919+11);S.rival.str=55;S.cap=2;act('cong130','apri');if(!S.modal){bad++;continue}const h=renderModal();if(!h.includes('class="modal"')||h.includes('undefined'))bad++;p=congP();act('cong130','si');n++;if(S.screen!=='over'&&!S.dopo125&&S.rival&&S.rival.str<=20)w++}ok('sfidante: il congresso anticipato rispetta la probabilità scritta',!bad&&Math.abs(w/n-p)<.06,'scritta '+Math.round(p*100)+'%, ottenuta '+Math.round(w/n*100)+'%')}
 {go('IT',true,'norm');initRival();S.rival.str=20;act('cong130','apri');const a=!S.modal;S.rival.str=50;S.cong130=S.t-1;act('cong130','apri');const b=!S.modal;ok('sfidante: niente congresso se è debole o se c’è appena stato',a&&b)}
 {const q=(d,str,v)=>{go('IT',true,d);initRival();S.rival.str=str;S.modal=null;S.queue=[];S.pm130=true;S.t+=1;const n=computeShares().nat;S.lastRes={...(S.lastRes||{}),nat:{...n,[S.me]:.3*v},prevNat:{...n,[S.me]:.3},t:S.t-1,seats:S.seats};RIV130.moment();const L=[S.modal,...S.queue].filter(Boolean).map(m=>m.kind);S.modal={kind:'sfida',res:null};const h=L.includes('sfida')?renderModal():'';return [L.includes('sfida'),/data-v="vice"[^>]*disabled/.test(h),h.includes('vuole il tuo')]};const a=q('hard',45,.8),b=q('norm',45,.8),c=q('norm',58,.8),d=q('easy',64,.8),e=q('hard',45,1.05);ok('sfidante: dopo un voto perso sceglie il momento secondo la difficoltà',a[0]&&a[1]&&a[2]&&!b[0]&&c[0]&&!c[1]&&!d[0]&&!e[0],[a,b,c,d,e].map(x=>x[0]?'sì':'no').join(' '))}
+/* 9. imparare giocando */
+{const T=TIP131,L=[...Object.values(T.TM),...Object.values(T.TT),...Object.values(T.TC)];ok('spiegazioni: due righe al massimo',L.every(x=>x.length<=92),L.length+' testi, il più lungo '+Math.max(...L.map(x=>x.length)))}
+{const T=TIP131,no=[];T.reset();go('IT',true,'norm');S.tut={};const has=h=>h.includes('class="tip131"');Object.keys(T.TT).forEach(k=>{S.modal=null;act('tab',k);const a=has(renderGov());act('tab','pan');act('tab',k);const b=has(renderGov());if(!a||b)no.push(k+(a?' resta':' manca'))});
+ goC('IT',1,'norm');S.tut={};Object.keys(T.TC).forEach(k=>{CM().tab='az';S.modal=null;act('cmtab',k);const a=has(renderCampaign());act('cmtab','az');act('cmtab',k);const b=has(renderCampaign());if(!a||b)no.push('campagna '+k)});
+ T.reset();go('IT',true,'norm');S.tut={};PLAN126.addPlan();const x=S.plans[0];x.cl=2;x.pr=70;S.cap=5;act('pi126','apri:'+x.p);if(!has(renderModal()))no.push('finestra manca');act('pi126','c');if(has(renderModal()))no.push('finestra dopo la risposta');S.modal={kind:'piano126',p:x.p,res:null};if(S.plans[0]&&has(renderModal()))no.push('finestra due volte');
+ T.reset();S.tut=null;S.modal=null;act('tab','par');if(has(renderGov()))no.push('guida spenta');ok('spiegazioni: una volta sola, e mai con la guida spenta',!no.length,no.slice(0,6).join(' | '))}
+{const src=require_('fs').readFileSync(FILE_,'utf8'),no=Object.keys(TIP131.TM).filter(k=>!new RegExp("kind:'"+k+"'|kind=='"+k+"'|kind==='"+k+"'").test(src));ok('spiegazioni: ogni finestra spiegata esiste nel gioco',!no.length,no.join(', '))}
+{go('IT',true,'norm');S.modal={kind:'help'};const h=renderModal(),n=(h.match(/<details class="fd128">/g)||[]).length,w=h.replace(/<[^>]*>/g,' ').split(/\\s+/).length;ok('Guida: a elenco e completa',n>=32&&w>2000&&(h.match(/class="g131"/g)||[]).length===6,n+' voci, '+w+' parole')}
 /*ALTRE*/
-console.log('FALLITE '+bad);`);
+console.log('FALLITE '+bad);`;
+/* PARTE=1 o PARTE=2: le due metà sono indipendenti e possono girare insieme. Senza, girano tutte */
+const P=(process.argv.find(a=>a.startsWith('PARTE='))||'').slice(6),k=SRC.indexOf('/* 7. campagna viva */'),a=SRC.search(/^\{/m),z=SRC.indexOf('/*ALTRE*/');if(k<0||a<0||z<0)throw new Error('segnaposto mancante');
+require(path.join(__dirname,'..','th.js'))(FILE,P==='1'?SRC.slice(0,k)+SRC.slice(z):P==='2'?SRC.slice(0,a)+SRC.slice(k):SRC);

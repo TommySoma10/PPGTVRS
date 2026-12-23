@@ -201,3 +201,7 @@ Partite intere (tre legislature, giocatore bravo, otto Paesi, 8 partite per caso
 Con otto partite per caso l'incertezza è larga (circa ±17 punti sulle percentuali): vale l'ordine tra le difficoltà, non la cifra esatta. Alla versione 141, in difficile, su altre 16 partite: al governo 63% e 36%, guida persa 0 e 1.
 
 Resta aperto: in difficile chi parte dall'opposizione governa dopo un voto su cinque. È una scelta, ma va provata da una persona.
+
+## Stato alla versione 143
+
+Fatto: spiegazioni di due righe la prima volta che si incontra una novità; Guida a indice invece di una pagina di circa 2.200 parole. Controllato con le prove automatiche (una volta sola, mai con la guida spenta, ogni finestra spiegata esiste) e a occhio su telefono e iPad, chiaro e scuro. Non provato con una persona che gioca per la prima volta: è la prova che conta di più.
