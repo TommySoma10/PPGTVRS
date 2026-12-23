@@ -219,6 +219,12 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 150
+
+Fatto: le trattative con gli altri partiti (scheda Rapporti) funzionano; prima nessun pulsante aveva effetto, in nessun tipo di partita. I controlli precedenti guardavano solo che la schermata si aprisse senza errori: `bots/prova-morti.js` ora tocca ogni pulsante e pretende che cambi qualcosa; sulla v149 trova il guasto.
+
+Equilibrio (normale, 12 partite per casella, voto alle prime elezioni, grande / opposizione): senza trattare 29,8 / 29,9; trattando ogni trimestre 30,7 / 29,8; comprando deputati 30,4 / 28,1, con meno leggi approvate (43,6 contro 64,0). Nessuna strategia dominante. Non misurato: facile e difficile con le trattative, partiti piccoli.
+
 ## Stato alla versione 149
 
 Fatto: le tre difficoltà sono diverse davvero in campagna. Punti guadagnati al voto (4 Paesi, 8 campagne per casella, margine circa ±1,5):

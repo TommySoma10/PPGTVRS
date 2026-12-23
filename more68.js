@@ -77,7 +77,7 @@ function negAct(v){initNeg();const n=S.neg;if(!n||!inGov())return;const sp=(k,c)
  else if(v==='comp'&&n.reg>=60&&sp('comp',2)){M().gpot+=.0003;satG({imp:1.5,cet:1});n.reg=clamp(n.reg+3,0,100);logm('La Regione delega nuove competenze alla città.')}
  render()}
 const _pt=partyTab;partyTab=function(){let h=_pt.apply(this,arguments);try{if(S&&S.cid&&CO().city&&S.gov&&!S.preview)h=h.replace('<div class="grid g2">','<div class="grid g2">'+negCard())}catch(e){console.error&&console.error('neg',e)}return h};
-const _act=act;act=function(a,v){if(a==='neg'){negAct(v);return}return _act.apply(this,arguments)};
+const _act=act;act=function(a,v){if(a==='neg'&&!/:/.test(v)){negAct(v);return}/* v150: quelle con i partiti («tipo:partito») vanno a negotiate */return _act.apply(this,arguments)};
 const _qp=quarterPendLaws;quarterPendLaws=function(){_qp.apply(this,arguments);try{if(!S||!CO().city)return;initNeg();const n=S.neg;if(!n)return;
  n.nat+=(( inGov()?(n.natPm===S.gov.pm?62:38):45)-n.nat)*.06;n.reg+=((n.regPm===S.gov.pm?64:40)-n.reg)*.06;
  if(inGov()&&RNG()<.14){if(n.nat<38){tempCost(.15,4);logm('Il governo taglia i trasferimenti alla città.');openModal({kind:'msg',kick:'Roma',t:'Tagli ai trasferimenti',tx:'Il governo riduce i fondi alla città: per un anno il bilancio è più stretto.'})}

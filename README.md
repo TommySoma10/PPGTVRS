@@ -110,7 +110,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 149** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 150** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -491,3 +491,11 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - Il consiglio prova le mosse su una copia della partita: guardarlo non cambia nulla.
 - Testi delle tre difficoltà e Guida riscritti con le differenze vere. Parametri in `window.LV139`.
 - Prove: `node bots/prova-regole.js index.html DA=14`; `node bots/campagna.js index.html ST=bene,consiglio,caso,niente`. Misure in `bots/misura-v149-difficolta.txt`.
+
+## v150 — Le trattative con gli altri partiti funzionano
+- Difetto: nella scheda Rapporti nessun pulsante faceva nulla. Il codice delle trattative del sindaco (`more68.js`) intercettava l'azione `neg` in tutte le partite. Ora prende solo le sue (senza «:»); quelle nella forma «tipo:partito» arrivano a `negotiate`.
+- `more140.js`: l'esito compare sotto il nome del partito, con variazione del rapporto e capitale speso; se un pulsante è spento c'è scritto perché; dove serve una disponibilità minima si legge se il partito accetterebbe.
+- Aprendo un partito dopo un altro, quello toccato resta sullo schermo (prima finiva fuori).
+- Costituzione: «Aggiungi alla lista delle riforme» senza titolo ora avvisa invece di non fare nulla.
+- Prove: `NODE_PATH=$(npm root -g) node bots/prova-rapporti.js`; `node bots/prova-morti.js [CS=IT,DE,UK,FR]` tocca ogni pulsante acceso (anche quelli che compaiono dopo un tocco) in partite da governo, opposizione, campagna, segretario, sindaco e carriera, e segnala quelli che non cambiano nulla.
+- Giocatori automatici: `TRATTA=si|compra` in `bots/gioca.js`. Misure in `bots/misura-v150-trattative.txt`.

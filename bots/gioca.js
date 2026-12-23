@@ -1,6 +1,7 @@
 /* Giocatori automatici: usano gli stessi comandi dei pulsanti (act) e rispondono a tutte le finestre.
    Uso:  node bots/gioca.js [index.html] [LEG=2] [SEEDS=4] [DIFF=easy,norm,hard] [ST=stili] [CS=paesi] [SZ=grande,piccolo,opposizione] [RITMO=w|q] [OUT=file.json]
    MODO=seg: si gioca da segretario.
+   TRATTA=si|compra: usa ogni trimestre la scheda Rapporti (accordi e incontri, oppure compra deputati appena può).
    INIZIO=min|new|succ: la partita comincia con la guida del partito già persa.
    DAK=6: comincia dalla settima partita (per aggiungerne altre a una misura già fatta).
    SPORCO=1: chi gioca usa notizie inventate e profili falsi ogni volta che può.
@@ -8,7 +9,7 @@
 const path=require('path'),fs=require('fs'),cp=require('child_process'),os=require('os');
 const arg=(k,d)=>{const x=process.argv.find(a=>a.startsWith(k+'='));return x?x.slice(k.length+1):(process.env[k]||d)};
 const FILE=path.resolve(process.argv.slice(2).find(a=>/\.html$/.test(a))||path.join(__dirname,'..','index.html'));
-const J={leg:+arg('LEG','2'),seeds:+arg('SEEDS','4'),cs:arg('CS','IT,DE,UK,ES,FR,PL').split(','),ritmo:arg('RITMO','w'),inizio:arg('INIZIO',''),modo:arg('MODO','now'),sporco:+arg('SPORCO','0'),da:+arg('DAK','0')};
+const J={leg:+arg('LEG','2'),seeds:+arg('SEEDS','4'),cs:arg('CS','IT,DE,UK,ES,FR,PL').split(','),ritmo:arg('RITMO','w'),inizio:arg('INIZIO',''),modo:arg('MODO','now'),sporco:+arg('SPORCO','0'),tratta:arg('TRATTA',''),da:+arg('DAK','0')};
 const DIFF=arg('DIFF','easy,norm,hard').split(','),ST=arg('ST','inerte,competente,spendaccione,impopolare,ripetitivo,opportunista').split(','),SZ=arg('SZ','grande,piccolo').split(',');
 
 if(process.env.BOT_JOB){const job=JSON.parse(process.env.BOT_JOB);global.JOB=job;

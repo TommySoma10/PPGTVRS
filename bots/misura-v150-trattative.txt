@@ -1,0 +1,9 @@
+Versione 150 — trattative tra partiti riparate
+Partite intere, normale, 2 legislature, IT DE UK ES FR PL; no = non tratta, si = tratta ogni trimestre, compra = compra deputati appena può
+
+no       grande       n 12 trattative 0.0 voto 1ª 29.8 ultima 27.1 guida dopo 1ª % 91.7 leggi 64.0 governi caduti 1 perse 0 senza risposta 0 errori 0 
+no       opposizione  n 12 trattative 0.0 voto 1ª 29.9 ultima 28.5 guida dopo 1ª % 66.7 leggi 25.3 governi caduti 0 perse 0 senza risposta 0 errori 0 
+si       grande       n 12 trattative 15.5 voto 1ª 30.7 ultima 27.6 guida dopo 1ª % 75.0 leggi 61.8 governi caduti 1 perse 1 senza risposta 0 errori 0 
+si       opposizione  n 12 trattative 18.7 voto 1ª 29.8 ultima 26.6 guida dopo 1ª % 66.7 leggi 33.1 governi caduti 0 perse 0 senza risposta 0 errori 0 
+compra   grande       n 12 trattative 15.6 voto 1ª 30.4 ultima 24.5 guida dopo 1ª % 75.0 leggi 43.6 governi caduti 2 perse 1 senza risposta 0 errori 0 
+compra   opposizione  n 12 trattative 15.0 voto 1ª 28.1 ultima 27.4 guida dopo 1ª % 58.3 leggi 17.8 governi caduti 0 perse 0 senza risposta 0 errori 0 
