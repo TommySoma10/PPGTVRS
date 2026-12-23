@@ -516,7 +516,8 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Effetti corretti:** segni sbagliati (rientro del Regno Unito nell'UE, canone per i tavolini, ricongiungimenti familiari, amnistia, bevande zuccherate), IVA e imposte abolite a un costo irreale, università e pensioni calcolate nei Paesi nuovi con numeri della Germania. Nessun gruppo si sposta più di quanto faccia una grande riforma.
 - **Costo mostrato = costo applicato** in tutto l'elenco; anche i filtri usano gli effetti veri.
 - **Testi del Paese giusto:** niente ISEE, Regioni o fondi europei dove non esistono.
-- **Argomenti:** circa quaranta leggi che la v151 aveva messo nel posto sbagliato ora stanno in quello giusto.
+- **Argomenti:** 97 leggi che la v151 aveva messo in un argomento sbagliato o meno adatto ora stanno in quello giusto.
 - Le partite salvate continuano a valere: le voci tolte dagli elenchi mantengono il loro effetto.
-- Nuova prova: `node bots/prova-emendamenti.js [index.html] [CS=IT,DE…] [LISTA=1|2]`.
+- Scenari storici: niente fondi o istituzioni europee prima dell'ingresso nell'Unione; in Germania garantire le pensioni al 48% ora costa e piace ai pensionati (prima li scontentava).
+- Nuove prove: `node bots/prova-emendamenti.js [index.html] [CS=IT,DE…] [LISTA=1|2]` e, nel browser, `NODE_PATH=$(npm root -g) node bots/prova-testo-legge.js`.
 - File: `more142.js`, `more141.js` (argomenti), `more96.js` (costi e filtri).

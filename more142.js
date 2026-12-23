@@ -27,6 +27,9 @@ const EDU={US:[19,24,11000],JP:[3.6,6.1,3600],CA:[2.2,2.5,7000],CH:[.28,.56,1400
 Object.entries(EDU).forEach(([c,[u,p,f]])=>{const d=CAL2[c],k=CALD[c];if(!d)return;d.ust=u;d.pup=p;if(c!=='JP')d.fee=f;const uk=c==='US'||c==='CA',r=d.pop/(uk?68:84);if(k&&k.pMin)k.pMin=+(k.pMin*r).toFixed(3);if(d.rt)d.rt=+(d.rt*r).toFixed(2)});
 /* accorciare le attese costa visite ed esami, non tutto l’ospedale */
 healthModel=(f=>function(id,v,lv){const m=f(id,v,lv);if(id==='attese'){m.cost*=.36}return m})(healthModel);
+/* Germania: senza la legge il livello scenderebbe verso il 46,5%. Prima la garanzia al 48% risultava un taglio e scontentava i pensionati */
+if(typeof pensModel==='function'){pensModel=(f=>function(id,v,lv){return f(id,id==='de_rente'&&v?{...v,liv:(v.liv||48)+1.5}:v,lv)})(pensModel);
+ AMD.de_rente.post=(v,l)=>{const m=pensModel('de_rente',v,l.lv);l._calc=bn2pct(m.b);const x=Math.max(0,(v.liv||48)-46.5);addG(l,{pen:1.8*x,lav:x,gio:-.7*x,imp:-.7*x})}}
 /* la spesa militare di partenza è quella del bilancio del Paese, una sola per tutte le leggi */
 defModel=(f=>function(v){try{const b=CO().spend.dif;if(b>0)DEFB[CID()]=+b.toFixed(2)}catch(e){}return f(v)})(defModel);
 
@@ -58,7 +61,7 @@ set('altavel',/Velocità/,{step:10});
 set('airline',/Quota/,{min:21,max:91});
 set('bigliettounico',/Prezzo/,{min:14,max:79});
 set('amnistia',/Rinuncia/,{e:P('v+.5 pen+.3 rur+.4 gio-.2')});
-set('finevita',/@@/,{});
+set('de_rente','liv',{n:48,d:48,min:48,max:52});set('finevita',/@@/,{});
 AMD142_MISS.pop();
 /* voci che non cambiavano nulla: ora hanno un effetto coerente con il testo */
 const add=(id,k,s)=>{const it=IT(id,k);if(!it){(window.AMD142_MISS=window.AMD142_MISS||[]).push(id+':'+k);return}const n=P(s),e=it.e=it.e||{};e.g={...(e.g||{}),...n.g};e.pos={...(e.pos||{}),...n.pos};if(n.cost!=null)e.cost=n.cost;if(n.rev!=null)e.rev=n.rev;if(n.x)e.x={...(e.x||{}),...n.x}};
@@ -307,10 +310,10 @@ const AB=[
  ['ab_dest',k=>'Metà dei risparmi resta '+(LEFT[k.t]||'agli stessi servizi'),k=>({g:soften(k,.3,0),fc:.5,pos:{}}),k=>k.sv&&k.bc>.004&&!/intelligenza/.test(k.n)],
  ['ab_med',k=>/success|patrim|sostanza|fortun/.test(k.n)?'Abolita solo per i patrimoni medi e piccoli':'Abolita solo per i redditi medio-bassi',k=>({g:{pre:.4,lav:.4,cet:-.8,imp:-.5},fr:.5,pos:{e:-.6}}),k=>k.t==='tax'&&k.sg&&!/dazi|plastic|minima del|co2|carbon|digital|voli|zuccher|plusval|transaz|bollo|banc|extra|precompil|fattur|entrata|valore aggiunto|\biva\b|consum|cedular|societ|corporat|impres/.test(k.n)],
  ['ab_cop',k=>'Il gettito perso è coperto da tagli agli sconti fiscali',k=>({g:{imp:-.5,cet:-.4},fr:.5,pos:{}}),k=>k.sg&&k.t==='tax'&&!/precompil|fattur/.test(k.n)],
- ['ab_nuo',k=>'Vale solo per i nuovi contratti',k=>({g:soften(k,.35,.25),pos:{},soft:.4}),k=>(k.t==='lav'||k.t==='cas')&&!k.sv&&!/omicidio|partecip|cogestion|sindacat|seconde|abitazioni second/.test(k.n)],
- ['ab_ava',k=>/matrimon|unioni|same/.test(k.n)?'I matrimoni e le unioni già celebrati restano validi':/adozion/.test(k.n)?'Le adozioni già decise restano valide':/cittadinanz|permess|asilo|ingress/.test(k.n)?'Le domande già presentate seguono le vecchie regole':'I casi già avviati vanno avanti con le vecchie regole',k=>({g:soften(k,.2,.05),pos:{},soft:.4}),k=>/dir|giu|imm|fam|sic/.test(k.t)&&!k.sv&&!/quote|chiesa|laicit|crocif|abort|gravidanza|braccialetto|quoziente|tetto al sussidio/.test(k.n)||/omicidio/.test(k.n)],
- ['ab_ris',k=>/restrittiva|compromesso/.test(k.n)?'Permesso senza condizioni solo nelle prime otto settimane':/abort|gravidanza/.test(k.n)?'Resta permesso in caso di violenza o pericolo per la salute':/morire|eutanasia|fine vita/.test(k.n)?'Al suo posto cure palliative gratuite per tutti':/two-child|tetto al sussidio/.test(k.n)?'Il sussidio pieno solo ai redditi più bassi':/matrimon|same/.test(k.n)?'Al suo posto un’unione civile con meno diritti':({giu:'Restano le garanzie decise dalla Corte costituzionale',dir:'Resta la tutela dalle discriminazioni più gravi',imm:'Eccezione per chi è nato o ha studiato nel Paese',fam:'Restano i diritti dei figli',sic:'Restano le pene per i casi più gravi'})[k.t],k=>({g:soften(k,.3,.15),pos:{}}),k=>/dir|giu|imm|fam|sic/.test(k.t)&&!k.sv&&!/quoziente/.test(k.n)],
- ['ab_con',k=>k.t==='scu'?'Ogni scuola può mantenere la regola':'Restano i controlli pubblici essenziali',k=>({g:soften(k,.3,.15),pos:{},cost:.0003}),k=>/amb|ene|imp|ban|cul|scu|san|tra|ope/.test(k.t)&&!k.sv&&!k.tx&&!/contraccez|indebitamento|btp|titoli di stato/.test(k.n)],
+ ['ab_nuo',k=>/mutu/.test(k.n)?'Vale solo per i nuovi mutui':/right to buy|acquisto delle case|disoccupaz/.test(k.n)?'Vale solo per le nuove domande':'Vale solo per i nuovi contratti',k=>({g:soften(k,.35,.25),pos:{},soft:.4}),k=>(k.t==='lav'||k.t==='cas')&&!k.sv&&!/omicidio|partecip|cogestion|sindacat|seconde|abitazioni second/.test(k.n)],
+ ['ab_ava',k=>/cannabis/.test(k.n)?'I negozi autorizzati hanno un anno per chiudere':/velo|viso/.test(k.n)?'Le multe già date restano valide':/matrimon|unioni|same/.test(k.n)?'I matrimoni e le unioni già celebrati restano validi':/adozion/.test(k.n)?'Le adozioni già decise restano valide':/cittadinanz|permess|asilo|ingress/.test(k.n)?'Le domande già presentate seguono le vecchie regole':'I casi già avviati vanno avanti con le vecchie regole',k=>({g:soften(k,.2,.05),pos:{},soft:.4}),k=>/dir|giu|imm|fam|sic/.test(k.t)&&!k.sv&&!/quote|chiesa|laicit|crocif|abort|ottavo emend|gravidanza|braccialetto|quoziente|tetto al sussidio/.test(k.n)||/omicidio/.test(k.n)],
+ ['ab_ris',k=>/cannabis/.test(k.n)?'Resta permesso l’uso medico':/velo|viso/.test(k.n)?'Il divieto resta in scuole, tribunali e uffici pubblici':/disabil/.test(k.n)?'Restano rampe e accessi in edifici e trasporti pubblici':/restrittiva|compromesso/.test(k.n)?'Permesso senza condizioni solo nelle prime otto settimane':/abort|ottavo emend|gravidanza/.test(k.n)?'Resta permesso in caso di violenza o pericolo per la salute':/morire|eutanasia|fine vita/.test(k.n)?'Al suo posto cure palliative gratuite per tutti':/two-child|tetto al sussidio/.test(k.n)?'Il sussidio pieno solo ai redditi più bassi':/matrimon|same/.test(k.n)?'Al suo posto un’unione civile con meno diritti':({giu:'Restano le garanzie decise dalla Corte costituzionale',dir:'Resta la tutela dalle discriminazioni più gravi',imm:'Eccezione per chi è nato o ha studiato nel Paese',fam:'Restano i diritti dei figli',sic:'Restano le pene per i casi più gravi'})[k.t],k=>({g:soften(k,.3,.15),pos:{}}),k=>/dir|giu|imm|fam|sic/.test(k.t)&&!k.sv&&!/quoziente/.test(k.n)],
+ ['ab_con',k=>k.t==='scu'?'Ogni scuola può mantenere la regola':'Restano i controlli pubblici essenziali',k=>({g:soften(k,.3,.15),pos:{},cost:.0003}),k=>/amb|ene|imp|ban|cul|scu|san|tra|ope/.test(k.t)&&!k.sv&&!k.tx&&!/contraccez|indebitamento|tetto di spesa|btp|titoli di stato/.test(k.n)],
  ['ab_leg',k=>'In vigore dalla prossima legislatura',k=>({g:soften(k,.15,.1),pos:{},soft:.6}),k=>k.t==='ist'],
  ['ab_tra',k=>'I dati già pubblici restano consultabili',k=>({g:soften(k,.25,.05),pos:{},cost:.0001}),k=>k.t==='ist'&&/document|lobb|trasparen/.test(k.n)],
  ['ab_ass',k=>'Aiuto a chi con le nuove regole non potrà votare',k=>({g:soften(k,.3,.1),pos:{},cost:.0003}),k=>k.t==='ist'&&/voto (per|a |da|dall|elett)/.test(k.n)],
@@ -321,7 +324,7 @@ const AB=[
  ['ab_acc',k=>'Uscita concordata con gli altri Paesi',k=>({g:soften(k,.25,.1),pos:{},soft:.4}),k=>k.t==='dif'&&!/leva|servizio|legittima|riserva|palestina|territoriale/.test(k.n)],
  ['ab_pes',k=>'Solo per chi fa lavori pesanti',k=>({g:{pen:-(k.g.pen||0)*.45,lav:.3,gio:.6,imp:.3},fc:-.6,pos:{}}),k=>k.sp&&PENS.test(k.n)&&k.g.pen>0],
  ['ab_ctb',k=>'Costo pagato con contributi più alti alle grandi aziende',k=>({g:{imp:-1,lav:.3},rc:.5,pos:{e:-.6}}),k=>k.sp&&k.t==='pen'&&k.bc>.02],
- ['ab_sco',k=>'Restano gli sconti per i redditi bassi',k=>({g:{pre:.6,lav:.5},fr:-.2,pos:{}}),k=>k.tx],
+ ['ab_sco',k=>/societ|corporat/.test(k.n)?'Aliquota bassa solo per le piccole imprese':/success/.test(k.n)?'Esenti le eredità piccole e medie':'Restano gli sconti per i redditi bassi',k=>({g:{pre:.6,lav:.5},fr:-.2,pos:{}}),k=>k.tx],
  ['ab_ent',k=>'Maggiori entrate a sanità e scuola',k=>({g:{pen:.5,stu:.4,dip:.3,lav:.2},cr:.4,pos:{}}),k=>k.tx],
  ['ab_vig',k=>'Al suo posto controlli più semplici sulle banche',k=>({g:{cet:.4,pen:.3,imp:-.3},cost:.0003,pos:{}}),k=>/dodd|glass|banc/.test(k.n)&&!k.money],
  ['ab_ter',k=>'Fondo per i territori che ci perdono',k=>({g:{rur:.9,agr:.2},cost:.01,pos:{}}),k=>k.t==='pa'],
@@ -532,13 +535,14 @@ function inEU(c){try{if(S&&S.intl&&S.intl.eu===0)return false;const o=CO();if(!o
 const REG={DE:['ai Länder','Länder'],AT:['ai Länder','Länder'],US:['agli Stati','Stati'],CA:['alle Province','Province'],CH:['ai Cantoni','Cantoni'],JP:['alle prefetture','prefetture'],ES:['alle Comunità autonome','Comunità autonome'],PL:['ai voivodati','voivodati'],NL:['alle province','province'],IE:['alle contee','contee'],UK:['alle nazioni e alle contee','nazioni e contee']};
 const PROV={US:'in ogni contea',UK:'in ogni contea',IE:'in ogni contea',DE:'in ogni distretto',AT:'in ogni distretto',PT:'in ogni distretto',PL:'in ogni distretto',FR:'in ogni dipartimento',JP:'in ogni prefettura',CH:'in ogni Cantone',GR:'in ogni regione',SE:'in ogni regione',DK:'in ogni regione',FI:'in ogni regione'};
 const EUHIDE=/fondi europei|deficit europeo|regole europee|difesa comune europea|\bBCE\b|Schengen|direttiva europea|con l’UE|Mercato europeo|protezione europea|europea respinta|in Europa$|piano europeo|Bollo europeo|Fondo europeo|Preferenza europea|Biglietto unico europeo|risorse proprie europee|banca centrale europea|allineati all’Europa/;
-const EUTXT=[[/le piattaforme europee piccole/,'le piattaforme nazionali piccole'],[/prodott([aei]) in Europa/,'prodott$1 nel Paese'],[/gruppi extraeuropei/,'gruppi stranieri'],[/i fornitori extraeuropei/,'i fornitori di Paesi a rischio'],[/fornitori solo europei/,'fornitori solo nazionali'],[/i partner europei/,'gli alleati'],[/gli alleati europei/,'gli alleati'],[/altri Paesi europei/,'altri Paesi alleati'],[/un grande gruppo europeo/,'un grande gruppo straniero'],[/alla media europea/,'alla media dei Paesi ricchi']];
+const EUTXT=[[/le piattaforme europee piccole/,'le piattaforme nazionali piccole'],[/prodott([aei]) in Europa/,'prodott$1 nel Paese'],[/gruppi extraeuropei/,'gruppi stranieri'],[/i fornitori extraeuropei/,'i fornitori di Paesi a rischio'],[/fornitori solo europei/,'fornitori solo nazionali'],[/i partner europei/,'gli alleati'],[/gli alleati europei/,'gli alleati'],[/altri Paesi europei/,'altri Paesi alleati'],[/un grande gruppo europeo/,'un grande gruppo straniero'],[/Anche alle europee e ai referendum/,'Anche ai referendum'],[/alla media europea/,'alla media dei Paesi ricchi']];
 const ITTXT=[[/Solo sotto una certa soglia Isee/,'Solo sotto una certa soglia di reddito'],[/sotto una soglia Isee/,'sotto una soglia di reddito'],[/Tetto ISEE per accedere/,'Tetto di reddito per accedere'],[/dal Ssn/,'dal servizio sanitario pubblico'],[/per la PA\b/,'per gli uffici pubblici'],[/per tutta la PA\b/,'in tutti gli uffici pubblici'],[/del Csm/,'del Consiglio dei magistrati'],[/taxi e Ncc/,'taxi e noleggio con conducente'],[/con il 2 per mille scelto dai contribuenti/,'con le donazioni indicate dai contribuenti'],[/nelle RSA/,'nelle case di riposo'],[/del questore/,'della polizia'],[/carabinieri forestali/,'guardie forestali'],[/gli italiani all’estero/,'i cittadini all’estero'],[/Borse per gli studenti del Sud che studiano al Nord/,'Borse per chi studia lontano da casa'],[/dei prodotti DOP/,'dei prodotti tipici'],[/sindaci e presidenti di regione/,'sindaci e governatori']];
 function place(nm,c){let t=nm;
  if(c!=='IT'){ITTXT.forEach(([a,b])=>t=t.replace(a,b));const R=REG[c];if(R)t=t.replace(/alle [Rr]egioni\b/,R[0]).replace(/\b[Rr]egioni e comuni/,R[1]+' e comuni');if(PROV[c])t=t.replace(/in ogni provincia/,PROV[c])}
  if(!inEU(c)){if(EUHIDE.test(t))return null;EUTXT.forEach(([a,b])=>t=t.replace(a,b))}
  if(/Nord Africa/.test(t)&&!/^(IT|ES|GR|PT|FR)$/.test(c))return null;
  if(c==='US'&&/anziché americano/.test(t))return null;
+ if(c==='US')t=t.replace(/al Parlamento/g,'al Congresso').replace(/del Parlamento/g,'del Congresso');
  return t}
 window.place142=place;
 const LN={imp:'Aiuti alle imprese più colpite',lav:'Indennizzi ai lavoratori colpiti',agr:'Indennizzi agli agricoltori colpiti',dip:'Compensi ai dipendenti pubblici colpiti',rur:'Aiuti ai piccoli centri colpiti'};
@@ -550,9 +554,11 @@ univItems=function(id){const l=law(id);if(!l)return[];const K=kind(l),A=AMD[id],
  if(lose&&!K.city&&/^(lav|imp|ene|amb|tra|pa|cas|ban)$/.test(K.t)&&!K.tx&&!/turist|parco pubblico|di nuovo|idriche|omicidio|caporal|subappalt|collettiv|precar|termine|pareggio|spending|eurobond|autostrade|pedaggi|sindacal|partecipaz|parita|contanti|cashback|brevi|notti|ammortizz|buyout|tfr|banche commerciali|glass|esproprio|disoccup|termovaloriz|limite di vel|velocita/.test(K.n)&&!(A&&A.it.some(it=>/indenn|compens|risarc/i.test(it.nm))))o.push({k:'_comp',nm:LN[Object.entries(g).filter(([a,x])=>/^(imp|lav|agr|dip|rur)$/.test(a)&&x<=-2).sort((a,b)=>a[1]-b[1])[0][0]],n:0,d:0,min:0,max:100,step:10,u:'%',grp:'Attuazione'});
  if(!K.city&&((K.t==='lav'&&!/omicidio|caporal/.test(K.n))||(K.t==='pen'&&PENS.test(K.n))||(/^(imp|ene|amb|tra|pa|ban)$/.test(K.t)&&((l.g||{}).lav<=-2||(l.g||{}).dip<=-2||/privatizz|acciai|industria dell auto|carbone|concorrenza/.test(K.n)))||/stipendi (di|degli)|dipendenti pubblici|merito/.test(K.n)&&!/magistrat|consigl|parlament|manager|dirigent/.test(K.n))&&!/partecipaz|sindacal|contratti collett/.test(K.n)&&!(A&&A.it.some(it=>/sindacat|parti sociali|contratti di categoria/i.test(it.nm))))o.push({k:'_par',nm:'Confronto preventivo con sindacati e imprese',tg:1,d:0,grp:'Attuazione'});
  return o};
+/* chi paga il pedaggio di una diga contro il mare? */
+const NOPPP=/dissesto|antisism|ciclabil|innalzamento|case di comunit|edilizia popolare|elettrificata/;
 const seen=new Map();
 emItems=function(id){const A=AMD[id];if(!A)return null;if(id==='irpef')return taxItems();const c=bc(),key=id+c+inEU(c);let v=seen.get(key);
- if(!v){v=[];A.it.forEach(it=>{if(!own(it)||it.k==='grad'||it.k==='part')return;const nm=place(it.nm,c);if(nm==null)return;v.push(nm===it.nm?it:Object.create(it,{nm:{value:nm,enumerable:true}}))});v=v.concat(univItems(id));seen.set(key,v)}
+ if(!v){v=[];A.it.forEach(it=>{if(!own(it)||it.k==='grad'||it.k==='part')return;if(it.k==='ppp'&&NOPPP.test(nz((law(id)||{}).name||'')))return;const nm=place(it.nm,c);if(nm==null)return;v.push(nm===it.nm?it:Object.create(it,{nm:{value:nm,enumerable:true}}))});v=v.concat(univItems(id));seen.set(key,v)}
  return v.length?v:null};
 /* una legge senza voci adatte non deve far cercare voci che non ci sono */
 const _def=emDef;emDef=function(id,pm){const o=_def.apply(this,arguments);if(!o)return AMD[id]&&id!=='irpef'?{}:o;const its=emItems(id);if(its&&id!=='irpef'){const ok=new Set(its.map(i=>i.k));Object.keys(o).forEach(k=>{if(!ok.has(k))delete o[k]})}return o};
@@ -582,8 +588,10 @@ const CLOK={
  naz:(l,K)=>!K.abr&&K.sp&&/^(pen|cas|fam)$/.test(K.t)&&!/ristruttur|superbonus|morosi|badanti|agile|aziendali|autonome/.test(K.n)&&!PENS.test(K.n)&&!K.rent&&!/studenti|infermier|sfratt|bagni/.test(K.n),
  val:(l,K)=>!K.abr&&(K.money&&(K.bc>=.01||K.tx||K.sg)||K.ban)&&!/^(dir|ist)$/.test(K.t)};
 const DUP={grad:/gradual|anni di adegua|due anni di tempo|in tre anni|primi cinque anni|anno di entrata/,sunset:/scade|a termine|limitat[ao] a|solo per cinque|legislatura|durata/,sper:/sperimenta|prova di/,ctrl:/controll|sanzion|multe|ispettor|ispezion/,pmi:/piccol[ei] (impres|azien|negoz)|sotto i (quindici|venti|25)|microimpres|artigian/,val:/valutaz|risultati|pubblicat[ie] ogni|misurabili|relazione/,sud:/\bsud\b|mezzogiorno|aree (interne|in ritardo)|piccoli (comuni|centri)|quartieri difficili/,fam:/figli|famiglie numerose/,loc:/region|comuni|decidono/,naz:/cittadinanza|residen/,tut:/licenz|lavorator|posto|dipendenti|indennita/};
+/* leggi che riguardano un posto solo: niente prova altrove, niente quote per gli altri territori */
+const LUOGO=/\b(capitale|venezia|roma|atene|vienna|bruxelles|quebec|brennero|anversa|taranto|genova|berlin[oa]|londra|parigi|corsica|gas russo)\b/;
 const cache=new Map();
-const okC=(c,l)=>{const b=law(l.id)||l;if(b.ct)return !CLOK[c];const key=c+b.id+bc();if(!cache.has(key)){const K=kind(b),its=emItems(b.id)||[];const t=nz(its.map(i=>i.nm).join(' | '));let ok=!!CLOK[c](b,K);if(ok&&DUP[c].test(t))ok=false;cache.set(key,ok)}return cache.get(key)};
+const okC=(c,l)=>{const b=law(l.id)||l;if(b.ct)return !CLOK[c];if(/^(sper|sud|loc)$/.test(c)&&LUOGO.test(nz(b.name)))return false;const key=c+b.id+bc();if(!cache.has(key)){const K=kind(b),its=emItems(b.id)||[];const t=nz(its.map(i=>i.nm).join(' | '));let ok=!!CLOK[c](b,K);if(ok&&DUP[c].test(t))ok=false;cache.set(key,ok)}return cache.get(key)};
 CLAUSES.forEach(c=>{const old=c.ok;c.ok=l=>{if(!l||!l.id||!law(l.id))return !old||old(l);if(((S&&S.lawCls&&S.lawCls[l.id])||[]).includes(c.id))return true;const b=law(l.id);if(b.ct)return !old||old(l);return okC(c.id,l)}});
 /* il costo di una clausola segue la taglia della legge */
 const mg=l=>Math.max(Math.abs(l.cost||0),Math.abs(l.rev||0)),CLP=(id,ap)=>{const c=CLAUSE[id];if(c)c.ap=ap};
@@ -602,12 +610,12 @@ window.clName142=CN;
 const E=s=>esc(s),f2=x=>{const a=Math.abs(x);return a<.005?'meno di 0,01':a<.1?a.toFixed(2).replace('.',','):fmt1(a)};
 const SIDE={e:['piace ai partiti di sinistra','piace ai partiti di mercato'],s:['piace ai progressisti','piace ai conservatori'],v:['piace agli europeisti','piace ai sovranisti']};
 function side(A,B){const d=['e','s','v'].map(a=>[a,((B.pos||{})[a]||0)-((A.pos||{})[a]||0)]).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]))[0];if(Math.abs(d[1])>=.15)return SIDE[d[0]][d[1]>0?1:0];if(JSON.stringify(A.reg||{})!==JSON.stringify(B.reg||{}))return 'aiuta le aree in ritardo';return ''}
-function delta(l0,v,it,a,b){const L=x=>composeLaw(l0,parOf(l0)?curLv(l0.id):null,clsOf(l0.id),{...v,[it.k]:x}),A=L(a),B=L(b),g={};new Set([...Object.keys(A.g||{}),...Object.keys(B.g||{})]).forEach(k=>{const d=((B.g||{})[k]||0)-((A.g||{})[k]||0);if(Math.abs(d)>=.1)g[k]=d});return {g,m:((B.cost||0)-(B.rev||0))-((A.cost||0)-(A.rev||0)),s:side(A,B)}}
+function delta(l0,v,it,a,b){const L=x=>composeLaw(l0,parOf(l0)?curLv(l0.id):null,clsOf(l0.id),{...v,[it.k]:x}),A=L(a),B=L(b),g={};new Set([...Object.keys(A.g||{}),...Object.keys(B.g||{})]).forEach(k=>{const d=((B.g||{})[k]||0)-((A.g||{})[k]||0);if(Math.abs(d)>=.1)g[k]=d});const dr=(B.rev||0)-(A.rev||0),dc=(B.cost||0)-(A.cost||0);return {g,m:dc-dr,r:Math.abs(dr)>Math.abs(dc),s:side(A,B)}}
 const GS={gio:'giovani',stu:'studenti',lav:'dipendenti',pre:'precari',pen:'pensionati',rur:'provincia',agr:'agricoltori',imp:'imprese',cet:'ceto medio',dip:'statali'};
 function hint(l0,v,it){try{const d=it.tg?delta(l0,v,it,0,1):delta(l0,v,it,it.min,it.max);const s=Object.entries(d.g).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
  const up=s.filter(x=>x[1]>0).slice(0,3).map(x=>(GS[x[0]]||GN[x[0]].name)),dn=s.filter(x=>x[1]<0).slice(0,3).map(x=>(GS[x[0]]||GN[x[0]].name));const o=[];
  if(up.length)o.push('<span class="ok">piace a '+E(up.join(', '))+'</span>');if(dn.length)o.push('<span class="ko">scontenta '+E(dn.join(', '))+'</span>');
- if(Math.abs(d.m)>=.0002)o.push((d.m>0?'costa ':'fa risparmiare ')+f2(d.m)+'% PIL');
+ if(Math.abs(d.m)>=.0002)o.push((d.r?(d.m>0?'toglie entrate per ':'porta entrate per '):d.m>0?'costa ':'fa risparmiare ')+f2(d.m)+'% PIL');
  if(!o.length&&d.s)o.push(d.s);if(!o.length)return '';return `<span class="note emh">${it.tg?'':'Se lo alzi: '}${o.join(' · ')}</span>`}catch(e){return ''}}
 window.emHint142=hint;
 emUI=function(l0,ro){const id=l0.id;const its=emItems(id);if(!its||!its.length)return '';if(S.ui.dr===id&&S.ui.drs===1&&!(S.ui.emo&&id in S.ui.emo))(S.ui.emo=S.ui.emo||{})[id]=true;const open=S.ui.emo&&S.ui.emo[id];const v=curEm(id),d0=emDef(id);const A=AMD[id],irp=id==='irpef';
@@ -628,9 +636,12 @@ if(typeof document!=='undefined'&&document.head){const st=document.createElement
 /* l’articolo 81 è della Costituzione italiana: altrove non si cita */
 if(typeof ccRisk==='function'){const _cr=ccRisk;ccRisk=function(){const r=_cr.apply(this,arguments);if(r&&r.why&&bc()!=='IT')r.why=r.why.map(w=>/ \(art\. 81\)/.test(w.nm)?{...w,nm:w.nm.replace(' (art. 81)','')}:w);return r}}
 
+/* i nomi propri restano maiuscoli anche dopo «Abrogare:» */
+LAWS.forEach(l=>{const m=/^Abrogare: (.*)$/.exec(l.name||'');if(m&&/^(\S+ Act\b|affordable Care|tax Cuts|medicare|social Security|dodd|inflation Red|americans|earned Inc|clean Air|glass|human Rights|jobs Act|national Living|universal Credit|deutschlandticket|bundestag|cassa per il Mezz|statuto dei lav)/.test(m[1]))l.name='Abrogare: '+m[1].charAt(0).toUpperCase()+m[1].slice(1)});
+
 /* leggi europee fuori dall’Europa: non si propongono */
 const NOTIN={industriadif:'US JP CA CH UK',basi:'US JP CH IE AT',trenninotte:'US JP CA IE',fondoeuropei:'US JP CA CH UK',esercitoeu:'US JP CA CH UK',mareNostrum:'US JP CA CH UK'};
-const _la=lawAvail;lawAvail=function(l){if(l&&NOTIN[l.id]&&NOTIN[l.id].split(' ').includes(bc()))return false;return _la.apply(this,arguments)};
+const _la=lawAvail;lawAvail=function(l){if(l&&/^(industriadif|esercitoeu|mareNostrum)$/.test(l.id)&&!inEU(bc()))return false;if(l&&NOTIN[l.id]&&NOTIN[l.id].split(' ').includes(bc()))return false;return _la.apply(this,arguments)};
 
 GUIDE131.push(()=>[['Emendamenti e clausole','Apri una legge, tocca «Modifica il testo» e poi «Misure»: trovi le scelte adatte a quella legge. Accanto a ognuna c’è scritto a chi piace, chi scontenta e quanto costa. Le abrogazioni hanno condizioni proprie, per esempio uscire in tre anni o lasciare il diritto a chi ce l’ha già. In «Clausole» compaiono solo quelle che hanno senso per quella legge: un divieto può essere graduale, un ponte no. Come pagare la spesa si decide nella copertura finanziaria.']]);
 })();

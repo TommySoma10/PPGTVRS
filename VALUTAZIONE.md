@@ -219,6 +219,13 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 152
+Ogni legge è stata controllata: segno e misura degli effetti, emendamenti, clausole, testi del Paese giusto.
+Misurato con `bots/prova-emendamenti.js`: 19 Paesi e 12 città (11.173 leggi, 1.621 diverse, 55.030 voci), 44 scenari storici (21.292 leggi), tutte le 274 città (37.142 leggi): 0 segnalazioni. La stessa prova sulla v151 (primo gruppo) trova fra l'altro 3.719 voci senza effetto, 3.846 voci che ribaltavano i conti, 2.132 casi con meno di tre voci.
+Misurato con `bots/prova-testo-legge.js` nel browser, larghezza telefono: 182 leggi aperte in 14 partite (governo e opposizione, chiaro e scuro), 902 misure e 525 clausole toccate, 0 difetti.
+Equilibrio (108 partite prima e 108 dopo, `bots/misura-v152-emendamenti.txt`): voto alle prime elezioni entro il margine d'errore in tutte le nove caselle. Le ultime correzioni (pensioni tedesche negli scenari, leggi europee fuori dall'Unione) sono arrivate dopo la misura.
+Non misurato: l'effetto degli emendamenti usati per vincere (i giocatori automatici usano le voci di base). Le prove automatiche trovano segni, misure e testi fuori posto, non se una voce è interessante: a mano ho riletto tutte le leggi di IT, US, DE, CH, JP, FR, UK, ES, PL, GR e delle città; degli altri nove Paesi solo quelle proprie, non quelle comuni a tutti.
+
 ## Stato alla versione 151
 Le leggi si scelgono per argomento (21 argomenti, 5 gruppi) invece che da un elenco unico di circa 500.
 Misurato con `bots/prova-argomenti.js`: 8 Paesi più 17 fra città e scenari, 1.276 argomenti aperti, 15.090 leggi viste, nessuna doppia o mancante.

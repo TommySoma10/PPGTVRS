@@ -1,0 +1,21 @@
+v152, effetti ed emendamenti controllati
+
+Giocatori automatici: stile competente, 2 legislature, 6 Paesi, 12 partite per casella. Prima (v151) -> dopo (v152)
+I giocatori automatici usano le leggi con le voci di base: non spuntano emendamenti ne clausole.
+diff   partito      voto 1a elezione %     voto ultima %          gradimento       leggi approvate
+easy   grande       35.3 -> 34.1 (err. 3.0)  29.5 -> 29.8           52.7 -> 51.1       72 ->   67
+easy   piccolo       8.3 ->  7.9 (err. 1.2)   8.3 ->  8.4            nan ->  nan        0 ->    0
+easy   opposizione  35.2 -> 35.6 (err. 2.3)  33.7 -> 31.6           58.4 -> 59.1       43 ->   40
+norm   grande       31.8 -> 29.6 (err. 2.6)  27.1 -> 26.3           50.8 -> 50.0       65 ->   58
+norm   piccolo       6.9 ->  6.8 (err. 1.0)   6.5 ->  7.2            nan ->  nan        0 ->    0
+norm   opposizione  29.4 -> 29.6 (err. 2.3)  28.9 -> 28.1           55.7 -> 56.5       24 ->   24
+hard   grande       26.2 -> 26.5 (err. 1.8)  26.2 -> 26.2           46.8 -> 48.6       30 ->   36
+hard   piccolo       5.0 ->  5.4 (err. 0.9)   5.4 ->  5.2            nan ->  nan        0 ->    0
+hard   opposizione  26.6 -> 25.6 (err. 2.1)  24.8 -> 25.2           55.8 -> 54.0       20 ->   10
+partite chiuse prima: 2 -> 2 su 108
+Paesi e 12 citta: PROVA EMENDAMENTI: Paesi e città 31 · leggi controllate 11173 (diverse 1621) · voci 55030 · clausole 32460 · minimo di voci per legge 3
+FALLITE 0
+Scenari storici: PROVA EMENDAMENTI: Paesi e città 44 · leggi controllate 21292 (diverse 765) · voci 109227 · clausole 63127 · minimo di voci per legge 3
+FALLITE 0
+Tutte le citta: PROVA EMENDAMENTI: Paesi e città 274 · leggi controllate 37142 (diverse 247) · voci 167791 · clausole 131568 · minimo di voci per legge 3
+FALLITE 0

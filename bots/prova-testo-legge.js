@@ -1,0 +1,20 @@
+/* Nel browser, larghezza telefono: apre «Modifica il testo», muove ogni cursore, tocca ogni casella e ogni clausola,
+   controlla che la scelta resti, che «Ripristina» la tolga, che nulla esca dallo schermo. Governo e opposizione, chiaro e scuro.
+   Uso: NODE_PATH=$(npm root -g) node bots/prova-testo-legge.js [index.html] */
+const {chromium}=require('playwright'),path=require('path');
+const F='file://'+path.resolve(process.argv[2]||path.join(__dirname,'..','index.html'));
+const CASI=[['IT','gov'],['DE','gov'],['UK','gov'],['US','gov'],['CH','gov'],['JP','gov'],['PL','gov'],['MIL','gov'],['IT','opp'],['FR','opp'],['ES','opp'],['IT2018','gov'],['UK2010','gov'],['DE2021','gov']];
+(async()=>{const b=await chromium.launch();let nl=0,ne=0,nc=0;const bad=[];
+ const prova=async([cid,ruolo],i)=>{const p=await b.newPage({viewport:{width:390,height:844}});const er=[];p.on('pageerror',e=>er.push(e.message));await p.goto(F);
+  const ids=await p.evaluate(([cid,ruolo,dark])=>{SETUP.cid=cid;SETUP.pid=ruolo==='gov'?C[cid].gov.pm:C[cid].parties.map(p=>p.id).find(k=>k!==C[cid].gov.pm&&!C[cid].gov.cab.includes(k)&&!C[cid].gov.sup.includes(k));SETUP.mode='now';act('start');if(S.screen==='campaign'){S.screen='gov';S.camp=null}S.modal=null;S.queue=[];if(dark)document.documentElement.setAttribute('data-theme','dark');act('tab','leg');const L=LAWS.filter(l=>!l.ct&&lawAvail(l)&&l.id!=='irpef'&&!S.passed.includes(l.id));const o=[];for(let k=0;k<L.length;k+=Math.max(1,Math.floor(L.length/12)))o.push(L[k].id);return o},[cid,ruolo,i%2]);
+  for(const id of ids){const r=await p.evaluate(([id,opp])=>{const go=n=>{if(!opp)return act('drstep',String(n));S.ui.emo={};S.ui.open={};if(n===1)act('emopen',id);if(n===2)act('clopen',id)};const o={v:0,c:0,b:[]};const w=()=>document.documentElement.scrollWidth>391;const fire=(e,t)=>e.dispatchEvent(new Event(t,{bubbles:true}));
+    S.modal=null;S.queue=[];if(opp){act('tab','leg');act('lcat','');act('lcat',LTH.of(LAWS.find(x=>x.id===id)));S.ui.lo=null;act('lopen',id)}else act('dropen',id);go(1);
+    const ks=[...document.querySelectorAll('[data-em],[data-emt]')].map(e=>e.dataset.em?['em',e.dataset.em]:['emt',e.dataset.emt]);if(!ks.length)o.b.push('nessuna misura');if(w())o.b.push('misure fuori schermo');
+    ks.forEach(([a,v])=>{const e=document.querySelector(`[data-${a}="${v}"]`);if(!e){o.b.push('sparita '+v);return}const k=v.slice(v.indexOf(':')+1),old=curEm(id)[k];if(a==='em'){e.value=+e.value>=+e.max?e.min:e.max;fire(e,'input');fire(e,'change')}else{e.checked=!e.checked;fire(e,'input');fire(e,'change')}if(!!curEm(id)[k]===!!old&&curEm(id)[k]==old)o.b.push('non cambia '+v);o.v++});
+    act('emreset',id);const d=emDef(id),c=curEm(id);if(ks.some(([a,v])=>{const k=v.slice(v.indexOf(':')+1);return +(c[k]||0)!==+(d[k]||0)}))o.b.push('Ripristina non riporta ai valori di base');
+    go(2);if(w())o.b.push('clausole fuori schermo');[...document.querySelectorAll('[data-cl]')].map(e=>e.dataset.cl).forEach(v=>{const e=document.querySelector(`[data-cl="${v}"]`);if(!e){o.b.push('clausola sparita '+v);return}const k=v.slice(v.indexOf(':')+1),was=clsOf(id).includes(k);e.checked=!e.checked;fire(e,'input');fire(e,'change');if(clsOf(id).includes(k)===was)o.b.push('clausola che non cambia '+v);o.c++});
+    go(3);if(w())o.b.push('impatto fuori schermo');const t=document.body.innerText;if(/undefined|NaN|\[object/.test(t))o.b.push('testo rotto');go(4);if(w())o.b.push('presenta fuori schermo');return o},[id,ruolo==='opp']).catch(e=>({v:0,c:0,b:[e.message.split('\n')[0]]}));
+   nl++;ne+=r.v;nc+=r.c;r.b.forEach(x=>bad.push([cid,ruolo,id,x].join(' ')))}
+  er.forEach(x=>bad.push([cid,ruolo,'errore',x].join(' ')));await p.close()};
+ const q=CASI.map((c,i)=>[c,i]);await Promise.all([0,1,2].map(async()=>{while(q.length){const [c,i]=q.shift();try{await prova(c,i)}catch(e){bad.push(c.join(' ')+' '+e.message.split('\n')[0])}}}));
+ console.log(`PROVA TESTO DELLA LEGGE: leggi aperte ${nl}, misure toccate ${ne}, clausole toccate ${nc}`);bad.slice(0,40).forEach(x=>console.log('NO '+x));console.log('FALLITE '+bad.length);await b.close()})();
