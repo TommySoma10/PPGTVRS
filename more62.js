@@ -109,7 +109,7 @@ const BLC={san_pers:'Servizi sociali: personale e assistenti',san_osp:'Strutture
 const BL0={};BL.forEach(l=>BL0[l.k]=l.nm);
 const BM0=BM.slice();
 const BMC=[['cm_tari','Taglio della Tari','Entrate','Tariffa rifiuti più leggera per famiglie e negozi.',{tl_cun:-.05,tl_cim:-.03},{lav:2,imp:2,cet:1}],
- ['cm_addiz','Aumento dell’addizionale Irpef','Entrate','Qualche euro in più per i redditi medio-alti.',{tl_irp:.06},{lav:-2,cet:-3,imp:-1}],
+ ['cm_addiz','Aumento dell’addizionale Irpef','Entrate','Una piccola somma in più per i redditi medio-alti.',{tl_irp:.06},{lav:-2,cet:-3,imp:-1}],
  ['cm_imu','Aliquote IMU più alte sulle seconde case','Entrate','Più gettito dagli immobili non abitati.',{pat_imm:.05},{cet:-2,pen:-1,imp:-2}],
  ['cm_sosta','Più parcheggi a pagamento e ticket di accesso','Entrate','Costa guidare in centro, il trasporto pubblico ci guadagna.',{iva_car:.04},{rur:-2,imp:-2,gio:1}],
  ['cm_tpl','Potenziamento di bus e tram','Spesa','Più corse e mezzi nuovi.',{inf_fer:.06},{gio:3,lav:3,stu:3}],

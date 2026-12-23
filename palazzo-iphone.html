@@ -672,7 +672,7 @@ const LAWS=[
  {id:'extra',name:'Tassa sugli extraprofitti',d:'Prelievo straordinario su banche ed energia.',pos:{e:-6},rev:.3,g:{lav:4,gio:2,pen:2,imp:-8,cet:-1},x:{prem:-5}},
  {id:'sanita',name:'Piano straordinario per la sanità',d:'Assunzioni di medici e infermieri, liste d’attesa più corte.',pos:{e:-3},cost:.4,g:{pen:6,lav:3,cet:2,gio:2}},
  {id:'canna',name:'Legalizzazione della cannabis',not:['DE'],d:'Vendita regolata dallo Stato in negozi autorizzati.',pos:{s:-8},rev:.1,g:{gio:7,cet:1,pen:-6,rur:-5}},
- {id:'patrim',name:'Imposta sui grandi patrimoni',d:'Prelievo annuo sui patrimoni sopra i 3 milioni.',pos:{e:-8},rev:.4,g:{lav:4,gio:3,imp:-7,cet:-3},x:{gpot:-.03}},
+ {id:'patrim',name:'Imposta sui grandi patrimoni',d:'Prelievo annuo sui patrimoni sopra i 3 milioni di euro.',pos:{e:-8},rev:.4,g:{lav:4,gio:3,imp:-7,cet:-3},x:{gpot:-.03}},
  {id:'premier',name:'Premierato',only:['IT'],cap:2,d:'Elezione diretta del Presidente del Consiglio. Riforma costituzionale.',pos:{s:4,v:4},g:{rur:2,pen:2,gio:-3,cet:-1},party:{PL:4,LEGA:2,PDP:-3,AVS:-3}},
  {id:'carriere',name:'Separazione delle carriere',only:['IT'],d:'Giudici e pubblici ministeri con percorsi distinti.',pos:{s:3},g:{cet:1,imp:2,gio:-1},party:{FP:4,CR:2}},
  {id:'ponte',name:'Ponte sullo Stretto di Messina',only:['IT'],d:'Il collegamento stabile tra Calabria e Sicilia.',pos:{e:2},cost:.15,g:{imp:3,rur:1},reg:{SU:.12,IS:.2,NO:-.05,NE:-.05},x:{gpot:.01},party:{LEGA:2}},
@@ -698,7 +698,7 @@ const LAWS=[
 const LAGG={FR:['HDF','GES','OM'],NL:['GRO','LIM'],PL:['PK','LU','WM'],IT:['CAM','PUG','CAL','SIC','BAS','SAR','MOL'],DE:['OS'],ES:['AN','CM','RE'],UK:['NO','WA'],GR:['EMT','WMA','EPI'],PT:['ALE','NOR']};
 [['iva','Taglio dell’IVA','eco','Riduzione dell’aliquota IVA ordinaria su tutti gli acquisti.',{e:2},{pen:3,lav:3,gio:2,pre:2},{rev:-.4,x:{infl:-.1}}],
  ['irpef','Riforma dell’imposta sul reddito','eco','Ridisegna scaglioni, aliquote e soglia esente dell’imposta sui redditi: vedi subito chi ci guadagna e quanto costa.',{},{},{}],
- ['succ','Imposta di successione sui grandi patrimoni','eco','Tassa le eredità oltre il milione.',{e:-6},{imp:-3,cet:-3,pen:-2,lav:1,gio:2,stu:1},{rev:.1}],
+ ['succ','Imposta di successione sui grandi patrimoni','eco','Tassa le eredità oltre 1 milione di euro.',{e:-6},{imp:-3,cet:-3,pen:-2,lav:1,gio:2,stu:1},{rev:.1}],
  ['evasione','Tetto ai contanti contro l’evasione','eco','Oltre una soglia si paga solo con strumenti tracciabili.',{e:-3},{imp:-4,pre:-3,cet:-1,lav:2,dip:2},{rev:.2}],
  ['condono','Condono fiscale','eco','Chi ha debiti con il fisco li chiude pagandone una parte.',{e:4,s:2},{imp:4,pre:3,cet:-1,lav:-2,dip:-2},{x:{debt:-.4,prem:3}}],
  ['zucchero','Tassa sulle bevande zuccherate','soc','Un’imposta sulle bibite con zuccheri aggiunti.',{s:-2},{lav:-1,pen:-1,imp:-1},{rev:.03}],
@@ -775,7 +775,7 @@ const PAR={
  pensant:{all:{n:()=>RET_AGE[CID()],d:()=>RET_AGE[CID()]-3,min:()=>Math.floor(RET_AGE[CID()]-5),max:()=>Math.floor(RET_AGE[CID()]-1),step:1,u:'anni'},nm:v=>'Pensione anticipata a '+fv(v)},
  nato:{all:{n:()=>CO().spend.dif,d:3.5,min:2,max:5,step:.1,u:'% del PIL'},cost:(v,P)=>v-P.n,nm:v=>'Spesa militare al '+fv(v)},
  extra:{all:{n:0,d:25,min:10,max:50,step:5,u:'%'},nm:v=>'Tassa sugli extraprofitti al '+fv(v)},
- patrim:{all:{n:0,d:1,min:.5,max:3,step:.25,u:'%'},nm:v=>'Imposta dell’'+fv(v)+' sui patrimoni oltre 3 milioni'},
+ patrim:{all:{n:0,d:1,min:.5,max:3,step:.25,u:'%'},nm:v=>'Imposta dell’'+fv(v)+' sui patrimoni oltre 3 milioni di euro'},
  reddito:{all:{n:0,d:600,min:300,max:900,step:50,u:'{c} al mese'},nm:v=>'Reddito minimo di '+fv(v)},
  cuneo:{all:{n:0,d:3,min:1,max:6,step:.5,u:'punti'},nm:v=>'Taglio del cuneo fiscale di '+fv(v)},
  sanita:{all:{n:0,d:.4,min:.2,max:1.2,step:.1,u:'% del PIL'},cost:v=>v,nm:v=>'Piano per la sanità da '+fv(v)},
@@ -784,7 +784,7 @@ const PAR={
  jornada:{ES:{n:40,d:37.5,min:35,max:39,step:.5,u:'ore'},nm:v=>'Settimana lavorativa a '+fv(v)},
  iva:{all:{n:0,d:2,min:1,max:5,step:.5,u:'punti'},nm:v=>'IVA ordinaria ridotta di '+fv(v)},
  irpef_old:{all:{n:()=>TOPR[CID()],d:()=>TOPR[CID()]-4,min:()=>TOPR[CID()]-10,max:()=>TOPR[CID()]+8,step:1,u:'%'},nm:v=>'Aliquota massima sul reddito al '+fv(v)},
- succ:{all:{n:0,d:15,min:5,max:40,step:5,u:'%'},nm:v=>'Imposta di successione al '+fv(v)+' oltre il milione'},
+ succ:{all:{n:0,d:15,min:5,max:40,step:5,u:'%'},nm:v=>'Imposta di successione al '+fv(v)+' oltre 1 milione di euro'},
  evasione:{all:{n:5000,d:1000,min:500,max:3000,step:250,u:'{c}'},nm:v=>'Contanti limitati a '+fv(v)},
  zucchero:{all:{n:0,d:10,min:5,max:40,step:5,u:'centesimi al litro'},nm:v=>'Tassa sulle bevande zuccherate di '+fv(v)},
  carbon:{all:{n:0,d:60,min:20,max:150,step:10,u:'{c} a tonnellata'},nm:v=>'Carbon tax a '+fv(v)},
@@ -809,7 +809,7 @@ const PAR={
  bonusedil:{all:{n:0,d:65,min:30,max:110,step:5,u:'%'},nm:v=>'Bonus edilizio del '+fv(v)},
  servmil:{all:{n:0,d:6,min:2,max:12,step:1,u:'mesi'},nm:v=>'Servizio civile o militare obbligatorio di '+fv(v)}};
 const TOPR={FR:45,NL:49.5,PL:32,IT:43,DE:45,ES:47,UK:45,GR:44,PT:48},PAT={FR:10,NL:10,PL:10,IT:10,DE:10,ES:112,UK:14,GR:14,PT:28},CIT={FR:10,NL:10,PL:10,IT:10,DE:5,ES:10,UK:6,GR:7,PT:10};
-function fv(v){const u=String(fv.u||'').replace('{c}',CO().cur);const n=(+v).toLocaleString('it-IT',{maximumFractionDigits:2,useGrouping:Math.abs(v)>=10000});return u.startsWith('%')?n+u:u?n+' '+u:n}
+function fv(v){const u=String(fv.u||'').replace('{c}',CO().cur);const n=(+v).toLocaleString('it-IT',{maximumFractionDigits:CO().mon?4:2,useGrouping:Math.abs(v)>=10000});return u.startsWith('%')?n+u:u?n+' '+(n==='1'?u.replace(/^milioni/,'milione').replace(/^miliardi/,'miliardo'):u):n}
 function parOf(l){const P=PAR[l&&l.id];if(!P)return null;const c=P[CID()]||P.all;if(!c)return null;const o={};Object.keys(c).forEach(k=>o[k]=typeof c[k]==='function'?c[k]():c[k]);o.nm=P.nm;o.cost=P.cost;return o}
 function lvName(P,v){fv.u=P.u;const t=P.nm(v);fv.u='';return t}
 function defLv(l){const P=parOf(l);if(!P)return null;const d=Math.round(P.d/P.step)*P.step;return clamp(+d.toFixed(2),P.min,P.max)}
@@ -1013,7 +1013,7 @@ const CEV=[
  {id:'alluvione',t:'Un’alluvione',tx:()=>'Un’alluvione colpisce '+rname(pickRegion())+'. La campagna si ferma per un giorno.',ch:[['Corri sul posto con gli stivali',()=>{if(ROLL()<.65){ch(S.me,.08);gm(S.me,'rur',.03);return 'Ti vedono spalare il fango con i volontari.'}ch(S.me,-.08);return 'Ti accusano di passerella elettorale.'}],['Sospendi la campagna per rispetto',()=>{S.camp.act=Math.max(0,S.camp.act-1);ch(S.me,.04);return 'Un gesto apprezzato, ma perdi un’azione.'}]]},
  {id:'confronto',t:'Il confronto tra i candidati premier',tx:()=>'Una rete propone un confronto a due tra i primi due leader nei sondaggi.',cond:()=>{const sh=S.camp.polls||{};const t=Object.keys(sh).filter(p=>!S.P[p].np).sort((a,b)=>sh[b]-sh[a]).slice(0,2);return t.includes(S.me)},ch:[['Accetta',()=>{const perf=gauss()*.3+(me().ch-5)*.05+trDeb(S.me);if(perf>0){GROUPS.forEach(g=>gm(S.me,g.id,.02));return 'Vinci il confronto secondo i sondaggi istantanei.'}GROUPS.forEach(g=>gm(S.me,g.id,-.015));return 'Il tuo avversario è più convincente.'}],['Rifiuta',()=>{GROUPS.forEach(g=>gm(S.me,g.id,-.006));return 'Ti accusano di scappare dal confronto.'}]]},
  {id:'candidato',t:'Un candidato imbarazzante',tx:()=>'Un tuo candidato in lista ha scritto in passato messaggi offensivi, ora ripescati.',ch:[['Lo ritiri dalla lista',()=>{S.unity=Math.max(0,S.unity-2);return 'Caso chiuso, qualche mugugno tra i militanti.'}],['Lo difendi',()=>{if(ROLL()<.4)return 'La storia si sgonfia.';ch(S.me,-.12);return 'Ogni giorno esce un nuovo messaggio.'}]]},
- {id:'crowd',t:'Una raccolta fondi dal basso',tx:()=>'I tuoi sostenitori propongono una raccolta online con piccole donazioni.',ch:[['Lanciala',()=>{const v=1+Math.round(RNG()*3);S.camp.funds+=v;gm(S.me,'gio',.01);return '+'+v+' milioni da decine di migliaia di piccoli donatori.'}],['Meglio di no',()=>'Resti concentrato sul resto.']]},
+ {id:'crowd',t:'Una raccolta fondi dal basso',tx:()=>'I tuoi sostenitori propongono una raccolta online con piccole donazioni.',ch:[['Lanciala',()=>{const v=1+Math.round(RNG()*3);S.camp.funds+=v;gm(S.me,'gio',.01);return '+'+v+' mln € da decine di migliaia di piccoli donatori.'}],['Meglio di no',()=>'Resti concentrato sul resto.']]},
  {id:'gaffe',t:'Gaffe in diretta',tx:()=>'Una tua frase infelice in un’intervista diventa virale.',
   ch:[['Chiedi scusa subito',()=>{ch(S.me,-.1);return 'Le scuse chiudono il caso in fretta.'}],
       ['Rilancia e non arretrare',()=>{if(ROLL()<.45){ch(S.me,.2);return 'La tua base apprezza la grinta.'}ch(S.me,-.45);return 'Il caso monta per giorni. Un disastro.'}]]},
@@ -1039,7 +1039,7 @@ const CEV=[
  {id:'csond',t:'Un sondaggio a sorpresa',tx:()=>'Un istituto serio ti dà tre punti sopra la media. I giornalisti ti chiedono se ci credi.',
   ch:[['Cavalca l’onda: «possiamo vincere»',()=>{if(ROLL()<.6){GROUPS.forEach(g=>gm(S.me,g.id,.012));return 'L’entusiasmo è contagioso: altri elettori salgono sul carro.'}ch(S.me,-.06);return 'Sembri arrogante. Il sondaggio successivo ti ridimensiona.'}],
       ['Prudenza: «l’unico sondaggio è il voto»',()=>{S.unity=Math.min(100,S.unity+3);gm(S.me,'cet',.015);return 'Il partito resta concentrato.'}],
-      ['Sfruttalo per raccogliere fondi',()=>{S.camp.funds+=3;return 'I donatori rispondono: +3 milioni.'}]]},
+      ['Sfruttalo per raccogliere fondi',()=>{S.camp.funds+=3;return 'I donatori rispondono: +3 mln €.'}]]},
  {id:'cstar',t:'Una star vuole sostenerti',tx:()=>'Un cantante amatissimo dai giovani si offre di salire sul palco con te.',
   ch:[['Sul palco insieme al prossimo comizio',()=>{gm(S.me,'gio',.05);gm(S.me,'stu',.04);if(ROLL()<.7)return 'Piazza piena e video virali.';ch(S.me,-.08);return 'Spuntano sue vecchie dichiarazioni imbarazzanti. Polemica.'}],
       ['Basta un post sui social',()=>{gm(S.me,'gio',.025);return 'Un piccolo aiuto, senza rischi.'}],
@@ -1051,7 +1051,7 @@ const CEV=[
  {id:'cvol',t:'Boom di volontari',tx:()=>'Dopo l’ultimo comizio le iscrizioni ai comitati sono triplicate.',
   ch:[['Porta a porta in due regioni',()=>{const a=pickRegion(),b=pickRegion();camp(S.me,a,.06);camp(S.me,b,.06);return 'Migliaia di porte bussate in '+rname(a)+(a!==b?' e '+rname(b):'')+'.'}],
       ['Mobilitazione online',()=>{gm(S.me,'gio',.04);gm(S.me,'stu',.03);return 'I tuoi contenuti dominano i social per giorni.'}],
-      ['Trasformali in donatori',()=>{S.camp.funds+=3;return 'Piccole donazioni: +3 milioni.'}]]},
+      ['Trasformali in donatori',()=>{S.camp.funds+=3;return 'Piccole donazioni: +3 mln €.'}]]},
  {id:'cfab',t:'Una fabbrica annuncia la chiusura',tx:c=>'In '+rname(c.r)+' una multinazionale chiude uno stabilimento: 800 posti a rischio.',ctx:()=>({r:pickRegion()}),
   ch:[['Vai ai cancelli con gli operai',c=>{camp(S.me,c.r,.07);gm(S.me,'lav',.04);return 'Le immagini con i lavoratori aprono i TG.'}],
       ['Proponi un piano con le imprese',c=>{gm(S.me,'imp',.04);gm(S.me,'lav',.02);camp(S.me,c.r,.03);return 'Sembri concreto e affidabile.'}],
@@ -1970,15 +1970,15 @@ const OPPS=[
  {id:'pod',t:'Podcast seguitissimo dai giovani',d:()=>'Un’ora senza filtri con un creator da milioni di ascolti.',a:1,go:()=>{gm(S.me,'gio',.06);gm(S.me,'stu',.05);if(ROLL()<.2){ch(S.me,.1);return 'una tua battuta diventa un meme.'}return 'ottimi ascolti tra gli under 30.'}},
  {id:'fiera',t:'Fiera agricola',d:c=>'Ti invitano alla grande fiera agricola di '+rname(c.r)+'.',ctx:()=>({r:pickRegion()}),a:1,go:c=>{gm(S.me,'agr',.06);gm(S.me,'rur',.03);camp(S.me,c.r,.04);return 'strette di mano tra trattori e stand.'}},
  {id:'fabb',t:'Visita a una fabbrica',d:c=>'I delegati di uno stabilimento di '+rname(c.r)+' ti invitano in mensa.',ctx:()=>({r:pickRegion()}),a:1,go:c=>{gm(S.me,'lav',.06);camp(S.me,c.r,.05);if(me().pos[0]>=5&&ROLL()<.35){ch(S.me,-.06);return 'qualche fischio per le tue idee sul lavoro.'}return 'applausi in mensa.'}},
- {id:'impr',t:'Assemblea degli industriali',d:()=>'Sei invitato a parlare all’assemblea annuale delle imprese.',a:1,go:()=>{gm(S.me,'imp',.06);gm(S.me,'pre',.02);S.camp.funds+=1;if(me().pos[0]<=-5)gm(S.me,'lav',-.01);return 'platea attenta e un milione di contributi.'}},
+ {id:'impr',t:'Assemblea degli industriali',d:()=>'Sei invitato a parlare all’assemblea annuale delle imprese.',a:1,go:()=>{gm(S.me,'imp',.06);gm(S.me,'pre',.02);S.camp.funds+=1;if(me().pos[0]<=-5)gm(S.me,'lav',-.01);return 'platea attenta e 1 mln € di contributi.'}},
  {id:'anz',t:'Pranzo in un centro anziani',d:()=>'Un circolo di pensionati ti invita a pranzo.',a:1,go:()=>{gm(S.me,'pen',.07);return 'ti ascoltano per ore.'}},
  {id:'uni',t:'Incontro all’università',d:()=>'Un collettivo studentesco ti invita a un dibattito in aula magna.',a:1,go:()=>{gm(S.me,'stu',.07);gm(S.me,'gio',.02);if(me().pos[1]>=5&&ROLL()<.4){ch(S.me,-.06);return 'contestazione rumorosa all’ingresso.'}return 'aula piena e domande vere.'}},
- {id:'festa',t:'Festa del partito',d:c=>'Una grande festa popolare del partito in '+rname(c.r)+'.',ctx:()=>{const rs=computeShares().reg;const ok=CO().regions.filter(r=>!r.fixed&&regionPresent(me(),r));const r=ok.sort((a,b)=>(rs[b.id][S.me]||0)-(rs[a.id][S.me]||0))[0];return {r:(r||ok[0]||CO().regions[0]).id}},a:1,go:c=>{camp(S.me,c.r,.07);S.unity=Math.min(100,S.unity+3);S.camp.funds+=1;return 'militanti carichi e un milione dalle cucine.'}},
+ {id:'festa',t:'Festa del partito',d:c=>'Una grande festa popolare del partito in '+rname(c.r)+'.',ctx:()=>{const rs=computeShares().reg;const ok=CO().regions.filter(r=>!r.fixed&&regionPresent(me(),r));const r=ok.sort((a,b)=>(rs[b.id][S.me]||0)-(rs[a.id][S.me]||0))[0];return {r:(r||ok[0]||CO().regions[0]).id}},a:1,go:c=>{camp(S.me,c.r,.07);S.unity=Math.min(100,S.unity+3);S.camp.funds+=1;return 'militanti carichi e 1 mln € dalle cucine.'}},
  {id:'infl',t:'Diretta con un influencer',d:()=>'Una diretta sui social con un influencer molto seguito.',f:1,go:()=>{gm(S.me,'gio',.05);if(ROLL()<.5){ch(S.me,.06);return 'diretta vista da due milioni di persone.'}return 'qualche visualizzazione, niente di più.'}},
  {id:'quot',t:'Intervista a un grande quotidiano',d:()=>'Due pagine di intervista sul quotidiano più letto.',a:1,go:()=>{gm(S.me,'cet',.04);gm(S.me,'dip',.03);gm(S.me,'pen',.02);return 'il tuo programma spiegato con calma.'}},
  {id:'sind',t:'Sindaci di due regioni',d:c=>'I sindaci di '+rname(c.a)+' e '+rname(c.b)+' ti chiedono un incontro.',ctx:()=>{const a=pickRegion();let b=pickRegion();for(let i=0;i<5&&b===a;i++)b=pickRegion();return {a,b}},a:1,go:c=>{camp(S.me,c.a,.045);camp(S.me,c.b,.045);return 'un impegno concreto per i loro territori.'}},
  {id:'volo',t:'Volontari pronti',d:()=>'I comitati locali hanno raccolto nuovi volontari: organizzali e guadagni un’azione.',a:0,go:()=>{S.camp.act++;return 'un’azione in più questa settimana.'}},
- {id:'gala',t:'Cena con grandi donatori',d:()=>'Una cena riservata con alcuni grandi finanziatori.',a:1,go:()=>{const v=4+Math.round(RNG()*3);S.camp.funds+=v;gm(S.me,'lav',-.015);return '+'+v+' milioni, ma qualcuno parla di cena dei ricchi.'}},
+ {id:'gala',t:'Cena con grandi donatori',d:()=>'Una cena riservata con alcuni grandi finanziatori.',a:1,go:()=>{const v=4+Math.round(RNG()*3);S.camp.funds+=v;gm(S.me,'lav',-.015);return '+'+v+' mln €, ma qualcuno parla di cena dei ricchi.'}},
  {id:'vip',t:'Appoggio di un campione dello sport',d:()=>'Un campione molto popolare è pronto a farsi vedere con te.',f:2,go:()=>{gm(S.me,'gio',.03);gm(S.me,'cet',.02);gm(S.me,'rur',.02);ch(S.me,.08);return 'foto ovunque.'}},
  {id:'mercato',t:'Giro tra i mercati rionali',d:c=>'Una mattinata tra i banchi dei mercati di '+rname(c.r)+'.',ctx:()=>({r:pickRegion()}),a:1,go:c=>{camp(S.me,c.r,.06);gm(S.me,'pre',.02);return 'chiacchiere e foto con i commercianti.'}}
 ];
@@ -1994,7 +1994,7 @@ function campAction(kind,arg){
   if(x<.15){m*=1.5;tag=' Piazza strapiena: le immagini aprono i TG.';GROUPS.forEach(g=>gm(S.me,g.id,.006))}else if(x>.93){m*=.5;tag=' Contestatori rumorosi rovinano l’evento.'}
   m*=cst('rally');const EST=campEst(r,m);camp(S.me,r,m);c.visits=c.visits||{};c.visits[r]=(c.visits[r]||0)+1;c.act--;c.wlog.push((big?'Grande evento in piazza: ':'Comizio: ')+rname(r)+', circa +'+fmt1(EST)+' punti nella regione.'+tag)}
  if(kind==='spot'){if(c.funds<2)return;c.funds-=2;gm(S.me,arg,.06*trM(S.me,'spot')*cst('spot'));c.wlog.push('Spot TV rivolto a: '+GN[arg].name.toLowerCase()+'.')}
- if(kind==='funds'){const v=2+Math.round(RNG()*3);c.funds+=v;c.act--;c.wlog.push('Cene di raccolta fondi: +'+v+' milioni.')}
+ if(kind==='funds'){const v=2+Math.round(RNG()*3);c.funds+=v;c.act--;c.wlog.push('Cene di raccolta fondi: +'+v+' mln €.')}
  if(kind==='theme'){S.sal[arg]=Math.min(1.7,S.sal[arg]+(c.agenda!=null&&AGENDA[c.agenda][1]===arg?.25:.15));c.act--;c.wlog.push('Porti al centro del dibattito il tema: '+AXES[arg].toLowerCase()+'.')}
  if(kind==='attack'){const af=atkAff(arg),sz=clamp(Math.sqrt(((c.polls||{})[arg]||.08)/.12),.6,1.5),k=.04*cst('attack')*CPB()*sz;GROUPS.forEach(g=>{gm(arg,g.id,-k);gm(S.me,g.id,k*af*.8-.005)});S.rel[arg]-=8;bump(arg,S.me,-6);c.attacked=c.attacked||{};c.attacked[arg]=S.me;c.act--;c.wlog.push('Attacco frontale a '+pn(arg)+(af>=.45?': i suoi elettori, che ti sono vicini, iniziano a guardare da te.':af>=.25?'.':': ma i suoi elettori sono lontani da te e ne guadagni poco.'))}
  if(kind==='move'){const [a,dir]=arg;me().pos[a]=clamp(me().pos[a]+dir,-10,10);ch(S.me,hasT(S.me,'camal')?-.06:-.15);S.unity-=hasT(S.me,'camal')?1:2;c.act--;c.wlog.push('Il programma si sposta verso '+AXLAB[a][dir>0?1:0]+' su '+AXES[a].toLowerCase()+'.')}
@@ -2577,7 +2577,7 @@ function refcampModal(m){const I=refInfo(m);const kick=m.rt==='conf'?'Referendum
 const EPG={PPE:['Popolari (PPE)','#3a6fc4'],SD:['Socialisti (S&D)','#d6303f'],REN:['Liberali (Renew)','#f2b400'],VER:['Verdi e regionalisti','#3fa34d'],SIN:['Sinistra','#9b1b30'],ECR:['Conservatori (ECR)','#1f3d7a'],PFE:['Patrioti (PfE)','#2b2b6b'],ESN:['Sovranisti (ESN)','#5a3a1a'],NI:['Non iscritti','#9aa3ad']};
 const EPBASE={PPE:188,SD:136,PFE:84,ECR:78,REN:77,VER:53,SIN:46,ESN:25,NI:33};
 const EPSEATS={IT:76,DE:96,ES:61,FR:81,PL:53,NL:31,GR:21,PT:21};
-const isEU=()=>isEuro()||['PL','SE','DK'].includes(CID())||(CID()==='UK'&&YR0()<2020)||(CID()==='IT'&&YR0()>=1993);
+const isEU=()=>(S&&S.intl&&S.intl.eu!=null)?!!S.intl.eu:isEuro()||['PL','SE','DK','DE'].includes(CID())||(CID()==='UK'&&YR0()<2020)||(CID()==='IT'&&YR0()>=1993);
 function epGroup(p){const P=S.P[p];if(!P||P.np||P.fixed)return 'NI';const f=(P.fam||'').toLowerCase();const q=P.pos;
  if(/autonom|indipendent|regional|minoranz|nazionalismo basco/.test(f))return q[0]<0?'VER':'REN';
  if(/verd|ecolog|animal/.test(f)&&!/sinistra radicale/.test(f))return 'VER';
@@ -2854,7 +2854,7 @@ function taxFx(v,l){const B=taxBase();const sim=taxSim(v);const net=(y,s)=>y-tax
  l.rev=sim.rev;l.cost=0;l.x={gpot:-.0025*sim.dTop-.0012*sim.dMid,infl:clamp(-sim.rev*.05,-.15,.25),prem:-sim.rev*6};
  const pts=B.b.map((x,i)=>fmt1(v['r'+i]).replace(',0','')+'%').join(' · ');l.name=B.nm+': '+pts+(v.nt!==B.nt?' · esenzione '+Math.round(v.nt).toLocaleString('it-IT')+' '+CO().cur:'');
  const y0=Math.round(B.med*1.1/1000)*1000;l.emLog=`Effetto della riforma: gettito ${sim.rev>=0?'+':'−'}${fmt1(Math.abs(sim.rev*CO().gdp/100))} mld ${CO().cur} l’anno; con un reddito di ${y0.toLocaleString('it-IT')} ${CO().cur} si pagano ${Math.round(Math.abs(taxOf(y0,sim.s1)-taxOf(y0,sim.s0))).toLocaleString('it-IT')} ${CO().cur} ${taxOf(y0,sim.s1)<=taxOf(y0,sim.s0)?'in meno':'in più'} all’anno.`}
-function taxInfo(v){const B=taxBase(),sim=taxSim(v),c=CO().cur;const ks=[.5,.8,1,1.4,2,3,5,10];const fm=x=>Math.round(x).toLocaleString('it-IT');
+function taxInfo(v){const B=taxBase(),sim=taxSim(v),c=CO().cur;const ks=[.5,.8,1,1.4,2,3,5,10];const fm=x=>MON135.num(Math.round(x),'€');
  const rows=ks.map(k=>{const y=Math.round(B.med*k/1000)*1000;const t0=taxOf(y,sim.s0),t1=taxOf(y,sim.s1);const d=t0-t1;return `<tr><td>${fm(y)}</td><td class="mono">${fmt1(t1/y*100)}%</td><td class="mono">${Math.round(mtrOf(y,sim.s1)*100)}%</td><td class="mono ${d>1?'ok':d<-1?'ko':''}">${d>=0?'+':'−'}${fm(Math.abs(d))}</td></tr>`}).join('');
  const bn=sim.rev*CO().gdp/100;
  return `<div class="emi"><div class="row sp"><b>Gettito</b><span class="mono ${bn<-.05?'ko':bn>.05?'ok':''}">${bn>=0?'+':'−'}${fmt1(Math.abs(bn))} mld ${c} (${fmt1(Math.abs(sim.rev))}% PIL)</span></div>
@@ -2879,7 +2879,7 @@ const AMD={
   {k:'sim',nm:'Niente SIM telefoniche ai migranti senza permesso',tg:1,e:{pos:{s:.5,v:1.2},g:{rur:.5,pen:.4,gio:-.6,stu:-.6,imp:-.2}}}],
   info:v=>{const P=PRISON[CID()]||PRISON.IT;let det=0;AMD.sicur.it.forEach(it=>{if(it.det)det+=it.tg?(v[it.k]?it.det:0):(v[it.k]-it.n)*it.det});det=Math.round(det*(P.cap/51000));const occ=P.occ+det/P.cap;const cost=det*P.c/1e9;let crim=0;AMD.sicur.it.forEach(it=>{if(!it.tg&&it.det)crim+=Math.max(0,v[it.k]-it.n)*.5});
    return `<div class="emi"><div class="row sp"><b>Detenuti in più</b><span class="mono">${det>=0?'+':'−'}${Math.abs(det).toLocaleString('it-IT')}</span></div><div class="row sp"><b>Affollamento delle carceri</b><span class="mono ${occ>1.2?'ko':occ>1?'wa':''}">${Math.round(occ*100)}%</span></div><div class="row sp"><b>Costo carcerario</b><span class="mono">${fmt1(cost)} mld ${CO().cur} l’anno</span></div><div class="row sp"><b>Calo stimato dei reati colpiti</b><span class="mono">−${fmt1(crim)}%</span></div><p class="note">Gli studi trovano un effetto deterrente modesto delle pene più alte; il sovraffollamento oltre il 120% espone a condanne della Corte europea.</p></div>`},
-  post:(v,l)=>{const P=PRISON[CID()]||PRISON.IT;let det=0;AMD.sicur.it.forEach(it=>{if(it.det)det+=it.tg?(v[it.k]?it.det:0):(v[it.k]-it.n)*it.det});det=det*(P.cap/51000);l.cost=(l.cost||0)+det*P.c/1e9/CO().gdp*100;l.prisonD=det},
+  post:(v,l)=>{const P=PRISON[CID()]||PRISON.IT;let det=0;AMD.sicur.it.forEach(it=>{if(it.det)det+=it.tg?(v[it.k]?it.det:0):(v[it.k]-it.n)*it.det});det=det*(P.cap/51000);l.cost=(l.cost||0)+det*P.c/1e9/GDPB()*100;l.prisonD=det},
   pre:{dx:{occ:8,blc:2,tru:8,fur:8,res:8,spa:5,mad:1,dsp:1,tut:1,cbd:1,sim:1},sx:{occ:3,blc:0,tru:7,fur:6,res:5,spa:2,bdc:1,dsp:0}}},
  immig:{t:'Regole sull’immigrazione',it:[
   {k:'cpr',nm:'Trattenimento massimo nei centri di rimpatrio',n:3,d:18,min:1,max:18,step:1,u:'mesi',e:{pos:{v:.25,s:.1},g:{rur:.25,pen:.2,gio:-.2,stu:-.25},cost:.0015}},
@@ -3464,7 +3464,7 @@ LX.push(
 ['de_kohle','Uscita anticipata dal carbone al 2030','amb','Chiusura delle centrali a lignite otto anni prima del previsto.',{s:-4},{gio:3,stu:3,lav:-2,rur:-2},{cost:.05,only:['DE'],reg:{OS:-.1}},[['aiu','Aiuti alle regioni minerarie',{cost:.03,reg:{OS:.08},g:{lav:.6}},1]]],
 ['de_atom','Ritorno al nucleare in Germania','amb','Riapertura delle centrali spente e ricerca sui nuovi reattori.',{e:2,s:3},{imp:3,rur:1,gio:-4,stu:-3},{cost:.05,only:['DE'],party:{GRU:-6,LINKE:-3,CU:2,HP:3,LFP:2}},[['n','Centrali riaperte',0,3,1,6,1,'',{cost:.01,g:{imp:.3,gio:-.4}}]]],
 ['de_bahn','Ferrovia federale separata in rete pubblica e servizi','inf','La rete ferroviaria diventa un ente pubblico non profit.',{e:-2},{lav:2,cet:2,rur:1},{cost:.03,only:['DE']},[['inv','Investimenti annui aggiuntivi',0,5,2,15,1,'mld',{cost:.025,x:{gpot:.002}}]]],
-['de_wehr','Fondo speciale per la Bundeswehr','sic','Cento miliardi aggiuntivi per le forze armate.',{v:3},{rur:2,pen:2,gio:-3,stu:-2},{cost:.2,only:['DE']},[['mld','Fondo',0,100,50,300,25,'mld',{cost:.002}]]],
+['de_wehr','Fondo speciale per la Bundeswehr','sic','100 miliardi di euro aggiuntivi per le forze armate.',{v:3},{rur:2,pen:2,gio:-3,stu:-2},{cost:.2,only:['DE']},[['mld','Fondo',0,100,50,300,25,'mld',{cost:.002}]]],
 // SPAGNA
 ['es_monarc','Referendum sulla monarchia','ist','I cittadini scelgono tra monarchia e repubblica.',{s:-4},{gio:3,stu:4,pen:-3,rur:-2},{cap:2,only:['ES'],party:{PC:5,EC:4,AE:5,UP:-6,AVZ:-8,PSE:-2}},[['cons','Solo consultivo',{pos:{s:.6},party:{PSE:2}},1]]],
 ['es_agua','Trasferimento d’acqua tra bacini','amb','Nuovi acquedotti che portano acqua dal nord al sud-est arido.',{e:1},{agr:5,rur:2,gio:-2},{cost:.05,opera:1,only:['ES'],reg:{VC:.1,AN:.06,AR:-.08,CM:-.06}},[]],
@@ -3479,7 +3479,7 @@ LX.push(
 ['uk_vote16','Voto ai sedicenni e registrazione automatica','ist','Elettori iscritti automaticamente e voto dai 16 anni.',{s:-3},{stu:4,gio:2,pen:-2},{only:['UK']},[['auto','Registrazione automatica',{g:{gio:.4}},1]]],
 // FRANCIA
 ['fr_retraite','Abrogazione della riforma delle pensioni','soc','L’età pensionabile torna a 62 anni.',{e:-4},{lav:5,pen:2,imp:-3,cet:-2},{cost:.3,only:['FR']},[['eta','Età di pensione',64,62,60,64,1,'anni',{cost:-.12,g:{lav:-1.5}}]]],
-['fr_isf','Ritorno dell’imposta sul patrimonio','eco','La tassa sulle grandi fortune torna in vigore.',{e:-6},{lav:3,gio:2,imp:-4,cet:-3},{rev:.15,only:['FR']},[['sog','Soglia',1.3,1.3,1,10,.5,'milioni',{rev:-.01,g:{cet:.3}}],['zuc','Tassa Zucman: 2% sopra i 100 milioni',{rev:.1,g:{lav:.6,imp:-1}}]]],
+['fr_isf','Ritorno dell’imposta sul patrimonio','eco','La tassa sulle grandi fortune torna in vigore.',{e:-6},{lav:3,gio:2,imp:-4,cet:-3},{rev:.15,only:['FR']},[['sog','Soglia',1.3,1.3,1,10,.5,'milioni',{rev:-.01,g:{cet:.3}}],['zuc','Tassa Zucman: 2% sopra i 100 milioni di euro',{rev:.1,g:{lav:.6,imp:-1}}]]],
 ['fr_49','Abolizione del 49.3','ist','Il governo non può più far passare le leggi senza voto.',{s:-2},{gio:2,cet:1},{cap:2,only:['FR']},[['bud','Escluso il bilancio',{pos:{s:.4}},1]]],
 ['fr_prop','Proporzionale per l’Assemblea nazionale','ist','Si abbandonano i collegi a doppio turno per un sistema proporzionale.',{},{gio:1},{cap:2,only:['FR'],party:{RP:2,FRB:2,REN:-2,LRU:-3}},[['soglia','Soglia di sbarramento',5,5,0,7,1,'%',{party:{VU:-.4,GC:-.4}}]]],
 ['fr_nuc','Programma EPR2: sei nuovi reattori','amb','La costruzione di sei reattori di nuova generazione.',{e:1},{imp:2,lav:2,gio:-2},{cost:.1,opera:1,only:['FR']},[]],
@@ -3515,7 +3515,7 @@ LX.push(
 ['eolico','Parchi eolici in mare aperto','amb','Pale galleggianti al largo delle coste per la produzione elettrica.',{e:-1,v:-2},{gio:2,stu:2,rur:-1,agr:-1,imp:1},{cost:.03,x:{gpot:.005},lag:.05},[['gw','Capacità',5,10,0,30,1,'GW',{cost:.0016,x:{gpot:.0002},g:{rur:-.03,gio:.03}}],['dist','Distanza minima dalla costa: 20 km',{cost:.004,g:{rur:.4,imp:-.2}}],['pesc','Compensazioni ai pescatori',{cost:.002,g:{rur:.3,agr:.2}}],['porti','Cantieri navali nei porti nazionali',{cost:.01,g:{lav:.5,dip:.2},pos:{s:.3}}]]],
 ['caldaie','Stop alle caldaie a gas nelle case nuove','amb','Pompe di calore e teleriscaldamento al posto del gas.',{e:-2,v:-3},{gio:3,stu:3,pen:-3,rur:-2,cet:-1},{cost:.02,lag:.04},[['anno','Anno dello stop',2030,2035,2028,2040,1,'',{g:{pen:-.08,rur:-.06},pos:{v:-.03}}],['inc','Contributo per la pompa di calore',40,50,0,80,10,'%',{cost:.0004,g:{cet:.05,pen:.03}}],['ass','Esenzione per gli over 75',{g:{pen:.6,gio:-.2}}],['aff','Le imprese energetiche pagano la transizione',{rev:.01,g:{imp:-.5,lav:.3}}]]],
 ['smr','Piccoli reattori nucleari modulari','amb','Reattori di nuova generazione per l’industria e la rete elettrica.',{e:2,v:1,s:1},{imp:4,cet:2,gio:-2,stu:-2,rur:-1},{cost:.04,x:{gpot:.006},lag:.05},[['n','Reattori',3,5,0,12,1,'',{cost:.003,x:{gpot:.0004},g:{imp:.1,gio:-.1,rur:-.08}}],['ref','Referendum locale per ogni sito',{g:{rur:.6,gio:.2,imp:-.4},cost:.002}],['pri','Quota di capitale privato',{cost:-.015,g:{imp:.4}}],['sco','Deposito unico delle scorie',{cost:.01,g:{rur:-.7,gio:-.3}}]]],
-['cauzione','Cauzione sulle bottiglie di plastica e vetro','amb','Si paga qualche centesimo in più e lo si recupera restituendo il vuoto.',{v:-2},{gio:2,stu:2,rur:1,imp:-2,cet:-1},{rev:.01},[['cen','Cauzione',10,15,5,30,5,'centesimi',{rev:.0004,g:{gio:.03,imp:-.04,lav:-.02}}],['ess','Esenti i piccoli negozi',{g:{imp:.6,rur:.3}}],['mac','Macchinette obbligatorie nei supermercati',{cost:.004,g:{imp:-.5,gio:.3}}],['amb','Obiettivo di riciclo al 90%',{cost:.003,g:{gio:.3,stu:.3}}]]],
+['cauzione','Cauzione sulle bottiglie di plastica e vetro','amb','Si paga poco di più e lo si recupera restituendo il vuoto.',{v:-2},{gio:2,stu:2,rur:1,imp:-2,cet:-1},{rev:.01},[['cen','Cauzione',10,15,5,30,5,'centesimi',{rev:.0004,g:{gio:.03,imp:-.04,lav:-.02}}],['ess','Esenti i piccoli negozi',{g:{imp:.6,rur:.3}}],['mac','Macchinette obbligatorie nei supermercati',{cost:.004,g:{imp:-.5,gio:.3}}],['amb','Obiettivo di riciclo al 90%',{cost:.003,g:{gio:.3,stu:.3}}]]],
 // TRASPORTI
 ['bigliettounico','Biglietto unico del trasporto pubblico locale','inf','Un solo abbonamento valido per bus, metro, tram e treni regionali.',{e:-2,v:-1},{lav:3,gio:3,stu:3,pen:1,rur:-1},{cost:.03,x:{gpot:.002}},[['pre','Prezzo dell’abbonamento mensile',35,49,15,80,5,'€',{rev:.0002,cost:-.0004,g:{lav:-.03,gio:-.03,stu:-.03}}],['gra','Gratis sotto i 18 e sopra i 70 anni',{cost:.012,g:{gio:.6,stu:.6,pen:.7}}],['app','App con pagamento senza contanti',{cost:.002,g:{gio:.3,cet:.2}}],['rur','Più corse nei piccoli comuni',{cost:.01,g:{rur:.7,agr:.3}}]]],
 ['pedaggi','Pedaggio a chilometro sulle autostrade','inf','Si paga in base ai chilometri percorsi e alle emissioni del mezzo.',{e:1,v:-1},{imp:1,gio:1,rur:-2,pen:-1,lav:-1},{rev:.03},[['cen','Tariffa per chilometro',8,6,2,15,1,'centesimi',{rev:.0045,g:{rur:-.05,lav:-.03,imp:-.03}}],['pen','Sconto ai pendolari',{rev:-.008,g:{lav:.5,rur:.4}}],['mez','Tariffa più alta per i mezzi inquinanti',{rev:.004,g:{gio:.3,imp:-.2}}],['inv','Il gettito va a strade e ferrovie',{cost:.02,x:{gpot:.003},g:{rur:.3}}]]],
@@ -3681,7 +3681,7 @@ LX.push(
 ['dottorato','Borse di dottorato e contratti per i ricercatori giovani','ist','Più posti di dottorato pagati dignitosamente e percorsi di carriera chiari.',{e:-2,v:-1},{stu:5,gio:3,cet:2,imp:1},{cost:.004,x:{gpot:.0008}},[['pos','Nuove borse all’anno',2000,2000,500,10000,500,'',{cost:.0000006,g:{stu:.0004,gio:.0003}}],['imp','Dottorati in azienda',{cost:.001,g:{imp:.3,stu:.2},x:{gpot:.0004}}],['sal','Stipendio vicino alla media europea',{cost:.0015,g:{stu:.4}}],['ret','Percorso verso il posto fisso',{cost:.0012,g:{stu:.3,dip:.2}}]]],
 ['precscuola','Stabilizzazione dei supplenti storici','ist','Chi ha insegnato da anni con contratti a termine passa a tempo indeterminato.',{e:-3,v:0},{dip:5,lav:3,stu:1,imp:-1,cet:-1},{cost:.005},[['ann','Anni di servizio richiesti',3,3,1,8,1,'anni',{cost:-.0006,g:{dip:-.01}}],['con','Concorso riservato',{g:{dip:.4,gio:-.3,cet:-.1}}],['sos','Priorità al sostegno',{cost:.0012,g:{stu:.2,pre:.2}}],['bon','Bonus per il Sud',{cost:.0009,g:{rur:.3}}]]],
 ['musicasc','Musica, teatro e arte come materie obbligatorie','ist','Più ore di educazione artistica e orchestre in ogni scuola.',{e:-1,v:-1},{stu:3,gio:2,cet:2,pen:1,imp:-1},{cost:.002},[['ore','Ore settimanali',2,2,1,5,1,'ore',{cost:.0007,g:{stu:.2,cet:.1}}],['str','Strumenti musicali gratuiti',{cost:.001,g:{pre:.2,gio:.2}}],['orc','Orchestre giovanili in ogni provincia',{cost:.0006,g:{rur:.2,stu:.2}}],['art','Collaborazione con teatri e musei',{cost:.0004,g:{cet:.2}}]]],
-['telemark','Registro anti-telemarketing e stop ai call center molesti','dir','Le chiamate commerciali solo con consenso esplicito, multe pesanti per chi insiste.',{e:-2,v:0},{pen:4,cet:3,gio:2,lav:1,imp:-3},{cost:.0003,rev:.0008},[['mul','Multa per chiamata (euro)',500,500,100,5000,100,'€',{rev:.000001,g:{imp:-.0004,pen:.0003}}],['reg','Registro con un solo clic',{cost:.0003,g:{pen:.2}}],['num','Numero sempre visibile',{g:{cet:.2}}],['occ','Tutele per i lavoratori dei call center',{cost:.001,g:{lav:.3,imp:-.1}}]]],
+['telemark','Registro anti-telemarketing e stop ai call center molesti','dir','Le chiamate commerciali solo con consenso esplicito, multe pesanti per chi insiste.',{e:-2,v:0},{pen:4,cet:3,gio:2,lav:1,imp:-3},{cost:.0003,rev:.0008},[['mul','Multa per chiamata',500,500,100,5000,100,'€',{rev:.000001,g:{imp:-.0004,pen:.0003}}],['reg','Registro con un solo clic',{cost:.0003,g:{pen:.2}}],['num','Numero sempre visibile',{g:{cet:.2}}],['occ','Tutele per i lavoratori dei call center',{cost:.001,g:{lav:.3,imp:-.1}}]]],
 ['ordini','Riforma degli ordini professionali','eco','Accesso più libero alle professioni, tariffe trasparenti e formazione continua.',{e:3,v:-1},{gio:3,stu:3,imp:2,cet:-2,lav:0},{cost:.0005,x:{gpot:.0006}},[['esa','Esame di Stato unificato',{g:{gio:.3,cet:-.2}}],['tir','Anni di tirocinio',2,2,0,4,1,'anni',{g:{gio:-.004,cet:.003}}],['tar','Parcelle libere ma trasparenti',{g:{imp:.2,cet:-.2},x:{gpot:.0003}}],['for','Formazione continua obbligatoria',{cost:.0004,g:{cet:.2}}]]],
 ['pagapa','Pagamenti della pubblica amministrazione in 30 giorni','eco','Lo Stato salda i fornitori entro un mese, con interessi automatici in caso di ritardo.',{e:2,v:0},{imp:5,cet:2,lav:1,dip:-1},{cost:.004,x:{gpot:.0012}},[['gg','Giorni massimi di pagamento',30,30,15,60,5,'giorni',{cost:-.00008,g:{imp:-.004}}],['int','Interessi di mora automatici',{cost:.001,g:{imp:.3}}],['fat','Compensazione con i debiti fiscali',{rev:-.002,g:{imp:.3}}],['dir','Responsabilità del dirigente',{g:{dip:-.3,cet:.2}}]]],
 ['crisimp','Nuovo codice della crisi d’impresa','eco','Allerta precoce e procedure più rapide per salvare le aziende in difficoltà.',{e:2,v:0},{imp:4,lav:2,cet:1,dip:-1},{cost:.001,x:{gpot:.0005}},[['all','Allerta precoce con le banche',{g:{imp:.3,cet:.1}}],['gio','Tribunali specializzati',{cost:.0015,g:{cet:.2,imp:.2}}],['sec','Seconda chance per l’imprenditore onesto',{g:{imp:.4,cet:-.1}}],['lav','Priorità ai crediti dei dipendenti',{g:{lav:.4,imp:-.2}}]]],
@@ -3734,7 +3734,7 @@ LX.push(
 ['patrocinio','Patrocinio gratuito esteso alla classe media','giu','L’avvocato a spese dello Stato anche per chi ha un reddito medio-basso, per cause civili e penali.',{e:-2,v:0},{lav:3,pen:3,gio:2,cet:2,imp:-1,dip:0},{cost:.0012},[['red','Soglia di reddito',20,20,10,40,2,'mila €',{cost:.0001,g:{lav:.0015}}],['civ','Estensione alle cause civili',{cost:.0007,g:{lav:.2,cet:.1}}],['ten','Tariffe dignitose per gli avvocati',{cost:.0005,g:{gio:.2}}],['onl','Sportello legale online',{cost:.0003,g:{gio:.2}}]]],
 ['sorteggiocsm','Sorteggio dei membri togati del CSM','giu','I magistrati del Consiglio superiore sono scelti per sorteggio tra una rosa per spezzare il potere delle correnti.',{e:1,v:1},{cet:2,imp:3,pen:3,rur:1,gio:1,dip:-3},{cost:0},[['gro','Rosa di candidati sorteggiabili',200,200,50,500,50,'',{g:{cet:.0005,dip:-.0003}}],['len','Durata del mandato',4,4,2,6,1,'anni',{g:{dip:.001}}],['lai','Sorteggio anche per i membri laici',{g:{cet:.1}}],['dis','Sezione disciplinare separata',{cost:.0003,g:{cet:.2,dip:-.1}}]]],
 ['taxi','Riforma di taxi e NCC','inf','Nuove licenze, app regolate e tariffe trasparenti per tutti i servizi di trasporto a chiamata.',{e:3,v:0},{gio:3,stu:3,cet:2,imp:2,lav:-1,pen:0},{cost:.0003},[['lic','Nuove licenze',10000,10000,2000,30000,2000,'',{g:{gio:.00008,lav:-.00004}}],['app','App regolate con tariffa massima',{g:{cet:.2,gio:.2}}],['rid','Indennizzo ai tassisti attuali',{cost:.0012,g:{lav:.3}}],['not','Servizio notturno garantito',{cost:.0004,g:{gio:.2,cet:.1}}]]],
-['plasticatax','Imposta sugli imballaggi in plastica non riciclata','amb','Un prelievo sulla plastica vergine per spingere al riuso e finanziare il riciclo.',{e:-1,v:-1},{cet:4,gio:3,imp:-4,pen:-1,lav:0,agr:-1},{rev:.0012},[['tas','Euro al chilo',.45,.45,.1,1.5,.05,'€/kg',{rev:.002,g:{imp:-.3,cet:.2}}],['esc','Esenzione per i prodotti compostabili',{rev:-.0002,g:{imp:.2,cet:.1}}],['fon','Gettito al riciclo locale',{cost:.0006,g:{cet:.2,lav:.1}}],['pic','Franchigia per le piccole imprese',{rev:-.0002,g:{imp:.3}}]]],
+['plasticatax','Imposta sugli imballaggi in plastica non riciclata','amb','Un prelievo sulla plastica vergine per spingere al riuso e finanziare il riciclo.',{e:-1,v:-1},{cet:4,gio:3,imp:-4,pen:-1,lav:0,agr:-1},{rev:.0012},[['tas','Imposta al chilo',.45,.45,.1,1.5,.05,'€/kg',{rev:.002,g:{imp:-.3,cet:.2}}],['esc','Esenzione per i prodotti compostabili',{rev:-.0002,g:{imp:.2,cet:.1}}],['fon','Gettito al riciclo locale',{cost:.0006,g:{cet:.2,lav:.1}}],['pic','Franchigia per le piccole imprese',{rev:-.0002,g:{imp:.3}}]]],
 ['grandinavi','Stop alle grandi navi nei centri storici','amb','Le navi da crociera attraccano fuori dalle città d’arte, con elettrificazione delle banchine.',{e:-1,v:-1},{cet:4,rur:1,gio:2,pen:2,imp:-3,lav:-1},{cost:.002},[['por','Nuovi approdi esterni',5,5,2,12,1,'',{cost:.0003,g:{cet:.002,imp:-.001}}],['ele','Elettrificazione delle banchine',{cost:.0012,g:{cet:.2}}],['ind','Indennizzi ai lavoratori portuali',{cost:.0005,g:{lav:.3}}],['tas','Tassa di sbarco sui passeggeri',{rev:.0005,g:{imp:-.2,cet:.1}}]]],
 ['statutocontribuente','Statuto del contribuente rafforzato','eco','Certezza delle norme fiscali: niente effetti retroattivi, interpelli vincolanti e tempi limiti per i controlli.',{e:2,v:0},{imp:5,cet:2,lav:1,pen:1,dip:-1},{cost:.0003,rev:-.0004,x:{gpot:.0003}},[['ann','Anni massimi per i controlli',5,5,3,10,1,'anni',{rev:.00008,g:{imp:-.001}}],['int','Interpelli vincolanti entro 60 giorni',{cost:.0003,g:{imp:.3}}],['ret','Divieto assoluto di norme fiscali retroattive',{g:{imp:.3,cet:.1}}],['dir','Difensore del contribuente indipendente',{cost:.0004,g:{cet:.2,imp:.2}}]]],
 ['sbloccacantieri','Commissari per sbloccare le opere ferme','inf','Poteri speciali a commissari straordinari per finire cantieri bloccati da anni.',{e:2,v:1},{imp:4,rur:2,lav:3,pen:2,cet:-1,dip:-1},{cost:.003,x:{gpot:.0006}},[['num','Opere sbloccate',100,100,20,300,20,'',{cost:.00002,g:{imp:.0005,lav:.0004}}],['dep','Deroga ai vincoli procedurali',{g:{imp:.2,cet:-.3}}],['ant','Controlli antimafia rafforzati',{cost:.0004,g:{cet:.3}}],['tem','Tempi certi con penali per i ritardi',{g:{imp:.2,dip:-.1}}]]],
@@ -3789,7 +3789,7 @@ const CALD={
  GR:{coh:.15,pens:2.5,pAvg:950,pMin:.7,pays:12,poorHH:.4,medNet:1000,rent:[500,1.1,.07],vat:[24,8],wage:['m',1100,4.2],hh:4.1,cons:1900,smoke:[4.5,3.3,1.5]},
  PT:{coh:.14,pens:2.8,pAvg:900,pMin:1,pays:14,poorHH:.4,medNet:1100,rent:[800,.9,.08],vat:[23,8.5],wage:['m',1150,5],hh:4.2,cons:1900,smoke:[5.5,1.7,.7]}};
 function CD(){return CALD[CID()]||CALD.IT}
-const GDPB=()=>((C[CID()]||CO()).gdp||CO().gdp);const SCG=()=>CO().gdp/GDPB();
+const GDPB=()=>{const b=C[CID()]||CO();return b.gdpE||b.gdp||CO().gdp};const SCG=()=>CO().gdp/GDPB();
 const bn2pct=b=>b/GDPB()*100;
 const fmtB=b=>(b>=0?'+':'−')+fmt1(Math.abs(b*SCG()))+' mld '+CO().cur;
 const fmtN=m=>m>=1?fmt1(m)+' milioni':Math.round(m*1000).toLocaleString('it-IT')+'.000';
@@ -3825,10 +3825,10 @@ function vatModel(id,v,lv){const d=CD();const [rate,rev]=d.vat;const pt=id==='iv
  if(id==='iva'){const base=v.ali?.18:1;loss=lv/rate*rev*.7*base+(v.ene?lv/rate*rev*.08:0);share=v.ali?.2:.6;price=lv/(100+rate)*pt*share*100}
  if(id==='ivaridotta'){const food=d.hh*d.cons*12*.17/1e3*(v.carne?1.4:1);const lb=(4-v.ali)/100*food;loss=bn2pct(lb);share=.17;price=(4-v.ali)/104*pt*share*100}
  const save=d.cons*12*share*(price/100/share||0)*1;return {loss,price,save,pt}}
-function vatInfo(id){return (v,lv)=>{const m=vatModel(id,v,lv);const b=m.loss*CO().gdp/100;return boxI([rowI('Gettito perso',fmtB(-b)+' ('+fmt1(m.loss)+'% PIL)','ko'),rowI('Calo dei prezzi al consumo','−'+fmt1(m.price)+'%','ok'),rowI('Risparmio per famiglia media',Math.round(m.save).toLocaleString('it-IT')+' '+CO().cur+' l’anno'),rowI('Quota dello sconto che arriva sui prezzi',Math.round(m.pt*100)+'%')],'I commercianti non trasferiscono mai tutto il taglio sui prezzi: senza controlli, una parte resta nei margini.')}}
+function vatInfo(id){return (v,lv)=>{const m=vatModel(id,v,lv);const b=m.loss*GDPB()/100;return boxI([rowI('Gettito perso',fmtB(-b)+' ('+fmt1(m.loss)+'% PIL)','ko'),rowI('Calo dei prezzi al consumo','−'+fmt1(m.price)+'%','ok'),rowI('Risparmio per famiglia media',Math.round(m.save).toLocaleString('it-IT')+' '+CO().cur+' l’anno'),rowI('Quota dello sconto che arriva sui prezzi',Math.round(m.pt*100)+'%')],'I commercianti non trasferiscono mai tutto il taglio sui prezzi: senza controlli, una parte resta nei margini.')}}
 function vatPost(id){return (v,l)=>{const m=vatModel(id,v,l.lv);l._rev=-m.loss;const s=m.save/(CD().medNet*12)*100;addG(l,{pen:s*1.4,lav:s*1.2,pre:s,gio:s*.6});l.x={...(l.x||{}),infl:(l.x&&l.x.infl||0)-m.price*.5}}}
 function smokeModel(v){const d=CD();const [P,sm,rev]=d.smoke;const dp=v.eur/P;const quit=sm*dp*.22;const T=rev*(1+dp)*(1-.4*dp)-rev;return {quit,T,dp,P}}
-function smokeInfo(v){const m=smokeModel(v);return boxI([rowI('Prezzo di un pacchetto',fmt1(m.P)+' → '+fmt1(m.P+v.eur)+' '+CO().cur),rowI('Fumatori che smettono (stima)',fmtN(m.quit),'ok'),rowI('Gettito in più',fmtB(m.T*CO().gdp/100)+' ('+fmt1(m.T)+'% PIL)','ok')],'Con aumenti forti cresce il contrabbando: oltre i due euro a pacchetto parte del gettito sfugge.')}
+function smokeInfo(v){const m=smokeModel(v);return boxI([rowI('Prezzo di un pacchetto',fmt1(m.P)+' → '+fmt1(m.P+v.eur)+' '+CO().cur),rowI('Fumatori che smettono (stima)',fmtN(m.quit),'ok'),rowI('Gettito in più',fmtB(m.T*GDPB()/100)+' ('+fmt1(m.T)+'% PIL)','ok')],'Con aumenti forti cresce il contrabbando: oltre i 2 euro a pacchetto parte del gettito sfugge.')}
 function smokePost(v,l){const m=smokeModel(v);l._rev=m.T;addG(l,{lav:-m.dp*6,pre:-m.dp*4,pen:m.dp*2,cet:m.dp*1.5})}
 Object.assign(AMD.pens68,{info:pensInfo('pens68'),post:pensPost('pens68'),calc:1});
 Object.assign(AMD.pensant,{info:pensInfo('pensant'),post:pensPost('pensant'),calc:1});
@@ -4040,7 +4040,7 @@ Object.assign(AX,{
  gioco:[['ore','Orari di apertura delle sale',0,12,6,24,2,'ore al giorno',{rev:.002,g:{pen:-.03}}],['pre','Fondo per la cura della dipendenza',{cost:.002,g:{pen:.3}},1]],
  fumo:[['luo','Divieto di fumo all’aperto nei luoghi affollati',{pos:{s:.3},g:{pen:.3,lav:-.2}}],['svapo','Divieto degli aromi negli svapo',{g:{pen:.2,gio:-.3}}]],
  coop:[['fals','Controlli contro le false cooperative',{g:{lav:.4}},1],['comm','Cooperative di comunità nei piccoli comuni',{g:{rur:.4},cost:.003}]],
- startup:[['cap','Capitale minimo un euro',{g:{gio:.3}},1],['ven','Fondo pubblico di venture capital',{cost:.01,x:{gpot:.003}}]],
+ startup:[['cap','Capitale minimo di 1 euro',{g:{gio:.3}},1],['ven','Fondo pubblico di venture capital',{cost:.01,x:{gpot:.003}}]],
  spread:[['ret','Titoli riservati ai risparmiatori con premio',{cost:.01,g:{pen:.4,cet:.3}},1],['lim','Limite agli acquisti',{x:{prem:1}}]],
  salariale:[['mesi2','Mensilità di arretrati garantite',0,6,3,12,1,'',{g:{lav:.06},cost:.001}],['cert','Certificazione dei contratti rappresentativi',{g:{lav:.3}},1]],
  sicurezzalav:[['pat','Patente a punti per le imprese edili',{g:{lav:.4,imp:-.3}},1],['isp','Ispezioni senza preavviso',{g:{lav:.3}},1]],
@@ -4096,7 +4096,7 @@ Object.assign(AX,{
  simboli:[['san','Sanzioni per chi lo rimuove',{pos:{s:.6},g:{rur:.3,stu:-.3}}],['plur','Ammessi anche altri simboli religiosi',{pos:{s:-.6},g:{gio:.3}}],['tri','Esteso a tribunali e ospedali',{pos:{s:.3},g:{rur:.2}}]],
  moschee:[['imam','Albo degli imam',{pos:{s:.3},g:{rur:.2}},1],['urb','Luoghi di culto solo in aree dedicate',{pos:{s:.4},g:{rur:.3,stu:-.3}}]],
  disabdir:[['bar','Barriere architettoniche abbattute negli edifici pubblici',{cost:.01,g:{pen:.4}},1],['lav','Accomodamento ragionevole sul lavoro',{g:{lav:.3,imp:-.2}},1],['dop','Dopo di noi: fondi per chi resta senza famiglia',{cost:.005,g:{pen:.3}}]],
- giovani18:[['fin','Finanziata con un’imposta di successione oltre il milione',{rev:.04,g:{imp:-.3}},1],['eta','Età di accesso',18,18,18,25,1,'anni',{cost:-.002,g:{stu:-.05}}]],
+ giovani18:[['fin','Finanziata con un’imposta di successione oltre 1 milione di euro',{rev:.04,g:{imp:-.3}},1],['eta','Età di accesso',18,18,18,25,1,'anni',{cost:-.002,g:{stu:-.05}}]],
  minori:[['sanz','Multe alle piattaforme che non verificano l’età',{g:{pen:.3}},1],['porn','Verifica dell’età per i siti per adulti',{pos:{s:.3},g:{pen:.4}},1],['app','Controllo parentale gratuito sui telefoni',{g:{pen:.3}}]],
  etichetta:[['nut','Etichetta a semaforo europea respinta',{pos:{v:.3},g:{agr:.4}},1],['rist','Origine nei menu dei ristoranti',{g:{agr:.3,imp:-.2}}]],
  baby:[['scu','Educatori di strada nei quartieri',{cost:.003,g:{gio:.3},pos:{s:-.2}},1],['soc','Divieto di social per chi è condannato',{pos:{s:.3},g:{pen:.3}}]],
@@ -4160,7 +4160,7 @@ Object.assign(AX,{
  sanzioni:[['gnl','Stop anche al gas liquefatto',{x:{infl:.02},g:{imp:-.3}}],['flotta','Caccia alla flotta ombra delle petroliere',{pos:{v:-.2}},1],['aiut','Aiuti alle imprese colpite',{cost:.01,g:{imp:.4}},1]],
  cooperaz:[['uni','Borse per studenti delle zone di guerra',{cost:.002,g:{stu:.3}},1],['fam','Ricongiungimenti più rapidi',{pos:{v:-.4},g:{gio:.2,rur:-.3}}],['lav','Visti di lavoro per i rifugiati',{g:{imp:.3}},1]],
  erasmus:[['prof','Anche per i docenti',{cost:.002,g:{dip:.3}},1],['app','Erasmus per apprendisti',{cost:.002,g:{lav:.3}},1],['isee','Borsa più alta per i redditi bassi',{cost:.002,g:{lav:.3}},1]],
- turismo:[['case','Case a un euro nei borghi',{g:{rur:.4,gio:.2}},1],['tras','Navette dai capoluoghi',{cost:.002,g:{rur:.3}}],['dig','Banda larga per gli alberghi diffusi',{cost:.002,g:{imp:.2}},1]],
+ turismo:[['case','Case a 1 euro nei borghi',{g:{rur:.4,gio:.2}},1],['tras','Navette dai capoluoghi',{cost:.002,g:{rur:.3}}],['dig','Banda larga per gli alberghi diffusi',{cost:.002,g:{imp:.2}},1]],
  affittibrevi:[['cen','Tetto solo nei centri storici delle città d’arte',{g:{imp:.3}},1],['reg','Comuni liberi di decidere',{pos:{v:-.3},g:{rur:.2}},1]],
  negozi:[['tur','Esenti le località turistiche',{g:{imp:.4,lav:-.2}},1],['mag','Maggiorazione per chi lavora la domenica',{g:{lav:.4,imp:-.3}},1],['ecom','Stesse regole per le consegne online',{g:{lav:.3,imp:.2}}]],
  chip:[['uni','Accordo con le università',{g:{stu:.3}},1],['eu','Dentro il piano europeo dei semiconduttori',{pos:{v:-.3},cost:-.02},1],['lav','Formazione di tecnici',{cost:.003,g:{lav:.3}},1]],
@@ -4294,7 +4294,7 @@ function wealthModel(id,v,lv){const c=C2();let N,base,rate,leak,flee,x;
  let rev=base*rate/100*(1-leak)*(1-flee*.6);let z=0;if(id==='fr_isf'&&v.zuc){z=wN(100)*4*100*(PAL/(PAL-1))/1e3*.02*.6;rev+=z}
  return {N,rev,leak,flee,rate,z,Nf:N*flee}}
 function wealthInfo(id){return (v,lv)=>{const m=wealthModel(id,v,lv);
- return boxI([rowI(id==='succ'?'Eredità tassate ogni anno':'Famiglie sopra la soglia',fmtX(m.N)),rowI('Gettito stimato',fmtB(m.rev)+' ('+fp(pctG(m.rev))+'% PIL)','ok'),rowI('Quota che sfugge (elusione, trust, valutazioni)',Math.round(m.leak*100)+'%',m.leak>.35?'ko':''),rowI(id==='succ'?'Famiglie che spostano la residenza':'Contribuenti che se ne vanno',fmtX(Math.max(1,m.Nf)),m.flee>.05?'ko':''),m.z?rowI('Di cui prelievo sopra i 100 milioni',fmtB(m.z)):''],
+ return boxI([rowI(id==='succ'?'Eredità tassate ogni anno':'Famiglie sopra la soglia',fmtX(m.N)),rowI('Gettito stimato',fmtB(m.rev)+' ('+fp(pctG(m.rev))+'% PIL)','ok'),rowI('Quota che sfugge (elusione, trust, valutazioni)',Math.round(m.leak*100)+'%',m.leak>.35?'ko':''),rowI(id==='succ'?'Famiglie che spostano la residenza':'Contribuenti che se ne vanno',fmtX(Math.max(1,m.Nf)),m.flee>.05?'ko':''),m.z?rowI('Di cui prelievo sopra i 100 milioni di euro',fmtB(m.z)):''],
   'Il gettito si concentra su poche famiglie molto ricche: è facile da spiegare agli elettori, ma più sale l’aliquota più cresce l’incentivo a eludere o a trasferirsi.')}}
 function wealthPost(id){return (v,l)=>{const m=wealthModel(id,v,l.lv);l._rev=pctG(m.rev);const s=pctG(m.rev);
  addG(l,{pre:s*9,lav:s*7,gio:s*5,pen:s*2,imp:-(m.flee*14+s*7),cet:-s*3});
@@ -4341,7 +4341,7 @@ function enInfo(id){return (v)=>{const m=enModel(v);return boxI([rowI('Sconto su
 function enPost(id){return (v,l)=>{const m=enModel(v);l._calc=m.cost;addG(l,{lav:m.cost*5+(v.isee?-.5:0),pen:m.cost*5,rur:m.cost*2,imp:(v.imp?m.cost*3:-.3),cet:v.isee?-.4:m.cost*1.5});l.x={...(l.x||{}),infl:(l.x&&l.x.infl||0)-m.infl/10,debt:(l.x&&l.x.debt||0)+(v.dur?.3:0)+m.cost*.3}}}
 function tplModel(v){const G=GDPB(),pop=C2().pop,U=pop*1e6*.12,base=49,U2=U*(1+.6*(base-v.pre)/base),r0=base*12*U/1e9,r1=v.pre*12*U2/1e9,gra=v.gra?pop*1e6*.28*.25*300/1e9:0,app=v.app?.12*pop/59:0,rur=v.rur?.9*pop/59:0;
  const B=(r0-r1)+gra+app+rur;return {U2,B,cost:B/G*100,r0,r1,gra,riders:(U2/U-1)*100}}
-function tplInfo(id){return (v)=>{const m=tplModel(v);return boxI([rowI('Abbonamenti mensili venduti',fmtX(m.U2)),rowI('Passeggeri in più',(m.riders>=0?'+':'')+Math.round(m.riders)+'%','ok'),rowI('Ricavi da biglietti',fmtB(m.r1)+' (oggi '+fmtB(m.r0)+')'),m.gra?rowI('Costo della gratuità per età',fmtB(m.gra)):'',rowI('Costo netto per lo Stato',fmtB(m.B)+' ('+fp(m.cost)+'% PIL)',m.cost>.2?'ko':'')],'Prezzi bassi riempiono i mezzi, ma ogni euro in meno al botteghino va coperto con le tasse: senza più corse si rischiano bus affollati.')}}
+function tplInfo(id){return (v)=>{const m=tplModel(v);return boxI([rowI('Abbonamenti mensili venduti',fmtX(m.U2)),rowI('Passeggeri in più',(m.riders>=0?'+':'')+Math.round(m.riders)+'%','ok'),rowI('Ricavi da biglietti',fmtB(m.r1)+' (oggi '+fmtB(m.r0)+')'),m.gra?rowI('Costo della gratuità per età',fmtB(m.gra)):'',rowI('Costo netto per lo Stato',fmtB(m.B)+' ('+fp(m.cost)+'% PIL)',m.cost>.2?'ko':'')],'Prezzi bassi riempiono i mezzi, ma ogni incasso in meno al botteghino va coperto con le tasse: senza più corse si rischiano bus affollati.')}}
 function tplPost(id){return (v,l)=>{const m=tplModel(v);l._calc=m.cost;addG(l,{lav:(49-v.pre)*.05+m.gra*1.5,gio:(49-v.pre)*.05+(v.gra?.6:0),stu:(49-v.pre)*.05+(v.gra?.6:0),pen:(v.gra?.5:0),rur:(v.rur?.6:-.3)});l.x={...(l.x||{}),gpot:(l.x&&l.x.gpot||0)+m.riders*.00004}}}
 Object.assign(CALC2,{spesadif:['def',['pil','deb','ric','eur']],prezzoen:['en',['tet','isee','imp','dur']],bigliettounico:['tpl',['pre','gra','app','rur']]});
 Object.assign(CMODEL,{def:[defInfo,defPost],en:[enInfo,enPost],tpl:[tplInfo,tplPost]});
@@ -5158,7 +5158,7 @@ function pRange(key){
  if(key==='goal:growth'){const e=E().g||1;return {min:.5,max:3.5,step:.5,def:Math.max(.5,Math.round((e+.5)*2)/2),u:'%',fmt:v=>(+v).toString().replace('.',',')+'%'}}
  if(key==='goal:infl')return {min:1.5,max:4,step:.5,def:2,u:'%',fmt:v=>(+v).toString().replace('.',',')+'%'};
  if(key==='goal:def')return {min:.5,max:4,step:.5,def:3,u:'% del PIL',fmt:v=>(+v).toString().replace('.',',')+'% del PIL'};
- if(key.startsWith('law:')){const l=LAWS.find(x=>x.id===key.slice(4));const P=l&&parOf(l);if(!P)return null;return {min:P.min,max:P.max,step:P.step||1,def:curLv(l.id),u:P.u||'',fmt:v=>(''+v).replace('.',',')+(P.u?' '+P.u:'')}}
+ if(key.startsWith('law:')){const l=LAWS.find(x=>x.id===key.slice(4));const P=l&&parOf(l);if(!P)return null;return {min:P.min,max:P.max,step:P.step||1,def:curLv(l.id),u:P.u||'',fmt:v=>(''+Math.round(v*1e4)/1e4).replace('.',',')+(P.u?' '+P.u.replace('{c}',CO().cur):'')}}
  return null}
 function pid(key,val){const r=pRange(key);if(!r)return key;return key+':'+(val!=null?val:r.def)}
 const _promName0=promName,_promG0=promG,_promStatus0=promStatus;
@@ -5280,7 +5280,7 @@ function render(){
  else h='<div class="wrap">'+topbar()+({campaign:renderCampaign,results:renderResults,formation:renderFormation,gov:renderGov,ai:renderAI,over:renderOver}[S.screen]||(()=>''))()+'</div>';
  h+=renderModal();
  const QS=s=>app.querySelector?app.querySelector(s):null;const ob=QS('.modal .box'),obT=ob?ob.scrollTop:0,mk=S&&S.modal?S.modal.kind+':'+(S.modal.id||''):null;
- app.innerHTML=h;
+ app.innerHTML=window.MON135?MON135.tx(h):h;
  const nb=QS('.modal .box');if(nb&&ob&&mk&&mk===LASTMK)nb.scrollTop=obT;LASTMK=mk;
  save();
 }
@@ -5424,11 +5424,11 @@ function renderCampaign(){
   <button class="btn" data-a="cpick" data-v="theme" ${c.act<1?'disabled':''}><b>Tema della settimana</b><span>Sposti il dibattito su un asse</span></button>
   <button class="btn" data-a="cpick" data-v="attack" ${c.act<1?'disabled':''}><b>Attacca un avversario</b><span>Lo indebolisci, con qualche rischio</span></button>
   <button class="btn" data-a="cpick" data-v="move" ${c.act<1?'disabled':''}><b>Riposiziona il programma</b><span>Cambi linea, a costo di coerenza</span></button>
-  <button class="btn" data-a="camp" data-v="funds" ${c.act<1?'disabled':''}><b>Raccolta fondi</b><span>Da 2 a 5 milioni</span></button>${camp2Opts()}</div>`}
+  <button class="btn" data-a="camp" data-v="funds" ${c.act<1?'disabled':''}><b>Raccolta fondi</b><span>Da 2 mln € a 5 mln €</span></button>${camp2Opts()}</div>`}
  else{
   h+=`<div class="row sp" style="margin-bottom:8px"><b>${{rally:'Dove fai il comizio?',spot:'A chi parla lo spot?',theme:'Su cosa sposti il dibattito?',attack:'Chi attacchi?',move:'Come cambi il programma?',door:'Dove mandi i volontari?',social:'A chi parlano i contenuti?',endorse:'Di chi cerchi il sostegno?',duel:'Chi sfidi in TV?'}[pk]}</b><button class="btn sm" data-a="cpick" data-v="">Annulla</button></div><div class="opts">`;
   if(pk==='rally'){const RS=computeShares().reg;const L=CO().regions.filter(r=>!r.fixed&&regionPresent(me(),r)).map(r=>[r,rallyEff(r.id,!!c.big,RS[r.id])]);const val=x=>x[1].m*Math.sqrt(x[0].seats);const mx=Math.max(...L.map(val));
-   h+=`<button class="btn sm ${c.big?'on':''}" data-a="cbig" style="grid-column:1/-1" ${c.funds<3&&!c.big?'disabled':''}><b>Grande evento in piazza ${c.big?'· attivo':''}</b><span>Palco, maxischermi e pullman: +50% di efficacia per 3 milioni</span></button>`;
+   h+=`<button class="btn sm ${c.big?'on':''}" data-a="cbig" style="grid-column:1/-1" ${c.funds<3&&!c.big?'disabled':''}><b>Grande evento in piazza ${c.big?'· attivo':''}</b><span>Palco, maxischermi e pullman: +50% di efficacia per 3 mln €</span></button>`;
    h+=L.sort((a,b)=>val(b)-val(a)).map(x=>{const [r,e]=x;const s=RS[r.id][S.me]||0;const st=Math.max(1,Math.round(val(x)/mx*5));return `<button class="btn sm" data-a="camp" data-v="rally:${r.id}"><b>${esc(r.name)}</b><span>${r.seats} seggi · tu al ${pct(s)}</span><span class="mono" title="Valore: efficacia per peso in seggi">${'●'.repeat(st)}${'○'.repeat(5-st)} circa +${fmt1(campEst(r.id,e.m))} in regione</span><span>${[e.close?'testa a testa':'',e.v?'già visitata '+e.v+(e.v>1?' volte':' volta'):'',e.late?'ultimi giorni: conta di più':''].filter(Boolean).join(' · ')}</span></button>`}).join('')}
   h+=camp2Pick(pk);
   if(pk==='spot')h+=GROUPS.map(g=>`<button class="btn sm" data-a="camp" data-v="spot:${g.id}"><b>${esc(g.name)}</b><span>${Math.round(POP()[g.id]*100)}% dell’elettorato</span></button>`).join('');
@@ -5543,7 +5543,7 @@ function ecoTab(){
   (isEuro()&&CID()!=='DE'?kpi('Spread sul Bund',fmt0(premium())+' pb','prem'):'')+kpi('Rendimento 10 anni',fmt1(e.yld)+'%','yld')+'</div></div>';
  h+=`<div class="card"><h3>Conti pubblici</h3><table class="tbl"><tbody>
   <tr><td>Prodotto interno lordo</td><td class="r">${fmt0(CO().gdp)} mld</td></tr><tr><td>Entrate</td><td class="r">${fmt1(e.rev)}% · ${mld(e.rev)}</td></tr><tr><td>Spesa primaria</td><td class="r">${fmt1(e.spend)}% · ${mld(e.spend)}</td></tr><tr><td>Interessi sul debito</td><td class="r">${fmt1(e.interest)}% · ${mld(e.interest)}</td></tr>
-  <tr><td><b>Deficit</b></td><td class="r"><b class="${e.def>3?'ko':''}">${fmt1(e.def)}% · ${mld(e.def)}</b></td></tr><tr><td>Debito pubblico</td><td class="r">${mld(e.debt)}</td></tr><tr><td>Crescita potenziale</td><td class="r">${fmt1(gpotEff())}%</td></tr><tr><td>Tasso ${isEuro()?'BCE':(CID()==='UK'?'Bank of England':'banca centrale')}</td><td class="r">${fmt1(e.pol)}%</td></tr></tbody></table>
+  <tr><td><b>Deficit</b></td><td class="r"><b class="${e.def>3?'ko':''}">${fmt1(e.def)}% · ${mld(e.def)}</b></td></tr><tr><td>Debito pubblico</td><td class="r">${mld(e.debt)}</td></tr><tr><td>Crescita potenziale</td><td class="r">${fmt1(gpotEff())}%</td></tr><tr><td>Tasso ${isEuro()?'BCE':MON135.bank()}</td><td class="r">${fmt1(e.pol)}%</td></tr></tbody></table>
   ${isEuro()?'<p class="note" style="margin-top:8px">Le regole europee chiedono un deficit sotto il 3%. Sopra, Bruxelles può aprire una procedura.</p>':''}</div>`;
  h+=`<div class="card"><h3>Mercati e regole</h3><table class="tbl"><tbody><tr><td>Giudizio medio delle agenzie</td><td class="r"><b>${RATINGS[S.rating.i]}</b>${S.rating.i>=10?' <span class="ko">non investimento</span>':''}</td></tr>${S.auc?`<tr><td>Ultima asta ${bondName()} a 10 anni</td><td class="r">${fmt1(S.auc.y)}% · copertura ${fmt1(S.auc.b)}</td></tr>`:''}${isEuro()?`<tr><td>Procedura per deficit eccessivo</td><td class="r ${S.eu.edp?'ko':'ok'}">${S.eu.edp?'Aperta':'Nessuna'}</td></tr><tr><td>Scarto dal percorso di spesa netta</td><td class="r">${fmt1(S.eu.dev)} punti${S.eu.yd>0?' · +'+fmt1(S.eu.yd)+' quest’anno':''}</td></tr><tr><td>Rapporti con Bruxelles</td><td class="r">${Math.round(S.eu.rel)}/100</td></tr>`:''}</tbody></table><p class="note" style="margin-top:8px">${isEuro()?'Le regole europee fissano un tetto alla crescita della spesa netta: aumenti di spesa o tagli di tasse oltre 0,3 punti l’anno accumulano scarto. ':''}Le agenzie rivedono il giudizio in primavera e in autunno. Un rapporto di copertura sotto 1,25 alle aste segnala sfiducia.${CID()==='IT'&&!c.scen?' Il PNRR si è chiuso nel 2026: nel 2027 la fine dei cantieri finanziati dall’Europa frena la crescita.':''}</p></div>`;
  h+=`<div class="card"><h3>Parti sociali</h3><table class="tbl"><tbody><tr><td>${esc(S.chars.union)}<br><small class="muted">${esc(UNION[CID()])}</small></td><td class="r ${unionSat()<34?'ko':unionSat()>55?'ok':''}">${Math.round(unionSat())}</td></tr><tr><td>${esc(S.chars.ind)}<br><small class="muted">${esc(INDUS[CID()])}</small></td><td class="r ${indSat()<30?'ko':indSat()>55?'ok':''}">${Math.round(indSat())}</td></tr><tr><td>Crescita dei salari nominali</td><td class="r">${fmt1(e.w||0)}%</td></tr></tbody></table><p class="note" style="margin-top:8px">Sotto 34 i sindacati possono indire uno sciopero generale; sotto 30 le imprese rinviano gli investimenti. I salari reali, cioè la crescita dei salari meno l’inflazione, pesano su lavoratori, precari e dipendenti pubblici.</p></div>`;
@@ -5567,7 +5567,7 @@ function voteBar(vt){
 function lawCard(l0,mode){
  const P=parOf(l0);const done0=S.passed.includes(l0.id);const l=composeLaw(l0,P?curLv(l0.id):null,clsOf(l0.id));
  let lvUI='';if(P&&(mode==='pm'||mode==='demand')){const v=curLv(l0.id);const cur=done0&&S.lawLv&&S.lawLv[l0.id]!=null?S.lawLv[l0.id]:null;
-  lvUI=`<label class="sl" style="margin-top:4px"><span class="note">${esc(P.u.replace('{c}',CO().cur))}: <b style="color:var(--ink)">${fmt1(v).replace(',0','')}</b>${cur!=null?' · in vigore: '+fmt1(cur).replace(',0',''):''}</span><span class="d">${fmt1(P.min).replace(',0','')}–${fmt1(P.max).replace(',0','')}</span><input type="range" id="lv-${l0.id}" data-lv="${l0.id}" min="${P.min}" max="${P.max}" step="${P.step}" value="${v}"></label>`}
+  lvUI=`<label class="sl" style="margin-top:4px"><span class="note">${esc(MON135.un(P.u))}: <b style="color:var(--ink)">${MON135.num(v,P.u)}</b>${cur!=null?' · in vigore: '+MON135.num(cur,P.u):''}</span><span class="d">${MON135.num(P.min,P.u)}–${MON135.num(P.max,P.u)}</span><input type="range" id="lv-${l0.id}" data-lv="${l0.id}" min="${P.min}" max="${P.max}" step="${P.step}" value="${v}"></label>`}
  const clsUI=(mode==='pm'||mode==='demand')?emUI(l0)+clauseUI(l0):'';
  if(done0&&mode==='pm'){const v=P?curLv(l0.id):null;const sameCl=JSON.stringify(clsOf(l0.id))===JSON.stringify((S.lawCls&&S.lawCls[l0.id])||[]);const sameEm=!AMD[l0.id]||JSON.stringify(curEm(l0.id))===JSON.stringify({...emDef(l0.id),...((S.lawEm&&S.lawEm[l0.id])||{})});const same=(!P||Math.abs(v-(S.lawLv[l0.id]??v))<1e-9)&&sameCl&&sameEm;const rl=reviseLaw(l0,v);
   return `<div class="law"><div><b>${esc(lawName(lawInst(l0,S.lawLv[l0.id])))}</b> <span class="chip up">In vigore</span><div class="note">${esc(l0.d)} Puoi modificarne ${P?'il livello e ':''}${AMD[l0.id]?'le singole voci e ':''}gli emendamenti.</div></div>${lvUI}${clsUI}${same?'':voteBar(voteLaw(rl))+`<button class="btn sm" data-a="law" data-v="${l0.id}:rev" ${S.cap<1?'disabled':''}>Modifica la legge · 1</button>`}</div>`}
@@ -6236,13 +6236,13 @@ GEV3.forEach(e=>{const c0=e.cond;e.cond=()=>evOn(e.cat)&&(!c0||c0());GEV.push(e)
 const CEV3=[
  {id:'c3vip',t:'Una celebrità si schiera con te',tx:()=>'Un cantante molto seguito dai giovani annuncia pubblicamente il suo voto per il tuo partito.',ch:[['Ringrazialo sui social',()=>{gm(S.me,'gio',.03);gm(S.me,'stu',.02);return 'Il post fa il giro delle scuole.'}],['Invitalo a un evento',()=>{if(ROLL()<.7){gm(S.me,'gio',.04);gm(S.me,'stu',.03);ch(S.me,.05);return 'L’evento è un successo.'}ch(S.me,-.05);return 'Un suo passato scivoloso diventa un caso.'}]]},
  {id:'c3mic',t:'Fuori onda',tx:()=>'Un microfono dimenticato aperto registra una tua battuta infelice su un gruppo di elettori.',ch:[['Chiedi scusa subito',()=>{ch(S.me,-.05);return 'La polemica dura un giorno.'}],['Spiega che era ironia',()=>{if(ROLL()<.45)return 'Molti capiscono.';GROUPS.forEach(g=>gm(S.me,g.id,-.01));ch(S.me,-.1);return 'Il video viene rilanciato ovunque.'}]]},
- {id:'c3rain',t:'Maltempo il giorno del comizio',tx:()=>'Una tempesta si abbatte sulla piazza dove devi parlare in serata.',ch:[['Parli sotto la pioggia',()=>{if(ROLL()<.6){ch(S.me,.08);return 'L’immagine commuove: la folla resta.'}return 'Piazza semivuota, pochi applausi.'}],['Sposti l’evento al chiuso',()=>{S.camp.funds=Math.max(0,S.camp.funds-1);return 'Costa un milione, ma l’evento riesce.'}]]},
+ {id:'c3rain',t:'Maltempo il giorno del comizio',tx:()=>'Una tempesta si abbatte sulla piazza dove devi parlare in serata.',ch:[['Parli sotto la pioggia',()=>{if(ROLL()<.6){ch(S.me,.08);return 'L’immagine commuove: la folla resta.'}return 'Piazza semivuota, pochi applausi.'}],['Sposti l’evento al chiuso',()=>{S.camp.funds=Math.max(0,S.camp.funds-1);return 'Costa 1 mln €, ma l’evento riesce.'}]]},
  {id:'c3crash',t:'Un avversario crolla nei sondaggi',tx:()=>'Un partito rivale perde punti per una polemica interna: i suoi elettori sono in cerca di una casa.',ch:[['Apri ai suoi elettori delusi',()=>{GROUPS.forEach(g=>gm(S.me,g.id,.008));return 'Parte dei delusi guarda verso di te.'}],['Evita di infierire',()=>{ch(S.me,.04);return 'Passi per chi non fa polemica sugli altri.'}]]},
  {id:'c3dossier',t:'Un dossier sul tuo tesoriere',tx:()=>'Un giornale prepara un articolo su presunte irregolarità nei conti del tuo partito.',ch:[['Pubblica i bilanci prima che esca',()=>{if(ROLL()<.6){ch(S.me,.05);return 'La trasparenza spegne il caso.'}ch(S.me,-.05);return 'Dai bilanci emerge qualche imbarazzo.'}],['Attacca il giornale',()=>{GROUPS.forEach(g=>gm(S.me,g.id,-.006));ch(S.me,-.08);return 'Sembra una difesa d’ufficio.'}]]},
  {id:'c3bot',t:'Rete di account falsi contro di te',tx:()=>'Un’analisi mostra migliaia di profili fasulli che diffondono slogan contro il tuo partito.',ch:[['Denuncia alle piattaforme e ai media',()=>{gm(S.me,'gio',.01);gm(S.me,'cet',.01);return 'Le piattaforme rimuovono gli account.'}],['Rispondi con la stessa moneta',()=>{if(ROLL()<.5){gm(S.me,'gio',.012);return 'Funziona, ma qualcuno se ne accorge.'}ch(S.me,-.1);return 'Vieni scoperto: figuraccia.'}],['Ignora',()=>'La storia si spegne da sola.']]},
  {id:'c3family',t:'I giornali inseguono la tua famiglia',tx:()=>'Alcuni fotografi seguono i tuoi familiari: la privacy diventa un tema.',ch:[['Chiedi rispetto per i tuoi cari',()=>{ch(S.me,.05);gm(S.me,'pen',.01);return 'La maggior parte dei lettori è con te.'}],['Usa la storia in campagna',()=>{if(ROLL()<.5){gm(S.me,'pen',.012);gm(S.me,'rur',.01);return 'Gli elettori tradizionali apprezzano.'}ch(S.me,-.05);return 'Sembra strumentalizzazione.'}]]},
  {id:'c3mayor',t:'Un sindaco popolare cambia schieramento',tx:()=>'Un sindaco molto amato di '+rname(pickRegion())+' lascia il suo partito e ti offre il sostegno.',ch:[['Accoglilo in lista',()=>{const r=pickRegion();camp(S.me,r,.025);S.unity=Math.max(0,S.unity-1);return 'Guadagni voti in zona, qualche malumore nel partito.'}],['Ringrazia ma non candidarlo',()=>{ch(S.me,.02);return 'Prendi tempo, senza strappi.'}]]},
- {id:'c3donor',t:'Un’offerta di finanziamento sospetta',tx:()=>'Un imprenditore propone di versare sei milioni, senza passare dai bilanci ufficiali.',ch:[['Accetta in silenzio',()=>{S.camp.funds+=6;if(ROLL()<.35){ch(S.me,-.3);GROUPS.forEach(g=>gm(S.me,g.id,-.015));return 'Qualcuno parla con i giornalisti: scandalo finanziamenti.'}return 'Il denaro arriva e nessuno se ne accorge, per ora.'}],['Rifiuta pubblicamente',()=>{ch(S.me,.1);gm(S.me,'cet',.015);return 'La tua immagine di trasparenza ne esce rafforzata.'}],['Accetta solo versamenti dichiarati',()=>{S.camp.funds+=2;return 'Due milioni, tutto regolare.'}]]},
+ {id:'c3donor',t:'Un’offerta di finanziamento sospetta',tx:()=>'Un imprenditore propone di versare 6 milioni di euro, senza passare dai bilanci ufficiali.',ch:[['Accetta in silenzio',()=>{S.camp.funds+=6;if(ROLL()<.35){ch(S.me,-.3);GROUPS.forEach(g=>gm(S.me,g.id,-.015));return 'Qualcuno parla con i giornalisti: scandalo finanziamenti.'}return 'Il denaro arriva e nessuno se ne accorge, per ora.'}],['Rifiuta pubblicamente',()=>{ch(S.me,.1);gm(S.me,'cet',.015);return 'La tua immagine di trasparenza ne esce rafforzata.'}],['Accetta solo versamenti dichiarati',()=>{S.camp.funds+=2;return '2 milioni di euro, tutto regolare.'}]]},
  {id:'c3talk',t:'Invito al talk show più visto',tx:()=>'Il conduttore di punta ti propone un’ospitata di un’ora in prima serata.',ch:[['Accetta',()=>{const perf=gauss()*.3+(me().ch-5)*.06;if(perf>0){GROUPS.forEach(g=>gm(S.me,g.id,.014));return 'Una serata convincente.'}GROUPS.forEach(g=>gm(S.me,g.id,-.01));return 'Il conduttore ti mette in difficoltà.'}],['Preferisci i social',()=>{gm(S.me,'gio',.01);return 'Un video di sei minuti e meno rischi.'}]]},
  {id:'c3stadium',t:'Un grande evento allo stadio',tx:()=>'Un’organizzazione ti propone un evento con ventimila persone in un palazzetto.',cond:()=>S.camp.funds>=3,ch:[['Organizzalo (3 mln)',()=>{S.camp.funds-=3;const r=pickRegion();camp(S.me,r,.04);ch(S.me,.08);return 'Le immagini del palazzetto pieno aprono i telegiornali.'}],['Troppo costoso',()=>'Rinunci.']]},
  {id:'c3contrad',t:'Il tuo avversario si contraddice',tx:()=>'Un rivale ha promesso il contrario di quello che dice oggi su un tema centrale.',ch:[['Monta un video con le contraddizioni',()=>{const t=S.plist.filter(p=>p!==S.me&&!S.P[p].np&&!S.P[p].fixed)[0];if(t){GROUPS.forEach(g=>{gm(t,g.id,-.008);gm(S.me,g.id,.004)})}return 'Il video diventa virale.'}],['Lascia perdere',()=>'Non è nel tuo stile.']]},
@@ -6288,7 +6288,7 @@ const _cA=campAction;
 campAction=function(kind,arg){const c=S.camp,cm=CM();const a0=c.act,f0=c.funds;let f=1;
  if(kind==='rally'||kind==='attack'||kind==='theme'){f=cm.en>=8?1.08:cm.en<=3?.8:1}
  cmScale(()=>_cA(kind,arg),f);
- if(kind==='funds'&&cmHas('fin')&&c.funds>f0){const b=Math.round((c.funds-f0)*.3*10)/10;c.funds+=b;c.wlog.push('Il responsabile raccolta fondi porta altri '+b+' milioni.')}
+ if(kind==='funds'&&cmHas('fin')&&c.funds>f0){const b=Math.round((c.funds-f0)*.3*10)/10;c.funds+=b;c.wlog.push('Il responsabile raccolta fondi porta altri '+b+' mln €.')}
  cmAfterAct(a0)};
 const _cA2=campAction2;
 campAction2=function(kind,arg){const c=S.camp,cm=CM();const a0=c.act;let f=1;
@@ -6344,11 +6344,11 @@ function cmActions(c,ids){let h='';h+='<div class="card span"><h3>Azioni della s
   <button class="btn" data-a="cpick" data-v="theme" ${c.act<1?'disabled':''}><b>Tema della settimana</b><span>Sposti il dibattito su un asse</span></button>
   <button class="btn" data-a="cpick" data-v="attack" ${c.act<1?'disabled':''}><b>Attacca un avversario</b><span>Lo indebolisci, con qualche rischio</span></button>
   <button class="btn" data-a="cpick" data-v="move" ${c.act<1?'disabled':''}><b>Riposiziona il programma</b><span>Cambi linea, a costo di coerenza</span></button>
-  <button class="btn" data-a="camp" data-v="funds" ${c.act<1?'disabled':''}><b>Raccolta fondi</b><span>Da 2 a 5 milioni</span></button>${camp2Opts()}</div>`}
+  <button class="btn" data-a="camp" data-v="funds" ${c.act<1?'disabled':''}><b>Raccolta fondi</b><span>Da 2 mln € a 5 mln €</span></button>${camp2Opts()}</div>`}
  else{
   h+=`<div class="row sp" style="margin-bottom:8px"><b>${{rally:'Dove fai il comizio?',spot:'A chi parla lo spot?',theme:'Su cosa sposti il dibattito?',attack:'Chi attacchi?',move:'Come cambi il programma?',door:'Dove mandi i volontari?',social:'A chi parlano i contenuti?',endorse:'Di chi cerchi il sostegno?',duel:'Chi sfidi in TV?'}[pk]}</b><button class="btn sm" data-a="cpick" data-v="">Annulla</button></div><div class="opts">`;
   if(pk==='rally'){const RS=computeShares().reg;const L=CO().regions.filter(r=>!r.fixed&&regionPresent(me(),r)).map(r=>[r,rallyEff(r.id,!!c.big,RS[r.id])]);const val=x=>x[1].m*Math.sqrt(x[0].seats);const mx=Math.max(...L.map(val));
-   h+=`<button class="btn sm ${c.big?'on':''}" data-a="cbig" style="grid-column:1/-1" ${c.funds<3&&!c.big?'disabled':''}><b>Grande evento in piazza ${c.big?'· attivo':''}</b><span>Palco, maxischermi e pullman: +50% di efficacia per 3 milioni</span></button>`;
+   h+=`<button class="btn sm ${c.big?'on':''}" data-a="cbig" style="grid-column:1/-1" ${c.funds<3&&!c.big?'disabled':''}><b>Grande evento in piazza ${c.big?'· attivo':''}</b><span>Palco, maxischermi e pullman: +50% di efficacia per 3 mln €</span></button>`;
    h+=L.sort((a,b)=>val(b)-val(a)).map(x=>{const [r,e]=x;const s=RS[r.id][S.me]||0;const st=Math.max(1,Math.round(val(x)/mx*5));return `<button class="btn sm" data-a="camp" data-v="rally:${r.id}"><b>${esc(r.name)}</b><span>${r.seats} seggi · tu al ${pct(s)}</span><span class="mono" title="Valore: efficacia per peso in seggi">${'●'.repeat(st)}${'○'.repeat(5-st)} circa +${fmt1(campEst(r.id,e.m))} in regione</span><span>${[e.close?'testa a testa':'',e.v?'già visitata '+e.v+(e.v>1?' volte':' volta'):'',e.late?'ultimi giorni: conta di più':''].filter(Boolean).join(' · ')}</span></button>`}).join('')}
   h+=camp2Pick(pk);
   if(pk==='spot')h+=GROUPS.map(g=>`<button class="btn sm" data-a="camp" data-v="spot:${g.id}"><b>${esc(g.name)}</b><span>${Math.round(POP()[g.id]*100)}% dell’elettorato</span></button>`).join('');
@@ -6381,7 +6381,7 @@ function cmTabPro(c,ids){let h='<div class="grid g2">';
  if(c.week===1&&S.coal){const cl=myCoal();
   h+=`<div class="card span"><h3>La tua coalizione</h3><p class="note">Le liste si chiudono alla fine di questa settimana. ${LAW().prem?'La coalizione più forte può prendere il premio di maggioranza. ':''}${LAW().uni?'Nei collegi uninominali vince la coalizione più votata. ':''}${LAW().thrC?'Le coalizioni devono superare una soglia più alta dei partiti da soli. ':''}Ogni proposta costa un’azione.</p><div class="opts" style="margin-top:8px">${PIDS().filter(p=>p!==S.me&&!S.P[p].np).map(p=>{const inC=cl.includes(p);const w=willing(p,S.me);return `<button class="btn sm ${inC?'on':''}" data-a="coal" data-v="${p}" ${c.act<1?'disabled':''}><b class="row" style="gap:6px">${sym(p)}${esc(S.P[p].name)}</b><span>${inC?'In coalizione · tocca per escludere':'Disponibilità '+Math.round(w)+'%'}</span></button>`}).join('')}</div></div>`}
  h+=programCard()+listsCard()+campStyleCard();
- const cm=CM();h+=`<div class="card span"><h3>Slogan della campagna</h3><p class="note">Più lo slogan è vicino alla tua linea, più convince i gruppi a cui parla. Cambiarlo dopo averlo scelto costa 1 milione.</p><div class="opts" style="margin-top:8px">${CM_SLOG.map((s,i)=>{const coh=clamp(1-dist3(s[1],me().pos)/12,.3,1);return `<button class="btn sm ${cm.slog===i?'on':''}" data-a="cmslog" data-v="${i}" ${cm.slog!=null&&cm.slog!==i&&c.funds<1?'disabled':''}><b>${esc(s[0])}</b><span>Coerenza ${Math.round(coh*100)}% · ${Object.keys(s[2]).slice(0,3).map(g=>GN[g].name.toLowerCase()).join(', ')}</span></button>`}).join('')}</div></div>`;
+ const cm=CM();h+=`<div class="card span"><h3>Slogan della campagna</h3><p class="note">Più lo slogan è vicino alla tua linea, più convince i gruppi a cui parla. Cambiarlo dopo averlo scelto costa 1 mln €.</p><div class="opts" style="margin-top:8px">${CM_SLOG.map((s,i)=>{const coh=clamp(1-dist3(s[1],me().pos)/12,.3,1);return `<button class="btn sm ${cm.slog===i?'on':''}" data-a="cmslog" data-v="${i}" ${cm.slog!=null&&cm.slog!==i&&c.funds<1?'disabled':''}><b>${esc(s[0])}</b><span>Coerenza ${Math.round(coh*100)}% · ${Object.keys(s[2]).slice(0,3).map(g=>GN[g].name.toLowerCase()).join(', ')}</span></button>`}).join('')}</div></div>`;
  h+=`<div class="card span"><h3>Posizionamento</h3>${positionBlock()}</div>`;
  return h+'</div>'}
 function cmTabMed(c,ids){const cm=CM();let h='<div class="grid g2">';
@@ -6389,7 +6389,7 @@ function cmTabMed(c,ids){const cm=CM();let h='<div class="grid g2">';
  CM_MEDIA.forEach(m=>{const sat=cm.med[m[0]]||0;h+=`<div class="card"><h3>${m[1]}</h3><p class="note">${m[3]}</p><p class="note">Punta su: ${Object.entries(m[2]).filter(x=>x[1]>=.6).map(x=>GN[x[0]].name.toLowerCase()).join(', ')}</p><div class="row sp" style="margin-top:6px"><span class="note">Saturazione ${cmPips(Math.min(5,sat*1.5),5)}</span></div><div class="row wrapr" style="gap:6px;margin-top:8px">${[1,2,4].map(n=>`<button class="btn sm" data-a="cmbuy" data-v="${m[0]}:${n}" ${c.funds<n?'disabled':''}>${n} mln</button>`).join('')}</div></div>`});
  h+=agendaCard();return h+'</div>'}
 function cmTabSq(c,ids){const cm=CM();const exp=Object.keys(cm.staff).reduce((a,k)=>a+CM_STAFF.find(s=>s[0]===k)[4],0);
- return `<div class="card"><h3>Squadra di campagna</h3><p class="note">Assumere costa una volta sola, poi ogni settimana si paga lo stipendio. Se finiscono i fondi, i collaboratori se ne vanno. Stipendi settimanali: ${fmt1(exp)} mln.</p><div class="stack" style="gap:8px;margin-top:8px">${CM_STAFF.map(s=>{const on=!!cm.staff[s[0]];return `<div class="row sp wrapr"><span><b>${s[1]}</b><br><span class="note">${s[2]}</span></span><button class="btn sm ${on?'on':''}" data-a="${on?'cmfire':'cmhire'}" data-v="${s[0]}" ${!on&&c.funds<s[3]?'disabled':''}>${on?'Licenzia · risparmi '+s[4]+' mln/sett':'Assumi · '+s[3]+' mln + '+s[4]+'/sett'}</button></div>`}).join('')}</div></div>`}
+ return `<div class="card"><h3>Squadra di campagna</h3><p class="note">Assumere costa una volta sola, poi ogni settimana si paga lo stipendio. Se finiscono i fondi, i collaboratori se ne vanno. Stipendi settimanali: ${fmt1(exp)} mln.</p><div class="stack" style="gap:8px;margin-top:8px">${CM_STAFF.map(s=>{const on=!!cm.staff[s[0]];return `<div class="row sp wrapr"><span><b>${s[1]}</b><br><span class="note">${s[2]}</span></span><button class="btn sm ${on?'on':''}" data-a="${on?'cmfire':'cmhire'}" data-v="${s[0]}" ${!on&&c.funds<s[3]?'disabled':''}>${on?'Licenzia · risparmi '+s[4]+' mln/sett':'Assumi · '+s[3]+' mln + '+s[4]+' mln/sett'}</button></div>`}).join('')}</div></div>`}
 function cmTabFon(c,ids){const cm=CM();const sh=(c.polls&&c.polls[S.me])||.1;const inc=Math.round((0.5+sh*14)*(cmHas('fin')?1.3:1)*10)/10;const exp=Math.round(Object.keys(cm.staff).reduce((a,k)=>a+CM_STAFF.find(s=>s[0]===k)[4],0)*10)/10;
  return `<div class="grid g2"><div class="card"><h3>Cassa</h3><div class="row sp"><span>Fondi disponibili</span><b class="mono">${fmt1(c.funds)} mln ${CO().cur}</b></div><div class="row sp"><span>Entrate della prossima settimana</span><b class="mono ok">+${fmt1(inc)}</b></div><div class="row sp"><span>Stipendi della squadra</span><b class="mono ko">−${fmt1(exp)}</b></div><p class="note" style="margin-top:8px">Le entrate crescono con i sondaggi: chi sale attira donatori. Raccolta fondi, eventi e donatori sono nella scheda Azioni.</p></div>
  <div class="card"><h3>Registro</h3>${cm.led.length?`<table class="mono" style="width:100%;font-size:12px"><tr><th>Sett.</th><th>Entrate</th><th>Stipendi</th></tr>${cm.led.map(r=>`<tr><td>${r[0]}</td><td class="ok">+${fmt1(r[1])}</td><td class="ko">−${fmt1(r[2])}</td></tr>`).join('')}</table>`:'<p class="note">Il registro si compila a fine settimana.</p>'}</div></div>`}
@@ -8121,7 +8121,7 @@ function segAct(v){const g=S.seg;if(!g||!g.on)return;const p=v.split(':');const 
  const spend=(n,key)=>{if(S.cap<n||(key&&g.act[key]===S.t))return false;S.cap-=n;if(key)g.act[key]=S.t;return true};
  if(k==='tess'&&spend(1,'tess')){g.funds-=1;const x=Math.round(g.mem*(.05+RNG()*.07));g.mem+=x;Object.keys(g.loc).forEach(r=>g.loc[r]=clamp(g.loc[r]+2+RNG()*3,0,95));logm('La campagna di tesseramento porta '+x+'.000 nuovi iscritti.')}
  else if(k==='festa'&&spend(1,'festa')){g.funds+=1.5;S.unity=clamp(S.unity+4,0,100);ch(S.me,.05);g.conf=clamp(g.conf+3,0,100);logm('La festa nazionale rinsalda il partito.')}
- else if(k==='fondi'&&spend(1,'fondi')){const x=2+RNG()*4;g.funds+=x;logm('Raccolta fondi: entrano '+f2(x)+' milioni.');if(RNG()<.18){ch(S.me,-.25);g.conf=clamp(g.conf-6,0,100);S.heat=(S.heat||0)+1.2;newsAdd('event',{t:pn(S.me)+': dubbi sui finanziatori',c:'Una testata pubblica l’elenco dei donatori'},2);logm('Un’inchiesta giornalistica mette in dubbio alcuni finanziamenti.')}}
+ else if(k==='fondi'&&spend(1,'fondi')){const x=2+RNG()*4;g.funds+=x;logm('Raccolta fondi: entrano '+f2(x)+' mln €.');if(RNG()<.18){ch(S.me,-.25);g.conf=clamp(g.conf-6,0,100);S.heat=(S.heat||0)+1.2;newsAdd('event',{t:pn(S.me)+': dubbi sui finanziatori',c:'Una testata pubblica l’elenco dei donatori'},2);logm('Un’inchiesta giornalistica mette in dubbio alcuni finanziamenti.')}}
  else if(k==='quadri'&&spend(1,'quadri')){g.funds-=1;Object.keys(g.lq).forEach(r=>g.lq[r]=clamp(g.lq[r]+4,0,100));S.unity=clamp(S.unity+1,0,100);logm('La scuola di formazione prepara una nuova classe dirigente.')}
  else if(k.startsWith('l_')&&spend(2,'liste')){const t=k;Object.keys(g.lq).forEach(r=>{g.lq[r]=clamp(g.lq[r]+(t==='l_rad'?10:t==='l_civ'?12:-6),0,100)});
   if(t==='l_rad'){S.unity=clamp(S.unity+2,0,100);g.conf=clamp(g.conf+2,0,100)}
@@ -8304,7 +8304,7 @@ const BLC={san_pers:'Servizi sociali: personale e assistenti',san_osp:'Strutture
 const BL0={};BL.forEach(l=>BL0[l.k]=l.nm);
 const BM0=BM.slice();
 const BMC=[['cm_tari','Taglio della Tari','Entrate','Tariffa rifiuti più leggera per famiglie e negozi.',{tl_cun:-.05,tl_cim:-.03},{lav:2,imp:2,cet:1}],
- ['cm_addiz','Aumento dell’addizionale Irpef','Entrate','Qualche euro in più per i redditi medio-alti.',{tl_irp:.06},{lav:-2,cet:-3,imp:-1}],
+ ['cm_addiz','Aumento dell’addizionale Irpef','Entrate','Una piccola somma in più per i redditi medio-alti.',{tl_irp:.06},{lav:-2,cet:-3,imp:-1}],
  ['cm_imu','Aliquote IMU più alte sulle seconde case','Entrate','Più gettito dagli immobili non abitati.',{pat_imm:.05},{cet:-2,pen:-1,imp:-2}],
  ['cm_sosta','Più parcheggi a pagamento e ticket di accesso','Entrate','Costa guidare in centro, il trasporto pubblico ci guadagna.',{iva_car:.04},{rur:-2,imp:-2,gio:1}],
  ['cm_tpl','Potenziamento di bus e tram','Spesa','Più corse e mezzi nuovi.',{inf_fer:.06},{gio:3,lav:3,stu:3}],
@@ -11179,7 +11179,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='145';
+window.GAME_VERSION='146';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -11644,7 +11644,7 @@ const STEPS=[['Idea','Di che cosa si tratta'],['Misure','Livello e voci'],['Clau
 const cat=l=>{const c=(typeof CATS!=='undefined'?CATS:[]).find(x=>x[0]===l.cat);return c?c[1]:''};
 const E=s=>typeof esc==='function'?esc(s):s;
 function slider(l0){const P=parOf(l0);if(!P)return '';const v=curLv(l0.id);
- return `<label class="sl"><span class="note">${E(P.u.replace('{c}',CO().cur))}: <b style="color:var(--ink)">${fmt1(v).replace(',0','')}</b></span><span class="d">${fmt1(P.min).replace(',0','')}–${fmt1(P.max).replace(',0','')}</span><input type="range" id="lv-${l0.id}" data-lv="${l0.id}" min="${P.min}" max="${P.max}" step="${P.step}" value="${v}"></label>`}
+ return `<label class="sl"><span class="note">${E(MON135.un(P.u))}: <b style="color:var(--ink)">${MON135.num(v,P.u)}</b></span><span class="d">${MON135.num(P.min,P.u)}–${MON135.num(P.max,P.u)}</span><input type="range" id="lv-${l0.id}" data-lv="${l0.id}" min="${P.min}" max="${P.max}" step="${P.step}" value="${v}"></label>`}
 function draftPage(){
  const id=S.ui.dr;const l0=LAWS.find(x=>x.id===id);if(!l0){S.ui.dr=null;return null}
  const st=S.ui.drs||0;const l=composeLaw(l0,parOf(l0)?curLv(l0.id):null,clsOf(l0.id));
@@ -12029,7 +12029,7 @@ const _eq=endQuarter;endQuarter=function(){const r=_eq.apply(this,arguments);try
 function card(){
  init();const pm=S.gov&&S.gov.pm===S.me;const P=S.intlPend;
  const rows=Object.entries(ORG).map(([k,o])=>{const inn=!!S.intl[k];
-  if(k==='euro'&&!CO().euro&&!inn&&!S.intl.eu)return '';
+  if(k==='euro'&&!inn&&(!S.intl.eu||2026+Math.floor(S.t/4)<1999))return '';
   const busy=P&&P.k===k;
   const est=inn&&k!=='nato'&&k!=='wto'?`<span class="note"> · favorevoli all’uscita: ${Math.round(yesShare(k)*100)}%</span>`:'';
   const act=!pm?'':busy?`<button class="btn sm" data-a="intlcancel">Annulla la procedura</button>`:(inn?`<button class="btn sm" data-a="intlexit" data-v="${k}" ${S.cap<2||P?'disabled':''}>Avvia l’uscita · 2</button>`:`<button class="btn sm" data-a="intljoin" data-v="${k}" ${S.cap<2||P||(k==='euro'&&!S.intl.eu)?'disabled':''}>Chiedi l’adesione · 2</button>`);
@@ -12227,13 +12227,13 @@ function build(){
  if(o.cur==='keep'){nc.euro=false;nc.cur=base.cur;e.basePrem+=80}
  else if(o.cur==='peg'){nc.euro=false;nc.cur=(o.sym||'₡');e.basePrem+=30}
  else{nc.euro=false;nc.cur=o.sym||'Ǥ';e.basePrem+=50}
- nc.t0=S.t;nc.elecT=S.t+3;nc.id=base.id;
+ MON135.born(nc,base,o);nc.t0=S.t;nc.elecT=S.t+3;nc.id=base.id;
  C[key]=nc;const L=reg();L.push({key,def:nc});ls.set(LS,JSON.stringify(L.slice(-6)));
  const pid=s.p;S.sec=null;const POPM={CH:9.1,IT:59,DE:83,ES:48,UK:67,FR:68,NL:17.5,PL:38,GR:10.5,PT:10.3,AT:9,SE:10.4,BE:11.6,IE:5,CA:39,JP:125,US:335,DK:5.9,FI:5.6};const info={name:nc.name,pop:(POPM[base.id]||30)*share,gdp:nc.gdp,debt:e.debt,cur:nc.cur,seats:nc.seats};
  newGame(key,pid,'now');S.screen=S.gov?'gov':'ai';S.me=pid;S.regime='dem';S.moneyKind=s.opts&&s.opts.cur;
  S.intl={eu:0,euro:0,nato:0,wto:1};S.recog=s.unil?25:60;S.vetoParent=!!s.unil;S.regime='dem';
  const nm=info.name;logm('Nasce lo Stato di '+nm+'.');
- openModal({kind:'msg',kick:'Nuovo Stato',t:'Nasce '+nm,tx:'Popolazione '+info.pop.toFixed(1).replace('.',',')+' milioni · PIL '+info.gdp+' miliardi · debito ereditato '+Math.round(info.debt)+'% del PIL · valuta '+info.cur+' · '+info.seats+' seggi in Parlamento. Fuori da UE, euro e NATO: dovrai chiedere l’adesione, con rapporti freddi con i vicini.'});
+ openModal({kind:'msg',kick:'Nuovo Stato',t:'Nasce '+nm,tx:'Popolazione '+info.pop.toFixed(1).replace('.',',')+' milioni · PIL '+info.gdp+' miliardi · debito ereditato '+Math.round(info.debt)+'% del PIL · valuta '+MON135.sy(C[key])+' · '+info.seats+' seggi in Parlamento. Fuori da UE, euro e NATO: dovrai chiedere l’adesione, con rapporti freddi con i vicini.'});
  render()}
 function card(){
  const c=CO();const cs=cands();if(!cs.length&&!S.sec)return '';
@@ -12317,7 +12317,7 @@ function rowForce(l0){
  if(l0.base)return rowBase(l0);
  const open=S.ui.lo===l0.id;const P=parOf(l0);
  const nm=lawName(P&&S.lawLv&&S.lawLv[l0.id]!=null?lawInst(l0,S.lawLv[l0.id]):l0);
- const lv=P&&S.lawLv&&S.lawLv[l0.id]!=null?`<span class="chip">${E(fmt1(S.lawLv[l0.id]).replace(',0',''))} ${E(P.u.replace('{c}',CO().cur))}</span>`:'';
+ const lv=P&&S.lawLv&&S.lawLv[l0.id]!=null?`<span class="chip">${E(MON135.amt(S.lawLv[l0.id],P.u))}</span>`:'';
  const sun=S.sunsets&&S.sunsets.find(x=>x.id===l0.id);
  const body=open?`<div class="lb"><p style="margin:10px 0 4px">${E(l0.d)}</p><div class="row wrapr" style="gap:5px;margin:6px 0">${origin(l0.id)}${lv}${sun?`<span class="chip">Scade ${E(seasonLabel(sun.t).toLowerCase())}</span>`:''}</div>${allFx(l0)}<div style="margin-top:10px">${lawCard(l0,'pm')}</div></div>`:'';
  return `<div class="lrow ${open?'open':''}"><button class="lh" data-a="lopen" data-v="${l0.id}" aria-expanded="${open}"><span class="ln">${E(nm)}</span><span class="lm"><span class="chip up">In vigore</span></span><span class="lc">›</span></button>${body}</div>`}
@@ -13164,11 +13164,11 @@ const euro=()=>isEuro();
 const none=()=>!!S&&S.moneyKind==='keep';
 function M_(){
  if(!S.mon){const base=(origCur[S.cid]!=null?origCur[S.cid]:CO().cur)||'';
-  S.mon={fx:100,res:10,cbh:15,indep:true,gov:'neutro',target:2,regime:S.moneyKind==='peg'?'peg':'float',rate:null,cred:75,capctl:false,sym:base,name:OWN[base]||'Moneta nazionale',hist:[],t:-999,q:{}}}
+  S.mon={fx:100,res:10,cbh:15,indep:true,gov:'neutro',target:2,regime:S.moneyKind==='peg'?'peg':'float',rate:null,cred:75,capctl:false,sym:base,name:MON135.nm()||OWN[base]||'Moneta nazionale',hist:[],t:-999,q:{}}}
  return S.mon}
 window.monState=M_;
 /* quando si lascia l'euro nasce la moneta nazionale */
-function exitSetup(){const m=M_(),n=NAMES_[CID()]||['Nuova moneta','¤'];m.name=n[0];m.sym=n[1];m.fx=88;m.cred=55;m.res=8;m.regime='float';m.fdebt=.35;m.indep=true;
+function exitSetup(){const m=M_(),n=NAMES_[CID()]||MON135.old()||['Nuova moneta','¤'];m.name=n[0];m.sym=n[1];m.fx=88;m.cred=55;m.res=8;m.regime='float';m.fdebt=.35;m.indep=true;
  E().shockI+=2.5;logm('Torna la '+m.name+': conversione alla pari e subito una svalutazione del 12%.')}
 const usable=()=>!euro()&&!none();
 const can=(cost)=>S.gov&&S.gov.pm===S.me&&S.cap>=cost;
@@ -13181,7 +13181,8 @@ econStep=function(){
  const r=_es.apply(this,arguments);
  try{
   if(!S)return r;
-  if(S.intl&&CO().euro&&!S.intl.euro&&!S.monExit){S.monExit=1;exitSetup()}
+  if(S.intl&&S.intl.euro)S.eurJ=1;
+  if(S.intl&&(CO().euro||S.eurJ)&&!S.intl.euro&&!S.monExit){S.monExit=1;exitSetup()}
   if(S.intl&&S.intl.euro){if(S.mon&&S.monExit){S.monExit=0;S.mon=null}return r}
   if(none())return r;
   const m=M_(),e=E(),world=2.5,old=m.fx;
@@ -13214,7 +13215,7 @@ const _ed=econDerived;
 econDerived=function(){_ed.apply(this,arguments);try{if(S&&S.mon&&usable()){const e=E(),s=S.mon.cbh*.02;e.seign=s;e.rev+=s;e.def-=s}else E().seign=0}catch(x){}};
 /* il simbolo della moneta segue la partita in corso */
 const _r=render;
-render=function(){try{if(S&&S.cid&&CO()){const c=CO();if(origCur[S.cid]==null)origCur[S.cid]=c.cur;c.cur=(S.mon&&usable())?S.mon.sym:origCur[S.cid]}}catch(x){}return _r.apply(this,arguments)};
+render=function(){try{if(S&&S.cid&&CO()){const c=CO();if(origCur[S.cid]==null)origCur[S.cid]=c.cur;c.cur=c.mon?'€':(S.mon&&usable())?S.mon.sym:origCur[S.cid]}}catch(x){}return _r.apply(this,arguments)};
 /* --- comandi --- */
 function doit(k,v){
  const m=M_(),e=E();let msg='';
@@ -13242,13 +13243,13 @@ function monTab(){
  const m=M_(),dis=pm?'':'disabled';
  const b=(k,v,label,sub,on)=>`<button class="btn ${on?'on':''}" data-a="mon" data-v="${k}:${v}" ${dis}><b>${label}</b>${sub?`<span>${sub}</span>`:''}</button>`;
  const spark=(key)=>{const h=m.hist.slice(-16);if(h.length<2)return '';const vs=h.map(x=>x[key]),lo=Math.min(...vs),hi=Math.max(...vs),r=hi-lo||1;return `<svg viewBox="0 0 100 28" preserveAspectRatio="none" style="width:100%;height:36px"><polyline fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke" points="${vs.map((v,i)=>(i*100/(vs.length-1)).toFixed(1)+','+(25-(v-lo)/r*22).toFixed(1)).join(' ')}"/></svg>`};
- let h=`<div class="grid g2"><div class="card span"><h3>${esc(m.name)} (${esc(m.sym)})</h3><div class="kpis">
+ let h=`<div class="grid g2"><div class="card span"><h3>${esc(m.name)} (${esc(MON135.mark()||m.sym)})</h3><div class="kpis">
  <div class="kpi"><div class="lbl">Valore (inizio = 100)</div><div class="n">${fmt0(m.fx)}</div>${spark('fx')}</div>
  <div class="kpi"><div class="lbl">Tasso ufficiale</div><div class="n">${fmt1(e.pol)}%</div>${spark('pol')}</div>
  <div class="kpi"><div class="lbl">Inflazione</div><div class="n">${fmt1(e.i)}%</div>${spark('i')}</div>
  ${kpi('Riserve in valuta',fmt1(m.res)+'% PIL')}${kpi('Credibilità',fmt0(m.cred)+'/100')}${kpi('Titoli in pancia alla banca',fmt0(m.cbh)+'% PIL')}</div>
  ${S.ui.monMsg?`<p class="note" style="margin-top:10px">${esc(S.ui.monMsg)}</p>`:''}${pm?'':'<p class="note">Sei all’opposizione: puoi solo guardare.</p>'}${m.fdebt?`<p class="note wa">Il ${fmt0(m.fdebt*100)}% del debito è rimasto in euro: se la moneta scende, il debito sale.</p>`:''}</div>
- <div class="card stack"><h3>Banca centrale</h3><p class="note">${m.indep?'Indipendente: fissa da sola il tasso per tenere l’inflazione vicina all’obiettivo.':'Controllata dal governo: il tasso lo decidi tu. Con tassi sotto l’inflazione la credibilità crolla.'}</p>
+ <div class="card stack"><h3>${esc(MON135.bank(1))}</h3><p class="note">${m.indep?'Indipendente: fissa da sola il tasso per tenere l’inflazione vicina all’obiettivo.':'Controllata dal governo: il tasso lo decidi tu. Con tassi sotto l’inflazione la credibilità crolla.'}</p>
  ${b('indep','x',m.indep?'Mettila sotto il governo · 3':'Ridalle l’indipendenza · 3','Serve la maggioranza')}
  <div class="lbl">Tasso</div><div class="row" style="gap:8px">${b('rate','-0.5','− 0,5')}${b('rate','0.5','+ 0,5')}</div>${m.indep?'<p class="note">Bloccato finché la banca è indipendente.</p>':''}
  <div class="lbl">Governatore · 1</div><div class="opts">${Object.entries(GOV).map(([k,g])=>b('gov',k,g[0],g[1],m.gov===k)).join('')}</div>
@@ -13660,7 +13661,7 @@ function diff(a,b){const c=[];const push=(n,d,min,dec,inv)=>{if(Math.abs(d)>=min
  const pd=Object.keys(b.ps).filter(p=>p!==S.me&&a.ps[p]!=null&&S.P[p]).map(p=>[p,b.ps[p]-a.ps[p]]).filter(x=>Math.abs(x[1])>=1).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])).slice(0,2);pd.forEach(([p,d])=>push('Fiducia '+(typeof lab==='function'?lab(p):p),d,1,0));
  return c}
 function show(lines,chips,cls){if(typeof document==='undefined'||!document.body||(!lines.length&&!chips.length))return;let t=document.getElementById('toast113');if(!t){t=document.createElement('div');t.id='toast113';t.setAttribute('role','status');t.setAttribute('aria-live','polite');t.addEventListener('click',()=>t.classList.remove('on'));document.body.appendChild(t)}
- t.innerHTML=lines.map(x=>'<p>'+E_(x)+'</p>').join('')+(chips.length?'<div>'+chips.join('')+'</div>':'');t.className='on '+(cls||'');t.dataset.s=S.screen;clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),Math.min(9000,3600+lines.join('').length*32))}
+ t.innerHTML=MON135.tx(lines.map(x=>'<p>'+E_(x)+'</p>').join(''))+(chips.length?'<div>'+chips.join('')+'</div>':'');t.className='on '+(cls||'');t.dataset.s=S.screen;clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),Math.min(9000,3600+lines.join('').length*32))}
 window.toast113=show;
 function newLog(a){const out=[];for(const x of S.log){if(x===a.l0)break;out.push(x.s);if(out.length>=12)break}return out}
 let depth=0;
@@ -14222,7 +14223,7 @@ const pn=byId.previdenza;if(pn){pn.n=pn.n||{};pn.n.CH='Pilastro 3a con versament
 /* ===== v135: personalità che contano e carta d'identità del partito ===== */
 (function(){
 const E_=s=>esc(s),real=p=>!!(S&&S.P&&S.P[p]&&!S.P[p].np&&!S.P[p].fixed&&p!=='TEC');
-const FIN={isc:['Iscritti e militanti','unità +0,4 a trimestre; i fondi di campagna dipendono dal radicamento'],don:['Grandi donatori','fondi di campagna +50% e un milione in più ogni settimana di campagna, ma perdi lavoratori e precari e sei più esposto alle inchieste'],pub:['Contributi pubblici','nessun vantaggio e nessun debito con qualcuno']};
+const FIN={isc:['Iscritti e militanti','unità +0,4 a trimestre; i fondi di campagna dipendono dal radicamento'],don:['Grandi donatori','fondi di campagna +50% e 1 mln € in più ogni settimana di campagna, ma perdi lavoratori e precari e sei più esposto alle inchieste'],pub:['Contributi pubblici','nessun vantaggio e nessun debito con qualcuno']};
 const GUI={lea:['Un leader solo al comando','campagne più efficaci (+6%), ma se i sondaggi calano il partito si divide e lo sfidante cresce di più'],col:['Direzione collegiale','unità +0,5 a trimestre, campagne un po’ meno incisive (−3%)'],dem:['Primarie e voto della base','credibilità +0,5 a trimestre e sfidante più debole, ma gli altri partiti trattano meno volentieri']};
 /* ---------- com'è fatto ogni partito all'inizio: famiglia politica, peso e leader ---------- */
 const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%9973;return h/9973};
@@ -16053,7 +16054,7 @@ const R=[
 ['carbon','Tassa sulla CO2','Chi emette paga per ogni tonnellata.','FI:1990;SE:1991;DK>4;IE:2010;JP:2012;UK:2013;FR:2014;PT:2015;DE:2021;NL:2021;AT:2022',{rn:'Carbon tax più alta'}],
 ['plastica','Divieto della plastica monouso','Fuori commercio piatti, posate e cannucce di plastica.','UK:2020;CA:2022'],
 ['plastica','Divieto della plastica monouso','Fuori commercio piatti, posate e cannucce di plastica.',EU.map(c=>c+(c==='PL'?':2023':':2021')).join(';'),{eu:1}],
-['cauzione','Cauzione sulle bottiglie','Si paga qualche centesimo e lo si recupera restituendo il vuoto.','SE:1984;FI:<2000;DK:2002;DE:2003;NL:2021;IE:2024;AT:2025;PL:2025;PT:2026'],
+['cauzione','Cauzione sulle bottiglie','Si paga una piccola somma e lo si recupera restituendo il vuoto.','SE:1984;FI:<2000;DK:2002;DE:2003;NL:2021;IE:2024;AT:2025;PL:2025;PT:2026'],
 ['caldaie','Niente caldaie a gas nelle case nuove','I nuovi edifici usano pompe di calore o teleriscaldamento.','DK:2013;NL:2018;FR:2022;AT:2024'],
 ['voli','Tassa sui voli brevi','Chi vola su tratte corte paga di più.','AT:2020;BE:2022;FR:2025=Tassa più alta su voli e jet privati'],
 ['voliCorti','Divieto dei voli brevi','Vietati i voli dove il treno impiega meno di due ore e mezza.','FR:2023'],
@@ -16065,7 +16066,7 @@ const R=[
 ['es_viv','Legge sulla casa','Permette di limitare gli affitti nelle zone più care.','ES:2023'],
 ['twochild','Sussidio per tutti i figli','Il tetto dei due figli è stato abolito.','UK:2026'],
 ['uk_rail','Ferrovie di nuovo pubbliche','Alla scadenza dei contratti i treni passano allo Stato.','UK:2024'],
-['de_wehr','Fondo speciale per la Bundeswehr','Cento miliardi fuori bilancio per le forze armate.','DE:2022'],
+['de_wehr','Fondo speciale per la Bundeswehr','100 miliardi di euro fuori bilancio per le forze armate.','DE:2022'],
 ['de_rente','Pensioni al 48% del salario','Il livello è garantito fino al 2031.','DE:2026'],
 ['pt_irsjovem','IRS Jovem','Imposta ridotta sul reddito per chi ha meno di 35 anni.','PT:2025'],
 ['pt_imigr','Legge sugli stranieri','Regole più strette su visti e ricongiungimenti.','PT:2025'],
@@ -16081,7 +16082,7 @@ const R=[
 ['ca_dent','Piano dentale pubblico','Cure dentali per famiglie senza assicurazione e con reddito basso.','CA:2023'],
 ['ca_stud','Tetto agli ingressi temporanei','Meno permessi per studenti e lavoratori temporanei.','CA:2024'],
 ['jp_ot','Tetto agli straordinari','Massimo 45 ore al mese, salvo eccezioni.','JP:2019'],
-['us_infra','Piano nazionale per le infrastrutture','Mille miliardi per strade, ponti, reti e acquedotti.','US:2021'],
+['us_infra','Piano nazionale per le infrastrutture','Mille miliardi di dollari per strade, ponti, reti e acquedotti.','US:2021'],
 ['se_sprak','Nuovi requisiti per la cittadinanza','Otto anni di residenza, prova di lingua e di educazione civica.','SE:2026'],
 ['se_atom','Garanzie di Stato per i nuovi reattori','Prestiti pubblici per costruire centrali.','SE:2025'],
 ['zz_indiv','Imposizione individuale','Ogni persona compila la propria dichiarazione. Approvata dal popolo nel marzo 2026: i Cantoni hanno alcuni anni per applicarla.','CH:2026']];
@@ -16199,6 +16200,161 @@ GUIDE131.push(()=>[['Leggi già in vigore','Ogni Paese parte con le leggi che ha
 try{const ev=evById('di2');if(ev){const c=ev.ch[1],f=c[1];const inn=()=>{try{return isEU()&&!(S.intl&&S.intl.eu===0)}catch(e){return true}};
  Object.defineProperty(c,0,{configurable:true,enumerable:true,get:()=>inn()?'Appello all’Unione europea':'Ricorso all’Organizzazione mondiale del commercio'});
  c[1]=function(){const r0=S.eu?S.eu.rel:null,r=f.apply(this,arguments);if(inn())return r;if(S.eu)S.eu.rel=r0;return 'Gli arbitri di Ginevra aprono il caso: meno protagonismo, più garanzie.'}}}catch(e){}
+})();
+
+/* ===== v146: la vera moneta del Paese e dell'epoca =====
+   Dentro il gioco ogni somma «per persona» (assegni, multe, soglie, fondi) è in euro di oggi. Qui, e solo qui, diventa
+   la moneta che il giocatore deve leggere: lire nel 1948, 1976 e 1994, marchi nel 1998, yen, corone, złoty…
+   k = quante unità di quella moneta valgono, per una famiglia, quanto un euro di oggi (media tra prezzi e stipendi dell'epoca).
+   Il PIL (gdp) è invece quello vero, a prezzi correnti, in miliardi della moneta del tempo. */
+(function(){
+/* Italia: coefficienti Istat di rivalutazione (1948: 43,1 sul 2023; 1976: 9,18 sul 2021; 1994: 1,32 sul 2005) e salari del tempo;
+   PIL 1976 e 1994 dalla Banca mondiale al cambio medio dell'anno, 1948 stimato; Germania 1998: 2.018 mld di euro per 1,95583 */
+const ERA={
+ IT1948:{k:25,gdp:7500,rate:1936.27,sym:'lire',word:'lire',mark:'L.',name:'Lira',bc:'Banca d’Italia',era:1},
+ IT1976:{k:150,gdp:187000,rate:1936.27,sym:'lire',word:'lire',mark:'L.',name:'Lira',bc:'Banca d’Italia',era:1},
+ IT1994:{k:1000,gdp:1776000,rate:1936.27,sym:'lire',word:'lire',mark:'L.',name:'Lira',bc:'Banca d’Italia',era:1},
+ DE1998:{k:1.1,gdp:3950,rate:1.95583,sym:'DM',word:'marchi',mark:'DM',name:'Marco',sub:'pfennig',bc:'Bundesbank',era:1}};
+/* oggi: Paesi con prezzi in un'altra scala. rate = cambio di un'eventuale adesione all'euro */
+const NOW={
+ JP:{k:150,sym:'¥',word:'yen',name:'Yen',bc:'Banca del Giappone'},
+ SE:{k:10,rate:11,sym:'kr',word:'corone',name:'Corona svedese',bc:'Riksbank'},
+ DK:{k:7.5,rate:7.46,sym:'kr',word:'corone',name:'Corona danese',bc:'Banca nazionale danese'},
+ PL:{k:4,rate:4.25,sym:'zł',word:'złoty',name:'Złoty',bc:'Banca nazionale polacca',sub:'grosz'}};
+const BANK={UK:'Bank of England',US:'Federal Reserve',CA:'Banca del Canada',CH:'Banca nazionale svizzera',IT:'Banca d’Italia',DE:'Bundesbank',FR:'Banca di Francia',ES:'Banca di Spagna',PT:'Banca del Portogallo',GR:'Banca di Grecia',NL:'Banca centrale olandese',AT:'Banca nazionale austriaca',BE:'Banca nazionale del Belgio',IE:'Banca centrale d’Irlanda',FI:'Banca di Finlandia'};
+const WORD={'$':'dollari','C$':'dollari','£':'sterline','CHF':'franchi','₤':'lire','DM':'marchi','FF':'franchi','Pta':'pesete','₯':'dracme','Esc':'escudos','ƒ':'fiorini','öS':'scellini','FB':'franchi','IR£':'sterline','mk':'marchi','€':'euro'};
+const ONE={dollari:'un dollaro',sterline:'una sterlina',franchi:'un franco',lire:'una lira',marchi:'un marco',pesete:'una peseta',dracme:'una dracma',euro:'un euro'};
+const SUB={'£':'pence','IR£':'pence'};
+const isC=c=>typeof c==='string'&&C[c];
+/* --- tabelle: tutto in euro di oggi, una volta sola --- */
+const seen=new Set(),div=(o,k,fs)=>{if(!o||seen.has(o))return;seen.add(o);fs.forEach(f=>{if(typeof o[f]==='number')o[f]/=k})};
+/* canone medio e famiglie in affitto (milioni) · salario mediano e dipendenti (milioni) · pacchetto di sigarette, fumatori (milioni), gettito · IVA ordinaria e gettito.
+   Erano rimasti quelli della Germania o del Regno Unito in tutti i Paesi aggiunti dopo i primi nove */
+const REAL={
+ AT:{rent:[650,1.75,.04],wage:['h',20,4],smoke:[6.8,1.5,.45],vat:[20,7.7]},
+ SE:{rent:[800,1.6,.04],wage:['h',21.5,4.8],smoke:[7.5,.7,.2],vat:[25,9]},
+ BE:{rent:[850,1.6,.04],wage:['m',4000,4.2],smoke:[10,1.9,.4],vat:[21,6.6]},
+ IE:{rent:[1500,.55,.05],wage:['h',22,2.6],smoke:[17,.75,.25],vat:[23,3.7]},
+ CA:{rent:[1500,5,.05],wage:['h',29,17.5],smoke:[18,4,.25],vat:[5,1.7]},
+ JP:{rent:[400,18.5,.02],wage:['h',13.5,57],smoke:[4,15,.4],vat:[10,5.3]},
+ US:{rent:[1500,45,.05],wage:['h',24,160],smoke:[9.5,28,.1],vat:[7,2]},
+ DK:{rent:[900,1.5,.03],wage:['h',31,2.9],smoke:[8,.7,.3],vat:[25,9.5]},
+ FI:{rent:[750,1.1,.03],wage:['h',20,2.4],smoke:[10.5,.55,.35],vat:[25.5,9.2]},
+ CH:{rent:[1450,2.4,.03],wage:['h',40,4.8],smoke:[9,1.9,.25],vat:[8.1,3.3]}};
+const cc=k=>C[k].cc||(C[k].id&&C[k].id!==k?C[k].id:k);
+Object.keys(REAL).forEach(c=>{if(CALD[c])Object.assign(CALD[c],REAL[c])});
+/* Polonia: canone, salario e sigarette erano in złoty; Svezia, Giappone: stipendi e pensioni in moneta locale; Danimarca già in euro */
+const pl=CALD.PL;if(pl){pl.rent=[pl.rent[0]/4,pl.rent[1],pl.rent[2]];pl.wage=[pl.wage[0],pl.wage[1]/4,pl.wage[2]];pl.smoke=[pl.smoke[0]/4,pl.smoke[1],pl.smoke[2]]}
+Object.keys(C).forEach(k=>{const b=cc(k),n=NOW[b];
+ if(C[k].city&&CALD[k]&&CALD[b]&&CALD[k]!==CALD[b]){const r=(CALD[k].pens||0)/(CALD[b].pens||1);['rent','wage','smoke','vat'].forEach(f=>{const a=[...CALD[b][f]];if(f==='rent'||f==='smoke')a[1]*=r;if(f==='wage')a[2]*=r;CALD[k][f]=a})}
+ if(!n)return;
+ if(b!=='DK')div(CALD[k],n.k,['medNet','pAvg','cons']);
+ const T=TAXS[k];if(T&&!seen.has(T)){seen.add(T);T.nt/=n.k;T.med/=n.k;T.b=T.b.map(([t,r])=>[t==null?null:t/n.k,r]);if(T.ph)T.ph=T.ph.map(x=>x/n.k)}
+ if(b==='SE'||b==='JP')div(PRISON[k],n.k,['c']);
+ const P=PAR.salmin[k];if(P&&!seen.has(P)){if(b!=='DK')div(P,n.k,['n','d','min','max','step']);seen.add(P);P.u=P.u.replace(n.sym,'€')}
+ C[k].mon={...n,gdp:C[k].gdp};C[k].cur='€';if(k===b||C[k].city)C[k].gdpE=C[k].gdp/n.k});
+if(CAL2.JP)CAL2.JP.fee=3600;
+Object.keys(ERA).forEach(k=>{if(!C[k])return;C[k].mon={...ERA[k]};C[k].cur='€';C[k].gdp=ERA[k].gdp;C[k].euro=false});
+/* voci di legge: le somme senza unità diventano somme in euro */
+const NOT=/^(Auto da produrre|Passeggeri|Acqua)/;
+Object.values(AMD).forEach(A=>(A.it||[]).forEach(it=>{if(!it.u||NOT.test(it.nm))return;const u={milioni:'milioni di euro',miliardi:'miliardi di euro',mld:'miliardi di euro','mld l’anno':'miliardi di euro l’anno',cent:'centesimi'}[it.u];if(u)it.u=u}));
+/* --- la moneta di questa partita --- */
+const era=()=>{const m=S&&S.cid&&CO()&&CO().mon;return m&&m.era?m:null};
+function D(){
+ if(!S){const c=typeof SETUP!=='undefined'&&C[SETUP.cid];return !c?null:c.mon||(c.cur&&c.cur!=='€'&&c.cur!=='{c}'?{k:1,sym:c.cur,word:WORD[c.cur]||c.cur,sub:SUB[c.cur]||'centesimi'}:null)}
+ if(!S.cid||!C[S.cid])return null;const c=C[S.cid],m=c.mon,eu=isEuro();
+ const own=!eu&&S.mon&&S.monExit?S.mon:null;
+ if(!m){const y=own?own.sym:c.cur;return y&&y!=='€'?{k:1,sym:y,word:WORD[y]||y,sub:SUB[y]||'centesimi'}:null}
+ const r=m.rate||1;
+ if(own&&own.sym!=='€')return {k:m.k/r,sym:own.sym,word:WORD[own.sym]||own.sym,eur:1};
+ if(eu&&(!m.era||S.t>=-96))return {k:m.k/r,sym:'€',word:'euro',eur:1,sub:'centesimi'};
+ return m}
+/* PIL e moneta del Paese seguono la partita in corso */
+function sync(){try{if(!S||!S.cid||!C[S.cid])return;const c=C[S.cid],m=c.mon;if(!m)return;const d=D();c.cur='€';c.gdp=d&&d.eur?Math.round(m.gdp/(m.rate||1)*10)/10:m.gdp;
+ if(S.mon&&!S.monExit&&S.mon.name==='Moneta nazionale'){S.mon.name=m.name;S.mon.sym='€'}old()}catch(e){console.log('mon135',e.message)}}
+/* partite salvate prima della v146: soglie in moneta locale → euro */
+function old(){const m=C[S.cid].mon;if(!m||m.era||m.k<2)return;const P=parOf({id:'salmin'});
+ if(P){const big=v=>v!=null&&v>P.max*2;['lawLv'].forEach(f=>{if(S[f]&&big(S[f].salmin))S[f].salmin/=m.k});if(S.ui&&S.ui.lv&&big(S.ui.lv.salmin))S.ui.lv.salmin/=m.k;
+  const fx=a=>{if(Array.isArray(a))a.forEach((x,i)=>{const q=/^law:salmin:([\d.]+)$/.exec(x);if(q&&big(+q[1]))a[i]='law:salmin:'+ +q[1]/m.k})};fx(S.progDraft);if(S.prog)Object.values(S.prog).forEach(fx)}
+ const em=S.lawEm&&S.lawEm.irpef;if(em&&em.nt!=null){const it=taxItems().find(x=>x.k==='nt');if(it&&em.nt>it.max*1.5)Object.keys(em).forEach(k=>{if(/^(nt|t\d)$/.test(k)&&em[k])em[k]/=m.k})}}
+/* --- numeri --- */
+const parse=s=>+s.replace(/\./g,'').replace(',','.');
+const grp=(x,dec)=>{const s=Math.abs(x).toFixed(dec),[a,b]=s.split('.');const f=b?b.replace(/0+$/,''):'';return (x<0?'-':'')+a.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(f?','+f:'')};
+const sig=(x,n)=>{const p=Math.pow(10,Math.floor(Math.log10(Math.abs(x)))-n+1);return Math.round(x/p)*p};
+/* arrotonda come farebbe una legge: tre cifre, quattro se sono già tonde */
+const nice=x=>{if(!x)return 0;const r4=sig(x,4);return Math.abs(x-r4)<Math.abs(x)*2e-5?r4:sig(x,3)};
+const small=()=>D()&&D().k>=20;
+const show=x=>{const a=Math.abs(x);if(!a)return '0';if(small())return a<10?grp(x,1):grp(a<100?Math.round(x):nice(x),0);return grp(a<1000?nice(x):Math.round(nice(x)),2)};
+/* somma in moneta locale, con le parole giuste per l'ordine di grandezza */
+function sum(x,ab,sfx){const a=Math.abs(x),d=D(),w=d.word;
+ if(a>=1e9){const n=nice(x/1e9);return show2(n)+(ab?' mld '+d.sym:(n===1?' miliardo di ':' miliardi di ')+w)}
+ if(a>=1e7||ab&&a>=1e6){const n=nice(x/1e6);return show2(n)+(ab?' mln '+d.sym:(n===1?' milione di ':' milioni di ')+w)}
+ return show(x)+' '+(sfx||d.sym)}
+const show2=n=>grp(n,Math.abs(n)<100?2:0);
+const N='(?<![\\w.,])(\\d{1,3}(?:\\.\\d{3})+(?:,\\d+)?|\\d+(?:,\\d+)?)';
+const RX=new RegExp('(?:\\b(i|ai|dai|dei|nei|sui) )?'+N+'\\s*(mila|mln|milioni di|milione di|milioni|milione|miliardi di|miliardo di|miliardi|mld)?\\s*(€|euro\\b)|'+N+'\\s*centesimi\\b|'+N+'\\s*(mln|mld)\\b|\\b(milioni|miliardi|migliaia) di euro\\b|\\b(un|due|tre|cinque|dieci|mille) euro\\b|€|\\bBCE\\b|Banca centrale europea','g');
+const FE={i:'le',ai:'alle',dai:'dalle',dei:'delle',nei:'nelle',sui:'sulle'};
+const NW={un:1,due:2,tre:3,cinque:5,dieci:10,mille:1000},MUL={mila:1e3,mln:1e6,milioni:1e6,milione:1e6,miliardi:1e9,miliardo:1e9};
+function part(t){const d=D();if(!d)return t;const k=d.k;
+ return t.replace(RX,(all,ar,n,u,cu,ce,b,bu,wh,nw)=>{
+  if(ar){const y=part(all.slice(ar.length+1));return (/^[\d.,]+ (lire|corone|sterline|pesete|dracme)\b/.test(y)?FE[ar]:ar)+' '+y}
+  if(n!=null){const v=parse(n),w=cu==='euro'?d.word:d.sym;
+   if(u==='mld')return (v>=1000?grp(Math.round(nice4(v)),0):n)+' mld '+w;
+   const m=u?MUL[u.split(' ')[0]]:1;
+   if(k===1){if(!u)return v===1&&cu==='euro'?'1 '+(ONE[d.word]||'x '+w).split(' ')[1]:n+' '+w;return n+' '+u+' '+(/ di$/.test(u)?d.word:w)}
+   if(m===1e9)return sum(v*1e9*(S?CO().gdp/GDPB():d.gdp&&C[SETUP.cid].gdpE?d.gdp/C[SETUP.cid].gdpE:k),false,w);
+   return sum(v*m*k,u==='mln',w)}
+  if(ce!=null){const v=parse(ce);if(d.sub)return show(v*(d.sub==='grosz'||k<2?k:1))+' '+d.sub;return show(v*k/100)+' '+d.sym}
+  if(b!=null){const v=parse(b);if(bu==='mld')return v>=1000?grp(Math.round(nice4(v)),0)+' mld':all;return k===1?all:sum(v*1e6*k,true).replace(' '+d.sym,'')}
+  if(wh)return wh+' di '+d.word;
+  if(nw){const v=NW[nw]*k;return k===1?(nw==='un'?ONE[d.word]||'1 '+d.word:nw+' '+d.word):sum(v,false,d.word)}
+  if(all==='€')return d.sym;
+  return d.era&&(!S||!isEuro())?d.bc:all})}
+const nice4=v=>sig(v,4);
+/* solo il testo, mai i comandi: gli attributi letti ad alta voce sì */
+function tx(h){sync();if(!D()||typeof h!=='string')return h;
+ return h.replace(/<style[\s\S]*?<\/style>|<[^>]*>|[^<]+/g,m=>m[0]!=='<'?part(m):/^<style/.test(m)?m:m.replace(/\b(title|aria-label|placeholder)="([^"]*)"/g,(q,a,v)=>a+'="'+part(v)+'"'))}
+/* numero e unità scritti separati (cursori, tabelle) */
+const raw=v=>{const a=Math.round(v*1e4)/1e4;return grp(a,4).replace(/^(-?)(\d)\.(\d{3})$/,'$1$2$3')};
+const mon=u=>/€|\{c\}/.test(u||''),cen=u=>/centesimi/.test(u||'');
+function num(v,u){const d=D();if(!d||d.k===1||!(mon(u)||cen(u)))return raw(v);if(cen(u))return show(d.sub?v*(d.sub==='grosz'||d.k<2?d.k:1):v*d.k/100);return show(v*d.k)}
+function un(u){const d=D();let s=String(u||'').replace('{c}',CO().cur);if(d&&cen(s))s=s.replace('centesimi',d.sub||d.sym);return s}
+const amt=(v,u)=>raw(v)+' '+String(u||'').replace('{c}',CO().cur);
+/* --- dal cambio nazionale all'euro: 1° gennaio 1999 la moneta, 2002 le banconote --- */
+const RT=m=>grp(m.rate,m.rate>100?2:5);
+const plur=m=>m.word;
+function joinE(){if(!S.intl)intlIn('eu');S.intl.eu=1;S.intl.euro=1;S.eurJ=1;S.mon=null;S.monExit=0;E().pol=Math.min(E().pol,3);econDerived()}
+GEV.push({id:'euro99',cat:'eco',cond:()=>false,t:'Entrare nell’euro?',tx:()=>{const m=era()||ERA.IT1994;return 'Dal 1° gennaio 1999 undici Paesi europei fissano per sempre il cambio tra le loro monete. I conti sono in regola: possiamo esserci anche noi, a '+RT(m)+' '+plur(m)+' per ogni euro. La '+m.bc+' non deciderà più i tassi: lo farà Francoforte. Le banconote nuove arriveranno nel 2002.'},
+ ch:[['Entriamo subito',()=>{joinE();M().prem-=40;E().dem+=.3;satG({imp:3,cet:3,stu:2,rur:-1});ch(S.me,.1);logm('Il Paese adotta l’euro.');return 'La firma arriva di notte. I tassi sul debito scendono, e con loro sparisce la possibilità di svalutare.'}],
+  ['Restiamo con la nostra moneta',()=>{S.eurNo=1;M().prem+=45;satG({imp:-3,cet:-2,rur:2,pre:1});logm('Il governo rinuncia all’euro.');return 'Teniamo la leva dei tassi e del cambio. I mercati si fidano meno, e il debito costa di più. La domanda si può sempre presentare più avanti, da Esteri.'}]]});
+function change(){
+ const m=era();if(!m||S.over||S.screen==='over')return;
+ if(S.t>=-108&&!isEuro()&&!S.eurNo&&!S.eurJ&&S.gov&&(S.intl?S.intl.eu:isEU())){
+  if(CID()==='DE'){joinE();S.euT=S.t;logm('Nasce l’euro: i tassi si decidono a Francoforte.');
+   openModal({kind:'msg',kick:'1° gennaio 1999',t:'Nasce l’euro',tx:'La Germania e altri dieci Paesi fissano per sempre il cambio: ogni euro vale '+RT(m)+' marchi. I tassi non li decide più la Bundesbank, ma la nuova Banca centrale europea. Nelle tasche non cambia ancora nulla: monete e banconote arrivano nel 2002.'})}
+  else if(S.t%4===0||S.euT==null){S.euT=S.t;
+   if(E().def>3.2){logm('Conti fuori dai parametri: l’ingresso nell’euro è rinviato di un anno.');openModal({kind:'msg',kick:'Moneta unica',t:'Fuori dal primo gruppo',tx:'Per entrare nell’euro il deficit deve stare intorno al 3% del PIL: il nostro è al '+fmt1(E().def)+'%. Se ne riparla tra un anno, a conti in ordine.'})}
+   else if(S.gov.pm===S.me){if(S.modal)S.queue.push({kind:'evq',id:'euro99',ek:'g'});else openEvent(evById('euro99'),'g')}
+   else{joinE();M().prem-=40;logm('Il governo porta il Paese nell’euro.');openModal({kind:'msg',kick:'1° gennaio 1999',t:'Il Paese entra nell’euro',tx:'Il cambio è fissato per sempre: ogni euro vale '+RT(m)+' '+plur(m)+'. Si paga ancora con la vecchia moneta: monete e banconote nuove arrivano nel 2002.'})}}}
+ if(S.t>=-96&&isEuro()&&!S.eur02){S.eur02=1;sync();logm('Arrivano le banconote in euro: addio '+plur(m)+'.');
+  openModal({kind:'msg',kick:'Gennaio 2002',t:'Addio '+plur(m),tx:'File ai bancomat a mezzanotte e calcolatrici in ogni borsa: da oggi si paga in euro, e ognuno vale '+RT(m)+' '+plur(m)+'. Anche il bilancio dello Stato, le leggi e gli stipendi si leggono nella nuova moneta. Molti giurano che al mercato è aumentato tutto.'})}}
+const _eq=endQuarter;endQuarter=function(){const r=_eq.apply(this,arguments);try{change();sync()}catch(e){console.log('135',e.message)}return r};
+const _ng=newGame;newGame=function(k){if(C[k]&&C[k].mon)C[k].gdp=C[k].mon.gdp;const r=_ng.apply(this,arguments);sync();return r};
+window.MON135={ERA,NOW,REAL,D,tx,num,un,amt,sync,change,part,
+ nm:()=>{const m=CO().mon;return m&&!isEuro()?m.name:null},
+ old:()=>{const m=CO().mon;return m?[m.name,m.sym]:null},
+ mark:()=>{const m=CO().mon;return m&&!S.monExit?m.mark||m.sym:null},
+ sy:c=>c.mon?c.mon.sym:c.cur,
+ bank:t=>{const m=CO().mon,b=(m&&m.bc)||(CO().custom||/^SEC/.test(S.cid)?null:BANK[CID()])||'banca centrale';return t?b.charAt(0).toUpperCase()+b.slice(1):b},
+ /* uno Stato che nasce da una scissione: tiene la vecchia moneta o ne crea una */
+ born:(nc,base,o)=>{const d=D(),g=nc.gdp,b=C[base.id]||base;if(o.cur==='keep'){if(nc.mon&&d&&d.sym!=='€')nc.mon={...nc.mon,...d,gdp:g,rate:0,era:0};else delete nc.mon}
+  else{const y=nc.cur;nc.mon={k:d?d.k:1,gdp:g,sym:y,word:y,name:'Moneta di '+nc.name,bc:'Banca centrale di '+nc.name};nc.cur='€'}
+  delete nc.gdpE}};
+/* --- Guida --- */
+GUIDE131.push(()=>{const d=D(),m=S&&S.cid&&CO().mon;const e=era();return [['Tasse e moneta: in che valuta leggo le cifre',
+ 'Ogni partita usa la moneta del suo Paese e del suo tempo. Nel 1948, nel 1976 e nel 1994 l’Italia conta in lire, nel 1998 la Germania conta in marchi; in Giappone si leggono yen, in Svezia corone. PIL, debito e manovra sono nelle cifre dell’epoca. Assegni, multe e soglie delle leggi sono riportati al valore che avevano allora, tra prezzi e stipendi.'+
+ (e?' In questa partita un salario minimo, un affitto o una multa che oggi sarebbe di cento euro vale '+show(100*e.k)+' '+e.word+'.':'')+
+ ' Prima del 1999 i tassi li decide la banca centrale nazionale. Il 1° gennaio 1999 nasce l’euro: l’Italia può entrare solo con il deficit intorno al 3%, e se governi scegli tu. Dal 2002 tutte le cifre passano in euro al cambio vero: 1.936,27 lire, 1,95583 marchi.']]});
 })();
 
 /* ===== Statistiche (v49) ===== */

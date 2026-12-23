@@ -18,7 +18,7 @@ const run=async L=>{const p=await b.newPage({viewport:{width:390,height:844}});c
    if(S.cap>0&&i%2===0){const cand=[...document.querySelectorAll('#app button[data-a=propose]:not([disabled]),#app button[data-a=creform]:not([disabled]),#app button[data-a=oact]:not([disabled])')];if(cand.length){cand[Math.floor(Math.random()*cand.length)].click();wins()}}
    S.form=null;endQuarter();render();wins();if(S.camp){let h=0;while(S.camp&&h++<14){see('campagna',document.getElementById('app').innerText);endWeek();render();wins()}}
    if(S.form||!S.gov){if(S.form)see('formazione',document.getElementById('app').innerText);S.form=null;if(!S.gov){const t=[...S.plist].sort((a,b)=>(S.seats[b]||0)-(S.seats[a]||0))[0];formGov(t,[],[])}S.screen=S.gov.pm===S.me?'gov':'ai';render();wins()}}
-  S.log.forEach(x=>see('cronaca',x.s));return o},{c,g,Q,R});
+  S.log.forEach(x=>see('cronaca',window.MON135?MON135.part(x.s):x.s));return o},{c,g,Q,R});
   o.n+=r.n;o.win+=r.win;for(const k in r.hit){o.hit[k]=o.hit[k]||{};for(const s in r.hit[k])(o.hit[k][s]=o.hit[k][s]||new Set()).add(r.hit[k][s])}}
  return {o,er}};
 const N=4,P=await Promise.all([...Array(N)].map((_,i)=>run(cs.filter((_,j)=>j%N===i))));await b.close();

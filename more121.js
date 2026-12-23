@@ -1,7 +1,7 @@
 /* ===== v135: personalità che contano e carta d'identità del partito ===== */
 (function(){
 const E_=s=>esc(s),real=p=>!!(S&&S.P&&S.P[p]&&!S.P[p].np&&!S.P[p].fixed&&p!=='TEC');
-const FIN={isc:['Iscritti e militanti','unità +0,4 a trimestre; i fondi di campagna dipendono dal radicamento'],don:['Grandi donatori','fondi di campagna +50% e un milione in più ogni settimana di campagna, ma perdi lavoratori e precari e sei più esposto alle inchieste'],pub:['Contributi pubblici','nessun vantaggio e nessun debito con qualcuno']};
+const FIN={isc:['Iscritti e militanti','unità +0,4 a trimestre; i fondi di campagna dipendono dal radicamento'],don:['Grandi donatori','fondi di campagna +50% e 1 mln € in più ogni settimana di campagna, ma perdi lavoratori e precari e sei più esposto alle inchieste'],pub:['Contributi pubblici','nessun vantaggio e nessun debito con qualcuno']};
 const GUI={lea:['Un leader solo al comando','campagne più efficaci (+6%), ma se i sondaggi calano il partito si divide e lo sfidante cresce di più'],col:['Direzione collegiale','unità +0,5 a trimestre, campagne un po’ meno incisive (−3%)'],dem:['Primarie e voto della base','credibilità +0,5 a trimestre e sfidante più debole, ma gli altri partiti trattano meno volentieri']};
 /* ---------- com'è fatto ogni partito all'inizio: famiglia politica, peso e leader ---------- */
 const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%9973;return h/9973};

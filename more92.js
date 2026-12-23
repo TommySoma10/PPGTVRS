@@ -93,7 +93,7 @@ const _eq=endQuarter;endQuarter=function(){const r=_eq.apply(this,arguments);try
 function card(){
  init();const pm=S.gov&&S.gov.pm===S.me;const P=S.intlPend;
  const rows=Object.entries(ORG).map(([k,o])=>{const inn=!!S.intl[k];
-  if(k==='euro'&&!CO().euro&&!inn&&!S.intl.eu)return '';
+  if(k==='euro'&&!inn&&(!S.intl.eu||2026+Math.floor(S.t/4)<1999))return '';
   const busy=P&&P.k===k;
   const est=inn&&k!=='nato'&&k!=='wto'?`<span class="note"> · favorevoli all’uscita: ${Math.round(yesShare(k)*100)}%</span>`:'';
   const act=!pm?'':busy?`<button class="btn sm" data-a="intlcancel">Annulla la procedura</button>`:(inn?`<button class="btn sm" data-a="intlexit" data-v="${k}" ${S.cap<2||P?'disabled':''}>Avvia l’uscita · 2</button>`:`<button class="btn sm" data-a="intljoin" data-v="${k}" ${S.cap<2||P||(k==='euro'&&!S.intl.eu)?'disabled':''}>Chiedi l’adesione · 2</button>`);

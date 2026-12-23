@@ -1,0 +1,154 @@
+/* ===== v146: la vera moneta del Paese e dell'epoca =====
+   Dentro il gioco ogni somma «per persona» (assegni, multe, soglie, fondi) è in euro di oggi. Qui, e solo qui, diventa
+   la moneta che il giocatore deve leggere: lire nel 1948, 1976 e 1994, marchi nel 1998, yen, corone, złoty…
+   k = quante unità di quella moneta valgono, per una famiglia, quanto un euro di oggi (media tra prezzi e stipendi dell'epoca).
+   Il PIL (gdp) è invece quello vero, a prezzi correnti, in miliardi della moneta del tempo. */
+(function(){
+/* Italia: coefficienti Istat di rivalutazione (1948: 43,1 sul 2023; 1976: 9,18 sul 2021; 1994: 1,32 sul 2005) e salari del tempo;
+   PIL 1976 e 1994 dalla Banca mondiale al cambio medio dell'anno, 1948 stimato; Germania 1998: 2.018 mld di euro per 1,95583 */
+const ERA={
+ IT1948:{k:25,gdp:7500,rate:1936.27,sym:'lire',word:'lire',mark:'L.',name:'Lira',bc:'Banca d’Italia',era:1},
+ IT1976:{k:150,gdp:187000,rate:1936.27,sym:'lire',word:'lire',mark:'L.',name:'Lira',bc:'Banca d’Italia',era:1},
+ IT1994:{k:1000,gdp:1776000,rate:1936.27,sym:'lire',word:'lire',mark:'L.',name:'Lira',bc:'Banca d’Italia',era:1},
+ DE1998:{k:1.1,gdp:3950,rate:1.95583,sym:'DM',word:'marchi',mark:'DM',name:'Marco',sub:'pfennig',bc:'Bundesbank',era:1}};
+/* oggi: Paesi con prezzi in un'altra scala. rate = cambio di un'eventuale adesione all'euro */
+const NOW={
+ JP:{k:150,sym:'¥',word:'yen',name:'Yen',bc:'Banca del Giappone'},
+ SE:{k:10,rate:11,sym:'kr',word:'corone',name:'Corona svedese',bc:'Riksbank'},
+ DK:{k:7.5,rate:7.46,sym:'kr',word:'corone',name:'Corona danese',bc:'Banca nazionale danese'},
+ PL:{k:4,rate:4.25,sym:'zł',word:'złoty',name:'Złoty',bc:'Banca nazionale polacca',sub:'grosz'}};
+const BANK={UK:'Bank of England',US:'Federal Reserve',CA:'Banca del Canada',CH:'Banca nazionale svizzera',IT:'Banca d’Italia',DE:'Bundesbank',FR:'Banca di Francia',ES:'Banca di Spagna',PT:'Banca del Portogallo',GR:'Banca di Grecia',NL:'Banca centrale olandese',AT:'Banca nazionale austriaca',BE:'Banca nazionale del Belgio',IE:'Banca centrale d’Irlanda',FI:'Banca di Finlandia'};
+const WORD={'$':'dollari','C$':'dollari','£':'sterline','CHF':'franchi','₤':'lire','DM':'marchi','FF':'franchi','Pta':'pesete','₯':'dracme','Esc':'escudos','ƒ':'fiorini','öS':'scellini','FB':'franchi','IR£':'sterline','mk':'marchi','€':'euro'};
+const ONE={dollari:'un dollaro',sterline:'una sterlina',franchi:'un franco',lire:'una lira',marchi:'un marco',pesete:'una peseta',dracme:'una dracma',euro:'un euro'};
+const SUB={'£':'pence','IR£':'pence'};
+const isC=c=>typeof c==='string'&&C[c];
+/* --- tabelle: tutto in euro di oggi, una volta sola --- */
+const seen=new Set(),div=(o,k,fs)=>{if(!o||seen.has(o))return;seen.add(o);fs.forEach(f=>{if(typeof o[f]==='number')o[f]/=k})};
+/* canone medio e famiglie in affitto (milioni) · salario mediano e dipendenti (milioni) · pacchetto di sigarette, fumatori (milioni), gettito · IVA ordinaria e gettito.
+   Erano rimasti quelli della Germania o del Regno Unito in tutti i Paesi aggiunti dopo i primi nove */
+const REAL={
+ AT:{rent:[650,1.75,.04],wage:['h',20,4],smoke:[6.8,1.5,.45],vat:[20,7.7]},
+ SE:{rent:[800,1.6,.04],wage:['h',21.5,4.8],smoke:[7.5,.7,.2],vat:[25,9]},
+ BE:{rent:[850,1.6,.04],wage:['m',4000,4.2],smoke:[10,1.9,.4],vat:[21,6.6]},
+ IE:{rent:[1500,.55,.05],wage:['h',22,2.6],smoke:[17,.75,.25],vat:[23,3.7]},
+ CA:{rent:[1500,5,.05],wage:['h',29,17.5],smoke:[18,4,.25],vat:[5,1.7]},
+ JP:{rent:[400,18.5,.02],wage:['h',13.5,57],smoke:[4,15,.4],vat:[10,5.3]},
+ US:{rent:[1500,45,.05],wage:['h',24,160],smoke:[9.5,28,.1],vat:[7,2]},
+ DK:{rent:[900,1.5,.03],wage:['h',31,2.9],smoke:[8,.7,.3],vat:[25,9.5]},
+ FI:{rent:[750,1.1,.03],wage:['h',20,2.4],smoke:[10.5,.55,.35],vat:[25.5,9.2]},
+ CH:{rent:[1450,2.4,.03],wage:['h',40,4.8],smoke:[9,1.9,.25],vat:[8.1,3.3]}};
+const cc=k=>C[k].cc||(C[k].id&&C[k].id!==k?C[k].id:k);
+Object.keys(REAL).forEach(c=>{if(CALD[c])Object.assign(CALD[c],REAL[c])});
+/* Polonia: canone, salario e sigarette erano in złoty; Svezia, Giappone: stipendi e pensioni in moneta locale; Danimarca già in euro */
+const pl=CALD.PL;if(pl){pl.rent=[pl.rent[0]/4,pl.rent[1],pl.rent[2]];pl.wage=[pl.wage[0],pl.wage[1]/4,pl.wage[2]];pl.smoke=[pl.smoke[0]/4,pl.smoke[1],pl.smoke[2]]}
+Object.keys(C).forEach(k=>{const b=cc(k),n=NOW[b];
+ if(C[k].city&&CALD[k]&&CALD[b]&&CALD[k]!==CALD[b]){const r=(CALD[k].pens||0)/(CALD[b].pens||1);['rent','wage','smoke','vat'].forEach(f=>{const a=[...CALD[b][f]];if(f==='rent'||f==='smoke')a[1]*=r;if(f==='wage')a[2]*=r;CALD[k][f]=a})}
+ if(!n)return;
+ if(b!=='DK')div(CALD[k],n.k,['medNet','pAvg','cons']);
+ const T=TAXS[k];if(T&&!seen.has(T)){seen.add(T);T.nt/=n.k;T.med/=n.k;T.b=T.b.map(([t,r])=>[t==null?null:t/n.k,r]);if(T.ph)T.ph=T.ph.map(x=>x/n.k)}
+ if(b==='SE'||b==='JP')div(PRISON[k],n.k,['c']);
+ const P=PAR.salmin[k];if(P&&!seen.has(P)){if(b!=='DK')div(P,n.k,['n','d','min','max','step']);seen.add(P);P.u=P.u.replace(n.sym,'€')}
+ C[k].mon={...n,gdp:C[k].gdp};C[k].cur='€';if(k===b||C[k].city)C[k].gdpE=C[k].gdp/n.k});
+if(CAL2.JP)CAL2.JP.fee=3600;
+Object.keys(ERA).forEach(k=>{if(!C[k])return;C[k].mon={...ERA[k]};C[k].cur='€';C[k].gdp=ERA[k].gdp;C[k].euro=false});
+/* voci di legge: le somme senza unità diventano somme in euro */
+const NOT=/^(Auto da produrre|Passeggeri|Acqua)/;
+Object.values(AMD).forEach(A=>(A.it||[]).forEach(it=>{if(!it.u||NOT.test(it.nm))return;const u={milioni:'milioni di euro',miliardi:'miliardi di euro',mld:'miliardi di euro','mld l’anno':'miliardi di euro l’anno',cent:'centesimi'}[it.u];if(u)it.u=u}));
+/* --- la moneta di questa partita --- */
+const era=()=>{const m=S&&S.cid&&CO()&&CO().mon;return m&&m.era?m:null};
+function D(){
+ if(!S){const c=typeof SETUP!=='undefined'&&C[SETUP.cid];return !c?null:c.mon||(c.cur&&c.cur!=='€'&&c.cur!=='{c}'?{k:1,sym:c.cur,word:WORD[c.cur]||c.cur,sub:SUB[c.cur]||'centesimi'}:null)}
+ if(!S.cid||!C[S.cid])return null;const c=C[S.cid],m=c.mon,eu=isEuro();
+ const own=!eu&&S.mon&&S.monExit?S.mon:null;
+ if(!m){const y=own?own.sym:c.cur;return y&&y!=='€'?{k:1,sym:y,word:WORD[y]||y,sub:SUB[y]||'centesimi'}:null}
+ const r=m.rate||1;
+ if(own&&own.sym!=='€')return {k:m.k/r,sym:own.sym,word:WORD[own.sym]||own.sym,eur:1};
+ if(eu&&(!m.era||S.t>=-96))return {k:m.k/r,sym:'€',word:'euro',eur:1,sub:'centesimi'};
+ return m}
+/* PIL e moneta del Paese seguono la partita in corso */
+function sync(){try{if(!S||!S.cid||!C[S.cid])return;const c=C[S.cid],m=c.mon;if(!m)return;const d=D();c.cur='€';c.gdp=d&&d.eur?Math.round(m.gdp/(m.rate||1)*10)/10:m.gdp;
+ if(S.mon&&!S.monExit&&S.mon.name==='Moneta nazionale'){S.mon.name=m.name;S.mon.sym='€'}old()}catch(e){console.log('mon135',e.message)}}
+/* partite salvate prima della v146: soglie in moneta locale → euro */
+function old(){const m=C[S.cid].mon;if(!m||m.era||m.k<2)return;const P=parOf({id:'salmin'});
+ if(P){const big=v=>v!=null&&v>P.max*2;['lawLv'].forEach(f=>{if(S[f]&&big(S[f].salmin))S[f].salmin/=m.k});if(S.ui&&S.ui.lv&&big(S.ui.lv.salmin))S.ui.lv.salmin/=m.k;
+  const fx=a=>{if(Array.isArray(a))a.forEach((x,i)=>{const q=/^law:salmin:([\d.]+)$/.exec(x);if(q&&big(+q[1]))a[i]='law:salmin:'+ +q[1]/m.k})};fx(S.progDraft);if(S.prog)Object.values(S.prog).forEach(fx)}
+ const em=S.lawEm&&S.lawEm.irpef;if(em&&em.nt!=null){const it=taxItems().find(x=>x.k==='nt');if(it&&em.nt>it.max*1.5)Object.keys(em).forEach(k=>{if(/^(nt|t\d)$/.test(k)&&em[k])em[k]/=m.k})}}
+/* --- numeri --- */
+const parse=s=>+s.replace(/\./g,'').replace(',','.');
+const grp=(x,dec)=>{const s=Math.abs(x).toFixed(dec),[a,b]=s.split('.');const f=b?b.replace(/0+$/,''):'';return (x<0?'-':'')+a.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(f?','+f:'')};
+const sig=(x,n)=>{const p=Math.pow(10,Math.floor(Math.log10(Math.abs(x)))-n+1);return Math.round(x/p)*p};
+/* arrotonda come farebbe una legge: tre cifre, quattro se sono già tonde */
+const nice=x=>{if(!x)return 0;const r4=sig(x,4);return Math.abs(x-r4)<Math.abs(x)*2e-5?r4:sig(x,3)};
+const small=()=>D()&&D().k>=20;
+const show=x=>{const a=Math.abs(x);if(!a)return '0';if(small())return a<10?grp(x,1):grp(a<100?Math.round(x):nice(x),0);return grp(a<1000?nice(x):Math.round(nice(x)),2)};
+/* somma in moneta locale, con le parole giuste per l'ordine di grandezza */
+function sum(x,ab,sfx){const a=Math.abs(x),d=D(),w=d.word;
+ if(a>=1e9){const n=nice(x/1e9);return show2(n)+(ab?' mld '+d.sym:(n===1?' miliardo di ':' miliardi di ')+w)}
+ if(a>=1e7||ab&&a>=1e6){const n=nice(x/1e6);return show2(n)+(ab?' mln '+d.sym:(n===1?' milione di ':' milioni di ')+w)}
+ return show(x)+' '+(sfx||d.sym)}
+const show2=n=>grp(n,Math.abs(n)<100?2:0);
+const N='(?<![\\w.,])(\\d{1,3}(?:\\.\\d{3})+(?:,\\d+)?|\\d+(?:,\\d+)?)';
+const RX=new RegExp('(?:\\b(i|ai|dai|dei|nei|sui) )?'+N+'\\s*(mila|mln|milioni di|milione di|milioni|milione|miliardi di|miliardo di|miliardi|mld)?\\s*(€|euro\\b)|'+N+'\\s*centesimi\\b|'+N+'\\s*(mln|mld)\\b|\\b(milioni|miliardi|migliaia) di euro\\b|\\b(un|due|tre|cinque|dieci|mille) euro\\b|€|\\bBCE\\b|Banca centrale europea','g');
+const FE={i:'le',ai:'alle',dai:'dalle',dei:'delle',nei:'nelle',sui:'sulle'};
+const NW={un:1,due:2,tre:3,cinque:5,dieci:10,mille:1000},MUL={mila:1e3,mln:1e6,milioni:1e6,milione:1e6,miliardi:1e9,miliardo:1e9};
+function part(t){const d=D();if(!d)return t;const k=d.k;
+ return t.replace(RX,(all,ar,n,u,cu,ce,b,bu,wh,nw)=>{
+  if(ar){const y=part(all.slice(ar.length+1));return (/^[\d.,]+ (lire|corone|sterline|pesete|dracme)\b/.test(y)?FE[ar]:ar)+' '+y}
+  if(n!=null){const v=parse(n),w=cu==='euro'?d.word:d.sym;
+   if(u==='mld')return (v>=1000?grp(Math.round(nice4(v)),0):n)+' mld '+w;
+   const m=u?MUL[u.split(' ')[0]]:1;
+   if(k===1){if(!u)return v===1&&cu==='euro'?'1 '+(ONE[d.word]||'x '+w).split(' ')[1]:n+' '+w;return n+' '+u+' '+(/ di$/.test(u)?d.word:w)}
+   if(m===1e9)return sum(v*1e9*(S?CO().gdp/GDPB():d.gdp&&C[SETUP.cid].gdpE?d.gdp/C[SETUP.cid].gdpE:k),false,w);
+   return sum(v*m*k,u==='mln',w)}
+  if(ce!=null){const v=parse(ce);if(d.sub)return show(v*(d.sub==='grosz'||k<2?k:1))+' '+d.sub;return show(v*k/100)+' '+d.sym}
+  if(b!=null){const v=parse(b);if(bu==='mld')return v>=1000?grp(Math.round(nice4(v)),0)+' mld':all;return k===1?all:sum(v*1e6*k,true).replace(' '+d.sym,'')}
+  if(wh)return wh+' di '+d.word;
+  if(nw){const v=NW[nw]*k;return k===1?(nw==='un'?ONE[d.word]||'1 '+d.word:nw+' '+d.word):sum(v,false,d.word)}
+  if(all==='€')return d.sym;
+  return d.era&&(!S||!isEuro())?d.bc:all})}
+const nice4=v=>sig(v,4);
+/* solo il testo, mai i comandi: gli attributi letti ad alta voce sì */
+function tx(h){sync();if(!D()||typeof h!=='string')return h;
+ return h.replace(/<style[\s\S]*?<\/style>|<[^>]*>|[^<]+/g,m=>m[0]!=='<'?part(m):/^<style/.test(m)?m:m.replace(/\b(title|aria-label|placeholder)="([^"]*)"/g,(q,a,v)=>a+'="'+part(v)+'"'))}
+/* numero e unità scritti separati (cursori, tabelle) */
+const raw=v=>{const a=Math.round(v*1e4)/1e4;return grp(a,4).replace(/^(-?)(\d)\.(\d{3})$/,'$1$2$3')};
+const mon=u=>/€|\{c\}/.test(u||''),cen=u=>/centesimi/.test(u||'');
+function num(v,u){const d=D();if(!d||d.k===1||!(mon(u)||cen(u)))return raw(v);if(cen(u))return show(d.sub?v*(d.sub==='grosz'||d.k<2?d.k:1):v*d.k/100);return show(v*d.k)}
+function un(u){const d=D();let s=String(u||'').replace('{c}',CO().cur);if(d&&cen(s))s=s.replace('centesimi',d.sub||d.sym);return s}
+const amt=(v,u)=>raw(v)+' '+String(u||'').replace('{c}',CO().cur);
+/* --- dal cambio nazionale all'euro: 1° gennaio 1999 la moneta, 2002 le banconote --- */
+const RT=m=>grp(m.rate,m.rate>100?2:5);
+const plur=m=>m.word;
+function joinE(){if(!S.intl)intlIn('eu');S.intl.eu=1;S.intl.euro=1;S.eurJ=1;S.mon=null;S.monExit=0;E().pol=Math.min(E().pol,3);econDerived()}
+GEV.push({id:'euro99',cat:'eco',cond:()=>false,t:'Entrare nell’euro?',tx:()=>{const m=era()||ERA.IT1994;return 'Dal 1° gennaio 1999 undici Paesi europei fissano per sempre il cambio tra le loro monete. I conti sono in regola: possiamo esserci anche noi, a '+RT(m)+' '+plur(m)+' per ogni euro. La '+m.bc+' non deciderà più i tassi: lo farà Francoforte. Le banconote nuove arriveranno nel 2002.'},
+ ch:[['Entriamo subito',()=>{joinE();M().prem-=40;E().dem+=.3;satG({imp:3,cet:3,stu:2,rur:-1});ch(S.me,.1);logm('Il Paese adotta l’euro.');return 'La firma arriva di notte. I tassi sul debito scendono, e con loro sparisce la possibilità di svalutare.'}],
+  ['Restiamo con la nostra moneta',()=>{S.eurNo=1;M().prem+=45;satG({imp:-3,cet:-2,rur:2,pre:1});logm('Il governo rinuncia all’euro.');return 'Teniamo la leva dei tassi e del cambio. I mercati si fidano meno, e il debito costa di più. La domanda si può sempre presentare più avanti, da Esteri.'}]]});
+function change(){
+ const m=era();if(!m||S.over||S.screen==='over')return;
+ if(S.t>=-108&&!isEuro()&&!S.eurNo&&!S.eurJ&&S.gov&&(S.intl?S.intl.eu:isEU())){
+  if(CID()==='DE'){joinE();S.euT=S.t;logm('Nasce l’euro: i tassi si decidono a Francoforte.');
+   openModal({kind:'msg',kick:'1° gennaio 1999',t:'Nasce l’euro',tx:'La Germania e altri dieci Paesi fissano per sempre il cambio: ogni euro vale '+RT(m)+' marchi. I tassi non li decide più la Bundesbank, ma la nuova Banca centrale europea. Nelle tasche non cambia ancora nulla: monete e banconote arrivano nel 2002.'})}
+  else if(S.t%4===0||S.euT==null){S.euT=S.t;
+   if(E().def>3.2){logm('Conti fuori dai parametri: l’ingresso nell’euro è rinviato di un anno.');openModal({kind:'msg',kick:'Moneta unica',t:'Fuori dal primo gruppo',tx:'Per entrare nell’euro il deficit deve stare intorno al 3% del PIL: il nostro è al '+fmt1(E().def)+'%. Se ne riparla tra un anno, a conti in ordine.'})}
+   else if(S.gov.pm===S.me){if(S.modal)S.queue.push({kind:'evq',id:'euro99',ek:'g'});else openEvent(evById('euro99'),'g')}
+   else{joinE();M().prem-=40;logm('Il governo porta il Paese nell’euro.');openModal({kind:'msg',kick:'1° gennaio 1999',t:'Il Paese entra nell’euro',tx:'Il cambio è fissato per sempre: ogni euro vale '+RT(m)+' '+plur(m)+'. Si paga ancora con la vecchia moneta: monete e banconote nuove arrivano nel 2002.'})}}}
+ if(S.t>=-96&&isEuro()&&!S.eur02){S.eur02=1;sync();logm('Arrivano le banconote in euro: addio '+plur(m)+'.');
+  openModal({kind:'msg',kick:'Gennaio 2002',t:'Addio '+plur(m),tx:'File ai bancomat a mezzanotte e calcolatrici in ogni borsa: da oggi si paga in euro, e ognuno vale '+RT(m)+' '+plur(m)+'. Anche il bilancio dello Stato, le leggi e gli stipendi si leggono nella nuova moneta. Molti giurano che al mercato è aumentato tutto.'})}}
+const _eq=endQuarter;endQuarter=function(){const r=_eq.apply(this,arguments);try{change();sync()}catch(e){console.log('135',e.message)}return r};
+const _ng=newGame;newGame=function(k){if(C[k]&&C[k].mon)C[k].gdp=C[k].mon.gdp;const r=_ng.apply(this,arguments);sync();return r};
+window.MON135={ERA,NOW,REAL,D,tx,num,un,amt,sync,change,part,
+ nm:()=>{const m=CO().mon;return m&&!isEuro()?m.name:null},
+ old:()=>{const m=CO().mon;return m?[m.name,m.sym]:null},
+ mark:()=>{const m=CO().mon;return m&&!S.monExit?m.mark||m.sym:null},
+ sy:c=>c.mon?c.mon.sym:c.cur,
+ bank:t=>{const m=CO().mon,b=(m&&m.bc)||(CO().custom||/^SEC/.test(S.cid)?null:BANK[CID()])||'banca centrale';return t?b.charAt(0).toUpperCase()+b.slice(1):b},
+ /* uno Stato che nasce da una scissione: tiene la vecchia moneta o ne crea una */
+ born:(nc,base,o)=>{const d=D(),g=nc.gdp,b=C[base.id]||base;if(o.cur==='keep'){if(nc.mon&&d&&d.sym!=='€')nc.mon={...nc.mon,...d,gdp:g,rate:0,era:0};else delete nc.mon}
+  else{const y=nc.cur;nc.mon={k:d?d.k:1,gdp:g,sym:y,word:y,name:'Moneta di '+nc.name,bc:'Banca centrale di '+nc.name};nc.cur='€'}
+  delete nc.gdpE}};
+/* --- Guida --- */
+GUIDE131.push(()=>{const d=D(),m=S&&S.cid&&CO().mon;const e=era();return [['Tasse e moneta: in che valuta leggo le cifre',
+ 'Ogni partita usa la moneta del suo Paese e del suo tempo. Nel 1948, nel 1976 e nel 1994 l’Italia conta in lire, nel 1998 la Germania conta in marchi; in Giappone si leggono yen, in Svezia corone. PIL, debito e manovra sono nelle cifre dell’epoca. Assegni, multe e soglie delle leggi sono riportati al valore che avevano allora, tra prezzi e stipendi.'+
+ (e?' In questa partita un salario minimo, un affitto o una multa che oggi sarebbe di cento euro vale '+show(100*e.k)+' '+e.word+'.':'')+
+ ' Prima del 1999 i tassi li decide la banca centrale nazionale. Il 1° gennaio 1999 nasce l’euro: l’Italia può entrare solo con il deficit intorno al 3%, e se governi scegli tu. Dal 2002 tutte le cifre passano in euro al cambio vero: 1.936,27 lire, 1,95583 marchi.']]});
+})();

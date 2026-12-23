@@ -219,6 +219,21 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 146
+
+Fatto: ogni partita usa la moneta del Paese e dell'epoca (lire, marchi, yen, corone, złoty), con PIL e importi di allora; il passaggio all'euro nel 1999 e nel 2002; dati di salari, affitti e fumatori propri in dieci Paesi che li avevano copiati.
+
+| Misura (giocatore competente, normale, partito grande) | v145 | v146 |
+|---|---|---|
+| Italia 1976, leggi in due legislature (16 partite) | 49,6 | 51,9 |
+| Italia 1994, leggi in due legislature (6 partite) | 54,8 | 62,8 |
+| Italia 1994, senza l'ingresso nell'euro (6 partite) | 54,8 | 55,8 |
+| Importi nella moneta sbagliata, 12 Paesi e scenari | non misurato | 0 |
+
+Controllo della prova: spegnendo apposta la conversione trova 338 errori in quattro casi.
+
+Approssimazioni: il PIL italiano del 1948 è una stima; gli importi stanno a metà tra la rivalutazione dei prezzi e quella degli stipendi; salari, affitti e fumatori dei dieci Paesi sono medie arrotondate, non dati ufficiali. Gli scaglioni dell'imposta sul reddito negli scenari storici sono quelli di oggi riportati in lire o marchi, non quelli veri dell'epoca.
+
 ## Stato alla versione 145
 
 Fatto: seconde camere vere in Svizzera, Paesi Bassi e Giappone; popolo e Cantoni; procedure costituzionali giuste per ogni Paese; leggi già in vigore in 19 Paesi e negli scenari storici; effetti delle abrogazioni corretti; direttive europee limitate alle materie dell'Unione.

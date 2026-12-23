@@ -49,7 +49,7 @@ function rowForce(l0){
  if(l0.base)return rowBase(l0);
  const open=S.ui.lo===l0.id;const P=parOf(l0);
  const nm=lawName(P&&S.lawLv&&S.lawLv[l0.id]!=null?lawInst(l0,S.lawLv[l0.id]):l0);
- const lv=P&&S.lawLv&&S.lawLv[l0.id]!=null?`<span class="chip">${E(fmt1(S.lawLv[l0.id]).replace(',0',''))} ${E(P.u.replace('{c}',CO().cur))}</span>`:'';
+ const lv=P&&S.lawLv&&S.lawLv[l0.id]!=null?`<span class="chip">${E(MON135.amt(S.lawLv[l0.id],P.u))}</span>`:'';
  const sun=S.sunsets&&S.sunsets.find(x=>x.id===l0.id);
  const body=open?`<div class="lb"><p style="margin:10px 0 4px">${E(l0.d)}</p><div class="row wrapr" style="gap:5px;margin:6px 0">${origin(l0.id)}${lv}${sun?`<span class="chip">Scade ${E(seasonLabel(sun.t).toLowerCase())}</span>`:''}</div>${allFx(l0)}<div style="margin-top:10px">${lawCard(l0,'pm')}</div></div>`:'';
  return `<div class="lrow ${open?'open':''}"><button class="lh" data-a="lopen" data-v="${l0.id}" aria-expanded="${open}"><span class="ln">${E(nm)}</span><span class="lm"><span class="chip up">In vigore</span></span><span class="lc">›</span></button>${body}</div>`}

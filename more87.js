@@ -26,7 +26,7 @@ const STEPS=[['Idea','Di che cosa si tratta'],['Misure','Livello e voci'],['Clau
 const cat=l=>{const c=(typeof CATS!=='undefined'?CATS:[]).find(x=>x[0]===l.cat);return c?c[1]:''};
 const E=s=>typeof esc==='function'?esc(s):s;
 function slider(l0){const P=parOf(l0);if(!P)return '';const v=curLv(l0.id);
- return `<label class="sl"><span class="note">${E(P.u.replace('{c}',CO().cur))}: <b style="color:var(--ink)">${fmt1(v).replace(',0','')}</b></span><span class="d">${fmt1(P.min).replace(',0','')}–${fmt1(P.max).replace(',0','')}</span><input type="range" id="lv-${l0.id}" data-lv="${l0.id}" min="${P.min}" max="${P.max}" step="${P.step}" value="${v}"></label>`}
+ return `<label class="sl"><span class="note">${E(MON135.un(P.u))}: <b style="color:var(--ink)">${MON135.num(v,P.u)}</b></span><span class="d">${MON135.num(P.min,P.u)}–${MON135.num(P.max,P.u)}</span><input type="range" id="lv-${l0.id}" data-lv="${l0.id}" min="${P.min}" max="${P.max}" step="${P.step}" value="${v}"></label>`}
 function draftPage(){
  const id=S.ui.dr;const l0=LAWS.find(x=>x.id===id);if(!l0){S.ui.dr=null;return null}
  const st=S.ui.drs||0;const l=composeLaw(l0,parOf(l0)?curLv(l0.id):null,clsOf(l0.id));

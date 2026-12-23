@@ -8,11 +8,11 @@ const euro=()=>isEuro();
 const none=()=>!!S&&S.moneyKind==='keep';
 function M_(){
  if(!S.mon){const base=(origCur[S.cid]!=null?origCur[S.cid]:CO().cur)||'';
-  S.mon={fx:100,res:10,cbh:15,indep:true,gov:'neutro',target:2,regime:S.moneyKind==='peg'?'peg':'float',rate:null,cred:75,capctl:false,sym:base,name:OWN[base]||'Moneta nazionale',hist:[],t:-999,q:{}}}
+  S.mon={fx:100,res:10,cbh:15,indep:true,gov:'neutro',target:2,regime:S.moneyKind==='peg'?'peg':'float',rate:null,cred:75,capctl:false,sym:base,name:MON135.nm()||OWN[base]||'Moneta nazionale',hist:[],t:-999,q:{}}}
  return S.mon}
 window.monState=M_;
 /* quando si lascia l'euro nasce la moneta nazionale */
-function exitSetup(){const m=M_(),n=NAMES_[CID()]||['Nuova moneta','¤'];m.name=n[0];m.sym=n[1];m.fx=88;m.cred=55;m.res=8;m.regime='float';m.fdebt=.35;m.indep=true;
+function exitSetup(){const m=M_(),n=NAMES_[CID()]||MON135.old()||['Nuova moneta','¤'];m.name=n[0];m.sym=n[1];m.fx=88;m.cred=55;m.res=8;m.regime='float';m.fdebt=.35;m.indep=true;
  E().shockI+=2.5;logm('Torna la '+m.name+': conversione alla pari e subito una svalutazione del 12%.')}
 const usable=()=>!euro()&&!none();
 const can=(cost)=>S.gov&&S.gov.pm===S.me&&S.cap>=cost;
@@ -25,7 +25,8 @@ econStep=function(){
  const r=_es.apply(this,arguments);
  try{
   if(!S)return r;
-  if(S.intl&&CO().euro&&!S.intl.euro&&!S.monExit){S.monExit=1;exitSetup()}
+  if(S.intl&&S.intl.euro)S.eurJ=1;
+  if(S.intl&&(CO().euro||S.eurJ)&&!S.intl.euro&&!S.monExit){S.monExit=1;exitSetup()}
   if(S.intl&&S.intl.euro){if(S.mon&&S.monExit){S.monExit=0;S.mon=null}return r}
   if(none())return r;
   const m=M_(),e=E(),world=2.5,old=m.fx;
@@ -58,7 +59,7 @@ const _ed=econDerived;
 econDerived=function(){_ed.apply(this,arguments);try{if(S&&S.mon&&usable()){const e=E(),s=S.mon.cbh*.02;e.seign=s;e.rev+=s;e.def-=s}else E().seign=0}catch(x){}};
 /* il simbolo della moneta segue la partita in corso */
 const _r=render;
-render=function(){try{if(S&&S.cid&&CO()){const c=CO();if(origCur[S.cid]==null)origCur[S.cid]=c.cur;c.cur=(S.mon&&usable())?S.mon.sym:origCur[S.cid]}}catch(x){}return _r.apply(this,arguments)};
+render=function(){try{if(S&&S.cid&&CO()){const c=CO();if(origCur[S.cid]==null)origCur[S.cid]=c.cur;c.cur=c.mon?'€':(S.mon&&usable())?S.mon.sym:origCur[S.cid]}}catch(x){}return _r.apply(this,arguments)};
 /* --- comandi --- */
 function doit(k,v){
  const m=M_(),e=E();let msg='';
@@ -86,13 +87,13 @@ function monTab(){
  const m=M_(),dis=pm?'':'disabled';
  const b=(k,v,label,sub,on)=>`<button class="btn ${on?'on':''}" data-a="mon" data-v="${k}:${v}" ${dis}><b>${label}</b>${sub?`<span>${sub}</span>`:''}</button>`;
  const spark=(key)=>{const h=m.hist.slice(-16);if(h.length<2)return '';const vs=h.map(x=>x[key]),lo=Math.min(...vs),hi=Math.max(...vs),r=hi-lo||1;return `<svg viewBox="0 0 100 28" preserveAspectRatio="none" style="width:100%;height:36px"><polyline fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke" points="${vs.map((v,i)=>(i*100/(vs.length-1)).toFixed(1)+','+(25-(v-lo)/r*22).toFixed(1)).join(' ')}"/></svg>`};
- let h=`<div class="grid g2"><div class="card span"><h3>${esc(m.name)} (${esc(m.sym)})</h3><div class="kpis">
+ let h=`<div class="grid g2"><div class="card span"><h3>${esc(m.name)} (${esc(MON135.mark()||m.sym)})</h3><div class="kpis">
  <div class="kpi"><div class="lbl">Valore (inizio = 100)</div><div class="n">${fmt0(m.fx)}</div>${spark('fx')}</div>
  <div class="kpi"><div class="lbl">Tasso ufficiale</div><div class="n">${fmt1(e.pol)}%</div>${spark('pol')}</div>
  <div class="kpi"><div class="lbl">Inflazione</div><div class="n">${fmt1(e.i)}%</div>${spark('i')}</div>
  ${kpi('Riserve in valuta',fmt1(m.res)+'% PIL')}${kpi('Credibilità',fmt0(m.cred)+'/100')}${kpi('Titoli in pancia alla banca',fmt0(m.cbh)+'% PIL')}</div>
  ${S.ui.monMsg?`<p class="note" style="margin-top:10px">${esc(S.ui.monMsg)}</p>`:''}${pm?'':'<p class="note">Sei all’opposizione: puoi solo guardare.</p>'}${m.fdebt?`<p class="note wa">Il ${fmt0(m.fdebt*100)}% del debito è rimasto in euro: se la moneta scende, il debito sale.</p>`:''}</div>
- <div class="card stack"><h3>Banca centrale</h3><p class="note">${m.indep?'Indipendente: fissa da sola il tasso per tenere l’inflazione vicina all’obiettivo.':'Controllata dal governo: il tasso lo decidi tu. Con tassi sotto l’inflazione la credibilità crolla.'}</p>
+ <div class="card stack"><h3>${esc(MON135.bank(1))}</h3><p class="note">${m.indep?'Indipendente: fissa da sola il tasso per tenere l’inflazione vicina all’obiettivo.':'Controllata dal governo: il tasso lo decidi tu. Con tassi sotto l’inflazione la credibilità crolla.'}</p>
  ${b('indep','x',m.indep?'Mettila sotto il governo · 3':'Ridalle l’indipendenza · 3','Serve la maggioranza')}
  <div class="lbl">Tasso</div><div class="row" style="gap:8px">${b('rate','-0.5','− 0,5')}${b('rate','0.5','+ 0,5')}</div>${m.indep?'<p class="note">Bloccato finché la banca è indipendente.</p>':''}
  <div class="lbl">Governatore · 1</div><div class="opts">${Object.entries(GOV).map(([k,g])=>b('gov',k,g[0],g[1],m.gov===k)).join('')}</div>

@@ -110,7 +110,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 145** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 146** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -444,6 +444,15 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - Congresso ordinario del segretario: contava troppo il caso (chi guidava bene perdeva circa una volta su tre). Ora conta come hai guidato il partito, e la probabilità è scritta sui pulsanti.
 - Guida: tolta la frase superata su quando finisce la carriera. Scheda Partito del segretario: le regioni stanno in una riga da aprire.
 - Prove: `node bots/prova-sconfitta.js MODO=seg`, `node bots/gioca.js MODO=seg`.
+
+## v146 — Le monete vere
+- `more135.js`: ogni partita usa la moneta del suo Paese e del suo tempo. Italia 1948, 1976 e 1994 in lire, Germania 1998 in marchi. PIL dell'epoca: 7.500, 187.000 e 1.776.000 miliardi di lire; 3.950 miliardi di marchi. Assegni, multe, soglie e fondi dei partiti sono riportati al valore di allora: un importo che oggi è di 100 euro vale 2.500, 15.000 e 100.000 lire, e 110 marchi.
+- 1° gennaio 1999: nasce l'euro. La Germania entra da sola; l'Italia solo con il deficit fino al 3,2% del PIL (altrimenti riprova un anno dopo), e se governa chi gioca sceglie se entrare o tenere la lira. Nel 2002 tutte le cifre passano in euro al cambio vero (1.936,27 lire; 1,95583 marchi). Prima del 1999 i tassi li decide la Banca d'Italia o la Bundesbank, non la BCE.
+- Stesso difetto nei Paesi che l'euro non ce l'hanno: gli importi in euro erano scritti con il simbolo locale («600 ¥ al mese», contanti limitati a «1000 ¥»). Ora yen, corone, złoty hanno cifre vere.
+- Corretti: in dieci Paesi salari, affitti e fumatori erano copiati dalla Germania o dal Regno Unito. Il salario minimo valeva il 9545% di uno stipendio medio in Belgio, il 5227% in Giappone, il 659% in Svezia; ora tra il 50 e il 71% in tutti e dieci. Negli scenari storici le nuove carceri erano divise due volte per il PIL. Uscire dall'euro faceva uscire anche dall'Unione.
+- Come funziona: i calcoli restano in «euro di oggi»; la conversione avviene in un solo punto, dove il testo va sullo schermo (`MON135.tx`). Nei testi nuovi si scrive sempre l'unità in euro («3 milioni di euro», «10 centesimi»): la moneta giusta la mette il gioco. «N mld» senza unità vuol dire già moneta locale.
+- Uscita dall'euro, ingresso e scissioni seguono la stessa regola. Le partite salvate si aggiornano da sole.
+- Prove: `node bots/prova-monete.js [CS=IT1948,JP]` (apre schermate, leggi, fascicoli, finestre e campagne in 12 Paesi e scenari e segnala ogni importo nella moneta sbagliata), `node bots/prova-regole.js DA=12`; misure in `bots/misura-v146-monete.txt`.
 
 ## v145 — Più realismo all'estero
 - `more133.js`: la seconda camera vota davvero in Svizzera (Consiglio degli Stati, 46), nei Paesi Bassi (Eerste Kamer, 75) e in Giappone (Camera dei consiglieri, 248), e si rinnova alle date giuste. In Giappone la Camera può superare un no con i due terzi. Il bilancio non si blocca. Negli altri Paesi il gioco non dice più che la seconda camera è «abolita»: spiega che cosa fa.

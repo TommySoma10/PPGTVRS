@@ -1,0 +1,30 @@
+Versione 146 — monete vere
+Giocatore competente, due legislature, normale. M_new145 = v145, M_new146 = v146.
+
+== Giappone, Svezia, Italia 1976 e 1994 (6 partite per caso)
+IT1976 norm compe grande         M_new145  n 6 leggi 24.8 voto 45.4 governo 67% gradim 20 perse 0 err 0
+IT1976 norm compe grande         M_new146  n 6 leggi 53.5 voto 39.0 governo 50% gradim 33 perse 0 err 0
+IT1976 norm compe piccolo        M_new145  n 6 leggi 0.0 voto 10.9 governo 0% gradim 0 perse 0 err 0
+IT1976 norm compe piccolo        M_new146  n 6 leggi 0.0 voto 11.0 governo 0% gradim 0 perse 0 err 0
+IT1994 norm compe piccolo        M_new145  n 6 leggi 0.0 voto 10.9 governo 0% gradim 0 perse 0 err 0
+IT1994 norm compe piccolo        M_new146  n 6 leggi 0.0 voto 11.0 governo 0% gradim 0 perse 0 err 0
+JP norm compe grande             M_new145  n 6 leggi 100.8 voto 26.4 governo 67% gradim 52 perse 1 err 0
+JP norm compe grande             M_new146  n 6 leggi 96.5 voto 30.5 governo 100% gradim 54 perse 1 err 0
+JP norm compe piccolo            M_new145  n 6 leggi 0.0 voto 11.1 governo 0% gradim 0 perse 0 err 0
+JP norm compe piccolo            M_new146  n 6 leggi 0.0 voto 13.0 governo 0% gradim 0 perse 0 err 0
+SE norm compe grande             M_new145  n 6 leggi 75.2 voto 28.2 governo 92% gradim 52 perse 0 err 0
+SE norm compe grande             M_new146  n 6 leggi 78.7 voto 28.2 governo 92% gradim 51 perse 0 err 0
+SE norm compe piccolo            M_new145  n 6 leggi 0.0 voto 10.2 governo 0% gradim 0 perse 0 err 0
+SE norm compe piccolo            M_new146  n 6 leggi 0.0 voto 10.8 governo 0% gradim 0 perse 1 err 0
+
+== Italia 1976 (16 partite) e 1994 (6), partito grande, dopo la correzione al giocatore automatico
+IT1976 new145 n 16 leggi 49.6 ± 20 voto 1ª 37.9 ultima 44.9 governa 66% perse 0 errori 0
+IT1976 new146 n 16 leggi 51.9 ± 17 voto 1ª 37.2 ultima 44.1 governa 59% perse 0 errori 0
+IT1994 new145 n 6 leggi 54.8 ± 3 voto 1ª 21.7 ultima 21.0 governa 92% perse 0 errori 0
+IT1994 new146 n 6 leggi 62.8 ± 4 voto 1ª 22.8 ultima 20.3 governa 100% perse 0 errori 0
+IT1994 v146 senza il passaggio all'euro: n 6 leggi 55.8 (57 27 61 63 74 53)
+Nel 1994 le leggi in più vengono dall'ingresso nell'euro (premio sul debito più basso).
+
+== Salario minimo in % dello stipendio mediano, prima e dopo
+AT 57% · SE 659% · BE 9545% · IE 61% · CA 95% · JP 5227% · US 63% · DK 100% · FI 59% · CH 100% · PL 79% · IT 72% · DE 68% · UK 71% · FR 76% · ES 68% · NL 71% · GR 86% · PT 87%
+AT 63% · SE 67% · BE 53% · IE 61% · CA 62% · JP 57% · US 50% · DK 71% · FI 65% · CH 55% · PL 79% · IT 72% · DE 68% · UK 71% · FR 76% · ES 68% · NL 71% · GR 86% · PT 87%
