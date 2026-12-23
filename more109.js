@@ -21,7 +21,7 @@ mkCountry('CH',{
   {id:'VER',name:'Verdi Elvetici',leader:'Lisa Mazzoleni',fam:'Verdi',color:'#7cb342',pos:[-5,-8,-6],ch:4,tgt:9.8,seats:23},
   {id:'VLB',name:'Verdi Liberali',leader:'Jürg Grossmann',fam:'Centro ecologista',color:'#c0ca33',pos:[2,-6,-6],ch:4,tgt:7.6,seats:10},
   {id:'PEV',name:'Partito Evangelico',leader:'Lilian Studach',fam:'Cristiano-sociali',color:'#f4c20d',pos:[-1,3,0],ch:3,tgt:1.9,seats:2},
-  {id:'UDF',name:'Unione Federale',leader:'Daniel Frischknecht',fam:'Destra religiosa',color:'#8d3f8f',pos:[3,8,7],ch:3,tgt:1.2,seats:2},
+  {id:'UDF',name:'Unione Federale',leader:'Reto Frischherz',fam:'Destra religiosa',color:'#8d3f8f',pos:[3,8,7],ch:3,tgt:1.2,seats:2},
   {id:'ALT',name:'Altre liste',leader:'—',fam:'Liste minori',color:'#9aa3ad',pos:[0,0,0],ch:3,tgt:4.9,seats:3,np:true,noseat:true}],
  regColor:{ZH:'UDC',ML:'UDC',LE:'PSS',NW:'UDC',OS:'UDC',CS:'CEN',TI:'PLR'},rcal:[{t:7,r:['ZH','ML','LE','NW','OS','CS','TI']}],rcyc:16,
  gov:{pm:'UDC',cab:['PSS','PLR','CEN'],sup:[],sat:55},veto:{},

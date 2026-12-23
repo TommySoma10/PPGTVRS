@@ -1,0 +1,22 @@
+Versione 147 — voto del gruppo, scelta del premier, nomi reali
+Giocatore competente, due legislature. ± = due errori standard. «guida» = quante elezioni finiscono con il giocatore alla guida del governo.
+IT DE PL FR (normale), IT DE ES UK (facile e difficile).
+
+norm grande        v146 n 12 voto 1ª 28.3±4.4 ultima 25.8±3.2 guida 60% gradim 50±2 leggi 45±12 perse 1 senza risposta 0 errori 0
+norm grande        v147 n 12 voto 1ª 29.1±3.8 ultima 24.3±2.9 guida 79% gradim 51±1 leggi 55±13 perse 0 senza risposta 0 errori 0
+norm piccolo       v146 n 12 voto 1ª 7.7±0.8 ultima 8.5±2.1 guida 0% gradim 0±0 leggi 0±0 perse 0 senza risposta 0 errori 0
+norm piccolo       v147 n 12 voto 1ª 7.7±0.8 ultima 8.4±1.7 guida 0% gradim 0±0 leggi 0±0 perse 0 senza risposta 0 errori 0
+norm opposizione   v146 n 24 voto 1ª 29.9±2.3 ultima 26.8±3.2 guida 54% gradim 55±1 leggi 31±11 perse 1 senza risposta 0 errori 0
+norm opposizione   v147 n 24 voto 1ª 29.7±2.2 ultima 26.8±2.8 guida 52% gradim 54±1 leggi 24±10 perse 1 senza risposta 0 errori 0
+easy grande        v146 n 8 voto 1ª 33.6±3.1 ultima 30.9±3.2 guida 88% gradim 50±4 leggi 81±25 perse 0 senza risposta 0 errori 0
+easy grande        v147 n 8 voto 1ª 36.1±1.9 ultima 30.3±4.4 guida 75% gradim 52±3 leggi 85±26 perse 0 senza risposta 0 errori 0
+easy opposizione   v146 n 8 voto 1ª 32.3±4.2 ultima 29.6±6.5 guida 63% gradim 56±2 leggi 28±22 perse 0 senza risposta 0 errori 0
+easy opposizione   v147 n 8 voto 1ª 32.7±3.1 ultima 30.2±6.3 guida 65% gradim 59±3 leggi 44±20 perse 0 senza risposta 0 errori 0
+hard grande        v146 n 8 voto 1ª 26.6±3.0 ultima 27.6±4.1 guida 41% gradim 47±5 leggi 41±27 perse 0 senza risposta 0 errori 0
+hard grande        v147 n 8 voto 1ª 28.1±2.7 ultima 26.9±4.1 guida 69% gradim 49±3 leggi 44±23 perse 1 senza risposta 0 errori 0
+hard opposizione   v146 n 8 voto 1ª 23.2±2.3 ultima 23.4±5.4 guida 41% gradim 54±2 leggi 27±23 perse 0 senza risposta 0 errori 0
+hard opposizione   v147 n 8 voto 1ª 23.5±3.9 ultima 21.7±3.7 guida 24% gradim 55±4 leggi 17±19 perse 2 senza risposta 0 errori 0
+
+Altri stili (impopolare, opportunista, spendaccione, ripetitivo), IT e NL, una legislatura, 16 partite: 164 voti chiesti (108 leggi proprie, 33 del governo altrui, 22 di altri partiti, 1 elettorale), 8 scelte del premier, 0 finestre senza risposta, 0 errori.
+
+Nomi reali accesi, 63 Paesi e scenari, 1.529 schermate: 0 nomi o sigle di fantasia. Controllo della prova: a sostituzione spenta, in due Paesi, ne trova 79.

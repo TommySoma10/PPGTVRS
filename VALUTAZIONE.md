@@ -219,6 +219,23 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 147
+
+Fatto: voto a favore, contro o astensione su ogni legge propria e altrui; proposte degli altri partiti in aula; scelta del capo del governo con le regole di ogni Paese; nomi reali che restano per tutta la partita, con sigle e successori veri; via gli «analogo».
+
+| Misura (giocatore competente) | v146 | v147 |
+|---|---|---|
+| Normale, partito grande: voto alla prima elezione (12 partite) | 28,3% ± 4,4 | 29,1% ± 3,8 |
+| Normale, dall'opposizione: elezioni che portano al governo (24 partite) | 54% | 52% |
+| Facile, partito grande: voto alla prima elezione (8) | 33,6% ± 3,1 | 36,1% ± 1,9 |
+| Difficile, partito grande: voto alla prima elezione (8) | 26,6% ± 3,0 | 28,1% ± 2,7 |
+| Gradimento medio quando si governa, normale | 50-55 | 51-54 |
+| Nomi e sigle di fantasia sullo schermo con i nomi reali accesi (63 Paesi e scenari) | non misurato | 0 su 1.529 schermate |
+
+La difficoltà non è cambiata in modo misurabile. Corretto un errore vecchio: 16 leader e 8 partiti, quasi tutti negli scenari, avevano il nome vero anche a interruttore spento.
+
+Limiti: ministri, presidenti di Regione, figure minori e partiti nati durante la partita restano inventati. Due partiti greci (Speranza per la Democrazia, Foni Logikis) non hanno successori veri. Fiducia e bilancio non chiedono il voto. I successori, soprattutto negli scenari, sono in parte scritti a memoria.
+
 ## Stato alla versione 146
 
 Fatto: ogni partita usa la moneta del Paese e dell'epoca (lire, marchi, yen, corone, złoty), con PIL e importi di allora; il passaggio all'euro nel 1999 e nel 2002; dati di salari, affitti e fumatori propri in dieci Paesi che li avevano copiati.

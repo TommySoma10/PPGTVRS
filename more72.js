@@ -53,9 +53,10 @@ function roleText(){
  if(S.gov.pm===S.me)return CO().pmTitle.toLowerCase()+' in carica';
  if(S.gov.cab.includes(S.me))return 'al governo';if(S.gov.sup.includes(S.me))return 'sostiene il governo';return 'all’opposizione';
 }
+const RT=s=>window.realText?realText(s):s;
 function shareText(){
  const sh=computeShares().nat;const H=S.hist||[];
- return 'Palazzo e Piazza · '+CO().name+'\n'+me().leader+' · '+me().name+' ('+roleText()+')\n'+seasonLabel(S.t)+' · sondaggi '+pct(sh[S.me]||0)+' · '+(S.seats[S.me]||0)+' seggi\nPunti storici '+fmt0(careerScore())+(H.length?' · '+H.length+' trimestri registrati':'')+'\nPartiti e leader di fantasia.';
+ return 'Palazzo e Piazza · '+CO().name+'\n'+RT(me().leader)+' · '+RT(me().name)+' ('+roleText()+')\n'+seasonLabel(S.t)+' · sondaggi '+pct(sh[S.me]||0)+' · '+(S.seats[S.me]||0)+' seggi\nPunti storici '+fmt0(careerScore())+(H.length?' · '+H.length+' trimestri registrati':'')+'\n'+(window.REALON&&REALON()?'Vicenda inventata, con nomi reali.':'Partiti e leader di fantasia.');
 }
 function roundRect(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
 function shareCanvas(){
@@ -68,8 +69,8 @@ function shareCanvas(){
  x.fillStyle=ink;x.font='800 120px '+FD;x.fillText('PALAZZO',64,212);x.fillText('E PIAZZA',64,322);
  roundRect(x,64,372,W-128,330,24);x.fillStyle=surf;x.fill();
  x.fillStyle=mut;x.font='500 28px '+FM;x.fillText(CO().name.toUpperCase()+' · '+seasonLabel(S.t).toUpperCase(),104,444);
- x.fillStyle=pc;x.fillRect(104,468,28,28);x.fillStyle=ink;x.font='800 64px '+FD;x.fillText(me().name,148,498);
- x.fillStyle=ink;x.font='400 34px '+FB;x.fillText(me().leader+' · '+roleText(),104,552);
+ x.fillStyle=pc;x.fillRect(104,468,28,28);x.fillStyle=ink;x.font='800 64px '+FD;x.fillText(RT(me().name),148,498);
+ x.fillStyle=ink;x.font='400 34px '+FB;x.fillText(RT(me().leader)+' · '+roleText(),104,552);
  const sh=computeShares().nat;
  const stat=(lab,val,xx)=>{x.fillStyle=mut;x.font='500 24px '+FM;x.fillText(lab,xx,606);x.fillStyle=ink;x.font='800 80px '+FD;x.fillText(val,xx,680)};
  stat('SONDAGGI',pct(sh[S.me]||0),104);stat('SEGGI',String(S.seats[S.me]||0),400);stat('PUNTI STORICI',fmt0(careerScore()),660);
@@ -85,7 +86,7 @@ function shareCanvas(){
  else{x.fillStyle=mut;x.font='400 30px '+FB;x.fillText('Il grafico comparirà dopo qualche trimestre.',104,900)}
  // chiusura
  x.fillStyle=ink;x.font='600 34px '+FB;x.fillText('Ce la fai a fare meglio?',64,1274);
- x.fillStyle=mut;x.font='400 24px '+FB;x.fillText('Partiti e leader sono di fantasia.',64,1316);
+ x.fillStyle=mut;x.font='400 24px '+FB;x.fillText(window.REALON&&REALON()?'Vicenda inventata, con nomi reali.':'Partiti e leader sono di fantasia.',64,1316);
  return cv;
 }
 function shareModalHtml(m){

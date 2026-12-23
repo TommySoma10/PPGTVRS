@@ -110,7 +110,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 146** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 147** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -444,6 +444,17 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - Congresso ordinario del segretario: contava troppo il caso (chi guidava bene perdeva circa una volta su tre). Ora conta come hai guidato il partito, e la probabilità è scritta sui pulsanti.
 - Guida: tolta la frase superata su quando finisce la carriera. Scheda Partito del segretario: le regioni stanno in una riga da aprire.
 - Prove: `node bots/prova-sconfitta.js MODO=seg`, `node bots/gioca.js MODO=seg`.
+
+## v147 — Il voto del tuo gruppo, la scelta del premier, i nomi reali che restano
+- `more136.js`: prima di ogni voto in aula si sceglie tra sì, astensione e no. Vale per le leggi del proprio governo, la conversione dei decreti, le riforme costituzionali, le proprie proposte dall'opposizione, i testi del governo altrui e la legge elettorale. Per ogni scelta la finestra dice se il testo passa e che cosa costa (unità, credibilità, rapporti, alleati, gruppi sociali). Votare contro la linea del partito divide il gruppo.
+- Novità: gli altri partiti portano in aula proposte loro (`S.obill`), che si votano il trimestre dopo e possono diventare legge anche contro il governo. Dalla scheda Aula si decide in anticipo e si sceglie quando essere avvisati: sempre, solo se cambia l'esito, mai.
+- Non si chiede il voto su fiducia e bilancio: lì il gruppo di chi governa vota sì.
+- `more137.js`: fatta la maggioranza si sceglie il capo del governo (sé stessi, un altro del partito, il leader di un alleato, un esterno, la staffetta), con le regole di 17 Paesi (`RU`). Il nome si può decidere già nelle trattative e sposta gli alleati. A governo avviato si cambia dalla Panoramica. Chi è invitato può chiedere un altro nome o la guida per sé. Anche i partiti del computer a volte indicano chi non è leader. Niente scelta negli Stati Uniti, in Svizzera, nelle città e dove il premier è eletto direttamente: il gioco spiega perché.
+- Nomi reali: `more77.js` non lavora più solo sulla schermata principale. Un osservatore (`MutationObserver`) passa su tutto ciò che appare, anche avvisi e testate in maiuscolo; le sigle si traducono in `lab()` con `REALAB(p)`. Chi succede a un leader viene da un elenco fisso (`BENCH137`), quindi ha anche lui una persona vera. Le partite salvate prima si aggiornano da sole.
+- Excel: nuova colonna «Sigla reale», nuovo foglio «Altri esponenti» (chi può succedere al leader), Svizzera aggiunta, leader di oggi ricontrollati a dicembre 2026. Spariti gli «analogo»: in Grecia TS è ELAS di Tsipras e SY è SYRIZA. I dati si cambiano in `nomi_reali.py` e `mkxlsx.py`.
+- Restano inventati ministri, presidenti di Regione, figure minori del partito ed eventi. Gli esponenti dell'elenco sono ipotesi di gioco, scritti in parte a memoria.
+- Corretto: 16 leader e 8 partiti di fantasia, quasi tutti negli scenari, avevano lo stesso nome dei veri (ora `mkxlsx.py` lo segnala); «rapporto ostili» nelle trattative.
+- Prove: `NODE_PATH=$(npm root -g) node bots/prova-nomi.js index.html [CS=IT,GR] [Q=3]` (63 Paesi e scenari: nessun nome o sigla di fantasia deve restare sullo schermo), `node bots/prova-regole.js DA=13`; misure in `bots/misura-v147-voto-premier.txt`.
 
 ## v146 — Le monete vere
 - `more135.js`: ogni partita usa la moneta del suo Paese e del suo tempo. Italia 1948, 1976 e 1994 in lire, Germania 1998 in marchi. PIL dell'epoca: 7.500, 187.000 e 1.776.000 miliardi di lire; 3.950 miliardi di marchi. Assegni, multe, soglie e fondi dei partiti sono riportati al valore di allora: un importo che oggi è di 100 euro vale 2.500, 15.000 e 100.000 lire, e 110 marchi.

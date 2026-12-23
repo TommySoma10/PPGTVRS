@@ -243,7 +243,7 @@ V('lawfail',
 V('event',
  (d,st)=>[`${d.t}: la mossa del governo`,d.c],
  (d,st)=>[st>0?`Palazzo risponde a «${d.t}»`:st<0?`«${d.t}»: il governo non convince`:`Caso del giorno: ${d.t}`,d.c],
- (d,st)=>[`Dopo «${d.t}», la linea scelta: ${String(d.c||'').toLowerCase()}`,'Reazioni contrastanti dai partiti']);
+ (d,st)=>[`Dopo «${d.t}», la linea scelta: «${d.c||''}»`,'Reazioni contrastanti dai partiti']);
 V('govnew',
  (d,st)=>[`Giurano i ministri: ${d.n} al governo`,d.x],
  (d,st)=>[st>0?`Un governo di ampie vedute: ${d.n}`:st<0?`${d.n}, un esecutivo con troppe incognite`:`Nasce il gabinetto ${d.n}`,d.x]);
