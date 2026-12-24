@@ -936,7 +936,7 @@ const GEV=[
       ['Nessuna misura nuova',()=>{satG({gio:-1});return 'Il tema esce dai giornali in una settimana.'}]]},
  {id:'troika',t:'Crisi del debito: il Paese chiede aiuto',cond:()=>false,tx:()=>'Con un deficit oltre l’8% del PIL i mercati non comprano più i titoli di Stato. '+(isEuro()?'Commissione, BCE e Fondo monetario offrono un prestito in cambio di un duro programma di tagli.':'Il Fondo monetario offre un prestito in cambio di un duro programma di tagli.'),
   ch:[['Accetta il programma di aiuti',()=>{M().cost-=2;M().rev+=.5;satAll(-7);M().prem-=150;ch(S.gov.pm,-.8);partnersSat(-8);S.troika=S.t;return 'Arrivano i prestiti. Tagli a pensioni e stipendi pubblici, aumento dell’IVA: le piazze si riempiono.'}],
-      ['Rifiuta e dichiara il default',()=>{E().debt*=.7;M().prem+=250;E().dem-=4;satAll(-12);ch(S.gov.pm,-1.5);S.troika=S.t;M().cost-=1.5;return 'Lo Stato non rimborsa una parte dei titoli. Banche in crisi, conti correnti bloccati, recessione profonda.'}]]},
+      ['Rifiuta e dichiara il default',()=>{E().debt*=.7;S.dflt=S.t;M().prem+=250;E().dem-=4;satAll(-12);ch(S.gov.pm,-1.5);S.troika=S.t;M().cost-=1.5;return 'Lo Stato non rimborsa una parte dei titoli. Banche in crisi, conti correnti bloccati, recessione profonda.'}]]},
  {id:'minscan',t:'Un ministro sotto inchiesta',cond:()=>false,tx:c=>{const x=S.gov.team[c.m];return x.nm+' ('+pn(x.p)+'), ministro '+MINN[c.m].toLowerCase()+', è indagato per abuso d’ufficio. Le opposizioni chiedono le dimissioni.'},
   ch:[['Chiedi le dimissioni',c=>{const x=S.gov.team[c.m];const n=replaceMin(c.m);if(x.p!==S.gov.pm&&S.gov.psat[x.p]!=null)S.gov.psat[x.p]-=4;ch(S.me,-.05);return x.nm+' lascia. Al suo posto giura '+n.nm+' ('+stars(n.comp)+' competenza).'}],
       ['Difendilo',c=>{const x=S.gov.team[c.m];if(ROLL()<.5){x.risk=Math.max(0,x.risk-.3);ch(S.me,.05);return 'L’inchiesta viene archiviata. Hai tenuto il punto.'}ch(S.me,-.6);satAll(-2);x.risk=Math.min(.9,x.risk+.2);return 'Emergono nuove carte. Il caso pesa su tutto il governo.'}]]},
@@ -1257,7 +1257,7 @@ function makeGoals(){const e=E();
  return g}
 function checkGoals(){if(!S.goals)return;const e=E();const pm=S.gov&&S.gov.pm===S.me;const inG=pm||(S.gov&&S.gov.cab.includes(S.me));
  S.goals.forEach(g=>{if(S.goalsDone[g.id]!==undefined)return;let ok=false;
-  if(g.id==='win2')ok=S.stats.won>=2;if(g.id==='q20')ok=S.stats.qPM>=20;if(g.id==='debt')ok=pm&&e.debt<g.v;if(g.id==='unemp')ok=pm&&e.u<g.v;
+  if(g.id==='win2')ok=S.stats.won>=2;if(g.id==='q20')ok=S.stats.qPM>=20;if(g.id==='debt')ok=pm&&S.dflt==null&&e.debt<g.v;if(g.id==='unemp')ok=pm&&e.u<g.v;
   if(g.id==='flag')ok=S.passed.includes(g.v)&&inG;if(g.id==='quir')ok=!!(S.pres&&S.pres.elected&&dist3(S.pres.pos,me().pos)<4.5);if(g.id==='abs')ok=(S.seats[S.me]||0)>=majority();if(g.id==='city'){const B=blocks().find(b=>b.includes(S.me))||[S.me];ok=(CITIES[CID()]||[]).slice(0,3).every(([n])=>S.cityColor&&B.includes(S.cityColor[n]));if(ok)unlock('city3')}
   if(ok){S.goalsDone[g.id]=S.t;logm('Obiettivo raggiunto: '+g.t+'.');openModal({kind:'msg',kick:'Obiettivo di carriera',t:'Obiettivo raggiunto',tx:g.t+'.'})}})}
 function careerScore(){const st=S.stats;return Math.round(st.won*150+st.qPM*20+st.laws*15+Object.keys(S.goalsDone||{}).length*250+(S.peak?S.peak.share*1000:0)+st.elections*20)}
@@ -2180,7 +2180,8 @@ function formGov(pm,cab,sup,offers){
  offers=offers||{};
  S.gov={pm,cab:[...cab],sup:[...sup],since:S.t,psat:{}};
  [...cab,...sup].forEach(p=>S.gov.psat[p]=58+8*(offers[p]||0));
- GROUPS.forEach(g=>S.sat[g.id]=S.sat[g.id]*.4+56*.6);
+ /* un governo nuovo parte con un credito di fiducia; se il capo del governo è dello stesso partito di prima, il credito è piccolo */
+ {const lp=S.lpm||(CO().gov&&CO().gov.pm),k=pm!==lp?.6:S.lastRes&&S.lastRes.t===S.t?.35:.12;S.lpm=pm;GROUPS.forEach(g=>S.sat[g.id]=S.sat[g.id]*(1-k)+56*k)}
  const pmsg=S.form&&S.form.presMsg;S.form=null;S.noMaj=0;
  const afterVote=S.lastRes&&S.lastRes.t===S.t;
  if(afterVote||S.elecT<=S.t)S.elecT=S.t+termY()*4;
@@ -2536,7 +2537,9 @@ function achCard(){const a=achGet();const n=Object.keys(a.u).length;const car=a.
 
 const MPROLE={port:'Portavoce',capo:'Capogruppo',eco:'Responsabile economia'};
 function curPick(){const C2=S.cur||[];if(!C2.length)return 'lea';let x=RNG()*C2.reduce((a,k)=>a+k.w,0);for(const k of C2){x-=k.w;if(x<=0)return k.id}return C2[0].id}
-function mkMP(o){o=o||{};const sk=o.sk??clamp(Math.round(1+RNG()*4),1,5);const age=o.age??Math.round(28+RNG()*40);return {n:newName(),cur:o.cur||curPick(),loy:o.loy??clamp(Math.round(2+RNG()*3),1,5),sk,age,star:o.star??(sk>=4&&age<40&&RNG()<.6),role:null}}
+/* niente omonimi nello stesso gruppo: finiti i nomi liberi si aggiunge un secondo cognome */
+function mpName(){const u=new Set((S.mps||[]).map(m=>m.n));for(let i=0;i<14;i++){const n=newName();if(!u.has(n))return n}const L=(NAMES[CID()]||NAMES.IT)[1];for(let i=0;i<40;i++){const b=newName(),c=L[Math.floor(RNG()*L.length)],n=b+' '+c;if(!b.endsWith(c)&&!u.has(n))return n}return newName()}
+function mkMP(o){o=o||{};const sk=o.sk??clamp(Math.round(1+RNG()*4),1,5);const age=o.age??Math.round(28+RNG()*40);return {n:mpName(),cur:o.cur||curPick(),loy:o.loy??clamp(Math.round(2+RNG()*3),1,5),sk,age,star:o.star??(sk>=4&&age<40&&RNG()<.6),role:null}}
 function syncMPs(mode){const n=S.seats[S.me]||0;S.mps=S.mps||[];
  if(mode){let keep;const old=S.mps;if(mode==='rin')keep=old.slice().sort((a,b)=>b.sk-a.sk).slice(0,Math.floor(Math.min(old.length,n)*.5));else if(mode==='fed')keep=old.slice().sort((a,b)=>b.loy-a.loy).slice(0,Math.min(old.length,n));else keep=old.slice().sort((a,b)=>(b.role?9:0)+b.sk+b.loy-((a.role?9:0)+a.sk+a.loy)).slice(0,Math.min(old.length,n));
   S.mps=keep;while(S.mps.length<n)S.mps.push(mode==='rin'?mkMP({age:Math.round(25+RNG()*15),loy:clamp(Math.round(2+RNG()*2),1,5),sk:clamp(Math.round(2+RNG()*3),1,5)}):mode==='fed'?mkMP({loy:clamp(Math.round(4+RNG()),1,5),sk:clamp(Math.round(1+RNG()*2.5),1,5)}):mkMP());return}
@@ -4514,6 +4517,8 @@ function support(pid,l,proposer,opts){
  if(proposer&&pid===proposer)s+=6;
  return s;
 }
+/* quanto un partito condivide davvero una legge, senza contare la linea decisa dal leader */
+function naturalSup(p,l,pr){const o=p===S.me&&S.vover&&S.vover[l.id];if(o)delete S.vover[l.id];try{return support(p,l,pr)}finally{if(o)S.vover[l.id]=o}}
 function voteLaw(l,proposer,opts){
  opts=opts||{};const by={};if(l.em&&l.rl===undefined)ensureRl(l);
  PIDS().forEach(p=>{if(S.P[p].abst){by[p]='a';return}const s=support(p,l,proposer,opts);by[p]=s>1?'y':s<-1?'n':'a'});
@@ -4522,8 +4527,11 @@ function voteLaw(l,proposer,opts){
   govParties().concat(S.gov.sup).forEach(p=>{if(p===S.me||!S.P[p]||by[p]!=='y')return;const s=support(p,l,proposer,opts);if(s>8)return;const ps=S.gov.psat[p]??55;let pf=.03+Math.max(0,s-1)*.02+clamp((55-ps)/300,-.05,.2)+pop;if(p===S.gov.pm)pf*=.4;if(!opts.prev&&RNG()<clamp(pf,0,.4))return;by[p]='n';let f=.04+Math.max(0,s-1)*.03+clamp((55-ps)/250,-.05,.2)+pop;if(p===S.gov.pm)f*=.55;f=clamp(f,0,.5)*(opts.prev?1:.4+RNG()*1.2);if(f>.01)rfy[p]=clamp(f,0,.6)})}/* la maggioranza vota contro le proposte dell'opposizione, salvo quelle che ama davvero */
  const rf={};const sec=(CID()==='IT'&&['dir','ist'].includes(l.cat))||!!(S.const&&S.const.secret);
  if((opts.real||opts.prev)&&S.gov&&!opts.fid&&!proposer){govParties().concat(S.gov.sup).forEach(p=>{if(by[p]!=='y'||!S.P[p])return;const s=support(p,l);let r=p===S.gov.pm?(p===S.me?clamp((62-S.unity)/260,0,.12):.015):clamp(.01+(55-(S.gov.psat[p]??55))/350,0,.15);r+=clamp((5-s)*.008,0,.05);if(p===S.me&&window.mpReb)r=Math.max(0,r+mpReb());if(sec)r*=1.8;r*=DIFF().ins;if(opts.real)r*=.4+RNG()*1.2;rf[p]=clamp(r,0,.3)})}
+ /* dissidenti anche fuori dalla maggioranza, e anche quando la linea è il no: contano unità, fedeltà e quanto il gruppo condivide la linea */
+ if((opts.real||opts.prev||opts.opp)&&!opts.fid)PIDS().forEach(p=>{const P=S.P[p],v=by[p];if(!P||P.np||P.indep||p==='TEC'||v==='a'||rf[p]!=null||rfy[p]!=null)return;const mia=p===S.me;if(!mia&&(S.seats[p]||0)<8)return;
+  const s0=naturalSup(p,l,proposer),ag=v==='y'?s0:-s0;let r=mia?clamp((62-S.unity)/260,0,.12)+(window.mpReb?mpReb():0):.004;r+=clamp((3-ag)*.006,0,mia?.08:.02);r=Math.max(0,r);if(sec)r*=1.8;if(mia)r*=DIFF().ins;if(!opts.prev)r*=.4+RNG()*1.2;if(r>.002)(v==='y'?rf:rfy)[p]=clamp(r,0,.3)});
  const ch=chambersList().filter(c=>!opts.only||opts.only.includes(c.k)).map(c=>{let yes=0,no=0,abs=0,reb=0;const pv={};
-  PIDS().forEach(p=>{const n=c.seats[p]||0;if(!n)return;const v=by[p];if(v==='y'){const k=Math.round(n*(rf[p]||0));yes+=n-k;no+=k;reb+=k;pv[p]=[n-k,k,0]}else if(v==='n'){const k=Math.round(n*(rfy[p]||0));yes+=k;no+=n-k;pv[p]=[k,n-k,0]}else{abs+=n;pv[p]=[0,0,n]}});
+  PIDS().forEach(p=>{const n=c.seats[p]||0;if(!n)return;const v=by[p];if(v==='y'){const k=Math.round(n*(rf[p]||0));yes+=n-k;no+=k;reb+=k;pv[p]=[n-k,k,0]}else if(v==='n'){const k=Math.round(n*(rfy[p]||0));yes+=k;no+=n-k;if(!opts.opp||p===S.me)reb+=k;pv[p]=[k,n-k,0]}else{abs+=n;pv[p]=[0,0,n]}});
   const pass=opts.absMaj?yes>=Math.floor(c.tot/2)+1:yes>no;return {k:c.k,name:c.name,yes,no,abs,reb,pv,tot:c.tot,pass,two:yes>=Math.ceil(c.tot*2/3)}});
  const c=CO();let pass,delay=0,note=null;
  if(c.bicam||opts.only)pass=ch.every(x=>x.pass||(x.k==='S'&&c.bicam&&!opts.only&&S.const&&S.const.sen==='regioni'&&!(l.ct||l.reg)));
@@ -4534,7 +4542,7 @@ function voteLaw(l,proposer,opts){
   if(c.id==='UK'&&ch[1]){const ld=ch[1];const money=!!(l.money||l.cost||l.rev);const salis=!!(S.gov&&S.gov.pm!=='TEC'&&support(S.gov.pm,l)>9.5);ld.pass=ld.yes>=ld.no||money||salis;if(pass&&!ld.pass){pass=false;delay=4;note='I Lord respingono la legge. Con il Parliament Act passerà comunque tra un anno se i Comuni la riapprovano.'}}}
  if(c.id==='GR'&&l.elec&&pass&&ch[0].yes<200)note='Approvata senza i due terzi: per la Costituzione greca si applicherà solo dalle elezioni successive alle prossime.';
  S._lastYes=ch[0].yes;
- let myReb=null;if(opts.real&&rf[S.me]&&ch[0]){const k=Math.round((chambersList()[0].seats[S.me]||0)*rf[S.me]);if(k>0){syncMPs();myReb=S.mps.filter(m=>!m.role).sort((a,b)=>a.loy-b.loy+(RNG()-.5)*1.5).slice(0,k).map(m=>m.n);S.mps.forEach(m=>{if(myReb.includes(m.n))m.loy=clamp(m.loy-1,1,5)})}}
+ let myReb=null;const mr_=by[S.me]==='n'?rfy[S.me]:rf[S.me];if((opts.real||opts.opp&&!opts.prev)&&mr_&&ch[0]){const k=Math.round((chambersList()[0].seats[S.me]||0)*mr_);if(k>0){syncMPs();myReb=S.mps.filter(m=>!m.role).sort((a,b)=>a.loy-b.loy+(RNG()-.5)*1.5).slice(0,k).map(m=>m.n);S.mps.forEach(m=>{if(myReb.includes(m.n))m.loy=clamp(m.loy-1,1,5)})}}
  return {ch,by,pass,delay,note,two:ch.every(x=>x.two),yes:ch[0].yes,no:ch[0].no,abs:ch[0].abs,reb:ch.reduce((a,x)=>Math.max(a,x.reb||0),0),sec,myReb,rln:rlnFn(l,by)};
 }
 function getLaw(id){return id.startsWith('_elaw:')?elawLaw(id.slice(6)):id.startsWith('C:')?constLaw(id.slice(2)):LAWS.find(x=>x.id===id)}
@@ -4655,7 +4663,7 @@ function askDissolution(){
  const tc=aiCoalition('TEC',mine);if(tc){logm('Il Presidente non scioglie e affida l’incarico a un tecnico.');formGov('TEC',tc.cab,[]);return}
  logm('Il Presidente della Repubblica scioglie le Camere.');startCampaign(6,S.t+1);
 }
-function proposeLawAI(l0){if(AMD[l0.id]&&!l0.em)l0=aiPrune(composeLaw(getLaw(l0.id),parOf(l0)?aiLv(l0,S.gov.pm):null,[],emDef(l0.id,S.gov.pm)));const l=parOf(l0)&&l0.lv==null?lawInst(l0,aiLv(l0,S.gov.pm)):l0;const vt=voteLaw(l);if(vt.pass&&presReturns(l)&&!voteLaw(l,null,{absMaj:true}).pass){logm('Il Presidente '+S.semi.name+' rinvia «'+lawName(l)+'» e il Parlamento non la riapprova.');return false}if(vt.pass){applyLaw(l,false);afterPass(l);logm('Il governo approva: '+lawName(l)+'.');newsAdd(l.elec?'reform':'law',{n:l.elec?LAWK(l.elec).name:'«'+lawName(l)+'»',gov:true},1.2);return true}if(vt.delay){S.delayed.push({id:l.id,t:S.t+vt.delay});logm(lawName(l)+': '+vt.note)}return false}
+function proposeLawAI(l0){if(AMD[l0.id]&&!l0.em)l0=aiPrune(composeLaw(getLaw(l0.id),parOf(l0)?aiLv(l0,S.gov.pm):null,[],emDef(l0.id,S.gov.pm)));const l=parOf(l0)&&l0.lv==null?lawInst(l0,aiLv(l0,S.gov.pm)):l0;const vt=voteLaw(l,null,{real:true});if(vt.pass&&presReturns(l)&&!voteLaw(l,null,{absMaj:true}).pass){logm('Il Presidente '+S.semi.name+' rinvia «'+lawName(l)+'» e il Parlamento non la riapprova.');return false}if(vt.pass){applyLaw(l,false);afterPass(l);logm('Il governo approva: '+lawName(l)+'.');newsAdd(l.elec?'reform':'law',{n:l.elec?LAWK(l.elec).name:'«'+lawName(l)+'»',gov:true},1.2);return true}if(vt.delay){S.delayed.push({id:l.id,t:S.t+vt.delay});logm(lawName(l)+': '+vt.note)}return false}
 /* ---------- elezione del Presidente della Repubblica ---------- */
 function startPresElection(){
  const pm=S.gov?S.gov.pm:topParty(S.seats);
@@ -5656,7 +5664,7 @@ function renderModal(){
   else h+=`<p class="lead" style="margin:12px 0">${esc(m.res)}</p><button class="btn pri" data-a="debnext" style="width:100%">${m.i<2?'Prossima domanda':'Fine del dibattito'}</button>`;
  }
  if(m.kind==='vote'){const l=m.lname?{name:m.lname}:m.l==='_budget'?{name:'Legge di bilancio'}:getLaw(m.l);
-  h=`<div class="kick">Voto in aula</div><h2>${esc(l.id?lawName(l):l.name)}</h2><p class="lead ${m.vt.pass?'ok':'ko'}" style="margin-top:8px"><b>${m.vt.pass?'Approvata':'Respinta'}</b></p>${voteBar(m.vt)}${m.vt.reb?`<p class="note wa" style="margin-top:10px">${m.vt.sec?m.vt.reb+(m.vt.reb===1?' franco tiratore':' franchi tiratori')+' nel voto segreto.':m.vt.reb+(m.vt.reb===1?' parlamentare della maggioranza vota contro.':' parlamentari della maggioranza votano contro.')}</p>`:''}${m.vt.myReb&&m.vt.myReb.length?`<p class="note" style="margin-top:6px">Nel tuo gruppo ${m.vt.sec?'si sospetta di':'hanno votato contro'}: <b>${esc(m.vt.myReb.join(', '))}</b>.</p>`+(m.reb?`<p class="note">${esc(m.reb)}</p>`:`<div class="row wrapr" style="gap:6px;margin-top:6px"><button class="btn sm" data-a="expel" data-v="1">Espelli i ribelli</button><button class="btn sm" data-a="expel" data-v="0">Chiudi un occhio</button></div>`):''}${m.note?`<p class="note" style="margin-top:10px">${esc(m.note)}</p>`:''}${rlNoteHtml(m.vt)}<button class="btn pri" data-a="mclose" style="margin-top:14px;width:100%">Continua</button>`}
+  h=`<div class="kick">Voto in aula</div><h2>${esc(l.id?lawName(l):l.name)}</h2><p class="lead ${m.vt.pass?'ok':'ko'}" style="margin-top:8px"><b>${m.vt.pass?'Approvata':'Respinta'}</b></p>${voteBar(m.vt)}${m.vt.reb?`<p class="note wa" style="margin-top:10px">${m.vt.sec?m.vt.reb+(m.vt.reb===1?' franco tiratore':' franchi tiratori')+' nel voto segreto.':m.vt.reb+(m.vt.reb===1?' parlamentare vota contro la linea del suo partito.':' parlamentari votano contro la linea del loro partito.')}</p>`:''}${m.vt.myReb&&m.vt.myReb.length?`<p class="note" style="margin-top:6px">Nel tuo gruppo ${m.vt.sec?'si sospetta di':m.vt.by&&m.vt.by[S.me]==='n'?'hanno votato sì contro la tua linea':'hanno votato contro la tua linea'}: <b>${esc(m.vt.myReb.join(', '))}</b>.</p>`+(m.reb?`<p class="note">${esc(m.reb)}</p>`:`<div class="row wrapr" style="gap:6px;margin-top:6px"><button class="btn sm" data-a="expel" data-v="1">Espelli i ribelli</button><button class="btn sm" data-a="expel" data-v="0">Chiudi un occhio</button></div>`):''}${m.note?`<p class="note" style="margin-top:10px">${esc(m.note)}</p>`:''}${rlNoteHtml(m.vt)}<button class="btn pri" data-a="mclose" style="margin-top:14px;width:100%">Continua</button>`}
  if(m.kind==='msg')h=`<div class="kick">${esc(m.kick||'')}</div><h2>${esc(m.t)}</h2><p class="lead" style="margin:10px 0 14px">${esc(m.tx)}</p><button class="btn pri" data-a="mclose" style="width:100%">Continua</button>`;
  if(m.kind==='ref'){const l=getLaw(m.id);const q=m.q!==false;
   h=`<div class="kick">${m.conf?'Referendum confermativo':m.prop?'Referendum propositivo':'Referendum abrogativo'}</div><h2>${esc(lawName(l))}</h2><div class="kpis" style="margin:12px 0"><div class="kpi"><div class="lbl">Sì</div><div class="n">${pct(m.y)}</div></div><div class="kpi"><div class="lbl">No</div><div class="n">${pct(1-m.y)}</div></div><div class="kpi"><div class="lbl">Affluenza</div><div class="n">${pct(m.turn)}</div></div></div>
@@ -6005,7 +6013,7 @@ cxFlag('presweak','gov','Il Capo dello Stato firma sempre i decreti','Il Preside
 cxFlag('immun','gov','Immunità per i parlamentari','Per indagare un parlamentare serve il permesso della sua Camera. Gli scandali pesano meno, ma l’opinione pubblica parla di casta.','Abolizione dell’immunità parlamentare','I parlamentari rispondono ai giudici come tutti i cittadini.',[0,.4,.3],{gio:-3,stu:-2,lav:-2,pre:-2,cet:-1},{inc:1});
 cxFlag('indenn','gov','Dimezzamento di stipendi e privilegi dei parlamentari','Le indennità scendono del 50% e spariscono vitalizi e rimborsi. Piace a quasi tutti, tranne a chi siede in Parlamento.','Ritorno alle indennità piene','Le indennità tornano ai livelli precedenti.',[0,0,.3],{gio:2,lav:2,pre:3,pen:2,cet:1,dip:-1},{inc:-1.3});
 [[.5,'Maggioranza assoluta'],[.6,'Tre quinti'],[2/3,'Due terzi'],[.75,'Tre quarti']].forEach(([f,t])=>cxAdd({id:'cfrac'+Math.round(f*100),cat:'gov',name:'Riforme costituzionali: '+t.toLowerCase(),d:'Da ora per cambiare la Costituzione servono '+t.toLowerCase()+' dei componenti. Chi controlla il Parlamento vuole soglie basse, chi teme di perdere le elezioni vuole garanzie.',show:()=>!['IT','UK'].includes(CID())&&Math.abs(cfxNow()-f)>.01,ax:[0,0,0],g:{},inst:{cfrac:f},inc:()=>f<cfxNow()?1.4:-1.4}));
-function cfxNow(){return S&&S.const&&S.const.cfrac?S.const.cfrac:({DE:2/3,ES:.6,GR:.6,PT:2/3,FR:.6,NL:2/3,PL:2/3})[CID()]||.5}
+function cfxNow(){return S&&S.const&&S.const.cfrac?S.const.cfrac:({DE:2/3,ES:.6,CZ:.6,GR:.6,PT:2/3,FR:.6,NL:2/3,PL:2/3})[CID()]||.5}
 /* giustizia */
 [[1.5,'Corte costituzionale più forte','La Corte può annullare più facilmente le leggi: più garanzie, più rischio di bocciature.',[0,-.2,-.2],1.5],[.6,'Corte costituzionale ridimensionata','Il controllo sulle leggi si restringe ai casi più gravi: il governo rischia meno bocciature.',[0,.2,.2],-1.5],[1,'Corte costituzionale: poteri ordinari','Si torna ai poteri attuali della Corte.',[0,0,0],0]].forEach(([f,n,d,ax,inc])=>cxAdd({id:'court'+Math.round(f*10),cat:'giu',name:n,d,show:()=>cxC('court',1)!==f,ax,g:{},inst:{court:f},inc}));
 cxFlag('judgesel','giu','Giudici eletti dal popolo','Procuratori e giudici vengono scelti con elezioni: più responsabilità verso i cittadini, più rischio di politicizzazione.','Magistratura per concorso','Si torna alla selezione dei magistrati per concorso.',[0,.2,.6],{rur:2,pen:1,imp:1,cet:-2,dip:-1},{});

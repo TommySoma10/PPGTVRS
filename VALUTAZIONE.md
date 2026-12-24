@@ -219,6 +219,16 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 157
+Difetti di realismo trovati con le simulazioni (`bots/misura-v157-realismo.txt`) e corretti:
+- Dissidenti: all'opposizione erano zero su 404 voti. Ora circa 0,5% del gruppo con unità 80 e 13% con unità 30, come al governo.
+- Crescita di chi governa bene prima della campagna, in normale: Danimarca +13,1 → +6,4, Regno Unito +10,7 → +4,1, Portogallo +11,4 → +5,9, Cechia +8,4 → +4,5. Era un errore della v147.
+- Rifare il governo con lo stesso premier alzava il gradimento di 12-22 punti e i voti di 8-14: ora 2-5 punti di gradimento e voti fermi.
+- Recessione: dall'1,3% al 4,4% dei trimestri; la disoccupazione oscilla di 1,6 punti in dieci anni (prima 1,1).
+108 partite automatiche, 0 errori. Partito grande al primo voto: +9,4 punti in facile, +5,2 in normale, +1,2 in difficile. Un partito piccolo non ha mai guidato il governo (0 su 36).
+Limiti: gli intervalli «plausibili» sono scelti a mano, non presi da una fonte. In partite lunghe il primo partito può ancora crollare in campagna se chi gioca non fa nulla. Recessioni ancora più rare che nella realtà.
+Repubblica Ceca: con i voti veri del 2025 lo scarto è di 1,1 seggi su 200, contando SPOLU come un partito solo (`tcz.js`). Da memoria, non controllati: conti pubblici, anni delle leggi, forza dei partiti per regione, composizione del Senato.
+
 ## Stato alla versione 156
 Norvegia. Con i voti veri del 2025 il gioco assegna i 169 seggi con uno scarto totale di 13 (`tno.js`). I partiti piccoli ne ricevono circa uno in meno del vero, i Conservatori quattro in più. Elezioni anticipate: 0 in 16 voti.
 36 partite automatiche (`bots/misura-v156-norvegia.txt`), 0 errori. Partito grande: 21,2 → 30,9 → 32,6 in facile, 20,8 → 27,3 → 32,5 in normale, 21,5 → 28,3 → 26,2 in difficile. Solo 4 partite per casella: i numeri dicono che il Paese è giocabile, non misurano bene la differenza tra difficoltà.

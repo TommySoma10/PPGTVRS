@@ -20,7 +20,7 @@ function count(m){const l=m.l,it=itOf(m);
  if(m.src==='cost')return cVotePreview(l);
  if(m.src==='mia')return voteLaw(l,S.me,m.opp?{opp:true,prev:true}:{prev:true});
  if(m.src==='ob')return voteLaw(l,m.p,m.ally?{prev:true}:{opp:true,prev:true});
- if(m.src==='apipe'&&it){S.apress=S.apress||{};const o=S.apress[l.id];S.apress[l.id]=it.press;try{return voteLaw(l)}finally{if(o)S.apress[l.id]=o;else delete S.apress[l.id]}}
+ if(m.src==='apipe'&&it){S.apress=S.apress||{};const o=S.apress[l.id];S.apress[l.id]=it.press;try{return voteLaw(l,null,{prev:true})}finally{if(o)S.apress[l.id]=o;else delete S.apress[l.id]}}
  return voteLaw(l)}
 function fore(m){const l=m.l,us=S.us?JSON.stringify(S.us):null,ly=S._lastYes;S.vover=S.vover||{};const old=S.vover[l.id],r={};
  ['y','a','n'].forEach(k=>{if(k===m.nt)delete S.vover[l.id];else S.vover[l.id]=k;try{r[k]=count(m)}catch(e){r[k]=null}});

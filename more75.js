@@ -21,6 +21,15 @@ const ROWS=[
  ['fi_metsä','Tutela delle foreste e del legno','amb','Quote di taglio più basse nelle foreste pubbliche, compensazioni ai proprietari.',{s:-2},{rur:-4,imp:-2,agr:-2,gio:3,stu:2},{cost:.02,only:['FI'],reg:{NO:-.08,IT:-.05}}],
  ['fi_ydin','Nuove centrali nucleari piccole','amb','Autorizzazioni più veloci per i reattori modulari nelle città del sud.',{e:2},{imp:3,cet:2,rur:1,gio:-1,stu:-2},{cost:.08,only:['FI'],x:{gpot:.03}}],
  ['fi_kieli','Il svedese facoltativo a scuola','ist','Il svedese diventa materia facoltativa: cambia l’equilibrio con la minoranza di lingua svedese.',{s:1,v:2},{rur:1,gio:2,stu:1,cet:-1},{only:['FI'],reg:{SO:-.06}}],
+ /* REPUBBLICA CECA */
+ ['cz_tv','Stop al canone radiotelevisivo','ist','La televisione e la radio pubbliche si pagano con il bilancio dello Stato: meno spesa per le famiglie, più potere al governo.',{s:3,v:2},{pen:3,pre:3,lav:1,stu:-3,cet:-2,gio:-1},{cost:.1,only:['CZ'],reg:{PRA:-.08}}],
+ ['cz_65','Pensione ferma a sessantacinque anni','lav','Cancella l’aumento graduale verso i 67 anni deciso nel 2024.',{e:-3,v:1},{lav:5,pen:2,pre:2,imp:-3,gio:-1,cet:-1},{cost:.35,only:['CZ'],x:{gpot:-.04},reg:{MSK:.08,SZC:.06}}],
+ ['cz_reatt','Due nuovi reattori anche a Temelín','amb','Dopo i due di Dukovany, lo Stato finanzia altri due grandi reattori in Boemia meridionale.',{e:-1},{imp:4,lav:3,pen:1,gio:-1},{cost:.2,only:['CZ'],x:{gpot:.03},reg:{JZC:.12}}],
+ ['cz_ets2','No alla tassa europea su benzina e riscaldamento','amb','Il governo non applica il nuovo mercato europeo delle emissioni a case e auto.',{s:2,v:6},{lav:4,rur:4,pen:4,pre:3,imp:1,gio:-3,stu:-3,cet:-2},{only:['CZ'],x:{prem:4}}],
+ ['cz_refer','Referendum nazionali su iniziativa dei cittadini','ist','Con un numero sufficiente di firme si vota su ogni tema, tranne tasse e trattati già in vigore.',{v:4,s:1},{rur:3,lav:2,pre:2,cet:-2,stu:-2,imp:-2},{cost:.02,only:['CZ']}],
+ ['cz_auton','Meno contributi per i lavoratori autonomi','eco','Torna più basso il contributo minimo di artigiani e partite IVA.',{e:4},{imp:4,agr:1,cet:1,dip:-2,pen:-1},{rev:-.12,only:['CZ']}],
+ ['cz_eet','Torna la registrazione elettronica degli incassi','eco','Ogni scontrino arriva in tempo reale al fisco, con regole più semplici per i piccoli negozi.',{e:-2},{dip:2,lav:1,imp:-4,rur:-1,agr:-1},{rev:.2,only:['CZ']}],
+ ['cz_agenti','Registro delle associazioni finanziate dall’estero','ist','Chi riceve fondi stranieri e fa politica deve iscriversi, con multe alte per chi non lo fa.',{s:5,v:6},{rur:2,pen:2,lav:1,stu:-6,gio:-4,cet:-4,imp:-1},{only:['CZ'],x:{prem:5},reg:{PRA:-.12}}],
  /* NORVEGIA */
  ['no_olje','Stop a nuove licenze petrolifere','amb','Nessuna nuova area di ricerca di petrolio e gas; i giacimenti aperti continuano fino a esaurimento.',{e:-3,s:-4},{gio:4,stu:4,cet:1,imp:-4,lav:-3,rur:-1},{rev:-.1,only:['NO'],x:{gpot:-.05},reg:{ROG:-.1,VES:-.05,OSL:.05}}],
  ['no_nord','Via libera alle ricerche nel mare del Nord e di Barents','amb','Nuove aree di esplorazione e procedure più rapide per petrolio e gas.',{e:4,s:3},{imp:4,lav:2,rur:1,gio:-4,stu:-4},{rev:.1,only:['NO'],x:{gpot:.04},reg:{ROG:.08,NRD:.04}}],

@@ -1,0 +1,20 @@
+/* I difetti di realismo corretti nella v157 non devono tornare. Uso: node bots/prova-realismo.js index.html */
+const path=require('path');require(path.join(__dirname,'..','th.js'))(path.resolve(process.argv[2]||path.join(__dirname,'..','index.html')),`
+let ko=0;const ok=(c,t)=>{if(!c){ko++;console.log('NO',t)}else console.log('ok',t)};
+const opp1=c=>C[c].parties.filter(p=>!p.np&&!p.fixed&&p.id!==C[c].gov.pm&&!C[c].gov.cab.includes(p.id)&&!C[c].gov.sup.includes(p.id)).sort((a,b)=>b.seats-a.seats)[0].id;
+const CC=['IT','DE','UK','FR','ES','PL','SE','CZ'];
+/* 1. dissidenti */
+const dis=(role,u)=>{let k=0,n=0;CC.forEach(c=>{newGame(c,role?C[c].gov.pm:opp1(c),'now');S.unity=u;LAWS.filter(l=>lawAvail(l)&&!S.passed.includes(l.id)&&!l.ct).filter((l,i)=>i%15===0).forEach(l=>{const v=voteLaw(l,null,{real:true}),b=v.by[S.me],pv=v.ch[0].pv[S.me];if(b==='a'||!pv)return;k+=pv[b==='y'?1:0];n+=S.seats[S.me]})});return 100*k/n};
+[[1,'al governo'],[0,'all’opposizione']].forEach(([r,t])=>{const a=dis(r,80),b=dis(r,30);ok(a<2&&b>6&&b<22,'dissidenti '+t+': '+a.toFixed(1)+'% con unità 80, '+b.toFixed(1)+'% con unità 30')});
+{newGame('DE',opp1('DE'),'now');S.unity=20;let nomi=0;LAWS.filter(l=>lawAvail(l)&&!l.ct).slice(0,60).forEach(l=>{S.vover={[l.id]:'n'};const v=voteLaw(l,null,{real:true});if(v.by[S.me]==='n'&&v.myReb&&v.myReb.length)nomi++});ok(nomi>30,'il gruppo vota no: i nomi di chi disobbedisce si vedono ('+nomi+' voti su 60)')}
+/* 2. il freno vale anche per le leggi votate dalla finestra del gruppo */
+{let n=0,mx=0;CC.forEach(c=>{newGame(c,C[c].gov.pm,'now');S.askv='all';for(let k=0;k<3&&S.screen==='gov';k++){const l=LAWS.filter(l=>lawAvail(l)&&!l.ct&&!l.br&&!S.passed.includes(l.id)&&l.g&&Object.values(l.g).reduce((a,b)=>a+b,0)>5).find(l=>voteLaw(l,null,{prev:true}).pass);if(!l)return;S.modal=null;S.queue=[];S.pipe=[];S.unity=80;S.cap=6;pipeEnter(draftOf(l.id));const it=S.pipe[0];if(!it)continue;S.modal=null;S.queue=[];it.stage='aula';it.ready=true;it.l=pipeLaw(it);it.rd=9;{const z=brakeInfo().soft;S.br.b=computeShares().nat[S.me]-z*1.05}pipeVote(it);if(!S.modal||S.modal.kind!=='voto136')continue;const a=computeShares().nat[S.me];act('voto136','y');mx=Math.max(mx,100*(computeShares().nat[S.me]-a));n++}});ok(n>=8&&mx<.6,'legge approvata quando la crescita è già al massimo: al più +'+mx.toFixed(2)+' punti ('+n+' voti)')}
+/* 3. stesso premier, gradimento quasi fermo; sondaggi continui al cambio di governo */
+CC.forEach(c=>{newGame(c,C[c].gov.pm,'now');for(let i=0;i<4;i++){S.modal=null;S.queue=[];act('endq')}if(S.screen!=='gov')return;GROUPS.forEach(g=>S.sat[g.id]=Math.max(5,S.sat[g.id]-12));pushHist();const a=approval(),v=computeShares().nat[S.me],g=S.gov;S.gov=null;S.form=null;formGov(S.me,[...g.cab],[...g.sup]);if(S.modal&&S.modal.kind==='pm137')act('pm137','io');if(!S.gov)return;const d=approval()-a,e=100*(computeShares().nat[S.me]-v);ok(d<8&&Math.abs(e)<1.5,c+': rifare il governo sposta il gradimento di '+d.toFixed(1)+' e i voti di '+e.toFixed(1))});
+/* 4. il default non è un successo */
+{newGame('IT',C.IT.gov.pm,'now');S.goals=[{id:'debt',t:'x',v:200}];S.goalsDone=[];const f=evById('troika').ch.find(x=>/default/.test(x[0]));f[1]({});checkGoals();ok(S.dflt!=null&&!(S.goals.find(g=>g.id==='debt')||{}).done&&!(S.goalsDone||[]).length,'dopo un default l’obiettivo sul debito non risulta raggiunto')}
+/* 5. recessione mondiale: crescita giù, disoccupazione su, poi ripresa */
+CC.slice(0,4).forEach(c=>{const run=m=>{const o={g:0,u:0,f:0};for(let k=0;k<15;k++){newGame(c,C[c].gov.pm,'now');S.elecT=S.t+40;if(m)MONDO149.avvia();else MONDO149.W().last=S.t+99;let g=9,u=0;for(let i=0;i<8;i++){econStep();g=Math.min(g,E().g);u=Math.max(u,E().u)}o.g+=g/15;o.u+=u/15;o.f+=E().g/15}return o};const a=run(0),b=run(1);ok(b.g<a.g-.8&&b.u>a.u+.3&&b.f>b.g+.7,c+': crescita minima '+a.g.toFixed(1)+' → '+b.g.toFixed(1)+', disoccupazione massima '+a.u.toFixed(1)+' → '+b.u.toFixed(1)+', a fine ciclo '+b.f.toFixed(1))});
+{let d=0;['IT','UK','ES','FR','CZ','US'].forEach(c=>{newGame(c,C[c].gov.pm,'now');syncMPs();d+=S.mps.length-new Set(S.mps.map(m=>m.n)).size});ok(d===0,'omonimi nel gruppo: '+d)}
+console.log('FALLITE '+ko);
+`);

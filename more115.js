@@ -27,6 +27,7 @@ const brake=fn=>function(){
   /* un solo colpo non può superare il tetto */
   let g=0;while(g++<6&&share()-i.b>i.soft&&share()>i.now)limit(a,.6)}}catch(e){console.log('freno',e.message)}
  return r};
+window.brake115=brake;
 act=brake(act);campAction=brake(campAction);campAction2=brake(campAction2);endQuarter=brake(endQuarter);endWeek=brake(endWeek);closeWeek=window.closeWeek=brake(closeWeek);
 if(typeof takeOpp==='function')takeOpp=brake(takeOpp);
 
@@ -38,7 +39,9 @@ const _ut=util;util=function(p,g,r){const u=_ut(p,g,r);if(raw||!S||!S.pin)return
 window.pinPolls=function(target,len){
  S.pin={t:nowT(),len:len||7,o:{}};const ids=PIDS().filter(p=>S.P[p]&&(target[p]||0)>.002);
  for(let i=0;i<14;i++){const m=computeShares().nat;let e=0;ids.forEach(p=>{const d=Math.log(Math.max(.002,target[p])/Math.max(.002,m[p]||0));e=Math.max(e,Math.abs(d));S.pin.o[p]=clamp((S.pin.o[p]||0)+d*.8,-3,3)});if(e<.01)break}};
-const _fg=formGov;formGov=function(){const r=_fg.apply(this,arguments);try{if(S.lastRes&&S.lastRes.nat&&S.lastRes.t===S.t&&S.pinE!==S.t){S.pinE=S.t;S.stats.out=govRole(S.me)>0?0:(S.stats.out||0)+1;pinPolls(S.lastRes.nat,7)}}catch(e){console.log('pin',e.message)}return r};
+/* v157: anche quando il governo cambia a metà legislatura i sondaggi partono da dov'erano */
+const before=()=>{try{if(S.preview||(S.lastRes&&S.lastRes.t===S.t)||!S.hist||!S.hist.length)return null;return S.gov?computeShares().nat:{...S.hist[S.hist.length-1].sh}}catch(e){return null}};
+const _fg=formGov;formGov=function(){const was=before(),r=_fg.apply(this,arguments);try{if(was&&S.gov)pinPolls(was,6)}catch(e){console.log('pin',e.message)}try{if(S.lastRes&&S.lastRes.nat&&S.lastRes.t===S.t&&S.pinE!==S.t){S.pinE=S.t;S.stats.out=govRole(S.me)>0?0:(S.stats.out||0)+1;pinPolls(S.lastRes.nat,7)}}catch(e){console.log('pin',e.message)}return r};
 
 /* ---------- si può perdere: il partito chiede conto dei risultati ---------- */
 const last=()=>S.lastRes&&S.lastRes.nat?S.lastRes.nat[S.me]||0:null;

@@ -3,7 +3,7 @@
    Uso: NODE_PATH=$(npm root -g) node bots/prova-testo-legge.js [index.html] */
 const {chromium}=require('playwright'),path=require('path');
 const F='file://'+path.resolve(process.argv[2]||path.join(__dirname,'..','index.html'));
-const CASI=[['IT','gov'],['DE','gov'],['UK','gov'],['US','gov'],['CH','gov'],['NO','gov'],['JP','gov'],['PL','gov'],['MIL','gov'],['IT','opp'],['FR','opp'],['ES','opp'],['IT2018','gov'],['UK2010','gov'],['DE2021','gov']];
+const CASI=[['IT','gov'],['DE','gov'],['UK','gov'],['US','gov'],['CH','gov'],['NO','gov'],['CZ','gov'],['JP','gov'],['PL','gov'],['MIL','gov'],['IT','opp'],['FR','opp'],['ES','opp'],['IT2018','gov'],['UK2010','gov'],['DE2021','gov']];
 (async()=>{const b=await chromium.launch();let nl=0,ne=0,nc=0;const bad=[];
  const prova=async([cid,ruolo],i)=>{const p=await b.newPage({viewport:{width:390,height:844}});const er=[];p.on('pageerror',e=>er.push(e.message));await p.goto(F);
   const ids=await p.evaluate(([cid,ruolo,dark])=>{SETUP.cid=cid;SETUP.pid=ruolo==='gov'?C[cid].gov.pm:C[cid].parties.map(p=>p.id).find(k=>k!==C[cid].gov.pm&&!C[cid].gov.cab.includes(k)&&!C[cid].gov.sup.includes(k));SETUP.mode='now';act('start');if(S.screen==='campaign'){S.screen='gov';S.camp=null}S.modal=null;S.queue=[];if(dark)document.documentElement.setAttribute('data-theme','dark');act('tab','leg');const L=LAWS.filter(l=>!l.ct&&lawAvail(l)&&l.id!=='irpef'&&!S.passed.includes(l.id));const o=[];for(let k=0;k<L.length;k+=Math.max(1,Math.floor(L.length/12)))o.push(L[k].id);return o},[cid,ruolo,i%2]);

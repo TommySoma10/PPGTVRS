@@ -1,6 +1,6 @@
 /* ===== v136: leggi proposte solo dove hanno senso; dati della Svizzera verificati ===== */
 (function(){
-const EU=['IT','DE','ES','GR','PT','FR','NL','PL','AT','SE','BE','IE','DK','FI'];
+const EU=['IT','DE','ES','GR','PT','FR','NL','PL','AT','SE','BE','IE','DK','FI','CZ'];
 const ALL=EU.concat(['UK','CA','JP','US','CH','NO']);
 const byId={};LAWS.forEach(l=>{if(!byId[l.id])byId[l.id]=l});
 /* si usa «not» e non «only»: gli scenari comunali hanno un codice proprio e non vanno toccati */
@@ -14,8 +14,8 @@ onlyIn('tredicesima',['IT','ES','PT','GR','AT','CH']);
 onlyIn('euro esercitoeu fondoeuropei depuratori',EU);
 onlyIn('mareNostrum',['IT','ES','GR','FR','PT','DE']);
 onlyIn('ong',['IT','ES','GR']);
-not('spiagge pesca mareplastica eolico grandinavi salvaisole porti portaerei',['CH','AT']);
-not('carburantiaz',['CH','AT','BE','NL','PL']);
+not('spiagge pesca mareplastica eolico grandinavi salvaisole porti portaerei',['CH','AT','CZ']);
+not('carburantiaz',['CH','AT','BE','NL','PL','CZ']);
 not('basi',['CH','AT','IE','JP']);
 not('sfiducia',['CH','US','DE','ES','BE','PL']);
 /* in Svizzera queste norme ci sono già, oppure riguardano istituzioni che non ha */

@@ -1,0 +1,48 @@
+v157 — realismo e Repubblica Ceca
+
+A. Partite automatiche: 108 (IT, DE, UK, CZ; tre partite per Paese; giocatore competente; due legislature), 57.145 finestre, 0 errori.
+difficoltà / partito: voti all'inizio -> prime elezioni -> seconde | guida il governo dopo le prime | partite perse
+facile / grande: 26.8 -> 36.2 -> 32.0 | 12 su 12 | 0
+facile / opposizione: 24.0 -> 30.1 -> 28.0 | 8 su 12 | 0
+facile / piccolo: 4.6 -> 7.0 -> 6.8 | 0 su 12 | 1
+normale / grande: 26.8 -> 32.0 -> 29.4 | 10 su 12 | 2
+normale / opposizione: 24.0 -> 25.3 -> 23.8 | 6 su 12 | 1
+normale / piccolo: 4.6 -> 5.7 -> 6.1 | 0 su 12 | 0
+difficile / grande: 26.8 -> 28.0 -> 27.8 | 8 su 12 | 0
+difficile / opposizione: 24.0 -> 21.8 -> 20.5 | 4 su 12 | 3
+difficile / piccolo: 4.6 -> 5.2 -> 5.0 | 0 su 12 | 3
+
+B. Partite lunghe passive, 20 o 21 Paesi, circa 200 anni simulati (bots/realismo.js LEG=3)
+PRIMA (v156)
+anni 207 sbalzi>6 fuori voto 24 su 826 trimestri
+recessione % trimestri 1.3 deflazione % 1.5 oscillazione disocc. media 1.1 cambi premier/10a 1.6 cambi governo/10a 3.3
+DOPO
+anni 205 sbalzi>6 fuori voto 5 su 819 trimestri
+recessione % trimestri 4.4 deflazione % 0.2 oscillazione disocc. media 1.6 cambi premier/10a 1.5 cambi governo/10a 2.7
+
+C. Crescita prima della campagna, governo giocato bene, difficoltà normale (due partite per Paese)
+PRIMA
+DK 2 inizio 27.1 prima campagna +13.1 campagna -1.5 gradim 47 max 50 leggi/anno 14.0
+PT 2 inizio 23.0 prima campagna +11.4 campagna -3.5 gradim 48 max 50 leggi/anno 15.2
+GR 2 inizio 28.0 prima campagna +10.7 campagna +1.5 gradim 43 max 44 leggi/anno 5.0
+UK 2 inizio 19.2 prima campagna +10.7 campagna +1.8 gradim 41 max 44 leggi/anno 17.4
+CZ 2 inizio 31.2 prima campagna +8.4 campagna +2.6 gradim 58 max 60 leggi/anno 18.5
+AT 2 inizio 18.1 prima campagna +7.6 campagna -0.0 gradim 46 max 52 leggi/anno 13.2
+PL 2 inizio 31.0 prima campagna +6.3 campagna -4.2 gradim 45 max 48 leggi/anno 13.5
+DE 2 inizio 26.0 prima campagna +4.7 campagna -3.4 gradim 47 max 48 leggi/anno 16.7
+NO 2 inizio 21.5 prima campagna +4.6 campagna +2.2 gradim 48 max 50 leggi/anno 9.6
+IT 2 inizio 29.5 prima campagna +4.2 campagna +1.4 gradim 54 max 54 leggi/anno 10.0
+ES 2 inizio 27.0 prima campagna +4.0 campagna +4.2 gradim 49 max 54 leggi/anno 5.0
+FR 2 inizio 13.9 prima campagna +3.8 campagna +2.2 gradim 41 max 45 leggi/anno 6.5
+NL 2 inizio 15.0 prima campagna +1.7 campagna +0.0 gradim 49 max 52 leggi/anno 6.5
+SE 2 inizio 28.0 prima campagna +0.7 campagna -1.3 gradim 52 max 54 leggi/anno 7.5
+DOPO
+DK 2 inizio 27.4 prima campagna +6.4 campagna -2.6 gradim 44 max 46 leggi/anno 13.2
+PL 2 inizio 31.0 prima campagna +6.4 campagna -5.4 gradim 44 max 46 leggi/anno 15.0
+PT 2 inizio 23.0 prima campagna +5.9 campagna -2.4 gradim 43 max 46 leggi/anno 14.8
+CZ 2 inizio 31.9 prima campagna +4.5 campagna +1.7 gradim 53 max 55 leggi/anno 17.5
+UK 2 inizio 19.4 prima campagna +4.1 campagna +3.9 gradim 36 max 37 leggi/anno 17.6
+ES 2 inizio 27.0 prima campagna +4.0 campagna +5.3 gradim 47 max 53 leggi/anno 4.0
+IT 2 inizio 29.5 prima campagna +4.0 campagna +1.1 gradim 55 max 56 leggi/anno 9.5
+SE 2 inizio 27.6 prima campagna +3.5 campagna +0.3 gradim 50 max 52 leggi/anno 9.9
+DE 2 inizio 26.0 prima campagna +1.6 campagna -0.4 gradim 44 max 44 leggi/anno 17.6

@@ -56,10 +56,12 @@ Gli script caricano il gioco in Node (`th.js`) e giocano partite vere. I princip
 | `node tco.js index.html 8` | Tipi di governo formati, per Paese |
 | `node tlaw.js index.html` | Le leggi specifiche dei Paesi si aprono e si votano |
 | `node tscen79.js index.html` | Gli 8 scenari aggiunti: seggi simulati contro reali, formazione del governo |
-| `node tdk.js / tfi.js / tno.js / tat.js / tbe.js / tie.js index.html` | Partite complete nei Paesi più recenti |
+| `node tdk.js / tfi.js / tno.js / tcz.js / tat.js / tbe.js / tie.js index.html` | Partite complete nei Paesi più recenti |
 | `node tcar76.js index.html` | Episodi di carriera |
 | `node tev73.js index.html` | Tutti gli eventi e tutte le scelte, e varietà dei titoli |
 | `node tcount.js index.html` | Conteggi della tabella qui sopra |
+| `node bots/prova-realismo.js index.html` | Dissidenti, freno alla crescita, cambi di governo, default, recessione mondiale |
+| `node bots/realismo.js index.html LEG=3` | Misura: partite lunghe in tutti i Paesi, con economia, sondaggi e governi ogni trimestre |
 
 Il controllo automatico su GitHub esegue una parte di queste. Non sostituiscono una prova a mano: la prova in browser reale è stata fatta con Playwright solo sulla schermata iniziale, su una campagna e sui salvataggi.
 
@@ -110,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 156** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 157** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -559,3 +561,20 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - Corretto: i titoli di Stato svizzeri si chiamavano «titoli comunali».
 - Prova nuova: `node tno.js index.html`. In `tdk.js` e `tfi.js` la partita dopo il voto non proseguiva davvero: ora sì.
 - File: `more145.js` (dati), `more146.js` (seggi, Storting, fondo). Mancano: scenari storici e città norvegesi.
+
+## v157 — Realismo, e la Repubblica Ceca
+**Realismo** (`more149.js`, ritocchi in `palazzo_v52.html` e `more115.js`)
+- **Dissidenti ovunque:** i parlamentari possono votare contro la linea anche se sei all'opposizione, se il gruppo vota no e sulle proposte tue. Prima succedeva solo al governo e solo sui sì. Dopo il voto vedi i nomi.
+- **Freno alla crescita:** dalla v147 le leggi votate dalla finestra «come vota il tuo gruppo» lo saltavano, e un governo cresceva anche di 13 punti prima della campagna. Ora vale per ogni comando.
+- **Cambio di governo:** chi lascia la guida non recupera subito i voti persi. Rifare il governo con lo stesso premier non riporta più in alto il gradimento.
+- **Default:** non fa più scattare «Porta il debito sotto…».
+- **Leader nuovi degli altri partiti:** la spinta arriva in un anno, non in un trimestre.
+- **Astensione:** in Svizzera e negli Stati Uniti, scegliendo «Astensione», i tuoi voti erano contati come no. Corretto.
+- **Recessione mondiale:** circa una ogni dieci anni, con un anno di caduta e uno di ripresa.
+- Prova nuova `bots/prova-realismo.js`, misura nuova `bots/realismo.js`.
+
+**Repubblica Ceca, il ventunesimo Paese** (`more147.js` dati, `more148.js` regole)
+- 200 seggi in 14 regioni, soglia del 5%, quoziente regionale e resti nazionali.
+- La Camera si scioglie da sé solo con i tre quinti; la Costituzione cambia con i tre quinti, senza referendum.
+- Leggi in vigore, proposte solo ceche con i loro emendamenti, imposte, corona ceca, nomi veri nell'Excel. Prova nuova: `node tcz.js index.html`.
+- Mancano scenari storici e città. Il Senato è solo descritto. I tre partiti di SPOLU corrono separati.

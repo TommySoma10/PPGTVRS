@@ -52,7 +52,7 @@ function build(){
  else{nc.euro=false;nc.cur=o.sym||'Ǥ';e.basePrem+=50}
  MON135.born(nc,base,o);nc.t0=S.t;nc.elecT=S.t+3;nc.id=base.id;
  C[key]=nc;const L=reg();L.push({key,def:nc});ls.set(LS,JSON.stringify(L.slice(-6)));
- const pid=s.p;S.sec=null;const POPM={NO:5.6,CH:9.1,IT:59,DE:83,ES:48,UK:67,FR:68,NL:17.5,PL:38,GR:10.5,PT:10.3,AT:9,SE:10.4,BE:11.6,IE:5,CA:39,JP:125,US:335,DK:5.9,FI:5.6};const info={name:nc.name,pop:(POPM[base.id]||30)*share,gdp:nc.gdp,debt:e.debt,cur:nc.cur,seats:nc.seats};
+ const pid=s.p;S.sec=null;const POPM={CZ:10.9,NO:5.6,CH:9.1,IT:59,DE:83,ES:48,UK:67,FR:68,NL:17.5,PL:38,GR:10.5,PT:10.3,AT:9,SE:10.4,BE:11.6,IE:5,CA:39,JP:125,US:335,DK:5.9,FI:5.6};const info={name:nc.name,pop:(POPM[base.id]||30)*share,gdp:nc.gdp,debt:e.debt,cur:nc.cur,seats:nc.seats};
  newGame(key,pid,'now');S.screen=S.gov?'gov':'ai';S.me=pid;S.regime='dem';S.moneyKind=s.opts&&s.opts.cur;
  S.intl={eu:0,euro:0,nato:0,wto:1};S.recog=s.unil?25:60;S.vetoParent=!!s.unil;S.regime='dem';
  const nm=info.name;logm('Nasce lo Stato di '+nm+'.');

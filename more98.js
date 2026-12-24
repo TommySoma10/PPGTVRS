@@ -158,6 +158,28 @@ BLD.IT.push(
 ['Previdenza pubblica INPS','soc','Pensioni e assicurazioni sociali gestite da un ente pubblico.',1933,0,-2,0,0,.4,0,{pen:4,lav:2}],
 ['Imposta generale sull’entrata (IGE)','eco','Imposta a cascata sulle transazioni, poi sostituita dall’IVA.',1940,1972,1,0,0,-.5,.5,{lav:2,imp:2}]);
 BLD.BE.push(['Indennità di disoccupazione limitata a due anni','lav','Dal 2026 l’indennità dura al massimo due anni, secondo gli anni lavorati.',2026,0,3,0,0,.3,0,{lav:4,pre:4,imp:-2,dip:2}]);
+BLD.CZ=[
+['Assicurazione sanitaria obbligatoria','soc','Ogni residente è iscritto a una cassa pubblica che paga medici e ospedali.',1992,0,-3,0,0,-1.5,0,{pen:-6,lav:-5,pre:-5,gio:-2,imp:1}],
+['Pensioni pubbliche','lav','Una quota fissa uguale per tutti e una legata ai contributi, con un aumento ogni anno.',1996,0,-3,0,0,-1.5,0,{pen:-9,lav:-5,dip:-3,imp:1}],
+['Pensione verso i sessantasette anni','lav','L’età sale di un mese l’anno; prima il limite era 65.',2025,0,3,0,-1,.2,0,{lav:4,pen:1,pre:1,imp:-2,gio:-1}],
+['Congedo e assegno per i genitori fino ai tre anni','soc','Una somma totale che la famiglia può distribuire nel tempo.',1995,0,-2,1,0,-.35,0,{gio:-5,lav:-3,dip:-2,cet:-2}],
+['Codice del lavoro','lav','Orari, ferie e licenziamento solo per i motivi previsti dalla legge.',2007,0,-3,0,0,0,0,{lav:-6,dip:-3,pre:-2,imp:4}],
+['Freno al debito','eco','Il deficit ha un limite per legge e un consiglio indipendente controlla i conti.',2017,0,4,0,-1,0,0,{cet:-2,imp:-2,pre:1}],
+['Registrazione elettronica degli incassi','eco','Ogni pagamento in contanti arrivava in tempo reale al fisco.',2016,2022,-2,0,0,0,-.15,{imp:3,dip:-1}],
+['Conflitto di interessi dei ministri','ist','Le aziende controllate da un ministro non possono avere appalti, sussidi pubblici o giornali.',2017,0,-1,-2,-1,0,0,{cet:-4,stu:-3,gio:-1,imp:1}],
+['Divieto di fumo nei locali','soc','Non si fuma in bar, ristoranti e fermate.',2017,0,-1,-1,0,0,0,{gio:-1,cet:-2,imp:1}],
+['Aborto libero fino alla dodicesima settimana','dir','Decide la donna; oltre, solo per motivi medici.',1987,0,0,-5,0,0,0,{gio:-4,stu:-4,cet:-3,rur:1}],
+['Partenariato tra persone dello stesso sesso','dir','Quasi gli stessi diritti del matrimonio, compresa l’adozione del figlio del partner.',2025,0,0,-4,0,0,0,{gio:-3,stu:-4,cet:-1,rur:1}],
+['Cannabis coltivata in casa','dir','Gli adulti possono coltivare fino a tre piante per uso proprio; vendere resta reato.',2026,0,0,-4,0,0,0,{gio:-3,stu:-2,pen:1,rur:1}],
+['Diritto di difendersi con un’arma','sic','È scritto nella Carta dei diritti, alle condizioni fissate dalla legge.',2021,0,1,4,2,0,0,{rur:-2,lav:-1,stu:1}],
+['Incompatibilità per chi collaborò con la polizia segreta','ist','Chi lavorava per i servizi del regime comunista non può avere alcune cariche.',1991,0,2,1,-2,0,0,{cet:-2,stu:-1,pen:0}],
+['Beni restituiti alle Chiese','ist','Terreni e immobili tolti dal regime comunista tornano alle Chiese, oppure sono rimborsati fino al 2043.',2013,0,1,3,0,-.03,0,{rur:-1,pen:-1,stu:1,lav:1}],
+['Canone per radio e televisione pubbliche','ist','Lo pagano famiglie e imprese: serve a tenere l’informazione lontana dal governo.',2005,0,-1,-1,-1,0,-.1,{stu:-2,cet:-2,pen:2,pre:2}],
+['Nuovi reattori a Dukovany','amb','Lo Stato presta i soldi per costruire due reattori, con un prezzo garantito dell’energia.',2021,0,-1,0,1,-.1,0,{imp:-4,lav:-3,gio:0}],
+['Difesa ad almeno il 2% del PIL','sic','Il limite minimo è scritto in una legge.',2023,0,1,1,-2,-.1,0,{pen:-1,cet:-2,imp:-1,pre:1}],
+['Permessi edilizi digitali','inf','Una sola domanda per costruire; l’avvio del sistema informatico è stato difficile.',2024,0,2,0,0,0,0,{imp:-2,cet:-1}],
+['Vietato allevare animali da pelliccia','amb','Gli ultimi allevamenti di visoni e volpi hanno chiuso.',2019,0,-1,-2,0,0,0,{gio:-2,stu:-2,agr:1}]
+];
 BLD.NO=[
 ['Assicurazione nazionale (folketrygden)','soc','Pensioni, malattia, disoccupazione e maternità in un solo sistema pubblico, uguale per tutti i residenti.',1967,0,-4,0,0,-1.5,0,{pen:-9,lav:-5,pre:-5,imp:1}],
 ['Sistema sanitario pubblico','soc','Ospedali dello Stato e medici convenzionati, con un tetto annuo a quanto paga il paziente.',1970,0,-3,0,0,-1.5,0,{pen:-6,lav:-5,pre:-5,gio:-2,imp:1}],
