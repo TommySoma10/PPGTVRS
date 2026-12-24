@@ -219,6 +219,14 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 159
+**Partito piccolo** (3–10% dei voti, 16 Paesi, circa 74 voti simulati per casella, solo voto e formazione): in maggioranza dal 3–14% delle volte a 45% in facile, 35% in normale, 24% in difficile, se si dichiara pronto. Guida il governo in circa il 5%, 3% e 1% dei voti.
+**Recessioni:** trimestri con crescita negativa dal 7,9% al 9% circa (12 Paesi, 2.520 anni simulati senza un governo che agisce). Studio del Fondo monetario su 21 economie avanzate, 1960–2007: circa 10%.
+**Romania, opposizione:** arriva alla guida trattando con gli altri partiti in 2, 1 e 3 partite su 4 (facile, normale, difficile). Quattro partite per casella: l'ordine può essere caso.
+**Forza per zona**, errore medio rispetto al voto vero: Norvegia da 0,81 a 0,15 punti, Repubblica Ceca da 0,51 a 0,09.
+Polonia e Repubblica Ceca vanno raramente sotto zero, perché crescono molto.
+Non ancora controllati su fonti ufficiali: disoccupazione e voci di spesa dei tre Paesi nuovi, forza per zona in Romania, anni delle leggi.
+
 ## Stato alla versione 158
 Romania. Con i voti veri del 2024 lo scarto è di circa 27 seggi su 331 (`tro.js`): ai socialdemocratici ne mancano dieci, i riformatori ne hanno sette in più. Le vere 43 circoscrizioni sono raggruppate in dieci zone.
 Elezioni anticipate: 0 su 20. Referendum costituzionali nulli per poca affluenza: circa uno su sei.

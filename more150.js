@@ -3,7 +3,7 @@ ELAWS.ro5={name:'Proporzionale in 43 circoscrizioni, soglia del 5%',desc:'Modell
 mkCountry('RO',{
  core:{name:'Romania',short:'Camera dei deputati',chamber:'Camera dei deputati',seats:331,gdp:2050,instab:1.35,rating:9,elaw:'ro5',thr:.05,term:4,elecT:11,pmTitle:'Primo Ministro',cur:'lei',euro:false,
   sys:'Proporzionale con soglia del 5% e 19 seggi riservati alle minoranze.',
-  econ:{gpot:2.3,ustar:5.4,g:1,u:5.9,i:6.5,debt:62,avgR:5.6,pol:6.5,base:6.9,basePrem:0},
+  econ:{gpot:2.3,ustar:5.4,g:-.3,u:5.9,i:7.9,debt:60.7,avgR:5.6,pol:6.5,base:6.9,basePrem:0},
   spend:{san:5.2,ist:3.5,pen:8.3,wel:4.2,inf:6.2,dif:2.3,alt:8.5},tax:{tl:14.5,ti:2.4,iva:7.4,pat:.6,tal:6.5}},
  regions:[
   {id:'BUC',name:'Bucarest e Ilfov',seats:34,mix:{gio:1.2,cet:1.5,stu:1.4,imp:1.3,rur:.1,agr:.1},b:{RUS:.6,RPS:-.1,RAU:-.25,RPN:0,RSO:0,RPO:0,RUD:-4}},
@@ -29,7 +29,7 @@ mkCountry('RO',{
   {id:'ALT',name:'Indipendenti e altre liste',leader:'—',fam:'Usciti dai gruppi e liste minori',color:'#9aa3ad',pos:[1,4,4],ch:3,tgt:4.7,seats:33,np:true,noseat:true}],
  regColor:{BUC:'RPN',MUN:'RPS',OLT:'RPS',DOB:'RPN',MOL:'RPS',TRA:'RPN',SIC:'RUD',CRI:'RPN',BAN:'RPN',DIA:'RAU'},rcal:[{t:10,r:['BUC','MUN','OLT','DOB','MOL','TRA','SIC','CRI','BAN']}],rcyc:16,
  gov:{pm:'RPS',cab:[],sup:['RPN','RUD','RMI'],sat:42},veto:{RPS:['RSO'],RPN:['RSO','RAU'],RUS:['RAU','RSO','RPO'],RUD:['RAU','RSO','RPO'],RAU:['RUS','RUD']},
- t:{rel:{'RPS-RPN':15,'RPS-RUD':35,'RPS-RUS':-15,'RPS-RAU':-60,'RPS-RSO':-40,'RPN-RUS':30,'RPN-RUD':35,'RPN-RAU':-35,'RPN-RPO':-15,'RUS-RUD':10,'RUS-RAU':-60,'RAU-RPO':25,'RAU-RSO':-10,'RAU-RUD':-50,'RSO-RPO':5},
+ t:{rel:{'RPS-RPN':15,'RPS-RUD':35,'RPS-RUS':-15,'RPS-RAU':-75,'RPS-RSO':-40,'RPN-RUS':30,'RPN-RUD':35,'RPN-RAU':-35,'RPN-RPO':-15,'RUS-RUD':10,'RUS-RAU':-60,'RAU-RPO':25,'RAU-RSO':-10,'RAU-RUD':-50,'RSO-RPO':5},
   map:{CRI:[0,0],SIC:[2,0],MOL:[3,0],BAN:[0,1],TRA:[1,1],OLT:[1,2],MUN:[2,2],BUC:[2,3],DOB:[3,2],DIA:[4,3],NAZ:[0,3]},cities:[['Bucarest','BUC'],['Cluj-Napoca','TRA'],['Timișoara','BAN'],['Iași','MOL'],['Costanza','DOB'],['Craiova','OLT'],['Brașov','TRA'],['Oradea','CRI'],['Ploiești','MUN'],['Târgu Mureș','SIC']],lagg:['MOL','OLT'],
   names:[['Adriana','Bogdan','Cătălina','Dragoș','Elena','Florin','Gabriela','Horia','Ioana','Liviu','Mihaela','Nicoleta','Radu','Simona','Tudor'],['Albescu','Bărbulescu','Cernat','Dănilă','Enache','Filipescu','Grigorescu','Iordache','Lupașcu','Moldoveanu','Negoiță','Oprișan','Pădurariu','Rădulescu','Stănculescu']],
   papers:[['Adevărul Nostru',2],['Gândul Liber',4],['Vocea Poporului',-3],['Jurnalul Economic',1,1]],poll:['Avangarda Sud','Inscop Barometru','Curs Dunărea','Atlas Carpați'],

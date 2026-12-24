@@ -1,0 +1,17 @@
+v159: vedi VALUTAZIONE.md. Partite romene d'opposizione, con e senza trattare:
+opposizione easy n 4 | voti 35.4 45.4 41.4 NaN NaN | elezioni: in maggioranza 25% guida 25% | partite con almeno una guida 2 | inviti 0 guide ottenute 0 | perse 0 err 0
+opposizione norm n 4 | voti 35.6 42.5 35.5 NaN NaN | elezioni: in maggioranza 13% guida 13% | partite con almeno una guida 1 | inviti 1 guide ottenute 1 | perse 0 err 0
+opposizione hard n 4 | voti 35.6 35.2 30.2 NaN NaN | elezioni: in maggioranza 38% guida 38% | partite con almeno una guida 3 | inviti 0 guide ottenute 0 | perse 0 err 0
+opposizione easy n 4 | voti 35.5 44.8 37.6 NaN NaN | elezioni: in maggioranza 25% guida 25% | partite con almeno una guida 2 | inviti 0 guide ottenute 0 | perse 0 err 0
+opposizione norm n 4 | voti 35.5 41.9 37.8 NaN NaN | elezioni: in maggioranza 13% guida 13% | partite con almeno una guida 1 | inviti 0 guide ottenute 0 | perse 0 err 0
+opposizione hard n 4 | voti 35.6 34.2 34.1 NaN NaN | elezioni: in maggioranza 13% guida 13% | partite con almeno una guida 1 | inviti 0 guide ottenute 0 | perse 0 err 0
+grande easy n 4 | voti 21.8 27.3 28.7 NaN NaN | elezioni: in maggioranza 88% guida 38% | partite con almeno una guida 3 | inviti 4 guide ottenute 0 | perse 0 err 0
+grande norm n 4 | voti 21.8 23.7 27.2 NaN NaN | elezioni: in maggioranza 88% guida 50% | partite con almeno una guida 4 | inviti 4 guide ottenute 1 | perse 0 err 0
+grande hard n 4 | voti 22.0 25.6 24.2 NaN NaN | elezioni: in maggioranza 88% guida 50% | partite con almeno una guida 3 | inviti 7 guide ottenute 3 | perse 0 err 0
+Partito piccolo, quattro legislature, prima (v158) e dopo:
+piccolo easy n 12 | voti 6.0 9.0 9.1 10.0 10.2 | elezioni: in maggioranza 19% guida 2% | partite con almeno una guida 1 | inviti 10 guide ottenute 1 | perse 0 err 0
+piccolo norm n 12 | voti 6.0 7.8 8.3 8.4 9.3 | elezioni: in maggioranza 10% guida 0% | partite con almeno una guida 0 | inviti 6 guide ottenute 0 | perse 0 err 0
+piccolo hard n 12 | voti 6.0 6.2 6.5 6.9 7.4 | elezioni: in maggioranza 4% guida 0% | partite con almeno una guida 0 | inviti 4 guide ottenute 0 | perse 3 err 0
+piccolo easy n 10 | voti 6.1 9.2 10.7 10.3 11.8 | elezioni: in maggioranza 18% guida 5% | partite con almeno una guida 2 | inviti 7 guide ottenute 2 | perse 0 err 0
+piccolo norm n 10 | voti 6.1 8.1 8.8 8.9 8.7 | elezioni: in maggioranza 21% guida 3% | partite con almeno una guida 1 | inviti 9 guide ottenute 1 | perse 1 err 0
+piccolo hard n 10 | voti 6.1 7.0 6.0 6.0 7.8 | elezioni: in maggioranza 13% guida 0% | partite con almeno una guida 0 | inviti 5 guide ottenute 0 | perse 2 err 0

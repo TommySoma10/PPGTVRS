@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 158** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 159** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -587,3 +587,13 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - Leggi in vigore, otto proposte solo romene con i loro emendamenti, imposte, leu, nomi veri nell'Excel.
 - Prova nuova: `node tro.js index.html`. File: `more150.js` (dati), `more151.js` (regole).
 - Mancano scenari storici e città. Il Senato è solo descritto.
+
+## v159 — Partiti piccoli al governo, recessioni nazionali, dati controllati
+- **Come ti presenti alle consultazioni:** dopo il voto, se non sei il primo partito, scegli tra pronti a governare, valutiamo le offerte, all'opposizione. Chi è pronto viene invitato più spesso; chi aspetta tratta meglio; chi sta fuori guadagna 3 punti di unità.
+- **Guida di compromesso:** un partito piccolo invitato può ottenere la guida se senza di lui mancano i numeri o se gli altri alleati non si fidano tra loro. I motivi si leggono nell'invito.
+- **Coalizioni degli avversari:** chi si detesta governa insieme solo se non c'è altro.
+- **Romania:** socialdemocratici e nazionalisti partono da rapporti rotti. Trattando si ricuciono.
+- **Recessioni nazionali:** nascono da tassi alti, conti fragili, prezzi in corsa o un'economia che ha corso troppo. In Economia si leggono il rischio e i motivi. Con quelle mondiali: circa un trimestre su dieci.
+- **Dati controllati:** forza dei partiti per zona in Norvegia (voto 2025) e Repubblica Ceca (voto 2025), seggi per zona in Norvegia e Romania, crescita, inflazione, deficit, debito e tassi.
+- Prove nuove: `node bots/prova-piccoli.js index.html` (nel giro fisso) e `node bots/piccoli.js index.html CS=.. N=6` (misura). Nel giro fisso entrano anche `tat tbe tie t_CA t_JP`.
+- File: `more152.js` (consultazioni), `more149.js` (recessioni), `more137.js` (guida), `more74.js` (coalizioni).

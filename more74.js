@@ -69,6 +69,8 @@ function pickSup(f,mem,exclude){
   .sort((a,b)=>(willing(b,f)+(S.seats[b]||0)*.05)-(willing(a,f)+(S.seats[a]||0)*.05));
  for(const p of cand){if(yes>=maj)break;out.push(p);yes+=S.seats[p]||0}
  return out}
+/* chi si detesta governa insieme solo se non c'è altro */
+const feud=m=>{if(!S.prel)return 0;let x=0;for(let i=0;i<m.length;i++)for(let j=i+1;j<m.length;j++)x+=Math.max(0,-rel2(m[i],m[j])-20)*.5;return x};
 aiCoalition=function(f,exclude){
  exclude=exclude||[];const G=gc();const tot=Math.max(1,totalSeats()),maj=majority();const so=SUPONLY[CID()]||[];
  const others=S.plist.filter(p=>p!==f&&!S.P[p].np&&(S.seats[p]||0)>0&&!exclude.includes(p)&&!so.includes(p)&&willing(p,f)>=44);
@@ -86,7 +88,7 @@ aiCoalition=function(f,exclude){
   const short=Math.max(0,maj-cover)/tot*100;
   const allies=CO().coal?others.filter(o=>sameCoal(o,f)&&!mem.includes(o)&&(S.seats[o]||0)>=3).length:0;
   const noise=G.noise?(H(CID()+'|n|'+S.t+'|'+f+'|'+mem.join(',')+'|'+sup.join(','))%1000/1000-.5)*G.noise*2:0;
-  const score=mem.length*8+spread(mem)*3+Math.max(0,yes-maj)*.02+allies*25-(mem.length-1)*(spread(mem)<=2.5?G.cb:0)+G.mp*short*1.4+sup.length*((1-G.sup)*28)+noise;
+  const score=mem.length*8+spread(mem)*3+Math.max(0,yes-maj)*.02+allies*25-(mem.length-1)*(spread(mem)<=2.5?G.cb:0)+G.mp*short*1.4+sup.length*((1-G.sup)*28)+noise+feud(mem);
   if(!best||score<best.score)best={score,cab,sup};
  }
  return best};

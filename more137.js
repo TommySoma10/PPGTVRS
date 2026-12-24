@@ -99,7 +99,10 @@ function win(m){const T=E_(CO().pmTitle);
 const stale=()=>{const m=S&&S.modal;return !!m&&((m.kind==='pm137'&&(m.st==='new'?!S.form:!pmMe()))||(m.kind==='rot137'&&(!pmMe()||!govPartners().includes(m.p))))};
 const _rm=renderModal;renderModal=function(){if(stale()){popModal();return renderModal()}const m=S&&S.modal;return m&&(m.kind==='pm137'||m.kind==='rot137')?'<div class="modal" role="dialog" aria-modal="true"><div class="box">'+win(m)+'</div></div>':_rm.apply(this,arguments)};
 const share=i=>(S.seats[S.me]||0)/Math.max(1,S.seats[i.f]||1),need=i=>[i.f,...i.cab].reduce((a,p)=>a+(S.seats[p]||0),0)-(S.seats[S.me]||0)<majority();
-const pOther=i=>clamp(.3+.4*share(i)+(need(i)?.1:0),.1,.85),pMe=i=>clamp(.02+.3*share(i)+(need(i)?.05:0),0,.5);
+const pOther=i=>clamp(.3+.4*share(i)+(need(i)?.1:0),.1,.85),
+ /* un partito piccolo ottiene la guida come figura di compromesso: serve ai numeri, o gli altri non si fidano tra loro */
+ PME=window.PME137=i=>{const w=[];let x=.03+.33*share(i);if(need(i)){x+=.08;w.push('senza di te non hanno i numeri')}const L=[i.f,...i.cab.filter(p=>p!==S.me)];let bad=null;L.forEach((p,k)=>L.slice(k+1).forEach(q=>{const r=rel2(p,q);if(r<5&&(!bad||r<bad[2]))bad=[p,q,r]}));if(bad){x+=clamp(.06+(5-bad[2])*.003,.06,.16);w.push(E_(pn(bad[0]))+' e '+E_(pn(bad[1]))+' non si fidano tra loro')}
+  x+=({easy:.07,norm:0,hard:-.03}[S.diff||'norm']);if(S.disp&&S.lastRes&&S.disp.e===S.lastRes.t&&S.disp.v==='si')x-=.05;return {p:clamp(x,.01,.55),w}},pMe=i=>PME(i).p;
 const _rf=renderFormation;renderFormation=function(){let h=_rf.apply(this,arguments);if(!S.form||!ok())return h;const F=S.form,i=F.invite;
  if(i){if(i.tec)return h;const k='<button class="btn" data-a="invask" data-v="sup">';return h.replace(k,`<button class="btn" data-a="pm137" data-v="inv:altro" ${F.a137?'disabled':''}>Chiedi un altro nome come ${E_(low())} (${pct_(pOther(i))})</button><button class="btn" data-a="pm137" data-v="inv:me" ${F.b137?'disabled':''}>Chiedi la guida per te (${pct_(pMe(i))})</button>`+k)}
  const cab=Object.keys(F.roles).filter(p=>F.roles[p]==='cab'),O=opts(cab);if(F.pm137&&!O.some(o=>o.v===F.pm137))F.pm137=null;const cur=O.find(o=>o.v===F.pm137);
