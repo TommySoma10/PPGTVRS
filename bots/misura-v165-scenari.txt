@@ -1,0 +1,63 @@
+Scenari storici, livello Normale: quante volte si guida il governo giocando bene (v165).
+44 scenari con un partito oltre il 20% e sistema parlamentare; giocatori automatici competenti, partite nuove (DA=2000 e DA=3000).
+node bots/quote.js index.html N=1840 DIFF=norm CL=primo,insegue SC=<scenari> DA=2000
+Non misurati qui: Francia, Stati Uniti e Svizzera (sistemi diversi), Belgio 2010 e Finlandia 2019 (nessun partito oltre il 20%).
+Con 42 partite per casella l'errore e' di circa 15 punti.
+
+scenario | chi parte primo | chi insegue
+AT2017 | 67% su 42 | 22% su 86
+AT2019 | 100% su 42 | 0% su 43
+CA2015 | 50% su 72 | 8% su 112
+CA2019 | 29% su 72 | 29% su 56
+CZ1998 | 56% su 41 | 29% su 42
+CZ2006 | 0% su 41 | 74% su 42
+DE1972 | 74% su 42 | 28% su 43
+DE1998 | 90% su 42 | 14% su 43
+DE2005 | 36% su 42 | 40% su 43
+DE2021 | 90% su 42 | 51% su 43
+DK2011 | 67% su 42 | 60% su 42
+DK2019 | 68% su 41 | 31% su 42
+ES1982 | 100% su 71 | 0% su 56
+ES2011 | 100% su 42 | 5% su 43
+ES2016 | 86% su 42 | 20% su 86
+FI2011 | 61% su 41 | -
+GR2012 | 86% su 42 | 0% su 43
+GR2015 | 62% su 42 | 0% su 43
+IE2011 | 95% su 42 | -
+IE2020 | 55% su 42 | 49% su 86
+IT1948 | 86% su 42 | 0% su 43
+IT1976 | 71% su 42 | 33% su 43
+IT1994 | 100% su 42 | 12% su 43
+IT2008 | 100% su 42 | 0% su 43
+IT2013 | 10% su 42 | 47% su 86
+IT2018 | 40% su 42 | -
+IT2022 | 100% su 42 | 2% su 43
+JP2009 | 100% su 42 | 5% su 42
+JP2012 | 100% su 42 | -
+NL2012 | 67% su 42 | 79% su 43
+NL2017 | 76% su 42 | -
+NO1993 | 95% su 41 | -
+NO2021 | 85% su 41 | 50% su 42
+PL2015 | 83% su 42 | 16% su 43
+PT2011 | 33% su 42 | 40% su 43
+PT2015 | 74% su 42 | 37% su 43
+RO1996 | 85% su 41 | 26% su 42
+RO2020 | 39% su 41 | 74% su 42
+SE2018 | 33% su 42 | -
+SE2022 | 45% su 42 | 2% su 43
+UK1979 | 99% su 73 | 11% su 56
+UK1997 | 100% su 72 | 0% su 56
+UK2010 | 89% su 72 | 8% su 112
+UK2017 | 100% su 41 | 0% su 32
+
+Tre scenari nuovi, tre legislature di fila (72 partite, 0 errori):
+┌─────────────────────────┬─────────┬──────────┬────────┬──────────┬────────┬─────────┬──────────────────────┬──────────────┐
+│ (index)                 │ partite │ riesce % │ su 24  │ parte da │ voto ± │ guida % │ guida entro 3 voti % │ al governo % │
+├─────────────────────────┼─────────┼──────────┼────────┼──────────┼────────┼─────────┼──────────────────────┼──────────────┤
+│ norm competente primo   │ 18      │ 83       │ '20.0' │ '46.2'   │ '0.6'  │ 83      │ 100                  │ 83           │
+│ norm competente insegue │ 18      │ 17       │ '4.0'  │ '36.3'   │ '2.2'  │ 17      │ 78                   │ 17           │
+│ norm caso primo         │ 18      │ 72       │ '17.3' │ '46.2'   │ '-2.2' │ 72      │ 89                   │ 78           │
+│ norm caso insegue       │ 18      │ 11       │ '2.7'  │ '36.3'   │ '0.6'  │ 11      │ 50                   │ 11           │
+└─────────────────────────┴─────────┴──────────┴────────┴──────────┴────────┴─────────┴──────────────────────┴──────────────┘
+errori 0 {}
+72 partite, 195 s

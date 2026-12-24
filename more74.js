@@ -94,7 +94,8 @@ aiCoalition=function(f,exclude){
  return best};
 
 /* ---------- 5. governo tecnico anche in Grecia e Belgio ---------- */
-const TECP={GR:{leader:'Aristeidis Vrettos',fam:'Ex vicegovernatore della banca centrale, tecnico di nomina presidenziale'},BE:{leader:'Joris Verstraeten',fam:'Alto funzionario di Stato, ex presidente della Banca nazionale'}};
+const TECP={GR:{leader:'Aristeidis Vrettos',fam:'Ex vicegovernatore della banca centrale, tecnico di nomina presidenziale'},BE:{leader:'Joris Verstraeten',fam:'Alto funzionario di Stato, ex presidente della Banca nazionale'},
+ AT2019:{leader:'Brigitta Bierwald',fam:'Ex presidente della Corte costituzionale, alla guida di un governo di funzionari'},GR2012:{leader:'Panagiotis Pikridis',fam:'Magistrato, guida il Paese solo fino al nuovo voto'}};
 Object.keys(TECP).forEach(k=>{const c=C[k];if(c&&!c.parties.some(p=>p.id==='TEC'))c.parties.push({id:'TEC',name:'Governo tecnico',leader:TECP[k].leader,fam:TECP[k].fam,color:'#4d5866',pos:[3,-1,-6],ch:5.5,tgt:0,seats:0,s:0,np:true,fixed:true})});
 window.tecOK=()=>!!(CO().bicam||['GR','BE'].includes(CID()))&&S.P&&!!S.P.TEC;
 

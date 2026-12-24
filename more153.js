@@ -1,10 +1,11 @@
 /* ===== v160: scenari di Norvegia, Repubblica Ceca e Romania — premier senza tessera, ingresso in NATO e UE, referendum europeo del 1994 ===== */
 (function(){
 /* nel 1998 e nel 1996 il capo del governo non aveva una tessera */
-const PM0={CZ1998:{n:'Josef Tichovský',p:'CKD',sk:4},RO1996:{n:'Nicolae Văcărescu',p:'RPS',sk:3}};
-const _ng=newGame;newGame=function(){const r=_ng.apply(this,arguments);try{const x=S&&PM0[S.cid];if(x&&S.gov&&S.gov.pm===x.p&&!S.gov.pmn&&S.gov.pm!==S.me)S.gov.pmn={n:x.n,t:'ind',p:x.p,sk:x.sk,since:S.t}}catch(e){console.log('153',e.message)}return r};
+const PM0={CZ1998:{n:'Josef Tichovský',p:'CKD',sk:4},RO1996:{n:'Nicolae Văcărescu',p:'RPS',sk:3},ES1982:{n:'Leopoldo Calvente',p:'UD',sk:3,t:'own'}};
+const _ng=newGame;newGame=function(){const r=_ng.apply(this,arguments);try{const x=S&&PM0[S.cid];if(x&&S.gov&&S.gov.pm===x.p&&!S.gov.pmn&&S.gov.pm!==S.me)S.gov.pmn={n:x.n,t:x.t||'ind',p:x.p,sk:x.sk,since:S.t}}catch(e){console.log('153',e.message)}return r};
 /* quando il Paese è entrato davvero: t = trimestri da inizio 2026 */
-const IN={CZ:[['nato',-107,'12 marzo 1999','La bandiera ceca sale davanti al quartier generale di Bruxelles, dieci anni dopo la caduta del Muro. Il Paese ha un ombrello militare, e deve spendere di più per la difesa.'],['eu',-87,'1° maggio 2004','Dieci Paesi entrano insieme nell’Unione europea. Si aprono il mercato unico e i fondi per strade e ferrovie. Da oggi però ci sono direttive da recepire e regole sul deficit.']],
+const IN={ES:[['eu',-160,'1° gennaio 1986','Spagna e Portogallo entrano insieme nella Comunità europea, trent’anni dopo la prima domanda. Arrivano i fondi per strade e campagne, e la concorrenza delle fabbriche del Nord.']],
+ CZ:[['nato',-107,'12 marzo 1999','La bandiera ceca sale davanti al quartier generale di Bruxelles, dieci anni dopo la caduta del Muro. Il Paese ha un ombrello militare, e deve spendere di più per la difesa.'],['eu',-87,'1° maggio 2004','Dieci Paesi entrano insieme nell’Unione europea. Si aprono il mercato unico e i fondi per strade e ferrovie. Da oggi però ci sono direttive da recepire e regole sul deficit.']],
  RO:[['nato',-88,'29 marzo 2004','La Romania entra nella NATO con altri sei Paesi dell’Est. Il Mar Nero diventa un confine dell’alleanza.'],['eu',-76,'1° gennaio 2007','La Romania entra nell’Unione europea. Arrivano i fondi e milioni di persone possono lavorare all’estero. Bruxelles continuerà a controllare giustizia e corruzione.']]};
 const dem=()=>!S.regime||S.regime==='dem';
 function entra(){const L=IN[CID()];if(!L||!CO().scen||!window.JOIN92)return;S.in153=S.in153||{};
@@ -39,10 +40,11 @@ const FUORI={NO1993:'no_cavi no_vento',CZ1998:'cz_ets2 cz_eet cz_reatt cz_agenti
 const _la=lawAvail;lawAvail=function(l){const f=l&&S&&FUORI[S.cid];if(f&&f.split(' ').includes(l.rep||l.id))return false;return _la.apply(this,arguments)};
 /* imposta sul reddito dell'epoca: Cechia 2006 a quattro aliquote; Cechia 1998 e Romania 1996 stimate */
 const T=(k,b)=>{const o=TAXS[k]||TAXS[k.slice(0,2)];if(o)TAXS[k]={...o,b:b.map(([t,r])=>[t==null?null:Math.round(o.med*t/500)*500,r])}};
+T('DE1972',[[1,19],[2,30],[4,42],[null,53]]);T('UK1979',[[.2,25],[2,33],[3,50],[5,65],[null,83]]);T('ES1982',[[.6,15],[1.2,20],[2,28],[4,40],[null,60]]);
 T('CZ2006',[[.55,12],[1,19],[1.5,25],[null,32]]);T('CZ1998',[[.7,15],[1.4,20],[2.1,25],[3.5,32],[null,40]]);T('RO1996',[[.7,15],[1.5,28],[3,38],[null,45]]);
 /* aliquota unica romena: si può aggiungere una seconda aliquota sopra una soglia */
 ['RO','RO2020'].forEach(k=>T(k,[[2,10],[null,10]]));const FL=()=>S&&/^(RO|RO2020)$/.test(S.cid);
-const _tb=taxBase;taxBase=function(){return S&&/^(CZ|RO|NO)\d/.test(S.cid)&&TAXS[S.cid]||_tb.apply(this,arguments)};
+const _tb=taxBase;taxBase=function(){return S&&/^(CZ|RO|NO|DE1972|UK1979|ES1982)\d?/.test(S.cid)&&TAXS[S.cid]||_tb.apply(this,arguments)};
 const _ti=taxItems;taxItems=function(){const r=_ti.apply(this,arguments);if(FL())r.forEach(i=>{const n={r0:'Aliquota di base',t0:'Soglia oltre cui può cambiare l’aliquota',r1:'Aliquota oltre la soglia'}[i.k];if(n)i.nm=n});return r};
 const _tf=taxFx;taxFx=function(v,l){const r=_tf.apply(this,arguments);if(FL()&&l.name&&v.r0===v.r1)l.name=l.name.replace(/: [^·]+ · [\d,]+%/,': '+String(v.r0).replace('.',',')+'% per tutti');return r};
 window.SC153&&(SC153.FUORI=FUORI);

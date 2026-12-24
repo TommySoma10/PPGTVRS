@@ -1835,7 +1835,7 @@ function allocGen(sh,law,ch){
  const nat={};S.plist.forEach(p=>nat[p]=0);let Wt=0;regs.forEach(r=>{S.plist.forEach(p=>nat[p]+=(reg[r.id][p]||0)*r[W]);Wt+=r[W]});S.plist.forEach(p=>nat[p]/=Wt);
  const elig=cl=>cl.filter(p=>!S.P[p].fixed&&!S.P[p].noseat);
  const cv=S.coal.map(cl=>cl.reduce((a,p)=>a+(nat[p]||0),0));
- const sig=S.coal.some(cl=>cl.length>1)?.36:.25;
+ const sig=S.coal.some(cl=>cl.length>1)?.36:(c.sig||.25);
  const wins={};
  const DES=(S.deals||[]).filter(d=>d.type==='des'&&d.until>=S.t);const MI=S.coal.findIndex(cl=>cl.includes(S.me));
  const collegio=v=>{let best=-1,bv=-1;const xs=[];S.coal.forEach((cl,i)=>{if(!elig(cl).length)return;const x=elig(cl).reduce((a,p)=>a+(v[p]||0),0)*Math.exp(gauss()*sig);xs.push([i,x])});

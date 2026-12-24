@@ -219,6 +219,11 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 165
+Scenari storici: 59, controllati e misurati a livello Normale (`bots/misura-v165-scenari.txt`, 44 scenari).
+**Nuovi, quante volte governa chi parte primo e chi insegue:** Germania 1972 74 e 28%, Regno Unito 1979 99 e 11%, Spagna 1982 100 e 0%.
+**Limiti:** alcuni esiti sono quasi scritti, come fu nella realtà (Regno Unito 1997, Spagna 1982, Italia 2008): la sfida è partire da chi insegue. Con circa 42 partite per casella l'errore è di 15 punti. Francia, Stati Uniti e Svizzera non hanno la misura. Nel Regno Unito 2017 e 2010 i conservatori prendono ancora più seggi del vero. L'economia di partenza di Germania 1972 e Regno Unito 1979 è una stima, non presa da una fonte; anche i seggi uscenti di Italia, Francia e Repubblica Ceca sono in parte a memoria.
+
 ## Stato alla versione 164
 Bilanciamento confermato con 400 partite per casella, mai usate per tarare (`bots/misura-v164-livelli.txt`). Percentuali per chi ragiona, tra parentesi la tabella:
 

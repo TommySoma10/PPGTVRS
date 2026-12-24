@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 164** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 165** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -639,3 +639,13 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Motivi più chiari:** quando un partito rifiuta di entrare al governo, il gioco dice se è per la campagna andata male o perché sei troppo piccolo.
 - **Misure:** 400 partite per casella, su partite mai usate per tarare (`bots/misura-v164-livelli.txt`). `quote.js` ha le opzioni `DA`, `LEG` e `PAESI`.
 - **Guardia della taratura:** `node bots/prova-livelli.js index.html` fallisce se un livello si allontana di oltre 15 punti dalla tabella.
+
+## v165 — Scenari storici controllati, tre nuovi, ognuno nel suo tempo
+- **Controllo dei 56 scenari** su voti, seggi, governo uscente ed economia. Fonte principale: le pagine di Wikipedia sulle singole elezioni. Corretti: Svezia 2022, Austria 2019 e Grecia 2012 (governi tecnici), Portogallo 2011, Paesi Bassi 2012 e 2017 (nome di un partito), Canada 2015 e 2019, Giappone 2012, Irlanda 2011 e 2020, Regno Unito 1997 e 2010, Stati Uniti 2020 e 2024, Germania 1998 e 2021. In molti il Parlamento uscente era in realtà il risultato di quelle elezioni.
+- **Tre scenari nuovi** (`more65.js`): Germania Ovest 1972, Regno Unito 1979, Spagna 1982. Ora sono 59.
+- **Bivi veri** (`more166.js`): nove eventi datati con tre scelte ciascuno, più il referendum spagnolo sulla NATO del 1986. Chi governa decide; chi è all'opposizione sceglie se appoggiare o attaccare.
+- **Ogni scenario nel suo tempo** (`more165.js`): leggi, eventi e parole che in quell'anno non esistevano non compaiono. Quando un tema nasce, il diario lo annuncia.
+- **Collegi uninominali degli scenari britannici e canadesi:** più diversi tra loro, tarati sui seggi veri (nel 1979 chi vinceva prendeva 400 seggi invece di 339, ora circa 366). Le partite di oggi non cambiano.
+- **Quanto è dura:** ogni scenario misurato lo dice sulla sua scheda. Numeri in `bots/misura-v165-scenari.txt`; `quote.js` ha l'opzione `SC`.
+- **Guida:** bivi dello scenario, leggi del loro tempo, peso del Paese sulla difficoltà.
+- Prova nuova: `node bots/prova-bivi.js index.html`.

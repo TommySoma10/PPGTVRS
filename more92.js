@@ -34,6 +34,7 @@ function joinFx(k){const e=E();
  if(k==='nato'){initForeign();S.fp.us=clamp(S.fp.us+10,0,100);S.fp.ru=clamp(S.fp.ru-10,0,100);M().cost+=.08;S.intl.nato=1;logm('Adesione alla NATO: ombrello di sicurezza e maggiori spese militari.')}
  if(k==='wto'){S.intl.wto=1;e.dem+=1;logm('Adesione all’OMC.')}
  S.intl[k]=1;econDerived()}
+window.EXIT92=k=>{init();if(S.intl[k])exitFx(k)};
 window.JOIN92=k=>{init();if(!S.intl[k])joinFx(k)};
 function startProc(kind,k){
  init();if(S.cap<2||S.intlPend)return;S.cap-=2;
