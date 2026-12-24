@@ -219,6 +219,13 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 156
+Norvegia. Con i voti veri del 2025 il gioco assegna i 169 seggi con uno scarto totale di 13 (`tno.js`). I partiti piccoli ne ricevono circa uno in meno del vero, i Conservatori quattro in più. Elezioni anticipate: 0 in 16 voti.
+36 partite automatiche (`bots/misura-v156-norvegia.txt`), 0 errori. Partito grande: 21,2 → 30,9 → 32,6 in facile, 20,8 → 27,3 → 32,5 in normale, 21,5 → 28,3 → 26,2 in difficile. Solo 4 partite per casella: i numeri dicono che il Paese è giocabile, non misurano bene la differenza tra difficoltà.
+Un partito piccolo non ha mai ottenuto la guida del governo (0 su 12).
+Da memoria, non controllati su una fonte: conti pubblici, valore del fondo, anni delle leggi in vigore, forza dei partiti zona per zona, altri esponenti.
+Limite delle prove trovato qui: `tdk.js` e `tfi.js` premevano un pulsante inesistente dopo il voto, quindi non provavano le legislature successive (le provavano però i giocatori automatici). Corretto, anche in `tat.js`, `tbe.js`, `tie.js`, `t_CA.js` e `t_JP.js`, che però non fanno parte del giro e non sono state rilanciate.
+
 ## Stato alla versione 155
 Sei scenari nuovi. Seggi simulati contro veri (`tscen79.js`, 10 elezioni l'uno): Danimarca 2011 liberali 47/47, socialdemocratici 49/44; Finlandia 2019 socialdemocratici 37/40, nazionalisti 40/39; Svizzera 2019 destra 50/53, socialisti 38/39. Il partito guidato dal test perde voti perché il test non fa campagna.
 36 partite automatiche (`bots/misura-v155-scenari.txt`), nessun errore. Partito grande al primo voto, da una base del 20,5%: 23,9 in facile, 21,0 in normale, 19,3 in difficile.

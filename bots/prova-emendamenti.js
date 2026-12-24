@@ -10,7 +10,7 @@ const nz=s=>String(s).toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/
 const cities=Object.keys(C).filter(k=>C[k].city);const list=PCS.flatMap(k=>/\\*$/.test(k)?cities.filter(c=>String(C[c].cc)===k.slice(1,3)).slice(0,2):[k]).filter(k=>C[k]);
 const near=(x,m,s)=>Math.abs((x-m)/s-Math.round((x-m)/s))<1e-3;
 list.forEach(cid=>{SETUP.cid=cid;SETUP.pid=(C[cid].gov&&C[cid].gov.pm)||Object.keys(C[cid].parties||{})[0];SETUP.mode='now';try{act('start')}catch(e){bad('partita non avviata',cid+' '+e.message);return}if(!S)return;np++;
- const cc=C[cid].cc||C[cid].base||cid.slice(0,2),eu=C[cid].city?!/^(UK|US|JP|CA|CH)$/.test(cc):!!isEU()&&!(S.intl&&S.intl.eu===0);
+ const cc=C[cid].cc||C[cid].base||cid.slice(0,2),eu=C[cid].city?!/^(UK|US|JP|CA|CH|NO)$/.test(cc):!!isEU()&&!(S.intl&&S.intl.eu===0);
  const laws=LAWS.filter(l=>!l.ct&&!l.base&&!l.elec&&(lawAvail(l)||l.rep&&(!l.only||l.only.includes(cid))&&S.passed.includes(l.rep)));
  laws.forEach(l=>{nl++;VISTE.add(l.id);const T=cid+' '+l.id+' '+l.name.slice(0,40);const its=emItems(l.id)||[],irp=l.id==='irpef';if(its.length<minV)minV=its.length;
   if(its.length<3)bad('meno di tre voci',T);const d=emDef(l.id)||{},lv=parOf(l)?defLv(l):null,B=composeLaw(l,lv,[],d);

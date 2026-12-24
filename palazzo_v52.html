@@ -1431,7 +1431,7 @@ const SEN=()=>!!(CO().bicam&&(!S.const||S.const.sen!=='none'));
 function POP(){const p={...CO().pop};let ch=false;if(S&&S.const&&S.const.age16){p.gio*=1.14;ch=true}const D=S&&S.demo;if(D&&(D.age||D.urb||D.mig)){if(p.pen)p.pen*=1+D.age*2;if(p.rur)p.rur*=Math.max(.3,1-D.urb*3);if(p.agr)p.agr*=Math.max(.3,1-D.urb*3);if(p.cet)p.cet*=1+D.urb*1.2;if(p.stu)p.stu*=1+D.urb;if(p.lav)p.lav*=1+D.mig;if(p.gio)p.gio*=Math.max(.5,1+D.mig*.5-D.age);ch=true}if(ch){const t=Object.values(p).reduce((a,b)=>a+b,0);Object.keys(p).forEach(k=>p[k]/=t)}return p}
 function initConst(){S.const=JSON.parse(JSON.stringify(CONST_DEF[CID()]||CONST_DEF.IT));S.const.pend={};S.const.sizeC=CS();S.const.sizeS=CO().bicam?CS2()-(CO().sva||0):0}
 const senName=()=>({IT:'Senato',ES:'Senado',UK:'Camera dei Lord'})[CID()]||'Senato';
-const MONARCHIE=['ES','UK','NL','BE','SE','DK','JP','CA'];
+const MONARCHIE=['ES','UK','NL','BE','SE','DK','NO','JP','CA'];
 const isMonarchy=()=>S&&S.const&&S.const.mon!=null?S.const.mon:MONARCHIE.includes(CID());
 function cReforms(){const k=CID(),c=S.const,L=[];const add=x=>L.push('C:'+x);const pend=c.pend||{};
  if(c.head==='parl'&&c.premier==='parl'&&!pend.head&&!pend.premier){add('premier=direct');add('head=semi');add('head=pres')}
@@ -2148,7 +2148,7 @@ function nextFormateur(){
  if(CO().bicam&&!F.tecTried){F.tecTried=true;const co=aiCoalition('TEC',F.exclude);
   if(co){if(co.cab.includes(S.me)){F.invite={f:'TEC',cab:co.cab,tec:true};S.screen='formation';return}formGov('TEC',co.cab,[]);return}}
  // al secondo stallo di fila nasce un governo di minoranza
- if((S.noMaj||0)>=1){const big=PIDS().filter(p=>!S.P[p].np&&!S.P[p].fixed&&S.seats[p]>0).sort((a,b)=>S.seats[b]-S.seats[a])[0];S.noMaj=0;logm('Dopo un secondo voto senza maggioranza, '+pn(big)+' forma un governo di minoranza.');formGov(big,[],[]);return}
+ if((S.noMaj||0)>=1){const L_=PIDS().filter(p=>!S.P[p].np&&!S.P[p].fixed&&S.seats[p]>0).sort((a,b)=>S.seats[b]-S.seats[a]),big=L_.find(p=>p!==S.me||!F.failed.includes(p))||L_[0];S.noMaj=0;logm('Dopo un secondo voto senza maggioranza, '+pn(big)+' forma un governo di minoranza.');formGov(big,[],[]);return}
  S.noMaj=(S.noMaj||0)+1;
  // nessuno ci riesce
  logm('Nessuna maggioranza possibile. Si torna al voto.');
@@ -4442,7 +4442,7 @@ function itemStances(l,all){const base=getLaw(l.id),its=emItems(l.id),v=l.em;if(
 const RL_T=1.0;
 function ensureRl(l){if(l.rl!==undefined)return;l.rl={};l.rlItems={};if(!l.em||!AMD[l.id]||l.revise)return;
  let st;try{st=itemStances(l,false)}catch(e){return}
- const nm=Object.fromEntries(emItems(l.id).map(i=>[i.k,i.nm]));const tot={};
+ const nm=Object.fromEntries((emItems(l.id)||[]).map(i=>[i.k,i.nm]));const tot={};
  Object.keys(st).forEach(k=>Object.entries(st[k]).forEach(([p,d])=>{if(d<-RL_T){(l.rlItems[p]=l.rlItems[p]||[]).push({k,nm:nm[k],d:+d.toFixed(2)});tot[p]=(tot[p]||0)+(-d-RL_T+.1)*.7}}));
  Object.keys(tot).forEach(p=>{l.rl[p]=-Math.min(4.5,tot[p]);l.rlItems[p].sort((a,b)=>a.d-b.d)});l.stance=Object.fromEntries(Object.entries(st).map(([k,o])=>[k,Object.fromEntries(Object.entries(o).map(([p,d])=>[p,+d.toFixed(2)]))]))}
 function rlnFn(l,by){const o=[],gv=S.gov?[S.gov.pm,...S.gov.cab,...(S.gov.sup||[])]:[];PIDS().forEach(p=>{if((gv.includes(p)||p===S.me)&&by[p]!=='y'&&l.rlItems&&l.rlItems[p]&&l.rlItems[p].length&&(S.seats[p]||0)>0)o.push({p,nm:l.rlItems[p][0].nm,n:l.rlItems[p].length})});return o}

@@ -1,0 +1,12 @@
+Norvegia v156: 36 partite automatiche (giocatore competente, 2 legislature), 18.895 finestre risposte, 0 errori
+difficoltà / partito: voto iniziale -> 1a elezione -> 2a elezione | governa dopo la 1a | partite perse
+facile / grande: 21.2 -> 30.9 -> 32.6 | 3 su 4 | 0
+facile / opposizione: 32.6 -> 40.9 -> 42.1 | 4 su 4 | 0
+facile / piccolo: 6.9 -> 9.7 -> 12.3 | 0 su 4 | 0
+normale / grande: 20.8 -> 27.3 -> 32.5 | 1 su 4 | 0
+normale / opposizione: 32.6 -> 35.1 -> 35.0 | 4 su 4 | 0
+normale / piccolo: 6.9 -> 8.6 -> 9.6 | 0 su 4 | 0
+difficile / grande: 21.5 -> 28.3 -> 26.2 | 3 su 4 | 0
+difficile / opposizione: 32.6 -> 30.4 -> 29.8 | 4 su 4 | 2
+difficile / piccolo: 6.9 -> 6.9 -> 7.0 | 0 su 4 | 0
+Seggi con i voti veri del 2025 (tno.js, 300 estrazioni): scarto totale 13 seggi su 169; Liberali 1,2 col 3,7% e 5,6 col 4,2%.

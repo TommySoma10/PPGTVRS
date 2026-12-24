@@ -10,7 +10,7 @@ if(S&&S.cid==='CA'){
      if(c){openIter(c.l);if(S.modal&&S.modal.kind==='iter')iterVote('now')}S.modal=null;
      for(const t of ['pan','eco','bil','leg','cos','ele','par','sta','cal','not','med']){S.tab=t;const h=renderGov?renderGov():'';if(/NaN|undefined/.test(h))errs.push(me+' ui '+t+' q'+q)}}
     S.modal=null;act('endq');S.modal=null;if(S.queue)S.queue.length=0;
-    let g=0;while(S.screen==='campaign'&&g++<14)act('endweek');if(S.screen==='results')act('cont');
+    let g=0;while(S.screen==='campaign'&&g++<14)act('endweek');if(S.screen==='results')act('toform');
     if(S.screen==='formation'){break}}
    console.log(me,'ok screen',S.screen,'t',S.t,'passed',S.passed.length)}catch(e){errs.push(me+' '+e.stack.slice(0,300))}}}
 console.log('ERRS',JSON.stringify(errs.slice(0,4)));

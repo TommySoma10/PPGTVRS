@@ -24,6 +24,7 @@ R={
 'DK':{'SU':'Socialdemokratiet','VE':'Venstre','MO':'Moderaterne','DD':'Danmarksdemokraterne','VG':'SF – Socialistisk Folkeparti','LA':'Liberal Alliance','KF':'Det Konservative Folkeparti','EL':'Enhedslisten','RV':'Radikale Venstre','NB':'Nye Borgerlige','AL':'Alternativet','DF':'Dansk Folkeparti'},
 'FI':{'NK':'Kansallinen Kokoomus','PF':'Perussuomalaiset','SDF':'Suomen Sosialidemokraattinen Puolue','CE':'Suomen Keskusta','SV':'Vasemmistoliitto','VL':'Vihreä liitto','SW':'Svenska folkpartiet i Finland','KR':'Kristillisdemokraatit'},
 'US':{'PCN':'Republican Party','ADA':'Democratic Party','LBR':'Libertarian Party','GRN':'Green Party','ALT':'Indipendenti e altri'}}
+R['NO']={'NAP':'Arbeiderpartiet','NFP':'Fremskrittspartiet','NHO':'Høyre','NRO':'Rødt','NSV':'Sosialistisk Venstreparti','NSP':'Senterpartiet','NMG':'Miljøpartiet De Grønne','NKF':'Kristelig Folkeparti','NVE':'Venstre'}
 R['CH']={'UDC':'UDC – Unione Democratica di Centro','PSS':'Partito Socialista Svizzero','PLR':'PLR – I Liberali Radicali','CEN':'Alleanza del Centro','VER':'Verdi Svizzeri','VLB':'Verdi Liberali Svizzeri','PEV':'Partito Evangelico Svizzero','UDF':'Unione Democratica Federale'}
 SIG={k:dict(x.split('=') for x in v.split()) for k,v in SIG.items()}
 wb=Workbook();ws=wb.active;ws.title='Partiti'

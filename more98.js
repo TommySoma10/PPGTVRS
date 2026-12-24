@@ -158,6 +158,28 @@ BLD.IT.push(
 ['Previdenza pubblica INPS','soc','Pensioni e assicurazioni sociali gestite da un ente pubblico.',1933,0,-2,0,0,.4,0,{pen:4,lav:2}],
 ['Imposta generale sull’entrata (IGE)','eco','Imposta a cascata sulle transazioni, poi sostituita dall’IVA.',1940,1972,1,0,0,-.5,.5,{lav:2,imp:2}]);
 BLD.BE.push(['Indennità di disoccupazione limitata a due anni','lav','Dal 2026 l’indennità dura al massimo due anni, secondo gli anni lavorati.',2026,0,3,0,0,.3,0,{lav:4,pre:4,imp:-2,dip:2}]);
+BLD.NO=[
+['Assicurazione nazionale (folketrygden)','soc','Pensioni, malattia, disoccupazione e maternità in un solo sistema pubblico, uguale per tutti i residenti.',1967,0,-4,0,0,-1.5,0,{pen:-9,lav:-5,pre:-5,imp:1}],
+['Sistema sanitario pubblico','soc','Ospedali dello Stato e medici convenzionati, con un tetto annuo a quanto paga il paziente.',1970,0,-3,0,0,-1.5,0,{pen:-6,lav:-5,pre:-5,gio:-2,imp:1}],
+['Pensioni flessibili dai 62 ai 75 anni','lav','Chi esce prima prende meno; gli importi seguono la speranza di vita.',2011,0,3,0,0,.3,0,{pen:2,lav:3,gio:-2,imp:-1}],
+['Regola del 3% sul fondo petrolifero','eco','Il bilancio può usare ogni anno circa il 3% del fondo (4% fino al 2017). È un impegno dello Storting.',2001,0,2,1,0,0,0,{cet:-3,imp:-3,gio:-1}],
+['Imposta speciale su petrolio e gas','eco','Con le imposte ordinarie le compagnie pagano il 78% degli utili di estrazione.',1975,0,-3,0,1,0,-2.5,{imp:4,lav:-3,gio:-2,pen:-2}],
+['Accordo sullo Spazio economico europeo','eco','Accesso al mercato unico senza entrare nell’Unione: molte regole europee valgono anche qui.',1994,0,1,-1,-3,0,0,{imp:-6,cet:-4,stu:-3,agr:2,rur:1}],
+['Energia idroelettrica in mano pubblica','amb','Le grandi concessioni appartengono a Stato, contee e comuni.',1917,0,-3,0,2,0,-.1,{lav:-3,rur:-3,pen:-2,imp:2}],
+['Imposta sugli allevamenti di salmone','eco','Un’imposta del 25% sulla rendita di chi alleva in mare; metà va ai comuni della costa.',2023,0,-3,0,0,0,-.05,{imp:3,rur:0,lav:-1}],
+['Prezzo fisso dell’elettricità (Norgespris)','amb','Le famiglie possono scegliere un prezzo bloccato dell’energia.',2025,0,-2,0,1,-.15,0,{pen:-4,lav:-4,pre:-4,rur:-2,imp:1}],
+['Monopolio pubblico sugli alcolici (Vinmonopolet)','soc','Vino e superalcolici si comprano solo nei negozi dello Stato.',1922,0,-1,2,0,0,0,{gio:2,imp:2,cet:1,pen:-2}],
+['Aborto libero fino alla diciottesima settimana','dir','Decide la donna; fino al 2025 il limite era di dodici settimane.',2025,0,0,-5,0,0,0,{gio:-4,stu:-4,cet:-2,rur:1}],
+['Aborto libero nelle prime dodici settimane','dir','Dal 1979 decide la donna.',1979,2024,0,-4,0,0,0,{gio:-4,stu:-4,cet:-2,rur:1}],
+['Divieto di comprare prestazioni sessuali','dir','È punito chi compra, non chi vende.',2009,0,-1,1,0,0,0,{stu:-1,gio:-1,cet:-1}],
+['Almeno il 40% di donne nei consigli delle grandi società','dir','Vale per le società quotate e, dal 2024, anche per quelle di medie dimensioni.',2006,0,-2,-3,0,0,0,{gio:-2,stu:-2,cet:-1,imp:1}],
+['Diritto a un posto all’asilo','soc','Ogni bambino dal primo anno ha un posto, con una retta massima.',2009,0,-3,-1,0,-.5,0,{gio:-6,cet:-3,lav:-4,dip:-2}],
+['Contributo a chi non usa l’asilo (kontantstøtte)','soc','Un assegno mensile per i bambini di circa un anno che restano a casa.',1998,0,0,2,0,-.03,0,{rur:-1,gio:-1,cet:1}],
+['Legge sull’ambiente di lavoro','lav','Orari, sicurezza e licenziamenti solo per giusta causa.',1977,0,-3,0,0,0,0,{lav:-6,dip:-3,pre:-2,imp:4}],
+['Legge sul Finnmark','ist','Le terre della contea passano a un ente dove siedono anche i rappresentanti dei sami.',2005,0,0,-2,0,0,0,{rur:-1,stu:-1,agr:-1}],
+['Agevolazioni per Nord Troms e Finnmark','inf','Tasse più basse e sconto sui prestiti di studio per chi ci vive.',1990,0,-1,0,1,-.05,0,{rur:-3,stu:-1,dip:-1}],
+['Dazi e sostegni all’agricoltura','eco','Prezzi e aiuti si trattano ogni anno con le associazioni dei contadini.',1950,0,-1,1,4,-.3,0,{agr:-9,rur:-5,cet:1,imp:1}]
+];
 BLD.CH=[
 ['Assicurazione vecchiaia e superstiti (AVS)','lav','Pensione pubblica di base per tutti, pagata con contributi e imposte.',1948,0,-3,0,0,.6,0,{pen:-10,lav:-4}],
 ['Assicurazione malattia obbligatoria (LAMal)','soc','Ogni residente deve assicurarsi; i premi si pagano a testa, con aiuti ai redditi bassi.',1996,0,-1,0,0,.4,0,{pen:-4,pre:-3}],

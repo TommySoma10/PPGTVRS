@@ -21,6 +21,15 @@ const ROWS=[
  ['fi_metsä','Tutela delle foreste e del legno','amb','Quote di taglio più basse nelle foreste pubbliche, compensazioni ai proprietari.',{s:-2},{rur:-4,imp:-2,agr:-2,gio:3,stu:2},{cost:.02,only:['FI'],reg:{NO:-.08,IT:-.05}}],
  ['fi_ydin','Nuove centrali nucleari piccole','amb','Autorizzazioni più veloci per i reattori modulari nelle città del sud.',{e:2},{imp:3,cet:2,rur:1,gio:-1,stu:-2},{cost:.08,only:['FI'],x:{gpot:.03}}],
  ['fi_kieli','Il svedese facoltativo a scuola','ist','Il svedese diventa materia facoltativa: cambia l’equilibrio con la minoranza di lingua svedese.',{s:1,v:2},{rur:1,gio:2,stu:1,cet:-1},{only:['FI'],reg:{SO:-.06}}],
+ /* NORVEGIA */
+ ['no_olje','Stop a nuove licenze petrolifere','amb','Nessuna nuova area di ricerca di petrolio e gas; i giacimenti aperti continuano fino a esaurimento.',{e:-3,s:-4},{gio:4,stu:4,cet:1,imp:-4,lav:-3,rur:-1},{rev:-.1,only:['NO'],x:{gpot:-.05},reg:{ROG:-.1,VES:-.05,OSL:.05}}],
+ ['no_nord','Via libera alle ricerche nel mare del Nord e di Barents','amb','Nuove aree di esplorazione e procedure più rapide per petrolio e gas.',{e:4,s:3},{imp:4,lav:2,rur:1,gio:-4,stu:-4},{rev:.1,only:['NO'],x:{gpot:.04},reg:{ROG:.08,NRD:.04}}],
+ ['no_formue','Imposta sul patrimonio più leggera','eco','Fuori dall’imposta il capitale investito nelle imprese.',{e:5},{imp:5,cet:2,lav:-3,gio:-1,pre:-2},{rev:-.3,only:['NO'],x:{gpot:.02}}],
+ ['no_tann','Dentista nel servizio pubblico','soc','Le cure dentali costano come una visita medica, con un tetto annuo di spesa.',{e:-4},{pen:4,lav:3,pre:4,gio:3,imp:-1},{cost:.25,only:['NO']}],
+ ['no_cavi','Non rinnovare i cavi elettrici con la Danimarca','amb','I collegamenti più vecchi non si sostituiscono: meno scambi, prezzi interni più stabili nel sud del Paese.',{v:4},{lav:2,pen:2,rur:3,agr:1,imp:-1,cet:-2},{only:['NO'],reg:{AGD:.08,ROG:.05}}],
+ ['no_vento','Parchi eolici solo con il sì dei comuni e dei sami','amb','Nessun impianto senza l’accordo delle comunità e degli allevatori di renne.',{s:-2,v:1},{rur:4,agr:3,stu:1,imp:-3,lav:-1},{only:['NO'],reg:{NRD:.08,TRO:.04}}],
+ ['no_nord2','Piano per il Nord','inf','Strade, ospedali e sconti sui prestiti di studio per chi vive in Troms e Finnmark.',{e:-2},{rur:4,dip:2,stu:1,lav:1},{cost:.12,only:['NO'],reg:{NRD:.14}}],
+ ['no_forsvar','Più soldati e navi al confine artico','sic','Accelera il piano di lungo periodo per la difesa, con nuove fregate e più leva.',{v:2,s:1},{pen:2,rur:2,imp:1,cet:1,gio:-1},{cost:.3,only:['NO'],reg:{NRD:.06}}],
  /* AUSTRIA */
  ['at_hack','Pensione dopo 45 anni di contributi','lav','Chi ha 45 anni di contributi può andare in pensione senza penalità, a prescindere dall’età.',{e:-4},{pen:3,lav:6,imp:-2,gio:-2,dip:2},{cost:.15,only:['AT'],x:{prem:6}}],
  ['at_neutr','Rafforzare la difesa neutrale','sic','Più fondi all’esercito e partecipazione a uno scudo difensivo europeo, nel rispetto della neutralità.',{e:1,v:2},{pen:1,rur:2,gio:-2,cet:1,imp:1},{cost:.08,only:['AT']}],

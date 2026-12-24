@@ -56,7 +56,7 @@ Gli script caricano il gioco in Node (`th.js`) e giocano partite vere. I princip
 | `node tco.js index.html 8` | Tipi di governo formati, per Paese |
 | `node tlaw.js index.html` | Le leggi specifiche dei Paesi si aprono e si votano |
 | `node tscen79.js index.html` | Gli 8 scenari aggiunti: seggi simulati contro reali, formazione del governo |
-| `node tdk.js / tfi.js / tat.js / tbe.js / tie.js index.html` | Partite complete nei Paesi più recenti |
+| `node tdk.js / tfi.js / tno.js / tat.js / tbe.js / tie.js index.html` | Partite complete nei Paesi più recenti |
 | `node tcar76.js index.html` | Episodi di carriera |
 | `node tev73.js index.html` | Tutti gli eventi e tutte le scelte, e varietà dei titoli |
 | `node tcount.js index.html` | Conteggi della tabella qui sopra |
@@ -110,7 +110,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 155** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 156** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -547,3 +547,15 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - Voti, seggi e leader controllati sulle pagine di Wikipedia delle sei elezioni. Gli altri esponenti sono scelti a memoria per notorietà.
 - File: dati in `more65.js`, profili in `more90.js`, deficit in `more102.js`, nomi in `nomi_reali.py`.
 - Corretto: fuori dall'Italia «i Paesi del Sud» e «Sud-Est» diventavano la zona povera del Paese (per esempio «i Paesi della Finlandia orientale»).
+
+## v156 — Norvegia, il ventesimo Paese
+- **Nove partiti, nove zone, 169 seggi.** Si parte dal governo laburista di minoranza, appoggiato da altri quattro partiti: 88 seggi, la maggioranza è 85.
+- **Voto in 19 contee con 19 seggi di livellamento:** chi supera il 4% nel Paese li ottiene, chi resta sotto può vincere solo qualche seggio locale.
+- **Lo Storting non si può sciogliere:** se il governo cade se ne forma un altro nello stesso Parlamento. Niente voto anticipato.
+- **Fondo petrolifero** (Economia › Bilancio): decidi quanto usarne. Oltre il 3% l'anno salgono i prezzi e cala la fiducia degli investitori.
+- 54 leggi già in vigore, otto proposte solo norvegesi con i loro emendamenti, Costituzione che si cambia con i due terzi dopo le elezioni, corona norvegese, imposte del Paese.
+- Nomi veri nell'Excel (nove partiti e leader, 22 altri esponenti).
+- Corretto in tutti i Paesi: una legge senza emendamenti possibili poteva bloccare il voto in aula.
+- Corretto: i titoli di Stato svizzeri si chiamavano «titoli comunali».
+- Prova nuova: `node tno.js index.html`. In `tdk.js` e `tfi.js` la partita dopo il voto non proseguiva davvero: ora sì.
+- File: `more145.js` (dati), `more146.js` (seggi, Storting, fondo). Mancano: scenari storici e città norvegesi.

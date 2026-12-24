@@ -69,6 +69,7 @@ SE:['Re e Presidente del Parlamento','Il Re ha solo funzioni cerimoniali. È il 
 BE:['Re','Dopo le elezioni nomina un formatore tra i leader di partito e firma le leggi, senza potere politico autonomo.'],
 IE:['Presidente d’Irlanda','Eletto direttamente per 7 anni. Può rinviare una legge alla Corte suprema e può rifiutare lo scioglimento al premier in casi eccezionali.'],
 DK:['Re','Funzioni cerimoniali. Dopo le elezioni incarica un formatore, firma le leggi e scioglie il Folketing su richiesta del premier.'],
+NO:['Re','Funzioni cerimoniali. Dopo una crisi incarica chi può formare un governo e firma le leggi. Non può sciogliere lo Storting: nessuno può farlo.'],
 CH:['Consiglio federale','Sette membri eletti dal Parlamento: il governo è collegiale e fa da capo dello Stato. La presidenza ruota ogni anno. Non può sciogliere le Camere né essere sfiduciato.'],FI:['Presidente della Repubblica','Eletto direttamente per 6 anni. Guida la politica estera con il governo e nomina il premier indicato dal Parlamento.'],
 CA:['Governatore generale','Rappresenta il Re. Dà l’assenso alle leggi e scioglie il Parlamento su richiesta del premier, con possibilità di rifiuto solo in casi estremi.'],
 JP:['Imperatore','Soltanto funzioni cerimoniali: nomina il premier scelto dalla Dieta e promulga le leggi.'],

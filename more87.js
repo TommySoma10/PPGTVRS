@@ -4,7 +4,7 @@
 const AREA={DE:['i','Länder orientali'],UK:['il','Nord dell’Inghilterra'],PL:['la','Polonia orientale'],ES:['il','Sud'],US:['il','Sud'],
  FR:['le','periferie e l’oltremare'],GR:['le','isole e periferie'],PT:['l’','Interior'],JP:['le','aree rurali'],
  IE:['le','contee dell’Ovest'],CA:['i','territori del Nord'],AT:['le','aree rurali'],BE:['la','Vallonia'],NL:['le','province periferiche'],
- SE:['il','Norrland'],FI:['la','Finlandia orientale e settentrionale'],DK:['le','aree periferiche']};
+ SE:['il','Norrland'],FI:['la','Finlandia orientale e settentrionale'],DK:['le','aree periferiche'],NO:['il','Nord']};
 const PRE={il:['del','al','nel'],la:['della','alla','nella'],le:['delle','alle','nelle'],'l’':['dell’','all’','nell’'],i:['dei','ai','nei'],gli:['degli','agli','negli']};
 function base(){try{const c=(typeof S!=='undefined'&&S&&S.screen!=='setup'&&!S.preview&&S.cid)||(typeof SETUP!=='undefined'&&SETUP.cid)||'IT';const all=Object.assign({},typeof SCEN!=='undefined'?SCEN:{},typeof SCENX!=='undefined'?SCENX:{});return (C[c]&&C[c].base)||(all[c]&&all[c].base)||c.slice(0,2)}catch(e){return 'IT'}}
 function rep(s,c){if(!/Mezzogiorno|Sud\b|aree interne/.test(s))return s;const a=AREA[c]||['le','aree in ritardo'];const ar=a[0],n=a[1],sp=ar==='l’'?'':' ';const P=PRE[ar];

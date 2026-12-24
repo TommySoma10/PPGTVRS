@@ -18,6 +18,7 @@ BE:{t:'Il Re incarica un formatore. Il premier nasce dall’accordo tra i partit
 IE:{t:'Lo elegge il Dáil tra i suoi membri. Gli alleati possono accordarsi su una staffetta a metà mandato.',ind:0,conv:3,ai:.03,rot:1},
 CA:{t:'Per consuetudine è il leader del partito che ha la fiducia dei Comuni.',ind:0,conv:5,ai:.02},
 JP:{t:'Lo elegge la Dieta tra i suoi membri: di regola è il presidente del partito di maggioranza.',ind:0,conv:4,ai:.03},
+NO:{t:'Il Re incarica chi può formare un governo: di regola il leader del partito più forte dello schieramento. Basta che lo Storting non sia contro.',ind:0,conv:3,ai:.04},
 DK:{t:'Lo indica la maggioranza dopo le consultazioni: basta che il Folketing non sia contro.',ind:0,conv:2,ai:.05},
 FI:{t:'Lo elegge il Parlamento, di solito è il leader del primo partito. Può passare a un altro esponente.',ind:0,conv:2,ai:.1}};
 const GEN={t:'Il nome nasce dall’accordo tra i partiti della maggioranza.',ind:0,conv:2,ai:.08};

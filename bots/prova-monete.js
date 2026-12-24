@@ -3,11 +3,11 @@
    Uso: node bots/prova-monete.js [CS=IT1948,…] [Q=trimestri] [SOMME=1 elenca le somme senza moneta] */
 const {chromium}=require('playwright');const path=require('path');
 const arg=(k,d)=>{const x=process.argv.find(a=>a.startsWith(k+'='));return x?x.slice(k.length+1):(process.env[k]||d)};
-const cs=arg('CS','IT1948,IT1976,IT1994,DE1998,JP,SE,DK,PL,UK,US,CA,CH').split(','),Q=+arg('Q','6');
+const cs=arg('CS','IT1948,IT1976,IT1994,DE1998,JP,SE,DK,NO,PL,UK,US,CA,CH').split(','),Q=+arg('Q','6');
 (async()=>{const b=await chromium.launch();
 const run=async L=>{const p=await b.newPage({viewport:{width:390,height:844}});const er=[];p.on('pageerror',e=>er.push(e.message));await p.goto('file://'+path.join(__dirname,'..','index.html'));const o=[];
  for(const c of L)for(const g of [1,0])o.push(await p.evaluate(({c,g,Q})=>{const o={c,bad:{},free:{},n:0,win:0,law:0,big:0,fas:0};
-  const OWN={IT:'lire|lira',DE:'DM|marchi|marco|pfennig',JP:'¥|yen',SE:'kr|corone|corona',DK:'kr|corone|corona',PL:'zł|złoty|grosz',UK:'£|sterlin[ae]|pence',US:'\\$|dollar[io]|centesimi',CA:'C\\$|dollar[io]|centesimi',CH:'CHF|franch?[io]|centesimi'}[c.slice(0,2)];
+  const OWN={IT:'lire|lira',DE:'DM|marchi|marco|pfennig',JP:'¥|yen',SE:'kr|corone|corona',DK:'kr|corone|corona',NO:'kr|corone|corona',PL:'zł|złoty|grosz',UK:'£|sterlin[ae]|pence',US:'\\$|dollar[io]|centesimi',CA:'C\\$|dollar[io]|centesimi',CH:'CHF|franch?[io]|centesimi'}[c.slice(0,2)];
   const ALL='€|euro\\b|lire\\b|\\bDM\\b|marchi\\b|pfennig|¥|\\byen\\b|\\bkr\\b|corone\\b|zł|grosz|£|sterline\\b|pence\\b|\\$|dollari\\b|centesimi\\b|CHF|franchi\\b';
   /* numero + moneta (o viceversa) che non è quella del Paese; e il simbolo € ovunque */
   const X=new RegExp('[\\d.,]+ ?(?:mila |mln |mld |milion[ei] di |miliard[oi] di )?('+ALL+')','g'),me=new RegExp('^('+OWN+')$'),F=/[\d.,]+ (milioni|milione|miliardi|miliardo|mln)(?! (di )?(lire|marchi|DM|¥|yen|kr|coro|zł|£|ster|C?\$|doll|CHF|fran))[^.;·]{0,30}/g;

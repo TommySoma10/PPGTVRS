@@ -23,7 +23,7 @@ BE:'Senato, 60 seggi: si occupa quasi solo di riforme istituzionali. Il gioco co
 IE:'Seanad, 60 seggi: può rallentare una legge, non fermarla. Il gioco conta solo i voti del Dáil',
 CA:'Senato, 105 membri nominati: di rado ferma una legge dei Comuni. Il gioco conta solo i voti dei Comuni',
 US:'Senato, 100 seggi, due per Stato: per le leggi che non toccano la spesa servono 60 voti',
-SE:'Nessuna: il Riksdag ha una sola camera dal 1971',DK:'Nessuna: il Folketing ha una sola camera dal 1953',FI:'Nessuna: l’Eduskunta ha una sola camera'};
+SE:'Nessuna: il Riksdag ha una sola camera dal 1971',NO:'Nessuna: lo Storting ha una sola camera dal 2009',DK:'Nessuna: il Folketing ha una sola camera dal 1953',FI:'Nessuna: l’Eduskunta ha una sola camera'};
 const kk=()=>{if(!S||!S.const)return null;const k=CID();return D[k]&&CO().regions.length>2?k:null};
 const live=p=>!S.P[p].fixed&&!S.P[p].noseat;
 function pr(sh,n,pw,k){const v={};S.plist.forEach(p=>{if(live(p)){const x=Math.pow(Math.max(0,sh[p]||0),pw||1)*(k?k(p):1);if(x>0)v[p]=x}});const t=sum(v)||1;Object.keys(v).forEach(p=>{if(v[p]/t<.5/n)delete v[p]});const o={};S.plist.forEach(p=>o[p]=0);Object.assign(o,largestRem(v,n));return o}
@@ -108,6 +108,7 @@ CH:'Servono il sì delle due Camere e poi il voto popolare, con la doppia maggio
 IE:'Basta la maggioranza del Dáil, ma poi decide sempre un referendum popolare.',
 SE:'Servono due decisioni identiche del Riksdag, a maggioranza semplice, con le elezioni nel mezzo.',
 DK:'Il Folketing approva, si va alle elezioni e il nuovo Folketing conferma. Poi serve un referendum: vince il Sì solo se ha la maggioranza e almeno il 40% di tutti gli elettori.',
+NO:'La proposta va depositata prima delle elezioni, con il sì della maggioranza nel gioco; poi il nuovo Storting decide con i due terzi.',
 FI:'Prima approvazione a maggioranza semplice, poi le elezioni, poi i due terzi della nuova Eduskunta. Con i cinque sesti si può fare subito.',
 BE:'Articolo 195: la Camera dichiara a maggioranza che c’è motivo di rivedere la Costituzione, poi si vota e la nuova Camera decide con i due terzi.',
 AT:'Articolo 44: servono i due terzi del Nationalrat. Una revisione totale della Costituzione richiede anche un referendum.',
@@ -118,10 +119,10 @@ const both=()=>sec()?['C','S']:['C'];
 const mark=(vt,f)=>{vt.ch.forEach(c=>{c.need=Math.ceil(c.tot*cfx(f)-1e-9);c.pass=c.yes>=c.need});vt.pass=vt.ch.every(c=>c.pass);return vt};
 const simple=l=>{const vt=voteLaw(l,null,{only:both()});vt.ch.forEach(c=>c.pass=c.yes>c.no);vt.pass=vt.ch.every(c=>c.pass);vt.note=null;return vt};
 const two=l=>mark(voteLaw(l,null,{only:both()}),2/3);
-const FAM={CH:1,IE:1,SE:1,DK:1,FI:1,BE:1,AT:1,NL:1,JP:1};
+const FAM={NO:1,CH:1,IE:1,SE:1,DK:1,FI:1,BE:1,AT:1,NL:1,JP:1};
 const fams=()=>FAM[CID()]&&CO().regions.length>2&&!(S.const&&S.const.cfrac)?CID():null;
 const _pv=cVotePreview;cVotePreview=function(l){const k=fams();if(!k)return _pv.apply(this,arguments);const st=S.costit[l.id]||{stage:1};
- if(k==='AT'||k==='JP')return two(l);if(st.stage==='next2'&&['FI','BE','NL'].includes(k))return two(l);return simple(l)};
+ if(k==='AT'||k==='JP')return two(l);if(st.stage==='next2'&&['FI','BE','NL','NO'].includes(k))return two(l);return simple(l)};
 const _cs=costitStep;costitStep=function(id){const k=fams();if(!k)return _cs.apply(this,arguments);
  const l=getLaw(id);if(!l)return;const st=S.costit[id]||{stage:1,done:[]},cost=l.cap||2;
  if(S.cap<cost||!S.gov||S.gov.pm!==S.me||['ref','refc','wait','next','ratify'].includes(st.stage))return;S.cap-=cost;
@@ -137,7 +138,7 @@ const _cs=costitStep;costitStep=function(id){const k=fams();if(!k)return _cs.app
  if(k==='AT'){vt=two(l);if(!vt.pass)return fail(vt,'Servivano i due terzi del Nationalrat.');return l.fund?ref(vt,'Approvata con i due terzi. È una revisione totale: il prossimo trimestre decide il referendum.'):done(vt,'Approvata con i due terzi del Nationalrat.')}
  if(!again){vt=simple(l);if(!vt.pass)return fail(vt,'Manca la maggioranza per la prima approvazione.');
   if(k==='FI'&&vt.ch[0].yes>=Math.ceil(vt.ch[0].tot*5/6))return done(vt,'Approvata con i cinque sesti: è dichiarata urgente ed entra in vigore senza aspettare le elezioni.');
-  return next(vt,k==='SE'?'Primo sì del Riksdag. Dopo le elezioni il nuovo Riksdag dovrà votare lo stesso testo.':k==='DK'?'Primo sì del Folketing. Dopo le elezioni il nuovo Folketing dovrà confermarlo, poi si terrà il referendum.':k==='BE'?'La Camera dichiara aperta la revisione. Dopo le elezioni la nuova Camera deciderà con i due terzi.':k==='NL'?'Prima lettura approvata. Dopo le elezioni serviranno i due terzi.':'Primo sì dell’Eduskunta. Dopo le elezioni serviranno i due terzi.')}
+  return next(vt,k==='SE'?'Primo sì del Riksdag. Dopo le elezioni il nuovo Riksdag dovrà votare lo stesso testo.':k==='DK'?'Primo sì del Folketing. Dopo le elezioni il nuovo Folketing dovrà confermarlo, poi si terrà il referendum.':k==='BE'?'La Camera dichiara aperta la revisione. Dopo le elezioni la nuova Camera deciderà con i due terzi.':k==='NL'?'Prima lettura approvata. Dopo le elezioni serviranno i due terzi.':k==='NO'?'La proposta è depositata. Dopo le elezioni il nuovo Storting deciderà con i due terzi.':'Primo sì dell’Eduskunta. Dopo le elezioni serviranno i due terzi.')}
  if(k==='SE'){vt=simple(l);return vt.pass?done(vt,'Il nuovo Riksdag conferma lo stesso testo: la riforma è in vigore.'):fail(vt,'Il nuovo Riksdag non conferma il testo.')}
  if(k==='DK'){vt=simple(l);return vt.pass?ref(vt,'Il nuovo Folketing conferma. Il prossimo trimestre c’è il referendum: serve anche il sì del 40% di tutti gli elettori.'):fail(vt,'Il nuovo Folketing non conferma il testo.')}
  vt=two(l);return vt.pass?done(vt,'Confermata con i due terzi: la riforma è in vigore.'):fail(vt,'Dopo le elezioni servivano i due terzi.')};
@@ -190,7 +191,7 @@ window.presTx133=()=>{const r=pres();return r?'Presidenza '+r.y+': '+pn(r.p)+' �
 
 GUIDE131.push(()=>{const n=[],k=CID();
  n.push(['La seconda camera','In Italia, Stati Uniti, Svizzera, Paesi Bassi e Giappone una legge può passare in una camera e cadere nell’altra. '+(D[k]?D[k].how+' ':'')+'I Paesi Bassi rinnovano la Eerste Kamer nella primavera del 2027 e poi ogni quattro anni, il Giappone metà dei consiglieri nell’estate del 2028 e poi ogni tre: dopo quel voto il governo può trovarsi in minoranza. Sul bilancio la seconda camera non ti ferma. Trovi i seggi in Parlamento, scheda Aula.']);
- n.push(['Cambiare la Costituzione','Ogni Paese ha la sua procedura, scritta nella scheda Costituzione. In Danimarca, Svezia, Finlandia, Belgio e Paesi Bassi servono due approvazioni con le elezioni nel mezzo: la seconda la voterà il Parlamento nuovo. In Irlanda, Danimarca, Giappone e Svizzera decide poi un referendum.']);
+ n.push(['Cambiare la Costituzione','Ogni Paese ha la sua procedura, scritta nella scheda Costituzione. In Danimarca, Svezia, Norvegia, Finlandia, Belgio e Paesi Bassi servono due approvazioni con le elezioni nel mezzo: la seconda la voterà il Parlamento nuovo. In Irlanda, Danimarca, Giappone e Svizzera decide poi un referendum.']);
  if(k==='CH')n.push(['Popolo e Cantoni','In Svizzera i partiti di governo non sono una coalizione: ognuno vota secondo le sue idee, legge per legge. Riforme costituzionali e iniziative popolari richiedono la maggioranza dei votanti e quella dei Cantoni, 12 voti su 23: i Cantoni piccoli e rurali pesano quanto Zurigo. Contro una legge ordinaria basta la maggioranza dei votanti. La presidenza della Confederazione gira ogni anno: quando tocca a te scegli a che cosa dedicarla.']);
  return n});
 
