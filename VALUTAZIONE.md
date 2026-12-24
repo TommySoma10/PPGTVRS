@@ -219,6 +219,14 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 162
+Dati di Norvegia, Cechia e Romania confrontati con fonti ufficiali; regola dei tassi rifatta.
+**Forza dei partiti in Romania:** scarto medio dal voto nei distretti sceso da 1,8 a 0,5 punti. È una stima: il voto politico del 2024 per distretto non è stato trovato, si usano consigli provinciali e presidenziali.
+**Romania in quattro anni con un governo fermo:** prezzi da 0,1% a circa 2,5%; la crisi si riassorbe invece di durare tutta la legislatura.
+**Difficoltà:** 48 partite prima e 48 dopo, stesso ordine di grandezza (`bots/misura-v162-dati.txt`, otto partite per riga).
+**Anni delle leggi:** otto controllati su Wikipedia, otto giusti; gli altri restano a memoria.
+**Non verificati:** profili dei leader, posizioni dei partiti, quartieri delle città minori, debito norvegese.
+
 ## Stato alla versione 161
 Si sceglie chi essere: il leader in carica, sé stessi alla guida, un deputato che scala il partito, un attivista di città.
 **Scalata, 24 partite per casella:** chi ragiona arriva alla guida 24, 21 e 19 volte su 24 (facile, normale, difficile), in media dopo 3,6, 4,6 e 7,8 anni; chi gioca a caso 24, 22 e 11 volte. Misure in `bots/misura-v161-chisei.txt`.

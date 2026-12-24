@@ -5,8 +5,8 @@ ELAWS.cz06={...ELAWS.cz5,name:'Proporzionale in 14 regioni con il D’Hondt, sog
 mkCountry('CZ',{
  core:{name:'Repubblica Ceca',short:'Camera dei deputati',chamber:'Camera dei deputati',seats:200,gdp:8900,instab:1.1,rating:3,elaw:'cz5',thr:.05,term:4,elecT:15,pmTitle:'Primo Ministro',cur:'Kč',euro:false,
   sys:'Proporzionale in 14 regioni con soglia nazionale del 5%.',
-  econ:{gpot:2,ustar:3.2,g:1.8,u:2.9,i:2.7,debt:42,avgR:2.9,pol:3.75,base:4.4,basePrem:0},
-  spend:{san:7.8,ist:5,pen:8.6,wel:4.6,inf:4.6,dif:2.1,alt:9.5},tax:{tl:21.5,ti:4.2,iva:7.6,pat:.4,tal:6}},
+  econ:{gpot:2,ustar:3.2,g:1.8,u:3.1,i:2.1,debt:45.9,avgR:2.9,pol:3.75,base:4.4,basePrem:0},
+  spend:{san:9,ist:4.5,pen:8.5,wel:4.7,inf:4.5,dif:2.1,alt:8.2},tax:{tl:19.7,ti:4.4,iva:7.3,pat:.2,tal:9.5}},
  regions:[
   {id:'PRA',name:'Praga',seats:23,ks:[23],mix:{gio:1.2,cet:1.4,stu:1.4,imp:1.2,rur:.1},b:{CAN:-0.59,COD:0.52,CST:0.29,CPI:0.83,CSP:-0.35,CMO:-0.2,CSC:-0.51,CTO:0.87,CKD:-0.03}},
   {id:'STC',name:'Boemia centrale',seats:26,ks:[26],mix:{cet:1.1,imp:1.1},b:{CAN:0,COD:0.23,CST:0.25,CSP:0.08,CMO:0.31,CSC:-0.01,CTO:0.23,CKD:-0.17,CPI:0.35}},

@@ -4794,7 +4794,8 @@ function econStep(){
  e.gap=(e.gap+(e.g-gp)/4)*.92;
  const pit=c.econ.pit||2;e.i=Math.max(-1,.7*e.i+.3*pit+.35*e.gap+e.shockI);e.shockI*=.5;
  e.u=clamp(e.u-.1*(e.g-gp)+.06*(c.econ.ustar+M().ustar-e.u),1.5,30);
- e.pol=clamp(e.pol+(isEuro()?.05:.2)*(e.i-pit)+gauss()*.05,0,polMax());
+ /* moneta propria: i tassi inseguono un livello che dipende da prezzi e congiuntura, un passo alla volta */
+ e.pol=clamp(e.pol+(isEuro()?.05*(e.i-pit):clamp(.3*((c.econ.rn??3.25)+1.15*Math.min(3,e.i-pit)+.3*Math.max(0,e.i-pit-3)+.6*e.gap-e.pol),-Math.max(1,e.pol*.12),Math.max(1.25,e.pol*.15)))+gauss()*.05,0,polMax());
  M().prem*=.93;
  econDerived();
  e.avgR+= .06*(e.yld-e.avgR);
@@ -7990,7 +7991,7 @@ mkCountry('NO',{
  core:{name:'Norvegia',short:'Storting',chamber:'Storting',seats:169,gdp:5400,instab:1.05,rating:0,elaw:'nor',thr:.04,term:4,elecT:14,pmTitle:'Primo Ministro',cur:'kr',euro:false,
   sys:'Proporzionale in 19 contee, con 19 seggi di livellamento per chi supera il 4%.',
   econ:{gpot:1.5,ustar:4.1,g:1.4,u:4.5,i:3.4,debt:43,avgR:2.6,pol:4.5,base:3.9,basePrem:-25},
-  spend:{san:8.5,ist:6.2,pen:9.5,wel:10.5,inf:3.6,dif:3.0,alt:8},tax:{tl:18,ti:3.2,iva:8.4,pat:.7,tal:20}},
+  spend:{san:7.2,ist:4.7,pen:8.3,wel:10.2,inf:4.5,dif:3.0,alt:10.5},tax:{tl:19.2,ti:3.2,iva:7.3,pat:.7,tal:19.9}},
  regions:[
   {id:'OSL',name:'Oslo',seats:20,ks:1,mix:{gio:1.5,cet:1.3,stu:1.4,imp:1.2,rur:.1},b:{NRO:0.34,NMG:0.65,NSV:0.62,NVE:0.36,NHO:-0.23,NFP:-0.68,NSP:-1.68,NKF:-1.05,NAP:-0.14}},
   {id:'AKE',name:'Akershus, Østfold e Buskerud',seats:37,ks:3,mix:{cet:1.2,imp:1.1},b:{NHO:0.04,NVE:-0.06,NSP:0.12,NKF:-0.4,NFP:0.16,NRO:-0.04,NSV:-0.14,NAP:0.07,NMG:-0.14}},
@@ -8042,8 +8043,8 @@ ELAWS.cz06={...ELAWS.cz5,name:'Proporzionale in 14 regioni con il D’Hondt, sog
 mkCountry('CZ',{
  core:{name:'Repubblica Ceca',short:'Camera dei deputati',chamber:'Camera dei deputati',seats:200,gdp:8900,instab:1.1,rating:3,elaw:'cz5',thr:.05,term:4,elecT:15,pmTitle:'Primo Ministro',cur:'Kč',euro:false,
   sys:'Proporzionale in 14 regioni con soglia nazionale del 5%.',
-  econ:{gpot:2,ustar:3.2,g:1.8,u:2.9,i:2.7,debt:42,avgR:2.9,pol:3.75,base:4.4,basePrem:0},
-  spend:{san:7.8,ist:5,pen:8.6,wel:4.6,inf:4.6,dif:2.1,alt:9.5},tax:{tl:21.5,ti:4.2,iva:7.6,pat:.4,tal:6}},
+  econ:{gpot:2,ustar:3.2,g:1.8,u:3.1,i:2.1,debt:45.9,avgR:2.9,pol:3.75,base:4.4,basePrem:0},
+  spend:{san:9,ist:4.5,pen:8.5,wel:4.7,inf:4.5,dif:2.1,alt:8.2},tax:{tl:19.7,ti:4.4,iva:7.3,pat:.2,tal:9.5}},
  regions:[
   {id:'PRA',name:'Praga',seats:23,ks:[23],mix:{gio:1.2,cet:1.4,stu:1.4,imp:1.2,rur:.1},b:{CAN:-0.59,COD:0.52,CST:0.29,CPI:0.83,CSP:-0.35,CMO:-0.2,CSC:-0.51,CTO:0.87,CKD:-0.03}},
   {id:'STC',name:'Boemia centrale',seats:26,ks:[26],mix:{cet:1.1,imp:1.1},b:{CAN:0,COD:0.23,CST:0.25,CSP:0.08,CMO:0.31,CSC:-0.01,CTO:0.23,CKD:-0.17,CPI:0.35}},
@@ -8093,19 +8094,19 @@ ELAWS.ro96={...ELAWS.ro5,name:'Proporzionale con soglia del 3%',desc:'La legge r
 mkCountry('RO',{
  core:{name:'Romania',short:'Camera dei deputati',chamber:'Camera dei deputati',seats:331,gdp:2050,instab:1.35,rating:9,elaw:'ro5',thr:.05,term:4,elecT:11,pmTitle:'Primo Ministro',cur:'lei',euro:false,
   sys:'Proporzionale con soglia del 5% e 19 seggi riservati alle minoranze.',
-  econ:{gpot:2.3,ustar:5.4,g:-.3,u:5.9,i:7.9,debt:60.7,avgR:5.6,pol:6.5,base:6.9,basePrem:0},
-  spend:{san:5.2,ist:3.5,pen:8.3,wel:4.2,inf:6.2,dif:2.3,alt:8.5},tax:{tl:14.5,ti:2.4,iva:7.4,pat:.6,tal:6.5}},
+  econ:{gpot:2.3,ustar:5.6,g:-.3,u:6.7,i:7.9,debt:60.7,avgR:5.6,pol:6.5,rn:5,pit:3,base:6.9,basePrem:0},
+  spend:{san:5.2,ist:4,pen:9.9,wel:3.7,inf:4.8,dif:2.3,alt:10.9},tax:{tl:14.8,ti:2.7,iva:7,pat:.3,tal:10.8}},
  regions:[
-  {id:'BUC',name:'Bucarest e Ilfov',seats:34,mix:{gio:1.2,cet:1.5,stu:1.4,imp:1.3,rur:.1,agr:.1},b:{RUS:.6,RPS:-.1,RAU:-.25,RPN:0,RSO:0,RPO:0,RUD:-4}},
-  {id:'MUN',name:'Muntenia',seats:56,mix:{rur:1.2,pen:1.1,agr:1.2},b:{RPS:.25,RAU:.1,RUS:-.35,RPN:0,RSO:.1,RPO:.05,RUD:-4}},
-  {id:'OLT',name:'Oltenia',seats:31,mix:{rur:1.3,pen:1.2,agr:1.3},b:{RPS:.4,RAU:.05,RUS:-.6,RPN:0,RSO:.1,RUD:-4}},
-  {id:'DOB',name:'Dobrugia',seats:15,mix:{imp:1.1},b:{RPS:0,RAU:.2,RUS:0,RSO:.1,RUD:-4}},
-  {id:'MOL',name:'Moldavia',seats:67,mix:{rur:1.3,pre:1.3,agr:1.2},b:{RPS:.2,RAU:.15,RUS:-.25,RPN:-.05,RPO:.1,RUD:-4}},
-  {id:'TRA',name:'Transilvania',seats:41,mix:{cet:1.1,stu:1.2},b:{RPS:-.2,RAU:0,RUS:.25,RPN:.25,RUD:-.6}},
-  {id:'SIC',name:'Terra dei Siculi e Mureș',seats:17,mix:{rur:1.2,agr:1.2},b:{RPS:-.9,RAU:-.9,RUS:-1,RPN:-.8,RSO:-.9,RPO:-.8,RUD:2.4}},
-  {id:'CRI',name:'Crișana e Maramureș',seats:25,mix:{rur:1.1,lav:1.1},b:{RPS:0,RAU:-.1,RUS:-.25,RPN:.2,RUD:1.45}},
-  {id:'BAN',name:'Banato e Arad',seats:22,mix:{imp:1.2,lav:1.1},b:{RPS:-.15,RAU:.1,RUS:.3,RPN:.15,RUD:-1}},
-  {id:'DIA',name:'Romeni all’estero',seats:4,mix:{lav:1.6,pen:.4,gio:1.2},b:{RPS:-1.2,RAU:.7,RUS:.4,RPN:-.6,RSO:.3,RUD:-3}},
+  {id:'BUC',name:'Bucarest e Ilfov',seats:34,mix:{gio:1.2,cet:1.5,stu:1.4,imp:1.3,rur:.1,agr:.1},b:{RUS:-0.18,RPS:-0.92,RAU:-0.88,RPN:-1.39,RSO:0,RPO:0,RUD:-2.95}},
+  {id:'MUN',name:'Muntenia',seats:56,mix:{rur:1.2,pen:1.1,agr:1.2},b:{RPS:0.55,RAU:0.28,RUS:-0.1,RPN:0.19,RSO:0.1,RPO:0.05,RUD:-1.79}},
+  {id:'OLT',name:'Oltenia',seats:31,mix:{rur:1.3,pen:1.2,agr:1.3},b:{RPS:0.66,RAU:0.21,RUS:-0.46,RPN:0.02,RSO:0.1,RUD:-1.26}},
+  {id:'DOB',name:'Dobrugia',seats:15,mix:{imp:1.1},b:{RPS:0.49,RAU:0.87,RUS:0.75,RSO:0.1,RUD:-1.31,RPN:0.89}},
+  {id:'MOL',name:'Moldavia',seats:67,mix:{rur:1.3,pre:1.3,agr:1.2},b:{RPS:0.04,RAU:0.05,RUS:-0.03,RPN:0.2,RPO:0.1,RUD:-0.52}},
+  {id:'TRA',name:'Transilvania',seats:41,mix:{cet:1.1,stu:1.2},b:{RPS:0.09,RAU:0.29,RUS:0.67,RPN:0.47,RUD:2.62}},
+  {id:'SIC',name:'Terra dei Siculi e Mureș',seats:17,mix:{rur:1.2,agr:1.2},b:{RPS:-0.92,RAU:-0.86,RUS:-0.6,RPN:-0.69,RSO:-0.9,RPO:-0.8,RUD:4.01}},
+  {id:'CRI',name:'Crișana e Maramureș',seats:25,mix:{rur:1.1,lav:1.1},b:{RPS:-0.47,RAU:-0.51,RUS:-0.54,RPN:-0.05,RUD:3.19}},
+  {id:'BAN',name:'Banato e Arad',seats:22,mix:{imp:1.2,lav:1.1},b:{RPS:0.06,RAU:0.35,RUS:0.72,RPN:0.44,RUD:2.08}},
+  {id:'DIA',name:'Romeni all’estero',seats:4,mix:{lav:1.6,pen:.4,gio:1.2},b:{RPS:-1.81,RAU:-0.28,RUS:-0.74,RPN:-1.77,RSO:0.3,RUD:-1.86}},
   {id:'NAZ',name:'Minoranze nazionali',seats:19,fixed:'RMI'}],
  parties:[
   {id:'RAU',name:'Alleanza Patriottica Romena',leader:'George Simonescu',fam:'Destra nazionalista',color:'#d99a00',pos:[1,8,8],ch:6,tgt:35.6,seats:62},
@@ -9487,7 +9488,7 @@ CH2019:{base:'CH',label:'Svizzera 2019',sub:'Gli scioperi per il clima e quello 
  veto:{},gov:{pm:'UDC',cab:['PSS','PLR','CEN'],sup:[],sat:50}},
 NO1993:{base:'NO',label:'Norvegia 1993',sub:'Il governo laburista vuole portare il Paese in Europa, ma nelle campagne e sulla costa cresce il fronte del No. Tre donne guidano i tre partiti più grandi. Un anno dopo il voto decideranno i cittadini, con un referendum.',
  t0:-129,gdp:860,seats:165,elaw:'nor93',rating:0,turn:.76,
- econ:{gpot:3,ustar:5.2,g:2.9,u:5.9,i:2.3,debt:54,avgR:6.5,pol:6,base:6.5,basePrem:-10},keep:['ALT'],keepv:{ALT:{tgt:2,seats:1}},alias:{},bx:{NSP:{OSL:-.6,AKE:-.2},NKF:{}},
+ econ:{gpot:3,ustar:5.2,g:2.9,u:5.9,i:2.3,debt:54,avgR:6.5,pol:6,rn:5,base:6.5,basePrem:-10},keep:['ALT'],keepv:{ALT:{tgt:2,seats:1}},alias:{},bx:{NSP:{OSL:-.6,AKE:-.2},NKF:{}},
  parties:[['NAP','Partito Laburista di Norvegia','Gerd Holm Brandvik','Socialdemocrazia al governo','#d62d2d',[-4,-4,-6],4.5,36.9,63],
   ['NHO','Destra Moderata','Kaja Kolstad Falk','Conservatori europeisti','#1f5fb0',[5,2,-7],3.5,17,37],
   ['NSP','Unione Agraria di Centro','Anna Engen Langnes','Centro agrario contro l’Europa','#2f8a3c',[-2,3,8],6.5,16.7,11],
@@ -9533,7 +9534,7 @@ CZ2006:{base:'CZ',label:'Repubblica Ceca 2006',sub:'Due partiti da più di un te
  veto:{CSC:['COD','CKD','CVE','CSU'],COD:['CSD'],CVE:['CSC']},gov:{pm:'CSD',cab:['CKD','CSU'],sup:[],sat:44}},
 RO1996:{base:'RO',label:'Romania 1996',sub:'Sette anni dopo la caduta del regime il potere non ha mai cambiato mano. I prezzi corrono, le fabbriche di Stato chiudono e l’opposizione unita promette un contratto con i romeni: può essere la prima vera alternanza.',
  t0:-117,gdp:109000,seats:343,elaw:'ro96',rating:12,turn:.76,naz:15,
- econ:{gpot:1.5,ustar:7,g:3.9,u:7.3,i:38.8,debt:14,avgR:12,pol:35,rn:33,pit:18,base:30,basePrem:0},keep:['ALT','RMI'],keepv:{ALT:{tgt:18.3,seats:0},RMI:{seats:13}},alias:{RCD:'RUS',RSD:'RPN',RPM:'RSO',RPU:'RSO',RSM:'RPS'},amul:{RCD:.5,RSD:.6,RPM:.5,RPU:0,RSM:.6},bx:{RPU:{TRA:.9,SIC:.7,CRI:.4,MUN:-.6,OLT:-.6,MOL:-.5,BUC:-.6},RCD:{BAN:.2,TRA:.1}},
+ econ:{gpot:1.5,ustar:7,g:3.9,u:7.3,i:38.8,debt:10.6,avgR:12,pol:35,rn:33,pit:18,base:30,basePrem:0},keep:['ALT','RMI'],keepv:{ALT:{tgt:18.3,seats:0},RMI:{seats:13}},alias:{RCD:'RUS',RSD:'RPN',RPM:'RSO',RPU:'RSO',RSM:'RPS'},amul:{RCD:.5,RSD:.6,RPM:.5,RPU:0,RSM:.6},bx:{RPU:{TRA:.9,SIC:.7,CRI:.4,MUN:-.6,OLT:-.6,MOL:-.5,BUC:-.6},RCD:{BAN:.2,TRA:.1}},
  parties:[['RCD','Convenzione Democratica Romena','Emil Constantin','Coalizione di centrodestra','#1c5fb0',[4,1,-7],6,30.2,82],
   ['RPS','Democrazia Sociale Romena','Iosif Ilinescu','Ex comunisti al governo','#c8202a',[-5,3,2],4,21.5,117],
   ['RSD','Unione Socialdemocratica','Petru Romanescu','Riformisti di centrosinistra','#e0701a',[-1,-1,-6],4.5,12.9,43],
@@ -9544,7 +9545,7 @@ RO1996:{base:'RO',label:'Romania 1996',sub:'Sette anni dopo la caduta del regime
  veto:{RUD:['RPM','RPU','RSM'],RCD:['RPS','RPM','RPU','RSM'],RSD:['RPM','RSM']},gov:{pm:'RPS',cab:[],sup:['RSM','RPM','RMI'],sat:32}},
 RO2020:{base:'RO',label:'Romania 2020',sub:'Si vota in piena pandemia e la metà del Paese resterà a casa. Un governo liberale di minoranza sfida i socialdemocratici, crollati dopo tre anni di proteste contro la corruzione. Nessuno guarda un nuovo partito nato sui social.',
  t0:-21,gdp:1067,seats:330,elaw:'ro5',rating:9,turn:.32,naz:18,
- econ:{gpot:3,ustar:5.6,g:-3.6,u:6.1,i:2.6,debt:49.5,avgR:3.9,pol:1.5,base:3.2,basePrem:0},keep:['ALT','RMI'],keepv:{ALT:{tgt:7.7,seats:25},RMI:{seats:17}},alias:{RMP:'RPN',RPR:'RPS',RAL:'RPN'},amul:{RMP:.6,RPR:.6,RAL:.4},
+ econ:{gpot:3,ustar:5.6,g:-3.4,u:6.1,i:2.3,debt:47.2,avgR:3.9,pol:1.5,base:3.2,basePrem:0},keep:['ALT','RMI'],keepv:{ALT:{tgt:7.7,seats:25},RMI:{seats:17}},alias:{RMP:'RPN',RPR:'RPS',RAL:'RPN'},amul:{RMP:.6,RPR:.6,RAL:.4},
  parties:[['RPS','Unione Socialdemocratica Romena','Marcel Ciobanu','Socialdemocrazia conservatrice','#c8202a',[-4,4,2],4,28.9,123],
   ['RPN','Destra Liberale Romena','Ludovic Orbeanu','Centrodestra al governo','#e0c21a',[5,1,-6],4,25.2,82],
   ['RUS','Rinnova la Romania','Dan Barbulescu','Liberali anticorruzione','#1c5fb0',[4,-5,-8],5.5,15.4,30],
@@ -11574,7 +11575,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='161';
+window.GAME_VERSION='162';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -13526,10 +13527,16 @@ IT1994:9,IT2013:2.9,IT2018:2.2,IT1948:5,IT1976:9,IT2008:2.6,IT2022:8,
 DE1998:2.5,DE2005:3.3,DE2021:3.2,ES2011:9.7,ES2016:4.3,GR2012:9,GR2015:5.6,UK1997:3.5,UK2010:9.5,UK2017:2.5,
 PT2011:7.7,PT2015:4.4,NL2012:3.9,NL2017:-1.3,PL2015:2.6,AT2017:0.8,AT2019:-0.6,SE2018:-0.8,SE2022:-1.1,BE2010:4.1,IE2011:12,IE2020:-0.5,
 CA2015:0.1,CA2019:0,JP2009:9.8,JP2012:8.6,US1992:5.8,US2000:-1.5,US2008:6.6,US2016:4.4,US2020:6,US2024:7.3,
-DK2011:2.1,DK2019:-4.1,FI2011:1,NO1993:1.4,NO2021:0,CZ1998:4.3,CZ2006:2.2,RO1996:3.9,RO2020:9.2,FI2019:.9,CH2003:1.7,CH2019:-1.3,
+DK2011:2.1,DK2019:-4.1,FI2011:1,NO1993:1.4,NO2021:0,CZ1998:4.1,CZ2006:2.2,RO1996:3.6,RO2020:9.3,FI2019:.9,CH2003:1.7,CH2019:-1.3,
 FR2002:3.2,FR2007:2.6,FR2012:5.2,FR2017:3,FR2022:4.7};
 window.DEFSTART=DEF;
+/* tasso «normale» dove è lontano dal 3,25% usato per gli altri Paesi con moneta propria */
+const RN={JP:1.75,SE:2.25,DK:2.25,CH:.75,PL:4};
+Object.entries(C).forEach(([k,c])=>{const b=c.base||(c.scen?k.slice(0,2):k);if(!c.city&&c.econ&&c.econ.rn==null&&RN[b]!=null){const p=c.econ.pol;c.econ.rn=c.scen&&p>RN[b]+3?Math.round((p-1)*4)/4:RN[b]}});
 const sum=o=>Object.values(o).reduce((a,v)=>a+v,0);
+/* entrate totali vere dell'anno (Eurostat, % del PIL): le imposte dello scenario si scalano di conseguenza */
+const ENT={CZ1998:37.5,CZ2006:39.3,RO1996:29.6,RO2020:32.7};
+Object.entries(ENT).forEach(([k,v])=>{const c=C[k];if(!c||!c.tax)return;const f=v/sum(c.tax);c.tax=Object.fromEntries(Object.entries(c.tax).map(([a,x])=>[a,Math.round(x*f*100)/100]))});
 Object.entries(DEF).forEach(([k,target])=>{const c=C[k];if(!c||!c.spend||!c.tax||!c.econ)return;
  const spend=sum(c.spend),now=c.econ.avgR*c.econ.debt/100+spend-sum(c.tax),gap=now-target;
  if(Math.abs(gap)<.25)return;

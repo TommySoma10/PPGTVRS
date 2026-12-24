@@ -5,7 +5,7 @@ mkCountry('NO',{
  core:{name:'Norvegia',short:'Storting',chamber:'Storting',seats:169,gdp:5400,instab:1.05,rating:0,elaw:'nor',thr:.04,term:4,elecT:14,pmTitle:'Primo Ministro',cur:'kr',euro:false,
   sys:'Proporzionale in 19 contee, con 19 seggi di livellamento per chi supera il 4%.',
   econ:{gpot:1.5,ustar:4.1,g:1.4,u:4.5,i:3.4,debt:43,avgR:2.6,pol:4.5,base:3.9,basePrem:-25},
-  spend:{san:8.5,ist:6.2,pen:9.5,wel:10.5,inf:3.6,dif:3.0,alt:8},tax:{tl:18,ti:3.2,iva:8.4,pat:.7,tal:20}},
+  spend:{san:7.2,ist:4.7,pen:8.3,wel:10.2,inf:4.5,dif:3.0,alt:10.5},tax:{tl:19.2,ti:3.2,iva:7.3,pat:.7,tal:19.9}},
  regions:[
   {id:'OSL',name:'Oslo',seats:20,ks:1,mix:{gio:1.5,cet:1.3,stu:1.4,imp:1.2,rur:.1},b:{NRO:0.34,NMG:0.65,NSV:0.62,NVE:0.36,NHO:-0.23,NFP:-0.68,NSP:-1.68,NKF:-1.05,NAP:-0.14}},
   {id:'AKE',name:'Akershus, Østfold e Buskerud',seats:37,ks:3,mix:{cet:1.2,imp:1.1},b:{NHO:0.04,NVE:-0.06,NSP:0.12,NKF:-0.4,NFP:0.16,NRO:-0.04,NSV:-0.14,NAP:0.07,NMG:-0.14}},

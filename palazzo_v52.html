@@ -4767,7 +4767,8 @@ function econStep(){
  e.gap=(e.gap+(e.g-gp)/4)*.92;
  const pit=c.econ.pit||2;e.i=Math.max(-1,.7*e.i+.3*pit+.35*e.gap+e.shockI);e.shockI*=.5;
  e.u=clamp(e.u-.1*(e.g-gp)+.06*(c.econ.ustar+M().ustar-e.u),1.5,30);
- e.pol=clamp(e.pol+(isEuro()?.05:.2)*(e.i-pit)+gauss()*.05,0,polMax());
+ /* moneta propria: i tassi inseguono un livello che dipende da prezzi e congiuntura, un passo alla volta */
+ e.pol=clamp(e.pol+(isEuro()?.05*(e.i-pit):clamp(.3*((c.econ.rn??3.25)+1.15*Math.min(3,e.i-pit)+.3*Math.max(0,e.i-pit-3)+.6*e.gap-e.pol),-Math.max(1,e.pol*.12),Math.max(1.25,e.pol*.15)))+gauss()*.05,0,polMax());
  M().prem*=.93;
  econDerived();
  e.avgR+= .06*(e.yld-e.avgR);

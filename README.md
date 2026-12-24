@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 161** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 162** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -617,3 +617,9 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Con il tuo nome:** scegli nome, età e da dove vieni (dirigente, sindaco, volto televisivo, professore, sindacalista). Cambiano carisma, stile e unità del partito. Il vecchio leader resta e può sfidarti.
 - **Da deputato:** il partito lo guida il computer, campagne comprese. Due mosse a trimestre, tre dal 20% di iscritti; dal 30% puoi chiedere il congresso; dal 35% sei capogruppo. A ogni voto ti giochi il seggio. Otto episodi nuovi.
 - Prova nuova: `node bots/prova-chisei.js index.html`. File: `more154.js`, che usa la minoranza interna di `more125.js`.
+
+## v162 — Dati veri per Norvegia, Cechia e Romania, tassi credibili
+- **Conti pubblici dei tre Paesi da Eurostat e dalle previsioni della Commissione europea.** La Romania spendeva il 37% del PIL, ora circa il 42% (Eurostat: 43,4%). Debito ceco, disoccupazione romena, entrate e debiti degli scenari del 1996, 1998, 2006 e 2020 corretti.
+- **Forza dei partiti romeni regione per regione** ricavata dai voti nei distretti (consigli provinciali 2024 e presidenziali 2025).
+- **Banca centrale:** dove c'è moneta propria i tassi inseguono un livello che dipende da prezzi e congiuntura. Prima restavano alti anche con i prezzi fermi. Vale anche per Regno Unito, Stati Uniti, Giappone, Svezia, Danimarca, Polonia, Svizzera e Canada.
+- Prova nuova: `node bots/prova-dati-est.js index.html`.
