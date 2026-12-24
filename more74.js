@@ -25,6 +25,7 @@ const FIX={
  NL:{rule:'negative',sys:'Proporzionale puro in un unico collegio nazionale: basta lo 0,67% dei voti per un seggio. Le coalizioni si formano dopo il voto, con trattative lunghe, e quasi sempre hanno una maggioranza solida. La Prima Camera, eletta dalle province, non è simulata.'}
 };
 NOW.forEach(id=>{const c=C[id];if(!c)return;const f=FIX[id];if(!f)return;Object.assign(c,f)});
+['DK','FI'].forEach(b=>Object.keys(C).forEach(k=>{if(C[k].scen&&C[k].id===b){C[k].elaw=b==='DK'?'dk2':'fi';C[k].sys=ELAWS[C[k].elaw].name+'. '+ELAWS[C[k].elaw].desc}}));
 setOpt('DK','dk2');setOpt('FI','fi');setOpt('AT','at4');setOpt('SE','se4');setOpt('BE','be5');setOpt('IE','stv');setOpt('JP','jpm');
 /* sfiducia costruttiva: esiste solo in Germania, Spagna, Polonia e Belgio */
 ['FR','AT','IE','CA','JP','US'].forEach(k=>{if(CONST_DEF[k])CONST_DEF[k].constr=false});

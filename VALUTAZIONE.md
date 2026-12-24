@@ -219,6 +219,11 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 155
+Sei scenari nuovi. Seggi simulati contro veri (`tscen79.js`, 10 elezioni l'uno): Danimarca 2011 liberali 47/47, socialdemocratici 49/44; Finlandia 2019 socialdemocratici 37/40, nazionalisti 40/39; Svizzera 2019 destra 50/53, socialisti 38/39. Il partito guidato dal test perde voti perché il test non fa campagna.
+36 partite automatiche (`bots/misura-v155-scenari.txt`), nessun errore. Partito grande al primo voto, da una base del 20,5%: 23,9 in facile, 21,0 in normale, 19,3 in difficile.
+Limite noto: i partiti sotto il 3% prendono spesso zero seggi, perché il gioco usa regioni grandi e non i veri collegi.
+
 ## Stato alla versione 154
 Attacchi all'anno mentre governi, contando tutto: prima 0,6 in facile, 1,1 in normale, 1,0 in difficile; ora 2,4, 3,1 e 4,1 (24 partite, 8 Paesi, giocatore competente). In difficile l'obiettivo era 5-6: ne arrivano meno perché un attacco parte solo se c'è un fatto vero, e chi governa bene ne offre pochi.
 In difficile la guida del partito si perde 9 volte su 48 (v153: 5 su 48; v152: 5 su 24): differenza dentro il caso, ma da tenere d'occhio.

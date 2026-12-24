@@ -15,7 +15,7 @@ function rep(s,c){if(!/Mezzogiorno|Sud\b|aree interne/.test(s))return s;const a=
   .replace(/studenti del Sud/g,'studenti '+DI).replace(/Maggiorazione al Sud/g,'Maggiorazione '+AL)
   .replace(/Quota del 40% al Sud/g,'Quota del 40% '+AL).replace(/Copertura prima al Sud/g,'Copertura prima '+IN)
   .replace(/per il Mezzogiorno/g,'per '+NP).replace(/del Mezzogiorno/g,DI).replace(/al Mezzogiorno/g,AL).replace(/il Mezzogiorno/g,NP).replace(/Mezzogiorno/g,n)
-  .replace(/per il Sud\b/g,'per '+NP).replace(/del Sud\b/g,DI).replace(/al Sud\b/g,AL).replace(/nel Sud\b/g,IN)}
+  .replace(/per il Sud\b(?!-)/g,'per '+NP).replace(/(?<!Paesi )(?<!Corea )del Sud\b(?!-)/g,DI).replace(/al Sud\b(?!-)/g,AL).replace(/nel Sud\b(?!-)/g,IN)}
 window.terrApply=function(root){const c=base();if(c==='IT'||typeof document==='undefined'||!root)return 0;let n=0;
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode()){const pe=x.parentElement;if(pe&&pe.closest('script,style,textarea'))continue;const o=x.nodeValue;if(!/Mezzogiorno|Sud\b|aree interne/.test(o))continue;
   const r=rep(o,c);if(r!==o){x.nodeValue=r;n++}}return n};

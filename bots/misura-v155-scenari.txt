@@ -1,0 +1,9 @@
+Scenari v155: seggi simulati/veri guidando un partito minore (10 elezioni l'uno)
+DK2011 sim/reale: VE 48/47 SU 48/44 DF 28/22 RV 18/17 VG 14/16 EL 12/12 LA 5/9 KF 8/8 | governi {"VE":8,"SU":2}
+DK2019 sim/reale: SU 52/48 VE 39/43 DF 21/16 RV 19/16 VG 12/14 EL 10/13 KF 15/12 AL 7/5 NB 0/4 LA 5/4 | governi {"SU":8,"VE":2}
+FI2011 sim/reale: NK 46/44 SDF 45/42 PF 44/39 CE 29/35 SV 15/14 VL 12/10 SW 2/9 KR 8/6 | governi {"NK":3,"PF":3,"CE":1,"SDF":3}
+FI2019 sim/reale: SDF 40/40 PF 42/39 NK 33/38 CE 28/31 VL 25/20 SV 16/16 SW 6/9 KR 2/5 RB 2/0 | governi {"PF":5,"SDF":3,"CE":2}
+CH2003 sim/reale: UDC 59/55 PSS 59/52 PLR 35/36 CEN 36/28 VER 10/13 PLS 0/4 UDF 0/2 | governi {"UDC":4,"PSS":6}
+CH2019 sim/reale: UDC 49/53 PSS 36/39 PLR 38/29 VER 24/28 CEN 37/25 VLB 12/16 PBD 4/3 PEV 0/3 UDF 0/1 | governi {"UDC":8,"PLR":1,"CEN":1}
+36 partite (6 scenari, 3 difficoltà, partito grande e di opposizione, 2 legislature): 10281 finestre risposte, errori 0
+partito grande, voto iniziale 20.5 -> primo voto: facile 23.9, normale 21.0, difficile 19.3; opposizione 18.1 -> 22.0 / 18.7 / 17.9

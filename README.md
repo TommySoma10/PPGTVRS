@@ -110,7 +110,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 154** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 155** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -539,3 +539,11 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Mozione di sfiducia con l'emiciclo:** vedi chi vota, quali alleati sono in bilico e con quale probabilità; prima del voto puoi rassicurarli o parlare all'aula.
 - In Politica › Rapporti c'è l'elenco degli attacchi ricevuti e di come sono finiti.
 - Nuova prova: `node bots/prova-attacchi.js [index.html]`. File: `more144.js`.
+
+## v155 — Scenari storici per Danimarca, Finlandia e Svizzera
+- **Sei elezioni da rigiocare:** Danimarca 2011 e 2019, Finlandia 2011 e 2019, Svizzera 2003 e 2019. Ora tutti i 19 Paesi hanno almeno uno scenario (50 in tutto).
+- Per ognuno: partiti, seggi uscenti, governo, economia, deficit, leggi in vigore quell'anno, profilo dei leader. Partiti che oggi non ci sono più: Liberali svizzeri (2003), Partito Borghese Democratico (2019), Riforma Blu finlandese (2019).
+- I nomi veri sono nell'Excel: 51 righe nuove tra partiti e leader, 100 altri esponenti. Nessuna riga esistente è cambiata.
+- Voti, seggi e leader controllati sulle pagine di Wikipedia delle sei elezioni. Gli altri esponenti sono scelti a memoria per notorietà.
+- File: dati in `more65.js`, profili in `more90.js`, deficit in `more102.js`, nomi in `nomi_reali.py`.
+- Corretto: fuori dall'Italia «i Paesi del Sud» e «Sud-Est» diventavano la zona povera del Paese (per esempio «i Paesi della Finlandia orientale»).
