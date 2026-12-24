@@ -4,7 +4,7 @@ if(typeof S==='undefined')return;
 const on=()=>!!(S&&(S.screen==='gov'||S.screen==='ai')&&on0());
 const on0=()=>!!(S&&S.P&&S.P[S.me]&&!S.preview&&!S.over&&!S.hot&&!S.min125&&!S.dopo125&&!CO().city&&!(S.car&&S.car.phase==='loc')&&(!S.regime||S.regime==='dem'));
 const E_=s=>esc(String(s)),RN=Math.round,UN=v=>S.unity=clamp(S.unity+v,0,100),RV=v=>S.rival.str=clamp(S.rival.str+v,0,100);
-const D=()=>S.diff||'norm',FREQ={easy:.12,norm:.25,hard:.42};
+const D=()=>S.diff||'norm',FREQ={arc:.06,easy:.12,norm:.25,hard:.42};
 /* quanto rende ancora dare spazio o isolare la stessa persona: ogni anno senza farlo si recupera un gradino */
 const COI=[10,7,4,2],ISO=[15,10,6,3];
 const steps=k=>{const u=S.rival&&S.rival.use130&&S.rival.use130[k];return u?Math.max(0,u.n-Math.floor((S.t-u.t)/4)):0};
@@ -20,7 +20,7 @@ const MV={
  cena:{w:()=>S.unity<55?3:.6,s:6,tx:()=>'ha riunito a cena una parte dei tuoi parlamentari. Unità −2.',f:()=>UN(-2)},
  num:{w:()=>{const l=S.lastRes&&S.lastRes.nat?S.lastRes.nat[S.me]||0:0;return l&&(computeShares().nat[S.me]||0)<l*.9?3.5:0},s:7,tx:()=>'gira per il partito con il foglio dei sondaggi: «Eravamo più su».',f:()=>{}}};
 /* dopo un voto andato male chi ti sfida non aspetta: in difficile gli basta poca forza, in normale di più, in facile aspetta sempre */
-const MOM={easy:999,norm:55,hard:40};
+const MOM={arc:999,easy:999,norm:55,hard:40};
 function moment(){const L=S.lastRes;if(!L||!L.nat||S.mom130===L.t)return false;if(S.t-L.t>2){S.mom130=L.t;return false}if(S.ult||S.conto)return false;const p0=L.prevNat?L.prevNat[S.me]||0:0,v=L.nat[S.me]||0,lost=!!S.pm130&&govRole(S.me)<.5;
  if(!(lost||p0&&v<p0*.93)||S.rival.str<MOM[D()]||[S.modal,...S.queue].some(m=>m&&(m.kind==='sfida'||m.kind==='resa122')))return false;S.mom130=L.t;if(D()==='hard')S.viceT=S.vn130=L.t;
  S.rival.mv130={k:'mom',t:S.t,tx:'ha chiesto il congresso subito dopo il voto: «Se non ora, quando?»',s:0};
@@ -49,7 +49,7 @@ const _a=act;act=function(a,v){if(a!=='cong130')return _a.apply(this,arguments);
 /* ---------- la scheda ---------- */
 const _pt=partyTab;partyTab=function(){let h=_pt.apply(this,arguments);if(!on()||!S.rival)return h;
  const no=S.cap<1?'disabled':'',R=S.rival,mv=R.mv130&&S.t-R.mv130.t<=2?`<p style="margin-top:8px"><b>Ultima mossa.</b> ${E_(R.name)} ${E_(R.mv130.tx)} ${R.mv130.s?`<span class="chip dn">Forza +${R.mv130.s}</span>`:''}</p>`:'';
- return h.replace(/<button class="btn sm" data-a="rival" data-v="coinv"[^>]*>[\s\S]*?<\/button>\s*<button class="btn sm" data-a="rival" data-v="isola"[^>]*>[\s\S]*?<\/button>/,()=>`<button class="btn sm" data-a="rival" data-v="coinv" ${no}>Dai spazio · 1</button><button class="btn sm" data-a="rival" data-v="isola" ${no}>Isola · 1</button><button class="btn sm" data-a="cong130" data-v="apri" ${can()?'':'disabled'}>Vai al congresso</button></div>${mv}<p class="note" style="margin-top:8px">Dare spazio: forza −${gain('coinv')}, unità +3. Isolare: forza −${gain('isola')}, unità −${split()}. Rifarlo con la stessa persona rende ogni volta meno; dopo un anno torna a rendere di più. ${D()!=='easy'&&S.rival.str<65?'Un voto andato male gli darebbe almeno altri '+(D()==='hard'?12:10)+' punti, e da '+MOM[D()]+' chiederebbe subito il congresso. ':''}${can()?'Il congresso oggi: vinceresti circa '+RN(congP()*100)+' volte su 100.':E_(why())}</p><div>`)};
+ return h.replace(/<button class="btn sm" data-a="rival" data-v="coinv"[^>]*>[\s\S]*?<\/button>\s*<button class="btn sm" data-a="rival" data-v="isola"[^>]*>[\s\S]*?<\/button>/,()=>`<button class="btn sm" data-a="rival" data-v="coinv" ${no}>Dai spazio · 1</button><button class="btn sm" data-a="rival" data-v="isola" ${no}>Isola · 1</button><button class="btn sm" data-a="cong130" data-v="apri" ${can()?'':'disabled'}>Vai al congresso</button></div>${mv}<p class="note" style="margin-top:8px">Dare spazio: forza −${gain('coinv')}, unità +3. Isolare: forza −${gain('isola')}, unità −${split()}. Rifarlo con la stessa persona rende ogni volta meno; dopo un anno torna a rendere di più. ${!/arc|easy/.test(D())&&S.rival.str<65?'Un voto andato male gli darebbe almeno altri '+(D()==='hard'?12:10)+' punti, e da '+MOM[D()]+' chiederebbe subito il congresso. ':''}${can()?'Il congresso oggi: vinceresti circa '+RN(congP()*100)+' volte su 100.':E_(why())}</p><div>`)};
 const _hm=helpModal;helpModal=function(){let h=_hm.apply(this,arguments);const i=h.indexOf('<div><b>Le persone intorno a te</b>');if(i>=0)h=h.slice(0,i)+'<div><b>Chi vuole il tuo posto</b><p class="note" style="margin-top:2px">Nel partito c’è sempre qualcuno che punta alla guida, e non aspetta: gira le sezioni, dà interviste, invita a cena i parlamentari, sfrutta i sondaggi in calo. In facile si muove di rado, in difficile quasi un trimestre su due e sempre dove sei più debole. Dopo un voto andato male può chiedere subito il congresso: in difficile gli bastano 40 di forza, in normale 55. Puoi dare spazio alla sua area o isolarla, ma con la stessa persona rende ogni volta meno. Da 30 di forza in su puoi anche chiamare tu il congresso: prima è, più è facile vincerlo.</p></div>'+h.slice(i);return h};
 window.RIV130={MV,MOM,moment,step,gain,split,can,steps,on};
 })();

@@ -74,13 +74,13 @@ const plans=()=>S.plans||(S.plans=[]);
 /* camp: 1 solo in campagna, 2 sempre, assente solo tra un voto e l'altro */
 const ph=k=>PL[k].camp===2||!!PL[k].camp===inC();
 /* quanto un obiettivo colpisce un punto debole vero (0-1): gli avversari abili lo guardano, gli altri vanno a istinto */
-const SK=()=>({easy:0,norm:.2,hard:.8}[S.diff||'norm']),fit=(k,p)=>{try{return clamp(PL[k].fit?PL[k].fit(p):.3,0,1)}catch(e){return .3}};
+const SK=()=>({arc:0,easy:0,norm:.2,hard:.8}[S.diff||'norm']),fit=(k,p)=>{try{return clamp(PL[k].fit?PL[k].fit(p):.3,0,1)}catch(e){return .3}};
 const okp=x=>S.P[x.p]&&real(x.p)&&x.p!==S.me&&PIDS().includes(x.p)&&PL[x.k]&&ph(x.k)&&PL[x.k].c(x.p,x)&&(!x.q||(real(x.q)&&(x.k!=='cad'||govPartners().includes(x.q))));
 function addPlan(){const L=plans(),sh=computeShares().nat,busy=L.map(x=>x.p),cool=S.planC||{};const P=PIDS().filter(p=>p!==S.me&&real(p)&&!busy.includes(p)&&!(cool[p]>T())&&(sh[p]>=.035||partners().includes(p)));if(!P.length)return;
  const w=p=>(sh[p]||0)*(S.gov&&p===S.gov.pm?1.6:1)+(partners().includes(p)&&!inC()?.05:0)+Math.max(0,5-dist(p,S.me))*.02+RNG()*.09;const p=P.sort((a,b)=>w(b)-w(a))[0],sty=S.P[p].sty||'dial';
  const K=Object.keys(PL).filter(k=>ph(k)&&PL[k].c(p)&&!L.some(x=>x.k===k)&&(S.planL||{})[p]!==k).flatMap(k=>Array(Math.round((PL[k].w[sty]||0)*2*(1-SK()*.5+SK()*2*fit(k,p)))).fill(k));if(!K.length)return;const k=pick(K);L.push({p,k,pr:inC()?6+RNG()*18:4+RNG()*8,cl:0,t:S.t,...PL[k].tg(p)});S.planL=S.planL||{};S.planL[p]=k}
 const end=(x,c)=>{S.plans=plans().filter(y=>y!==x);S.planC=S.planC||{};S.planC[x.p]=inC()?T()+c/100:S.t+c};
-function tick(){if(!on()||inC()){return}const D={easy:.72,norm:1,hard:1.28}[S.diff||'norm'];
+function tick(){if(!on()||inC()){return}const D={arc:.5,easy:.72,norm:1,hard:1.28}[S.diff||'norm'];
  plans().slice().forEach(x=>{if(!okp(x))S.plans=S.plans.filter(y=>y!==x)});
  if(S.elecT-S.t<=1)return;
  if(plans().length<3&&S.t>=(S.planN||0)){addPlan();S.planN=S.t+1}

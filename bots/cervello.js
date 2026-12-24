@@ -9,7 +9,8 @@ const pop=()=>{const P=POP();return P};
 const val=l=>{const g=expandG(l.g||{}),P=pop();return GROUPS.reduce((a,x)=>a+(g[x.id]||0)*(P[x.id]||0),0)};
 const cost=l=>(l.cost||0)-(l.rev||0);
 const pmMe=()=>!!(S.gov&&S.gov.pm===S.me);
-const st=JOB.st,smart=st==='competente'||st==='opportunista';
+/* ragiona = competente, ma in campagna decide liste, stile, slogan e programma e sceglie la mossa che rende di più */
+const rag=JOB.st==='ragiona',st=rag?'competente':JOB.st,smart=st==='competente'||st==='opportunista';
 /* valore della situazione: voti, più un po' di unità interna e tenuta della maggioranza */
 const score=()=>{if(S.screen==='over')return -9;const low=pmMe()?Math.min(60,...govPartners().filter(p=>p!==S.me).map(p=>S.gov.psat[p]??60)):60;return mine()+S.unity*.0004+Math.min(0,(low-32))*.001+(pmMe()?approval()*.0003:0)};
 const tryAct=(b)=>{const keep=clone(),rnd=Math.random;let sc=0;try{for(let k=1;k<=2;k++){R0(k*999331);act(b.a,b.v);sc+=score()/2;S=JSON.parse(keep)}}catch(e){sc=-5}S=JSON.parse(keep);Math.random=rnd;return sc};
@@ -91,7 +92,21 @@ function oppose(){if(st==='inerte'||!S.gov)return;if(st==='ripetitivo'){if(Q()==
  rival();if(S.cap<1)return;
  if(st==='opportunista'){if(Q()%2)return;let g=0;while(S.cap>=1&&g++<3){const b=best(['pan','med']);if(!b)break;act(b.a,b.v);windows()}return}
  if(Q()%3===0){const M=moves(['pan']).filter(b=>/^oact|^miss|^opp/.test(b.a)&&!/nocon|sfid/i.test(b.v+b.t));if(M.length){const b=M[Math.floor(Math.random()*M.length)];act(b.a,b.v);windows();if(S.ui&&S.ui.pick)S.ui.pick=null}}}
-function campaign(){const c=S.camp;if(!c)return;if(X.c0==null)X.c0=mine();if(st==='inerte')return;let g=0;
+/* chi gioca a caso: preme pulsanti a caso, senza guardare a che cosa servono */
+function casoCamp(c){const regs=CO().regions.filter(r=>!r.fixed&&regionPresent(me(),r)),any=L=>L[Math.floor(Math.random()*L.length)],riv=PIDS().filter(p=>p!==S.me&&S.P[p]&&!S.P[p].np&&!S.P[p].fixed);let g=0;while(S.camp&&S.screen==='campaign'&&c.act>0&&g++<8){const k=Math.floor(Math.random()*5);try{k===0?campAction('rally',[any(regs).id,false]):k===1?campAction('theme',Math.floor(Math.random()*3)):k===2?campAction('attack',any(riv)):k===3?campAction2('door',any(regs).id):campAction('spot',any(GROUPS).id)}catch(e){}windows()}}
+/* prova una mossa su una copia della partita e dice quanti voti sposta */
+const rende=(f,j)=>{const js=j||clone(),rnd=Math.random;let v=-9;try{R0(77);f();v=mine()}catch(e){}S=JSON.parse(js);Math.random=rnd;return v};
+const meglio=L=>{let b=null,bv=-9;const j=clone();L.forEach(x=>{const v=rende(x,j);if(v>bv){bv=v;b=x}});return {f:b,v:bv}};
+const mineOf=p=>computeShares().nat[p]||0;
+function ragCamp(c){if(!c.rag){c.rag=1;for(const G of [['con','rin','fed'].map(k=>()=>act('lists',k)),['pos','agg','ter','med','dig'].map(k=>()=>act('camp2','style:'+k)),[0,1,2,3,4,5].map(k=>()=>act('cmslog',String(k)))]){meglio(G).f();windows()}
+  const L=progCands().map(x=>typeof x==='string'?x:x.id||x.key).filter(Boolean).sort(()=>Math.random()-.5).slice(0,10),v=L.map(k=>[k,rende(()=>commitProgram([k]))]).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]);if(v.length)try{commitProgram(v)}catch(e){X.err.push('programma '+e.message)}windows()}
+ if(window.SC155){act('mio155');windows()}
+ /* una volta a settimana confronta le mosse e poi gioca le migliori */
+ const regs=CO().regions.filter(r=>!r.fixed&&regionPresent(me(),r)).sort((a,b)=>b.seats-a.seats),cr=closeRegs().slice(0,3).map(x=>x.r.id),R=[...new Set([...cr,regs[c.week%regs.length].id,regs[0].id])].slice(0,4),riv=PIDS().filter(p=>p!==S.me&&S.P[p]&&!S.P[p].np&&!S.P[p].fixed).sort((x,y)=>mineOf(y)-mineOf(x))[0],j=clone();
+ const M=[...R.map(r=>()=>campAction('rally',[r,S.camp.funds>=3])),()=>campAction2('door',R[0]),()=>campAction('theme',c.week%3),()=>campAction('attack',riv)].map(f=>[f,rende(f,j)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ let g=0;while(S.camp&&S.screen==='campaign'&&S.camp.act>0&&g<M.length){M[g++]();windows()}
+ if(S.camp&&S.camp.funds>=2){const b=meglio([0,1,2].map(i=>GROUPS[(i*3+c.week)%GROUPS.length]).map(x=>()=>campAction('spot',x.id)));if(b.f)b.f();windows()}}
+function campaign(){const c=S.camp;if(!c)return;if(X.c0==null)X.c0=mine();if(st==='inerte')return;if(st==='caso')return casoCamp(c);if(rag)return ragCamp(c);let g=0;
  if(smart&&c.act>1&&X.cw!==S.t+'/'+c.week){X.cw=S.t+'/'+c.week;const x=(S.plans||[]).filter(x=>x.cl>0&&x.pr>=40).sort((a,b)=>b.pr-a.pr)[0];if(x){act('pi126','apri:'+x.p);if(S.modal&&S.modal.kind==='piano126'){act('pi126',x.cl>=2||x.kn?'c':'s')}windows()}}
  const regs=CO().regions.filter(r=>!r.fixed&&regionPresent(me(),r));
  while(S.camp&&S.screen==='campaign'&&c.act>0&&g++<8){const a=c.act;let r=regs[0].id;
@@ -102,26 +117,26 @@ function campaign(){const c=S.camp;if(!c)return;if(X.c0==null)X.c0=mine();if(st=
  if(S.camp&&S.camp.funds>=2&&smart){try{campAction('spot',GROUPS[(S.camp.week||0)%GROUPS.length].id)}catch(e){}windows()}}
 function formation(){const F=S.form;if(!F){return}
  /* chi e' invitato prova prima a chiedere la guida, come farebbe una persona; se va male entra lo stesso */
- if(F.invite){X.inv=(X.inv||0)+1;if(!F.invite.tec&&!F.b137){act('pm137','inv:me');if(!S.form||!S.form.invite||S.screen!=='formation'){X.lead=(X.lead||0)+1;return}}act('invite','1');return}
+ if(F.invite){X.inv=(X.inv||0)+1;if(!F.invite.tec&&!F.b137&&(st!=='caso'||Math.random()<.5)){act('pm137','inv:me');if(!S.form||!S.form.invite||S.screen!=='formation'){X.lead=(X.lead||0)+1;return}}act('invite',st==='caso'&&Math.random()<.5?'0':'1');return}
  if((F.order&&F.order[F.i]!==S.me)){nextFormateur();return}
  if(F.tries>=2){act('giveup');return}
- const maj=majority();let have=S.seats[S.me]||0;const c=PIDS().filter(p=>p!==S.me&&!S.P[p].np&&!S.P[p].fixed&&S.seats[p]>0&&!vetoed(p,S.me)).map(p=>({p,w:formW(p).w})).filter(x=>x.w>=46).sort((a,b)=>b.w-a.w);F.roles={};
+ const maj=majority();let have=S.seats[S.me]||0;const c=PIDS().filter(p=>p!==S.me&&!S.P[p].np&&!S.P[p].fixed&&S.seats[p]>0&&!vetoed(p,S.me)).map(p=>({p,w:formW(p).w})).filter(x=>x.w>=46).sort((a,b)=>b.w-a.w);F.roles={};if(st==='caso'){/* propone un governo a partiti scelti a caso, senza guardare numeri e rapporti */PIDS().filter(p=>p!==S.me&&!S.P[p].np&&!S.P[p].fixed&&S.seats[p]>0&&Math.random()<.4).forEach(p=>F.roles[p]='cab');c.length=0}
  for(const x of c){if(have>=maj)break;const bad=Object.keys(F.roles).some(q=>vetoed(q,x.p));if(bad)continue;F.roles[x.p]='cab';have+=S.seats[x.p]}
  const t=F.tries;act('propose');windows();if(S.screen==='formation'&&S.form===F&&F.tries===t)act('giveup')}
 const out=[];
 JOB.cs.forEach(cid=>{for(let k=(JOB.da||0)+1;k<=(JOB.da||0)+JOB.seeds;k++){JOB.k=k;R0(k*7919+cid.charCodeAt(0)*31+cid.charCodeAt(1)*7);
- const ps=C[cid].parties.filter(p=>!p.np&&!p.fixed);const og=C[cid].gov,fuori=ps.filter(p=>p.id!==og.pm&&!og.cab.includes(p.id)&&!(og.sup||[]).includes(p.id)).sort((a,b)=>b.tgt-a.tgt)[0];const pid=JOB.sz==='grande'?(ps.some(p=>p.id===og.pm)?og.pm:[...ps].sort((a,b)=>b.tgt-a.tgt)[0].id):JOB.sz==='opposizione'&&fuori?fuori.id:(ps.filter(p=>p.tgt>=4&&p.tgt<9&&p.id!==C[cid].gov.pm)[0]||ps[ps.length-1]).id;
+ if(JOB.st==='caso')R0(k*104729+cid.charCodeAt(0)*17+cid.charCodeAt(1)*3);const ps=C[cid].parties.filter(p=>!p.np&&!p.fixed);const og=C[cid].gov,fuori=ps.filter(p=>p.id!==og.pm&&!og.cab.includes(p.id)&&!(og.sup||[]).includes(p.id)).sort((a,b)=>b.tgt-a.tgt)[0];const pid=JOB.pid||(JOB.sz==='grande'?(ps.some(p=>p.id===og.pm)?og.pm:[...ps].sort((a,b)=>b.tgt-a.tgt)[0].id):JOB.sz==='opposizione'&&fuori?fuori.id:(ps.filter(p=>p.tgt>=4&&p.tgt<9&&p.id!==C[cid].gov.pm)[0]||ps[ps.length-1]).id);
  X={dopo:{},sfide:0,err:[],unk:[],unans:0,win:0,summit:{},c0:null};const el=[];let fell=false,aS=0,aN=0,amin=100,amax=0,t0,sh0;
  try{SETUP.cid=cid;SETUP.pid=pid;SETUP.mode=JOB.modo||'now';SETUP.diff=JOB.diff;act('start');S.diff=JOB.diff;S.wkmode=JOB.ritmo;S.wk=0;S.ui.tut=null;S.ui.intro101=0;t0=S.t;X.t0=t0;if(JOB.inizio)loseLead('Prova.',{k:'cong'});if(JOB.inizio==='new')windows();sh0=mine();
   let g=0,last=null;while(g++<9000&&S.screen!=='over'){
    windows();if(S.screen==='over')break;if(S.min125){minority();continue}
-   if(S.screen==='gov'||S.screen==='ai'){if(last&&last.pm==null){last.pm=pmMe();last.in=govRole(S.me)>0;if(el.length>=JOB.leg)break}
+   if(S.screen==='gov'||S.screen==='ai'){if(last&&last.pm==null){last.pm=pmMe();last.in=govRole(S.me)>0;last.s=S.seats[S.me]||0;if(el.length>=JOB.leg)break}
     if(pmMe()){const a=approval();aS+=a;aN++;amin=Math.min(amin,a);amax=Math.max(amax,a);govern()}else{if(aN&&!el.length)fell=true;X.qo=(X.qo||0)+1;oppose()}
     windows();if(S.screen==='gov'||S.screen==='ai')act('endq')}
    else if(S.screen==='campaign'){campaign();windows();if(S.screen==='campaign')endWeek()}
-   else if(S.screen==='results'){if(!last||last.t!==S.t){last={t:S.t,v:S.lastRes.nat[S.me]||0,c0:X.c0||0,pm:null};el.push(last);X.c0=null}else if(S.lastRes&&S.lastRes!==last.r)last.v=S.lastRes.nat[S.me]||0;last.r=S.lastRes;if(window.DISP152&&DISP152.can())act('disp152','si');startFormation()}
+   else if(S.screen==='results'){if(!last||last.t!==S.t){last={t:S.t,v:S.lastRes.nat[S.me]||0,c0:X.c0||0,pm:null};el.push(last);X.c0=null}else if(S.lastRes&&S.lastRes!==last.r)last.v=S.lastRes.nat[S.me]||0;last.r=S.lastRes;if(window.DISP152&&DISP152.can())act('disp152',st==='caso'?['si','att','no'][Math.floor(Math.random()*3)]:'si');startFormation()}
    else if(S.screen==='formation'){formation()}
    else{X.err.push('schermata '+S.screen);break}
   }}catch(e){X.err.push('partita: '+e.message+' '+String(e.stack).split('\n')[1])}
- out.push({cid,sh0,el:el.map(e=>({v:e.v,c0:e.c0,pm:e.pm,in:e.in})),inv:X.inv||0,lead:X.lead||0,over:S.screen==='over'?S.over.why:null,yrs:(S.t-t0)/4,app:aN?aS/aN:0,amin:aN?amin:0,amax,fell,sfide:X.sfide,conti:X.conti||0,rotti:X.rotti||0,arc:X.arc||0,pers:X.pers||0,voti:X.voti||0,tn:X.tn||0,vsrc:X.vsrc||{},premier:X.premier||0,att:X.att||0,sf:X.sf||0,colpi:X.colpi||0,sven:(S&&S.planF)||0,voci:X.voci||0,rq:X.rq||0,rs:X.rs||0,r40:X.r40||0,scene:X.scene||0,scop:X.scop||0,lost:(S.stats&&S.stats.lost125)||0,back:(S.stats&&S.stats.back)||0,founded:(S.stats&&S.stats.founded)||0,y1:X.y1,dopo:X.dopo,score:(()=>{try{return careerScore()}catch(e){return 0}})(),ult:X.ult||0,resa:X.resa||0,laws:S.stats.laws,unans:X.unans,unk:X.unk,win:X.win,err:X.err.slice(0,5)})}});
+ out.push({cid,sh0,el:el.map(e=>({v:e.v,c0:e.c0,pm:e.pm,in:e.in,s:e.s})),pid,inv:X.inv||0,lead:X.lead||0,over:S.screen==='over'?S.over.why:null,yrs:(S.t-t0)/4,app:aN?aS/aN:0,amin:aN?amin:0,amax,fell,sfide:X.sfide,conti:X.conti||0,rotti:X.rotti||0,arc:X.arc||0,pers:X.pers||0,voti:X.voti||0,tn:X.tn||0,vsrc:X.vsrc||{},premier:X.premier||0,att:X.att||0,sf:X.sf||0,colpi:X.colpi||0,sven:(S&&S.planF)||0,voci:X.voci||0,rq:X.rq||0,rs:X.rs||0,r40:X.r40||0,scene:X.scene||0,scop:X.scop||0,lost:(S.stats&&S.stats.lost125)||0,back:(S.stats&&S.stats.back)||0,founded:(S.stats&&S.stats.founded)||0,y1:X.y1,dopo:X.dopo,score:(()=>{try{return careerScore()}catch(e){return 0}})(),ult:X.ult||0,resa:X.resa||0,laws:S.stats.laws,unans:X.unans,unk:X.unk,win:X.win,err:X.err.slice(0,5)})}});
 SEND(out);

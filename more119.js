@@ -48,7 +48,7 @@ function shape(w){
   const cp=[...main.querySelectorAll('.btn.sm[data-a="cusprev"]')];if(cp.length>1){cp[0].textContent='Modifica o aggiungi partiti';cp.slice(1).forEach(x=>x.remove())}
   const m2=main.querySelector('.mkparty');if(m2)m2.classList.add('slim');
   lean((main.querySelector('[data-a="setm"]')||{parentNode:null}).parentNode,'o2');
-  lean((main.querySelector('[data-a="setd"]')||{parentNode:null}).parentNode,'o3')}
+  lean((main.querySelector('[data-a="setd"]')||{parentNode:null}).parentNode,'o2')}
  if(mk){mk.classList.add('slim');if(main)main.after(mk)}
  if(altri){const o=altri.querySelector('.opts');if(o)o.classList.add('o2');
   if(storiche){const d=storiche.querySelector('details');if(d){d.classList.add('det119');d.open=!!op().sfide;d.addEventListener('toggle',()=>{op().sfide=d.open});altri.appendChild(d);storiche.remove()}}}

@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 162** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 163** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -623,3 +623,11 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Forza dei partiti romeni regione per regione** ricavata dai voti nei distretti (consigli provinciali 2024 e presidenziali 2025).
 - **Banca centrale:** dove c'è moneta propria i tassi inseguono un livello che dipende da prezzi e congiuntura. Prima restavano alti anche con i prezzi fermi. Vale anche per Regno Unito, Stati Uniti, Giappone, Svezia, Danimarca, Polonia, Svizzera e Canada.
 - Prova nuova: `node bots/prova-dati-est.js index.html`.
+
+## v163 — Quattro livelli, scalata viva, promesse giuste
+- **Quattro livelli:** Arcade, Facile, Normale, Difficile. Le quote di riuscita dipendono dalla grandezza del partito e sono misurate: `node bots/quote.js index.html N=100` (risultati in `bots/misura-v163-livelli.txt`). Chi forma il governo cerca prima chi è cresciuto in campagna; in Arcade e Facile anche un'esclusione di principio può cedere.
+- **Scalata:** ogni trimestre tira un'aria diversa, con una mossa giusta e una sbagliata; un rivale interno può arrivare alla guida prima di te; tre alleati ricordano come li hai trattati, passano con l'avversario se li tradisci e, se vinci, li ritrovi nel partito. Diciassette episodi nuovi.
+- **Chi eri prima:** con il tuo nome o da deputato hai una mossa tutta tua (sindaco, professore, volto televisivo, dirigente, sindacalista), una volta per campagna o una volta l'anno.
+- **Promesse agli elettori:** quelle non realizzate pesano in proporzione al potere avuto. Prima bastava un trimestre da alleato per pagarle tutte per intero.
+- **Impegno con il partito all'opposizione:** sfiorare l'obiettivo, o crescere e restare fuori perché gli altri ti escludono, non porta più al congresso la prima volta. Corretto anche un difetto: alla prima elezione restare fuori dal governo toglieva 10 di unità pure a chi aveva guadagnato voti.
+- File: `more155.js`, `more156.js`. Prove nuove: `bots/prova-scalata.js`, `bots/prova-mossa.js`, `bots/prova-promesse.js`.

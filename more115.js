@@ -1,7 +1,7 @@
 /* ===== v130: una sola regola per il consenso (più sei cresciuto, più è difficile crescere) e una partita che si può perdere ===== */
 (function(){
 /* leg = quanto si può crescere al massimo in una legislatura, camp = in una campagna (quote di voto, per un partito grande) */
-window.BR={leg:{easy:.10,norm:.07,hard:.05},camp:{easy:.10,norm:.07,hard:.045},min:.04,anchor:.5};
+window.BR={leg:{arc:.14,easy:.10,norm:.07,hard:.05},camp:{arc:.135,easy:.10,norm:.07,hard:.045},min:.04,anchor:.5};
 const D=()=>S.diff||'norm';
 const share=()=>computeShares().nat[S.me]||0;
 const live=()=>!!(S&&S.P&&S.P[S.me]&&(S.screen==='gov'||S.screen==='ai'||S.screen==='campaign')&&!S.preview);
@@ -46,13 +46,13 @@ const _fg=formGov;formGov=function(){const was=before(),r=_fg.apply(this,argumen
 /* ---------- si può perdere: il partito chiede conto dei risultati ---------- */
 const last=()=>S.lastRes&&S.lastRes.nat?S.lastRes.nat[S.me]||0:null;
 const _qr=quarterRival;quarterRival=function(){
- try{initRival();const l=Math.max(last()||0,(S.startShare||0)*.85),v=share(),R=S.rival,k={easy:.7,norm:1,hard:1.25}[D()];
+ try{initRival();const l=Math.max(last()||0,(S.startShare||0)*.85),v=share(),R=S.rival,k={arc:.5,easy:.7,norm:1,hard:1.25}[D()];
   if(l&&l>.01){const q=v/l;R.str=clamp(R.str+(q<.7?4.5:q<.85?2.5:q<.95?.8:q>1.08?-2:-.6)*(q<1?k:1),0,100)}
   if(S.stats.out>=1&&!govRole(S.me)&&((S.startShare||0)>=.12||S.stats.qPM>0))R.str=clamp(R.str+(.5+.7*Math.min(3,S.stats.out))*k,0,100);
   if(S.unity<45)R.str=clamp(R.str+1.2*k,0,100)}catch(e){}
  return _qr.apply(this,arguments)};
 const _pl=postElectionLeaders;postElectionLeaders=function(prev,now){const r=_pl.apply(this,arguments);
- try{initRival();const m=now[S.me]||0,w=prev?prev[S.me]||m:m,q=w?m/w:1,R=S.rival,k={easy:.7,norm:1,hard:1.25}[D()];
+ try{initRival();const m=now[S.me]||0,w=prev?prev[S.me]||m:m,q=w?m/w:1,R=S.rival,k={arc:.5,easy:.7,norm:1,hard:1.25}[D()];
   if(q<.75){R.str=clamp(R.str+24*k,0,100);S.unity=clamp(S.unity-8*k,0,100)}else if(q<.92){R.str=clamp(R.str+10*k,0,100);S.unity=clamp(S.unity-3*k,0,100)}
   const seats=S.seats?S.seats[S.me]||0:0;S.stats.noSeats=seats<=0?(S.stats.noSeats||0)+1:0;if(seats>0){S.stats.noSeatMsg=0;S.stats.hadSeats=1}}catch(e){}
  return r};

@@ -54,7 +54,7 @@ const _act=act;let inside=0;
 act=function(a,v){
  if(a==='start'){const su={cid:SETUP.cid,pid:SETUP.pid,mode:SETUP.mode,diff:SETUP.diff||'norm'};const r=_act.apply(this,arguments);try{if(S){S.su=su;ensure()}}catch(e){}return r}
  if(a==='again'){const u=S&&S.su;if(!u)return _act.call(this,'newgame');SETUP.cid=u.cid;SETUP.mode=u.mode;SETUP.pid=u.pid;SETUP.diff=u.diff;
-  if(v==='opp'){SETUP.pid=rivalOf();SETUP.mode='now'}if(v==='hard')SETUP.diff={easy:'norm',norm:'hard'}[u.diff]||'hard';if(v==='easy')SETUP.diff={hard:'norm',norm:'easy'}[u.diff]||'easy';
+  if(v==='opp'){SETUP.pid=rivalOf();SETUP.mode='now'}if(v==='hard')SETUP.diff={arc:'easy',easy:'norm',norm:'hard'}[u.diff]||'hard';if(v==='easy')SETUP.diff={hard:'norm',norm:'easy',easy:'arc'}[u.diff]||'arc';
   const r=act('start');if(typeof window.scrollTo==='function')window.scrollTo(0,0);return r}
  if(a==='endweek'&&S&&S.camp&&S.screen==='campaign'&&S.camp.week===1&&!S.camp.chk){S.camp.chk=1;const L=missing().filter(x=>x.once);if(L.length&&typeof document!=='undefined'){S.modal={kind:'chk116'};render();return}}
  if(a==='chkgo'){S.modal=null;const cm=CM();cm.tab='pro';render();window.scrollTo(0,0);return}
@@ -64,10 +64,10 @@ act=function(a,v){
  try{const r=_act.apply(this,arguments);if(s0!=null&&S&&S.P&&(S.screen==='gov'||S.screen==='ai'))noteMove((computeShares().nat[S.me]||0)-s0,top(l0));return r}finally{inside--}};
 /* il partito più forte che non era al governo con te */
 function rivalOf(){const me_=S.su.pid;const l=S.plist.filter(p=>p!==me_&&S.P[p]&&!S.P[p].np&&!S.P[p].fixed&&(C[S.su.cid].parties||[]).some(q=>(q[0]||q.id)===p));const g=C[S.su.cid].gov||{};const o=l.filter(p=>g.pm!==p&&!(g.cab||[]).includes(p));const nat=S.lastRes&&S.lastRes.nat||computeShares().nat;const P=(o.length?o:l).sort((a,b)=>(S.P[b].tgt||nat[b]||0)-(S.P[a].tgt||nat[a]||0));return P[0]||me_}
-const DN={easy:'facile',norm:'normale',hard:'difficile'};
+const DN={arc:'arcade',easy:'facile',norm:'normale',hard:'difficile'};
 function againCard(){const u=S.su;if(!u||!C[u.cid])return '';const riv=rivalOf(),harder=u.diff!=='hard';const bad=(S.stats.won||0)===0;
  const b=(v,t,d,p)=>`<button class="btn ${p?'pri':''}" data-a="again" data-v="${v}"><b>${t}</b><span>${d}</span></button>`;
- return `<div class="lbl" style="margin-top:8px">Ci riprovi?</div><div class="stack" style="gap:8px">${b('same','Ricomincia da qui',E(pn(u.pid)||'')+' · '+E(C[u.cid].name)+' · '+DN[u.diff],1)}${riv&&riv!==u.pid?b('opp','Passa dall’altra parte','Guida '+E(pn(riv))+' nello stesso Paese'):''}${harder&&!bad?b('hard','Più difficile','Stesso partito, livello '+DN[{easy:'norm',norm:'hard'}[u.diff]]):u.diff!=='easy'?b('easy','Più facile','Stesso partito, livello '+DN[{hard:'norm',norm:'easy'}[u.diff]]):''}</div>`}
+ return `<div class="lbl" style="margin-top:8px">Ci riprovi?</div><div class="stack" style="gap:8px">${b('same','Ricomincia da qui',E(pn(u.pid)||'')+' · '+E(C[u.cid].name)+' · '+DN[u.diff],1)}${riv&&riv!==u.pid?b('opp','Passa dall’altra parte','Guida '+E(pn(riv))+' nello stesso Paese'):''}${harder&&!bad?b('hard','Più difficile','Stesso partito, livello '+DN[{arc:'easy',easy:'norm',norm:'hard'}[u.diff]]):u.diff!=='arc'?b('easy','Più facile','Stesso partito, livello '+DN[{hard:'norm',norm:'easy',easy:'arc'}[u.diff]]):''}</div>`}
 function electCard(){const h=(S.ra&&S.ra.h)||[];if(!h.length)return '';
  return `<div class="lbl" style="margin-top:8px">Le tue elezioni</div><table class="tbl"><tbody>${h.map(x=>`<tr><td>${E(seasonLabel(x.t))}${x.y?`<br><span class="note">${E(GN[x.y.g].name)}: ${E(x.y.y)}</span>`:''}</td><td class="r">${pct(x.v)}<br><span class="note">${x.s} seggi</span></td><td class="r ${x.d>0?'ok':'ko'}">${sg(x.d)}</td></tr>`).join('')}</tbody></table>`}
 const _ro=renderOver;renderOver=function(){let h=_ro.apply(this,arguments);try{

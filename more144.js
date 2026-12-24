@@ -2,7 +2,7 @@
 (function(){
 if(typeof S==='undefined')return;
 const E_=s=>esc(String(s)),pick=a=>a[Math.floor(RNG()*a.length)],RN=Math.round,ed=n=>(/^E/.test(n)?'ed ':'e ')+n,P_=p=>RN(p*100)+'%';
-const D=()=>S.diff||'norm',HARM=()=>({easy:.6,norm:1,hard:1.35}[D()]);
+const D=()=>S.diff||'norm',HARM=()=>({arc:.4,easy:.6,norm:1,hard:1.35}[D()]);
 const on=()=>!!(S&&S.screen==='gov'&&S.gov&&S.gov.pm===S.me&&window.PLAN126&&PLAN126.on());
 const all=v=>GROUPS.forEach(g=>gm(S.me,g.id,v)),UN=v=>S.unity=clamp(S.unity+v,0,100),CR=v=>window.ORG121&&ORG121.add(S.me,'cre',v),cre=()=>window.ORG121?ORG121.get(S.me).cre:54;
 const RE=(p,v)=>S.rel[p]=clamp((S.rel[p]||0)+v,-60,60),L_=p=>S.P[p].leader,GN=g=>((GROUPS.find(x=>x.id===g)||{}).name||'').toLowerCase().replace(/\biva\b/,'IVA');
@@ -37,7 +37,7 @@ const grounds=()=>{const A=st();return Object.keys(WHY).filter(k=>!(A.cool[k]>S.
 
 /* ---------- quando ----------
    per trimestre, oltre a mozioni sui ministri, voci e inchieste che c'erano già */
-const RATE={easy:.38,norm:.85,hard:1};
+const RATE={arc:.2,easy:.38,norm:.85,hard:1};
 function due(){const A=st();if(S.t-(S.gov.since||0)<1||S.elecT-S.t<1)return false;const low=approval()<40?1.2:1;return RNG()<RATE[D()]*low*(S.t-A.last<=0?0:1)}
 function launch(k){const A=st(),L=grounds(),p=foe();if(!p||!L.length)return false;let y=k&&L.find(x=>x.k===k);if(!y){const t=L.reduce((a,x)=>a+x.w,0);let r=RNG()*t;y=L[L.length-1];for(const x of L){r-=x.w;if(r<=0){y=x;break}}}
  A.last=S.t;A.lp=p;A.n++;A.cool[y.k]=S.t+4;if(y.u)y.u();const m={kind:'att144',p,k:y.k,h:clamp(y.h+Math.min(3,A.ign)*.06,0,.95),g:y.g,t:y.t,tx:y.tx(p),fx0:[y.fix[0],y.fix[1]],wk:S.wk||0,res:null};
@@ -45,8 +45,8 @@ function launch(k){const A=st(),L=grounds(),p=foe();if(!p||!L.length)return fals
 let FIX=null,FID=0;
 /* dopo un salvataggio la funzione del rimedio si ricostruisce dal motivo; se il motivo non c'è più, vale un rimedio semplice */
 const fixOf=m=>{if(FIX&&FID===m.fid)return FIX;try{const c=st().cool[m.k],y=WHY[m.k]();if(y&&y.fix[0]===m.fx0[0])return y.fix[2]}catch(e){}return ()=>{m.g.forEach(g=>satG({[g]:2}));return 'Il rimedio arriva in pochi giorni, e la polemica perde forza.'}};
-const pMer=m=>clamp(.42+cre()*.0055-m.h*.42+(S.P[S.me].sty==='tec'?.08:0)+({easy:.1,norm:0,hard:-.06}[D()]),.1,.9);
-const pCon=m=>clamp(.5+(me().ch-S.P[m.p].ch)*.075-m.h*.12+(S.P[S.me].sty==='aggr'?.08:0)+({easy:.08,norm:0,hard:-.05}[D()]),.1,.88);
+const pMer=m=>clamp(.42+cre()*.0055-m.h*.42+(S.P[S.me].sty==='tec'?.08:0)+({arc:.14,easy:.1,norm:0,hard:-.06}[D()]),.1,.9);
+const pCon=m=>clamp(.5+(me().ch-S.P[m.p].ch)*.075-m.h*.12+(S.P[S.me].sty==='aggr'?.08:0)+({arc:.12,easy:.08,norm:0,hard:-.05}[D()]),.1,.88);
 const hurt=(m,k)=>{const x=k*HARM();m.g.forEach(g=>satG({[g]:-1.6*x}));all(-.014*x)};
 function choose(k){const m=S.modal;if(!m||m.kind!=='att144'||m.res!=null)return;const A=st(),n=L_(m.p);if(k==='fix'&&S.cap<1)return;const a=window.FX123?FX123.read():null,g0=approval();let ok=0;
  if(k==='mer'){if(RNG()<pMer(m)){ok=1;CR(2);all(.012);gm(m.p,'cet',-.03);m.res='Rispondi con date e cifre, senza alzare la voce. '+n+' cambia domanda, poi argomento.'}else{hurt(m,1);CR(-2);m.res='Le tue cifre sono giuste, ma nessuno le ricorda. Resta in mente solo la frase di '+n+'.'}}
@@ -58,7 +58,7 @@ function choose(k){const m=S.modal;if(!m||m.kind!=='att144'||m.res!=null)return;
  A.h=[{t:S.t,p:m.p,n:m.t,r:k,ok},...A.h].slice(0,8);logm('Attacco di '+n+': '+m.lab.toLowerCase()+(k==='ign'?'':ok?', funziona':', non funziona')+'.')}
 
 /* ---------- la sfiducia al governo: si vede chi vota e si può ancora fare qualcosa ---------- */
-const SF={easy:[34,.09],norm:[40,.15],hard:[44,.24]};
+const SF={arc:[30,.05],easy:[34,.09],norm:[40,.15],hard:[44,.24]};
 const collegial=()=>!!(window.collegial110&&collegial110());
 const pDef=(q,b)=>{const s=S.gov.psat[q]??60;return s>=34?0:clamp(.25+(34-s)*.025+(b||0),0,.85)};
 function count(def){const yesP=foes().concat(def),by={},pv={};let yes=0,no=0;order().forEach(p=>{const n=S.seats[p]||0;if(!n)return;const y=yesP.includes(p);if(!y&&p!==S.me&&!govPartners().includes(p)&&!(S.gov.sup||[]).includes(p)){by[p]='a';pv[p]=[0,0,n];return}by[p]=y?'y':'n';pv[p]=y?[n,0,0]:[0,n,0];y?yes+=n:no+=n});

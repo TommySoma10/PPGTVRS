@@ -26,7 +26,7 @@ window.PPL124={list:ppl,heir,allies,TR,add:mk,by,loyal:()=>ppl().filter(p=>p.b>=
 const _cp=window.congP;window.congP=()=>clamp(_cp()+allies(),.05,.9);
 
 /* ---------- ogni trimestre ---------- */
-function tick(){if(!on())return;ppl();const fall=(()=>{const l=S.lastRes&&S.lastRes.nat?S.lastRes.nat[S.me]||0:S.startShare||0,v=computeShares().nat[S.me]||0;return l?clamp(1-v/l,0,.5):0})(),D={easy:.7,norm:1,hard:1.25}[S.diff||'norm'];
+function tick(){if(!on())return;ppl();const fall=(()=>{const l=S.lastRes&&S.lastRes.nat?S.lastRes.nat[S.me]||0:S.startShare||0,v=computeShares().nat[S.me]||0;return l?clamp(1-v/l,0,.5):0})(),D={arc:.5,easy:.7,norm:1,hard:1.25}[S.diff||'norm'];
  S.ppl.forEach(p=>{const x=minOf(p),r=busy(p);
   if(p.min&&!x&&S.gov&&S.gov.pm===S.me){bo(p,-16);pl(p,10)}p.min=!!x;
   bo(p,(S.unity-60)*.03+(r?.8:p.st>52?-1.2:-.5)-fall*3+(p.her?.8:0));

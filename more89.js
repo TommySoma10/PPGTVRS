@@ -1,6 +1,6 @@
 /* ===== v93: il consenso dipende davvero da ciò che fai (campagna, opposizione, governo) ===== */
 (function(){
-window.CONS={camp:3.0,dm:{easy:.193,norm:.168,hard:.147},theme:.5,opp:4,tv:1.5,dec:.82,role:.02,law:.03};
+window.CONS={camp:3.0,dm:{arc:.23,easy:.193,norm:.168,hard:.147},theme:.5,opp:4,tv:1.5,dec:.82,role:.02,law:.03};
 let MUL=1;
 const mine=p=>typeof S!=='undefined'&&S&&p===S.me;
 const _camp=camp,_gm=gm;
@@ -41,6 +41,6 @@ act=function(a,v){
 })();
 
 /* v106: la difficoltà facile non regala più la campagna */
-(function(){const _C=CPB;CPB=function(){return ({easy:1.85,norm:1.7,hard:1.35})[(S&&S.diff)||'norm']};
-const _D=DIFF;DIFF=function(){const d=_D(),e=(S&&S.diff)==='easy';return e?{ai:d.ai*1.12,mk:d.mk*1.15,ins:d.ins*1.15}:d};
+(function(){const _C=CPB;CPB=function(){return ({arc:2.1,easy:1.85,norm:1.7,hard:1.35})[(S&&S.diff)||'norm']};
+const _D=DIFF;DIFF=function(){const d=_D(),e=S&&/^(arc|easy)$/.test(S.diff);return e?{ai:d.ai*1.12,mk:d.mk*1.15,ins:d.ins*1.15}:d};
 const _ng=newGame;newGame=function(){const r=_ng.apply(this,arguments);try{if(S&&S.camp&&S.diff==='easy'&&S.camp.funds>0)S.camp.funds=Math.max(1,S.camp.funds-1)}catch(e){}return r}})();

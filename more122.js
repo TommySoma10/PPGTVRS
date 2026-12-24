@@ -3,7 +3,7 @@
 const E_=s=>esc(s),pc=x=>fmt1(x*100)+'%';
 /* q = voti di oggi rispetto all'ultima elezione, ap = gradimento, w = trimestri di pazienza;
    el = calo che apre la resa dei conti anche per un alleato di governo, lost = calo che la apre a chi perde anche Palazzo */
-const KD={easy:{q:.68,ap:28,w:3,el:.7,lost:.84,rec:.3},norm:{q:.8,ap:33,w:2,el:.8,lost:.92,rec:.35},hard:{q:.85,ap:36,w:2,el:.87,lost:.96,rec:.4}};
+const KD={arc:{q:.55,ap:22,w:4,el:.6,lost:.78,rec:.25},easy:{q:.68,ap:28,w:3,el:.7,lost:.84,rec:.3},norm:{q:.8,ap:33,w:2,el:.8,lost:.92,rec:.35},hard:{q:.85,ap:36,w:2,el:.87,lost:.96,rec:.4}};
 const K=()=>KD[S.diff||'norm']||KD.norm;
 const on=()=>!!(S&&S.P&&S.P[S.me]&&!S.preview&&!S.over&&!S.seg&&!S.hot&&S.elecT!=null&&!CO().city&&!(S.car&&S.car.phase)&&((S.startShare||0)>=.08||(S.stats.qPM||0)>0));
 const pm=()=>!!(S.gov&&S.gov.pm===S.me);
@@ -28,7 +28,7 @@ const _sc=sfidaChoose;sfidaChoose=function(k){
 /* ---------- mentre governi ---------- */
 const bad=()=>nowV()<lastV()*K().q||approval()<K().ap;
 const goals=()=>{const v=nowV(),l=lastV(),a=approval(),k=K();return {gv:Math.min(l*(k.q+.05),v+Math.max(.012,(l-v)*k.rec)),ga:Math.min(Math.max(k.ap+3,a+6),46)}};
-const fail=(tx,mod)=>{initRival();const R=S.rival;S.ult=null;S.badQ=0;S.ultCD=S.t+4;R.str=clamp(Math.max(R.str+20,72),0,100);S.congMod=mod;if((S.diff||'norm')!=='easy')S.viceT=leg();
+const fail=(tx,mod)=>{initRival();const R=S.rival;S.ult=null;S.badQ=0;S.ultCD=S.t+4;R.str=clamp(Math.max(R.str+20,72),0,100);S.congMod=mod;if(!/arc|easy/.test(S.diff||'norm'))S.viceT=leg();
  openModal({kind:'msg',kick:'Direzione del partito',t:'Il partito vuole cambiare capo',tx:tx+' '+R.name+' ha le firme per il congresso straordinario.'});openModal({kind:'sfida',res:null})};
 function tick(){
  if(!canOust()){S.badQ=0;S.ult=null;return}
@@ -57,7 +57,7 @@ const _st=startCampaign;startCampaign=function(){try{if(on())S.pre122={pm:pm()||
 const _eq2=endQuarter;endQuarter=function(){if(S&&S.gov&&pm())S.pmT122=S.t;return _eq2.apply(this,arguments)};
 const _fg=formGov;formGov=function(){const r=_fg.apply(this,arguments);try{const p=S.pre122,L=S.lastRes;if(p&&L&&L.nat&&L.t===S.t&&!S.over){S.pre122=null;const v=L.nat[S.me]||0,d=p.v?v/p.v:1,k=K();
   if(on()&&!S.conto&&govRole(S.me)<.5&&(p.pm&&d<k.lost||p.r>=.5&&d<k.el)){initRival();S.rival.str=clamp(Math.max(S.rival.str,45+(1-d)*80),0,100);S.congMod=-Math.max(0,1-d-.1)*.35;openModal({kind:'resa122',d,v,p:p.v,pm:p.pm})}}}catch(e){console.log('122r',e.message)}return r};
-const L_=m=>1-m.d,canSv=m=>m.d>=((S.diff||'norm')==='easy'?.45:.6)&&!(S.svT122!=null&&S.svN122===(S.stats.elections||0)-1);
+const L_=m=>1-m.d,canSv=m=>m.d>=(/arc|easy/.test(S.diff||'norm')?.45:.6)&&!(S.svT122!=null&&S.svN122===(S.stats.elections||0)-1);
 const pCol=m=>clamp(.25+(cre()-50)*.008+(me().ch-5)*.03-(L_(m)-.2)*.6,.05,.6);
 function resaDo(k){const m=S.modal;if(!m||m.kind!=='resa122'||m.res)return;const R=S.rival;
  if(k==='cong'){S.modal={kind:'sfida',res:null};sfidaChoose('cong');return}

@@ -3,13 +3,13 @@
 const on=()=>{const r=S&&S.lastRes;return !!(r&&S.disp&&S.disp.e===r.t)};
 const v=()=>on()?S.disp.v:'';
 /* quanto è probabile che chi forma il governo accolga anche chi si è fatto avanti senza essere indispensabile */
-const P0={easy:.75,norm:.55,hard:.35};
+const P0={arc:.9,easy:.75,norm:.55,hard:.35};
 const can=()=>{if(!S||S.screen!=='results'||!S.lastRes||S.preview||S.direct||(window.collegial110&&collegial110())||(S.regime&&S.regime!=='dem'))return false;
  const m=S.seats[S.me]||0;if(m<=0)return false;const L=PIDS().filter(p=>!S.P[p].np&&!S.P[p].fixed);const top=L.reduce((a,p)=>(S.seats[p]||0)>(S.seats[a]||0)?p:a,L[0]);return top!==S.me&&(S.seats[top]||0)<majority()};
 const _wi=willing;willing=function(p,f){const w=_wi.apply(this,arguments);return w&&p===S.me&&f!==S.me&&v()==='si'?clamp(w+10,0,100):w};
 const _ai=aiCoalition;aiCoalition=function(f,ex){const d=v();if(!d||f===S.me)return _ai.apply(this,arguments);
  if(d==='no')return _ai.call(this,f,[...(ex||[]),S.me]);
- const co=_ai.apply(this,arguments);if(d!=='si'||!co||f==='TEC'||co.cab.includes(S.me)||(ex||[]).includes(S.me)||!(S.seats[S.me]>0)||S.disp.r>P0[S.diff||'norm']||willing(S.me,f)<44||[f,...co.cab].some(p=>vetoed(p,S.me)))return co;
+ const co=_ai.apply(this,arguments);if(d!=='si'||!co||f==='TEC'||co.cab.includes(S.me)||(ex||[]).includes(S.me)||!(S.seats[S.me]>0)||S.disp.r>(window.ENTRA155?ENTRA155():P0[S.diff||'norm'])||(S.diff!=='arc'&&willing(S.me,f)<44)||[f,...co.cab].some(p=>vetoed(p,S.me)))return co;
  /* entri tu, ed esce chi non serve più ai numeri: prima il più lontano da chi guida */
  const sup=(co.sup||[]).filter(p=>p!==S.me);let cab=[...co.cab,S.me];co.cab.slice().sort((a,b)=>dist(b,f)-dist(a,f)).forEach(p=>{const c=cab.filter(x=>x!==p);if(dist(p,f)>=dist(S.me,f)&&confidence(f,c,sup).pass)cab=c});
  return confidence(f,cab,sup).pass?{...co,cab,sup}:co};

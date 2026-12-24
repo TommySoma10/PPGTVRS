@@ -21,12 +21,12 @@ function io(){const P=me(),old={n:P.leader,ch:P.ch,pos:[...P.pos]},b=BG[ME().bg]
 const R=[[0,'Deputato semplice'],[20,'Responsabile di settore'],[35,'Capogruppo']];
 const ruolo=a=>a.out?'Fuori dal Parlamento':a.min?'Ministro':[...R].reverse().find(r=>a.f>=r[0])[1];
 /* chi parte dall'ultimo banco cresce più piano di chi ha già guidato il partito */
-const passo=(f0,f)=>f>f0?f0+(f-f0)*({easy:.66,hard:.38}[S.diff]||.5):f;
+const passo=(f0,f)=>f>f0?f0+(f-f0)*({arc:.8,easy:.66,hard:.38}[S.diff]||.5):f;
 const mosse=a=>{if(a.min&&!(S.gov&&(S.gov.pm===a.p||(S.gov.cab||[]).includes(a.p)))){a.min=0;logm(a.you.nm+' lascia il ministero: '+S.P[a.p].name+' non è più al governo.')}return 2+(!a.out&&a.f>=20?1:0)};
 function dep(){const p=S.me,P=me(),pr=N().prof(P),old={n:P.leader,ch:P.ch,pos:[...P.pos]},b=BG[ME().bg]||BG.sin,camp=S.screen==='campaign'?S.camp:null,ge=JSON.stringify(P.gm),log=S.log.length;
  S.dopo125={why:'',k:'scal',scal:1,you:{nm:nome(),ch:clamp(carisma()-.5,0,10),prof:profilo(P)},ldr:{n:old.n,ch:old.ch,sty:pr.sty},tried:0};
  N().enter();const a=A(),Q=S.P[p];Object.assign(Q,pr);Q.ch=old.ch;Q.gm=JSON.parse(ge);S.log.splice(0,Math.max(0,S.log.length-log));
- Object.assign(a,{scal:1,due:1e9,f:11+b[2].f,n:2,mod:({easy:0,hard:-.13}[S.diff]!=null?{easy:0,hard:-.13}[S.diff]:-.07),cd:-1e9,perse:0,out:0,min:0,v0:share(p),nom:a.you.nm});
+ Object.assign(a,{scal:1,due:1e9,f:11+b[2].f,n:2,mod:({arc:.04,easy:0,norm:-.07,hard:-.13}[S.diff||'norm']),cd:-1e9,perse:0,out:0,min:0,v0:share(p),nom:a.you.nm});
  logm(a.you.nm+', '+b[0].toLowerCase()+', entra nel gruppo di '+Q.name+'. Il partito lo guida '+old.n+'.');
  if(camp){S.camp=camp;S.screen='campaign';a.primo=1;voto(null);S.queue=[];S.modal=a.notte;a.notte=null}}
 /* il voto: la campagna la fa il computer, tu ti giochi il seggio */
@@ -56,7 +56,7 @@ const list=S0=>[...X,...S0.filter(s=>['intervista','corteggio','tessere','giovan
 const CF=30,CP=6,libero=a=>a.f>=CF&&S.t>=a.cd;
 function speak(k){const m=S.modal,a=A();if(!m||m.kind!=='cong125'||m.res||!a)return;const x=N().SP().find(q=>q[0]===k);if(!x)return;const nm=S.P[a.p].name,ln=LD().leader;
  if(RNG()<N().prob(x[2])){a.un+=4;N().back(true);const pm=S.gov&&S.gov.pm===S.me;S.stats.scal=(S.stats.scal||0)+1;S.modal={kind:'cong125',t:'Il partito è tuo',kk:'Congresso',res:'La sala si alza prima della fine dello spoglio. '+ln+' ti porge la mano, poi il microfono. '+(pm?'Con il partito prendi anche il governo.':'Da oggi la linea di '+nm+' la decidi tu.')+(a.deb?' Chi ti ha portato fin qui ha già chiesto un appuntamento.':'')}}
- else{a.perse++;a.cd=S.t+CP;a.f=clamp(a.f*({easy:.75,hard:.55}[S.diff]||.65),8,60);a.un-=4;S.modal={kind:'cong125',t:'Non è bastato',kk:'Congresso',res:ln+' resta alla guida. Metà dei tuoi cambia posto a sedere durante il discorso finale. Potrai riprovare in '+seasonLabel(Math.floor(a.cd)).toLowerCase()+'.'}}}
+ else{a.perse++;a.cd=S.t+CP;a.f=clamp(a.f*({arc:.85,easy:.75,hard:.55}[S.diff]||.65),8,60);a.un-=4;S.modal={kind:'cong125',t:'Non è bastato',kk:'Congresso',res:ln+' resta alla guida. Metà dei tuoi cambia posto a sedere durante il discorso finale. Potrai riprovare in '+seasonLabel(Math.floor(a.cd)).toLowerCase()+'.'}}}
 function doM(k,x){const a=A();if(k==='congr'&&!S.modal&&libero(a))S.modal={kind:'cong125'};else if(k==='vai'&&!S.modal){S.modal={kind:'esci154'}}else if(k==='resta')S.modal=null;else if(k==='nonora'&&S.modal&&S.modal.kind==='cong125'&&!S.modal.res)S.modal=null}
 
 /* ---------- schermata ---------- */

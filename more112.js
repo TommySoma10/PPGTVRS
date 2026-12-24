@@ -1,6 +1,6 @@
 /* ===== v128: equilibrio — ripetere rende meno, le leggi saturano, governare logora, il deficit presenta il conto ===== */
 (function(){
-window.BAL={opp:2.2,soft:{easy:.45,norm:.36,hard:.3},rep:.55,pool:.3,law:.22,hurt:1.6,wear:.014,wearMax:.24,defTol:2,prem:3,sat:.12};
+window.BAL={opp:2.2,soft:{arc:.5,easy:.45,norm:.36,hard:.3},rep:.55,pool:.3,law:.22,hurt:1.6,wear:.014,wearMax:.24,defTol:2,prem:3,sat:.12};
 const t_=()=>Math.floor(S.t);
 const B=()=>{if(!S.bal)S.bal={use:{},q:{},law:0,def0:E().def,t:t_()};return S.bal};
 window.balState=B;

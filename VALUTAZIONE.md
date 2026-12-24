@@ -219,6 +219,21 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 163
+Quattro livelli tarati sulla grandezza del partito, 100 partite per casella, chi ragiona (`bots/misura-v163-livelli.txt`):
+
+| Livello | Primo partito guida | Chi insegue guida | Medio entra al governo | Piccolo cresce di un terzo |
+|---|---|---|---|---|
+| Arcade | 91% | 90% | 88% | 92% |
+| Facile | 80% | 73% | 67% | 67% |
+| Normale | 73% | 52% | 50% | 40% |
+| Difficile | 52% | 35% | 35% | 26% |
+
+**A caso** (primo, insegue, medio, piccolo): Arcade 73, 51, 45, 55; Facile 62, 31, 20, 21; Normale 40, 15, 17, 3; Difficile 24, 9, 10, 7. Il primo partito resta avvantaggiato anche giocando male.
+**Scalata entro otto anni:** 90, 77, 58, 31%; a caso 27, 14, 6, 5% (prima, senza limite di otto anni, si vinceva quasi sempre anche a caso).
+**Promesse:** si pagano in proporzione al potere avuto; sfiorare l'impegno con il partito non porta al congresso la prima volta.
+**Limiti:** nella scalata chi gioca a caso riesce meno di quanto previsto (previsto circa 50, 33, 17, 4%). I giocatori automatici non sono persone. In Paesi con esclusioni forti (Belgio, Spagna, Romania) o con governi di un solo partito il partito medio fatica di più.
+
 ## Stato alla versione 162
 Dati di Norvegia, Cechia e Romania confrontati con fonti ufficiali; regola dei tassi rifatta.
 **Forza dei partiti in Romania:** scarto medio dal voto nei distretti sceso da 1,8 a 0,5 punti. È una stima: il voto politico del 2024 per distretto non è stato trovato, si usano consigli provinciali e presidenziali.

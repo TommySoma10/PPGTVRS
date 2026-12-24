@@ -56,7 +56,7 @@ const okC=x=>P6.okp(x)&&(!x.q||real(x.q))&&(!x.r||!!RN(x.r));
 
 /* ---------- ogni settimana ---------- */
 const st=()=>S.camp.v129||(S.camp.v129={tw:0,hits:0});
-const DF=()=>({easy:.75,norm:.92,hard:1.05}[S.diff||'norm']),MAXP=()=>({easy:1,norm:2,hard:3}[S.diff||'norm']);
+const DF=()=>({arc:.55,easy:.75,norm:.92,hard:1.05}[S.diff||'norm']),MAXP=()=>({arc:1,easy:1,norm:2,hard:3}[S.diff||'norm']);
 const busy=()=>(S.modal&&S.modal.kind!=='msg'?1:0)+(S.queue||[]).filter(m=>m.kind!=='msg').length;
 function start(){if(!on())return;const v=st();if(v.on)return;v.on=1;
  /* chi stava lavorando contro di te non smette perché si vota: cambia bersaglio */

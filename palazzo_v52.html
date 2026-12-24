@@ -1604,9 +1604,9 @@ function promStatus(id){const pr=S.prog;if(!pr)return 'wait';const b=pr.base,c=S
  if(id.startsWith('C:'))return S.passed.includes(id)?'kept':'wait';return 'wait'}
 function promLabel(st){return {kept:'Mantenuta','kept?':'Rispettata finora',wait:'Da realizzare',broken:'Tradita','broken?':'A rischio',partial:'In parte'}[st]}
 function evalProgram(){const pr=S.prog;if(!pr||pr.done)return;pr.done=true;const ruled=S.stats.qPM>0&&pr.ruled;if(!pr.ruled)return;
- let k=0,b=0;pr.list.forEach(id=>{let st=promStatus(id);if(st==='kept?')st='kept';if(st==='broken?'||st==='wait')st='broken';if(st==='partial')st='kept';const g=expandG(promG(id));
-  if(st==='kept'){k++;Object.entries(g).forEach(([x,v])=>{if(v>0)gm(S.me,x,.025)})}else{b++;Object.entries(g).forEach(([x,v])=>{if(v>0)gm(S.me,x,-.035)})}});
- ch(S.me,.12*k-.22*b);logm('Bilancio della legislatura: '+k+' promesse mantenute, '+b+' tradite.');newsAdd('event',{t:me().name+': '+k+' promesse mantenute su '+pr.list.length,c:b?b+' impegni disattesi':'Programma rispettato'},2.2);
+ let k=0,b=0,bw=0;pr.list.forEach(id=>{let st=promStatus(id);const w=window.PESO156?PESO156(id):1;if(st==='kept?')st='kept';if(st==='broken?'||st==='wait')st='broken';if(st==='partial')st='kept';const g=expandG(promG(id));
+  if(st==='kept'){k++;Object.entries(g).forEach(([x,v])=>{if(v>0)gm(S.me,x,.025)})}else{b++;bw+=w;Object.entries(g).forEach(([x,v])=>{if(v>0)gm(S.me,x,-.035*w)})}});
+ ch(S.me,.12*k-.22*bw);logm('Bilancio della legislatura: '+k+' promesse mantenute, '+b+' tradite.');newsAdd('event',{t:me().name+': '+k+' promesse mantenute su '+pr.list.length,c:b?b+' impegni disattesi':'Programma rispettato'},2.2);
  openModal({kind:'msg',kick:'Le promesse',t:k+' promesse mantenute su '+pr.list.length,tx:'Alla fine della legislatura gli elettori fanno i conti. '+(b?'Le promesse tradite ti costano credibilità tra chi ci aveva creduto.':'Hai mantenuto tutto: la tua credibilità cresce.')})}
 function promiseWarn(d){if(!S.prog||!S.prog.list.includes('tax_no'))return '';const b=S.prog.base;return Object.keys(TAX).some(k=>d[k]-b[k]>.15)?'<p class="note ko">Questa manovra aumenta le tasse: tradiresti la promessa «Nessun aumento delle tasse».</p>':''}
 
@@ -1920,7 +1920,7 @@ function aiCoalition(f,exclude){
   let spread=0;for(let i=0;i<mem.length;i++)for(let j=i+1;j<mem.length;j++)spread=Math.max(spread,dist(mem[i],mem[j]));
   const yes=mem.reduce((a,p)=>a+S.seats[p],0);
   const allies=CO().coal?others.filter(o=>sameCoal(o,f)&&!mem.includes(o)&&(S.seats[o]||0)>=3).length:0;
-  const score=mem.length*8+spread*3+Math.max(0,yes-majority())*.02+allies*25;
+  const score=mem.length*8+spread*3+Math.max(0,yes-majority())*.02+allies*25+(window.CERCA155?CERCA155(mem):0);
   if(!best||score<best.score)best={score,cab:mem.slice(1)};
  }
  return best;
@@ -1943,7 +1943,7 @@ function startCampaign(N,elecT){
  S.elecT=elecT;S.t=elecT;
  const sh=computeShares().nat;
  S.progDraft=[];if(S.prog&&!S.prog.done)evalProgram();S.prog=null;
- S.camp={agenda:Math.floor(RNG()*AGENDA.length),week:1,N,act:3,funds:Math.round(4+(sh[S.me]||0)*40)+(S.diff==='easy'?3:S.diff==='hard'?-1:0),pick:null,debate:Math.max(2,Math.ceil(N*.65)),wlog:[],polls:null};
+ S.camp={agenda:Math.floor(RNG()*AGENDA.length),week:1,N,act:3,funds:Math.round(4+(sh[S.me]||0)*40)+(S.diff==='arc'?5:S.diff==='easy'?3:S.diff==='hard'?-1:0),pick:null,debate:Math.max(2,Math.ceil(N*.65)),wlog:[],polls:null};
  S.sal=[1,1,1];
  PIDS().forEach(p=>{S.P[p].camp={};S.P[p].gm={}});
  S.screen='campaign';
@@ -2191,7 +2191,7 @@ function formGov(pm,cab,sup,offers){
  const won=pm===S.me;
  if(won){if(S.stats.lost>0)unlock('comeback');S.stats.won++;if(S.stats.won>=1)unlock('win1');if(S.stats.won>=3)unlock('win3');if((S.startShare??1)<.10)unlock('outsider');S.stats.lossStreak=0;S.unity=clamp(S.unity+15,0,100)}
  const inGov=won||cab.includes(S.me);
- if(!inGov&&afterVote&&!S.lastRes.counted){S.lastRes.counted=true;S.stats.lost++;const mine=S.lastRes.nat[S.me]||0;if(S.prevMine!=null&&mine>S.prevMine+.005){S.stats.lossStreak=0;S.unity=clamp(S.unity+4,0,100)}else if(S.prevMine==null||mine<S.prevMine-.01){S.stats.lossStreak++;S.unity-=10}else S.unity-=4}
+ if(!inGov&&afterVote&&!S.lastRes.counted){S.lastRes.counted=true;S.stats.lost++;const mine=S.lastRes.nat[S.me]||0;if(S.prevMine==null&&S.startShare>0)S.prevMine=S.startShare;if(S.prevMine!=null&&mine>S.prevMine+.005){S.stats.lossStreak=0;S.unity=clamp(S.unity+4,0,100)}else if(S.prevMine==null||mine<S.prevMine-.01){S.stats.lossStreak++;S.unity-=10}else S.unity-=4}
  if(afterVote)S.prevMine=S.lastRes.nat[S.me]||0;
  S.screen=won?'gov':'ai';S.tab='pan';
  const names=[pm,...cab].filter(x=>x!=='TEC').map(pn).join(', ')||'nessun partito nel governo';
@@ -2322,8 +2322,8 @@ function fpTab(){initForeign();const F=S.fp;const pm=S.gov&&S.gov.pm===S.me;cons
  h+=`<div class="card"><h3>Iniziative del governo</h3>${pm?`<div class="opts">${FPACT.map(([k,t,d])=>`<button class="btn" data-a="fpa" data-v="${k}" ${S.cap<1||F.done[k]===S.t?'disabled':''}><b>${t} · 1</b><span>${d}</span></button>`).join('')}</div>`:'<p class="note">La politica estera la conduce il governo. Da qui puoi seguire come cambiano i rapporti del Paese.</p>'}</div>${euCard()}</div>`;
  return h}
 
-function DIFF(){return ({easy:{ai:.8,mk:.75,ins:.75},norm:{ai:1,mk:1,ins:1},hard:{ai:1.2,mk:1.3,ins:1.3}})[(S&&S.diff)||'norm']}
-function setupExtra(){const d=SETUP.diff||'norm';return `<h3 style="margin-top:6px">Difficoltà</h3><div class="opts">${[['easy','Facile','Avversari meno aggressivi, mercati e alleati più pazienti.'],['norm','Normale','L’equilibrio pensato per il gioco.'],['hard','Difficile','Avversari agguerriti, mercati nervosi, alleati litigiosi.']].map(([k,t,x])=>`<button class="btn ${d===k?'on':''}" data-a="setd" data-v="${k}"><b>${t}</b><span>${x}</span></button>`).join('')}</div><button class="btn sm ${SETUP.tut!==false?'on':''}" data-a="sett" style="margin-top:8px">Consigli della guida: ${SETUP.tut!==false?'sì':'no'}</button>`}
+function DIFF(){return ({arc:{ai:.7,mk:.6,ins:.6},easy:{ai:.8,mk:.75,ins:.75},norm:{ai:1,mk:1,ins:1},hard:{ai:1.2,mk:1.3,ins:1.3}})[(S&&S.diff)||'norm']}
+function setupExtra(){const d=SETUP.diff||'norm';return `<h3 style="margin-top:6px">Difficoltà</h3><div class="opts o2">${[['arc','Arcade','Cinque azioni a settimana e i consigli dello staff. Gli avversari perdonano quasi tutto.'],['easy','Facile','Avversari meno aggressivi, mercati e alleati più pazienti.'],['norm','Normale','L’equilibrio pensato per il gioco.'],['hard','Difficile','Avversari agguerriti, mercati nervosi, alleati litigiosi.']].map(([k,t,x])=>`<button class="btn ${d===k?'on':''}" data-a="setd" data-v="${k}"><b>${t}</b><span>${x}</span></button>`).join('')}</div><button class="btn sm ${SETUP.tut!==false?'on':''}" data-a="sett" style="margin-top:8px">Consigli della guida: ${SETUP.tut!==false?'sì':'no'}</button>`}
 const GUIDE={
  camp:['La campagna elettorale','Hai tre azioni a settimana. I comizi rendono di più nelle regioni in bilico e negli ultimi giorni; gli spot TV parlano a un gruppo sociale e costano solo fondi. Guarda le occasioni della settimana: scadono a fine turno. Quando hai finito, chiudi la settimana.'],
  res:['I risultati','Ecco i seggi. Se nessuno ha la maggioranza servono le consultazioni: un partito riceve l’incarico e cerca alleati.'],
@@ -4349,7 +4349,7 @@ const ENDS=[{id:'sin',n:'I sindacati',g:['lav','dip','pre'],pos:[-5,0,0]},{id:'i
 const SOCG=['gio','stu','pre','cet','lav','dip'];
 function closeRegs(){const rs=computeShares().reg;const cl=myCoal?myCoal():[S.me];return CO().regions.filter(r=>!r.fixed&&regionPresent(me(),r)).map(r=>{const v=rs[r.id]||{};const mine=cl.reduce((a,p)=>a+(v[p]||0),0);let best=0,bp=null;(S.coal||PIDS().map(p=>[p])).forEach(o=>{if(o.includes(S.me))return;const x=o.reduce((a,p)=>a+(v[p]||0),0);if(x>best){best=x;bp=o.filter(p=>S.P[p]&&!S.P[p].np).sort((a,b)=>(v[b]||0)-(v[a]||0))[0]}});return {r,gap:mine-best,bp}}).sort((a,b)=>Math.abs(a.gap)-Math.abs(b.gap))}
 function atkAff(t){return clamp(1-dist(S.me,t)/9,.12,.8)}
-function CPB(){return ({easy:2.1,norm:1.7,hard:1.35})[(S&&S.diff)||'norm']}
+function CPB(){return ({arc:2.3,easy:2.1,norm:1.7,hard:1.35})[(S&&S.diff)||'norm']}
 function campAction2(kind,arg){const c=S.camp;const P=me();const chf=(.7+P.ch*.06);
  if(kind==='style'){if(c.style&&c.act<1)return;if(c.style)c.act--;c.style=arg;c.wlog.push('Strategia della campagna: '+CSTY[arg][0].toLowerCase()+'.');return}
  if(kind==='door'){if(c.act<1)return;const cr=closeRegs().find(x=>x.r.id===arg);const close=cr&&Math.abs(cr.gap)<.05?1.3:1;const m=.055*CPB()*(.55+S.unity/100)*close*cst('door');const EST=campEst(arg,m);camp(S.me,arg,m);GROUPS.forEach(g=>gm(S.me,g.id,.002));c.act--;c.wlog.push('Porta a porta dei volontari: '+rname(arg)+', circa +'+fmt1(EST)+' punti'+(close>1?' in una regione in bilico.':'.'));return}
@@ -5742,7 +5742,7 @@ function act(a,v){
  if(a==='setc'){SETUP.cid=v;SETUP.pid=null}
  else if(a==='setp')SETUP.pid=v;
  else if(a==='setm')SETUP.mode=v;
- else if(a==='start'){setTimeout(()=>{try{if(S)achPlayed()}catch(e){}},0);newGame(SETUP.cid,SETUP.pid,C[SETUP.cid].scen?'camp':SETUP.mode);S.diff=SETUP.diff||'norm';S.opt={...OPTD,...(SETUP.opt||{})};S.cap=OPT('cap',3);S.tut=SETUP.tut!==false?{}:null;if(S.camp)S.camp.funds+=(S.diff==='easy'?3:S.diff==='hard'?-1:0)}
+ else if(a==='start'){setTimeout(()=>{try{if(S)achPlayed()}catch(e){}},0);newGame(SETUP.cid,SETUP.pid,C[SETUP.cid].scen?'camp':SETUP.mode);S.diff=SETUP.diff||'norm';S.opt={...OPTD,...(SETUP.opt||{})};S.cap=OPT('cap',3);S.tut=SETUP.tut!==false?{}:null;if(S.camp)S.camp.funds+=(S.diff==='arc'?5:S.diff==='easy'?3:S.diff==='hard'?-1:0)}
  else if(a==='setd')SETUP.diff=v;
  else if(a==='edopen'){SCMSG='';edStart(SETUP.cid&&C[SETUP.cid]&&!C[SETUP.cid].scen&&!C[SETUP.cid].custom?SETUP.cid:'IT')}
  else if(a==='edclose')SETUP.ed=null;
