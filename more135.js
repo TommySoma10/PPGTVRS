@@ -16,12 +16,13 @@ const NOW={
  JP:{k:150,sym:'¥',word:'yen',name:'Yen',bc:'Banca del Giappone'},
  SE:{k:10,rate:11,sym:'kr',word:'corone',name:'Corona svedese',bc:'Riksbank'},
  DK:{k:7.5,rate:7.46,sym:'kr',word:'corone',name:'Corona danese',bc:'Banca nazionale danese'},
+ RO:{k:5.1,rate:5.1,sym:'lei',word:'lei',name:'Leu romeno',bc:'Banca nazionale romena'},
  CZ:{k:24,rate:24.2,sym:'Kč',word:'corone',name:'Corona ceca',bc:'Banca nazionale ceca'},
  NO:{k:10,rate:11.6,sym:'kr',word:'corone',name:'Corona norvegese',bc:'Norges Bank'},
  PL:{k:4,rate:4.25,sym:'zł',word:'złoty',name:'Złoty',bc:'Banca nazionale polacca',sub:'grosz'}};
 const BANK={UK:'Bank of England',US:'Federal Reserve',CA:'Banca del Canada',CH:'Banca nazionale svizzera',IT:'Banca d’Italia',DE:'Bundesbank',FR:'Banca di Francia',ES:'Banca di Spagna',PT:'Banca del Portogallo',GR:'Banca di Grecia',NL:'Banca centrale olandese',AT:'Banca nazionale austriaca',BE:'Banca nazionale del Belgio',IE:'Banca centrale d’Irlanda',FI:'Banca di Finlandia'};
 const WORD={'$':'dollari','C$':'dollari','£':'sterline','CHF':'franchi','₤':'lire','DM':'marchi','FF':'franchi','Pta':'pesete','₯':'dracme','Esc':'escudos','ƒ':'fiorini','öS':'scellini','FB':'franchi','IR£':'sterline','mk':'marchi','€':'euro'};
-const ONE={dollari:'un dollaro',sterline:'una sterlina',franchi:'un franco',lire:'una lira',marchi:'un marco',pesete:'una peseta',dracme:'una dracma',euro:'un euro'};
+const ONE={dollari:'un dollaro',sterline:'una sterlina',franchi:'un franco',lire:'una lira',marchi:'un marco',pesete:'una peseta',dracme:'una dracma',euro:'un euro',lei:'un leu'};
 const SUB={'£':'pence','IR£':'pence'};
 const isC=c=>typeof c==='string'&&C[c];
 /* --- tabelle: tutto in euro di oggi, una volta sola --- */
@@ -38,6 +39,7 @@ const REAL={
  US:{rent:[1500,45,.05],wage:['h',24,160],smoke:[9.5,28,.1],vat:[7,2]},
  DK:{rent:[900,1.5,.03],wage:['h',31,2.9],smoke:[8,.7,.3],vat:[25,9.5]},
  FI:{rent:[750,1.1,.03],wage:['h',20,2.4],smoke:[10.5,.55,.35],vat:[25.5,9.2]},
+ RO:{rent:[430,.35,.05],wage:['m',1500,5],smoke:[5.3,3.6,.95],vat:[21,7.4]},
  CZ:{rent:[650,.95,.05],wage:['m',1880,4.3],smoke:[6.3,2,.75],vat:[21,7.6]},
  NO:{rent:[1050,.6,.04],wage:['h',34,2.7],smoke:[14,.35,.1],vat:[25,8.2]},
  CH:{rent:[1450,2.4,.03],wage:['h',40,4.8],smoke:[9,1.9,.25],vat:[8.1,3.3]}};

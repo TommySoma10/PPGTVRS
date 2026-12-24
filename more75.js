@@ -21,6 +21,15 @@ const ROWS=[
  ['fi_metsä','Tutela delle foreste e del legno','amb','Quote di taglio più basse nelle foreste pubbliche, compensazioni ai proprietari.',{s:-2},{rur:-4,imp:-2,agr:-2,gio:3,stu:2},{cost:.02,only:['FI'],reg:{NO:-.08,IT:-.05}}],
  ['fi_ydin','Nuove centrali nucleari piccole','amb','Autorizzazioni più veloci per i reattori modulari nelle città del sud.',{e:2},{imp:3,cet:2,rur:1,gio:-1,stu:-2},{cost:.08,only:['FI'],x:{gpot:.03}}],
  ['fi_kieli','Il svedese facoltativo a scuola','ist','Il svedese diventa materia facoltativa: cambia l’equilibrio con la minoranza di lingua svedese.',{s:1,v:2},{rur:1,gio:2,stu:1,cet:-1},{only:['FI'],reg:{SO:-.06}}],
+ /* ROMANIA */
+ ['ro_spec','Taglio delle pensioni speciali','lav','Magistrati, militari e altri funzionari vanno in pensione presto e con assegni molto più alti dei contributi versati: la legge li riporta alle regole di tutti.',{e:-1},{lav:4,pen:3,pre:4,gio:2,imp:1,dip:-4},{cost:-.25,only:['RO']}],
+ ['ro_progr','Imposta sul reddito a scaglioni','eco','Al posto dell’aliquota unica del 10% arrivano tre scaglioni: 10%, 18% e 25%.',{e:-5},{pre:4,lav:2,pen:1,cet:-4,imp:-4},{rev:.7,only:['RO'],x:{gpot:-.02}}],
+ ['ro_unire','Percorso di unione con la Moldova','ist','Commissioni comuni, stessi titoli di studio e un fondo per avvicinare i due Stati, in vista di un’unione.',{v:2,s:2},{rur:2,pen:1,stu:1,cet:-1,imp:-1,pre:-1},{cost:.15,only:['RO'],reg:{MOL:.12},x:{prem:4}}],
+ ['ro_iva','IVA di nuovo al 19%','eco','Cancella l’aumento al 21% deciso nell’estate 2025.',{e:2},{pre:4,lav:3,pen:3,rur:2,imp:2},{rev:-.8,only:['RO'],x:{infl:-.1,prem:6}}],
+ ['ro_siculi','Autonomia per la Terra dei Siculi','ist','Le zone a maggioranza ungherese avranno un consiglio regionale, risorse proprie e l’ungherese come seconda lingua ufficiale.',{s:-5,v:-3},{stu:1,rur:-3,lav:-2,pen:-2},{cost:.02,only:['RO'],reg:{SIC:.35,CRI:.08,MUN:-.08,MOL:-.1}}],
+ ['ro_rientro','Incentivi a chi torna dall’estero','lav','Meno tasse per cinque anni e aiuti per aprire un’attività a chi rientra dopo aver lavorato fuori.',{e:1},{gio:3,lav:2,imp:3,rur:2,dip:-1},{cost:.12,only:['RO'],x:{gpot:.03},reg:{DIA:.2,MOL:.05}}],
+ ['ro_boschi','Tracciamento di ogni carico di legno','amb','Telecamere sulle strade forestali e sequestro dei camion per fermare i tagli illegali.',{s:-1,v:-3},{gio:3,stu:4,cet:2,rur:-2,agr:-1,imp:-1},{cost:.03,only:['RO']}],
+ ['ro_a8','Autostrada tra Moldavia e Transilvania','inf','La traversata dei Carpazi attesa da trent’anni, pagata in parte con fondi europei.',{e:-1},{imp:4,lav:3,rur:2,gio:2},{cost:.35,opera:1,only:['RO'],x:{gpot:.04},reg:{MOL:.15,TRA:.06,SIC:.04}}],
  /* REPUBBLICA CECA */
  ['cz_tv','Stop al canone radiotelevisivo','ist','La televisione e la radio pubbliche si pagano con il bilancio dello Stato: meno spesa per le famiglie, più potere al governo.',{s:3,v:2},{pen:3,pre:3,lav:1,stu:-3,cet:-2,gio:-1},{cost:.1,only:['CZ'],reg:{PRA:-.08}}],
  ['cz_65','Pensione ferma a sessantacinque anni','lav','Cancella l’aumento graduale verso i 67 anni deciso nel 2024.',{e:-3,v:1},{lav:5,pen:2,pre:2,imp:-3,gio:-1,cet:-1},{cost:.35,only:['CZ'],x:{gpot:-.04},reg:{MSK:.08,SZC:.06}}],

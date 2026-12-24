@@ -1,7 +1,7 @@
 /* ===== v120: moneta nazionale e banca centrale ===== */
 (function(){
 const NAMES_={IT:['Lira','₤'],DE:['Marco','DM'],FR:['Franco','FF'],ES:['Peseta','Pta'],GR:['Dracma','₯'],PT:['Escudo','Esc'],NL:['Fiorino','ƒ'],AT:['Scellino','öS'],BE:['Franco belga','FB'],IE:['Sterlina irlandese','IR£'],FI:['Marco finlandese','mk']};
-const OWN={'CHF':'Franco svizzero','£':'Sterlina','$':'Dollaro','zł':'Złoty','Kč':'Corona ceca','kr':'Corona','C$':'Dollaro canadese','¥':'Yen','CHF':'Franco svizzero'};
+const OWN={'CHF':'Franco svizzero','£':'Sterlina','$':'Dollaro','zł':'Złoty','Kč':'Corona ceca','lei':'Leu romeno','kr':'Corona','C$':'Dollaro canadese','¥':'Yen','CHF':'Franco svizzero'};
 const GOV={falco:['Falco','alza il tasso presto: meno inflazione, meno crescita',.12],neutro:['Equilibrato','segue l’inflazione',0],colomba:['Colomba','tiene il tasso basso: più lavoro, più rischio di inflazione',-.12]};
 const origCur={};
 const euro=()=>isEuro();

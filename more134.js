@@ -2,7 +2,7 @@
    Una proposta generica («matrimonio egualitario», «cauzione sulle bottiglie»…) non si può proporre come nuova
    dove è già in vigore: compare tra le leggi in vigore, si può abrogare e solo allora torna proponibile. */
 (function(){
-const EU=['IT','DE','ES','GR','PT','FR','NL','PL','AT','SE','BE','IE','DK','FI','CZ'],ALL=EU.concat(['UK','CA','JP','US','CH','NO']);
+const EU=['IT','DE','ES','GR','PT','FR','NL','PL','AT','SE','BE','IE','DK','FI','CZ','RO'],ALL=EU.concat(['UK','CA','JP','US','CH','NO']);
 const G={};LAWS.forEach(l=>{if(!G[l.id])G[l.id]=l});
 /* righe: [leggi generiche coperte, nome, descrizione, dove e da quando, opzioni]
    dove: «CC:anno», «CC:<anno» (da prima), «CC:anno-anno» (poi finita), «CC>n» (legge in vigore già descritta in more98), «=Nome» nome locale, «!» non dipende da una legge nazionale
@@ -17,7 +17,7 @@ const R=[
 ['transiz','Riconoscimento del genere senza intervento chirurgico','Il cambio di nome e genere non richiede operazioni.','UK:2005;ES:2007;AT:<2010;PT:2011;SE:2013;DK:2014;NL:2014;IE:2015;FR:2017;GR:2017;CA:2017;BE:2018;FI:2023;DE:2024;NO:2016;CZ:2025'],
 ['finevita eutanasia','Assistenza medica a morire','Chi ha una malattia grave e senza cura può chiedere aiuto a morire, con garanzie e controlli.','NL>2;BE>2;ES>4;CA:2016'],
 ['finevita','Suicidio assistito regolato','Chi è malato in modo grave può chiedere aiuto a morire, dopo colloqui medici e un periodo di attesa.','AT:2022;FR:2026=Diritto all’aiuto a morire'],
-['divorzio','Divorzio rapido','Si divorzia di comune accordo senza anni di separazione.','JP:<1950;NL:1971;SE:1974;FI:1988;CH:2000;ES:2005;BE:2007;PT:2008;DK:2013;FR:2017;GR:2017;UK:2022=Divorzio senza colpa;CZ:2026'],
+['divorzio','Divorzio rapido','Si divorzia di comune accordo senza anni di separazione.','JP:<1950;NL:1971;SE:1974;FI:1988;CH:2000;ES:2005;BE:2007;PT:2008;DK:2013;FR:2017;GR:2017;UK:2022=Divorzio senza colpa;CZ:2026;RO:2010'],
 ['gpa','Maternità surrogata reato universale','È punita anche se praticata all’estero.','IT:2024'],
 ['femminic','Reato di femminicidio','L’omicidio di una donna per motivi di genere è un reato a sé, punito con l’ergastolo.','IT:2025'],
 ['cittgiovani','Cittadinanza a chi nasce o cresce nel Paese','I figli di stranieri nati o cresciuti qui diventano cittadini, con regole diverse sulla residenza dei genitori.','US:1868=Cittadinanza per nascita;CA:1947=Cittadinanza per nascita;FR:1889;ES:1982;UK:1983;NL:1985;BE:1992;DE:2000;IE:2005;PT:2006;GR>4'],
@@ -30,7 +30,7 @@ const R=[
 /* sicurezza e giustizia */
 ['servmil','Leva obbligatoria','I giovani svolgono il servizio militare o, se obiettori, quello civile.','FI:<1950;DK:<1950;GR:<1950;AT:1955;SE:2017;NO:<1950'],
 ['legdifesa','Legittima difesa in casa','La difesa in casa propria è considerata sempre proporzionata.','IT:2019'],
-['braccial','Braccialetto elettronico per chi perseguita','Controllo a distanza di chi ha un divieto di avvicinamento.','ES:2009;IT:2023;CZ:2018'],
+['braccial','Braccialetto elettronico per chi perseguita','Controllo a distanza di chi ha un divieto di avvicinamento.','ES:2009;IT:2023;CZ:2018;RO:2022'],
 ['castraz','Trattamento farmacologico per i reati sessuali','Il giudice può disporlo dopo la pena.','PL:2010'],
 ['omstrad','Omicidio stradale','Pene più severe per chi uccide guidando ubriaco, drogato o a folle velocità.','IT:2016;FR:2025'],
 ['codice','Riforma del codice della strada','Multe più alte per il telefono alla guida e regole per i monopattini.','IT:2024'],
@@ -40,42 +40,42 @@ const R=[
 ['armi','Divieto di portare coltelli','È vietato portare lame in pubblico senza motivo.','UK:1988;DE:2024'],
 ['sicurezzalav','Omicidio colposo d’impresa','Le imprese rispondono penalmente delle morti causate da gravi negligenze.','UK:2008'],
 ['mediazione','Mediazione obbligatoria','Prima di molte cause civili si tenta un accordo.','IT:2013;ES:2025'],
-['riservisti','Riserva volontaria','Cittadini addestrati e richiamabili in caso di crisi.','UK:<1950;US:<1950;CA:<1950;DK:<1950;SE:<1950;NL:<1950;JP:1954;DE:<1970;FR:2016;PL:2017=Difesa territoriale;NO:<1950=Guardia nazionale volontaria (Heimevernet);CZ:<2005'],
+['riservisti','Riserva volontaria','Cittadini addestrati e richiamabili in caso di crisi.','UK:<1950;US:<1950;CA:<1950;DK:<1950;SE:<1950;NL:<1950;JP:1954;DE:<1970;FR:2016;PL:2017=Difesa territoriale;NO:<1950=Guardia nazionale volontaria (Heimevernet);CZ:<2005;RO:2015'],
 /* istituzioni */
 ['voto16','Voto a sedici anni','Si vota a tutte le elezioni dai sedici anni.','AT:2007'],
-['votoposta','Voto per posta o dall’estero','Chi è lontano può votare senza rientrare.','DE:1957;FR:1976;PT:<1980;SE:<1980;US:<1980;DK:<1990;NL:<1990;ES:1985;CA:1993;JP:2000;UK:2001;BE:2002;IT:2001;PL:<2006;AT:2007;FI:2019;GR:2019;NO:<1980;CZ:2024'],
-['finpartiti','Finanziamento pubblico ai partiti','Lo Stato versa ai partiti un contributo legato ai voti.','SE:1965;DE:1967;FI:1969;AT:1975;PT:1977;GR:1984;DK:1987;ES:1987;FR:1988;BE:1989;JP:1995;IE:1997;PL:1997;NL:1999;IT:1974-1992;CA:2004-2014;NO:1970;CZ:1991'],
+['votoposta','Voto per posta o dall’estero','Chi è lontano può votare senza rientrare.','DE:1957;FR:1976;PT:<1980;SE:<1980;US:<1980;DK:<1990;NL:<1990;ES:1985;CA:1993;JP:2000;UK:2001;BE:2002;IT:2001;PL:<2006;AT:2007;FI:2019;GR:2019;NO:<1980;CZ:2024;RO:2015'],
+['finpartiti','Finanziamento pubblico ai partiti','Lo Stato versa ai partiti un contributo legato ai voti.','SE:1965;DE:1967;FI:1969;AT:1975;PT:1977;GR:1984;DK:1987;ES:1987;FR:1988;BE:1989;JP:1995;IE:1997;PL:1997;NL:1999;IT:1974-1992;CA:2004-2014;NO:1970;CZ:1991;RO:1996'],
 ['finpartiti','Rimborsi elettorali ai partiti','Un rimborso per ogni voto ricevuto.','IT:1994-2013'],
-['foia','Accesso ai documenti pubblici','Chiunque può chiedere atti e dati delle amministrazioni.','SE:1766;US:1967;DK:1970;FR:1978;NL:1980;CA:1983;GR:1986;PT:1993;BE:1994;IE:1998;FI:1999;JP:2001;PL:2002;UK:2005;DE:2006;CH:2006;ES:2014;IT:2016;AT:2025;NO:1971;CZ:2000'],
+['foia','Accesso ai documenti pubblici','Chiunque può chiedere atti e dati delle amministrazioni.','SE:1766;US:1967;DK:1970;FR:1978;NL:1980;CA:1983;GR:1986;PT:1993;BE:1994;IE:1998;FI:1999;JP:2001;PL:2002;UK:2005;DE:2006;CH:2006;ES:2014;IT:2016;AT:2025;NO:1971;CZ:2000;RO:2001'],
 ['whistleblower','Tutela di chi denuncia illeciti','Chi segnala irregolarità sul lavoro è protetto dalle ritorsioni.','US:1989;UK:1999;JP:2006;CA:2007;NO:2007'],
-['whistleblower','Tutela di chi denuncia illeciti','Canali sicuri di segnalazione e divieto di ritorsioni.','SE:2021;DK:2021;PT:2022;GR:2022;FR:2016;IE:2014;NL:2016;IT:2017;BE:2023;AT:2023;FI:2023;DE:2023;ES:2023;PL:2024;CZ:2023',{eu:1}],
+['whistleblower','Tutela di chi denuncia illeciti','Canali sicuri di segnalazione e divieto di ritorsioni.','SE:2021;DK:2021;PT:2022;GR:2022;FR:2016;IE:2014;NL:2016;IT:2017;BE:2023;AT:2023;FI:2023;DE:2023;ES:2023;PL:2024;CZ:2023;RO:2022',{eu:1}],
 ['lobby lobbyreg','Registro dei lobbisti','Chi incontra ministri e parlamentari per conto di altri deve registrarsi.','CA:1989;US:1995;PL:2006;AT:2013;IE:2015;UK:2015;FR:2017;BE:2018;GR:2021;DE:2022;FI:2024;PT:2026;CZ:2025'],
 ['quoterosa','Quote di genere nelle liste','Una parte dei posti in lista spetta a ciascun genere.','FR:2000;BE:2002;PT:2006;ES:2007;GR:<2012;PL:2011;IE:2012;IT:2017'],
 ['riduzioneparl','Parlamento più piccolo','Meno seggi rispetto al passato.','IT:2020=Taglio dei parlamentari da 945 a 600;DE:2023=Bundestag ridotto a 630 seggi'],
 ['incandidabilita','Incandidabilità dei condannati','La legge Severino esclude dalle cariche chi ha condanne definitive gravi.','IT:2012'],
 ['stipmanager','Tetto agli stipendi dei dirigenti pubblici','Un limite alle retribuzioni pagate dallo Stato.','IT:2012'],
-['identita','Identità digitale','Un documento elettronico per i servizi pubblici online.','NL:<2006;FI:<2005;BE:2004;AT:<2010;SE:<2010;ES:2006;PT:2007;DK:2010;IT:2016;JP:2016=My Number;PL:2023;NO:<2010;CZ:2018'],
+['identita','Identità digitale','Un documento elettronico per i servizi pubblici online.','NL:<2006;FI:<2005;BE:2004;AT:<2010;SE:<2010;ES:2006;PT:2007;DK:2010;IT:2016;JP:2016=My Number;PL:2023;NO:<2010;CZ:2018;RO:2025'],
 ['lingua','Legge sulla lingua nazionale','Obbligo della lingua nazionale negli atti pubblici, nella pubblicità e nei contratti.','FR:1994;PL:1999'],
-['palestina','Riconoscimento dello Stato di Palestina','Relazioni diplomatiche piene con lo Stato di Palestina.','PL:1988;SE:2014;ES:2024;IE:2024;UK:2025;CA:2025;PT:2025;FR:2025;NO:2024;CZ:1988'],
+['palestina','Riconoscimento dello Stato di Palestina','Relazioni diplomatiche piene con lo Stato di Palestina.','PL:1988;SE:2014;ES:2024;IE:2024;UK:2025;CA:2025;PT:2025;FR:2025;NO:2024;CZ:1988;RO:1988'],
 ['aiutisvil','Aiuti allo sviluppo sopra lo 0,7% del PIL','Un impegno mantenuto da decenni.','SE:<1980;DK:<1980;NO:<1980'],
 /* economia */
 ['minimum','Imposta minima del 15% sulle multinazionali','I grandi gruppi pagano almeno il 15% sugli utili.','UK:2024;CA:2024;JP:2024;NO:2024'],
-['minimum','Imposta minima del 15% sulle multinazionali','I grandi gruppi pagano almeno il 15% sugli utili.','IT:2024;DE:2024;FR:2024;NL:2024;BE:2024;AT:2024;SE:2024;DK:2024;FI:2024;IE:2024;GR:2024;ES:2024;PT:2024;PL:2025;CZ:2024',{eu:1}],
+['minimum','Imposta minima del 15% sulle multinazionali','I grandi gruppi pagano almeno il 15% sugli utili.','IT:2024;DE:2024;FR:2024;NL:2024;BE:2024;AT:2024;SE:2024;DK:2024;FI:2024;IE:2024;GR:2024;ES:2024;PT:2024;PL:2025;CZ:2024;RO:2024',{eu:1}],
 ['dazi','Dazi sulle auto elettriche cinesi','Tariffe aggiuntive contro i sussidi di Pechino.','US:2024'],
 ['dazi','Dazi europei sulle auto elettriche cinesi','Tariffe aggiuntive contro i sussidi di Pechino.',EU.map(c=>c+':2024').join(';'),{eu:1}],
 ['webtax','Imposta sui servizi digitali','Un prelievo sui ricavi delle grandi piattaforme.','FR:2019;IT:2020;UK:2020;AT:2020;ES:2021',{rn:'Web tax più alta sui giganti digitali'}],
 ['tobin','Imposta sulle transazioni finanziarie','Un piccolo prelievo su chi compra azioni.','UK:1986=Imposta di bollo sulle azioni;FR:2012;IT:2013;ES:2021',{rn:'Tassa più alta sulle transazioni finanziarie'}],
 ['succ','Imposta di successione','Si paga una parte di quanto si eredita, con franchigie per i familiari stretti.','FR:1901;DE:1906;US:1916;BE:1936;FI:1940;JP:1950;NL:1956;IE:1976;UK:1986;ES:1987;DK:1995;GR:2001;IT:2006',{rn:'Imposta di successione più alta sui grandi patrimoni'}],
 ['patrim','Imposta sul patrimonio','Un prelievo annuo sulle ricchezze più alte.','ES:2011;CH!:<1950=Imposta cantonale sulla sostanza;FR>4;FR>3;NO:<1900',{rn:'Imposta più alta sui grandi patrimoni',rc:'ES CH FR'}],
-['evasione','Tetto ai pagamenti in contanti','Oltre una soglia si paga solo con strumenti tracciabili.','IT:1991;ES:2012;BE:2014;FR:2015;GR:2017;PT:2017;NL:2026;CZ:2004',{rn:'Tetto ai contanti più basso'}],
+['evasione','Tetto ai pagamenti in contanti','Oltre una soglia si paga solo con strumenti tracciabili.','IT:1991;ES:2012;BE:2014;FR:2015;GR:2017;PT:2017;NL:2026;CZ:2004;RO:2015',{rn:'Tetto ai contanti più basso'}],
 ['zucchero','Tassa sulle bevande zuccherate','Un’imposta che cresce con lo zucchero.','FR:2012;BE:2016;PT:2017;UK:2018;IE:2018;PL:2021',{rn:'Tassa più alta sulle bevande zuccherate'}],
 ['plasticatax','Imposta sugli imballaggi di plastica','Un prelievo sulla plastica non riciclata.','UK:2022;ES:2023'],
-['ivaridotta','IVA ridotta sugli alimentari','Pane, latte e pasta pagano un’aliquota più bassa.','DE:1968;NL:1969;FR:<1970;BE:1971;AT:1973;PT:1986;GR:1987;IT:1973;ES:1993;PL:1993;FI:<1995;SE:1996;JP:2019;NO:2001;CZ:1993',{rn:'IVA ancora più bassa su pane, latte e pasta'}],
+['ivaridotta','IVA ridotta sugli alimentari','Pane, latte e pasta pagano un’aliquota più bassa.','DE:1968;NL:1969;FR:<1970;BE:1971;AT:1973;PT:1986;GR:1987;IT:1973;ES:1993;PL:1993;FI:<1995;SE:1996;JP:2019;NO:2001;CZ:1993;RO:2015',{rn:'IVA ancora più bassa su pane, latte e pasta'}],
 ['ivaridotta tampontax','Alimentari e beni essenziali senza IVA','I beni di prima necessità sono esenti o ad aliquota zero.','UK:1973;IE:<1980;CA:1991'],
 ['precompilata','Dichiarazione precompilata','Il fisco compila la dichiarazione, basta confermarla.','DK:1988;SE:1995;ES:2003;FR:2006;FI:<2008;BE:2011;NL:<2012;IT:2015;AT:2017;PT:2017;PL:2019;NO:<2000'],
 ['fattele','Fattura elettronica obbligatoria','Le fatture passano da un sistema controllato dal fisco.','PT:2013;IT:2019;PL:2026;BE:2026;FR:2026'],
 ['quozientefam','Quoziente familiare','L’imposta si calcola sul reddito della famiglia, diviso per i suoi componenti.','FR:1945'],
-['bancapub','Banca pubblica di investimento','Presta a imprese e comuni per progetti di interesse pubblico.','IT:<1948=Cassa depositi e prestiti;PL:<1948;DE:1948=Banca pubblica KfW;CA:1944;JP:1951;ES:1971;SE:1994;BE:<1995;FI:1999;DK:<2000;AT:2002;FR:2012;IE:2014;GR:2019;NL:2020;PT:2020;UK:2021;NO:2004=Innovasjon Norge;CZ:1992'],
+['bancapub','Banca pubblica di investimento','Presta a imprese e comuni per progetti di interesse pubblico.','IT:<1948=Cassa depositi e prestiti;PL:<1948;DE:1948=Banca pubblica KfW;CA:1944;JP:1951;ES:1971;SE:1994;BE:<1995;FI:1999;DK:<2000;AT:2002;FR:2012;IE:2014;GR:2019;NL:2020;PT:2020;UK:2021;NO:2004=Innovasjon Norge;CZ:1992;RO:2023'],
 ['banche','Separazione delle attività bancarie','I risparmi delle famiglie sono separati dalle attività rischiose.','US>11;UK:2019'],
 ['sovrano','Fondo sovrano','Un fondo pubblico investe per le generazioni future.','IE:2014;NO:1990=Fondo pensione governativo globale'],
 ['btpfamiglie','Titoli di Stato per i risparmiatori','Titoli pensati per le famiglie, con rendimento garantito.','US:1935;UK:<1960;PT:<1965;BE:1996;JP:2003;IT:2012=BTP Italia e BTP Valore'],
@@ -87,20 +87,20 @@ const R=[
 ['autostrade','Autostrade tornate allo Stato','Scadute le concessioni, molte tratte sono gratuite.','ES:2021'],
 ['equocompenso','Equo compenso dei professionisti','Compensi minimi verso i grandi committenti.','IT:2023'],
 /* lavoro */
-['salmin','Salario minimo legale','Una paga oraria sotto la quale non si può scendere.','DE>0;ES>2;UK>0;UK>11;GR>3;PT>3;FR>5;US>4;PL>9;JP:1959;CA:1965;NL:1969;BE:1975;IE:2000;CZ:1991',{rn:'Aumento del salario minimo',keep:'DE ES UK'}],
+['salmin','Salario minimo legale','Una paga oraria sotto la quale non si può scendere.','DE>0;ES>2;UK>0;UK>11;GR>3;PT>3;FR>5;US>4;PL>9;JP:1959;CA:1965;NL:1969;BE:1975;IE:2000;CZ:1991;RO:1990',{rn:'Aumento del salario minimo',keep:'DE ES UK'}],
 ['contratti','Contratti collettivi validi per tutti','I minimi firmati dai sindacati valgono per l’intero settore.','FR:1936;NL:1937;BE:1968;FI:1971;AT:1974;PT:<1980;ES:1980;NO:1994;CZ:1991'],
 ['partecip','Lavoratori nei consigli d’impresa','I dipendenti eleggono rappresentanti nei consigli delle grandi aziende.','DE>8;NL:1971;SE:1973;DK:1974;AT:1974;FI:1991;FR:2013;IT:2025=Partecipazione dei lavoratori all’impresa;NO:1973;CZ:2017',{rn:'Lavoratori nei consigli: da facoltativo a obbligatorio',rc:'IT'}],
 ['salariale','Salari legati ai prezzi','Le paghe seguono l’inflazione.','BE>0'],
 ['notte','Diritto alla disconnessione','Niente obbligo di rispondere fuori orario.','FR:2017;ES:2018;GR:2021;PT:2021;IE:2021;BE:2023'],
 ['rider','Tutele per chi lavora con le piattaforme','I rider sono considerati dipendenti se la piattaforma decide tempi e paghe.','ES:2021;BE:2023;PT:2023'],
-['paternita','Congedo di paternità','Giorni pagati per i neopapà.','FI:1978;SE:1980;DK:1984;NL:2001;FR:2002;BE:2002;UK:2003;ES:2007;PT:<2000;PL:2010;IT:2013;IE:2016;AT:2019;GR:2021;JP:2022;CH>10;NO:1993;CZ:2018',{rn:'Congedo di paternità più lungo'}],
+['paternita','Congedo di paternità','Giorni pagati per i neopapà.','FI:1978;SE:1980;DK:1984;NL:2001;FR:2002;BE:2002;UK:2003;ES:2007;PT:<2000;PL:2010;IT:2013;IE:2016;AT:2019;GR:2021;JP:2022;CH>10;NO:1993;CZ:2018;RO:1999',{rn:'Congedo di paternità più lungo'}],
 ['congedi','Congedo parentale pagato all’80%','Più di un anno di congedo da dividere tra i genitori.','SE:1974'],
 ['congedomest','Congedo mestruale','Giorni di assenza per chi ha dolori invalidanti.','JP:1947;ES:2023'],
 ['previdenza','Iscrizione automatica al fondo pensione','Una quota della paga va alla pensione integrativa, salvo rinuncia.','NL:<1960=Fondi pensione di categoria;DK:<1995=Pensioni integrative contrattuali;UK:2012;PL:2019;US:2025;IE:2026;IT:2026'],
 /* sociale, scuola, salute */
-['reddito','Reddito minimo','Un sostegno per chi è sotto la soglia di povertà.','JP:1950;CA:1966;NL:1965;BE:1974;DK:1974;AT:<1976;IE:1977;SE:1982;FI:1984;FR:1988;PT:1996;PL:2004;DE:2005;UK>1;GR:2017;ES>3;NO:1965;CZ:<1995',{rn:'Reddito minimo più alto'}],
-['univ','Università senza rette o quasi','Chi studia non paga, oppure non paga sotto una soglia di reddito.','SE:<1950;DK:<1950;FI:<1975;GR:1964;PL:1997;AT:2009;DE:2014;IT:2017=Esenzione dalle tasse universitarie per redditi bassi;NO:<1970;CZ:<1991'],
-['librigratis','Libri scolastici gratuiti','La scuola fornisce i libri nell’età dell’obbligo.','UK:<1950;US!:<1950;SE:<1970;FI:<1970;DK:<1970;GR:<1970;JP:1963;FR:<1980;NL:2009;PL:2014;PT:2019;IE:2023;NO:<1970;CZ:<1960'],
+['reddito','Reddito minimo','Un sostegno per chi è sotto la soglia di povertà.','JP:1950;CA:1966;NL:1965;BE:1974;DK:1974;AT:<1976;IE:1977;SE:1982;FI:1984;FR:1988;PT:1996;PL:2004;DE:2005;UK>1;GR:2017;ES>3;NO:1965;CZ:<1995;RO:2001',{rn:'Reddito minimo più alto'}],
+['univ','Università senza rette o quasi','Chi studia non paga, oppure non paga sotto una soglia di reddito.','SE:<1950;DK:<1950;FI:<1975;GR:1964;PL:1997;AT:2009;DE:2014;IT:2017=Esenzione dalle tasse universitarie per redditi bassi;NO:<1970;CZ:<1991;RO:<1990=Posti all’università pagati dallo Stato'],
+['librigratis','Libri scolastici gratuiti','La scuola fornisce i libri nell’età dell’obbligo.','UK:<1950;US!:<1950;SE:<1970;FI:<1970;DK:<1970;GR:<1970;JP:1963;FR:<1980;NL:2009;PL:2014;PT:2019;IE:2023;NO:<1970;CZ:<1960;RO:<1990'],
 ['mensa','Mensa scolastica gratuita','Un pasto caldo gratuito per ogni alunno.','FI:1948;SE:1997'],
 ['tempopieno','Scuola fino al pomeriggio','Le primarie coprono anche il pomeriggio, con mensa o attività.','FR:<1950;UK:<1950;US:<1950;JP:<1950;BE:<1950;PT:2006;DE:2026'],
 ['nidi','Nido gratuito','Posti gratuiti fino ai tre anni.','PT:2022'],
@@ -125,7 +125,7 @@ const R=[
 ['caldaie','Niente caldaie a gas nelle case nuove','I nuovi edifici usano pompe di calore o teleriscaldamento.','DK:2013;NL:2018;FR:2022;AT:2024'],
 ['voli','Tassa sui voli brevi','Chi vola su tratte corte paga di più.','AT:2020;BE:2022;FR:2025=Tassa più alta su voli e jet privati'],
 ['voliCorti','Divieto dei voli brevi','Vietati i voli dove il treno impiega meno di due ore e mezza.','FR:2023'],
-['spreco','Legge contro lo spreco alimentare','I supermercati donano le eccedenze.','IT:2016;FR:2016;ES:2025;CZ:2018'],
+['spreco','Legge contro lo spreco alimentare','I supermercati donano le eccedenze.','IT:2016;FR:2016;ES:2025;CZ:2018;RO:2018'],
 ['limite30','Trenta all’ora in città','È il limite nelle strade a una corsia per senso di marcia.','ES:2021'],
 ['trasporti','Abbonamento unico nazionale','Un solo abbonamento per bus e treni in tutto il Paese.','AT:2021=Biglietto per il clima;DE:2023=Deutschlandticket;ES:2026'],
 /* leggi proprie di un Paese, già approvate */
@@ -239,7 +239,7 @@ Object.keys(TRT).forEach(i=>{const b=LAWS.find(l=>l.id===i);if(b)b.d+=i==='bl_UK
 const syT=()=>{if(S&&S.passed&&S.intl)Object.entries(TRT).forEach(([i,[k,v]])=>{if(S.passed.includes(i)&&S.intl[k]!==v)S.passed=S.passed.filter(x=>x!==i)})};
 const _eqT=endQuarter;endQuarter=function(){const r=_eqT.apply(this,arguments);try{syT()}catch(e){}return r};
 /* una legge in vigore ha già chi la difende: abrogarla costa voti, tanto più se piace; i pilastri dello Stato sociale e dei diritti quasi nessuno li tocca */
-const PIL=new Set('CZ0 CZ1 NO0 NO1 NO14 IT4 IT6 IT17 SE4 CH3 DE6 DE9 DE10 FR6 UK5 UK6 UK7 UK12 PT4 NL1 PL8 SE0 AT4 BE1 IE4 DK1 FI3 CA0 JP0 JP2 US2 US3 US7 US8 CH0 CH1 CH8 CH9 CH21'.split(' ').map(x=>'br_'+x));
+const PIL=new Set('RO0 RO1 CZ0 CZ1 NO0 NO1 NO14 IT4 IT6 IT17 SE4 CH3 DE6 DE9 DE10 FR6 UK5 UK6 UK7 UK12 PT4 NL1 PL8 SE0 AT4 BE1 IE4 DK1 FI3 CA0 JP0 JP2 US2 US3 US7 US8 CH0 CH1 CH8 CH9 CH21'.split(' ').map(x=>'br_'+x));
 const HARD=/_(unioni|foia|giuria|votoposta|librigratis|adozioni)$/;
 LAWS.forEach(l=>{if(PIL.has(l.id))l.d+=' È un pilastro del Paese: pochi partiti votano per cancellarlo.'});
 const RC={};function held(l){const k=CID()+l.id;if(RC[k]==null){const PP=POP();RC[k]=1.6+2.4*Math.max(0,-GROUPS.reduce((a,g)=>a+(PP[g.id]||0)*((l.g||{})[g.id]||0),0))+(PIL.has(l.id)?5:HARD.test(l.id)?1.5:0)}return RC[k]}

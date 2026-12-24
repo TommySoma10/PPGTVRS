@@ -21,7 +21,7 @@ if(process.env.BOT_JOB){const job=JSON.parse(process.env.BOT_JOB);global.JOB=job
  global.SEND=x=>{global.__R=x};require(path.join(__dirname,'..','th.js'))(FILE,PRE+body+';fs_out(TRC)'.replace('fs_out(TRC)','global.__T=TRC'));
  fs.writeFileSync(job.out,JSON.stringify(global.__T.map((t,i)=>({...t,k0:0,st:job.st,sz:job.sz,diff:job.diff,r:global.__R&&global.__R[i]}))));
 }else{
- const CS=arg('CS','IT,DE,UK,FR,ES,PL,GR,PT,NL,AT,SE,BE,IE,CA,JP,DK,FI,NO,CH,US').split(','),jobs=[];
+ const CS=arg('CS','IT,DE,UK,FR,ES,PL,GR,PT,NL,AT,SE,BE,IE,CA,JP,DK,FI,NO,CZ,RO,CH,US').split(','),jobs=[];
  arg('ST','inerte').split(',').forEach(st=>arg('SZ','grande').split(',').forEach(sz=>arg('DIFF','norm').split(',').forEach(diff=>CS.forEach(c=>jobs.push({leg:+arg('LEG','4'),seeds:+arg('SEEDS','1'),da:+arg('DAK','0'),cs:[c],st,sz,diff,ritmo:arg('RITMO','q'),modo:'now',inizio:'',sporco:0,tratta:''})))));
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'real-')),all=[],t0=Date.now();let i=0,run=0;const N=+arg('N','3');
  const next=()=>{while(run<N&&i<jobs.length){const j=jobs[i];j.out=path.join(tmp,i+'.json');i++;run++;

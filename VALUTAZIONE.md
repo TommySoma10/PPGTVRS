@@ -219,6 +219,13 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 158
+Romania. Con i voti veri del 2024 lo scarto è di circa 27 seggi su 331 (`tro.js`): ai socialdemocratici ne mancano dieci, i riformatori ne hanno sette in più. Le vere 43 circoscrizioni sono raggruppate in dieci zone.
+Elezioni anticipate: 0 su 20. Referendum costituzionali nulli per poca affluenza: circa uno su sei.
+Partite automatiche: 72 (31.453 finestre, 0 errori), numeri in `bots/misura-v158-romania.txt`. Alla guida del governo dopo il primo voto, su 8 partite per casella: grande 4 in facile, 2 in normale, 5 in difficile; opposizione 6, 0, 0; piccolo mai. Il cordone attorno ai nazionalisti quindi pesa molto fuori dalla difficoltà facile. Otto partite per casella sono poche: gli scarti tra normale e difficile possono essere caso.
+Trovato e corretto durante le prove: i 19 deputati delle minoranze non contavano nella fiducia. Prima, l'opposizione con il 46% dei voti non governava mai (0 su 12).
+Da memoria, non controllati su una fonte: seggi per distretto, forza dei partiti per zona, conti pubblici, anni delle leggi, altri esponenti. I seggi di partenza sono approssimati, perché le fonti non concordano.
+
 ## Stato alla versione 157
 Difetti di realismo trovati con le simulazioni (`bots/misura-v157-realismo.txt`) e corretti:
 - Dissidenti: all'opposizione erano zero su 404 voti. Ora circa 0,5% del gruppo con unità 80 e 13% con unità 30, come al governo.

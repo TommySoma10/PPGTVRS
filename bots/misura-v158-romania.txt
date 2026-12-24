@@ -1,0 +1,27 @@
+v158 Romania — 72 partite automatiche, stile competente, due legislature; voti: inizio -> prima elezione -> ultima | guida il governo dopo la prima | partite perse
+facile / grande: 21.6 -> 27.4 -> 30.1 | 4 su 8 | 0
+facile / opposizione: 35.6 -> 45.2 -> 42.8 | 6 su 8 | 0
+facile / piccolo: 4.2 -> 5.8 -> 6.8 | 0 su 8 | 0
+normale / grande: 21.5 -> 23.5 -> 26.3 | 2 su 8 | 0
+normale / opposizione: 35.5 -> 41.5 -> 38.9 | 0 su 8 | 0
+normale / piccolo: 4.2 -> 4.9 -> 5.7 | 0 su 8 | 0
+difficile / grande: 22.2 -> 23.1 -> 23.7 | 5 su 8 | 1
+difficile / opposizione: 35.6 -> 36.6 -> 32.1 | 0 su 8 | 2
+difficile / piccolo: 4.2 -> 4.4 -> 4.6 | 0 su 8 | 0
+
+Prima della correzione sulla fiducia (36 partite):
+facile / grande: 22.0 -> 24.8 -> 25.3 | 4 su 4 | 0
+facile / opposizione: 35.5 -> 46.3 -> 42.6 | 0 su 4 | 0
+facile / piccolo: 4.2 -> 6.0 -> 7.0 | 0 su 4 | 0
+normale / grande: 22.0 -> 24.9 -> 26.0 | 3 su 4 | 0
+normale / opposizione: 35.6 -> 40.6 -> 37.8 | 0 su 4 | 0
+normale / piccolo: 4.2 -> 5.3 -> 5.2 | 0 su 4 | 0
+difficile / grande: 20.3 -> 22.1 -> 25.5 | 3 su 4 | 0
+difficile / opposizione: 35.6 -> 34.9 -> 31.3 | 0 su 4 | 2
+difficile / piccolo: 4.2 -> 4.7 -> 4.6 | 0 su 4 | 1
+
+voto 2024: scarto totale 27.1 seggi su 331
+riforma con 331 deputati: [ true, 'ref' ] · con 120: [ false, undefined ]
+referendum: approvati 151 nulli 38 su 200
+elezioni 20 anticipate 0 crisi provocate 2
+ERRS []

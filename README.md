@@ -56,7 +56,7 @@ Gli script caricano il gioco in Node (`th.js`) e giocano partite vere. I princip
 | `node tco.js index.html 8` | Tipi di governo formati, per Paese |
 | `node tlaw.js index.html` | Le leggi specifiche dei Paesi si aprono e si votano |
 | `node tscen79.js index.html` | Gli 8 scenari aggiunti: seggi simulati contro reali, formazione del governo |
-| `node tdk.js / tfi.js / tno.js / tcz.js / tat.js / tbe.js / tie.js index.html` | Partite complete nei Paesi più recenti |
+| `node tdk.js / tfi.js / tno.js / tcz.js / tro.js / tat.js / tbe.js / tie.js index.html` | Partite complete nei Paesi più recenti |
 | `node tcar76.js index.html` | Episodi di carriera |
 | `node tev73.js index.html` | Tutti gli eventi e tutte le scelte, e varietà dei titoli |
 | `node tcount.js index.html` | Conteggi della tabella qui sopra |
@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 157** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 158** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -578,3 +578,12 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - La Camera si scioglie da sé solo con i tre quinti; la Costituzione cambia con i tre quinti, senza referendum.
 - Leggi in vigore, proposte solo ceche con i loro emendamenti, imposte, corona ceca, nomi veri nell'Excel. Prova nuova: `node tcz.js index.html`.
 - Mancano scenari storici e città. Il Senato è solo descritto. I tre partiti di SPOLU corrono separati.
+
+## v158 — Romania, il ventiduesimo Paese
+- **331 seggi:** 312 divisi in dieci zone, con soglia del 5% nel Paese oppure del 20% in quattro circoscrizioni (è la strada del partito degli ungheresi), più 19 seggi fissi delle minoranze nazionali, che sostengono quasi ogni governo.
+- **Premier senza tessera:** si parte da un governo socialdemocratico di minoranza guidato da una persona esterna ai partiti.
+- **Il Parlamento non si scioglie a richiesta:** se nessuno ha la maggioranza, il Presidente incarica un governo di minoranza.
+- **Costituzione:** due terzi dei deputati e poi un referendum, nullo se vota meno del 30%.
+- Leggi in vigore, otto proposte solo romene con i loro emendamenti, imposte, leu, nomi veri nell'Excel.
+- Prova nuova: `node tro.js index.html`. File: `more150.js` (dati), `more151.js` (regole).
+- Mancano scenari storici e città. Il Senato è solo descritto.

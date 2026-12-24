@@ -23,7 +23,7 @@ BE:'Senato, 60 seggi: si occupa quasi solo di riforme istituzionali. Il gioco co
 IE:'Seanad, 60 seggi: può rallentare una legge, non fermarla. Il gioco conta solo i voti del Dáil',
 CA:'Senato, 105 membri nominati: di rado ferma una legge dei Comuni. Il gioco conta solo i voti dei Comuni',
 US:'Senato, 100 seggi, due per Stato: per le leggi che non toccano la spesa servono 60 voti',
-SE:'Nessuna: il Riksdag ha una sola camera dal 1971',CZ:'Senato, 81 seggi: può respingere una legge, ma la Camera lo supera con 101 voti. Il gioco conta solo i voti della Camera',NO:'Nessuna: lo Storting ha una sola camera dal 2009',DK:'Nessuna: il Folketing ha una sola camera dal 1953',FI:'Nessuna: l’Eduskunta ha una sola camera'};
+SE:'Nessuna: il Riksdag ha una sola camera dal 1971',RO:'Senato, 134 seggi, eletto lo stesso giorno: secondo il tema decide per ultimo il Senato o la Camera dei deputati. Il gioco conta solo i voti della Camera dei deputati',CZ:'Senato, 81 seggi: può respingere una legge, ma la Camera lo supera con 101 voti. Il gioco conta solo i voti della Camera',NO:'Nessuna: lo Storting ha una sola camera dal 2009',DK:'Nessuna: il Folketing ha una sola camera dal 1953',FI:'Nessuna: l’Eduskunta ha una sola camera'};
 const kk=()=>{if(!S||!S.const)return null;const k=CID();return D[k]&&CO().regions.length>2?k:null};
 const live=p=>!S.P[p].fixed&&!S.P[p].noseat;
 function pr(sh,n,pw,k){const v={};S.plist.forEach(p=>{if(live(p)){const x=Math.pow(Math.max(0,sh[p]||0),pw||1)*(k?k(p):1);if(x>0)v[p]=x}});const t=sum(v)||1;Object.keys(v).forEach(p=>{if(v[p]/t<.5/n)delete v[p]});const o={};S.plist.forEach(p=>o[p]=0);Object.assign(o,largestRem(v,n));return o}
@@ -108,6 +108,7 @@ CH:'Servono il sì delle due Camere e poi il voto popolare, con la doppia maggio
 IE:'Basta la maggioranza del Dáil, ma poi decide sempre un referendum popolare.',
 SE:'Servono due decisioni identiche del Riksdag, a maggioranza semplice, con le elezioni nel mezzo.',
 DK:'Il Folketing approva, si va alle elezioni e il nuovo Folketing conferma. Poi serve un referendum: vince il Sì solo se ha la maggioranza e almeno il 40% di tutti gli elettori.',
+RO:'Servono i due terzi dei deputati, 221 su 331, e poi un referendum, valido solo se vota almeno il 30% degli elettori. Nella realtà servono anche i due terzi del Senato: il gioco conta solo la Camera.',
 CZ:'Servono i tre quinti dei deputati, 120 su 200, e nessun referendum. Nella realtà servono anche i tre quinti del Senato: il gioco conta solo la Camera.',
 NO:'La proposta va depositata prima delle elezioni, con il sì della maggioranza nel gioco; poi il nuovo Storting decide con i due terzi.',
 FI:'Prima approvazione a maggioranza semplice, poi le elezioni, poi i due terzi della nuova Eduskunta. Con i cinque sesti si può fare subito.',
@@ -120,10 +121,10 @@ const both=()=>sec()?['C','S']:['C'];
 const mark=(vt,f)=>{vt.ch.forEach(c=>{c.need=Math.ceil(c.tot*cfx(f)-1e-9);c.pass=c.yes>=c.need});vt.pass=vt.ch.every(c=>c.pass);return vt};
 const simple=l=>{const vt=voteLaw(l,null,{only:both()});vt.ch.forEach(c=>c.pass=c.yes>c.no);vt.pass=vt.ch.every(c=>c.pass);vt.note=null;return vt};
 const two=l=>mark(voteLaw(l,null,{only:both()}),2/3);
-const FAM={CZ:1,NO:1,CH:1,IE:1,SE:1,DK:1,FI:1,BE:1,AT:1,NL:1,JP:1};
+const FAM={RO:1,CZ:1,NO:1,CH:1,IE:1,SE:1,DK:1,FI:1,BE:1,AT:1,NL:1,JP:1};
 const fams=()=>FAM[CID()]&&CO().regions.length>2&&!(S.const&&S.const.cfrac)?CID():null;
 const _pv=cVotePreview;cVotePreview=function(l){const k=fams();if(!k)return _pv.apply(this,arguments);if(k==='CZ')return mark(voteLaw(l,null,{only:both()}),.6);const st=S.costit[l.id]||{stage:1};
- if(k==='AT'||k==='JP')return two(l);if(st.stage==='next2'&&['FI','BE','NL','NO'].includes(k))return two(l);return simple(l)};
+ if(k==='AT'||k==='JP'||k==='RO')return two(l);if(st.stage==='next2'&&['FI','BE','NL','NO'].includes(k))return two(l);return simple(l)};
 const _cs=costitStep;costitStep=function(id){const k=fams();if(!k)return _cs.apply(this,arguments);
  const l=getLaw(id);if(!l)return;const st=S.costit[id]||{stage:1,done:[]},cost=l.cap||2;
  if(S.cap<cost||!S.gov||S.gov.pm!==S.me||['ref','refc','wait','next','ratify'].includes(st.stage))return;S.cap-=cost;
@@ -136,6 +137,7 @@ const _cs=costitStep;costitStep=function(id){const k=fams();if(!k)return _cs.app
  if(k==='IE'){vt=simple(l);return vt.pass?ref(vt,'Approvata dal Dáil. Ora decidono i cittadini, il prossimo trimestre.'):fail(vt,'Il Dáil vota contro.')}
  if(k==='CH'){vt=simple(l);return vt.pass?ref(vt,vt.ch.length>1?'Approvata dalle due Camere. Il prossimo trimestre decidono il popolo e i Cantoni: servono tutte e due le maggioranze.':'Approvata dal Consiglio nazionale. Il prossimo trimestre decidono il popolo e i Cantoni.'):fail(vt,'Manca la maggioranza.')}
  if(k==='JP'){vt=two(l);return vt.pass?ref(vt,'Approvata con i due terzi. Il prossimo trimestre decide il referendum.'):fail(vt,vt.ch.length>1?'Servivano i due terzi di entrambe le Camere.':'Servivano i due terzi della Camera.')}
+ if(k==='RO'){vt=two(l);return vt.pass?ref(vt,'Approvata con i due terzi. Il prossimo trimestre decide il referendum: vale solo se vota almeno il 30% degli elettori.'):fail(vt,'Servivano i due terzi dei deputati.')}
  if(k==='AT'){vt=two(l);if(!vt.pass)return fail(vt,'Servivano i due terzi del Nationalrat.');return l.fund?ref(vt,'Approvata con i due terzi. È una revisione totale: il prossimo trimestre decide il referendum.'):done(vt,'Approvata con i due terzi del Nationalrat.')}
  if(k==='CZ'){vt=mark(voteLaw(l,null,{only:both()}),.6);return vt.pass?done(vt,'Approvata con i tre quinti dei deputati.'):fail(vt,'Servivano i tre quinti dei deputati.')}
  if(!again){vt=simple(l);if(!vt.pass)return fail(vt,'Manca la maggioranza per la prima approvazione.');
@@ -160,18 +162,18 @@ const wary=l=>CID()!=='CH'?0:l.id==='C:sen=none'?.25:l.fund?.155:.125;
 const cn=x=>String(x).replace('.5',',5').replace(/^0,5$/,'mezzo');
 window.cant133=(l,y,rnd)=>CID()==='CH'&&CO().regions.length>2?cant(l,y,rnd):null;
 window.cantTx133=c=>'Cantoni a favore: '+cn(c.yes)+' su '+cn(c.tot)+', ne servono '+c.need;
-const _rc=runConfRef;runConfRef=function(id,st){const k=fams();if(k!=='CH'&&k!=='DK')return _rc.apply(this,arguments);const l=getLaw(id),sh=computeShares().nat;let y=0;
- PIDS().forEach(p=>{const s=idea(p,l);y+=(sh[p]||0)*(s>1?.8:s<-1?.2:.5)});const pm=S.gov?S.gov.pm:null;y=clamp(y-wary(l)+(approval()-50)*.005+gauss()*.03,.2,.85);let turn=k==='DK'?.55+RNG()*.17:.4+RNG()*.15;[y,turn]=refEffect(st,y,turn);delete S.costit[id];
- const c=k==='CH'?cant(l,y,1):null,all=y*turn,pop=y>.5,pass=pop&&(c?c.ok:all>=.4);refOutcome(st,pass?'y':'n');
+const _rc=runConfRef;runConfRef=function(id,st){const k=fams();if(k!=='CH'&&k!=='DK'&&k!=='RO')return _rc.apply(this,arguments);const l=getLaw(id),sh=computeShares().nat;let y=0;
+ PIDS().forEach(p=>{const s=idea(p,l);y+=(sh[p]||0)*(s>1?.8:s<-1?.2:.5)});const pm=S.gov?S.gov.pm:null;y=clamp(y-wary(l)+(approval()-50)*.005+gauss()*.03,.2,.85);let turn=k==='RO'?.23+RNG()*.32:k==='DK'?.55+RNG()*.17:.4+RNG()*.15;[y,turn]=refEffect(st,y,turn);delete S.costit[id];
+ const c=k==='CH'?cant(l,y,1):null,all=y*turn,pop=y>.5,pass=pop&&(c?c.ok:k==='RO'?turn>=.3:all>=.4);refOutcome(st,pass?'y':'n');
  if(pass){applyLaw(l,pm===S.me);if(pm)ch(pm,.3)}else{S.blocked[id]='Respinta dal voto popolare di '+seasonLabel(S.t).toLowerCase()+'.';if(pm){ch(pm,-.6);partnersSat(-4)}if(pm===S.me)S.unity-=5}
- const why=c?(pop&&!c.ok?'Il popolo dice sì, i Cantoni no':pass?'Popolo e Cantoni dicono sì':!pop&&c.ok?'I Cantoni dicono sì, il popolo no':'Popolo e Cantoni dicono no'):pass?'Il Sì vince e supera il 40% degli elettori':pop?'Il Sì vince, ma non arriva al 40% degli elettori':'Vince il No';
- newsAdd('ref',{t:why+': «'+lawName(l)+'»',x:'Affluenza al '+pct(turn)},2.3);logm('Voto popolare su «'+lawName(l)+'»: '+pct(y)+' di sì'+(c?', '+cn(c.yes)+' Cantoni su '+cn(c.tot):', pari al '+pct(all)+' di tutti gli elettori')+'. '+(pass?'Approvata.':'Respinta.'));
+ const why=c?(pop&&!c.ok?'Il popolo dice sì, i Cantoni no':pass?'Popolo e Cantoni dicono sì':!pop&&c.ok?'I Cantoni dicono sì, il popolo no':'Popolo e Cantoni dicono no'):k==='RO'?(pass?'Il Sì vince e il voto è valido':pop?'Il Sì vince, ma vota meno del 30%: referendum nullo':'Vince il No'):pass?'Il Sì vince e supera il 40% degli elettori':pop?'Il Sì vince, ma non arriva al 40% degli elettori':'Vince il No';
+ newsAdd('ref',{t:why+': «'+lawName(l)+'»',x:'Affluenza al '+pct(turn)},2.3);logm('Voto popolare su «'+lawName(l)+'»: '+pct(y)+' di sì'+(c?', '+cn(c.yes)+' Cantoni su '+cn(c.tot):k==='RO'?', affluenza '+pct(turn):', pari al '+pct(all)+' di tutti gli elettori')+'. '+(pass?'Approvata.':'Respinta.'));
  openModal({kind:'cant133',t:why,n:lawName(l),y,turn,pass,all,c:c&&{yes:c.yes,tot:c.tot,need:c.need,L:c.L.map(x=>[x.n,x.w,Math.round(x.y*100)])}})};
 function cantModal(m){const c=m.c;return `<div class="kick">Voto popolare</div><h2>${esc(m.t)}</h2><p class="lead" style="margin:8px 0">«${esc(m.n)}» è ${m.pass?'approvata':'respinta'}.</p>
- <div class="row sp"><span>Sì dei votanti</span><b class="${m.y>.5?'ok':'ko'}">${pct(m.y)}</b></div>${c?`<div class="row sp" style="margin-top:6px"><span>Voti cantonali a favore (ne servono ${c.need})</span><b class="${c.yes>c.tot/2?'ok':'ko'}">${cn(c.yes)} su ${cn(c.tot)}</b></div><div class="ct133">${c.L.slice().sort((a,b)=>b[2]-a[2]).map(x=>`<span class="${x[2]>50?'y':'n'}">${esc(x[0])}${x[1]<1?' ½':''} <b>${x[2]}%</b></span>`).join('')}</div>`:`<div class="row sp" style="margin-top:6px"><span>Sì su tutti gli elettori (ne serve il 40%)</span><b class="${m.all>=.4?'ok':'ko'}">${pct(m.all)}</b></div>`}
- <p class="note" style="margin-top:8px">Affluenza ${pct(m.turn)}.</p><button class="btn pri" data-a="mclose" style="width:100%;margin-top:10px">Continua</button>`}
+ <div class="row sp"><span>Sì dei votanti</span><b class="${m.y>.5?'ok':'ko'}">${pct(m.y)}</b></div>${c?`<div class="row sp" style="margin-top:6px"><span>Voti cantonali a favore (ne servono ${c.need})</span><b class="${c.yes>c.tot/2?'ok':'ko'}">${cn(c.yes)} su ${cn(c.tot)}</b></div><div class="ct133">${c.L.slice().sort((a,b)=>b[2]-a[2]).map(x=>`<span class="${x[2]>50?'y':'n'}">${esc(x[0])}${x[1]<1?' ½':''} <b>${x[2]}%</b></span>`).join('')}</div>`:CID()==='RO'?`<div class="row sp" style="margin-top:6px"><span>Affluenza (serve almeno il 30%)</span><b class="${m.turn>=.3?'ok':'ko'}">${pct(m.turn)}</b></div>`:`<div class="row sp" style="margin-top:6px"><span>Sì su tutti gli elettori (ne serve il 40%)</span><b class="${m.all>=.4?'ok':'ko'}">${pct(m.all)}</b></div>`}
+ ${CID()==='RO'?'':`<p class="note" style="margin-top:8px">Affluenza ${pct(m.turn)}.</p>`}<button class="btn pri" data-a="mclose" style="width:100%;margin-top:10px">Continua</button>`}
 /* prima del voto: dove siamo con i Cantoni e con il 40% */
-const _rf=refcampModal;refcampModal=function(m){let h=_rf.apply(this,arguments);try{const k=fams();if(m.rt==='conf'&&(k==='CH'||k==='DK')){const l=getLaw(m.id),sh=computeShares().nat;let y=0;PIDS().forEach(p=>{const s=idea(p,l);y+=(sh[p]||0)*(s>1?.8:s<-1?.2:.5)});y=clamp(y-wary(l)+(approval()-50)*.005,.2,.85);
+const _rf=refcampModal;refcampModal=function(m){let h=_rf.apply(this,arguments);try{const k=fams();if(m.rt==='conf'&&k==='RO')h=h.replace('Non serve il quorum: decide chi va a votare.','Il voto è valido solo se partecipa almeno il 30% degli elettori: chi è contrario può anche invitare a restare a casa.');if(m.rt==='conf'&&(k==='CH'||k==='DK')){const l=getLaw(m.id),sh=computeShares().nat;let y=0;PIDS().forEach(p=>{const s=idea(p,l);y+=(sh[p]||0)*(s>1?.8:s<-1?.2:.5)});y=clamp(y-wary(l)+(approval()-50)*.005,.2,.85);
  h=h.replace('Non serve il quorum: decide chi va a votare.',k==='CH'?'Doppia maggioranza: servono la maggioranza dei votanti e quella dei Cantoni. '+cantTx133(cant(l,y))+'.':'Il Sì deve avere la maggioranza e almeno il 40% di tutti gli elettori: oggi sarebbe circa al '+Math.round(y*.635*100)+'%.').replace('Referendum costituzionale',k==='CH'?'Voto popolare e dei Cantoni':'Referendum costituzionale')}}catch(e){console.log('133f',e.message)}return h};
 
 /* ---------- la presidenza della Confederazione gira ogni anno ---------- */

@@ -2,7 +2,7 @@
 (function(){
 OPTS[0][1].push(['real','Storia economica',0,1,1,'Negli anni fino al 2025 arrivano le grandi crisi alla loro data (2008-09, debito europeo 2011-12, pandemia 2020, inflazione 2022).',v=>v?'attiva':'spenta']);
 OPTD.real=1;
-const SOUTH=['IT','ES','PT','GR','IE'],EU=['IT','DE','FR','ES','GR','PT','NL','PL','AT','SE','BE','IE','DK','FI','CZ','UK'];
+const SOUTH=['IT','ES','PT','GR','IE'],EU=['IT','DE','FR','ES','GR','PT','NL','PL','AT','SE','BE','IE','DK','FI','CZ','RO','UK'];
 /* [anno, trimestre (0=inverno), domanda, inflazione, chi, messaggio, disoccupazione, spesa straordinaria] */
 const SH=[[2001,1,-1,0,null],
 [2008,2,-2.2,0,null,'La crisi finanziaria arriva nell’economia reale.',.5],[2008,3,-3.5,0,null,null,.8],[2009,0,-2.5,0,null,null,1,[1.8,8]],[2009,1,0,0,null,null,.8],[2009,2,1,0,null,null,.4],[2009,3,1.2,0,null],

@@ -158,6 +158,28 @@ BLD.IT.push(
 ['Previdenza pubblica INPS','soc','Pensioni e assicurazioni sociali gestite da un ente pubblico.',1933,0,-2,0,0,.4,0,{pen:4,lav:2}],
 ['Imposta generale sull’entrata (IGE)','eco','Imposta a cascata sulle transazioni, poi sostituita dall’IVA.',1940,1972,1,0,0,-.5,.5,{lav:2,imp:2}]);
 BLD.BE.push(['Indennità di disoccupazione limitata a due anni','lav','Dal 2026 l’indennità dura al massimo due anni, secondo gli anni lavorati.',2026,0,3,0,0,.3,0,{lav:4,pre:4,imp:-2,dip:2}]);
+BLD.RO=[
+['Assicurazione sanitaria nazionale','soc','Una cassa pubblica paga medici, ospedali e medicine a chi versa i contributi e a chi ne è esente.',1998,0,-3,0,0,-1.2,0,{pen:-6,lav:-5,pre:-5,gio:-2,imp:1}],
+['Pensioni pubbliche a punti','lav','L’assegno dipende dai contributi di tutta la vita; la legge del 2024 ha ricalcolato milioni di pensioni.',2024,0,-3,0,0,-1.5,0,{pen:-9,lav:-5,dip:-3,imp:1}],
+['Aliquota unica del 10% sul reddito','eco','Tutti pagano la stessa percentuale, dal salario minimo ai redditi più alti.',2018,0,5,0,0,0,.3,{pre:1,cet:-2,imp:-4,lav:-1}],
+['Fattura elettronica obbligatoria','eco','Ogni fattura tra imprese passa dal fisco: serve a ridurre la grande evasione dell’IVA.',2024,0,-1,0,0,0,-.2,{imp:2,dip:-1,cet:-1}],
+['Pensioni speciali per magistrati e militari','lav','Assegni legati all’ultimo stipendio e non ai contributi versati.',1997,0,0,2,0,-.2,0,{dip:-3,pre:2,lav:2,pen:1}],
+['Stessa età di pensione per donne e uomini','lav','L’età delle donne sale piano fino a 65 anni nel 2035.',2023,0,2,-1,0,.1,0,{lav:2,pen:1,imp:-1,gio:-1}],
+['Codice del lavoro','lav','Orari, ferie, preavviso e licenziamento solo per i motivi previsti.',2003,0,-3,0,0,0,0,{lav:-6,dip:-3,pre:-2,imp:4}],
+['Assegno per ogni figlio','soc','Una somma ogni mese per tutti i minorenni, senza guardare al reddito.',1993,0,-2,2,0,-.6,0,{lav:-4,pre:-5,rur:-3,cet:-2}],
+['Direzione nazionale anticorruzione','ist','Una procura speciale indaga su ministri, parlamentari, giudici e grandi appalti.',2002,0,0,0,-4,0,0,{cet:-5,stu:-4,gio:-3,imp:-2,dip:1}],
+['Apertura degli archivi della Securitate','ist','Chi si candida deve farsi controllare: si sa se collaborò con la polizia segreta del regime.',1999,0,2,0,-2,0,0,{cet:-3,stu:-2,pen:1}],
+['Case e terreni restituiti a chi fu espropriato','ist','Il bene torna alla famiglia oppure viene rimborsato.',2001,0,3,0,-1,-.05,0,{cet:-1,pen:-2,imp:-1,pre:1}],
+['Lingua delle minoranze negli uffici pubblici','dir','Dove una minoranza supera il 20% degli abitanti si può usare la sua lingua con il Comune.',2001,0,-1,-3,-3,0,0,{stu:-1,rur:1}],
+['Aborto libero fino alla quattordicesima settimana','dir','Il divieto del regime fu cancellato nei primi giorni della rivoluzione.',1989,0,0,-5,0,0,0,{gio:-4,stu:-4,cet:-3,rur:1}],
+['Divieto di fumo nei locali chiusi','soc','Niente sigarette in bar, ristoranti e uffici.',2016,0,-1,-1,0,0,0,{gio:-1,cet:-2,imp:1}],
+['Slot machine vietate nei paesi piccoli','sic','Nessuna sala giochi nei comuni sotto i 15.000 abitanti.',2024,0,-1,2,0,0,-.02,{rur:-3,pre:-2,imp:1}],
+['Difesa al 2,5% del PIL','sic','La guerra al confine ha spinto ad aumentare la spesa per esercito e aerei.',2023,0,1,1,-2,-.3,0,{pen:0,cet:-2,imp:-1,pre:1}],
+['Nuovi reattori a Cernavodă','amb','Lo Stato finanzia la terza e la quarta unità della centrale sul Danubio.',2023,0,-1,0,1,-.1,0,{imp:-4,lav:-3,gio:0}],
+['Caccia controllata agli orsi','amb','Una quota annuale di abbattimenti dopo gli attacchi nei villaggi dei Carpazi.',2024,0,1,2,2,0,0,{rur:-4,agr:-2,stu:2,gio:1}],
+['Tetto al prezzo di luce e gas','eco','Lo Stato pagava alle aziende la differenza tra prezzo vero e bolletta.',2021,2025,-4,0,0,-.4,0,{pre:-3,pen:-3,lav:-2}],
+['Pubblicità politica pagata dai partiti con soldi pubblici','ist','I partiti spendono in televisioni e giornali gran parte del finanziamento dello Stato.',2006,0,0,0,0,-.03,0,{cet:2,stu:2,pen:-1}]
+];
 BLD.CZ=[
 ['Assicurazione sanitaria obbligatoria','soc','Ogni residente è iscritto a una cassa pubblica che paga medici e ospedali.',1992,0,-3,0,0,-1.5,0,{pen:-6,lav:-5,pre:-5,gio:-2,imp:1}],
 ['Pensioni pubbliche','lav','Una quota fissa uguale per tutti e una legata ai contributi, con un aumento ogni anno.',1996,0,-3,0,0,-1.5,0,{pen:-9,lav:-5,dip:-3,imp:1}],

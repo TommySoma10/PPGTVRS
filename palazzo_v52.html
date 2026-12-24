@@ -2148,6 +2148,8 @@ function nextFormateur(){
  if(CO().bicam&&!F.tecTried){F.tecTried=true;const co=aiCoalition('TEC',F.exclude);
   if(co){if(co.cab.includes(S.me)){F.invite={f:'TEC',cab:co.cab,tec:true};S.screen='formation';return}formGov('TEC',co.cab,[]);return}}
  // al secondo stallo di fila nasce un governo di minoranza
+ /* in Romania si scioglie solo dopo due bocciature: prima il Presidente incarica un governo di minoranza, scelto tra i partiti che la maggior parte della Camera non esclude */
+ if(CID()==='RO'&&S.const&&S.const.head==='parl'){const L_=PIDS().filter(p=>!S.P[p].np&&!S.P[p].fixed&&S.seats[p]>0&&!(p===S.me&&F.failed.includes(p))).sort((a,b)=>S.seats[b]-S.seats[a]),b_=L_.find(p=>PIDS().reduce((a,q)=>a+(q===p||!vetoed(q,p)?S.seats[q]||0:0),0)>=majority())||L_[0];if(b_){logm('Nessuna maggioranza: il Presidente incarica '+pn(b_)+' di un governo di minoranza.');formGov(b_,[],[]);return}}
  if((S.noMaj||0)>=1){const L_=PIDS().filter(p=>!S.P[p].np&&!S.P[p].fixed&&S.seats[p]>0).sort((a,b)=>S.seats[b]-S.seats[a]),big=L_.find(p=>p!==S.me||!F.failed.includes(p))||L_[0];S.noMaj=0;logm('Dopo un secondo voto senza maggioranza, '+pn(big)+' forma un governo di minoranza.');formGov(big,[],[]);return}
  S.noMaj=(S.noMaj||0)+1;
  // nessuno ci riesce
