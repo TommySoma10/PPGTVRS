@@ -1,0 +1,14 @@
+diff  partito      voto 1a elez. (err.)     voto ultima    gradimento (min)        cadute  leggi    attacchi sfiducie
+easy  grande      36.6 -> 34.6 (3.4)  30.9 -> 31.8  52.9 -> 50.8 (37 -> 36)  2 -> 1   78 ->  67  7.4  0.0
+easy  opposizione 35.7 -> 34.7 (2.1)  33.9 -> 32.8  57.5 -> 58.3 (49 -> 48)  0 -> 0   40 ->  34  4.7  0.0
+norm  grande      31.0 -> 29.0 (3.0)  24.8 -> 27.8  50.8 -> 49.6 (36 -> 37)  0 -> 1   70 ->  61  13.5  0.1
+norm  opposizione 30.0 -> 31.0 (2.3)  28.2 -> 27.2  55.3 -> 55.9 (46 -> 48)  0 -> 0   27 ->  32  9.1  0.0
+hard  grande      26.7 -> 26.9 (2.5)  25.5 -> 23.9  49.2 -> 48.2 (38 -> 37)  2 -> 1   48 ->  52  13.2  0.4
+hard  opposizione 24.8 -> 25.5 (2.0)  23.9 -> 25.6  55.6 -> 52.8 (48 -> 46)  0 -> 0   23 ->  13  5.2  0.0
+perse [4, 8] errori []
+In difficile, guida del partito persa (48 partite per versione): v153 5, v154 9; v152 5 su 24
+PROVA ATTACCHI: risposte provate 2676, sfiducie 55, nuovi attacchi l’anno 1.5 / 2.7 / 4.1
+FALLITE 0
+easy anni al governo 13.8 attacchi/anno 2.40 {'attacco': 1.09, 'mozione ministro': 0.73, 'voce': 0.22, 'cavalca inchiesta': 0.36} {'conti': 3, 'legge': 7, 'vuoto': 3, 'scandalo': 1, 'aula': 1} cadute 1 errori [] set()
+norm anni al governo 15.5 attacchi/anno 3.10 {'attacco': 2.32, 'mozione ministro': 0.39, 'voce': 0.19, 'cavalca inchiesta': 0.13, 'sfiducia': 0.06} {'legge': 12, 'conti': 7, 'vuoto': 10, 'alleati': 4, 'aula': 2, 'prezzi': 1} cadute 1 errori [] set()
+hard anni al governo 15.5 attacchi/anno 4.13 {'attacco': 3.03, 'cavalca inchiesta': 0.19, 'voce': 0.26, 'mozione ministro': 0.32, 'sfiducia': 0.26, 'piano': 0.06} {'legge': 15, 'conti': 9, 'scandalo': 4, 'vuoto': 10, 'alleati': 5, 'aula': 4} cadute 0 errori [] set()

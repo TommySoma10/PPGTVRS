@@ -110,7 +110,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 153** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 154** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -532,3 +532,10 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - Nuova prova: `node bots/prova-emiciclo.js [index.html]`.
 - File: `more143.js` (emiciclo, visibilità), `more136.js` (finestra di voto, proposte), `palazzo_v52.html`, `more60.js`, `more133.js` (voti per gruppo).
 
+## v154 — L'opposizione attacca su quello che fai
+- **Undici motivi, tutti legati alla partita:** tasse aumentate, promesse in ritardo, leggi che scontentano un gruppo, disoccupazione, prezzi, deficit, inchieste, alleati litigiosi, proteste, una tua legge caduta in aula, risultati che non arrivano. Se il fatto non c'è, l'attacco non parte.
+- **Quattro risposte:** nel merito (conta la credibilità), contrattacco (conta il carisma dei due leader), rimedio concreto (costa un'azione, limita i danni), oppure lasciar correre. Se taci spesso, gli attacchi diventano più credibili.
+- **Ritmo secondo la difficoltà:** raro in facile, circa uno a trimestre in difficile; un governo tranquillo ne riceve meno.
+- **Mozione di sfiducia con l'emiciclo:** vedi chi vota, quali alleati sono in bilico e con quale probabilità; prima del voto puoi rassicurarli o parlare all'aula.
+- In Politica › Rapporti c'è l'elenco degli attacchi ricevuti e di come sono finiti.
+- Nuova prova: `node bots/prova-attacchi.js [index.html]`. File: `more144.js`.

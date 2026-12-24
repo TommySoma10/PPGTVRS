@@ -219,6 +219,12 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 154
+Attacchi all'anno mentre governi, contando tutto: prima 0,6 in facile, 1,1 in normale, 1,0 in difficile; ora 2,4, 3,1 e 4,1 (24 partite, 8 Paesi, giocatore competente). In difficile l'obiettivo era 5-6: ne arrivano meno perché un attacco parte solo se c'è un fatto vero, e chi governa bene ne offre pochi.
+In difficile la guida del partito si perde 9 volte su 48 (v153: 5 su 48; v152: 5 su 24): differenza dentro il caso, ma da tenere d'occhio.
+Equilibrio (`bots/misura-v154-attacchi.txt`, 72 partite prima e 72 dopo): voto alle prime elezioni entro il margine d'errore in tutte le sei caselle.
+Non misurato: giocatori che non rispondono mai agli attacchi; la sfiducia capita di rado nelle partite automatiche, perché chi gioca bene tiene alto il gradimento: è provata a parte, 55 volte.
+
 ## Stato alla versione 153
 Il voto in aula si vede: un puntino per parlamentare, verde, rosso o grigio, dissidenti compresi. Le proposte degli altri partiti, che esistevano dalla v147 ma si notavano poco, arrivano da subito e compaiono in «Da fare ora», in Aula e fra le notizie.
 Misurato con `bots/prova-emiciclo.js`: 5.872 votazioni in 24 Paesi e scenari e 6 città, 2,5 milioni di puntini, colori e gruppi sempre uguali ai totali. Proposte dell'opposizione approvate quando si governa: circa una su cinque, fra il 17% e il 24% nelle diverse prove (prima circa quattro su cinque).

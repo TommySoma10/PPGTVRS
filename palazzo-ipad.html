@@ -11217,7 +11217,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='153';
+window.GAME_VERSION='154';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -15691,6 +15691,8 @@ const live=()=>!!(S&&S.P&&S.tut&&!S.preview&&!S.hot);
 /* ---------- finestre ---------- */
 const TM={
  piano126:'Gli altri leader preparano mosse contro di te. Prima rispondi, più è facile fermarle.',
+ att144:'Il rimedio concreto costa un’azione ma limita i danni. Le percentuali sono quelle vere.',
+ sf144:'Contano i seggi: se un alleato in bilico ti lascia, il governo può cadere.',
  colpo126:'Il piano è arrivato in fondo: non lo fermi più, ma scegli quanto ti costa.',
  voce127:'Smentire una cosa vera funziona subito. Se poi escono le prove, paghi il doppio.',
  att127:'Con i documenti rischi poco. Con una bugia fai più male, finché non ti scoprono.',
@@ -17600,6 +17602,117 @@ if(typeof document!=='undefined'&&document.createElement&&document.head){const s
 .st143{position:sticky;bottom:-1px;z-index:2;background:var(--surface);margin:10px 0 0;padding:10px 0 12px;border-top:1px solid var(--line)}
 .vg143{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.vs143{min-height:56px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.vs143 small{color:var(--muted);font-size:12.5px}.vs143.y.on{border-color:var(--vy);background:color-mix(in srgb,var(--vy) 14%,var(--surface))}.vs143.n.on{border-color:var(--vn);background:color-mix(in srgb,var(--vn) 12%,var(--surface))}.vs143.a.on{border-color:var(--muted);background:color-mix(in srgb,var(--muted) 14%,var(--surface))}
 @keyframes vh143{from{stroke:var(--line);opacity:.5}}@media (prefers-reduced-motion:no-preference){.hv143.an path[class]{animation:vh143 .45s ease-out both}}`;document.head.appendChild(st)}
+})();
+
+/* ===== v154: l'opposizione attacca su quello che fai — tasse, promesse, leggi, conti, scandali — e la sfiducia si vota davanti a te ===== */
+(function(){
+if(typeof S==='undefined')return;
+const E_=s=>esc(String(s)),pick=a=>a[Math.floor(RNG()*a.length)],RN=Math.round,ed=n=>(/^E/.test(n)?'ed ':'e ')+n,P_=p=>RN(p*100)+'%';
+const D=()=>S.diff||'norm',HARM=()=>({easy:.6,norm:1,hard:1.35}[D()]);
+const on=()=>!!(S&&S.screen==='gov'&&S.gov&&S.gov.pm===S.me&&window.PLAN126&&PLAN126.on());
+const all=v=>GROUPS.forEach(g=>gm(S.me,g.id,v)),UN=v=>S.unity=clamp(S.unity+v,0,100),CR=v=>window.ORG121&&ORG121.add(S.me,'cre',v),cre=()=>window.ORG121?ORG121.get(S.me).cre:54;
+const RE=(p,v)=>S.rel[p]=clamp((S.rel[p]||0)+v,-60,60),L_=p=>S.P[p].leader,GN=g=>((GROUPS.find(x=>x.id===g)||{}).name||'').toLowerCase().replace(/\biva\b/,'IVA');
+const st=()=>S.a144=S.a144||{L:[],h:[],n:0,ok:0,ign:0,last:-9,wk:null,tax:null,cool:{}};
+/* chi attacca: i partiti fuori dalla maggioranza con seggi, i più grandi più spesso, mai due volte di fila lo stesso se c'è scelta */
+const foes=()=>PIDS().filter(p=>p!==S.me&&S.P[p]&&!S.P[p].np&&!S.P[p].fixed&&!S.P[p].abst&&!S.P[p].indep&&(S.seats[p]||0)>0&&!govPartners().includes(p)&&!(S.gov.sup||[]).includes(p));
+function foe(){const A=st(),L=foes();if(!L.length)return null;const sty={aggr:1.5,pop:1.4,tec:1,dial:.7},w=p=>Math.sqrt(S.seats[p]||0)*(sty[S.P[p].sty]||1)*(L.length>1&&A.lp===p?.35:1),t=L.reduce((a,p)=>a+w(p),0);let r=RNG()*t;for(const p of L){r-=w(p);if(r<=0)return p}return L[0]}
+
+/* ---------- i motivi: esistono solo se è successo davvero ----------
+   w quanto pesa, h quanto l'accusa è fondata (0-1), g chi ne risente, t titolo, tx testo, fix rimedio concreto */
+const worst=(g,n)=>Object.entries(expandG(g||{})).filter(x=>x[1]<0&&S.sat[x[0]]!=null).sort((a,b)=>a[1]-b[1]).slice(0,n||2).map(x=>x[0]);
+const past=()=>{const h=S.ehist||[];return h.length>=4?h[h.length-4]:null};
+const lost=()=>{try{return S.prog&&!S.prog.done?S.prog.list.map(x=>({x,k:typeof pkey==='function'?pkey(x):x})).filter(o=>LAWS.some(l=>l.id===o.k)&&!S.passed.includes(o.k)):[]}catch(e){return []}};
+const WHY={
+tasse:()=>{const a=st().tax;if(!a||S.t-a.t>2)return null;const G={tl:['lav','imp'],ti:['imp'],iva:['pen','lav'],pat:['cet','imp']}[a.k];
+ return {w:3,h:.65,g:G,t:'«Ci avete messo le mani in tasca»',tx:p=>L_(p)+' arriva in aula con una busta paga e uno scontrino. Hai aumentato: '+TAX[a.k].toLowerCase()+'. «Chi paga adesso?»',fix:['Un bonus a chi paga di più','Costa lo 0,1% del PIL per un anno',()=>{tempCost(.1,4);G.forEach(g=>satG({[g]:2}));return 'Il rimborso arriva in automatico. Non cancella l’aumento, ma toglie il titolo ai giornali.'}]}},
+promesse:()=>{const L=lost();if(!L.length||!S.lastRes||S.t-S.lastRes.t<4)return null;const o=L[0],n=lawName(LAWS.find(l=>l.id===o.k));
+ return {w:2.2+L.length*.3,h:clamp(.3+(S.t-S.lastRes.t)*.05,.3,.8),g:['cet','gio'],t:'«Promesse da campagna elettorale»',tx:p=>L_(p)+' proietta in sala stampa un tuo comizio: promettevi «'+n+'». Poi la data di oggi. In aula non è mai arrivata.',fix:['Dai una data precisa','L’unità sale, ma se tradisci anche questa si ricorderà',()=>{UN(3);CR(1);satG({cet:1});return 'Metti «'+n+'» in calendario e lo dici davanti a tutti. Adesso va fatta davvero.'}]}},
+legge:()=>{const a=st().L.filter(x=>S.t-x.t<=2&&!x.u).map(x=>({x,l:getLaw(x.id)})).filter(o=>o.l).map(o=>({...o,g:worst(o.l.g)})).filter(o=>o.g.length).sort((a,b)=>Math.min(...Object.values(expandG(a.l.g)))-Math.min(...Object.values(expandG(b.l.g))))[0];if(!a)return null;
+ return {w:2.6,h:.5,g:a.g,u:()=>a.x.u=1,t:'«Una legge contro '+({pen:'i pensionati',gio:'i giovani',lav:'chi lavora',cet:'le famiglie',imp:'le imprese',rur:'i paesi',stu:'gli studenti',pre:'i precari',dip:'chi serve lo Stato',agr:'gli agricoltori'}[a.g[0]]||GN(a.g[0]))+'»',tx:p=>'«'+lawName(a.l)+'» è in vigore da poco '+ed(L_(p))+' raccoglie firme per fermarla. In fila ai banchetti ci sono soprattutto '+a.g.map(GN).join(' e ')+'.',fix:['Correggi le regole di attuazione','Costa lo 0,05% del PIL per un anno',()=>{tempCost(.05,4);a.g.forEach(g=>satG({[g]:2.5}));return 'Una circolare di quattro pagine toglie i casi più assurdi. Le firme si fermano a metà.'}]}},
+lavoro:()=>{const o=past(),e=E();if(!o||e.u-o.u<.25)return null;return {w:2+2*(e.u-o.u),h:.7,g:['lav','pre'],t:'«Il lavoro non c’è»',tx:p=>'Disoccupazione al '+fmt1(e.u)+'%, un anno fa era al '+fmt1(o.u)+'%. '+L_(p)+' tiene la conferenza stampa davanti a una fabbrica chiusa.',fix:['Convoca un tavolo per le crisi','Costa lo 0,1% del PIL per un anno',()=>{tempCost(.1,4);satG({lav:2,pre:2,imp:.5});return 'Due vertenze si chiudono con un accordo. Le altre restano sul tavolo, ma almeno c’è un tavolo.'}]}},
+prezzi:()=>{const e=E();if(e.i<4)return null;return {w:1.5+(e.i-4)*.3,h:.6,g:['pen','lav'],t:'«Venite a fare la spesa con noi»',tx:p=>L_(p)+' gira in un mercato con il carrello e le telecamere dietro. I prezzi salgono del '+fmt1(e.i)+'% l’anno.',fix:['Blocca le tariffe per un anno','Costa lo 0,12% del PIL',()=>{tempCost(.12,4);satG({pen:2.5,lav:1.5,imp:-.5});return 'Luce e gas restano fermi. Il conto passa allo Stato, e per ora nessuno lo guarda.'}]}},
+conti:()=>{const o=past(),e=E();if(e.def<3.5||(o&&e.def<o.def-.2))return null;return {w:1.4+(e.def-3.5)*.4,h:.6,g:['imp','cet'],t:'«Chi pagherà tutto questo?»',tx:p=>'Il deficit è al '+fmt1(e.def)+'% del PIL. '+L_(p)+' distribuisce ai giornalisti una cambiale intestata «ai vostri figli».',fix:['Annuncia un piano di rientro','I mercati apprezzano, chi vive di spesa pubblica meno',()=>{M().prem=Math.max(-20,M().prem-6);satG({imp:1.5,dip:-1.5});CR(1);return 'Tabelle, scadenze, un ministro che non sorride. Lo spread scende di poco.'}]}},
+scandalo:()=>{const x=(S.probes||[]).filter(x=>!x.end&&x.st!=null&&x.st<3&&mySide(x.p)&&S.t-x.t<=6).slice(-1)[0];if(!x)return null;return {w:2.6,h:.7,g:['cet','dip'],t:'«Si dimetta»',tx:p=>x.name+' è sotto inchiesta. '+L_(p)+' mostra in aula una sedia vuota: «È quella delle risposte».',fix:['Una commissione d’inchiesta, subito','Trasparenza, ma il partito si agita',()=>{CR(4);UN(-4);satG({cet:1,dip:1});return 'Voti tu per primo a favore. Nel tuo partito c’è chi non ti saluta.'}]}},
+alleati:()=>{const L=govPartners().filter(p=>p!==S.me&&real(p)&&S.gov.psat[p]<38).sort((a,b)=>S.gov.psat[a]-S.gov.psat[b]);if(!L.length)return null;const q=L[0];return {w:1.8,h:.5,g:['cet'],t:'«Governano separati in casa»',tx:p=>L_(p)+' legge in aula, uno dopo l’altro, i messaggi con cui '+pn(q)+' critica il governo di cui fa parte.',fix:['Una foto con '+L_(q),'Fiducia di '+pn(q)+' +6, il tuo partito cede qualcosa',()=>{S.gov.psat[q]=clamp(S.gov.psat[q]+6,0,100);UN(-2);return 'Sorridete tutti e due. Quello che hai concesso si saprà più avanti.'}]}},
+piazza:()=>{if((S.unrest||0)<28)return null;const g=GROUPS.map(x=>x.id).sort((a,b)=>S.sat[a]-S.sat[b])[0];return {w:1.5+S.unrest/40,h:.55,g:[g],t:'In piazza contro di te',tx:p=>'Bandiere di '+pn(p)+' e striscioni senza simboli. In corteo soprattutto '+GN(g)+'. '+L_(p)+' parla dal palco per undici minuti, sempre di te.',fix:['Ricevi una delegazione','Il malcontento scende, sembri sotto pressione',()=>{S.unrest=Math.max(0,S.unrest-7);satG({[g]:2.5});ch(S.me,-.06);return 'Entrano in sei, restano due ore. Fuori la piazza si svuota piano.'}]}},
+aula:()=>{const f=st().ff;if(!f||S.t-f.t>1)return null;return {w:2.4,h:.6,g:['cet'],u:()=>st().ff=null,t:'«Non avete più i numeri»',tx:p=>'La tua legge «'+f.n+'» è caduta in aula '+ed(L_(p))+' chiede di verificare se la maggioranza esiste ancora.',fix:['Riunisci la maggioranza','Fiducia degli alleati +3',()=>{govPartners().forEach(q=>{if(q!==S.me&&S.gov.psat[q]!=null)S.gov.psat[q]=clamp(S.gov.psat[q]+3,0,100)});return 'Quattro ore a porte chiuse e un comunicato di sei righe. Per ora basta.'}]}},
+vuoto:()=>({w:.7,h:approval()<45?.5:.25,g:['cet','gio'],t:pick(['«Dove sono i risultati?»','«Un altro trimestre perso»','«Il Paese aspetta»']),tx:p=>L_(p)+' presenta il suo contro-bilancio del governo: '+pick(['dodici pagine, nessuna gentile.','una pagina bianca, e la mostra ai fotografi.','un cronometro fermo sul giorno del tuo giuramento.']),fix:['Presenta un rapporto sui lavori fatti','Rassicura chi ti sostiene',()=>{UN(2);satG({cet:1});return 'Grafici chiari, poche frasi. I tuoi hanno finalmente qualcosa da rispondere al bar.'}]})
+};
+function real(p){return S.P[p]&&!S.P[p].np&&!S.P[p].fixed&&!S.P[p].abst}
+const grounds=()=>{const A=st();return Object.keys(WHY).filter(k=>!(A.cool[k]>S.t)).map(k=>{try{const y=WHY[k]();return y&&{k,...y}}catch(e){console.log('144 '+k,e.message);return null}}).filter(Boolean)};
+
+/* ---------- quando ----------
+   per trimestre, oltre a mozioni sui ministri, voci e inchieste che c'erano già */
+const RATE={easy:.38,norm:.85,hard:1};
+function due(){const A=st();if(S.t-(S.gov.since||0)<1||S.elecT-S.t<1)return false;const low=approval()<40?1.2:1;return RNG()<RATE[D()]*low*(S.t-A.last<=0?0:1)}
+function launch(k){const A=st(),L=grounds(),p=foe();if(!p||!L.length)return false;let y=k&&L.find(x=>x.k===k);if(!y){const t=L.reduce((a,x)=>a+x.w,0);let r=RNG()*t;y=L[L.length-1];for(const x of L){r-=x.w;if(r<=0){y=x;break}}}
+ A.last=S.t;A.lp=p;A.n++;A.cool[y.k]=S.t+4;if(y.u)y.u();const m={kind:'att144',p,k:y.k,h:clamp(y.h+Math.min(3,A.ign)*.06,0,.95),g:y.g,t:y.t,tx:y.tx(p),fx0:[y.fix[0],y.fix[1]],wk:S.wk||0,res:null};
+ newsAdd('event',{t:L_(p)+' attacca il governo: '+y.t,c:pn(p)},1.4);logm(L_(p)+' ('+pn(p)+') attacca il governo: '+y.t+'.');FIX=y.fix[2];m.fid=A.n;FID=A.n;openModal(m);return true}
+let FIX=null,FID=0;
+/* dopo un salvataggio la funzione del rimedio si ricostruisce dal motivo; se il motivo non c'è più, vale un rimedio semplice */
+const fixOf=m=>{if(FIX&&FID===m.fid)return FIX;try{const c=st().cool[m.k],y=WHY[m.k]();if(y&&y.fix[0]===m.fx0[0])return y.fix[2]}catch(e){}return ()=>{m.g.forEach(g=>satG({[g]:2}));return 'Il rimedio arriva in pochi giorni, e la polemica perde forza.'}};
+const pMer=m=>clamp(.42+cre()*.0055-m.h*.42+(S.P[S.me].sty==='tec'?.08:0)+({easy:.1,norm:0,hard:-.06}[D()]),.1,.9);
+const pCon=m=>clamp(.5+(me().ch-S.P[m.p].ch)*.075-m.h*.12+(S.P[S.me].sty==='aggr'?.08:0)+({easy:.08,norm:0,hard:-.05}[D()]),.1,.88);
+const hurt=(m,k)=>{const x=k*HARM();m.g.forEach(g=>satG({[g]:-1.6*x}));all(-.014*x)};
+function choose(k){const m=S.modal;if(!m||m.kind!=='att144'||m.res!=null)return;const A=st(),n=L_(m.p);if(k==='fix'&&S.cap<1)return;const a=window.FX123?FX123.read():null,g0=approval();let ok=0;
+ if(k==='mer'){if(RNG()<pMer(m)){ok=1;CR(2);all(.012);gm(m.p,'cet',-.03);m.res='Rispondi con date e cifre, senza alzare la voce. '+n+' cambia domanda, poi argomento.'}else{hurt(m,1);CR(-2);m.res='Le tue cifre sono giuste, ma nessuno le ricorda. Resta in mente solo la frase di '+n+'.'}}
+ else if(k==='con'){RE(m.p,-7);if(RNG()<pCon(m)){ok=1;UN(3);all(.014);ch(m.p,-.12);GROUPS.forEach(g=>gm(m.p,g.id,-.012));m.res='«E voi, quando governavate?» La tua metà dell’aula si alza in piedi, l’altra rumoreggia.'}else{hurt(m,1.15);ch(S.me,-.06);m.res='La battuta esce male e suona arrogante. '+n+' ringrazia e la ripete per una settimana.'}}
+ else if(k==='fix'){S.cap--;ok=1;hurt(m,.45);m.res=fixOf(m)()}
+ else{hurt(m,.65);A.ign++;m.res='Non rispondi. '+(A.ign>1?'È la '+['','','seconda','terza','quarta','quinta'][Math.min(5,A.ign)]+' volta che taci, e adesso si nota: il prossimo attacco sarà più credibile.':'Dopo qualche giorno si parla d’altro, ma qualcosa resta.')}
+ if(k!=='ign')A.ign=Math.max(0,A.ign-1);if(ok)A.ok++;m.lab={mer:'Rispondi nel merito',con:'Contrattacca',fix:m.fx0[0],ign:'Lascia correre'}[k];
+ const d=approval()-g0;m.fx=(a?FX123.chips(a,FX123.read()):'')+(Math.abs(d)>=.1?`<span class="chip ${d>0?'up':'dn'}">Gradimento ${d>0?'+':'−'}${fmt1(Math.abs(d))}</span>`:'');m.ok=ok;
+ A.h=[{t:S.t,p:m.p,n:m.t,r:k,ok},...A.h].slice(0,8);logm('Attacco di '+n+': '+m.lab.toLowerCase()+(k==='ign'?'':ok?', funziona':', non funziona')+'.')}
+
+/* ---------- la sfiducia al governo: si vede chi vota e si può ancora fare qualcosa ---------- */
+const SF={easy:[34,.09],norm:[40,.15],hard:[44,.24]};
+const collegial=()=>!!(window.collegial110&&collegial110());
+const pDef=(q,b)=>{const s=S.gov.psat[q]??60;return s>=34?0:clamp(.25+(34-s)*.025+(b||0),0,.85)};
+function count(def){const yesP=foes().concat(def),by={},pv={};let yes=0,no=0;order().forEach(p=>{const n=S.seats[p]||0;if(!n)return;const y=yesP.includes(p);if(!y&&p!==S.me&&!govPartners().includes(p)&&!(S.gov.sup||[]).includes(p)){by[p]='a';pv[p]=[0,0,n];return}by[p]=y?'y':'n';pv[p]=y?[n,0,0]:[0,n,0];y?yes+=n:no+=n});
+ const tot=Object.values(S.seats).reduce((a,b)=>a+b,0),need=S.const.constr?majority():0,pass=need?yes>=need:yes>no;return {by,ch:[{k:'C',name:'Voto sulla sfiducia',yes,no,abs:tot-yes-no,pv,tot,need,pass}],pass}}
+const waver=()=>govPartners().filter(q=>q!==S.me&&real(q)&&pDef(q)>0).sort((a,b)=>(S.seats[b]||0)*pDef(b)-(S.seats[a]||0)*pDef(a));
+function noConf(force){if(!on()||collegial()||S.const.head==='pres')return false;const A=st(),c=SF[D()];if(!force&&(approval()>=c[0]||S.t-(A.sf==null?-9:A.sf)<3||S.elecT-S.t<2||RNG()>c[1]))return false;const p=foes().sort((a,b)=>(S.seats[b]||0)-(S.seats[a]||0))[0];if(!p)return false;
+ A.sf=S.t;newsAdd('event',{t:pn(p)+' presenta una mozione di sfiducia contro il governo',c:'Si vota in aula'},2.2);logm(L_(p)+' ('+pn(p)+') presenta una mozione di sfiducia contro il governo.');openModal({kind:'sf144',p,b:0,res:null});return true}
+quarterNoConf=function(){try{noConf()}catch(e){console.log('144s',e.message)}};
+function sfVote(k){const m=S.modal;if(!m||m.kind!=='sf144'||m.res!=null)return;let pre='';
+ if(k==='ras'){const q=waver()[0];if(!q||S.cap<1)return;S.cap--;S.gov.psat[q]=clamp((S.gov.psat[q]??50)+9,0,100);m.b-=.12;UN(-2);pre='Passi la notte al telefono con '+L_(q)+'. '}
+ else if(k==='dis'){if(ROLL()<clamp(.45+(me().ch-5)*.08,.15,.85)){m.b-=.18;ch(S.me,.08);all(.012);pre='Il tuo discorso dura nove minuti e convince anche qualche indeciso. '}else{m.b+=.12;all(-.01);pre='Il discorso non decolla: troppi fogli, poche ragioni. '}}
+ const def=waver().filter(q=>RNG()<pDef(q,m.b)),vt=count(def);let fall=vt.pass;
+ if(fall&&S.const.constr&&!aiCoalition(m.p,[S.me])){fall=false;pre+='I voti contro di te ci sarebbero, ma non c’è accordo su chi mettere al tuo posto. '}
+ const c=vt.ch[0];c.pass=fall;m.vt=vt;m.lab=fall?'Il governo cade':'Il governo resta';
+ if(fall){m.res=pre+'La mozione passa con '+c.yes+' voti'+(def.length?': decisivi quelli di '+def.map(pn).join(', '):'')+'. Devi rassegnare le dimissioni.';m.after='fallen';logm('La mozione di sfiducia passa'+(def.length?': decisivi i voti di '+def.map(pn).join(', '):'')+'. Il governo cade.');newsAdd('crisis',{n:pn(m.p)},2.6)}
+ else{ch(S.me,.05);UN(3);m.res=pre+'La mozione è respinta: '+c.yes+' sì, '+c.no+' no'+(def.length?', nonostante i voti contrari di '+def.map(pn).join(', '):'')+'.';logm('La mozione di sfiducia contro il governo è respinta.')}
+ st().h=[{t:S.t,p:m.p,n:'Mozione di sfiducia',r:'sf',ok:!fall},...st().h].slice(0,8)}
+
+/* ---------- finestre ---------- */
+const box=(k,t,b)=>`<div class="modal" role="dialog" aria-modal="true"><div class="box"><div class="kick">${k}</div><h2>${t}</h2>${b}</div></div>`;
+const B=(a,v,t,d,dis)=>`<button class="btn" style="text-align:left" data-a="${a}" data-v="${v}" ${dis?'disabled':''}><b>${E_(t)}</b><span>${E_(d)}</span></button>`;
+const LV=h=>h>.62?'Accusa fondata':h>.42?'Accusa in parte fondata':'Accusa debole';
+function attModal(){const m=S.modal;if(m.res!=null)return box(E_(L_(m.p))+' contro il governo',E_(m.t),`<p style="margin:10px 0"><b>${E_(m.lab)}.</b> ${E_(m.res)}</p>${m.fx?`<div class="row wrapr" style="gap:6px;margin-bottom:12px">${m.fx}</div>`:''}<button class="btn pri" data-a="mclose" style="width:100%">Continua</button>`);
+ return box('L’opposizione attacca · '+E_(lab(m.p)),E_(m.t),`<p class="lead" style="margin:10px 0">${E_(m.tx)}</p><div class="row wrapr" style="gap:6px;margin-bottom:12px"><span class="chip ${m.h>.42?'dn':''}">${LV(m.h)}</span><span class="chip">Colpisce: ${E_(m.g.map(GN).join(', '))}</span></div><div class="stack">${B('at144','mer','Rispondi nel merito','Possibilità '+P_(pMer(m))+': conta la tua credibilità ('+RN(cre())+')')}${B('at144','con','Contrattacca','Possibilità '+P_(pCon(m))+': carisma '+fmt1(me().ch)+' contro '+fmt1(S.P[m.p].ch)+', il rapporto peggiora')}${B('at144','fix',m.fx0[0]+' · 1',m.fx0[1]+(S.cap<1?' · azioni insufficienti':'. Limita i danni di sicuro'),S.cap<1)}${B('at144','ign','Lascia correre','Perdi un po’ di gradimento; se taci spesso gli attacchi diventano più credibili')}</div>`)}
+function sfModal(){const m=S.modal;if(m.res!=null)return box('Parlamento · sfiducia',E_(m.lab),`${window.hemi143?hemi143(m.vt,{}):''}<p style="margin:10px 0 14px">${E_(m.res)}</p><button class="btn pri" data-a="mclose" style="width:100%">Continua</button>`);
+ const w=waver(),v0=count([]),v1=count(w),q=w[0],risk=v1.pass;
+ return box('Parlamento · sfiducia',E_(pn(m.p))+' vuole far cadere il governo',`<p class="lead" style="margin:10px 0">Il gradimento è al ${RN(approval())}% ${E_(ed(L_(m.p)))} chiede il voto dell’aula. Verde vota per mandarti a casa, rosso per tenerti.</p>${window.hemi143?hemi143(v0,{prev:1}):''}<div class="tx143" style="margin:8px 0 12px">${w.length?'Alleati in bilico: '+w.map(x=>`<b>${E_(pn(x))}</b> (${S.seats[x]||0} seggi, vota contro di te al ${P_(pDef(x,m.b))})`).join(', ')+'. '+(risk?'Se ti lasciano tutti, il governo cade.':'Anche senza di loro hai i numeri.'):'Nessun alleato è in bilico'+(v0.pass?', ma i voti contro di te sono di più.':': la maggioranza tiene.')}</div><div class="stack">${q?B('at144','sf:ras','Rassicura '+pn(q)+' · 1','La sua fiducia sale di 9, il tuo partito cede qualcosa'+(S.cap<1?' · azioni insufficienti':''),S.cap<1):''}${B('at144','sf:dis','Parla tu all’aula','Se convinci (carisma '+fmt1(me().ch)+') gli alleati restano, se no è peggio')}${B('at144','sf:voto','Si voti subito','Nessun tentativo: decide la fiducia degli alleati')}</div>`)}
+const stale=()=>{const m=S&&S.modal;return !!m&&(m.kind==='att144'||m.kind==='sf144')&&m.res==null&&(!on()||!foes().includes(m.p))};
+const _pm=popModal;popModal=function(){const r=_pm.apply(this,arguments);let n=0;while(n++<5&&stale())_pm();return r};
+const _rm=renderModal;renderModal=function(){if(stale()){popModal();return renderModal()}const k=S&&S.modal&&S.modal.kind;return k==='att144'?attModal():k==='sf144'?sfModal():_rm.apply(this,arguments)};
+const _ac=act;act=function(a,v){if(a!=='at144'){const t0=S&&S.budget?{...S.budget}:null,r=_ac.apply(this,arguments);try{taxes(t0);if(a==='endq')week()}catch(e){console.log('144w',e.message)}return r}v=String(v);if(v.startsWith('sf:'))sfVote(v.slice(3));else choose(v);render()};
+/* ricorda le tasse che alzi e le leggi che approvi */
+function taxes(b){if(!b||!S||!S.budget||!S.gov||S.gov.pm!==S.me||!S.a144&&!on())return;const k=Object.keys(TAX).filter(k=>(S.budget[k]||0)-(b[k]||0)>.15).sort((x,y)=>(S.budget[y]-b[y])-(S.budget[x]-b[x]))[0];if(k)st().tax={k,t:S.t}}
+const _ap=afterPass;afterPass=function(l){const r=_ap.apply(this,arguments);try{if(S.gov&&S.gov.pm===S.me&&!CO().city){const id=l&&l.id||l;if(id&&!(S.obill&&S.obill.id===id)&&!(S.ob0||[]).includes(id)){const A=st();A.L=[...A.L.filter(x=>S.t-x.t<=3&&x.id!==id),{id,t:S.t}].slice(-12)}}}catch(e){}return r};
+
+const _pf=pipeFail;pipeFail=function(it){const r=_pf.apply(this,arguments);try{if(S.gov&&S.gov.pm===S.me&&!CO().city&&it)st().ff={t:S.t,n:lawName(it.l||it.l0||getLaw(it.id))}}catch(e){}return r};
+
+/* ---------- il ritmo: a settimane l'attacco cade in mezzo al trimestre, a trimestri alla fine ---------- */
+const weekly=()=>S.wkmode==='w';
+const _eq=endQuarter;endQuarter=function(){const r=_eq.apply(this,arguments);try{if(on()){const A=st();if(weekly())A.wk=due()?2+Math.floor(RNG()*9):null;else if(due())launch()}else if(S.a144)S.a144.wk=null}catch(e){console.log('144',e.message)}return r};
+function week(){const A=S&&S.a144;if(A&&A.wk!=null&&(S.wk||0)>=A.wk&&on()&&!S.modal){const w=S.wk||0;A.wk=D()==='hard'&&w<8&&RNG()<.3?w+4:null;if(launch())render()}}
+
+/* ---------- che cosa resta: in Rapporti, sotto i piani degli altri leader ---------- */
+const RN2={mer:'Risposta nel merito',con:'Contrattacco',fix:'Rimedio concreto',ign:'Nessuna risposta',sf:'Voto in aula'};
+function card(){if(!on())return '';const A=st();return `<div class="card span" style="margin-bottom:12px"><h3>Gli attacchi dell’opposizione</h3>${A.h.length?`<p class="tx143" style="margin-bottom:8px">Finora ${A.n}, ${A.ok===1?'uno respinto':A.ok+' respinti'}.${A.ign>1?' <b>Stai tacendo troppo:</b> i prossimi saranno più credibili.':''}</p><table class="tbl"><tbody>${A.h.map(x=>`<tr><td>${E_(x.n)}<br><small class="muted">${E_(S.P[x.p]?pn(x.p):'')} · ${E_(seasonLabel(x.t))}</small></td><td class="r"><b class="${x.ok?'ok':x.r==='ign'?'muted':'ko'}">${x.ok?'Respinto':x.r==='ign'?'Ignorato':'Subìto'}</b><br><small>${RN2[x.r]}</small></td></tr>`).join('')}</tbody></table>`:'<p>Per ora nessuno. L’opposizione guarda le tasse che alzi, le promesse in ritardo, le leggi che scontentano qualcuno, i conti e gli scandali.</p>'}</div>`}
+const _rt=rapTab;rapTab=function(){let h=_rt.apply(this,arguments);try{const c=card(),i=h.indexOf('</div>'),t='<div class="card span" style="margin-bottom:12px"><h3>I piani degli altri leader</h3>';h=h.startsWith(t)&&h.indexOf('<div class="card',t.length)>0?(j=>h.slice(0,j)+c+h.slice(j))(h.indexOf('<div class="card',t.length)):c+h}catch(e){console.log('144c',e.message)}return h};
+if(typeof GUIDE131!=='undefined')GUIDE131.push(()=>[['Gli attacchi dell’opposizione','Quando governi, i partiti fuori dalla maggioranza ti attaccano su quello che è successo davvero: tasse aumentate, promesse in ritardo, leggi che scontentano un gruppo, disoccupazione, prezzi, deficit, inchieste, alleati litigiosi, proteste. Rispondere nel merito dipende dalla tua credibilità e da quanto l’accusa è fondata. Contrattaccare dipende dal carisma dei due leader. Il rimedio concreto costa un’azione ma limita sempre i danni. Se lasci correre perdi poco subito, ma tacere spesso rende gli attacchi più credibili. In facile sono rari, in difficile ne arriva quasi uno a trimestre. Con il gradimento basso arriva anche la mozione di sfiducia: vedi nell’emiciclo chi vota, quali alleati sono in bilico, e puoi rassicurarli prima del voto. In Politica › Rapporti trovi l’elenco degli attacchi.']]);
+window.ATT144={st,grounds,launch,noConf,foes,pMer,pCon,count,waver,WHY,on,card,choose,sfVote,stale};
 })();
 
 /* ===== Statistiche (v49) ===== */

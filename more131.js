@@ -11,6 +11,8 @@ const live=()=>!!(S&&S.P&&S.tut&&!S.preview&&!S.hot);
 /* ---------- finestre ---------- */
 const TM={
  piano126:'Gli altri leader preparano mosse contro di te. Prima rispondi, più è facile fermarle.',
+ att144:'Il rimedio concreto costa un’azione ma limita i danni. Le percentuali sono quelle vere.',
+ sf144:'Contano i seggi: se un alleato in bilico ti lascia, il governo può cadere.',
  colpo126:'Il piano è arrivato in fondo: non lo fermi più, ma scegli quanto ti costa.',
  voce127:'Smentire una cosa vera funziona subito. Se poi escono le prove, paghi il doppio.',
  att127:'Con i documenti rischi poco. Con una bugia fai più male, finché non ti scoprono.',
