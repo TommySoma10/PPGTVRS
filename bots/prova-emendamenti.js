@@ -3,7 +3,7 @@
    Per ogni legge proponibile guarda: ogni voce ha un effetto, sta nei suoi limiti, non ribalta i conti, non è un doppione,
    parla del Paese giusto; il costo scritto nell'elenco è quello vero; l'abrogazione ha effetti opposti alla legge. */
 const a=process.argv.slice(2),F=a.find(x=>/\.html$/.test(x))||'index.html';const O=Object.fromEntries(a.filter(x=>x.includes('=')).map(x=>x.split('=')));
-const CS=(O.CS||'IT,DE,FR,ES,UK,US,PL,NL,GR,PT,JP,CA,CH,SE,DK,FI,AT,BE,IE,cIT_roma*,cDE*,cUS*,cUK*,cFR*,cJP*').split(',');
+const CS=(O.CS||'IT,DE,FR,ES,UK,US,PL,NL,GR,PT,JP,CA,CH,SE,DK,FI,AT,BE,IE,NO,CZ,RO,cIT_roma*,cDE*,cUS*,cUK*,cFR*,cJP*').split(',');
 require(require('path').resolve(__dirname,'../th.js'))(require('path').resolve(F),`{const PCS=${JSON.stringify(CS)},LISTA=${+O.LISTA||0};
 const err={},ex={};const bad=(t,x)=>{err[t]=(err[t]||0)+1;(ex[t]=ex[t]||[]).push(x)};let nl=0,nv=0,nc=0,np=0,minV=99;const VISTE=new Set();
 const nz=s=>String(s).toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');

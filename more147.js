@@ -1,5 +1,7 @@
 /* ===== v157: Repubblica Ceca — dati del Paese (via mkCountry). Voti e seggi dell'ottobre 2025, sondaggi di dicembre 2026 ===== */
 ELAWS.cz5={name:'Proporzionale in 14 regioni, soglia del 5%',desc:'Modello ceco: i seggi si assegnano prima nelle 14 regioni con una quota bassa (Imperiali), poi quelli rimasti si dividono a livello nazionale con i voti avanzati. Entra solo chi supera il 5% nel Paese: i partiti grandi prendono qualcosa in più.',uni:0,thr:.05,method:'hare',pr:'national',cz:1};
+ELAWS.cz98={...ELAWS.cz5,name:'Proporzionale con soglia del 5% e secondo riparto',desc:'La legge ceca degli anni Novanta: seggi con la quota nelle regioni, poi i resti divisi a livello nazionale. Entra chi supera il 5%.'};
+ELAWS.cz06={...ELAWS.cz5,name:'Proporzionale in 14 regioni con il D’Hondt, soglia del 5%',desc:'La legge ceca dal 2002 al 2021: ogni regione assegna i suoi seggi da sola con il D’Hondt, senza recuperare i resti. Nelle regioni piccole i partiti minori restano spesso a mani vuote anche sopra il 5%.',cz:2};
 mkCountry('CZ',{
  core:{name:'Repubblica Ceca',short:'Camera dei deputati',chamber:'Camera dei deputati',seats:200,gdp:8900,instab:1.1,rating:3,elaw:'cz5',thr:.05,term:4,elecT:15,pmTitle:'Primo Ministro',cur:'Kč',euro:false,
   sys:'Proporzionale in 14 regioni con soglia nazionale del 5%.',

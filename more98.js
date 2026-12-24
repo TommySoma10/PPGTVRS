@@ -178,7 +178,11 @@ BLD.RO=[
 ['Nuovi reattori a Cernavodă','amb','Lo Stato finanzia la terza e la quarta unità della centrale sul Danubio.',2023,0,-1,0,1,-.1,0,{imp:-4,lav:-3,gio:0}],
 ['Caccia controllata agli orsi','amb','Una quota annuale di abbattimenti dopo gli attacchi nei villaggi dei Carpazi.',2024,0,1,2,2,0,0,{rur:-4,agr:-2,stu:2,gio:1}],
 ['Tetto al prezzo di luce e gas','eco','Lo Stato pagava alle aziende la differenza tra prezzo vero e bolletta.',2021,2025,-4,0,0,-.4,0,{pre:-3,pen:-3,lav:-2}],
-['Pubblicità politica pagata dai partiti con soldi pubblici','ist','I partiti spendono in televisioni e giornali gran parte del finanziamento dello Stato.',2006,0,0,0,0,-.03,0,{cet:2,stu:2,pen:-1}]
+['Pubblicità politica pagata dai partiti con soldi pubblici','ist','I partiti spendono in televisioni e giornali gran parte del finanziamento dello Stato.',2006,0,0,0,0,-.03,0,{cet:2,stu:2,pen:-1}],
+['Pensioni pubbliche dello Stato','lav','L’assegno dipende da anni di lavoro e ultimo stipendio. Con i prezzi che corrono vale sempre meno.',1977,2023,-3,0,0,-1.2,0,{pen:-9,lav:-5,dip:-3,imp:1}],
+['Sanità pagata dal bilancio dello Stato','soc','Ospedali e ambulatori statali, gratuiti sulla carta. I farmaci mancano e molti pagano sottobanco.',1978,1997,-4,0,0,-1.2,0,{pen:-6,lav:-5,pre:-5,gio:-2,imp:1}],
+['Codice del lavoro del 1972','lav','Scritto sotto il regime: licenziare è quasi impossibile, anche nelle fabbriche ferme.',1972,2002,-5,0,0,0,0,{lav:-7,dip:-4,pre:-1,imp:6}],
+['Azioni delle fabbriche ai cittadini','eco','Ogni adulto riceve un buono da scambiare con azioni delle imprese di Stato.',1995,2000,2,0,0,0,0,{lav:-1,pen:-1,cet:-1,imp:2}]
 ];
 BLD.CZ=[
 ['Assicurazione sanitaria obbligatoria','soc','Ogni residente è iscritto a una cassa pubblica che paga medici e ospedali.',1992,0,-3,0,0,-1.5,0,{pen:-6,lav:-5,pre:-5,gio:-2,imp:1}],
@@ -200,7 +204,9 @@ BLD.CZ=[
 ['Nuovi reattori a Dukovany','amb','Lo Stato presta i soldi per costruire due reattori, con un prezzo garantito dell’energia.',2021,0,-1,0,1,-.1,0,{imp:-4,lav:-3,gio:0}],
 ['Difesa ad almeno il 2% del PIL','sic','Il limite minimo è scritto in una legge.',2023,0,1,1,-2,-.1,0,{pen:-1,cet:-2,imp:-1,pre:1}],
 ['Permessi edilizi digitali','inf','Una sola domanda per costruire; l’avvio del sistema informatico è stato difficile.',2024,0,2,0,0,0,0,{imp:-2,cet:-1}],
-['Vietato allevare animali da pelliccia','amb','Gli ultimi allevamenti di visoni e volpi hanno chiuso.',2019,0,-1,-2,0,0,0,{gio:-2,stu:-2,agr:1}]
+['Vietato allevare animali da pelliccia','amb','Gli ultimi allevamenti di visoni e volpi hanno chiuso.',2019,0,-1,-2,0,0,0,{gio:-2,stu:-2,agr:1}],
+['Codice del lavoro del 1965','lav','Nato sotto il regime e corretto più volte: protegge molto chi ha già un posto.',1965,2006,-4,0,0,0,0,{lav:-6,dip:-3,pre:-2,imp:5}],
+['Case e terreni restituiti a chi fu espropriato','ist','Quello che il regime tolse dopo il 1948 torna alle famiglie, oppure viene rimborsato.',1991,0,3,0,-1,-.03,0,{cet:-2,pen:-2,imp:-1,pre:1}]
 ];
 BLD.NO=[
 ['Assicurazione nazionale (folketrygden)','soc','Pensioni, malattia, disoccupazione e maternità in un solo sistema pubblico, uguale per tutti i residenti.',1967,0,-4,0,0,-1.5,0,{pen:-9,lav:-5,pre:-5,imp:1}],

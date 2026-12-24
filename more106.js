@@ -35,7 +35,7 @@ econStep=function(){
    if(m.res<=0){m.regime='float';m.fx*=.75;m.cred=Math.max(5,m.cred-30);M().prem+=80;logm('Riserve finite: il cambio fisso salta e la '+m.name+' perde un quarto del valore.');openModal({kind:'msg',kick:'Mercati',t:'Crisi valutaria',tx:'Le riserve sono finite. Il cambio fisso salta: la moneta crolla e i prezzi delle importazioni salgono.'})}
   }else{
    if(!m.indep&&m.rate!=null)e.pol=m.rate;
-   else e.pol=clamp(e.pol+GOV[m.gov][2]-.04*(m.target-2),0,14);
+   else e.pol=clamp(e.pol+GOV[m.gov][2]-.04*(m.target-2),0,polMax());
    const noise=gauss()*(m.regime==='managed'?.6:1.6)*(m.capctl?.5:1);
    const carry=(e.pol-e.i)-(world-2);
    m.fx=clamp(m.fx*(1+(.45*carry-Math.max(0,premium()-100)/220*(m.capctl?.4:1)+(m.cred-75)*.02+noise+.08*(100-m.fx))/100),20,220);

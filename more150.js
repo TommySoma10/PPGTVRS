@@ -1,5 +1,6 @@
 /* ===== v158: Romania — dati del Paese (via mkCountry). Voto del dicembre 2024, Camera e sondaggi di dicembre 2026 ===== */
 ELAWS.ro5={name:'Proporzionale in 43 circoscrizioni, soglia del 5%',desc:'Modello romeno: seggi con il quoziente nelle circoscrizioni, poi i resti si dividono a livello nazionale con il D’Hondt. Entra chi supera il 5% nel Paese oppure il 20% in quattro circoscrizioni: è la strada della minoranza ungherese. Altri 19 seggi spettano alle minoranze nazionali.',uni:0,thr:.05,method:'dhondt',pr:'national',ro:1};
+ELAWS.ro96={...ELAWS.ro5,name:'Proporzionale con soglia del 3%',desc:'La legge romena degli anni Novanta: seggi con il quoziente nei distretti, resti divisi a livello nazionale con il D’Hondt. Basta il 3% per entrare. Le minoranze nazionali hanno seggi riservati.',thr:.03};
 mkCountry('RO',{
  core:{name:'Romania',short:'Camera dei deputati',chamber:'Camera dei deputati',seats:331,gdp:2050,instab:1.35,rating:9,elaw:'ro5',thr:.05,term:4,elecT:11,pmTitle:'Primo Ministro',cur:'lei',euro:false,
   sys:'Proporzionale con soglia del 5% e 19 seggi riservati alle minoranze.',

@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 159** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 160** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -577,7 +577,7 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - 200 seggi in 14 regioni, soglia del 5%, quoziente regionale e resti nazionali.
 - La Camera si scioglie da sé solo con i tre quinti; la Costituzione cambia con i tre quinti, senza referendum.
 - Leggi in vigore, proposte solo ceche con i loro emendamenti, imposte, corona ceca, nomi veri nell'Excel. Prova nuova: `node tcz.js index.html`.
-- Mancano scenari storici e città. Il Senato è solo descritto. I tre partiti di SPOLU corrono separati.
+- Scenari storici e città arrivano con la v160. Il Senato è solo descritto. I tre partiti di SPOLU corrono separati.
 
 ## v158 — Romania, il ventiduesimo Paese
 - **331 seggi:** 312 divisi in dieci zone, con soglia del 5% nel Paese oppure del 20% in quattro circoscrizioni (è la strada del partito degli ungheresi), più 19 seggi fissi delle minoranze nazionali, che sostengono quasi ogni governo.
@@ -586,7 +586,7 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Costituzione:** due terzi dei deputati e poi un referendum, nullo se vota meno del 30%.
 - Leggi in vigore, otto proposte solo romene con i loro emendamenti, imposte, leu, nomi veri nell'Excel.
 - Prova nuova: `node tro.js index.html`. File: `more150.js` (dati), `more151.js` (regole).
-- Mancano scenari storici e città. Il Senato è solo descritto.
+- Scenari storici e città arrivano con la v160. Il Senato è solo descritto.
 
 ## v159 — Partiti piccoli al governo, recessioni nazionali, dati controllati
 - **Come ti presenti alle consultazioni:** dopo il voto, se non sei il primo partito, scegli tra pronti a governare, valutiamo le offerte, all'opposizione. Chi è pronto viene invitato più spesso; chi aspetta tratta meglio; chi sta fuori guadagna 3 punti di unità.
@@ -597,3 +597,17 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Dati controllati:** forza dei partiti per zona in Norvegia (voto 2025) e Repubblica Ceca (voto 2025), seggi per zona in Norvegia e Romania, crescita, inflazione, deficit, debito e tassi.
 - Prove nuove: `node bots/prova-piccoli.js index.html` (nel giro fisso) e `node bots/piccoli.js index.html CS=.. N=6` (misura). Nel giro fisso entrano anche `tat tbe tie t_CA t_JP`.
 - File: `more152.js` (consultazioni), `more149.js` (recessioni), `more137.js` (guida), `more74.js` (coalizioni).
+
+## v160 — Sei scenari storici e 45 città per Norvegia, Repubblica Ceca e Romania
+- **Norvegia 1993:** 165 seggi, otto soli di livellamento, niente fondo petrolifero. Alla fine del 1994 si vota sull'ingresso in Europa: si parte dal 48% di Sì, e contano la parte che scegli, il peso del tuo partito e il gradimento del governo. Se vince il Sì, il Paese entra nell'Unione.
+- **Norvegia 2021:** la fine degli otto anni di governo conservatore, con il fondo al 286% del PIL.
+- **Repubblica Ceca 1998:** premier senza tessera, voto anticipato; il Paese entra nella NATO nel 1999 e nell'Unione europea nel 2004.
+- **Repubblica Ceca 2006:** seggi assegnati regione per regione con il D'Hondt, senza recupero dei resti.
+- **Romania 1996:** soglia del 3%, 15 seggi delle minoranze, vecchi lei, prezzi in corsa. Nel 1997 il governo sceglie tra terapia d'urto e piccoli passi. NATO nel 2004, Unione europea nel 2007.
+- **Romania 2020:** voto in pandemia, governo liberale di minoranza.
+- **45 città** (15 per Paese) con i loro quartieri. Per Oslo, Praga, Bucarest, Cluj, Iași e Timișoara la forza dei partiti segue l'ultimo consiglio comunale.
+- **Tassi oltre il 14%** dove l'epoca li aveva davvero (Romania 1996, Italia 1976).
+- Leggi dell'epoca in vigore, nomi veri nell'Excel, profili dei leader.
+- Prova nuova: `node bots/prova-scenari-est.js index.html`. File: `more65.js` (scenari), `more153.js` (regole), `cities64e.txt` e `more64.js` (città).
+- Le leggi che in un dato anno erano già in vigore o non avevano senso (per esempio la tassa europea sul carburante nel 1998) non si possono più proporre in quello scenario.
+- Imposta sul reddito a scaglioni nella Cechia del 1998 e del 2006 e nella Romania del 1996 (aliquote del 1996 e del 1998 stimate, non verificate). In Romania oggi si può aggiungere una seconda aliquota sopra una soglia.

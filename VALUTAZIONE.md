@@ -219,6 +219,15 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 160
+Sei scenari storici e 45 città per Norvegia, Repubblica Ceca e Romania.
+**Partite automatiche:** 54 (sei scenari, tre difficoltà, partito grande, d'opposizione e piccolo), 16.717 finestre, 0 errori: `bots/misura-v160-scenari.txt`. Sei partite per casella: gli scarti piccoli sono caso.
+**Voti di partenza:** coincidono con il risultato vero entro 0,4 punti. Dopo otto settimane di campagna il risultato si sposta come negli altri scenari. La 2006 ceca (100 a 100) quindi non si ripete sempre.
+**Economia su quattro anni** (otto partite per scenario): Norvegia 1993 crescita tra 1,3 e 2,5%; Romania 1996 da -2,6 a +0,4%, prezzi dal 50% al 9%. Nella realtà la Romania fece -6,1% nel 1997 con prezzi al +155%: qui la crisi c'è, ma è più mite.
+**Referendum norvegese:** 47,7% di Sì senza schierarsi, 53,5% con il Sì di un partito grande al governo, 41,7% con il No. Il risultato vero fu 47,8%.
+**Trovati e corretti durante il lavoro:** Norvegia 2021 azzerava il debito in quattro anni; la terapia d'urto prometteva più crescita e non la dava; a Bucarest i nazionalisti avevano il 42% (nel consiglio vero hanno 5 seggi su 55).
+**Limiti:** profili dei leader, posizioni dei partiti, altri esponenti e quartieri delle città minori sono scritti a memoria. Deficit e tassi degli scenari sono stime. Fuori dalle sei città elencate nel README la forza dei partiti in città è una stima dal voto nazionale.
+
 ## Stato alla versione 159
 **Partito piccolo** (3–10% dei voti, 16 Paesi, circa 74 voti simulati per casella, solo voto e formazione): in maggioranza dal 3–14% delle volte a 45% in facile, 35% in normale, 24% in difficile, se si dichiara pronto. Guida il governo in circa il 5%, 3% e 1% dei voti.
 **Recessioni:** trimestri con crescita negativa dal 7,9% al 9% circa (12 Paesi, 2.520 anni simulati senza un governo che agisce). Studio del Fondo monetario su 21 economie avanzate, 1960–2007: circa 10%.

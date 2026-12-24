@@ -2,7 +2,7 @@
 (function(){
 const NATO_NO=['CH','AT','IE','JP'];
 /* Finlandia nella NATO dal 2023, Svezia dal 2024; l’alleanza nasce nel 1949 */
-const natoNo=c=>NATO_NO.includes(c)||YR0()<1949||(c==='FI'&&YR0()<2023)||(c==='SE'&&YR0()<2024);
+const natoNo=c=>NATO_NO.includes(c)||YR0()<1949||(c==='FI'&&YR0()<2023)||(c==='SE'&&YR0()<2024)||(c==='CZ'&&YR0()<1999)||(c==='RO'&&YR0()<2004);
 const ORG={
  eu:{n:'Unione europea',short:'UE',ex:'Mercato unico, fondi europei e peso nelle decisioni comuni; in cambio regole di bilancio e direttive da recepire.',quarters:4,ref:true},
  euro:{n:'Euro',short:'Euro',ex:'Moneta comune e scudo della BCE; in cambio niente politica monetaria propria.',quarters:4,ref:true},
@@ -34,6 +34,7 @@ function joinFx(k){const e=E();
  if(k==='nato'){initForeign();S.fp.us=clamp(S.fp.us+10,0,100);S.fp.ru=clamp(S.fp.ru-10,0,100);M().cost+=.08;S.intl.nato=1;logm('Adesione alla NATO: ombrello di sicurezza e maggiori spese militari.')}
  if(k==='wto'){S.intl.wto=1;e.dem+=1;logm('Adesione all’OMC.')}
  S.intl[k]=1;econDerived()}
+window.JOIN92=k=>{init();if(!S.intl[k])joinFx(k)};
 function startProc(kind,k){
  init();if(S.cap<2||S.intlPend)return;S.cap-=2;
  const q=kind==='exit'?ORG[k].quarters:ORG[k].quarters+(k==='eu'?4:0);

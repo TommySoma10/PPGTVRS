@@ -9,6 +9,7 @@
 const ERA={
  IT1948:{k:25,gdp:7500,rate:1936.27,sym:'lire',word:'lire',mark:'L.',name:'Lira',bc:'Banca d’Italia',era:1},
  IT1976:{k:150,gdp:187000,rate:1936.27,sym:'lire',word:'lire',mark:'L.',name:'Lira',bc:'Banca d’Italia',era:1},
+ RO1996:{k:285,gdp:109000,rate:3900,sym:'lei',word:'lei',name:'Leu romeno (vecchio)',bc:'Banca nazionale romena',era:1},
  IT1994:{k:1000,gdp:1776000,rate:1936.27,sym:'lire',word:'lire',mark:'L.',name:'Lira',bc:'Banca d’Italia',era:1},
  DE1998:{k:1.1,gdp:3950,rate:1.95583,sym:'DM',word:'marchi',mark:'DM',name:'Marco',sub:'pfennig',bc:'Bundesbank',era:1}};
 /* oggi: Paesi con prezzi in un'altra scala. rate = cambio di un'eventuale adesione all'euro */

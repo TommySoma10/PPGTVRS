@@ -3,7 +3,7 @@
 /* ---------- seggi: 150 nelle contee, 19 di livellamento ---------- */
 const SL=k=>k?2*k+1:1.4;
 function norv(sh){const regs=CO().regions.filter(r=>!r.fixed),live=S.plist.filter(p=>!S.P[p].np&&!S.P[p].noseat&&!S.P[p].fixed&&!S.P[p].abst);
- const tot=regs.reduce((a,r)=>a+r.seats,0),lev=Math.round(tot*19/169),seats={};S.plist.forEach(p=>seats[p]=0);
+ const tot=regs.reduce((a,r)=>a+r.seats,0),lev=LAW().levn||Math.round(tot*19/169),seats={};S.plist.forEach(p=>seats[p]=0);
  const rw={};regs.forEach(r=>rw[r.id]=r.seats);const dir=largestRem(rw,tot-lev),nat={};S.plist.forEach(p=>nat[p]=regs.reduce((a,r)=>a+(sh.reg[r.id][p]||0)*r.seats,0)/tot);
  regs.forEach(r=>{const n=dir[r.id],kd=Math.max(1,Math.min(n,r.ks||Math.round(n/8))),b=Math.floor(n/kd);let left=n-b*kd;
   for(let d=0;d<kd;d++){const v={};live.forEach(p=>{const x=(sh.reg[r.id][p]||0)*Math.exp(gauss()*.08);if(x>0)v[p]=x});addTo(seats,divisor(v,b+(left-->0?1:0),SL))}});
@@ -27,8 +27,8 @@ const _rg=renderGov;renderGov=function(){let h=_rg.apply(this,arguments);if(fixe
 /* ---------- il fondo petrolifero ----------
    f = valore in % del PIL, w = quanto se ne usa ogni anno (%). La regola di bilancio dice 3%.
    Il bilancio di partenza è già in pareggio grazie al 2,8% che si usa oggi: conta solo la differenza */
-const F0=380,W0=2.8,isNO=()=>!!(S&&S.P&&CID()==='NO'&&!CO().city);
-const fd=()=>S.no156||(S.no156={f:F0,w:W0,t:-9});
+const F0=380,W0=2.8,isNO=()=>!!(S&&S.P&&CID()==='NO'&&!CO().city&&S.cid!=='NO1993');
+const fd=()=>S.no156||(S.no156=S.cid==='NO2021'?{f:286,w:3,t:-9}:{f:F0,w:W0,t:-9});
 const n1=x=>(+x).toFixed(1).replace('.',',');
 function move(d){const o=fd();if(!isNO()||!S.gov||S.gov.pm!==S.me||o.t===Math.floor(S.t))return;const w=+clamp(o.w+d,2,4).toFixed(1);if(w===o.w)return;const c=w>3&&d>0?2:1;if(S.cap<c)return;S.cap-=c;o.t=Math.floor(S.t);
  const r=(w-o.w)*o.f/100;M().rev+=r;o.w=w;
@@ -42,6 +42,6 @@ function card(){if(!isNO())return '';const o=fd(),me=S.gov&&S.gov.pm===S.me,used
  ${me?`<div class="opts" style="margin-top:10px">${b(.1,'Preleva di più','+#% del PIL in bilancio')}${b(-.1,'Risparmia di più','−#% del PIL in bilancio')}</div>${used?'<p class="note" style="margin-top:6px">Per questo trimestre hai già deciso.</p>':'<p class="note" style="margin-top:6px">Oltre il 3% i prezzi salgono e gli investitori si fidano meno.</p>'}`:'<p class="note" style="margin-top:6px">Decide chi governa.</p>'}</div>`}
 const _bt=budgetTab;budgetTab=function(){const h=_bt.apply(this,arguments),c=card();return c?'<div class="grid" style="margin-bottom:12px">'+c+'</div>'+h:h};
 const _a2=act;act=function(a,v){if(a==='fondo156'){move(+v);render();return}return _a2.apply(this,arguments)};
-if(typeof GUIDE131!=='undefined')GUIDE131.push(()=>CID()==='NO'?[['Norvegia: fondo petrolifero e Storting','In Economia, scheda Bilancio, decidi quanta parte del fondo petrolifero usare: ogni decimo di punto vale quasi lo 0,4% del PIL. Fino al 3% va bene; oltre salgono i prezzi e cala la fiducia di imprese e risparmiatori. Lo Storting non si può sciogliere: se il governo cade, se ne forma un altro senza votare. I partiti sotto il 4% non prendono i 19 seggi di livellamento, ma possono vincere qualche seggio nelle contee.']]:[]);
+if(typeof GUIDE131!=='undefined')GUIDE131.push(()=>CID()==='NO'&&S&&S.cid==='NO1993'?[['Lo Storting non si scioglie','Si vota ogni quattro anni, sempre. Se il governo cade, se ne forma un altro senza elezioni. Con la legge di questi anni i seggi di livellamento sono solo otto.']]:CID()==='NO'?[['Norvegia: fondo petrolifero e Storting','In Economia, scheda Bilancio, decidi quanta parte del fondo petrolifero usare: ogni decimo di punto vale quasi lo 0,4% del PIL. Fino al 3% va bene; oltre salgono i prezzi e cala la fiducia di imprese e risparmiatori. Lo Storting non si può sciogliere: se il governo cade, se ne forma un altro senza votare. I partiti sotto il 4% non prendono i 19 seggi di livellamento, ma possono vincere qualche seggio nelle contee.']]:[]);
 window.NO156={fd,move,card,norv,fixed};
 })();

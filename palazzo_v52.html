@@ -4754,6 +4754,8 @@ function econDerived(){
  e.spend=spend;e.rev=rev;e.interest=e.avgR*e.debt/100;e.def=e.interest-(rev-spend);
  e.yld=c.econ.base+.5*(e.pol-c.econ.pol)+premium()/100;
 }
+/* tetto ai tassi: 14%, più alto dove l'inflazione dell'epoca lo chiedeva */
+function polMax(){return isEuro()?14:Math.max(14,CO().econ.pol||0)}
 function gpotEff(){const b=S.budget;return CO().econ.gpot+M().gpot+.04*b.inf+.03*b.ist-.03*b.ti-.015*b.tl}
 function econStep(){
  const e=E(),c=CO();
@@ -4765,7 +4767,7 @@ function econStep(){
  e.gap=(e.gap+(e.g-gp)/4)*.92;
  const pit=c.econ.pit||2;e.i=Math.max(-1,.7*e.i+.3*pit+.35*e.gap+e.shockI);e.shockI*=.5;
  e.u=clamp(e.u-.1*(e.g-gp)+.06*(c.econ.ustar+M().ustar-e.u),1.5,30);
- e.pol=clamp(e.pol+(isEuro()?.05:.2)*(e.i-pit)+gauss()*.05,0,14);
+ e.pol=clamp(e.pol+(isEuro()?.05:.2)*(e.i-pit)+gauss()*.05,0,polMax());
  M().prem*=.93;
  econDerived();
  e.avgR+= .06*(e.yld-e.avgR);

@@ -30,3 +30,51 @@ JNS#Joensuu#77#0.1#Keskusta|3|A|C;Kontiolahti|3|S|C;Utra|3|P|L;Penttilä|3|S|M
 LPR#Lappeenranta#73#0.0#Keskusta|3|A|C;Lauritsala|3|S|C;Skinnarila|3|P|L;Joutseno|3|S|M
 HML#Hämeenlinna#68#0.1#Keskusta|3|A|C;Aulanko|3|S|C;Hauho|3|P|L;Vanaja|3|S|M
 VSA#Vaasa#68#0.2#Keskusta|3|A|C;Palosaari|3|S|C;Vähäkyrö|3|P|L;Sundom|3|S|M
+@NO
+OSL#Oslo#718!59#0.9#Gamle Oslo|64|U|L;Grünerløkka|66|U|L;Sagene|48|U|L;St. Hanshaugen|40|U|C;Frogner|61|A|R;Ullern|35|A|R;Vestre Aker|52|A|R;Nordre Aker|54|A|C;Bjerke|36|S|L;Grorud|28|P|L;Stovner|34|P|L;Alna|50|P|L;Østensjø|52|S|C;Nordstrand|54|R|R;Søndre Nordstrand|39|P|L
+BGO#Bergen#292!67#0.3#Bergenhus|43|U|L;Årstad|43|U|L;Laksevåg|41|P|L;Fyllingsdalen|31|S|C;Ytrebygda|32|R|R;Fana|45|A|R;Arna|14|I|C;Åsane|44|S|C
+TRD#Trondheim#215!67#0.7#Midtbyen|50|U|L;Østbyen|55|P|L;Lerkendal|52|U|C;Heimdal|58|S|C
+SVG#Stavanger#149!67#-0.4#Storhaug|17|U|L;Hundvåg|13|S|C;Hillevåg|20|P|L;Eiganes og Våland|24|A|R;Madla|21|A|R;Hinna|23|R|R;Tasta|15|S|C;Finnøy|3|R|R;Rennesøy|5|R|R
+KRS#Kristiansand#116#-0.9#Kvadraturen|10|U|C;Lund|12|A|C;Grim|10|P|L;Vågsbygd|21|S|C;Randesund|18|R|R;Tveit|4|R|R;Søgne|12|R|R;Songdalen|7|I|R
+DRM#Drammen#104#-0.2#Bragernes|14|A|R;Strømsø|12|P|L;Konnerud|11|R|R;Fjell|7|P|L;Åssiden|13|S|C;Nedre Eiker|25|I|C;Svelvik|7|R|C
+TOS#Tromsø#78!43#0.8#Centrum|11|U|L;Tromsdalen|17|S|C;Kvaløysletta|11|R|C;Nordøya|15|S|L;Sørøya|13|A|C
+FRK#Fredrikstad#84#0#Centrum|12|A|C;Kråkerøy|9|R|R;Onsøy|18|R|R;Rolvsøy|8|I|L;Borge|14|S|C;Gamlebyen|7|U|L
+SDN#Sandnes#83#-0.9#Centrum|12|A|C;Lura|13|I|C;Ganddal|11|R|R;Figgjo|6|I|C;Hana|10|S|C;Riska|9|R|R
+SKN#Skien#56#0.1#Centrum|12|A|C;Gjerpen|14|R|C;Gulset|10|P|L;Klyve|8|I|L;Åfoss|5|P|L
+AES#Ålesund#58#-0.7#Aspøya|8|U|C;Nørvøya|10|A|C;Moa e Spjelkavik|18|S|C;Hessa|6|R|R;Ellingsøya|4|I|R
+BOO#Bodø#53#0.4#Centrum|12|A|C;Rønvik|10|S|C;Alstad|8|S|L;Hunstad|8|R|C;Tverlandet|6|I|C
+SRP#Sarpsborg#60#0#Centrum|12|A|C;Borgenhaugen|9|I|L;Grålum|10|R|R;Greåker|7|I|L;Skjeberg|10|R|C
+TNB#Tønsberg#58#-0.6#Centrum|10|A|R;Eik|8|S|C;Sem|9|R|C;Husvik|6|R|R;Åsgårdstrand|4|A|R
+HMR#Hamar#33#0.5#Centrum|8|U|C;Ankerskogen|5|S|L;Vang|8|R|C;Ingeberg|5|R|C
+@CZ
+PRG#Praga#1385!65#-0.6#Praha 1|28|A|R;Praha 2|50|A|C;Praha 3|76|U|L;Praha 4|136|S|C;Praha 5|93|A|C;Praha 6|110|A|R;Praha 7|47|U|L;Praha 8|108|S|C;Praha 9|65|I|C;Praha 10|110|S|C;Praha 11|77|P|C;Praha 12|56|P|C;Praha 13|63|S|C;Praha 14|48|P|C;Praha 15|35|S|C;Praha 21|11|R|R;Praha 22|13|R|R
+BRQ#Brno#400!55#-0.2#Brno-střed|65|U|C;Brno-sever|48|P|L;Královo Pole|29|U|C;Židenice|22|P|L;Líšeň|27|S|C;Bystrc|24|S|C;Vinohrady|13|P|C;Starý Lískovec|13|P|L;Bohunice|14|S|C;Žabovřesky|21|A|R;Komín|7|R|R;Slatina|10|I|C
+OSR#Ostrava#285!55#0.6#Ostrava-Jih|96|P|L;Poruba|63|S|C;Moravská Ostrava a Přívoz|37|U|C;Slezská Ostrava|21|I|L;Mariánské Hory a Hulváky|11|I|L;Vítkovice|7|I|L;Radvanice a Bartovice|6|I|L;Stará Bělá|4|R|R
+PLZ#Plzeň#185!47#-0.1#Plzeň 1 – Bolevec|45|P|C;Plzeň 2 – Slovany|33|I|L;Plzeň 3 – Centro e Bory|50|A|C;Plzeň 4 – Doubravka|24|P|L;Plzeň 5 – Křimice|2|R|R;Plzeň 10 – Lhota|2|R|R
+LBC#Liberec#107!39#-0.2#Centro|15|A|C;Rochlice|14|P|L;Ruprechtice|10|S|C;Vesec|6|R|C;Vratislavice|9|I|C;Machnín|3|I|L
+OLO#Olomouc#102!45#0#Centro storico|12|U|C;Nová Ulice|18|S|C;Neředín|10|P|C;Povel|10|S|C;Hodolany|9|I|L;Řepčín|6|R|C;Svatý Kopeček|3|R|R
+CBU#České Budějovice#97!45#-0.2#Centro storico|8|A|R;Pražské předměstí|15|S|C;Lannova|12|U|C;Rožnov|7|R|R;Vltava|15|P|C;Máj|16|P|L
+HRK#Hradec Králové#94#-0.3#Centro storico|9|A|R;Nový Hradec Králové|11|R|R;Moravské Předměstí|24|P|C;Slezské Předměstí|10|I|L;Malšovice|6|S|C;Kukleny|6|I|L
+PCE#Pardubice#92#0.1#Pardubice I|18|A|C;Polabiny|18|P|L;Dukla e Višňovka|17|P|L;Pardubičky|13|S|C;Rosice|6|R|C;Svítkov|5|I|C
+UST#Ústí nad Labem#91#0.4#Centro|34|A|C;Neštěmice|22|P|L;Severní Terasa|18|S|C;Střekov|13|I|L
+ZLN#Zlín#74#-0.5#Centro|12|A|C;Jižní Svahy|22|P|C;Malenovice|7|S|C;Letná|6|U|L;Podhoří|5|R|R;Lešetín|5|I|C
+HAV#Havířov#69#0.9#Město|22|P|L;Šumbark|18|P|L;Podlesí|13|S|L;Životice|2|R|C;Bludovice|7|R|C
+KLA#Kladno#69#0.3#Centro|16|A|C;Kročehlavy|28|P|L;Švermov|7|I|L;Rozdělov|11|S|C;Dubí|4|I|L
+JIH#Jihlava#54#0#Centro storico|9|A|C;Březinovy sady|12|P|L;Horní Kosov|10|S|C;Bedřichov|8|I|C;Staré Hory|5|R|R
+KVY#Karlovy Vary#49#-0.3#Quartiere termale|6|A|R;Stará Role|9|S|C;Rybáře|12|P|L;Tuhnice|7|S|C;Drahovice|9|P|C
+@RO
+BUH#Bucarest#1717!55#-0.6#Settore 1|217|A|R;Settore 2|291|S|C;Settore 3|373|S|C;Settore 4|261|P|L;Settore 5|249|P|L;Settore 6|326|S|C
+CLJ#Cluj-Napoca#287!27#-1#Centru|25|A|R;Mănăștur|80|P|C;Mărăști|45|S|C;Gheorgheni|40|U|C;Zorilor|30|U|C;Grigorescu|22|A|R;Someșeni|15|I|C;Dâmbul Rotund|15|I|C
+TSR#Timișoara#251!27#-0.7#Cetate|15|A|R;Fabric|25|U|C;Elisabetin|18|A|C;Iosefin|18|U|C;Circumvalațiunii|35|P|C;Calea Șagului|40|P|C;Complexul Studențesc|20|U|C;Lipovei|30|S|C
+IAS#Iași#272!27#-0.1#Centru|30|A|C;Copou|25|U|C;Păcurari|35|S|C;Tătărași|50|P|C;Nicolina|45|P|L;Alexandru cel Bun|40|P|L;Podu Roș|25|S|C;Bucium|12|R|R
+CND#Costanza#263!27#-0.2#Peninsula|10|A|C;Tomis Nord|55|S|C;Tomis III|35|S|C;Faleza Nord|25|A|R;Inel II|35|P|L;Palazu Mare|10|R|R;Palas|15|I|L;Mamaia|5|A|R
+CRA#Craiova#234!27#0.6#Centru|25|A|C;Craiovița Nouă|55|P|L;Rovine|35|P|L;1 Mai|30|S|C;Brazda lui Novac|35|P|L;Lăpuș|25|S|C;Valea Roșie|20|I|L
+BRV#Brașov#237!27#-0.9#Centrul Vechi|15|A|R;Schei|10|R|C;Astra|55|P|C;Tractorul|35|I|C;Bartolomeu|30|S|C;Răcădău|35|S|C;Noua|15|I|C
+GLT#Galați#217!27#0.7#Centru|30|A|C;Mazepa|35|S|C;Țiglina|45|P|L;Micro 17|30|P|L;Micro 21|25|P|L;Siderurgiștilor|25|I|L
+PLO#Ploiești#180!23#0.2#Centru|25|A|C;Ploiești Vest|40|P|C;Ploiești Nord|30|P|L;Malu Roșu|25|S|C;Ploiești Sud|25|I|L;Mihai Bravu|15|R|C
+ORA#Oradea#183!23#-1#Centru|25|A|R;Rogerius|50|P|C;Nufărul|40|P|C;Ioșia|25|S|C;Velența|20|R|C;Olosig|12|U|C
+SBU#Sibiu#134!23#-1.1#Centrul Istoric|12|A|R;Hipodrom|30|P|C;Vasile Aaron|25|S|C;Ștrand|15|S|C;Terezian|15|I|C;Trei Stejari|10|R|R
+BCA#Bacău#136!23#0.2#Centru|25|A|C;Nord|25|S|C;Mioriței|20|P|L;Bistrița Lac|15|P|C;Republicii|15|I|L;Șerbănești|8|R|C
+ARD#Arad#145!23#-0.8#Centru|25|A|R;Aurel Vlaicu|35|P|C;Micalaca|40|P|C;Gai|10|I|C;Grădiște|15|R|C;Aradul Nou|12|R|R
+TGM#Târgu Mureș#116!23#-0.3#Centru|20|A|C;Tudor Vladimirescu|30|P|C;Dâmbu Pietros|25|P|C;Unirii|12|I|C;Cornișa|10|A|R;Livezeni|8|R|C
+SCV#Suceava#84!21#0.1#Centru|20|A|C;George Enescu|20|P|C;Obcini|18|P|C;Burdujeni|18|I|L;Ițcani|8|I|C

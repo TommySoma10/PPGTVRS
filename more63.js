@@ -112,7 +112,10 @@ function mk3(d){
  const real=parties.filter(p=>!p.np);
  /* quote locali: quelle nazionali spostate verso sinistra o destra dalla città */
  const mn=real.reduce((a,p)=>a+sc(p)*p.tgt,0)/real.reduce((a,p)=>a+p.tgt,0);const w={};real.forEach(p=>{const r=(hash(d.id+p.id)%1000)/1000-.5;w[p.id]=Math.max(.2,p.tgt)*exp(-.075*d.lp*(sc(p)-mn)+.25*r)});
- const civ=d.civ;const tot=Object.values(w).reduce((a,b)=>a+b,0);const tgt={};real.forEach(p=>tgt[p.id]=+(w[p.id]/tot*(100-civ-2)).toFixed(2));
+ const CQ=(window.CITYQ||{})[d.id],CW=(window.CITYW||{})[cc],CX=(window.CITYX2||{})[d.id]||{};
+ /* risultati comunali veri dove li abbiamo; altrimenti i pesi del voto locale */
+ if(CQ)real.forEach(p=>w[p.id]=Math.max(.2,CQ[p.id]||.2));else if(CW)real.forEach(p=>w[p.id]*=CX[p.id]??CW[p.id]??1);
+ const civ=CQ&&CQ.CIV!=null?CQ.CIV:d.civ;const tot=Object.values(w).reduce((a,b)=>a+b,0);const tgt={};real.forEach(p=>tgt[p.id]=+(w[p.id]/tot*(100-civ-2)).toFixed(2));
  const hasCiv=civ>0;
  /* lista civica collocata dal lato della città */
  const base=real.slice().sort((a,b)=>Math.abs(sc(a)-mn+d.lp*1.5)-Math.abs(sc(b)-mn+d.lp*1.5))[0];
