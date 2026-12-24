@@ -70,7 +70,7 @@ function enter(){const d=D(),p=S.me;const K={};['unity','mps','stats','rival','p
  S.me=Z;S.min125=a;S.dopo125=null;S.mps=[];S.ppl=[];S.stats={...JSON.parse(JSON.stringify(K.stats)),qPM:0,lossStreak:0};S.startShare=0;S.deals=[];S.wkmode='q';S.wk=0;wipe();S.screen='ai';S.tab='pan';S.modal=null;S.queue=[];
  if(!d.scal)logm(d.you.nm+' resta in '+S.P[p].name+' e guida la minoranza interna.')}
 const LD=()=>S.P[A().p];
-const prob=x=>{const a=A();return clamp(.05+(a.f-29)*.0148+(a.you.ch-LD().ch)*.04+a.mod+({arc:.14,easy:.08,hard:-.07}[S.diff]||0)+clamp((a.v0-share(a.p))*2.2,-.12,.15)+(x||0),.04,.92)};
+const prob=x=>{const a=A(),im=q=>a.scal&&window.IMPR155?IMPR155(q):q;return im(clamp(.05+(a.f-29)*.0148+(a.you.ch-LD().ch)*.04+a.mod+({arc:.14,easy:.08,hard:-.07}[S.diff]||0)+clamp((a.v0-share(a.p))*2.2,-.12,.15)+(x||0),.04,.92))};
 const rip=(a,k)=>a.prev&&a.prev[k]?.5:1;
 const MV={giro:['Gira i circoli','Più iscritti dalla tua parte',a=>{const v=(3.4+RNG()*2.6+(a.you.ch-5)*.6)*rip(a,'giro');a.f+=v;return rip(a,'giro')<1?'Gli stessi circoli del mese scorso. Ti ascoltano, ma sanno già che cosa dirai.':'Trenta circoli in un mese. Molti ti danno ancora del tu.'}],
  critica:['Attacca la linea in pubblico','Funziona se il partito sta perdendo voti, altrimenti ti si ritorce contro',a=>{a.un-=4;gmAll(a.p,-.01);if(share(a.p)<a.v0-.004){a.f+=6.5;return 'Dici quello che pensano in tanti. Il silenzio in sala vale più di un applauso.'}a.f-=4;return 'Il partito va bene, e tu sembri solo in cerca di rivincita.'}],

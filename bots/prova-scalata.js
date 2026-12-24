@@ -1,5 +1,5 @@
 /* La scalata da deputato: quante volte si arriva alla guida entro 8 anni, giocando con la testa o a caso.
-   node bots/prova-scalata.js [index.html] [N=100] [DIFF=arc,easy,norm,hard] [ST=ragiona,caso] [JOBS=4] [TUN={norm:{passo:.3}}]
+   node bots/prova-scalata.js [index.html] [N=100] [DIFF=arc,easy,norm,hard] [ST=ragiona,caso] [JOBS=4] [DA=0, partite nuove] [TUN={norm:{passo:.3}}]
    Chi ragiona legge che aria tira (e ogni tanto si sbaglia), prova a mente le risposte agli episodi, chiede il congresso solo se conviene. */
 const path=require('path'),cp=require('child_process'),arg=(k,d)=>{const x=process.argv.find(a=>a.startsWith(k+'='));return x?x.slice(k.length+1):d};
 const FILE=path.resolve(process.argv.slice(2).find(a=>/\.html$/.test(a))||path.join(__dirname,'..','index.html')),K=+arg('JOBS',4),N=+arg('N',100),DF=arg('DIFF','arc,easy,norm,hard'),ST=arg('ST','ragiona,caso');
@@ -30,5 +30,5 @@ function partita(c,p,diff,sem,bg,k,z){seme(k*7919+c.charCodeAt(0)*31+c.charCodeA
   if(SC154.libero(a)){const b=Math.max(...MIN125.SP().map(x=>x[2]));if(sem?RNG()<.5:MIN125.prob(b)>=.5||(S.t-t0>27&&MIN125.prob(b)>.25)){act('d125','congr');continue}}
   const va=(a.all||[]).filter(x=>x.via).length;via=Math.max(via,va);act('d125','avanti')}
  o.via=via;if(!S.min125){o.w=1;o.y=(S.t-t0)/4;let g=0;while(S.modal&&g++<5)act('mclose');for(let k=0;k<3&&!S.over;k++){S.modal=null;S.queue=[];if(S.screen==='gov'||S.screen==='ai'){S.tab='pan';const h=S.screen==='gov'?renderGov():renderAI();if(/NaN|undefined/.test(h))throw Error('dopo');if(nuovo&&!/id="mio155"/.test(h))throw Error('manca la mossa');act('endq')}else break}}return o}
-let ix=0;for(const d of '${DF}'.split(','))for(const s of '${ST}'.split(','))for(let i=0;i<${N};i++){if(ix++%K!==W)continue;const z=['g','m','p'][i%3],L=P[z],q=L[Math.floor(i/3)%L.length];try{OUT.push(partita(q[0],q[1],d,s==='caso',BB[Math.floor(i/3)%5],i,z))}catch(e){OUT.push({d,s,z,w:0,y:0,pe:0,riv:0,via:0,ep:0,err:q[0]+' '+d+' '+e.message+' '+String(e.stack).split('\\n')[1]})}}
+let ix=0;for(const d of '${DF}'.split(','))for(const s of '${ST}'.split(','))for(let i=0;i<${N};i++){if(ix++%K!==W)continue;const z=['g','m','p'][i%3],L=P[z],q=L[Math.floor(i/3)%L.length];try{OUT.push(partita(q[0],q[1],d,s==='caso',BB[Math.floor(i/3)%5],i+${+arg('DA',0)},z))}catch(e){OUT.push({d,s,z,w:0,y:0,pe:0,riv:0,via:0,ep:0,err:q[0]+' '+d+' '+e.message+' '+String(e.stack).split('\\n')[1]})}}
 console.log('RIS '+JSON.stringify(OUT));`);

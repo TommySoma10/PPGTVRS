@@ -1,8 +1,8 @@
 /* ===== v163: la scalata ha un'aria che tira, un rivale e tre alleati che ricordano; chi eri prima della politica ti dà una mossa tutta tua ===== */
 (function(){
 const E_=s=>esc(s),N=()=>MIN125,A=()=>N().A(),LD=()=>N().LD(),pick=a=>a[Math.floor(RNG()*a.length)],share=p=>computeShares().nat[p]||0,on=()=>{const a=A();return a&&a.scal?a:null},D=()=>S.diff||'norm';
-/* passo = quanto rende ogni mossa, mod = quanto è aperto il partito, riv = passo del rivale, giu = quanto perdi nel momento sbagliato, perdi = quanto resta dopo un congresso perso */
-const T155=window.T155={arc:{passo:0.35,mod:0,riv:.3,giu:.3,perdi:.8},easy:{passo:0.31,mod:-0.04,riv:.6,giu:1.6,perdi:.72},norm:{passo:0.262,mod:-0.05,riv:1,giu:3,perdi:.65},hard:{passo:0.238,mod:-0.1,riv:1.3,giu:3.5,perdi:.58}};
+/* passo = quanto rende ogni mossa, mod = quanto è aperto il partito, riv = passo del rivale, giu = quanto perdi nel momento sbagliato, perdi = quanto resta dopo un congresso perso, cala = iscritti che si raffreddano ogni trimestre */
+const T155=window.T155={arc:{passo:.33,mod:0,riv:.3,giu:.2,perdi:.95,cala:.5,im:.6,ce:.5,cp:14},easy:{passo:.24,mod:-.12,riv:.6,giu:.7,perdi:.85,cala:.5,im:.5,ce:.36,cp:14},norm:{passo:.225,mod:-.15,riv:1,giu:1.3,perdi:.75,cala:.9,im:.6,ce:.25,cp:16},hard:{passo:.225,mod:-.14,riv:1.3,giu:2.6,perdi:.6,cala:1.9,im:.35,ce:.17,cp:16}};
 const T=()=>T155[D()]||T155.norm;
 
 /* ---------- l'aria che tira: ogni trimestre c'è una mossa giusta e una sbagliata ---------- */
@@ -27,7 +27,7 @@ function init(a){if(a.riv&&a.all)return a;const us=new Set([a.you.nm,LD().leader
 /* al congresso conta chi ti è rimasto vicino, e pesa chi vuole lo stesso posto */
 const peso=a=>vivi(a).reduce((s,x)=>s+(x.t-50)*.0011,0)-(a.all||[]).filter(x=>x.via).length*.04-Math.max(0,a.riv.f-20)*.005+(share(a.p)>.2?-.01:share(a.p)<.08?.06:0);
 const chiudi=(a,t,r)=>{S.modal={kind:'dopo125',t,res:r,kk:'Nel partito'}};
-function trim(){const a=on();if(!a||a.tr===Math.floor(S.t))return;init(a);a.tr=Math.floor(S.t);const r=a.riv,k=T().riv;
+function trim(){const a=on();if(!a||a.tr===Math.floor(S.t))return;init(a);a.tr=Math.floor(S.t);a.f=clamp(a.f+2.5-T().cala,3,90);const r=a.riv,k=T().riv;
  r.f=clamp(r.f+(.55+RNG()*1.1)*k-(a.f>r.f+15?.5:0),5,60);aria(a);
  vivi(a).forEach(x=>{if(x.t>=68)a.f=clamp(a.f+.35,3,90)});
  const v=vivi(a).find(x=>x.t<20);if(v&&!S.modal){v.via=1;a.f=clamp(a.f-5,3,90);r.f=clamp(r.f+4,5,60);chiudi(a,v.n+' passa con '+r.n,'Lo scopri dai giornali. Con '+v.n+' se ne va una parte dei tuoi, e adesso votano per '+r.n+'.');return}
@@ -95,6 +95,8 @@ const _sup=support;support=function(p,l,pr){const v=_sup.apply(this,arguments);r
 
 /* ---------- la scalata usa tutto questo ---------- */
 const X154=SC154;
+/* al congresso c'è sempre una quota di imprevisto: im = quanto pesa, ce = verso dove tira, cp = trimestri di attesa dopo una sconfitta */
+window.IMPR155=p=>p+(T().ce-p)*T().im;
 X154.passo=(f0,f)=>f>f0?f0+(f-f0)*T().passo:f;
 const _list=X154.list;X154.list=S0=>{const a=on();return [..._list(S0),...EP.filter(s=>!s.bg||a&&a.bg===s.bg)]};
 const _MV=N().MV;/* non compare nella minoranza di chi ha perso il partito */Object.defineProperty(_MV,'mio',{enumerable:false,value:['La tua mossa','',a=>{const m=MIO[a.bg]||MIO.sin;a.mioT=S.t+4;return m[2](a)},a=>!a.scal]});
@@ -121,18 +123,23 @@ const _sp=X154.speak;X154.speak=function(k){const a=on();if(!a||!S.modal||S.moda
 
 /* ---------- dopo il voto: chi forma il governo cerca prima chi è cresciuto ---------- */
 /* att = quanti punti bisogna guadagnare perché ti cerchino, p = quanto pesa ogni punto in più o in meno, w = pazienza degli alleati, g = la stessa pazienza con un partito che partiva sopra il 20% */
-const CB=window.CB155={arc:{att:.5,p:5,w:17,g:3},easy:{att:1.6,p:4,w:11,g:-3},norm:{att:.8,p:4,w:1,g:-2},hard:{att:1,p:5,w:-1,g:-11}};
+const CB=window.CB155={arc:{att:.5,p:5,w:17,g:3},easy:{att:1.6,p:4,w:16,g:-3},norm:{att:.8,p:4,w:5,g:-2},hard:{att:1,p:5,w:-1,g:-11}};
 const cb=()=>CB[D()]||CB.norm,cresci=()=>{const v=S.lastRes&&S.lastRes.nat?S.lastRes.nat[S.me]||0:0,b=S.cs155!=null?S.cs155:v;return (v-b)*100};
 /* da dove eri partito: serve anche quando la campagna è già archiviata */
-const _ew=endWeek;endWeek=function(){try{if(S.camp){const i=S.camp.start!=null?S.camp.start:share(S.me);S.cs155=i}}catch(e){}return _ew.apply(this,arguments)};
+const _ew=endWeek;endWeek=function(){try{if(S.camp){const i=S.camp.start!=null?S.camp.start:share(S.me);S.cs155=i;if(S.camp.p155==null){const n=computeShares().nat;S.camp.p155=i>=.2&&!PIDS().some(q=>q!==S.me&&S.P[q]&&!S.P[q].np&&!S.P[q].fixed&&(n[q]||0)>(n[S.me]||0))?1:0}S.cs155p=S.camp.p155}}catch(e){}return _ew.apply(this,arguments)};
 window.CERCA155=mem=>{try{return mem.includes(S.me)?-clamp(cb().p*(cresci()-cb().att),-24,24):0}catch(e){return 0}};
 /* chi si dichiara pronto a governare: conta quanto è cresciuto */
-window.ENTRA155=()=>clamp(({arc:.95,easy:.8,norm:.47,hard:.2}[D()])+.09*(cresci()-cb().att),.03,.97);
+window.ENTRA155=()=>clamp(({arc:.95,easy:.95,norm:.56,hard:.2}[D()])+.09*(cresci()-cb().att),.03,.97);
 /* in Arcade e in facile anche un'esclusione di principio cede davanti a un partito che ha appena vinto le elezioni */
 const _ve=vetoed;vetoed=function(a,b){const v=_ve.apply(this,arguments);if(!v||!S||(a!==S.me&&b!==S.me)||!/^(arc|easy)$/.test(S.diff||'')||!/^(results|formation)$/.test(S.screen))return v;return grande()||cresci()<(S.diff==='arc'?1:4)};
 const grande=()=>(S.cs155!=null?S.cs155:share(S.me))>=.2,paz=()=>grande()?cb().g:cb().w;
-const _fw=formW;formW=function(){const r=_fw.apply(this,arguments);if(r&&typeof r.w==='number'&&r.w>=0)r.w=clamp(r.w+paz(),0,100);return r};
-const _wi=willing;willing=function(p,f){const w=_wi.apply(this,arguments);return w&&p===S.me&&f!==S.me&&S.screen!=='gov'?clamp(w+Math.max(0,paz()),0,100):w};
+/* chi partiva primo e in campagna perde terreno trova le porte chiuse; chi conferma il vantaggio le trova aperte */
+const PR=window.PR155={arc:0,easy:.03,norm:.07,hard:-.02};
+const primo=()=>{const b=S.cs155;if(b==null||!S.cs155p)return 0;return clamp((cresci()/100/b-PR[D()])*200,-36,0)};
+/* farsi guidare da un partito sotto il 15% costa agli altri: entrano volentieri, ma con un nome loro */
+const sotto=()=>{const v=S.lastRes&&S.lastRes.nat?S.lastRes.nat[S.me]||0:share(S.me);return v<.15?-(.15-v)*100*({arc:3.5,easy:1.3,norm:.6,hard:.4}[D()]):0};
+const _fw=formW;formW=function(){const r=_fw.apply(this,arguments);if(r&&typeof r.w==='number'&&r.w>=0){r.w=clamp(r.w+paz(),0,100);if(r.w<44&&S.screen==='formation'&&!/^(voleva|rapporti)/.test(r.reason||'')){if(cresci()<-.5&&primo()<-6)r.reason='in campagna hai perso terreno: non vuole legarsi a chi scende';else if(sotto()<-5)r.reason='non si fa guidare da un partito così piccolo'}}return r};
+const _wi=willing;willing=function(p,f){const w=_wi.apply(this,arguments);return w&&p===S.me&&f!==S.me&&S.screen!=='gov'?clamp(w+Math.max(0,paz()),0,100):w&&f===S.me&&p!==S.me&&S.screen==='formation'?clamp(w+primo()+sotto(),0,100):w};
 
 /* ---------- agganci ---------- */
 const _rm=conMod(renderModal);renderModal=function(){const m=S&&S.modal;if(m&&m.kind==='mio155')return N().box('La tua mossa',E_(m.t),`<p class="lead" style="margin:10px 0">${E_(m.res)}</p><button class="btn pri" data-a="mclose" style="width:100%">Continua</button>`);return _rm.apply(this,arguments)};
@@ -145,5 +152,5 @@ const _a=act;act=function(a,v){if(a==='mio155'){usa();render();return}
  try{if(a==='start'&&S&&!S.preview){if(S.io154&&!S.io154.bg&&S.io154.t!=null&&SETUP.me154)S.io154.bg=SETUP.me154.bg;const q=on();if(q){q.mod=T().mod;init(q);q.tr=Math.floor(S.t)}}else if(on())trim()}catch(e){console.log('155',e.message)}
  if(a==='start'||a==='d125'||a==='endq')try{if(on()&&typeof render==='function')render()}catch(e){}return r};
 window.SC155={CL,aria,EP,RL,MIO,stato,peso,carta,init,umore,trim,usa:()=>usa()};
-GUIDE131.push(()=>[['La scalata: aria, rivale, alleati','Prima delle mosse leggi che aria tira: ogni trimestre c’è una mossa che rende di più e una che ti fa perdere iscritti. Un altro deputato vuole lo stesso posto e può arrivarci prima di te. Tre persone ti accompagnano: ciascuna approva certe mosse e ne detesta altre, e ricorda come ti sei comportato negli episodi. Chi si fida porta iscritti e voti al congresso, chi si sente tradito passa con l’avversario. Se vinci, le ritrovi nel partito con la stessa memoria.'],['La tua mossa','Se giochi con il tuo nome o parti da deputato, quello che facevi prima ti dà una mossa che gli altri non hanno: il sindaco rende in casa sua, il professore convince gli altri partiti sulle leggi, il volto televisivo rischia in prima serata, il dirigente riunisce le sezioni, il sindacalista riempie le piazze. Una volta per campagna, oppure una volta l’anno tra un voto e l’altro.']]);
+GUIDE131.push(()=>[['La scalata: aria, rivale, alleati','Prima delle mosse leggi che aria tira: ogni trimestre c’è una mossa che rende di più e una che ti fa perdere iscritti. Un altro deputato vuole lo stesso posto e può arrivarci prima di te. Tre persone ti accompagnano: ciascuna approva certe mosse e ne detesta altre, e ricorda come ti sei comportato negli episodi. Chi si fida porta iscritti e voti al congresso, chi si sente tradito passa con l’avversario. Se vinci, le ritrovi nel partito con la stessa memoria. Al congresso c’è sempre una quota di imprevisto: nessuno parte sicuro e nessuno è spacciato. Se perdi, prima di riprovarci aspetti tre anni e mezzo in Arcade e in Facile, quattro in Normale e in Difficile.'],['Chi ti vuole alla guida','Dopo il voto gli altri partiti guardano com’è andata la campagna. Se partivi primo e hai perso terreno, entrano meno volentieri e si astengono meno, quindi è più difficile anche un governo di minoranza. Sotto il 15% dei voti ti accettano come alleato, molto meno come guida.'],['La tua mossa','Se giochi con il tuo nome o parti da deputato, quello che facevi prima ti dà una mossa che gli altri non hanno: il sindaco rende in casa sua, il professore convince gli altri partiti sulle leggi, il volto televisivo rischia in prima serata, il dirigente riunisce le sezioni, il sindacalista riempie le piazze. Una volta per campagna, oppure una volta l’anno tra un voto e l’altro.']]);
 })();

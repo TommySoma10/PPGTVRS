@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 163** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 164** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -631,3 +631,11 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Promesse agli elettori:** quelle non realizzate pesano in proporzione al potere avuto. Prima bastava un trimestre da alleato per pagarle tutte per intero.
 - **Impegno con il partito all'opposizione:** sfiorare l'obiettivo, o crescere e restare fuori perché gli altri ti escludono, non porta più al congresso la prima volta. Corretto anche un difetto: alla prima elezione restare fuori dal governo toglieva 10 di unità pure a chi aveva guadagnato voti.
 - File: `more155.js`, `more156.js`. Prove nuove: `bots/prova-scalata.js`, `bots/prova-mossa.js`, `bots/prova-promesse.js`.
+
+## v164 — Bilanciamento confermato
+- **Dopo il voto conta la campagna:** il partito che partiva primo e ha perso terreno trova meno alleati e meno astensioni, quindi anche un governo di minoranza è più difficile. Prima, giocando a caso, gli bastava essere il più grande.
+- **Partiti piccoli alla guida:** sotto il 15% dei voti gli altri li accettano come alleati, molto meno come guida. La probabilità scritta su «Chiedi la guida per te» ne tiene conto.
+- **Scalata:** al congresso c'è sempre una quota di imprevisto. Dopo una sconfitta si aspettano tre anni e mezzo in Arcade e in Facile, quattro in Normale e in Difficile. Chi sbaglia una mossa perde meno iscritti e resta in gioco.
+- **Motivi più chiari:** quando un partito rifiuta di entrare al governo, il gioco dice se è per la campagna andata male o perché sei troppo piccolo.
+- **Misure:** 400 partite per casella, su partite mai usate per tarare (`bots/misura-v164-livelli.txt`). `quote.js` ha le opzioni `DA`, `LEG` e `PAESI`.
+- **Guardia della taratura:** `node bots/prova-livelli.js index.html` fallisce se un livello si allontana di oltre 15 punti dalla tabella.

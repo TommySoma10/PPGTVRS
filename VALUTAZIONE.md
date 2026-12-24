@@ -219,6 +219,20 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 164
+Bilanciamento confermato con 400 partite per casella, mai usate per tarare (`bots/misura-v164-livelli.txt`). Percentuali per chi ragiona, tra parentesi la tabella:
+
+| Livello | Grande guida | Medio al governo | Piccolo cresce | Scalata entro 8 anni | A caso |
+|---|---|---|---|---|---|
+| Arcade | 91 (92) | 92 (89) | 90 (88) | 87 (90) | 54 (50) |
+| Facile | 74 (75) | 67 (71) | 64 (67) | 76 (71) | 30 (33) |
+| Normale | 59 (58) | 49 (50) | 41 (42) | 54 (50) | 13 (17) |
+| Difficile | 43 (42) | 36 (33) | 24 (25) | 39 (33) | 10 (4) |
+
+**Piccolo alla guida entro due elezioni** (100 partite): 30, 13, 7, 0%.
+**Governo:** chi governa bene resta alla guida dopo il voto nel 100, 88, 69 e 35% dei casi; chi non fa nulla quasi mai da Facile in su.
+**Limiti:** a caso in Difficile riesce 2-3 volte su 24 invece di 1. Il Paese pesa molto: in Belgio e in Austria, dove partiti grandi sono esclusi per principio, governare è assai più difficile. I giocatori automatici non sono persone. Gli scenari storici non sono stati tarati uno per uno.
+
 ## Stato alla versione 163
 Quattro livelli tarati sulla grandezza del partito, 100 partite per casella, chi ragiona (`bots/misura-v163-livelli.txt`):
 

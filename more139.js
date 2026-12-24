@@ -2,7 +2,7 @@
 (function(){
 const D=()=>S&&S.diff||'norm';
 /* act = azioni a settimana, ai = forza delle mosse avversarie, neg = quanto pesano su di te colpi ed errori, tip = consiglio dello staff, eco = quanto un partito piccolo fatica a farsi notare */
-const Z=window.LV139={arc:{act:5,ai:.65,neg:.4,tip:1,eco:.45},easy:{act:4,ai:.82,neg:.6,tip:1,eco:.56},norm:{act:3,ai:1,neg:1,tip:0,eco:.27},hard:{act:3,ai:1,neg:1,tip:0,eco:.27}};
+const Z=window.LV139={arc:{act:5,ai:.65,neg:.4,tip:1,eco:.65},easy:{act:4,ai:.82,neg:.6,tip:1,eco:.56},norm:{act:3,ai:1,neg:1,tip:0,eco:.2},hard:{act:3,ai:1,neg:1,tip:0,eco:.27}};
 const z=()=>Z[D()]||Z.norm,inC=()=>!!(S&&S.camp&&S.screen==='campaign'&&!S.preview);
 BR.camp.easy=.085;
 window.ACT139=()=>z().act;
