@@ -1943,7 +1943,7 @@ function startCampaign(N,elecT){
  S.elecT=elecT;S.t=elecT;
  const sh=computeShares().nat;
  S.progDraft=[];if(S.prog&&!S.prog.done)evalProgram();S.prog=null;
- S.camp={agenda:Math.floor(RNG()*AGENDA.length),week:1,N,act:3,funds:Math.round(4+sh[S.me]*40)+(S.diff==='easy'?3:S.diff==='hard'?-1:0),pick:null,debate:Math.max(2,Math.ceil(N*.65)),wlog:[],polls:null};
+ S.camp={agenda:Math.floor(RNG()*AGENDA.length),week:1,N,act:3,funds:Math.round(4+(sh[S.me]||0)*40)+(S.diff==='easy'?3:S.diff==='hard'?-1:0),pick:null,debate:Math.max(2,Math.ceil(N*.65)),wlog:[],polls:null};
  S.sal=[1,1,1];
  PIDS().forEach(p=>{S.P[p].camp={};S.P[p].gm={}});
  S.screen='campaign';

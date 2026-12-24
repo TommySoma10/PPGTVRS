@@ -219,6 +219,13 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 161
+Si sceglie chi essere: il leader in carica, sé stessi alla guida, un deputato che scala il partito, un attivista di città.
+**Scalata, 24 partite per casella:** chi ragiona arriva alla guida 24, 21 e 19 volte su 24 (facile, normale, difficile), in media dopo 3,6, 4,6 e 7,8 anni; chi gioca a caso 24, 22 e 11 volte. Misure in `bots/misura-v161-chisei.txt`.
+**Avvio:** 190 partite con il proprio nome e 100 da deputato in tutti i Paesi e scenari, 0 errori.
+**Corretto durante il lavoro:** la prima versione era troppo facile (anche a caso si vinceva quasi sempre, e le tre difficoltà si somigliavano); la notte del voto spariva senza essere mostrata.
+**Limite:** in facile vince anche chi gioca a caso.
+
 ## Stato alla versione 160
 Sei scenari storici e 45 città per Norvegia, Repubblica Ceca e Romania.
 **Partite automatiche:** 54 (sei scenari, tre difficoltà, partito grande, d'opposizione e piccolo), 16.717 finestre, 0 errori: `bots/misura-v160-scenari.txt`. Sei partite per casella: gli scarti piccoli sono caso.

@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 160** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 161** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -611,3 +611,9 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - Prova nuova: `node bots/prova-scenari-est.js index.html`. File: `more65.js` (scenari), `more153.js` (regole), `cities64e.txt` e `more64.js` (città).
 - Le leggi che in un dato anno erano già in vigore o non avevano senso (per esempio la tassa europea sul carburante nel 1998) non si possono più proporre in quello scenario.
 - Imposta sul reddito a scaglioni nella Cechia del 1998 e del 2006 e nella Romania del 1996 (aliquote del 1996 e del 1998 stimate, non verificate). In Romania oggi si può aggiungere una seconda aliquota sopra una soglia.
+
+## v161 — Chi sei
+- **Nuovo passo nel menu, anche per gli scenari:** il leader in carica; tu con il tuo nome; un deputato qualunque; un attivista di città (solo dove ci sono città, non negli scenari).
+- **Con il tuo nome:** scegli nome, età e da dove vieni (dirigente, sindaco, volto televisivo, professore, sindacalista). Cambiano carisma, stile e unità del partito. Il vecchio leader resta e può sfidarti.
+- **Da deputato:** il partito lo guida il computer, campagne comprese. Due mosse a trimestre, tre dal 20% di iscritti; dal 30% puoi chiedere il congresso; dal 35% sei capogruppo. A ogni voto ti giochi il seggio. Otto episodi nuovi.
+- Prova nuova: `node bots/prova-chisei.js index.html`. File: `more154.js`, che usa la minoranza interna di `more125.js`.

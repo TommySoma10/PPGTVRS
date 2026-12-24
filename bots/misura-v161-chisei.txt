@@ -1,0 +1,15 @@
+v161 — chi sei. node bots/prova-chisei.js index.html N=24 DIFF=easy|norm|hard (24 scalate per riga)
+easy ragionato arriva alla guida 24/24 in anni 3.6 congressi persi 8 voti 26 senza seggio in 5 subito premier 3
+easy a caso arriva alla guida 24/24 in anni 5.6 congressi persi 18 voti 40 senza seggio in 8 subito premier 6
+norm ragionato arriva alla guida 21/24 in anni 4.6 congressi persi 9 voti 41 senza seggio in 7 subito premier 3
+norm a caso arriva alla guida 22/24 in anni 6.7 congressi persi 10 voti 47 senza seggio in 11 subito premier 2
+hard ragionato arriva alla guida 19/24 in anni 7.8 congressi persi 7 voti 60 senza seggio in 13 subito premier 7
+hard a caso arriva alla guida 11/24 in anni 9.4 congressi persi 10 voti 78 senza seggio in 15 subito premier 5
+
+Con il tuo nome: campagna passiva di otto settimane, 48 partite per riga (ldr = leader in carica)
+ldr variazione al voto -4.43 punti; unità 65 forza del rivale 15
+dir variazione al voto -5.01 punti; unità 73 forza del rivale 18
+sin variazione al voto -4.61 punti; unità 65 forza del rivale 24
+tv variazione al voto -4.25 punti; unità 55 forza del rivale 32
+pro variazione al voto -4.64 punti; unità 67 forza del rivale 22
+att variazione al voto -4.76 punti; unità 61 forza del rivale 27

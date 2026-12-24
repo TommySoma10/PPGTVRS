@@ -68,7 +68,7 @@ function enter(){const d=D(),p=S.me;const K={};['unity','mps','stats','rival','p
  const a={p,you:d.you,why:d.why,t0:S.t,due:due(),v0:share(p),f:F0(),un:0,deb:0,mod:0,n:2,did:{},sc:[],hist:[],K,wk:S.wkmode,ldr:d.ldr.n};
  lead(p,d.ldr);a.v0=(a.v0+share(p)*2)/3;const P=JSON.parse(JSON.stringify(S.P[p]));P.id=Z;P.name='La tua corrente';P.leader=d.you.nm;P.ch=d.you.ch;P.base=-30;P.camp={};P.gm={};S.P[Z]=P;S.seats[Z]=0;if(S.sseats)S.sseats[Z]=0;S.rel[Z]=0;
  S.me=Z;S.min125=a;S.dopo125=null;S.mps=[];S.ppl=[];S.stats={...JSON.parse(JSON.stringify(K.stats)),qPM:0,lossStreak:0};S.startShare=0;S.deals=[];S.wkmode='q';S.wk=0;wipe();S.screen='ai';S.tab='pan';S.modal=null;S.queue=[];
- logm(d.you.nm+' resta in '+S.P[p].name+' e guida la minoranza interna.')}
+ if(!d.scal)logm(d.you.nm+' resta in '+S.P[p].name+' e guida la minoranza interna.')}
 const LD=()=>S.P[A().p];
 const prob=x=>{const a=A();return clamp(.05+(a.f-29)*.0148+(a.you.ch-LD().ch)*.04+a.mod+({easy:.08,hard:-.07}[S.diff]||0)+clamp((a.v0-share(a.p))*2.2,-.12,.15)+(x||0),.04,.92)};
 const rip=(a,k)=>a.prev&&a.prev[k]?.5:1;
@@ -87,8 +87,9 @@ const SCN=[
  {id:'giovane',t:'C’è anche una terza strada',tx:a=>newName()+' ha trentadue anni e vuole candidarsi contro tutti e due. Ha già pieno il teatro.',ch:[['Proponi un patto: insieme',a=>{a.f+=7;a.deb++;return 'Una sola candidatura, la tua. La vicesegreteria è già promessa.'}],['Che si candidi',a=>{if(RNG()<.5){a.f-=2;a.mod+=.05;return 'Toglie voti soprattutto a '+LD().leader+'.'}a.f-=5;return 'Porta via i più giovani, cioè i tuoi.'}]]},
  {id:'telefonata',t:'Una telefonata dopo mezzanotte',tx:a=>'È '+LD().leader+': «Stiamo facendo del male al partito. Troviamo un accordo».',ch:[['Ascolta la proposta',a=>{a.un+=6;a.mod+=.03;return 'Regole chiare, confronti pubblici, niente colpi bassi. Forse conviene più a te.'}],['«Ci vediamo al congresso»',a=>{a.f+=3;a.un-=3;return 'Clic.'}]]}
 ];
+const pool125=()=>A()&&A().scal&&window.SC154?SC154.list(SCN):SCN;
 const say=(t,r)=>{const a=A();a.last={t,r};a.hist.push(t)};
-function quarter(){const a=A();a.prev=a.did;a.did={};a.n=2;a.sq=null;S.unity=65;S.cap=0;const v1=share(a.p);
+function quarter(){const a=A();a.prev=a.did;a.did={};a.n=a.scal&&window.SC154?SC154.mosse(a):2;a.sq=null;S.unity=65;S.cap=0;const v1=share(a.p);
  endQuarter();
  /* le finestre riguardano chi guida il partito: decide il computer. Quelle con una conseguenza vengono eseguite */
  let g=0;while((S.modal||S.queue.length)&&g++<80){if(!S.modal){S.modal=S.queue.shift();continue}const m=S.modal;if(m.after){try{_act('mclose')}catch(e){S.modal=null}if(S.modal===m)S.modal=null}else S.modal=null}
@@ -97,21 +98,22 @@ function quarter(){const a=A();a.prev=a.did;a.did={};a.n=2;a.sq=null;S.unity=65;
  if(!S.P[a.p]||!S.plist.includes(a.p)){back(false);S.over={why:'Il partito che volevi riprenderti non esiste più.'};S.screen='over';return}
  const v=share(a.p);a.f=clamp(a.f-2.5+clamp((a.v0-v)*90,-3,4),3,90);a.dv=v-v1;a.last=null;
  if(a.snap){S.screen='ai';S.modal={kind:'cong125',early:1};return}
+ if(a.notte){S.modal=a.notte;a.notte=null;return}
  if(S.t>=a.due){S.modal={kind:'cong125'};return}
- const L=SCN.filter(s=>!a.sc.includes(s.id));if(L.length&&RNG()<.8){const s=pick(L);a.sc.push(s.id);S.modal={kind:'scn125',s:s.id,tx:s.tx(a)}}}
+ const L=pool125().filter(s=>!a.sc.includes(s.id)&&(!s.ok||s.ok(a)));if(L.length&&RNG()<.8){const s=pick(L);a.sc.push(s.id);S.modal={kind:'scn125',s:s.id,tx:s.tx(a)}}}
 /* si torna a guidare il partito (o a scegliere che cosa fare dopo) */
 function back(win){const a=A(),K=a.K,p=a.p,P=S.P[p],l=P?{n:P.leader,ch:P.ch,pos:[...P.pos]}:null;S.me=p;Object.keys(S).forEach(k=>{const o=S[k];if(o&&typeof o==='object'&&!Array.isArray(o)&&Object.prototype.hasOwnProperty.call(o,Z))delete o[Z]});if(S.plist.includes(Z))S.plist=S.plist.filter(x=>x!==Z);
  const el=S.stats;['mps','ppl','deals','vd','opp','orgA','goals','goalsDone','startShare','stats'].forEach(k=>{if(K[k]!==undefined)S[k]=K[k]});S.stats.lossStreak=0;S.min125=null;S.wkmode=a.wk;S.wk=0;S.cap=3;S.tab='pan';S.unity=clamp(50+a.un*1.4-a.deb*4,28,80);wipe();if(P)syncMPs();
  if(!win||!P)return {l,snap:a.snap,a};
- P.leader=a.you.nm;P.ch=a.you.ch;Object.assign(P,JSON.parse(JSON.stringify(a.you.prof)));S.rival={name:l.n,ch:l.ch,str:clamp(26+a.deb*8,0,62),pos:l.pos};S.stats.back=(S.stats.back||0)+1;GROUPS.forEach(g=>gm(p,g.id,.03));S.ppl&&S.ppl.forEach(x=>{x.b=clamp(x.b+(x.b>=50?6:-2),0,100);x.plot=0});screen();unlock('ritorno125');
- logm(a.you.nm+' riprende la guida di '+P.name+'.');newsAdd('leader',{n:P.name,a:P.leader,b:l.n,pm:S.gov&&S.gov.pm===p},2.4);return {l,snap:a.snap,a}}
-const SP=()=>{const a=A(),dn=a.v0-share(a.p);return [['scusa','Ammetti i tuoi errori',clamp(.05+(window.ORG121?(ORG121.get(a.p).cre-50)*.002:0),0,.12),'Piace a chi ti aveva lasciato'],['attacca','Presenta il conto a '+LD().leader,clamp(dn*4,-.08,.14),dn>.004?'Il partito ha perso '+fmt1(dn*100)+' punti':'Ma il partito non ha perso voti'],['squadra','Porta sul palco una squadra',clamp(.03+a.un*.006-a.deb*.015,-.06,.12),a.un>4?'Hai lavorato per l’unità, e si vede':'Conta quanto hai unito il partito']]};
+ P.leader=a.you.nm;P.ch=a.you.ch;Object.assign(P,JSON.parse(JSON.stringify(a.you.prof)));S.rival={name:l.n,ch:l.ch,str:clamp(26+a.deb*8,0,62),pos:l.pos};if(!a.scal)S.stats.back=(S.stats.back||0)+1;GROUPS.forEach(g=>gm(p,g.id,.03));S.ppl&&S.ppl.forEach(x=>{x.b=clamp(x.b+(x.b>=50?6:-2),0,100);x.plot=0});screen();unlock(a.scal?'scalata154':'ritorno125');
+ logm(a.you.nm+(a.scal?' conquista la guida di ':' riprende la guida di ')+P.name+'.');newsAdd('leader',{n:P.name,a:P.leader,b:l.n,pm:S.gov&&S.gov.pm===p},2.4);return {l,snap:a.snap,a}}
+const SP=()=>{const a=A(),dn=a.v0-share(a.p);return [a.scal?['scusa','Racconta da dove vieni',clamp((a.you.ch-4.5)*.05,-.06,.12),a.you.ch>5?'Hai la voce per farti ascoltare':'Funziona se hai carisma']:['scusa','Ammetti i tuoi errori',clamp(.05+(window.ORG121?(ORG121.get(a.p).cre-50)*.002:0),0,.12),'Piace a chi ti aveva lasciato'],['attacca','Presenta il conto a '+LD().leader,clamp(dn*4,-.08,.14),dn>.004?'Il partito ha perso '+fmt1(dn*100)+' punti':'Ma il partito non ha perso voti'],['squadra','Porta sul palco una squadra',clamp(.03+a.un*.006-a.deb*.015,-.06,.12),a.un>4?'Hai lavorato per l’unità, e si vede':'Conta quanto hai unito il partito']]};
 function cong(){const m=S.modal,a=A();if(m.res)return fin(m);if(!a)return fin({t:'Congresso',res:'Il congresso è già finito.'});
- return box('Congresso di '+E_(S.P[a.p].name),m.early?'Congresso anticipato':'Tu o '+E_(LD().leader),`<p class="lead" style="margin:10px 0">${m.early?'Il governo è caduto e si torna al voto: il partito deve scegliere subito chi lo guida. ':''}Ti segue il ${Math.round(a.f)}% degli iscritti. Hai dieci minuti di discorso: che cosa dici?</p><div class="stack">${SP().map(x=>B('disc:'+x[0],E_(x[1]),E_(x[3])+'. Possibilità di vincere: circa '+Math.round(prob(x[2])*100)+'%')).join('')}</div>`)}
+ return box('Congresso di '+E_(S.P[a.p].name),m.early?'Congresso anticipato':'Tu o '+E_(LD().leader),`<p class="lead" style="margin:10px 0">${m.early?'Il governo è caduto e si torna al voto: il partito deve scegliere subito chi lo guida. ':''}Ti segue il ${Math.round(a.f)}% degli iscritti. Hai dieci minuti di discorso: che cosa dici?</p><div class="stack">${SP().map(x=>B('disc:'+x[0],E_(x[1]),E_(x[3])+'. Possibilità di vincere: circa '+Math.round(prob(x[2])*100)+'%')).join('')}${a.scal?'<button class="btn" data-a="d125" data-v="nonora">Non ancora</button>':''}</div>`)}
 function speak(k){const m=S.modal,a=A();if(!m||m.kind!=='cong125'||m.res||!a)return;const x=SP().find(q=>q[0]===k);if(!x)return;const w=RNG()<prob(x[2]),nm=S.P[a.p].name,ln=LD().leader;
  if(w){const r=back(true),pm=S.gov&&S.gov.pm===S.me;S.modal={kind:'cong125',t:'Il partito è di nuovo tuo',kk:'Congresso',res:'Alla terza sezione scrutinata il distacco è chiaro. '+ln+' ti stringe la mano e lascia il palco. '+(pm?'Torni anche a capo del governo.':'Si riparte dall’opposizione, con un partito che ha scelto te due volte.')+(a.deb?' Chi ti ha aiutato aspetta la sua parte.':'')};if(r.snap)S.snap125=r.snap}
  else{const r=back(false);S.dopo125={why:'Hai perso anche questo congresso.',k:'cong',you:a.you,ldr:r.l,tried:1,snap:r.snap};S.modal={kind:'dopo125'}}}
-function scn(){const m=S.modal,a=A(),s=SCN.find(x=>x.id===m.s);if(m.res)return fin(m);if(!a||!s)return fin({t:'Il partito',res:'Il momento è passato.'});return box('Nella minoranza',E_(s.t),`<p class="lead" style="margin:10px 0">${E_(m.tx)}</p><div class="stack">${s.ch.map((c,i)=>B('sc:'+i,E_(c[0]),'')).join('')}</div>`)}
+function scn(){const m=S.modal,a=A(),s=pool125().find(x=>x.id===m.s);if(m.res)return fin(m);if(!a||!s)return fin({t:'Il partito',res:'Il momento è passato.'});return box(a.scal?'La scalata':'Nella minoranza',E_(s.t),`<p class="lead" style="margin:10px 0">${E_(m.tx)}</p><div class="stack">${s.ch.map((c,i)=>B('sc:'+i,E_(c[0]),'')).join('')}</div>`)}
 /* schermata */
 function minScreen(){const a=A(),P=LD(),v=share(a.p),dv=v-a.v0,p=prob(),ql=Math.max(0,a.due-Math.floor(S.t)),pm=S.gov&&S.gov.pm===a.p;
  let h=`<div class="card stack"><div class="lbl">${E_(P.name)} · ${E_(seasonLabel(S.t))}</div><h2>Minoranza interna</h2><p>${E_(P.leader)} guida il partito${pm?' e il governo':''}. Tu, ${E_(a.you.nm)}, vuoi riprenderti il posto.</p><div><div class="row sp"><span>Iscritti con te</span><b class="mono">${Math.round(a.f)}%</b></div><div class="meter"><i style="width:${Math.round(a.f)}%;background:var(--accent)"></i></div></div><div class="row wrapr" style="gap:6px"><span class="chip">Possibilità al congresso ${Math.round(p*100)}%</span><span class="chip ${dv<-.002?'dn':dv>.002?'up':''}">Partito ${pc(v)} (${dv>=0?'+':'−'}${fmt1(Math.abs(dv)*100)} da quando non lo guidi)</span><span class="chip">Il tuo carisma ${fmt1(a.you.ch)} · ${fmt1(P.ch)} chi guida</span></div><p class="note">Congresso: ${E_(seasonLabel(a.due).toLowerCase())}${ql<=1?', il prossimo trimestre':''}. Se il partito perde voti gli iscritti guardano a te, altrimenti chi guida si rafforza. La stessa mossa due volte di fila rende la metà.</p></div>`;
@@ -119,16 +121,16 @@ function minScreen(){const a=A(),P=LD(),v=share(a.p),dv=v-a.v0,p=prob(),ql=Math.
  h+=`<div class="card" style="margin-top:12px"><h3>Intanto nel Paese</h3>${S.log.slice(0,4).map(l=>`<p style="font-size:14px;line-height:1.4;padding:7px 0;border-top:1px solid var(--line)">${E_(l.s)}</p>`).join('')}<button class="btn sm" data-a="d125" data-v="molla" style="margin-top:6px">Rinuncia al congresso</button></div>`;
  return h+`<div class="dock"><div class="in"><span class="note">${E_(seasonLabel(S.t))}</span><button class="btn pri" data-a="d125" data-v="avanti">Passa al trimestre dopo</button></div></div>`}
 function doM(v){const a=A();if(!a)return;const [k,x]=v.split(':');
- if(k==='mv'){const q=MV[x];if(!q||S.modal||a.n<1||a.did[x]||(q[3]&&q[3](a)))return;a.n--;a.did[x]=1;const r=q[2](a);a.f=clamp(a.f,3,90);say(q[0],r)}
- else if(k==='sc'){const m=S.modal,s=m&&m.kind==='scn125'&&SCN.find(q=>q.id===m.s);if(!s||m.res||!s.ch[+x])return;m.t=s.t;m.kk=s.ch[+x][0];const f0=a.f;m.res=s.ch[+x][1](a);a.f=clamp(a.f,3,90);const d=Math.round(a.f-f0);if(d)m.res+=' Iscritti con te: '+(d>0?'+':'−')+Math.abs(d)+'.';a.hist.push(s.t)}
+ if(k==='mv'){const q=MV[x];if(!q||S.modal||a.n<1||a.did[x]||(q[3]&&q[3](a)))return;a.n--;a.did[x]=1;const f0=a.f,r=q[2](a);if(a.scal)a.f=SC154.passo(f0,a.f);a.f=clamp(a.f,3,90);say(q[0],r)}
+ else if(k==='sc'){const m=S.modal,s=m&&m.kind==='scn125'&&pool125().find(q=>q.id===m.s);if(!s||m.res||!s.ch[+x])return;m.t=s.t;m.kk=s.ch[+x][0];const f0=a.f;m.res=s.ch[+x][1](a);if(a.scal)a.f=SC154.passo(f0,a.f);a.f=clamp(a.f,3,90);const d=Math.round(a.f-f0);if(d)m.res+=' Iscritti con te: '+(d>0?'+':'−')+Math.abs(d)+'.';a.hist.push(s.t)}
  else if(k==='avanti'){if(!S.modal){quarter();top()}}
  else if(k==='molla'){if(S.modal)return;const r=back(false);S.dopo125={why:'Hai rinunciato al congresso.',k:'cong',you:a.you,ldr:r.l,tried:1};S.modal={kind:'dopo125'}}
- else if(k==='disc')speak(x)}
-window.MIN125={enter,quarter,prob,found,SCN,MV,can,crew};
+ else if(k==='disc'){if(a.scal&&window.SC154)SC154.speak(x);else speak(x)}else if(window.SC154&&a.scal)SC154.doM(k,x)}
+window.MIN125={A,LD,back,SP,scn,box,B,fin,prof,speak,enter,quarter,prob,found,SCN,MV,can,crew};
 
 /* ---------- agganci ---------- */
-const _sc=startCampaign;startCampaign=function(N,T){if(A()){A().snap=[N,T];S.screen='campaign';return}return _sc.apply(this,arguments)};
-const _ra=renderAI;renderAI=function(){return A()?minScreen():_ra.apply(this,arguments)};
+const _sc=startCampaign;startCampaign=function(N,T){if(A()&&A().scal&&window.SC154){SC154.voto(()=>_sc.call(this,N,T));return}if(A()){A().snap=[N,T];S.screen='campaign';return}return _sc.apply(this,arguments)};
+const _ra=renderAI;renderAI=function(){return A()?(A().scal&&window.SC154?SC154.screen():minScreen()):_ra.apply(this,arguments)};
 const _pm=popModal;popModal=function(){const r=_pm.apply(this,arguments);if(S&&D()&&!S.modal&&!S.over)S.modal={kind:'dopo125'};
  if(S&&!S.modal&&!D()&&!A()&&S.snap125){const s=S.snap125;S.snap125=null;if(S.screen==='ai'||S.screen==='gov')startCampaign(s[0],Math.max(s[1],S.t))}return r};
 const _rm=renderModal;renderModal=function(){const k=S&&S.modal&&S.modal.kind;return k==='dopo125'?dopo():k==='cong125'?cong():k==='scn125'?scn():_rm.apply(this,arguments)};
