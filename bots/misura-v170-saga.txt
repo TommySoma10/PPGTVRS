@@ -1,0 +1,73 @@
+Storia lunga di Spagna, Portogallo e Grecia (v170). Traguardi di quote.js a ogni elezione, giocatore 'ragiona', ritmo settimanale, partite mai usate per tarare.
+
+VERIFICA FINALE, partendo da partiti piccoli e medi (crescita dei piccoli: easy .86, norm .92, hard .95; DA=1200)
+easy grande tabella 75 riesce 76 su 46 | ES 96 su 24 PT 60 su 15 GR 43 su 7
+easy medio tabella 71 riesce 68 su 81 | ES 69 su 16 PT 68 su 25 GR 68 su 40
+easy piccolo tabella 67 riesce 60 su 20 | ES 100 su 6 PT 30 su 10 GR 75 su 4
+norm grande tabella 58 riesce 41 su 59 | ES 46 su 24 PT 32 su 25 GR 50 su 10
+norm medio tabella 50 riesce 37 su 49 | ES 38 su 16 PT 30 su 10 GR 39 su 23
+norm piccolo tabella 42 riesce 44 su 34 | ES 75 su 8 PT 43 su 14 GR 25 su 12
+hard grande tabella 42 riesce 28 su 46 | ES 41 su 27 PT 6 su 16 GR 33 su 3
+hard medio tabella 33 riesce 20 su 49 | ES 38 su 13 PT 0 su 7 GR 17 su 29
+hard piccolo tabella 25 riesce 20 su 49 | ES 83 su 6 PT 11 su 27 GR 13 su 16
+partite 27 elezioni 460 errori 0
+
+VERIFICA PRECEDENTE, partendo da ogni grandezza (easy .76, norm .8, hard .65; DA=700). Arcade non e' cambiato dopo.
+arc grande tabella 92 riesce 96 su 101 | ES 100 su 45 PT 96 su 26 GR 90 su 30
+arc medio tabella 89 riesce 82 su 57 | ES 100 su 4 PT 65 su 17 GR 89 su 36
+arc piccolo tabella 88 riesce 96 su 23 | ES 100 su 14 PT 83 su 6 GR 100 su 3
+easy grande tabella 75 riesce 78 su 98 | ES 91 su 45 PT 70 su 27 GR 62 su 26
+easy medio tabella 71 riesce 82 su 60 | ES 79 su 19 PT 88 su 8 GR 82 su 33
+easy piccolo tabella 67 riesce 38 su 21 | ES 100 su 3 PT 40 su 10 GR 13 su 8
+norm grande tabella 58 riesce 72 su 74 | ES 84 su 44 PT 41 su 17 GR 69 su 13
+norm medio tabella 50 riesce 42 su 55 | ES 8 su 12 PT 45 su 11 GR 53 su 32
+norm piccolo tabella 42 riesce 26 su 35 | ES 0 su 2 PT 38 su 13 GR 20 su 20
+hard grande tabella 42 riesce 64 su 59 | ES 63 su 32 PT 36 su 11 GR 88 su 16
+hard medio tabella 33 riesce 36 su 55 | ES 54 su 28 PT 12 su 17 GR 30 su 10
+hard piccolo tabella 25 riesce 9 su 46 | ES 0 su 5 PT 13 su 16 GR 8 su 25
+partite 44 elezioni 748 errori 0
+
+PRIMA (valori dell'Italia, DA=100)
+arc grande tabella 92 riesce 84 su 141 | ES 93 su 54 PT 79 su 48 GR 79 su 39
+arc medio tabella 89 riesce 86 su 66 | ES 90 su 20 PT 75 su 20 GR 92 su 26
+arc piccolo tabella 88 riesce 100 su 10 | ES 100 su 7 PT - GR 100 su 3
+easy grande tabella 75 riesce 79 su 106 | ES 71 su 42 PT 80 su 41 GR 91 su 23
+easy medio tabella 71 riesce 79 su 84 | ES 82 su 28 PT 84 su 25 GR 71 su 31
+easy piccolo tabella 67 riesce 43 su 21 | ES 29 su 7 PT 67 su 3 GR 45 su 11
+norm grande tabella 58 riesce 71 su 94 | ES 85 su 46 PT 43 su 28 GR 80 su 20
+norm medio tabella 50 riesce 37 su 67 | ES 52 su 21 PT 37 su 30 GR 19 su 16
+norm piccolo tabella 42 riesce 18 su 44 | ES 29 su 7 PT 11 su 9 GR 18 su 28
+hard grande tabella 42 riesce 55 su 100 | ES 53 su 38 PT 50 su 40 GR 68 su 22
+hard medio tabella 33 riesce 29 su 68 | ES 44 su 25 PT 5 su 19 GR 33 su 24
+hard piccolo tabella 25 riesce 6 su 31 | ES 0 su 13 PT 0 su 6 GR 17 su 12
+partite 52 elezioni 886 errori 0
+
+SCENARI DA SOLI, Normale: chi parte primo / chi insegue guida il governo. ES1977 100% su 60 / 82% su 60; PT1976 88% su 60 / 60% su 60; GR1974 100% su 60 / 13% su 60
+
+ES easy EC 58 anni · 2+(EC) 2 3+ 4+ 4+ 5+ 4 7+(EC/persi1) 6+ 6 16+(AC/persi1) 16 21 24* 27* 29* 28* 
+ES easy PSV 62 anni · 7+(PSV) 36*(PSE) 54* 44* 45* 42* 47* 48* 43* 41* 48* 46* 36* 41* 42* 41* 44* 
+ES norm EC 64 anni · 2(EC) 4 5 5+ 4 7* 5 6 6 7 12(AC) 15 22+ 19+ 18 22 23 
+ES norm PSV 62 anni · 6(PSV) 46*(PSE) 24+(PSE/persi1) 30* 27 26* 28* 35* 27* 25 29* 29* 21* 21 25 26* 25 
+ES hard PSV 64 anni · 6+(PSV) 28*(PSE) 27* 27* 31* 30 28 33 34 33 32* 28* 29+ 32 29* 29 34* 
+ES hard EC 64 anni · 1(EC) 3 4 4 5 4 5 5 5 5 13(AC) 13 18+ 12 16+(AC/persi1) 18 19 
+ES easy PC 61 anni · 14*(PC) 16* 20* 25+ 15 26* 25* 30* 16* 11+ 20*(AC) 20 17+ 15+ 15+ 17+ 17 
+ES norm PC 62 anni · 11(PC) 20 16 23* 21+ 15 15 22+ 17+ 18 21 26*(AC) 26+ 19(AC/persi1) 23 25+ 24+ 
+ES hard PC 64 anni · 11(PC) 15 16 20+ 14+ 19+ 17+ 26* 24+ 26(PC/persi1) 22*(AC/persi1) 22* 25 25 26 22+ 24 
+PT norm UPO 53 anni · 2(UPO) 4 5 4 4 3 5 4 6 5 7 9 9 9 8 12 9 
+PT easy UPO 56 anni · 2(UPO) 4 5 4+ 3 5 8 9 11 12 10+ 11 16 20* 14+ 7(UPO/persi1) 8 
+PT hard UPO 64 anni · 2(UPO) 3 4 4 4 3 4 5 6 8 8 7 7(UPO/persi1) 10 8 7 7 
+PT easy CDS 60 anni · 23+(CDS) 15+ 15+ 25*(PRD) 15+ 30+(PP) 31* 22+ 22+ 22+ 24* 17+ 21* 13 23 24 25* 
+PT norm CDS 60 anni · 21+(CDS) 14+ 17 25 30* 30+ 28* 31 37* 19+(CDS/persi1) 25+ 21+ 21 29* 19 21 25* 
+PT hard CDS 63 anni · 20(CDS) 23 28* 15(CDS/persi1) 6(X2/persi2) 4 7 7 10 9 8+ 6 9 9 8 4(X3/persi3) 3(X3/persi4) 
+PT easy CD 57 anni · 20*(CD) 23* 27 38* 38* 37* 38* 32 36* 18+ 20 34 38* 22+ 20 33 29 
+PT norm CD 58 anni · 20(CD) 28 36 40* 32* 28 27 34 34 29 30 23* 17 26 25 28 27 
+PT hard CD 56 anni · 17(CD) 18 28 32 34 29+ 19(CD/persi1) 26 30 33 26 30 33 31 30 29 28 
+GR norm EDE 49 anni · 2(EDE) 8 10 11 10 9 14 12 13 9+ 8 12 13 15 14 20 19+ 
+GR hard EDE 42 anni · 2(EDE) 8 8 10 10 8 9(EDE/persi1) 10 12 11 14 14 16 15 11 15 14 
+GR easy EDE 50 anni · 2(EDE) 8 7 12+ 9 13 14 17 14 20+ 13 20 20 21 26 23 25 18+ 
+GR easy EK 62 anni · 27*(EK) 28+ 27+ 29* 13+ 25* 16+ 16* 16+ 15+ 15 19+ 15+ 17* 14 19* 22* 
+GR easy KK 64 anni · 13(KK) 24* 20+ 16+ 19+ 19+ 19+ 19+ 21+ 9(KK/persi1) 11+(X2/persi2) 11+ 14+ 16+ 17* 15* 10 
+GR hard EK 60 anni · 23(EK) 33* 20*(EK/persi1) 7(X3/persi2) 13 5 13 14+ 10 14+ 8*(X4/persi3) 4 9+(X4/persi4) 7 5+ 6 8 
+GR norm EK 63 anni · 24(EK) 36* 24+ 24* 16+(EK/persi1) 23+ 25* 25* 24+ 18+ 20* 5(X3/persi2) 12+ 13*(KA/persi2) 5 1(X4/persi3) 1+ 
+GR norm KK 60 anni · 12(KK) 18 14* 11(KK/persi1) 21* 1+(X2/persi2) 2+ 2 4+ 3+ 5 11 10 13 14* 4(X3/persi3) 5 
+GR hard KK 59 anni · 8(KK) 15 17 13+ 9 6 9 5+ 3(KK/persi1) 2(X1/persi2) 2 11(KK2/persi2) 15 21 19 13 8(X2/persi3) 

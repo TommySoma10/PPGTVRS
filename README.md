@@ -696,4 +696,5 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Regole vere:** Portogallo con 263, poi 250, poi 230 deputati; proporzionale rafforzata greca (`grr`), sospesa nel 1989-90; ingresso in Europa nel 1981 (Grecia) e 1986; Grecia nell'euro dal 2001; Spagna fuori dalla NATO finché non decidi.
 - **Liste comuni:** nuovo tipo di fatto (`lista`), due partiti che si presentano insieme e restano due.
 - **Corretto anche nella storia italiana:** scegliendo di confluire in un altro partito la finestra si rompeva; e un partito senza seggi poteva chiudere dentro un partito che esiste in una sola regione.
+- **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.

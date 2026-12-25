@@ -219,6 +219,20 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 170
+Storia lunga estesa a Spagna, Portogallo e Grecia. Due verifiche su partite mai usate per tarare: 71 partite, 1.208 elezioni, 0 errori. Percentuali di chi ragiona, tra parentesi la tabella:
+
+| Livello | Grande guida | Medio al governo | Piccolo cresce |
+|---|---|---|---|
+| Arcade | 96 (92) | 82 (89) | 96 (88) |
+| Facile | 78 e 76 (75) | 82 e 68 (71) | 60 (67) |
+| Normale | 72 e 41 (58) | 42 e 37 (50) | 44 (42) |
+| Difficile | 64 e 28 (42) | 36 e 20 (33) | 20 (25) |
+
+Dove ci sono due numeri, il primo viene da partite iniziate con partiti di ogni grandezza, il secondo da partite iniziate con partiti piccoli e medi. **Chi parte forte resta avvantaggiato per decenni:** i socialisti spagnoli e Nea Dimokratia stanno sopra la tabella, chi diventa grande dopo sta sotto.
+
+**Limiti:** una partita per partito e livello; i piccoli contano da 20 a 49 elezioni per casella. Il Portogallo è più duro della tabella in Normale e Difficile (piccoli e medi in Difficile fra 0 e 11). Non misurati: chi gioca a caso, la scalata nella storia lunga, le partite oltre il 2026. Percentuali elettorali da Wikipedia, tranne parte di quelle spagnole e la Grecia 2007, scritte a memoria; PIL, prezzi e debito tra un capitolo e l'altro sono stime; i fatti d'epoca sono stati riletti a memoria, non controllati uno per uno su una fonte.
+
 ## Stato alla versione 169
 Storia lunga tarata con i traguardi della v164, applicati a ogni elezione dal 1948 al 2026. Verifica su 32 partite intere mai usate per tarare, ritmo settimanale, 544 elezioni, 0 errori. Percentuali di chi ragiona, tra parentesi la tabella:
 

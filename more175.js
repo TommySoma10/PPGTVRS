@@ -1,5 +1,5 @@
 /* ===== v170: la storia lunga della Grecia, 1974–oggi =====
-   Percentuali del Parlamento e date dei partiti: Wikipedia (en, el), controllate il 25/12/2026. Nomi e volti di fantasia; quelli veri nell'Excel («GRLUNGA» e capitoli).
+   Percentuali elettorali: Wikipedia (en), raccolte il 25/12/2026; date dei partiti e fatti d’epoca: a memoria, da ricontrollare. Nomi e volti di fantasia; quelli veri nell'Excel («GRLUNGA» e capitoli).
    PIL, prezzi e debito tra un capitolo e l'altro sono stime. */
 (function(){
 const A=SAGA171,L=A.loc,q=k=>L(k)?A.quota(L(k)):0,ingov=k=>{const p=L(k);return !!(p&&S.gov&&(S.gov.pm===p||S.gov.cab.includes(p)||S.gov.sup.includes(p)))},capo=k=>S.gov&&S.gov.pm===L(k);
