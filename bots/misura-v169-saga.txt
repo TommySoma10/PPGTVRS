@@ -1,0 +1,154 @@
+Storia lunga, difficolta' (v169). Traguardi di quote.js a ogni elezione
+
+PRIMA (v168, ritmo trimestrale)
+┌──────────────┬─────────┬──────────────┬────────────────┬─────────────┬─────────────┬───────────────┬──────────────┬──────────┬────────┬─────────┐
+│ (index)      │ tabella │ riesce       │ dal 1948 al 70 │ 70-92       │ dal 94      │ chi governava │ chi no       │ parte da │ voto ± │ guida % │
+├──────────────┼─────────┼──────────────┼────────────────┼─────────────┼─────────────┼───────────────┼──────────────┼──────────┼────────┼─────────┤
+│ arc grande   │ 92      │ '87% su 54'  │ '100% su 24'   │ '64% su 14' │ '88% su 16' │ '92% su 39'   │ '73% su 15'  │ '38.0'   │ '7.9'  │ '87.0'  │
+│ arc medio    │ 89      │ '75% su 40'  │ '67% su 3'     │ '89% su 9'  │ '71% su 28' │ '79% su 28'   │ '67% su 12'  │ '14.2'   │ '7.1'  │ '50.0'  │
+│ arc piccolo  │ 88      │ '100% su 22' │ '100% su 13'   │ '100% su 7' │ '100% su 2' │ '100% su 3'   │ '100% su 19' │ '4.6'    │ '5.2'  │ '22.7'  │
+│ easy grande  │ 75      │ '73% su 51'  │ '88% su 25'    │ '54% su 13' │ '62% su 13' │ '81% su 27'   │ '63% su 24'  │ '39.2'   │ '3.8'  │ '72.5'  │
+│ easy medio   │ 71      │ '33% su 36'  │ '25% su 4'     │ '33% su 9'  │ '35% su 23' │ '47% su 15'   │ '24% su 21'  │ '13.9'   │ '4.1'  │ '19.4'  │
+│ easy piccolo │ 67      │ '86% su 36'  │ '100% su 10'   │ '93% su 14' │ '67% su 12' │ '100% su 2'   │ '85% su 34'  │ '4.8'    │ '2.7'  │ '2.8'   │
+│ norm grande  │ 58      │ '51% su 61'  │ '58% su 24'    │ '50% su 18' │ '42% su 19' │ '59% su 27'   │ '44% su 34'  │ '37.0'   │ '0.7'  │ '50.8'  │
+│ norm medio   │ 50      │ '16% su 19'  │ '33% su 3'     │ '0% su 3'   │ '15% su 13' │ '0% su 5'     │ '21% su 14'  │ '13.5'   │ '1.7'  │ '5.3'   │
+│ norm piccolo │ 42      │ '71% su 41'  │ '100% su 15'   │ '60% su 15' │ '45% su 11' │ '100% su 2'   │ '69% su 39'  │ '4.9'    │ '2.1'  │ '4.9'   │
+│ hard grande  │ 42      │ '45% su 33'  │ '63% su 16'    │ '40% su 10' │ '14% su 7'  │ '62% su 13'   │ '35% su 20'  │ '34.6'   │ '-3.3' │ '45.5'  │
+│ hard medio   │ 33      │ '13% su 39'  │ '17% su 6'     │ '0% su 11'  │ '18% su 22' │ '0% su 1'     │ '13% su 38'  │ '11.7'   │ '0.9'  │ '2.6'   │
+│ hard piccolo │ 25      │ '28% su 43'  │ '43% su 14'    │ '33% su 12' │ '12% su 17' │ '100% su 1'   │ '26% su 42'  │ '5.1'    │ '1.1'  │ '0.0'   │
+└──────────────┴─────────┴──────────────┴────────────────┴─────────────┴─────────────┴───────────────┴──────────────┴──────────┴────────┴─────────┘
+arc UCD 80 anni · 50*(UCD) 57* 57* 64* 63* 65* 44* 40* 45* 21* 26* 39* 33* 23* 34* 20 46* 
+easy UCD 80 anni · 46*(UCD) 51* 54* 56* 49* 44* 37* 38* 40* 24* 23* 22* 20* 23* 29* 19* 16 
+hard UCD 80 anni · 40*(UCD) 39* 42* 33 35* 29* 22 31* 21(UCD/persi1) 30 32* 30 6(X2/persi2) 9 2(X3/persi3) 3(X3/persi4) 5(X3/persi5) 
+norm UCD 80 anni · 42*(UCD) 48* 46* 45* 40* 41* 31* 23 42* 15(X1/persi2) 5(X2/persi3) 5 7(X2/persi4) 9 11+ 11 8 
+arc FL 70 anni · 47*(FL) 50* 57* 56* 52* 53* 41 42 45 43 50* 26* 27* 34* 23 39* 25 
+easy FL 70 anni · 42*(FL) 48* 55* 51* 43 44 38 48* 25 41 42 41* 26 30* 18 33*(FL/persi1) 19 
+norm FL 72 anni · 37*(FL) 44 30 41(FL/persi1) 41 40 52*(FL/persi2) 39 49* 25 19(X1/persi3) 19 19 15 26 26 25 
+hard FL 77 anni · 34(FL) 23(FL/persi1) 5(X1/persi3) 6 9 8+ 5(X1/persi4) 4(X1/persi5) 4+ 6 7 8 2(X3/persi6) 3 6(X1/persi6) 6(X1/persi7) 7(X1/persi8) 
+easy US 80 anni · 13+(US) 12 11 21 32*(PSU) 27* 12 22+ 24 8 13(PSU/persi1) 12+ 9 14 12 14 12+ 
+arc US 78 anni · 15+(US) 14* 21 10* 17+ 11 11* 5+ 7+ 24(RP) 18+ 16 27* 16* 18 19 24 
+norm US 80 anni · 12*(US) 20 10 10(US/persi1) 9(US/persi2) 3(X1/persi3) 5 6 4+ 3 3 3 37*(FL/persi3) 20 37(FL/persi4) 38* 17(FL/persi5) 
+hard US 77 anni · 10+(US) 10 18(US/persi1) 13 24(PSU/persi2) 23 26 27 24 10(X1/persi3) 13 11 10 14 14 14 14 
+arc PRI 80 anni · 5*(PRI) 11+ 6+ 5+ 4+ 3+ 4+(PRI/persi1) 4+ 5+(VER/persi1) 7+ 3 5+ 17+(RP/persi1) 13+ 18* 16+ 14+ 
+easy PRI 80 anni · 5+(PRI) 5 3 4 5 6 8 11 4 10 5 6 6 9(CR) 12 15 17 
+norm PRI 80 anni · 4*(PRI) 8 4(PRI/persi1) 4 5(PRI/persi2) 2(X1/persi3) 4 4 5 4(X1/persi4) 20+(MA/persi4) 19+ 29* 29+ 36 48* 30(MA/persi5) 
+hard PRI 80 anni · 4+(PRI) 4 1(X1/persi2) 1 2 2 3 2 4(VER/persi3) 5 4 5(VER/persi4) 11(RP/persi4) 10 13 14 12(RP/persi5) 
+arc UCD 80 anni · 54*(UCD) 56* 63* 64* 62* 53* 35* 40* 40* 21* 22* 28* 24+ 29* 36* 19+ 33* 
+easy UCD 78 anni · 45*(UCD) 52* 54* 54* 50* 51* 24 51* 5(X1/persi1) 5 7 8+ 4 10(CR/persi1) 10 11 12 
+norm UCD 80 anni · 43*(UCD) 46* 48* 47* 49* 40* 39* 32* 36* 24 31* 25* 18 32*(FL) 24 29+ 11(X2/persi1) 
+hard UCD 78 anni · 38*(UCD) 42* 43* 40* 37* 25 31 43* 8(X1/persi1) 8 21*(MA/persi1) 20* 10(X3/persi2) 11+ 9+ 9+ 10*(X3/persi3) 
+arc FL 80 anni · 47*(FL) 56* 58* 51* 56* 46* 27* 30 53* 20* 30* 39* 26* 22*(X2/persi1) 17+ 7+(X4/persi2) 4+ 
+easy FL 67 anni · 41*(FL) 53* 52* 51* 47 49* 40 39 46* 36 43* 30 42* 37* 39* 21 41* 
+norm FL 65 anni · 38*(FL) 46 45 37 38 44 42 42 50* 42 47 47 47* 28*(FL/persi1) 27 13(X2/persi2) 10 
+arc US 80 anni · 16+(US) 12+ 14+ 14+ 28+(PSU) 14* 9+ 6+ 6+ 3+ 26*(MA) 24* 19* 31* 37* 26* 18* 
+hard FL 76 anni · 34(FL) 20 6(X1/persi2) 7 6 11 9 12 10 9(X1/persi3) 11(X1/persi4) 6(X2/persi5) 7(X2/persi6) 11 8 12 15 
+easy US 78 anni · 13*(US) 19 9 13 3(X1/persi1) 3 5+ 3 3 17(RP/persi1) 16 18+ 17 25 24 31 40+ 
+norm US 80 anni · 10+(US) 10 11 13 10 17* 9+ 7 11 9 4(US/persi1) 2(X2/persi2) 2 9(CR/persi2) 2(X3/persi4) 3 8(CR/persi4) 
+hard US 80 anni · 12+(US) 10 2(X1/persi1) 3 5(UP/persi1) 16+(PSU/persi1) 13 5(X2/persi2) 7 11 10 9(X2/persi3) 13(X2/persi4) 5(X3/persi5) 7+ 4 8+(X3/persi6) 
+arc PRI 80 anni · 5+(PRI) 5+ 5+ 3+ 4+ 9+ 2+ 2 5+(VER) 4* 3 3* 18(FL) 39* 36* 30+ 28+ 
+norm PRI 80 anni · 4+(PRI) 4 3 4(PRI/persi1) 6 6 6 8 9 9 3 4 5 8 5 6 7 
+easy PRI 80 anni · 4+(PRI) 5 4 4 4 5+ 4 4 6 8+ 3 4 6 10(CR) 11 14+ 8 
+hard PRI 80 anni · 4+(PRI) 4 3 1(X1/persi1) 1 1 1 1 4(VER/persi1) 3 2(IDV/persi2) 4 30(FL/persi2) 32 33 18 29+(FL/persi3) 
+partite 32 elezioni 544 errori 0  secondi 1581
+
+DOPO, verifica su partite nuove (DA=100, ritmo settimanale)
+┌──────────────┬─────────┬─────────────┬────────────────┬─────────────┬──────────────┬───────────────┬──────────────┬──────────┬────────┬─────────┐
+│ (index)      │ tabella │ riesce      │ dal 1948 al 70 │ 70-92       │ dal 94       │ chi governava │ chi no       │ parte da │ voto ± │ guida % │
+├──────────────┼─────────┼─────────────┼────────────────┼─────────────┼──────────────┼───────────────┼──────────────┼──────────┼────────┼─────────┤
+│ arc grande   │ 92      │ '93% su 57' │ '100% su 25'   │ '78% su 18' │ '100% su 14' │ '98% su 46'   │ '73% su 11'  │ '39.7'   │ '7.4'  │ '93.0'  │
+│ arc medio    │ 89      │ '95% su 44' │ '100% su 11'   │ '90% su 10' │ '96% su 23'  │ '90% su 21'   │ '100% su 23' │ '12.3'   │ '6.5'  │ '45.5'  │
+│ arc piccolo  │ 88      │ '89% su 35' │ '100% su 12'   │ '83% su 12' │ '82% su 11'  │ '100% su 4'   │ '87% su 31'  │ '6.0'    │ '3.7'  │ '11.4'  │
+│ easy grande  │ 75      │ '81% su 62' │ '75% su 24'    │ '74% su 19' │ '95% su 19'  │ '93% su 45'   │ '47% su 17'  │ '36.6'   │ '4.3'  │ '80.6'  │
+│ easy medio   │ 71      │ '81% su 27' │ '100% su 7'    │ '83% su 6'  │ '71% su 14'  │ '90% su 10'   │ '76% su 17'  │ '11.1'   │ '3.6'  │ '33.3'  │
+│ easy piccolo │ 67      │ '52% su 42' │ '94% su 17'    │ '31% su 13' │ '17% su 12'  │ '50% su 2'    │ '53% su 40'  │ '4.8'    │ '1.8'  │ '7.1'   │
+│ norm grande  │ 58      │ '60% su 60' │ '74% su 23'    │ '58% su 12' │ '48% su 25'  │ '69% su 32'   │ '50% su 28'  │ '35.8'   │ '0.5'  │ '60.0'  │
+│ norm medio   │ 50      │ '58% su 31' │ '80% su 5'     │ '64% su 14' │ '42% su 12'  │ '64% su 11'   │ '55% su 20'  │ '13.3'   │ '2.5'  │ '32.3'  │
+│ norm piccolo │ 42      │ '47% su 32' │ '80% su 15'    │ '0% su 9'   │ '38% su 8'   │ '-'           │ '47% su 32'  │ '4.9'    │ '1.5'  │ '0.0'   │
+│ hard grande  │ 42      │ '53% su 30' │ '62% su 21'    │ '33% su 6'  │ '33% su 3'   │ '79% su 14'   │ '31% su 16'  │ '35.0'   │ '-2.3' │ '53.3'  │
+│ hard medio   │ 33      │ '47% su 53' │ '75% su 4'     │ '53% su 17' │ '41% su 32'  │ '71% su 7'    │ '43% su 46'  │ '13.6'   │ '0.4'  │ '13.2'  │
+│ hard piccolo │ 25      │ '11% su 27' │ '18% su 11'    │ '0% su 6'   │ '10% su 10'  │ '0% su 1'     │ '12% su 26'  │ '5.5'    │ '0.2'  │ '3.7'   │
+└──────────────┴─────────┴─────────────┴────────────────┴─────────────┴──────────────┴───────────────┴──────────────┴──────────┴────────┴─────────┘
+easy UCD 80 anni · 46*(UCD) 55* 55* 55* 55* 56* 40* 39* 47* 27* 31* 35* 36* 28* 26* 16+ 18* 
+arc UCD 80 anni · 49*(UCD) 60* 57* 61* 65* 64* 46* 48* 55* 34* 42* 48* 43* 36* 41* 26* 27* 
+norm UCD 80 anni · 44*(UCD) 47* 51* 50* 51* 47* 24 6+(X1/persi1) 5 7+ 23*(MA/persi1) 21* 22* 15 24* 17 22 
+hard UCD 77 anni · 37*(UCD) 38* 44* 42* 44* 42* 31 12+(X1/persi1) 9+ 13 17(MA/persi1) 18* 15* 16 23 27* 5(X2/persi2) 
+easy FL 67 anni · 44*(FL) 53* 36 39 46 40* 49* 42* 30 32 42 44 43* 39* 39* 29* 36* 
+arc FL 76 anni · 48*(FL) 62* 59* 52* 52* 58* 35 44+ 32 50* 35* 34* 34* 26* 34* 32* 19* 
+norm FL 53 anni · 39*(FL) 47 52* 47 49* 43 32 44(FL/persi1) 48* 35 37 48 46 51* 27 17(X2/persi2) 28+ 
+arc US 80 anni · 13+(US) 18+ 21+ 20* 18+ 25*(PSU) 27* 14+ 18+ 10+ 7+ 9+ 8+ 8+ 11+ 14+ 15* 
+easy US 80 anni · 11+(US) 11+ 11* 18* 20+(PSU) 14+ 15+ 16* 15+ 10* 15* 12+ 12+ 10 14+ 13+ 13* 
+hard FL 79 anni · 31(FL) 37 36 32 36 46* 23+(X3/persi1) 15 12+(X4/persi2) 14 13 14 17 16 18 17+(X4/persi3) 13+ 
+norm US 80 anni · 9+(US) 9+ 10+ 10+ 20*(PSU) 20+ 18+ 16+ 22 11 6+(PSU/persi1) 4 8+ 10(MC/persi2) 14 13 17* 
+arc PRI 80 anni · 5+(PRI) 7+ 9+ 10+ 11+ 12+ 11+ 10+ 11+ 9+ 6+ 8+ 5+ 14+(CR) 13+ 12+ 19+ 
+hard US 80 anni · 8(US) 8 4 3 15*(PSU) 18+ 13 3+(X3/persi1) 4(VER/persi1) 2 1(IDV/persi2) 2+ 14(RP/persi2) 13 14 11+(RP/persi3) 14* 
+easy PRI 80 anni · 4+(PRI) 4+ 4+ 5+ 6+ 7+ 6+ 5* 5+ 4+ 2 3 3 8(CR) 9 9 12 
+norm PRI 80 anni · 3+(PRI) 3 3 3 4 4 4 4 3 3 2(IDV) 3 22+(FL) 26* 22* 24 35 
+hard PRI 80 anni · 2+(PRI) 2 0(X1/persi1) 1 1 0 1 1 1 1 1(IDV/persi1) 1 8(RP/persi1) 6(MC/persi2) 7 8 9 
+arc UCD 80 anni · 53*(UCD) 60* 61* 63* 62* 60* 52* 49* 54* 34* 35* 42* 36* 24* 40* 19 30* 
+easy UCD 80 anni · 48*(UCD) 52* 55* 54* 53* 55* 43* 40* 42* 29* 28* 35* 29* 37*(FL) 37* 36* 23*(X2/persi1) 
+norm UCD 76 anni · 40*(UCD) 47* 47* 48* 51* 47* 37* 33* 40* 18* 33* 34* 32* 24(FL) 37* 32* 24+ 
+hard UCD 76 anni · 38*(UCD) 38* 34* 35* 36* 30* 30* 26 9(X2/persi1) 19* 15* 16+ 12+(X2/persi2) 8(X2/persi3) 15 13+ 13+ 
+arc FL 80 anni · 47*(FL) 58* 61* 62* 56* 52* 17+ 29 49* 31* 26 34* 33* 22+ 22+ 13+(X3/persi1) 13* 
+easy FL 72 anni · 41*(FL) 50* 54* 27 29 38 39* 22 42 39 48* 36* 41* 39* 15+(X3/persi1) 13+ 15* 
+norm FL 74 anni · 39*(FL) 44 38 44 17(X1/persi1) 31* 23* 17+ 15* 19* 19 21 23 24 33* 30*(X1/persi2) 2(X4/persi3) 
+hard FL 70 anni · 33(FL) 29 27 7(X1/persi1) 7 8 7+ 7 10 10+ 11 15 19 17 19 16 22+ 
+arc US 80 anni · 13+(US) 17+ 19+ 21* 28*(PSU) 34* 13+ 16* 17+ 12* 12* 19* 17+ 15+ 20* 18* 25* 
+easy US 80 anni · 12+(US) 11+ 12* 16* 16+ 15+ 12* 7+ 7+ 3+ 3 5 6+ 9(CR/persi1) 11 13 16 
+norm US 80 anni · 9+(US) 9+ 8+ 9+ 17*(PSU) 19+ 12* 14 14 14* 13+ 8 2(X3/persi1) 12(MC/persi1) 11(MC/persi2) 12 13 
+hard US 80 anni · 8(US) 8 6 1(X1/persi1) 5(UP/persi1) 21+(PSU/persi1) 16* 13+ 21+(PSU/persi2) 12+ 5(PSU/persi3) 10+ 3 5(CR/persi4) 4 4 4(CR/persi5) 
+arc PRI 80 anni · 5+(PRI) 6+ 8+ 8* 18* 17+ 13* 10+ 15+ 15* 14+ 11+ 12+ 10+ 14* 14+ 10+ 
+easy PRI 80 anni · 4+(PRI) 5+ 5+ 5+ 6+ 7+ 5+ 5+ 5+ 4+ 2 5+ 3 9+(CR) 1(X1/persi1) 2+ 9(IR/persi1) 
+norm PRI 77 anni · 4+(PRI) 4+ 4+ 3 4+ 3+ 3+ 3+ 3 4+ 2 3 2 17+(PSU) 13+ 14* 12*(X2/persi1) 
+hard PRI 80 anni · 3*(PRI) 3 0(X2/persi1) 1 1 0 0 5(PRI/persi1) 2 2 1(IDV/persi1) 1+(IDV/persi2) 17+(UCD/persi3) 11 18 16* 12 
+partite 32 elezioni 544 errori 0  secondi 2492
+
+A CASO (DA=140, 10 legislature, ritmo trimestrale)
+┌──────────────┬─────────┬─────────────┬────────────────┬─────────────┬────────┬───────────────┬─────────────┬──────────┬────────┬─────────┐
+│ (index)      │ tabella │ riesce      │ dal 1948 al 70 │ 70-92       │ dal 94 │ chi governava │ chi no      │ parte da │ voto ± │ guida % │
+├──────────────┼─────────┼─────────────┼────────────────┼─────────────┼────────┼───────────────┼─────────────┼──────────┼────────┼─────────┤
+│ arc grande   │ 92      │ '50% su 28' │ '57% su 21'    │ '29% su 7'  │ '-'    │ '100% su 10'  │ '22% su 18' │ '36.0'   │ '3.4'  │ '50.0'  │
+│ arc medio    │ 89      │ '35% su 26' │ '10% su 10'    │ '50% su 16' │ '-'    │ '75% su 4'    │ '27% su 22' │ '12.3'   │ '3.8'  │ '3.8'   │
+│ arc piccolo  │ 88      │ '52% su 23' │ '73% su 15'    │ '13% su 8'  │ '-'    │ '0% su 1'     │ '55% su 22' │ '5.2'    │ '2.2'  │ '4.3'   │
+│ easy grande  │ 75      │ '68% su 22' │ '76% su 17'    │ '40% su 5'  │ '-'    │ '92% su 12'   │ '40% su 10' │ '33.9'   │ '1.6'  │ '68.2'  │
+│ easy medio   │ 71      │ '18% su 17' │ '33% su 6'     │ '9% su 11'  │ '-'    │ '0% su 3'     │ '21% su 14' │ '14.0'   │ '1.0'  │ '0.0'   │
+│ easy piccolo │ 67      │ '15% su 33' │ '28% su 18'    │ '0% su 15'  │ '-'    │ '-'           │ '15% su 33' │ '5.0'    │ '0.6'  │ '0.0'   │
+│ norm grande  │ 58      │ '23% su 30' │ '25% su 20'    │ '20% su 10' │ '-'    │ '20% su 5'    │ '24% su 25' │ '34.3'   │ '-5.0' │ '23.3'  │
+│ norm medio   │ 50      │ '11% su 19' │ '17% su 6'     │ '8% su 13'  │ '-'    │ '0% su 1'     │ '11% su 18' │ '14.0'   │ '-0.7' │ '0.0'   │
+│ norm piccolo │ 42      │ '18% su 22' │ '27% su 15'    │ '0% su 7'   │ '-'    │ '-'           │ '18% su 22' │ '4.4'    │ '0.4'  │ '0.0'   │
+│ hard grande  │ 42      │ '16% su 19' │ '20% su 15'    │ '0% su 4'   │ '-'    │ '33% su 3'    │ '13% su 16' │ '32.7'   │ '-7.5' │ '15.8'  │
+│ hard medio   │ 33      │ '18% su 17' │ '25% su 8'     │ '11% su 9'  │ '-'    │ '0% su 1'     │ '19% su 16' │ '13.7'   │ '-3.0' │ '5.9'   │
+│ hard piccolo │ 25      │ '0% su 13'  │ '0% su 9'      │ '0% su 4'   │ '-'    │ '-'           │ '0% su 13'  │ '4.4'    │ '-0.1' │ '0.0'   │
+└──────────────┴─────────┴─────────────┴────────────────┴─────────────┴────────┴───────────────┴─────────────┴──────────┴────────┴─────────┘
+hard UCD 41 anni · 34(UCD) 36* 30 10+(X1/persi1) 10* 13 12 15+(X1/persi2) 9 3(LN/persi3) 
+arc UCD 45 anni · 46*(UCD) 42* 52* 53* 44* 45* 19 12+(X1/persi1) 13+ 6(LN/persi1) 
+easy UCD 45 anni · 41*(UCD) 44* 51* 34* 37* 38* 23 10(X1/persi1) 14 12(X1/persi2) 
+norm UCD 45 anni · 35(UCD) 41+ 36* 37+ 40* 31+ 28 39* 8(X1/persi1) 8(X1/persi2) 
+arc FL 41 anni · 37(FL) 35 41 33 23 34 13(X1/persi1) 21 17+ 17* 
+easy FL 45 anni · 34(FL) 23+(PSU) 22 19 5(X1/persi1) 6 8+ 7+ 6+ 8(RP/persi1) 
+norm FL 45 anni · 32(FL) 33 21 29 8(X2/persi1) 12 18 11 9 22 
+hard FL 40 anni · 30(FL) 29 24 29 10(X2/persi1) 13 11 12 15 7 
+arc US 45 anni · 12(US) 16+ 18 21 19 24 31* 13+(X1/persi1) 4(VER/persi1) 6 
+easy US 45 anni · 9+(US) 8+ 7 1(X1/persi1) 2 3 4+ 3 4 12(RP/persi1) 
+norm US 45 anni · 8(US) 7 7 6 12(PSU) 14+ 8 20 15 12(RP) 
+hard US 45 anni · 7(US) 5 1(X1/persi1) 1 1 1 1 1 3(VER/persi1) 2 
+arc PRI 45 anni · 3+(PRI) 4 3 4 7 9+ 9 11+ 9 14 
+easy PRI 45 anni · 3(PRI) 3 3 3 3 5 4 6 5 4 
+hard PRI 45 anni · 2(PRI) 2 1(X1/persi1) 1 1 1 1 1 2(VER/persi1) 2 
+norm PRI 45 anni · 2(PRI) 2 2 2 1(X2/persi1) 2 2 2 2 3 
+arc UCD 45 anni · 47*(UCD) 53* 51* 51* 46* 42* 22+ 47* 23+ 9(LN) 
+easy UCD 45 anni · 39*(UCD) 44* 47* 47* 31* 31* 28*(UCD/persi1) 21 48* 12(X1/persi2) 
+norm UCD 45 anni · 36*(UCD) 32* 34 38* 30 31+ 27+ 32+(UCD/persi1) 25 8(LN/persi2) 
+hard UCD 45 anni · 31+(UCD) 29+ 34* 27* 19(UCD/persi1) 5(X1/persi2) 3 6 7 7(LN/persi2) 
+easy FL 46 anni · 33(FL) 27*(PSU) 23+ 17+ 17(PSU/persi1) 19 25 31 26 9 
+arc FL 42 anni · 36(FL) 22 15 18 14(FL/persi1) 27(FL/persi2) 36 43 30 25 
+easy US 45 anni · 9(US) 10 10+ 10 4(UP) 19+(PSU) 15 6 3(VER/persi1) 4 
+norm FL 45 anni · 27(FL) 19 12(FL/persi1) 4(X1/persi2) 7(UP/persi2) 19(FL/persi2) 28 25 21 23* 
+arc US 45 anni · 13(US) 12+ 12 13 5(UP) 6 5 9 12 19 
+hard FL 46 anni · 28(FL) 12 9(FL/persi1) 9 13 11 16 19 23 18 
+norm US 42 anni · 10(US) 8 10 7 21(PSU) 15 15 18 21+ 4(VER) 
+hard US 45 anni · 8(US) 5 3(US/persi1) 1(X1/persi2) 1 1 1 0(X2/persi3) 1 1 
+arc PRI 46 anni · 3(PRI) 3 6 5+ 8 12* 5 28+(PRI/persi1) 14 9 
+easy PRI 45 anni · 3(PRI) 3+ 3 3 4 3 5 7 7 7 
+norm PRI 45 anni · 2(PRI) 2 3 2 2 2 2 5 3(VER) 3 
+hard PRI 45 anni · 3+(PRI) 2 2 2 3(PRI/persi1) 3+ 1(X2/persi2) 1 1 1 
+partite 32 elezioni 320 errori 0  secondi 291

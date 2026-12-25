@@ -219,6 +219,18 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 169
+Storia lunga tarata con i traguardi della v164, applicati a ogni elezione dal 1948 al 2026. Verifica su 32 partite intere mai usate per tarare, ritmo settimanale, 544 elezioni, 0 errori. Percentuali di chi ragiona, tra parentesi la tabella:
+
+| Livello | Grande guida | Medio al governo | Piccolo cresce | A caso |
+|---|---|---|---|---|
+| Arcade | 93 (92) | 95 (89) | 89 (88) | 46 (50) |
+| Facile | 81 (75) | 81 (71) | 52 (67) | 34 (33) |
+| Normale | 60 (58) | 58 (50) | 47 (42) | 17 (17) |
+| Difficile | 53 (42) | 47 (33) | 11 (25) | 11 (4) |
+
+**Limiti:** da 27 a 62 elezioni per casella, legate tra loro perché vengono da 8 partite per livello: il caso può spostare una casella di 10 punti o più. Le epoche pesano: la DC fino al 1970 vince molto più della media, i piccoli dopo il 1970 molto meno. Quattro partiti provati (DC, PCI, PSDI, PRI). «A caso» misurato solo fino al 1990 circa e a ritmo trimestrale. La scalata nella storia lunga non è stata tarata.
+
 ## Stato alla versione 168
 La storia lunga dell'Italia, 1948–2026, in una partita sola. Partite intere giocate da un giocatore capace a Normale: la DC governa 123 trimestri su 320 e crolla dopo il 1990; l'MSI parte dal 3% e arriva al governo una volta; il PRI resta quasi sempre sotto il 12%. Se governano gli altri il debito passa da 35% (1948) a 38 (1972), 64 (1984), 84 (2008) e 137 (2020).
 **Limiti:** PIL, prezzi e conti tra un capitolo e l'altro sono stime; il debito è preso da una fonte solo dal 2005; mancano alcune liste minori; la difficoltà della storia lunga non è stata tarata sulla tabella delle percentuali; «Un anno in avanti» si ferma ancora spesso, in media meno di due trimestri per tocco.

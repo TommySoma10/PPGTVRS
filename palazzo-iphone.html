@@ -11654,7 +11654,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='168';
+window.GAME_VERSION='169';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -20159,9 +20159,11 @@ const _ewk=endWeek;endWeek=function(){const s=sg(),c=S&&S.camp;if(!s||S.t>=0||!c
  try{if(S.screen==='campaign')c.w171=quota(S.me);
   /* finita la campagna si torna a parlarsi */
   if(S.screen==='results'&&s.pace!==S.t){s.pace=S.t;raffredda((S.cs155!=null?S.cs155:quota(S.me))>=.2?liv().gr:liv().pace,.8)}}catch(e){console.log('171w',e.message)}return r};
+/* lo zoccolo duro: tra un voto e l'altro un partito piccolo non evapora, resta vicino all'ultimo risultato e a quello dei libri */
+const zoccolo=()=>{const n=quota(S.me),L=S.lastRes&&S.lastRes.nat&&S.lastRes.nat[S.me];if(!S.P[S.me]||n>=.12)return;const r=bersagli(S.t)[conc(S.me)],u=L==null?n:L,o=clamp(.6*u+.4*(r==null?u:r),.012,.12);if(n<o)S.P[S.me].base+=clamp(liv().zoc*Math.log(o/Math.max(n,1e-4)),0,.2)};
 /* le leggi vecchie, nei decenni, diventano normale amministrazione: i governi altrui restano vicini ai conti veri, i tuoi se ne allontanano */
 /* i rancori sbiadiscono: nessun leader ricorda per trent'anni un voto contrario. Più lungo il livello, più lunga la memoria */
-const TAR=window.TAR171={arc:{mem:.84,gr:.25,pace:.35,cre:.6},easy:{mem:.87,gr:.3,pace:.3,cre:.6},norm:{mem:.89,gr:.33,pace:.43,cre:.58},hard:{mem:.91,gr:.25,pace:.48,cre:.4}},liv=()=>TAR[S.diff]||TAR.norm;
+const TAR=window.TAR171={arc:{mem:.84,gr:.22,pace:.35,cre:.8,zoc:.14},easy:{mem:.87,gr:.33,pace:.42,cre:.67,zoc:.11},norm:{mem:.89,gr:.36,pace:.54,cre:.63,zoc:.08},hard:{mem:.91,gr:.21,pace:.51,cre:.34,zoc:.05}},liv=()=>TAR[S.diff]||TAR.norm;
 const sbiadisce=()=>{const k=liv().mem;Object.keys(S.rel).forEach(p=>S.rel[p]=clamp(S.rel[p]*k,-60,60));S.plist.forEach(p=>{if(p!==S.me&&!S.P[p].np){const v=rel2(p,S.me);if(v)bump(S.me,p,-v*(1-k)*.6)}})};
 const assorbi=()=>{const m=M(),k=S.gov&&S.gov.pm===S.me?.965:.86;m.cost*=k;m.rev*=k;m.gpot*=.99;m.ustar*=.99};
 /* ---------- 5) il vento: gli avversari tendono ai risultati veri, corretti da quanto la tua storia è diversa ---------- */
@@ -20198,7 +20200,7 @@ endQuarter=function(){const s=sg();if(!s)return _eq.apply(this,arguments);let r;
  /* la legge elettorale cambia alle date della storia, non per capriccio di un governo altrui */
  const ek=CID(),eo=ELOPT[ek],fr=S.t<0&&eo&&!(S.gov&&S.gov.pm===S.me);if(fr)ELOPT[ek]=[S.elaw];
  try{r=_eq.apply(this,arguments)}finally{if(fr)ELOPT[ek]=eo}
- try{if(sg()&&!S.over){scena();if(S.screen==='gov'||S.screen==='ai'){vento();volti();guida();sbiadisce();memoria();if(S.t<0)assorbi()}econDerived()}}catch(e){console.log('171b',e.message)}
+ try{if(sg()&&!S.over){scena();if(S.screen==='gov'||S.screen==='ai'){vento();volti();guida();sbiadisce();if(S.t<0)zoccolo();memoria();if(S.t<0)assorbi()}econDerived()}}catch(e){console.log('171b',e.message)}
  return r};
 /* due volte fuori dal Parlamento: in una storia di ottant'anni non è la fine, è un bivio */
 const casaV=()=>S.plist.filter(p=>p!==S.me&&!S.P[p].np&&!S.P[p].fixed&&(S.seats[p]||0)>4&&vicino(S.P[p].pos,me().pos)&&quota(p)<.16).sort((a,b)=>dist3(S.P[a].pos,me().pos)-dist3(S.P[b].pos,me().pos))[0];
@@ -20209,6 +20211,8 @@ GEV.push({id:'sg_chiude',cat:'par',cond:()=>false,t:'La sede costa più dei voti
 const _cg=checkGameOver;checkGameOver=function(){if(sg()&&S.stats&&(S.stats.noSeats||0)>=(S.stats.hadSeats===0?3:2)){S.stats.noSeats=S.stats.hadSeats===0?2:1;S.stats.noSeatMsg=1;const id='sg_chiude';if(S.modal)S.queue.push({kind:'evq',id,ek:'x'});else openEvent(evById(id),'x')}return _cg.apply(this,arguments)};
 /* niente scissioni inventate: nella storia lunga i partiti hanno già una vita loro */
 const _as=aiSplits;aiSplits=function(){if(sg()&&S.t<0)return;return _as.apply(this,arguments)};
+/* una minoranza linguistica che si fonde con un partito nazionale non è più una minoranza (prima bloccava il conteggio dei seggi, in ogni partita) */
+const _qu=qualify;qualify=function(){S.plist.forEach(p=>{const P=S.P[p];if(P&&P.minority&&!(P.only&&P.only.length))P.minority=false});return _qu.apply(this,arguments)};
 const _ng=newGame;newGame=function(){pulisci();return _ng.apply(this,arguments)};
 function avvia(c){const d=DATI[c];S.saga={c,al:{...(d.al||{})},f:{},st:[],g:{...(d.gov0||{})},t0:S.t};if(d.inizio)d.inizio();scena();if(window.REALRESET)REALRESET()}
 const _r=render;render=function(){try{scena()}catch(e){console.log('171r',e.message)}return _r.apply(this,arguments)};
@@ -20255,6 +20259,7 @@ const st=typeof document!=='undefined'&&document.createElement?document.createEl
 if(st&&document.head){st.textContent='.s171{border:1.5px solid var(--accent);border-radius:14px;padding:12px;margin:0 0 12px}.s171 .btn{width:100%;min-height:46px;justify-content:center;margin-top:6px}.c171{margin-top:12px}.r171{border-top:1px solid var(--line);padding:9px 0;line-height:1.4}.r171 small{color:var(--muted)}.v171{display:block}.l171{margin:6px 0;line-height:1.45;font-size:15px}.l171.pic{font-size:13.5px;color:var(--muted)}.d171{margin-top:10px}.d171>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:700}';document.head.appendChild(st)}
 GUIDE131.push(()=>[['La storia lunga','Si sceglie tra gli scenari. È una partita unica dalla prima elezione a oggi: cambiano prezzi, moneta, leggi, parole e numero dei parlamentari. I partiti nascono, si dividono, si uniscono o chiudono alle date vere, ma solo se nel tuo Paese ci sono le condizioni. Se tocca al tuo partito decidi tu: cambiare nome, tenerlo, seguire chi se ne va, fonderti o restare solo. Se resti due volte senza seggi puoi resistere o portare tutti in un partito vicino. Ogni dieci anni puoi anche lasciare il tuo partito per guidarne uno appena nato, se la pensa come te.'],
  ['Il testimone e i conti di un’epoca','Nella storia lunga nessuno guida un partito per sempre: a certe date il congresso propone un nome nuovo. Cedere il posto unisce il partito, restare crea uno sfidante. I conti pubblici seguono la storia vera: la voce «Spesa dell’epoca» in Conti dice quanto pesa. Le tue leggi e le tue manovre portano il debito sopra o sotto quello dei libri.'],
+ ['Gli altri partiti, nel tempo','Nella storia lunga i rancori sbiadiscono: un voto contrario pesa oggi, non tra vent’anni. Dopo ogni elezione i toni si abbassano e si torna a trattare. Più alta è la difficoltà, più lunga è la memoria. Un partito piccolo ha elettori fedeli che restano anche negli anni magri, ma in campagna conquista gli altri più lentamente.'],
  ['Il vento della storia','Ogni trimestre gli altri partiti si spostano un poco verso i risultati veri di quegli anni. Il tuo no: i tuoi voti dipendono solo da come giochi. Se la tua storia prende un’altra strada, il vento si adatta.'],
  ['Un anno in avanti','Nella storia lunga, nel Quadro, il pulsante «Un anno in avanti» fa passare fino a quattro trimestri con pochi imprevisti. Il tuo gruppo vota secondo la linea del partito, tranne che su leggi elettorali e Costituzione. Si ferma per una scelta, per la legge di bilancio e per le elezioni. Il capitale politico oltre il massimo va perso.']].concat(S&&sg()&&dt().guida||[]));
 window.SAGA171={DATI,Q,loc,conc,quota,metti,sg,scena,pulisci,passo,avvia,capitolo,bersagli,veloce,testo,scheda,tolti:()=>sporco,parte,gov:k=>(sg()&&sg().g[k])||0,

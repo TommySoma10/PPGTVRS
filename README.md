@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 168** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 169** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -679,3 +679,11 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Un anno in avanti ▸▸:** quattro trimestri con un tocco; si ferma per scelte, bilancio ed elezioni.
 - Nomi reali: foglio «Scenari - partiti e leader», righe `ITLUNGA` (`nomi_reali.py`, tabella `LUNGA`).
 - Prove: `bots/prova-saga.js`, `bots/prova-saga-schermo.js`, `bots/prova-saga-isola.js`, `bots/saga-brava.js`. Misure: `bots/misura-v168-saga.txt`.
+
+## v169 — Difficoltà della storia lunga
+
+- **I rancori sbiadiscono:** prima i rapporti con gli altri partiti scendevano per decenni fino a −260 e i partiti medi restavano fuori dal governo. Ora tornano verso zero col tempo, più lentamente ai livelli difficili, e dopo ogni voto si torna a trattare.
+- **Partiti piccoli:** hanno uno zoccolo di elettori fedeli e non spariscono tra un voto e l'altro; in campagna crescono più piano.
+- **Corretto in tutte le partite:** se un partito si fondeva con una minoranza linguistica, il conteggio dei seggi alle elezioni si bloccava.
+- La partita di oggi e gli scenari singoli non cambiano difficoltà. I valori sono in `TAR171` (`more171.js`).
+- Strumenti: `bots/quote-saga.js` (partite intere), `bots/saga-ripeti.js` (rigioca le elezioni salvate, per tarare in fretta), `bots/prova-saga-livelli.js` (guardia). Misure: `bots/misura-v169-saga.txt`.
