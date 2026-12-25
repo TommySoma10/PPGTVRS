@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 166** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 167** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -660,3 +660,11 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Senato italiano negli scenari:** in Italia 2008, dopo il voto, il Senato aveva 209 senatori invece di 322 (difetto già nelle versioni precedenti); in Italia 1992 la Camera arrivava a 638 seggi invece di 630. Ora `tscen79.js` controlla anche il Senato.
 - **Prima della televisione** la campagna parla di annunci e duelli alla radio, avvisi compresi.
 - Prove: `node bots/prova-bivi.js index.html` (con i tavoli) e `node bots/prova-dibattiti.js index.html`.
+
+## v167 — schermate più pulite sul telefono
+`more170.js`: nessuna regola cambiata e niente tolto, solo spostato, ripiegato o messo in fila.
+- **Scenari storici in fila per nome**, con filtri per epoca e per trattative sul debito; al tocco si aprono racconto, difficoltà e pulsante per giocare. Dopo la scelta lista e Paesi si chiudono e si passa al partito.
+- **Testata più bassa:** il contenuto comincia circa 100 punti più in alto.
+- **Riquadri che si aprono** in Economia, Bilancio, Conti, Elettori, Ministri e nella campagna: da chiusi mostrano il dato che conta e, una volta aperti, restano aperti. Le spiegazioni lunghe stanno sotto «Come funziona».
+- **Azioni della campagna** divise in quattro famiglie, prima delle occasioni; un pulsante nasconde le descrizioni.
+- Misure prima e dopo: `bots/misura-v167-schermate.txt`. Prova: `node bots/prova-pulizia.js index.html`, che confronta ogni schermata con e senza pulizia.

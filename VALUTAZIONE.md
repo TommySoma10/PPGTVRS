@@ -219,6 +219,10 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 167
+Pulizia delle schermate sul telefono (iPhone 13). La lista degli scenari aperta passa da circa 13.200 a circa 5.100 punti; Conti da 5,9 a 1,9 schermate, Elettori da 6,7 a 2,8, Bilancio da 5,2 a 3,1, Ministri da 4,4 a 1,9 (`bots/misura-v167-schermate.txt`). Nessun pulsante e nessuna parola persi in 9 Paesi e scenari.
+**Limiti:** non sono state riviste una per una le finestre degli eventi, i risultati elettorali e la formazione del governo; la chiarezza l'ha giudicata chi scrive guardando le foto, non un giocatore.
+
 ## Stato alla versione 166
 Scenari storici: 62, tutti con fatti veri datati (177 eventi, almeno due propri per scenario) e scelte. Nove hanno la trattativa con i creditori. Dibattiti con 30 domande e 34 imprevisti.
 **Difficoltà** (`bots/misura-v166-scenari.txt`): nei tre scenari nuovi chi parte primo guida quasi sempre (98-100%); nel Regno Unito 1945 chi insegue non ci riesce mai a livello Normale (0 su 81), come fu nella realtà. Partite di oggi, stesse partite prima e dopo: somma delle otto caselle 294 e 298, nessuno spostamento oltre il rumore.
