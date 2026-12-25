@@ -1,0 +1,22 @@
+/* I dati della storia lunga di ogni Paese: nomi unici, date in ordine, riferimenti che esistono, nomi veri per ogni volto, scelte che non rompono la finestra.
+   node bots/prova-saga-dati.js index.html */
+const src=require('fs').readFileSync(require('path').join(__dirname,'..','more77.js'),'utf8');
+global.VERI=(()=>{const i=src.indexOf('const D=')+8;let d=0,j=i,q=false;for(;j<src.length;j++){const c=src[j];if(q){if(c==='\\')j++;else if(c==='"')q=false}else if(c==='"')q=true;else if(c==='{')d++;else if(c==='}'&&!--d)break}return JSON.parse(src.slice(i,j+1))})();
+require('../th.js')(require('path').resolve(process.argv[2]||'index.html'),`(function(){let ko=0;/* somma oltre 100: prima e dopo una fusione valgono tutte e due le sigle */const no=x=>{ko++;console.log('NO '+x)},D=SAGA171.DATI,visti={},ev={};
+let sd=5;RNG=()=>{sd=(sd*1103515245+12345)%2147483648;return sd/2147483648};
+for(const c in D){const d=D[c],V=new Set(),falsi=(d.cap.map(z=>z[0]).concat(c+'LUNGA')).flatMap(k=>(VERI[k]||[]).map(x=>x[0]));const vero=n=>falsi.includes(n);
+ d.cap.forEach(([k,t],i)=>{if(!C[k])no(c+' capitolo '+k);else if((C[k].t0||0)!==t)no(c+' '+k+' comincia a '+C[k].t0+', non a '+t);if(i&&d.cap[i-1][1]>=t)no(c+' capitoli in disordine');C[k].parties.forEach(p=>V.add(SAGA171.conC?(d.chi&&d.chi[k+':'+p.id]||p.id):p.id))});
+ d.fatti.forEach(f=>{if(visti[f.id])no('fatto doppio '+f.id+' in '+c+' e '+visti[f.id]);visti[f.id]=c;if(!isFinite(f.t))no(c+' '+f.id+' senza data');if(f.n)V.add(f.n);
+  if(f.ref){const [k,p]=f.ref.split(':');if(!C[k]||!C[k].parties.some(x=>x.id===p))no(c+' '+f.id+' rimanda a '+f.ref)}
+  if((f.k==='nasce'||f.k==='scinde')&&!f.ref&&!(f.o&&f.o.name&&f.o.leader&&f.o.pos&&f.o.color))no(c+' '+f.id+' carta incompleta');
+  if(f.o&&f.o.leader&&!vero(f.o.leader))no(c+' '+f.id+' senza nome vero: '+f.o.leader)});
+ d.fatti.forEach(f=>{[f.p,f.a,f.b,...Object.keys(f.da||{}),...Object.keys(f.verso||{})].filter(Boolean).forEach(k=>{if(!V.has(k))no(c+' '+f.id+' parla di '+k+', che non esiste')});if(/\\{([A-Z0-9]+)\\}/.test(f.x)&&!V.has(RegExp.$1))no(c+' '+f.id+' testo con '+RegExp.$1);if(/ \\{?undefined/.test(f.h+f.x))no(c+' '+f.id+' testo')});
+ (d.volti||[]).forEach(v=>{if(!V.has(v[2]))no(c+' volto di '+v[2]);if(!vero(v[3]))no(c+' senza nome vero: '+v[3])});
+ d.voti.forEach(([t,o],i)=>{const s=Object.values(o).reduce((a,b)=>a+b,0);if(i&&d.voti[i-1][0]>t)no(c+' voti in disordine');if(s<70||s>170)no(c+' voti '+t+' somma '+s);Object.keys(o).forEach(k=>{if(!V.has(k))no(c+' voti di '+k)})});
+ (d.eventi||[]).forEach(e=>{if(ev[e.id])no('evento doppio '+e.id);ev[e.id]=1;if(e.ch.length!==3)no(e.id+' ha '+e.ch.length+' scelte');if(e.t<d.cap[0][1])no(e.id+' prima dell’inizio')});
+ console.log(c,'capitoli',d.cap.length,'fatti',d.fatti.length,'eventi',(d.eventi||[]).length,'volti',(d.volti||[]).length,'elezioni vere',d.voti.length);
+ /* ogni scelta di ogni fatto, dal partito che la riceve */
+ let n=0;d.fatti.forEach(f=>{const k=f.p||f.a;if(!k||f.k==='colpo')return;for(let i=0;i<4;i++){const k0=d.cap.filter(z=>z[1]<=f.t).pop()[0],pid=(C[k0].parties.find(p=>(d.chi&&d.chi[k0+':'+p.id]||p.id)===k)||{}).id;if(!pid)return;
+  try{newGame(k0,pid,'now');SAGA171.avvia(c);S.t=f.t;S.modal=null;S.queue=[];S.saga.ap=f.id;S.saga.ap2=0;openEvent(evById('sg_'+f.id),'x');const L=evById('sg_'+f.id).ch.length;if(i>=L)return;eventChoose(i);n++;const h=renderModal?String(renderModal()):'';if(S.modal&&S.modal.res==null||/undefined|NaN/.test(S.modal&&S.modal.res||''))no(c+' '+f.id+' scelta '+i+' senza esito')}catch(e){no(c+' '+f.id+' scelta '+i+' '+e.message)}finally{SAGA171.pulisci()}}});
+ console.log(c,'scelte provate',n)}
+console.log('FALLITE',ko)})()`);

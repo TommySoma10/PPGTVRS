@@ -15,7 +15,7 @@ const FATTI=[
  f('pt_bloco2',1999,1,'nasce','Una sinistra con lo zaino','Parlano di droga, di aborto e di affitti, con le parole di chi ha trent’anni.',{n:'BR',ref:'PT2011:BR',da:{CD:.06,PP:.02},v:2.2,casa:1,piano:1}),
  f('pt_pan',2011,1,'nasce','Il partito degli animali','Un professore buddista e una lista senza facce sui manifesti: solo occhi di cane.',{n:'PN',ref:'PT2015:PN',v:1,piano:1}),
  f('pt_livre',2014,0,'nasce','Un papavero sul tavolo','Un eurodeputato lascia la sinistra radicale e fonda un partito che sceglie i candidati con il voto di chiunque passi.',{n:'FV',ref:'PT:FV',da:{BR:.05,PP:.01},v:.7,piano:1}),
- f('pt_isole',2015,2,'nasce','Due fratelli di Santa Cruz','A Madeira un movimento di sindaci diventa partito. Prima volta che qualcuno batte i signori dell’isola.',{n:'MA',reg:1,ref:'PT:MA',v:.2,piano:1}),
+ f('pt_isole',2015,2,'nasce','Due fratelli di Santa Cruz','A Madeira un movimento di sindaci diventa partito. Nel loro Comune hanno già battuto i signori dell’isola.',{n:'MA',reg:1,ref:'PT:MA',v:.2,piano:1}),
  f('pt_geringonca',2015,3,'colpo','Il trabiccolo','Il centrodestra è arrivato primo, ma i socialisti hanno contato i seggi a sinistra. Quarant’anni dopo i garofani comunisti e radicali potrebbero sostenere un loro governo. Un avversario lo chiama «trabiccolo»: starà in piedi quattro anni.',{se:()=>!!L('PP')&&!!L('CD')&&!!L('BR')&&!capo('PP')&&(S.seats[L('PP')]||0)+(S.seats[L('CD')]||0)+(S.seats[L('BR')]||0)>S.const.sizeC/2,non:'I numeri a sinistra non bastano, o i socialisti governano già: il trabiccolo resta in officina.',fino:3,
    f:()=>{const p=L('PP');['CD','BR'].forEach(k=>{const x=L(k);try{bump(p,x,26)}catch(e){}S.rel[x]=clamp((S.rel[x]||0)+(p===S.me?14:0),-60,60)});if(p!==S.me)S.rel[p]=clamp((S.rel[p]||0)+(['CD','BR'].some(k=>L(k)===S.me)?18:0),-60,60);U(-3)}}),
  f('pt_liberali',2017,3,'nasce','I manifesti che fanno ridere','Tasse basse e grafici sui cartelloni: per la prima volta qualcuno in questo Paese si dice liberale senza abbassare la voce.',{n:'LM',ref:'PT:LM',da:{AS:.02,CDS:.06},v:1,casa:1}),
@@ -35,7 +35,7 @@ const EV=A.leggi('sgpt',`@1976|3|soc|Quelli tornati dalle colonie|In un anno è 
 -Firmare|-2|shock+2 dem-.6 prem-40 gp+.08|imp+4 lav-4 pen-2|Lo scudo perde un quinto. I conti con l’estero, in due anni, tornano in pari.
 -Vendere un po’ dell’oro del dittatore|1|prem-10 t.2x4|cet+1 imp-1|Ottocento tonnellate, accumulate un avaro alla volta. Se ne vende poco, in silenzio.
 -Rifiutare|-3|prem+70 shock+3 dem-.8|lav+2 imp-5 cet-3|Mancano la carne, il merluzzo e la benzina. Il merluzzo non ve lo perdonano.
-@1980|3|gov|L’aereo di Camarate|Tre giorni prima delle presidenziali un piccolo aereo cade sulle case appena dopo il decollo da Lisbona. A bordo c’erano un capo di governo e il ministro della Difesa. Incidente, dicono i periti. Metà del Paese non ci crede.|111
+@1980|3|gov|L’aereo di Camarate|Tre giorni prima delle presidenziali un piccolo aereo cade sulle case appena dopo il decollo da Lisbona. A bordo c’erano il ministro della Difesa e uno dei politici più amati del Paese. Incidente, dicono i periti. Metà del Paese non ci crede.|111
 -Un’inchiesta aperta a tutte le piste|4|pul+.08|cet+3 stu+2 rur+1|Dieci commissioni parlamentari in trent’anni. Le ultime diranno: bomba. Nessuno verrà mai processato.
 -Incidente, e si chiude|-3|pul-.06 ur+3|cet-3 rur-3|Il fascicolo è sottile. I dubbi no.
 -Funerali di Stato, e silenzio|1|ur-2|cet+2 pen+2|Centinaia di migliaia di persone sotto la pioggia. Le domande arrivano il giorno dopo.
@@ -63,7 +63,7 @@ const EV=A.leggi('sgpt',`@1976|3|soc|Quelli tornati dalle colonie|In un anno è 
 -Portare Timor davanti al mondo|6|us-3 eu+2|stu+5 cet+4 gio+3|Per otto anni lo ripetete in ogni riunione, a colleghi che guardano l’orologio. L’ottavo anno si accorgono che avevate ragione.
 -Protestare e basta|-1||stu-3 cet-1|La nota è dura. L’Indonesia compra molti aerei, e chi glieli vende non l’ha letta.
 -Un viaggio di pace, con una nave di studenti|3|ur-1|stu+6 gio+4|La nave arriva fino alle fregate indonesiane, lancia fiori in mare e torna indietro.
-@1994|2|eco|Clacson sul ponte|Il pedaggio sul ponte di Lisbona è aumentato della metà. I camionisti hanno bloccato tutto: trentamila persone in fila suonano il clacson, e ridono.|021
+@1994|2|eco|Clacson sul ponte|Il pedaggio sul ponte di Lisbona è aumentato della metà. I camionisti hanno bloccato tutto: migliaia di persone in fila suonano il clacson, e ridono.|021
 -Annullare l’aumento|3|cost+.04 ur-8|lav+4 cet+3 imp-1|Il ponte si riapre al tramonto. In dieci anni di governi mai un clacson aveva vinto.
 -Mandare la polizia|-7|ur+12 ch-.15|lav-5 stu-5 gio-4 rur+1|Una carica, un ragazzo ferito alla schiena, le immagini ovunque. È il giorno in cui un governo comincia a finire.
 -Sconti ai pendolari|1|cost+.02 ur-3|lav+2 cet+1|Un tesserino da dodici viaggi. I clacson si stancano prima dei calcoli.
@@ -75,7 +75,7 @@ const EV=A.leggi('sgpt',`@1976|3|soc|Quelli tornati dalle colonie|In un anno è 
 -Premere finché non partono i caschi blu|8|us+2 eu+2 cost+.02|cet+6 stu+6 gio+4|Telefonate a ogni capitale, tutte le notti. Il 20 settembre i primi soldati sbarcano. È la cosa più giusta fatta da questo Paese in un secolo, e lo sanno tutti.
 -Aspettare il Consiglio di sicurezza|-3||cet-3 stu-5|Aspettano anche le milizie, ma facendo qualcosa.
 -Mandare una nostra nave|4|cost+.05 mi+5|cet+4 rur+3|La fregata impiega sei settimane. Quando arriva, sul molo c’è una banda.
-@2001|0|scan|Il ponte di Entre-os-Rios|Un ponte di centosedici anni è crollato nel Douro in piena. C’era sopra un pullman che tornava dai mandorli in fiore: cinquantanove morti. I sub avevano segnalato i piloni consumati.|111
+@2001|0|scan|Il ponte di Entre-os-Rios|Un ponte di centoquattordici anni è crollato nel Douro in piena. C’era sopra un pullman che tornava dai mandorli in fiore: cinquantanove morti. I sub avevano segnalato i piloni consumati.|111
 -Il ministro si dimette la notte stessa|4|t.1x6 ch+.05|cet+4 rur+2|«La colpa non può morire da sola», dice, e se ne va. Non succede quasi mai.
 -Un’inchiesta tecnica|-2|t.05x4|rur-4 cet-2|Colpa della sabbia scavata dal fiume. Nessun colpevole, solo sabbia.
 -Controllare tutti i ponti del Paese|3|t.2x8|cet+3 rur+3|Se ne chiudono dodici in un mese. Le deviazioni sono lunghissime e nessuno si lamenta.
@@ -83,7 +83,7 @@ const EV=A.leggi('sgpt',`@1976|3|soc|Quelli tornati dalle colonie|In un anno è 
 -Provarci|3|cost+.03 gp+.02|stu+4 cet+2 pen-1|Non arriva nessun turista della droga. In dieci anni i morti crollano e i ministri di mezzo mondo vengono a chiedere come si fa.
 -Più cure, ma resta reato|0|cost+.03|cet+1|I centri aprono. Chi dovrebbe entrarci ha paura della divisa all’angolo.
 -Più polizia|-2|cost+.04|rur+3 pen+3 stu-4|Le carceri si riempiono di gente malata, che esce più malata.
-@2003|2|soc|L’estate che non finiva di bruciare|Quarantotto gradi e quattrocentomila ettari in fumo, un ventesimo del Paese. Boschi di eucalipti piantati per la carta, e villaggi dove il più giovane ha settant’anni.|011
+@2003|2|soc|L’estate che non finiva di bruciare|Quarantasette gradi e quattrocentomila ettari in fumo, un ventesimo del Paese. Boschi di eucalipti piantati per la carta, e villaggi dove il più giovane ha settant’anni.|011
 -Meno eucalipti, più guardie|4|cost+.05 gp+.01|rur+3 agr+2 imp-3 stu+3|Le cartiere protestano. Le querce crescono piano, com’è loro abitudine.
 -Più aerei antincendio|1|t.12x6|rur+2 cet+1|Belli da vedere. Il fuoco si ferma quando gira il vento.
 -Aiuti alle famiglie e nient’altro|-3|t.15x3|rur-1 stu-3|Arrivano a Natale. Il bosco ricomincia a crescere, uguale, da solo.

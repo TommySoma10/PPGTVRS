@@ -32,7 +32,7 @@ const FATTI=[
 /* ---------- fatti d'epoca ---------- */
 const X={};
 const EV=A.leggi('sges',`@1977|3|eco|Quattro giorni alla Moncloa|I prezzi salgono del ventisei per cento e gli scioperi non si contano più. Si potrebbero chiudere tutti i partiti in una stanza, comunisti compresi, e uscirne con un patto: meno aumenti di salario, più diritti.|111
--Un patto con tutti|6|shock-3 ur-7 cost+.15 gp+.05|cet+4 imp+3 lav+1 pen+2|Firmano in trentuno. Il capo comunista offre una sigaretta all’ex ministro della dittatura, che non fuma.
+-Un patto con tutti|6|shock-3 ur-7 cost+.15 gp+.05|cet+4 imp+3 lav+1 pen+2|Firmano quasi tutti. Il capo comunista offre una sigaretta all’ex ministro della dittatura, che non fuma.
 -Stretta sui salari per decreto|-3|shock-3.5 ur+8|imp+5 lav-7|I prezzi rallentano. Le fabbriche pure, perché sono ferme.
 -Niente patto: decide il mercato|-4|shock+1.5 dem+.3|imp+2 lav-2 pen-4|A Natale un chilo di patate costa come un’ora di lavoro. Si ricomincia a contrattare, ma arrabbiati.
 @1978|3|gov|Una Costituzione per tutti|Sette deputati hanno discusso per un anno, qualche volta a cena. Una monarchia che non comanda, diritti per tutti, e una parola che ha richiesto più tempo delle altre: «nazionalità».|111
@@ -67,7 +67,7 @@ const EV=A.leggi('sges',`@1977|3|eco|Quattro giorni alla Moncloa|I prezzi salgon
 -Ritirare il piano e aprire la borsa|3|cost+.35 ur-8|lav+6 gio+5 pen+4 imp-3|Pensioni e sussidi crescono. I sindacati, che non credevano di vincere, non sanno che cosa chiedere dopo.
 -Trattare, senza ritirare|0|cost+.12 ur-2|lav+1 cet+1|Sei mesi di tavoli. Alla fine tutti firmano qualcosa che nessuno rivendica.
 -Tenere duro|-6|ur+9 gp+.05|lav-7 gio-6 imp+4|Otto milioni a casa e il governo che parla di normalità. L’amicizia col sindacato fondato dallo stesso tipografo è finita.
-@1992|1|eco|L’anno di tutte le feste|Un’Olimpiade a Barcellona, un’Esposizione universale a Siviglia, un treno ad alta velocità tra due città che si odiavano. Mancano tre mesi e metà dei cantieri.|011
+@1992|0|eco|L’anno di tutte le feste|Un’Olimpiade a Barcellona, un’Esposizione universale a Siviglia, un treno ad alta velocità tra due città che si odiavano. Mancano poche settimane e parecchi cantieri.|011
 -Finire tutto, bene|5|t.4x4 gp+.05|cet+4 imp+3 gio+3|La freccia dell’arciere accende il braciere. O così sembra dalla tribuna.
 -Finire tutto, e in fretta|1|t.6x4 gp+.03 pul-.08|imp+4 cet+1|Il padiglione delle scoperte ha preso fuoco e la replica di una caravella è affondata al varo. Il resto riesce benissimo.
 -Tagliare le spese per le feste|-5|t-.2x3|cet-4 gio-4 pen+1|I conti ringraziano. Il mondo viene lo stesso, e trova le impalcature.
@@ -83,7 +83,7 @@ const EV=A.leggi('sges',`@1977|3|eco|Quattro giorni alla Moncloa|I prezzi salgon
 -Non trattare, e chiamare la gente in piazza|5|ur-4|cet+5 rur+4 stu+3|Sei milioni di persone con le mani dipinte di bianco. Lo uccidono lo stesso. Quel sabato, però, comincia la loro sconfitta.
 -Guadagnare tempo con un gesto|0|mi-5|stu+1 rur-4 cet-1|Due trasferimenti annunciati, nessuno creduto. Lo uccidono lo stesso.
 -Leggi speciali|-1|ur+3 dem+.1 mi+4|rur+4 stu-4|Passano in una settimana, sull’onda del lutto. Alcune le annulleranno a Strasburgo.
-@2002|3|soc|Fili di plastilina|Una petroliera vecchia di ventisei anni si è rotta al largo della Galizia. Un porto le ha detto di no, un altro anche. Ora affonda a duecentocinquanta chilometri, e la costa è nera per ottocento.|011
+@2002|3|soc|Fili di plastilina|Una petroliera vecchia di ventisei anni si è rotta al largo della Galizia. Un porto le ha detto di no, un altro anche. Ora affonda a duecentocinquanta chilometri, e la costa è nera per centinaia.|011
 -Esercito, scienziati e verità|5|t.3x5 ch+.04|agr+5 cet+3 stu+3|Tute bianche e pale. I volontari arrivano prima dei soldati, ma almeno qualcuno porta i panini.
 -«Escono solo dei piccoli fili»|-8|ch-.3 ur+6|agr-6 stu-6 cet-3|Il ministro parla di plastilina. I fili pesano sessantamila tonnellate.
 -Risarcire subito i pescatori|2|t.35x4|agr+6 cet+1 stu-2|Assegni in un mese, quasi un record europeo. Qualcuno dice che è per farli stare zitti.
@@ -95,8 +95,8 @@ const EV=A.leggi('sges',`@1977|3|eco|Quattro giorni alla Moncloa|I prezzi salgon
 -Dire quello che si sa, ora per ora|6||cet+5 stu+5 rur+1|.
 -Insistere sulla pista basca|-9||stu-8 cet-6 gio-6 rur+2|.
 -Sospendere la campagna e tacere|0||cet+1 stu-1|.
-@2005|2|soc|«Cittadini più decorosi»|Il Codice civile cambierebbe di diciotto parole: il matrimonio ha gli stessi effetti, dello stesso sesso o no. Sarebbe il terzo Paese al mondo.|002
--Matrimonio per tutti, con le adozioni|5|ur+3|stu+7 gio+7 cet+2 pen-3 agr-2|Si sposano in quattromila il primo anno. Al Paese, il lunedì dopo, non è successo niente.
+@2005|2|soc|«Cittadini più decorosi»|Il Codice civile cambierebbe di poche parole: il matrimonio ha gli stessi effetti, dello stesso sesso o no. Sarebbe il terzo Paese al mondo.|002
+-Matrimonio per tutti, con le adozioni|5|ur+3|stu+7 gio+7 cet+2 pen-3 agr-2|Si sposano a migliaia il primo anno. Al Paese, il lunedì dopo, non è successo niente.
 -Unioni civili|1||cet+2 stu-2 gio-2 pen+1|Gli stessi diritti con un nome diverso. È il nome, però, che volevano.
 -Rinviare|-3||pen+3 agr+2 stu-6 gio-6|I vescovi in piazza ringraziano con gli striscioni.
 @2006|1|gov|Nazione, nel preambolo|Il Parlamento catalano ha votato uno Statuto nuovo: più tasse in casa, più tribunali, e la parola «nazione». In Aula se ne discute fino alle virgole.|011
@@ -111,8 +111,8 @@ const naz=(b,k)=>clamp(b+k+gauss()*.015,.4,.97);
 const cost=(si,k)=>()=>{const y=naz(.918,k);logm('Referendum sulla Costituzione: Sì '+pct(y)+'.');ch(S.gov.pm,si?.1:-.05);U(-4);return 'Il 6 dicembre vince il Sì con il '+pct(y)+'. Nei Paesi Baschi più della metà resta a casa. In un’intervista chiedono a un pastore che cosa cambia: «Domani mungo lo stesso, ma se mi va lo dico».'};
 X['sges19783:0']=cost(1,.01);X['sges19783:1']=cost(0,-.05);X['sges19783:2']=cost(0,-.02);
 /* 23 febbraio 1981: decide quanto le caserme si fidano della democrazia */
-const golpe=(b,w)=>()=>{const m=S.mil==null?55:S.mil,ok=RNG()<clamp(b+m*.004-w*.002*(S.unrest||0),.6,.985);if(ok){S.mil=clamp(m+12,5,98);ch(S.gov.pm,.18);logm('Il colpo di Stato fallisce.');return 'All’una e un quarto il re compare in televisione in uniforme: gli ordini sono di difendere la Costituzione. A mezzogiorno i deputati escono, stropicciati. Il colonnello si arrende a un furgoncino della stampa.'}
- S.mil=clamp(m-14,5,98);U(14);satG({stu:-4,cet:-3});ch(S.gov.pm,-.2);logm('Il colpo di Stato si chiude con un patto oscuro.');return 'Finisce all’alba, ma con un foglio firmato sul cofano di un’auto che nessuno vi mostra. I carri rientrano. Le caserme hanno imparato che si può chiedere.'};
+const golpe=(b,w)=>()=>{const m=S.mil==null?55:S.mil,ok=RNG()<clamp(b+m*.004-w*.002*(S.unrest||0),.6,.985);if(ok){S.mil=clamp(m+12,5,98);ch(S.gov.pm,.18);logm('Il colpo di Stato fallisce.');return 'All’una e un quarto il re compare in televisione in uniforme: gli ordini sono di difendere la Costituzione. A mezzogiorno i deputati escono, stropicciati. Il colonnello firma la resa sul cofano di una Land Rover.'}
+ S.mil=clamp(m-14,5,98);U(14);satG({stu:-4,cet:-3});ch(S.gov.pm,-.2);logm('Il colpo di Stato si chiude con un patto oscuro.');return 'Finisce all’alba, ma con un foglio di condizioni che nessuno vi mostra. I carri rientrano. Le caserme hanno imparato che si può chiedere.'};
 X['sges19810:0']=golpe(.72,1);X['sges19810:1']=golpe(.62,0);X['sges19810:2']=golpe(.6,1);
 const atocha=(k,t)=>()=>{const p=S.gov.pm;ch(p,k);if(k<0)A.metti(p,A.quota(p)*(1+k*.45));else A.metti(p,A.quota(p)*(1+k*.2));U(k<0?6:-3);return t};
 X['sges20040:0']=atocha(.25,'Ogni tre ore un ministro dice che cosa si è trovato, anche quando smentisce quello di prima. La gente piange e fa la fila per donare il sangue. Alla fine vi credono.');

@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 169** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 170** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -687,3 +687,13 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Corretto in tutte le partite:** se un partito si fondeva con una minoranza linguistica, il conteggio dei seggi alle elezioni si bloccava.
 - La partita di oggi e gli scenari singoli non cambiano difficoltà. I valori sono in `TAR171` (`more171.js`).
 - Strumenti: `bots/quote-saga.js` (partite intere), `bots/saga-ripeti.js` (rigioca le elezioni salvate, per tarare in fretta), `bots/prova-saga-livelli.js` (guardia). Misure: `bots/misura-v169-saga.txt`.
+
+## v170 — La storia lunga: Spagna, Portogallo, Grecia
+
+- **Spagna dal 1977, Portogallo dal 1976, Grecia dal 1974**, fino a oggi (`more173.js`, `more174.js`, `more175.js`). Ognuna ha i suoi partiti che nascono, si dividono e chiudono, i leader che si danno il cambio, il debito, i prezzi e la moneta dell'epoca (peseta, escudo, dracma).
+- **57 momenti d'epoca** con tre scelte ciascuno: il 23 febbraio 1981 in Spagna, le terre dell'Alentejo e Timor in Portogallo, il referendum sulla monarchia e il deficit vero del 2009 in Grecia.
+- **Tre scenari nuovi** giocabili anche da soli: Spagna 1977, Portogallo 1976, Grecia 1974. In tutto 65.
+- **Regole vere:** Portogallo con 263, poi 250, poi 230 deputati; proporzionale rafforzata greca (`grr`), sospesa nel 1989-90; ingresso in Europa nel 1981 (Grecia) e 1986; Grecia nell'euro dal 2001; Spagna fuori dalla NATO finché non decidi.
+- **Liste comuni:** nuovo tipo di fatto (`lista`), due partiti che si presentano insieme e restano due.
+- **Corretto anche nella storia italiana:** scegliendo di confluire in un altro partito la finestra si rompeva; e un partito senza seggi poteva chiudere dentro un partito che esiste in una sola regione.
+- Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.

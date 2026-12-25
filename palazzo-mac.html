@@ -9589,7 +9589,7 @@ ES1977:{base:'ES',label:'Spagna 1977',sub:'Il dittatore è morto da diciotto mes
   ['PNE','Partido Nacionalista de Euskadi','Juan Ajuriaga','Nazionalismo basco moderato','#0b7a3b',[2,3,-4],5,1.7,0,0,{only:['PV']}],
   ['EC','Esquerra Catalana','Heribert Barreda','Sinistra indipendentista catalana','#f2a516',[-4,-4,-4],3.5,.8,0,0,{only:['CT']}]],
  veto:{UP:['PC','EC'],PC:['UP'],PSE:['UP'],EC:['UP']},gov:{pm:'UD',cab:[],sup:[],sat:34}},
-PT1976:{base:'PT',label:'Portogallo 1976',sub:'Due anni fa i soldati hanno messo i garofani nei fucili. Da allora sei governi, un tentato golpe e mezzo milione di persone tornate dalle colonie. A mezzanotte entra in vigore la Costituzione, e il giorno dopo si vota.',
+PT1976:{base:'PT',label:'Portogallo 1976',sub:'Due anni fa i soldati hanno messo i garofani nei fucili. Da allora sei governi, un tentato golpe e mezzo milione di persone tornate dalle colonie. Entra in vigore la Costituzione, e lo stesso giorno si vota.',
  t0:-199,gdp:500,seats:263,elaw:'dhondtpt',rating:10,turn:.833,
  econ:{gpot:3.5,ustar:7,g:4,u:6.3,i:18,debt:28,avgR:6,pol:6.5,base:10,basePrem:150,rn:10,pit:17},keep:['ALT'],keepv:{ALT:{tgt:4.2,seats:5}},alias:{CDS:'AS',UPO:'BR'},amul:{CDS:.6},bx:{CD:{ALE:.7,SET:.55,LIS:.15,NOR:-.8,POR:-.4,ISO:-1.1},CDS:{NOR:.4,CEN:.3,ALE:-.8,SET:-.6},AS:{ISO:.5,NOR:.2,ALE:-.7,SET:-.4}},
  parties:[['PP','Partido Progressista','Mário Soeiro','Socialisti','#d0202e',[-3,-4,-5],6.5,36.6,116],
@@ -11687,7 +11687,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='169';
+window.GAME_VERSION='170';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -20621,7 +20621,7 @@ const FATTI=[
 /* ---------- fatti d'epoca ---------- */
 const X={};
 const EV=A.leggi('sges',`@1977|3|eco|Quattro giorni alla Moncloa|I prezzi salgono del ventisei per cento e gli scioperi non si contano più. Si potrebbero chiudere tutti i partiti in una stanza, comunisti compresi, e uscirne con un patto: meno aumenti di salario, più diritti.|111
--Un patto con tutti|6|shock-3 ur-7 cost+.15 gp+.05|cet+4 imp+3 lav+1 pen+2|Firmano in trentuno. Il capo comunista offre una sigaretta all’ex ministro della dittatura, che non fuma.
+-Un patto con tutti|6|shock-3 ur-7 cost+.15 gp+.05|cet+4 imp+3 lav+1 pen+2|Firmano quasi tutti. Il capo comunista offre una sigaretta all’ex ministro della dittatura, che non fuma.
 -Stretta sui salari per decreto|-3|shock-3.5 ur+8|imp+5 lav-7|I prezzi rallentano. Le fabbriche pure, perché sono ferme.
 -Niente patto: decide il mercato|-4|shock+1.5 dem+.3|imp+2 lav-2 pen-4|A Natale un chilo di patate costa come un’ora di lavoro. Si ricomincia a contrattare, ma arrabbiati.
 @1978|3|gov|Una Costituzione per tutti|Sette deputati hanno discusso per un anno, qualche volta a cena. Una monarchia che non comanda, diritti per tutti, e una parola che ha richiesto più tempo delle altre: «nazionalità».|111
@@ -20656,7 +20656,7 @@ const EV=A.leggi('sges',`@1977|3|eco|Quattro giorni alla Moncloa|I prezzi salgon
 -Ritirare il piano e aprire la borsa|3|cost+.35 ur-8|lav+6 gio+5 pen+4 imp-3|Pensioni e sussidi crescono. I sindacati, che non credevano di vincere, non sanno che cosa chiedere dopo.
 -Trattare, senza ritirare|0|cost+.12 ur-2|lav+1 cet+1|Sei mesi di tavoli. Alla fine tutti firmano qualcosa che nessuno rivendica.
 -Tenere duro|-6|ur+9 gp+.05|lav-7 gio-6 imp+4|Otto milioni a casa e il governo che parla di normalità. L’amicizia col sindacato fondato dallo stesso tipografo è finita.
-@1992|1|eco|L’anno di tutte le feste|Un’Olimpiade a Barcellona, un’Esposizione universale a Siviglia, un treno ad alta velocità tra due città che si odiavano. Mancano tre mesi e metà dei cantieri.|011
+@1992|0|eco|L’anno di tutte le feste|Un’Olimpiade a Barcellona, un’Esposizione universale a Siviglia, un treno ad alta velocità tra due città che si odiavano. Mancano poche settimane e parecchi cantieri.|011
 -Finire tutto, bene|5|t.4x4 gp+.05|cet+4 imp+3 gio+3|La freccia dell’arciere accende il braciere. O così sembra dalla tribuna.
 -Finire tutto, e in fretta|1|t.6x4 gp+.03 pul-.08|imp+4 cet+1|Il padiglione delle scoperte ha preso fuoco e la replica di una caravella è affondata al varo. Il resto riesce benissimo.
 -Tagliare le spese per le feste|-5|t-.2x3|cet-4 gio-4 pen+1|I conti ringraziano. Il mondo viene lo stesso, e trova le impalcature.
@@ -20672,7 +20672,7 @@ const EV=A.leggi('sges',`@1977|3|eco|Quattro giorni alla Moncloa|I prezzi salgon
 -Non trattare, e chiamare la gente in piazza|5|ur-4|cet+5 rur+4 stu+3|Sei milioni di persone con le mani dipinte di bianco. Lo uccidono lo stesso. Quel sabato, però, comincia la loro sconfitta.
 -Guadagnare tempo con un gesto|0|mi-5|stu+1 rur-4 cet-1|Due trasferimenti annunciati, nessuno creduto. Lo uccidono lo stesso.
 -Leggi speciali|-1|ur+3 dem+.1 mi+4|rur+4 stu-4|Passano in una settimana, sull’onda del lutto. Alcune le annulleranno a Strasburgo.
-@2002|3|soc|Fili di plastilina|Una petroliera vecchia di ventisei anni si è rotta al largo della Galizia. Un porto le ha detto di no, un altro anche. Ora affonda a duecentocinquanta chilometri, e la costa è nera per ottocento.|011
+@2002|3|soc|Fili di plastilina|Una petroliera vecchia di ventisei anni si è rotta al largo della Galizia. Un porto le ha detto di no, un altro anche. Ora affonda a duecentocinquanta chilometri, e la costa è nera per centinaia.|011
 -Esercito, scienziati e verità|5|t.3x5 ch+.04|agr+5 cet+3 stu+3|Tute bianche e pale. I volontari arrivano prima dei soldati, ma almeno qualcuno porta i panini.
 -«Escono solo dei piccoli fili»|-8|ch-.3 ur+6|agr-6 stu-6 cet-3|Il ministro parla di plastilina. I fili pesano sessantamila tonnellate.
 -Risarcire subito i pescatori|2|t.35x4|agr+6 cet+1 stu-2|Assegni in un mese, quasi un record europeo. Qualcuno dice che è per farli stare zitti.
@@ -20684,8 +20684,8 @@ const EV=A.leggi('sges',`@1977|3|eco|Quattro giorni alla Moncloa|I prezzi salgon
 -Dire quello che si sa, ora per ora|6||cet+5 stu+5 rur+1|.
 -Insistere sulla pista basca|-9||stu-8 cet-6 gio-6 rur+2|.
 -Sospendere la campagna e tacere|0||cet+1 stu-1|.
-@2005|2|soc|«Cittadini più decorosi»|Il Codice civile cambierebbe di diciotto parole: il matrimonio ha gli stessi effetti, dello stesso sesso o no. Sarebbe il terzo Paese al mondo.|002
--Matrimonio per tutti, con le adozioni|5|ur+3|stu+7 gio+7 cet+2 pen-3 agr-2|Si sposano in quattromila il primo anno. Al Paese, il lunedì dopo, non è successo niente.
+@2005|2|soc|«Cittadini più decorosi»|Il Codice civile cambierebbe di poche parole: il matrimonio ha gli stessi effetti, dello stesso sesso o no. Sarebbe il terzo Paese al mondo.|002
+-Matrimonio per tutti, con le adozioni|5|ur+3|stu+7 gio+7 cet+2 pen-3 agr-2|Si sposano a migliaia il primo anno. Al Paese, il lunedì dopo, non è successo niente.
 -Unioni civili|1||cet+2 stu-2 gio-2 pen+1|Gli stessi diritti con un nome diverso. È il nome, però, che volevano.
 -Rinviare|-3||pen+3 agr+2 stu-6 gio-6|I vescovi in piazza ringraziano con gli striscioni.
 @2006|1|gov|Nazione, nel preambolo|Il Parlamento catalano ha votato uno Statuto nuovo: più tasse in casa, più tribunali, e la parola «nazione». In Aula se ne discute fino alle virgole.|011
@@ -20700,8 +20700,8 @@ const naz=(b,k)=>clamp(b+k+gauss()*.015,.4,.97);
 const cost=(si,k)=>()=>{const y=naz(.918,k);logm('Referendum sulla Costituzione: Sì '+pct(y)+'.');ch(S.gov.pm,si?.1:-.05);U(-4);return 'Il 6 dicembre vince il Sì con il '+pct(y)+'. Nei Paesi Baschi più della metà resta a casa. In un’intervista chiedono a un pastore che cosa cambia: «Domani mungo lo stesso, ma se mi va lo dico».'};
 X['sges19783:0']=cost(1,.01);X['sges19783:1']=cost(0,-.05);X['sges19783:2']=cost(0,-.02);
 /* 23 febbraio 1981: decide quanto le caserme si fidano della democrazia */
-const golpe=(b,w)=>()=>{const m=S.mil==null?55:S.mil,ok=RNG()<clamp(b+m*.004-w*.002*(S.unrest||0),.6,.985);if(ok){S.mil=clamp(m+12,5,98);ch(S.gov.pm,.18);logm('Il colpo di Stato fallisce.');return 'All’una e un quarto il re compare in televisione in uniforme: gli ordini sono di difendere la Costituzione. A mezzogiorno i deputati escono, stropicciati. Il colonnello si arrende a un furgoncino della stampa.'}
- S.mil=clamp(m-14,5,98);U(14);satG({stu:-4,cet:-3});ch(S.gov.pm,-.2);logm('Il colpo di Stato si chiude con un patto oscuro.');return 'Finisce all’alba, ma con un foglio firmato sul cofano di un’auto che nessuno vi mostra. I carri rientrano. Le caserme hanno imparato che si può chiedere.'};
+const golpe=(b,w)=>()=>{const m=S.mil==null?55:S.mil,ok=RNG()<clamp(b+m*.004-w*.002*(S.unrest||0),.6,.985);if(ok){S.mil=clamp(m+12,5,98);ch(S.gov.pm,.18);logm('Il colpo di Stato fallisce.');return 'All’una e un quarto il re compare in televisione in uniforme: gli ordini sono di difendere la Costituzione. A mezzogiorno i deputati escono, stropicciati. Il colonnello firma la resa sul cofano di una Land Rover.'}
+ S.mil=clamp(m-14,5,98);U(14);satG({stu:-4,cet:-3});ch(S.gov.pm,-.2);logm('Il colpo di Stato si chiude con un patto oscuro.');return 'Finisce all’alba, ma con un foglio di condizioni che nessuno vi mostra. I carri rientrano. Le caserme hanno imparato che si può chiedere.'};
 X['sges19810:0']=golpe(.72,1);X['sges19810:1']=golpe(.62,0);X['sges19810:2']=golpe(.6,1);
 const atocha=(k,t)=>()=>{const p=S.gov.pm;ch(p,k);if(k<0)A.metti(p,A.quota(p)*(1+k*.45));else A.metti(p,A.quota(p)*(1+k*.2));U(k<0?6:-3);return t};
 X['sges20040:0']=atocha(.25,'Ogni tre ore un ministro dice che cosa si è trovato, anche quando smentisce quello di prima. La gente piange e fa la fila per donare il sangue. Alla fine vi credono.');
@@ -20749,7 +20749,7 @@ const FATTI=[
  f('pt_bloco2',1999,1,'nasce','Una sinistra con lo zaino','Parlano di droga, di aborto e di affitti, con le parole di chi ha trent’anni.',{n:'BR',ref:'PT2011:BR',da:{CD:.06,PP:.02},v:2.2,casa:1,piano:1}),
  f('pt_pan',2011,1,'nasce','Il partito degli animali','Un professore buddista e una lista senza facce sui manifesti: solo occhi di cane.',{n:'PN',ref:'PT2015:PN',v:1,piano:1}),
  f('pt_livre',2014,0,'nasce','Un papavero sul tavolo','Un eurodeputato lascia la sinistra radicale e fonda un partito che sceglie i candidati con il voto di chiunque passi.',{n:'FV',ref:'PT:FV',da:{BR:.05,PP:.01},v:.7,piano:1}),
- f('pt_isole',2015,2,'nasce','Due fratelli di Santa Cruz','A Madeira un movimento di sindaci diventa partito. Prima volta che qualcuno batte i signori dell’isola.',{n:'MA',reg:1,ref:'PT:MA',v:.2,piano:1}),
+ f('pt_isole',2015,2,'nasce','Due fratelli di Santa Cruz','A Madeira un movimento di sindaci diventa partito. Nel loro Comune hanno già battuto i signori dell’isola.',{n:'MA',reg:1,ref:'PT:MA',v:.2,piano:1}),
  f('pt_geringonca',2015,3,'colpo','Il trabiccolo','Il centrodestra è arrivato primo, ma i socialisti hanno contato i seggi a sinistra. Quarant’anni dopo i garofani comunisti e radicali potrebbero sostenere un loro governo. Un avversario lo chiama «trabiccolo»: starà in piedi quattro anni.',{se:()=>!!L('PP')&&!!L('CD')&&!!L('BR')&&!capo('PP')&&(S.seats[L('PP')]||0)+(S.seats[L('CD')]||0)+(S.seats[L('BR')]||0)>S.const.sizeC/2,non:'I numeri a sinistra non bastano, o i socialisti governano già: il trabiccolo resta in officina.',fino:3,
    f:()=>{const p=L('PP');['CD','BR'].forEach(k=>{const x=L(k);try{bump(p,x,26)}catch(e){}S.rel[x]=clamp((S.rel[x]||0)+(p===S.me?14:0),-60,60)});if(p!==S.me)S.rel[p]=clamp((S.rel[p]||0)+(['CD','BR'].some(k=>L(k)===S.me)?18:0),-60,60);U(-3)}}),
  f('pt_liberali',2017,3,'nasce','I manifesti che fanno ridere','Tasse basse e grafici sui cartelloni: per la prima volta qualcuno in questo Paese si dice liberale senza abbassare la voce.',{n:'LM',ref:'PT:LM',da:{AS:.02,CDS:.06},v:1,casa:1}),
@@ -20769,7 +20769,7 @@ const EV=A.leggi('sgpt',`@1976|3|soc|Quelli tornati dalle colonie|In un anno è 
 -Firmare|-2|shock+2 dem-.6 prem-40 gp+.08|imp+4 lav-4 pen-2|Lo scudo perde un quinto. I conti con l’estero, in due anni, tornano in pari.
 -Vendere un po’ dell’oro del dittatore|1|prem-10 t.2x4|cet+1 imp-1|Ottocento tonnellate, accumulate un avaro alla volta. Se ne vende poco, in silenzio.
 -Rifiutare|-3|prem+70 shock+3 dem-.8|lav+2 imp-5 cet-3|Mancano la carne, il merluzzo e la benzina. Il merluzzo non ve lo perdonano.
-@1980|3|gov|L’aereo di Camarate|Tre giorni prima delle presidenziali un piccolo aereo cade sulle case appena dopo il decollo da Lisbona. A bordo c’erano un capo di governo e il ministro della Difesa. Incidente, dicono i periti. Metà del Paese non ci crede.|111
+@1980|3|gov|L’aereo di Camarate|Tre giorni prima delle presidenziali un piccolo aereo cade sulle case appena dopo il decollo da Lisbona. A bordo c’erano il ministro della Difesa e uno dei politici più amati del Paese. Incidente, dicono i periti. Metà del Paese non ci crede.|111
 -Un’inchiesta aperta a tutte le piste|4|pul+.08|cet+3 stu+2 rur+1|Dieci commissioni parlamentari in trent’anni. Le ultime diranno: bomba. Nessuno verrà mai processato.
 -Incidente, e si chiude|-3|pul-.06 ur+3|cet-3 rur-3|Il fascicolo è sottile. I dubbi no.
 -Funerali di Stato, e silenzio|1|ur-2|cet+2 pen+2|Centinaia di migliaia di persone sotto la pioggia. Le domande arrivano il giorno dopo.
@@ -20797,7 +20797,7 @@ const EV=A.leggi('sgpt',`@1976|3|soc|Quelli tornati dalle colonie|In un anno è 
 -Portare Timor davanti al mondo|6|us-3 eu+2|stu+5 cet+4 gio+3|Per otto anni lo ripetete in ogni riunione, a colleghi che guardano l’orologio. L’ottavo anno si accorgono che avevate ragione.
 -Protestare e basta|-1||stu-3 cet-1|La nota è dura. L’Indonesia compra molti aerei, e chi glieli vende non l’ha letta.
 -Un viaggio di pace, con una nave di studenti|3|ur-1|stu+6 gio+4|La nave arriva fino alle fregate indonesiane, lancia fiori in mare e torna indietro.
-@1994|2|eco|Clacson sul ponte|Il pedaggio sul ponte di Lisbona è aumentato della metà. I camionisti hanno bloccato tutto: trentamila persone in fila suonano il clacson, e ridono.|021
+@1994|2|eco|Clacson sul ponte|Il pedaggio sul ponte di Lisbona è aumentato della metà. I camionisti hanno bloccato tutto: migliaia di persone in fila suonano il clacson, e ridono.|021
 -Annullare l’aumento|3|cost+.04 ur-8|lav+4 cet+3 imp-1|Il ponte si riapre al tramonto. In dieci anni di governi mai un clacson aveva vinto.
 -Mandare la polizia|-7|ur+12 ch-.15|lav-5 stu-5 gio-4 rur+1|Una carica, un ragazzo ferito alla schiena, le immagini ovunque. È il giorno in cui un governo comincia a finire.
 -Sconti ai pendolari|1|cost+.02 ur-3|lav+2 cet+1|Un tesserino da dodici viaggi. I clacson si stancano prima dei calcoli.
@@ -20809,7 +20809,7 @@ const EV=A.leggi('sgpt',`@1976|3|soc|Quelli tornati dalle colonie|In un anno è 
 -Premere finché non partono i caschi blu|8|us+2 eu+2 cost+.02|cet+6 stu+6 gio+4|Telefonate a ogni capitale, tutte le notti. Il 20 settembre i primi soldati sbarcano. È la cosa più giusta fatta da questo Paese in un secolo, e lo sanno tutti.
 -Aspettare il Consiglio di sicurezza|-3||cet-3 stu-5|Aspettano anche le milizie, ma facendo qualcosa.
 -Mandare una nostra nave|4|cost+.05 mi+5|cet+4 rur+3|La fregata impiega sei settimane. Quando arriva, sul molo c’è una banda.
-@2001|0|scan|Il ponte di Entre-os-Rios|Un ponte di centosedici anni è crollato nel Douro in piena. C’era sopra un pullman che tornava dai mandorli in fiore: cinquantanove morti. I sub avevano segnalato i piloni consumati.|111
+@2001|0|scan|Il ponte di Entre-os-Rios|Un ponte di centoquattordici anni è crollato nel Douro in piena. C’era sopra un pullman che tornava dai mandorli in fiore: cinquantanove morti. I sub avevano segnalato i piloni consumati.|111
 -Il ministro si dimette la notte stessa|4|t.1x6 ch+.05|cet+4 rur+2|«La colpa non può morire da sola», dice, e se ne va. Non succede quasi mai.
 -Un’inchiesta tecnica|-2|t.05x4|rur-4 cet-2|Colpa della sabbia scavata dal fiume. Nessun colpevole, solo sabbia.
 -Controllare tutti i ponti del Paese|3|t.2x8|cet+3 rur+3|Se ne chiudono dodici in un mese. Le deviazioni sono lunghissime e nessuno si lamenta.
@@ -20817,7 +20817,7 @@ const EV=A.leggi('sgpt',`@1976|3|soc|Quelli tornati dalle colonie|In un anno è 
 -Provarci|3|cost+.03 gp+.02|stu+4 cet+2 pen-1|Non arriva nessun turista della droga. In dieci anni i morti crollano e i ministri di mezzo mondo vengono a chiedere come si fa.
 -Più cure, ma resta reato|0|cost+.03|cet+1|I centri aprono. Chi dovrebbe entrarci ha paura della divisa all’angolo.
 -Più polizia|-2|cost+.04|rur+3 pen+3 stu-4|Le carceri si riempiono di gente malata, che esce più malata.
-@2003|2|soc|L’estate che non finiva di bruciare|Quarantotto gradi e quattrocentomila ettari in fumo, un ventesimo del Paese. Boschi di eucalipti piantati per la carta, e villaggi dove il più giovane ha settant’anni.|011
+@2003|2|soc|L’estate che non finiva di bruciare|Quarantasette gradi e quattrocentomila ettari in fumo, un ventesimo del Paese. Boschi di eucalipti piantati per la carta, e villaggi dove il più giovane ha settant’anni.|011
 -Meno eucalipti, più guardie|4|cost+.05 gp+.01|rur+3 agr+2 imp-3 stu+3|Le cartiere protestano. Le querce crescono piano, com’è loro abitudine.
 -Più aerei antincendio|1|t.12x6|rur+2 cet+1|Belli da vedere. Il fuoco si ferma quando gira il vento.
 -Aiuti alle famiglie e nient’altro|-3|t.15x3|rur-1 stu-3|Arrivano a Natale. Il bosco ricomincia a crescere, uguale, da solo.
@@ -20874,15 +20874,15 @@ const FATTI=[
  f('gr_syn',1989,0,'fonde','I due comunismi si ritrovano','Quarant’anni di guerra civile, scissioni e confino. Ora una lista sola: a Mosca c’è uno che parla di trasparenza, ad Atene uno scandalo che può far cadere tutto.',{a:'KK',b:'KES',n:'SYN',o:{name:'Synergasia tis Aristeras',leader:'Charilaos Florinis',fam:'Sinistra unita',color:'#c1272d',pos:[-7,-4,1],sg:'SYN'},tieni:1,altro:()=>{const p=L('KES');if(p)S.saga.al[p]='SYN'}}),
  f('gr_legge89',1989,0,'colpo','Una legge elettorale per non far vincere nessuno','Il governo sa di perdere. Cambia la legge: seggi quasi uguali ai voti, così chi arriva primo non basta a se stesso.',{piano:1,se:()=>S.elaw==='grr'&&!capo('ND'),non:'',fino:2,f:legge(['grr'],'gr89')}),
  f('gr_legge90',1990,3,'colpo','Torna la legge di prima','Tre elezioni in dieci mesi sono bastate. Il primo partito torna ad avere più seggi che voti.',{piano:1,se:()=>S.elaw==='gr89',non:'',fino:8,f:legge(['gr89'],'grr')}),
- f('gr_kk91',1991,1,'scinde','Al congresso si contano','Il Muro è caduto e una metà vuole parlarne. L’altra metà vince per undici voti e se ne torna nella vecchia casa, con le vecchie bandiere.',{p:'SYN',n:'KK',da:{SYN:.58},ref:'GR2012:KK',se:()=>S.saga.f.gr_syn===1,non:'',v:4.6}),
+ f('gr_kk91',1991,1,'scinde','Al congresso si contano','Il Muro è caduto e una metà vuole parlarne. L’altra metà vince per pochi voti e se ne torna nella vecchia casa, con le vecchie bandiere.',{p:'SYN',n:'KK',da:{SYN:.58},ref:'GR2012:KK',se:()=>S.saga.f.gr_syn===1,non:'',v:4.6}),
  f('gr_anoixi',1993,2,'scinde','Un ministro degli Esteri di quarantadue anni','Non accetta che il Paese vicino si chiami Macedonia e fa cadere il suo stesso governo per una parola.',{p:'ND',n:'POA',da:{ND:.11},o:{name:'Politiki Avgi',leader:'Antonis Samarakis',fam:'Destra nazionale',color:'#2f7ea8',pos:[3,5,7],sg:'POLAN'},casa:1}),
  f('gr_diana94',1994,1,'muore','Un partito, un uomo','Il secondo della fila non ha più una fila. L’anno dopo lo eleggono Presidente della Repubblica.',{p:'DIA',verso:{ND:.8},piano:1}),
- f('gr_dikki',1995,3,'scinde','L’amico dei contadini','Da ministro strappava le multe, da deputato vota contro ogni taglio. Il partito gli sta stretto: ne fa uno suo.',{p:'PA',n:'DIK',da:{PA:.09},o:{name:'Dimokratiki Kinisi Laou',leader:'Dimitris Tsovalis',fam:'Socialisti di protesta',color:'#8a3fa0',pos:[-7,1,5],sg:'DIKKI'},v:3.5,piano:1}),
+ f('gr_dikki',1995,3,'scinde','L’amico dei contadini','Da ministro apriva i cordoni della borsa, da deputato vota contro ogni taglio. Il partito gli sta stretto: ne fa uno suo.',{p:'PA',n:'DIK',da:{PA:.09},o:{name:'Dimokratiki Kinisi Laou',leader:'Dimitris Tsovalis',fam:'Socialisti di protesta',color:'#8a3fa0',pos:[-7,1,5],sg:'DIKKI'},v:3.5,piano:1}),
  f('gr_laos',2000,2,'scinde','La televendita diventa partito','Espulso dal centrodestra, ha una televisione tutta sua dove vende libri sugli antichi Greci e idee sugli stranieri.',{p:'ND',n:'LAO',da:{ND:.02},o:{name:'Orthodoxos Synagermos',leader:'Georgios Karatzis',fam:'Destra ortodossa e nazionalista',color:'#1d3f7a',pos:[2,8,8],sg:'LAOS'},v:1.2,casa:1}),
  f('gr_anoixi04',2004,0,'muore','Il figliol prodigo','Undici anni fuori e tre congressi. Il ministro che fece cadere il governo rientra, e nessuno gli chiede scusa.',{p:'POA',verso:{ND:.8},piano:1}),
  f('gr_dikki04',2004,1,'muore','L’amico dei contadini si ritira','I contadini hanno votato per qualcun altro.',{p:'DIK',verso:{SYN:.35,SY:.35,PA:.3,KK:.2},piano:1}),
  f('gr_syriza',2004,0,'cambia','Una coalizione di dodici sigle','Ecologisti, trotzkisti, ex comunisti e un paio di professori. Non arrivano al quattro per cento e discutono come se fossero al governo.',{p:'SYN',n:'SY',ref:'GR2012:SY',o:{leader:'Alekos Alvanidis'},si:'Aprire a tutta la sinistra radicale',no2:'Restare un partito moderato'}),
- f('gr_legge05',2007,3,'colpo','Cinquanta seggi al primo','La legge elettorale adesso è semplice: proporzionale per tutti, più un premio fisso a chi arriva davanti.',{piano:1,se:()=>S.elaw==='grr',non:'',fino:20,f:legge(['grr'],'gr50')}),
+ f('gr_legge05',2008,0,'colpo','Cinquanta seggi al primo','La legge elettorale adesso è semplice: proporzionale per tutti, più un premio fisso a chi arriva davanti.',{piano:1,se:()=>S.elaw==='grr',non:'',fino:20,f:legge(['grr'],'gr50')}),
  f('gr_dimar',2010,2,'scinde','Quelli che non vogliono urlare','Un avvocato gentile lascia il partito con quattro deputati. Vuole una sinistra che si possa invitare a cena.',{p:'SY',n:'DIM',da:{SY:.28},ref:'GR2012:KA',v:2}),
  f('gr_anel',2012,0,'scinde','Il No dentro il centrodestra','Il partito ha votato il secondo piano di tagli. Ventuno deputati no: sono fuori prima di cena, e uno di loro ha già una pagina con centomila iscritti.',{p:'ND',n:'EE',da:{ND:.2},ref:'GR2015:EE',o:{leader:'Panos Kamenakis'},v:7,casa:1,se:crisi,non:'Senza piani di salvataggio da votare, il centrodestra non ha su che cosa spezzarsi.',fino:4}),
  f('gr_alba',2012,1,'nasce','Il braccio teso','Per vent’anni sono stati una rivista e qualche aggressione. Ora distribuiscono pacchi di cibo «solo per Greci» e il sette per cento li vota.',{n:'EF',ref:'GR2015:EF',o:{leader:'Nikos Michelakis'},da:{ND:.06,LAO:.45,PA:.04},v:6,mp:0,se:crisi,non:'Senza la grande miseria i nostalgici del braccio teso restano una rivista.',fino:6}),
@@ -20898,7 +20898,7 @@ const FATTI=[
  f('gr_legge20',2020,0,'colpo','Il premio cambia forma','Chi arriva primo avrà un premio che cresce con i voti: venti seggi a chi supera il venticinque per cento, fino a cinquanta.',{piano:1,se:()=>S.elaw==='gr50',non:'',fino:12,f:legge(['gr50'],'grb')}),
  f('gr_niki',2023,1,'nasce','Gli uomini dei monasteri','Nessun sondaggio li aveva visti. Un maestro di scuola, molte parrocchie del Nord e un gruppo di telefonate.',{n:'NI',ref:'GR:NI',da:{ND:.02,EL:.12},v:3,piano:1}),
  f('gr_nea',2023,3,'scinde','Il capo venuto da Miami','Un armatore di trentacinque anni, sconosciuto fino ad agosto, ha vinto il congresso con un video. Undici deputati prendono la porta.',{p:'SY',n:'NL',da:{SY:.14},ref:'GR:NL',v:2.2}),
- f('gr_foni',2024,0,'nasce','La voce più alta','Espulsa due volte dal centrodestra per quello che scriveva. Adesso lo scrive su manifesti di sei metri.',{n:'FL',ref:'GR:FL',da:{ND:.04,EL:.08},v:3,casa:1}),
+ f('gr_foni',2024,0,'nasce','La voce più alta','Espulsa dal centrodestra per quello che scriveva. Adesso lo scrive su manifesti di sei metri.',{n:'FL',ref:'GR:FL',da:{ND:.04,EL:.08},v:3,casa:1}),
  f('gr_mera25',2025,3,'muore','La motocicletta resta in garage','Fuori dal Parlamento da due elezioni, il partito in nove lingue non ne trova più una per parlare agli elettori.',{p:'MER',verso:{PL:.4,SY:.2,NL:.2},piano:1}),
  f('gr_tempi',2025,3,'nasce','Le madri di Tempi','Cinquantasette morti in uno scontro tra treni, quasi tutti studenti, e un processo che non cominciava. Una madre medico ha riempito le piazze. Ora qualcuno vuole farne una lista.',{n:'KA',ref:'GR:KA',da:{ND:.08,SY:.12,PL:.25,PA:.08,EL:.1},v:9,casa:1}),
  f('gr_ritorno',2025,3,'scinde','Il ritorno in camicia bianca','L’uomo del referendum ha scritto le sue memorie, poi ha lasciato il seggio. Un partito nuovo, una faccia che tutti conoscono.',{p:'SY',n:'TS',da:{SY:.62},ref:'GR:TS',v:13})];
@@ -20908,7 +20908,7 @@ const EV=A.leggi('sggr',`@1974|3|gov|Il re o la Repubblica|Il re è a Londra e r
 -In campagna per la Repubblica|4||stu+5 cet+3 lav+3 rur-3|.
 -Restare neutrali|1||cet+1|.
 -In campagna per il re|-5|ur+4|rur+5 pen+2 stu-7 lav-4|.
-@1975|2|gov|I colonnelli alla sbarra|Tre uomini che hanno governato sette anni con i carri armati siedono in un’aula di Atene. La sentenza è scontata, la pena no: per alto tradimento c’è il plotone.|011
+@1975|2|gov|I colonnelli alla sbarra|Gli uomini che hanno governato sette anni con i carri armati siedono in un’aula di Atene. La sentenza è scontata, la pena no: per alto tradimento c’è il plotone.|011
 -Condanna a morte, commutata in ergastolo|5|mi-3 pul+.08|cet+4 stu+2 rur-1|«Quando diciamo ergastolo, intendiamo ergastolo», dice il premier. Uno di loro morirà in cella trentacinque anni dopo.
 -Eseguire la sentenza|-2|mi-14 eu-6|stu+4 lav+3 rur-6|L’Europa a cui avete chiesto di entrare inorridisce. Le caserme prendono appunti.
 -Pene leggere, per voltare pagina|-6|mi+8 ur+8 pul-.1|rur+4 stu-9 cet-3|Gli studenti del Politecnico tornano davanti ai cancelli, con i nomi dei morti.
@@ -20968,7 +20968,7 @@ const EV=A.leggi('sggr',`@1974|3|gov|Il re o la Repubblica|Il re è a Londra e r
 -Processo regolare, in un’aula aperta|6|us+6 pul+.05|cet+5 rur+3 stu+1|Il capo aspettava la polizia sull’isola di Leipsoi, in salotto. Nel covo c’erano le bandiere e l’elenco di tutti i conti pagati.
 -Tribunale speciale|1|us+8|rur+4 stu-4|In fretta, dietro un vetro. Gli avvocati ne parlano ancora.
 -Vantarsene in televisione ogni sera|-1|ch+.05|cet-1 rur+1|Era un incidente, lo sanno tutti. Ma siete voi quelli con il microfono.
-@2004|2|eco|I Giochi tornano a casa|Mancano due mesi e il tetto dello stadio non c’è ancora. Il conto è già il doppio del previsto. Il Comitato olimpico ha acceso il «semaforo giallo».|011
+@2004|1|eco|I Giochi tornano a casa|Mancano due mesi e il tetto dello stadio non c’è ancora. Il conto è già il doppio del previsto. Il Comitato olimpico chiama ogni mattina.|011
 -Finire tutto, a ogni costo|5|t1.4x4 gp+.03 dem+.4|cet+5 imp+4 gio+3|La vernice si asciuga durante la cerimonia. È bellissima. Vent’anni dopo nella piscina olimpica nuoteranno le rane.
 -Finire, con impianti da smontare|3|t.8x4 dem+.3|cet+3 stu+2 imp-1|Tribune di legno e tubi. Meno maestose, ma nessuna rana.
 -Controlli sugli appalti|-1|t.9x4 pul+.12|cet+1 imp-4|Si arriva con un giorno di ritardo sulla scherma. I giudici arrivano con dieci anni di ritardo sugli appalti.
@@ -21006,7 +21006,7 @@ A.add('GR',{nome:'Grecia',da:1974,
  debito:[[1978,22],[1981,27],[1985,47],[1990,73],[1993,100],[1996,101],[2000,105],[2005,107],[2008,109],[2010,147],[2018,186],[2020,209],[2023,164],[2025,148]],
  volti:[[1980,1,'ND','Georgios Rallidis'],[1981,3,'ND','Evangelos Averoglou'],[1982,1,'KES','Leonidas Kyrkakis'],[1984,2,'ND','Konstantinos Mitsakis'],[1991,1,'SYN','Maria Damanou'],[1993,3,'ND','Miltiadis Everis'],[1993,3,'SYN','Nikos Konstantinidis'],[1996,0,'PA','Kostas Simeonidis'],[1997,0,'ND','Kostas Karamanos'],[2004,0,'PA','Giorgos Papadreas'],[2008,0,'SY','Alexandros Petrou'],[2009,3,'ND','Antonis Samarakis'],[2012,0,'PA','Evangelos Venizelakis'],[2013,1,'KK','Dimitris Kouris'],[2015,1,'PA','Vangelis Theodorou'],[2016,0,'ND','Kostas Andreou'],[2021,3,'PA','Nikos Alexiou'],[2023,2,'SY','Stefanos Kassotis'],[2024,3,'SY','Sokratis Famellis']],
  fatti:FATTI,eventi:EV,
- guida:[['La storia lunga della Grecia','La legge elettorale premia chi arriva primo molto più di quanto dica il voto: nel 1974 il 54% vale 220 seggi su 300. Cambia nel 1989, nel 1990, nel 2007 e nel 2020. Destra sovranista ed estrema destra nascono nel 2012 solo se debito o disoccupazione sono fuori controllo. In Europa si entra nel 1981, nell’euro dal 2001 se i conti sono a posto.']]});
+ guida:[['La storia lunga della Grecia','La legge elettorale premia chi arriva primo molto più di quanto dica il voto: nel 1974 il 54% vale 220 seggi su 300. Cambia nel 1989, nel 1990, nel 2008 e nel 2020. Destra sovranista ed estrema destra nascono nel 2012 solo se debito o disoccupazione sono fuori controllo. In Europa si entra nel 1981, nell’euro dal 2001 se i conti sono a posto.']]});
 })();
 
 /* ===== Statistiche (v49) ===== */

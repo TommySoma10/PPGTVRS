@@ -456,7 +456,7 @@ ES1977:{base:'ES',label:'Spagna 1977',sub:'Il dittatore è morto da diciotto mes
   ['PNE','Partido Nacionalista de Euskadi','Juan Ajuriaga','Nazionalismo basco moderato','#0b7a3b',[2,3,-4],5,1.7,0,0,{only:['PV']}],
   ['EC','Esquerra Catalana','Heribert Barreda','Sinistra indipendentista catalana','#f2a516',[-4,-4,-4],3.5,.8,0,0,{only:['CT']}]],
  veto:{UP:['PC','EC'],PC:['UP'],PSE:['UP'],EC:['UP']},gov:{pm:'UD',cab:[],sup:[],sat:34}},
-PT1976:{base:'PT',label:'Portogallo 1976',sub:'Due anni fa i soldati hanno messo i garofani nei fucili. Da allora sei governi, un tentato golpe e mezzo milione di persone tornate dalle colonie. A mezzanotte entra in vigore la Costituzione, e il giorno dopo si vota.',
+PT1976:{base:'PT',label:'Portogallo 1976',sub:'Due anni fa i soldati hanno messo i garofani nei fucili. Da allora sei governi, un tentato golpe e mezzo milione di persone tornate dalle colonie. Entra in vigore la Costituzione, e lo stesso giorno si vota.',
  t0:-199,gdp:500,seats:263,elaw:'dhondtpt',rating:10,turn:.833,
  econ:{gpot:3.5,ustar:7,g:4,u:6.3,i:18,debt:28,avgR:6,pol:6.5,base:10,basePrem:150,rn:10,pit:17},keep:['ALT'],keepv:{ALT:{tgt:4.2,seats:5}},alias:{CDS:'AS',UPO:'BR'},amul:{CDS:.6},bx:{CD:{ALE:.7,SET:.55,LIS:.15,NOR:-.8,POR:-.4,ISO:-1.1},CDS:{NOR:.4,CEN:.3,ALE:-.8,SET:-.6},AS:{ISO:.5,NOR:.2,ALE:-.7,SET:-.4}},
  parties:[['PP','Partido Progressista','Mário Soeiro','Socialisti','#d0202e',[-3,-4,-5],6.5,36.6,116],
