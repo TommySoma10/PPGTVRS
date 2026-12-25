@@ -1,6 +1,6 @@
 import json,sys
 sys.path.insert(0,'.')
-from nomi_reali import L as LEAD,SCR,SIG,SSIG,ALT,SALT,COG,NOMI,TECN
+from nomi_reali import L as LEAD,SCR,SIG,SSIG,ALT,SALT,COG,NOMI,TECN,LUNGA
 from openpyxl import Workbook
 from openpyxl.styles import Font,PatternFill,Alignment
 from openpyxl.utils import get_column_letter
@@ -51,6 +51,11 @@ w4=wb.create_sheet('Scenari - partiti e leader');w4.append(['Scenario','Paese','
 for r in d['SP']:
     pr,ld=SCR.get(r[0],{}).get(r[2],('',''))
     w4.append([r[0],r[1],r[2],r[3],r[4],pr,ld,SSIG.get(pr,pr if len(pr)<=8 else '')])
+for k,L in LUNGA.items():
+    for sg,p,l,rp,rl,rs in L: w4.append([k+'LUNGA','La storia lunga',sg,p,l,rp,rl,rs])
+for k,n in d.get('LG',[]):
+    noti={x for r in w4.iter_rows(min_row=2,values_only=True) if r[0][:2]==k for x in (r[3],r[4]) if x}|{x for r in d['P'] if r[0]==k for x in (r[3],r[4])}
+    if n not in noti: print('SENZA NOME VERO nella storia lunga',k,n)
 style(w4,[10,16,8,34,26,34,26,12])
 # esponenti che possono succedere al leader: nome nel gioco (di fantasia, sempre lo stesso) e persona reale
 w5=wb.create_sheet('Altri esponenti');w5.append(['Paese o scenario','Sigla','Nome nel gioco','Nome reale'])

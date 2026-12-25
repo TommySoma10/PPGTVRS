@@ -1,0 +1,5 @@
+/* La storia lunga giocata da chi governa davvero: node bots/saga-brava.js index.html IT1948 UCD norm competente [legislature] [seme] [q|w] */
+const [,,file,cid,pid,diff='norm',st='competente',leg='17',seme='1',ritmo='q']=process.argv,fs=require('fs'),path=require('path');
+global.JOB={leg:+leg,seeds:1,da:+seme,cs:[cid],pid,sz:'',st,diff,modo:'camp',ritmo,saga:cid.slice(0,2)};const t0=Date.now();const cl=console.log;
+global.SEND=o=>o.forEach(x=>{cl(pid,diff,st,'s'+seme,'anni',x.yrs,'trim. da premier',x.qpm,'elezioni',x.el.length,'vinte',x.el.filter(e=>e.pm).length,'gradimento',x.app.toFixed(0),'fatti',x.saga?x.saga.st.filter(z=>z.ok).length+'/'+x.saga.st.length:'-','errori',x.err.length+x.unk.length,'sec',Math.round((Date.now()-t0)/1000),x.over||'');cl('  ',x.el.map((e,i)=>Math.round(e.v*100)+(e.pm?'*':e.in?'+':'')+(i&&x.el[i-1].me===e.me?'':'('+e.me+')')).join(' '));if(x.err.length)cl(x.err.join('\\n').slice(0,900));if(x.unk.length)cl('ignote',x.unk.slice(0,4))});
+require('../th.js')(path.resolve(file),'(function(){'+fs.readFileSync(path.join(__dirname,'cervello.js'),'utf8')+'})()');

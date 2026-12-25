@@ -1,0 +1,43 @@
+Storia lunga, Italia 1948-2026 (v168)
+
+Giocatore competente, Normale, ritmo trimestrale (* premier, + in maggioranza; tra parentesi il partito quando cambia; "persi" = congressi persi):
+UCD norm competente s3 anni 80 trim. da premier 123 elezioni 17 vinte 6 gradimento 55 fatti 26/38 errori 0 sec 131 
+   36(UCD) 38 50* 49* 45* 43* 30+ 37 47* 21(UCD/persi1) 13(X1/persi2) 12+ 7*(X2/persi3) 4 11(X2/persi4) 8+ 8+
+MSI norm competente s1 anni 80 trim. da premier 32 elezioni 17 vinte 1 gradimento 41 fatti 48/50 errori 0 sec 147 
+   3(MSI) 2 2 2 2 2 6 8 7 10 10 11 16 16 17 22* 14
+PRI norm competente s2 anni 80 trim. da premier 0 elezioni 17 vinte 1 gradimento 0 fatti 47/51 errori 0 sec 134 
+   3(PRI) 5+ 4 5 4+ 7+ 6 12+ 5+ 5+ 2(X3/persi1) 3+ 10+(UCD/persi1) 11 12+(UCD/persi2) 10 19*
+FL norm competente s1 anni 35.25 trim. da premier 40 elezioni 9 vinte 2 gradimento 55 fatti 9/12 errori 0 sec 48 
+   35(FL) 43 39 41 43* 48 43 51* 37
+
+Debito in % del PIL e conti, ogni sei anni, giocatore che non governa (due semi):
+1948 IT1948 deb 35.0 def 2.5 epoca -2.1 avgR 4.0 int 1.4 M.c
+1954 IT1948 deb 32.8 def 3.0 epoca -3.4 avgR 7.1 int 2.3 M.c
+1960 IT1948 deb 29.9 def 2.4 epoca -3.7 avgR 7.6 int 2.3 M.c
+1966 IT1948 deb 35.1 def 2.8 epoca -1.8 avgR 6.9 int 2.4 M.c
+1972 IT1948 deb 38.2 def 5.6 epoca 0.6 avgR 7.5 int 2.9 M.co
+1978 IT1976 deb 44.3 def 7.5 epoca 0.4 avgR 12.0 int 5.3 M.c
+1984 IT1976 deb 64.5 def 9.5 epoca -3.6 avgR 17.1 int 11.0 M
+1990 IT1976 deb 73.6 def 7.3 epoca -8.6 avgR 17.7 int 13.0 M
+1996 IT1994 deb 73.1 def 0.8 epoca -6.5 avgR 15.3 int 11.2 M
+2002 IT1994 deb 70.1 def 2.9 epoca -1.0 avgR 8.7 int 6.1 M.c
+2008 IT2008 deb 84.1 def 10.3 epoca 8.4 avgR 5.9 int 4.9 M.c
+2014 IT2013 deb 126.8 def 1.6 epoca -1.6 avgR 5.2 int 6.6 M.
+2020 IT2018 deb 136.5 def 8.6 epoca -6.6 avgR 5.0 int 6.9 M.
+fine 2025.75 null 34200
+1948 IT1948 deb 35.0 def 2.5 epoca -2.1 avgR 4.0 int 1.4 M.c
+1954 IT1948 deb 33.3 def 1.9 epoca -3.4 avgR 6.8 int 2.3 M.c
+1960 IT1948 deb 28.2 def 3.3 epoca -3.6 avgR 7.7 int 2.2 M.c
+1966 IT1948 deb 32.9 def 2.8 epoca -1.7 avgR 6.9 int 2.3 M.c
+1972 IT1948 deb 39.1 def 5.7 epoca 0.4 avgR 7.5 int 2.9 M.co
+1978 IT1976 deb 43.2 def 7.2 epoca -0.3 avgR 13.4 int 5.8 M.
+1984 IT1976 deb 62.2 def 9.5 epoca -2.8 avgR 17.2 int 10.7 M
+1990 IT1976 deb 75.3 def 7.0 epoca -8.6 avgR 17.6 int 13.2 M
+1996 IT1994 deb 77.8 def 1.0 epoca -6.8 avgR 15.0 int 11.7 M
+2002 IT1994 deb 68.3 def 3.0 epoca -1.0 avgR 8.9 int 6.1 M.c
+2008 IT1994 deb 81.9 def 12.9 epoca 11.8 avgR 5.9 int 4.8 M.
+2014 IT2013 deb 126.9 def 1.9 epoca -1.7 avgR 5.2 int 6.6 M.
+2020 IT2018 deb 146.8 def 6.2 epoca -6.9 avgR 5.0 int 7.4 M.
+fine 2025.75 null 35701
+
+«Un anno in avanti», 40 anni di gioco: UCD trimestrale 157 tocchi prima della pulizia, 110 dopo; US settimanale 396 e 114.

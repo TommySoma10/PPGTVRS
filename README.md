@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 167** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 168** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -668,3 +668,14 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Riquadri che si aprono** in Economia, Bilancio, Conti, Elettori, Ministri e nella campagna: da chiusi mostrano il dato che conta e, una volta aperti, restano aperti. Le spiegazioni lunghe stanno sotto «Come funziona».
 - **Azioni della campagna** divise in quattro famiglie, prima delle occasioni; un pulsante nasconde le descrizioni.
 - Misure prima e dopo: `bots/misura-v167-schermate.txt`. Prova: `node bots/prova-pulizia.js index.html`, che confronta ogni schermata con e senza pulizia.
+
+## v168 — La storia lunga: l'Italia dal 1948 a oggi
+
+- **Una partita unica** dalla prima elezione della Repubblica al 2026 (`more171.js` motore comune, `more172.js` dati dell'Italia). I nove scenari italiani diventano capitoli: cambiano prezzi, moneta, parole, collegi, numero dei parlamentari. I 62 scenari singoli e la partita di oggi restano identici (`bots/prova-saga-isola.js`).
+- **Storia viva:** circa 50 passaggi (scissioni, nascite, cambi di nome, fusioni, chiusure) alle date vere, ma solo se nella tua partita ci sono le condizioni. Se tocca al tuo partito decidi tu. La scheda «La storia lunga» in Quadro confronta la tua storia con quella vera.
+- **32 momenti d'epoca** dal 1950 al 2020, con referendum e leggi elettorali.
+- **Il testimone:** alle date dei cambi di leader, o dopo diciotto anni, il congresso propone un nome nuovo: cedere, restare, farne il vice.
+- **Conti dell'epoca:** il debito segue quello vero; le tue scelte lo portano sopra o sotto.
+- **Un anno in avanti ▸▸:** quattro trimestri con un tocco; si ferma per scelte, bilancio ed elezioni.
+- Nomi reali: foglio «Scenari - partiti e leader», righe `ITLUNGA` (`nomi_reali.py`, tabella `LUNGA`).
+- Prove: `bots/prova-saga.js`, `bots/prova-saga-schermo.js`, `bots/prova-saga-isola.js`, `bots/saga-brava.js`. Misure: `bots/misura-v168-saga.txt`.

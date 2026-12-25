@@ -52,7 +52,7 @@ const BN=%s;
 const live=()=>typeof S!=='undefined'&&S&&S.screen&&S.screen!=='setup'&&!S.preview&&S.cid;
 const ctx=()=>{try{if(live())return S.cid;if(typeof SETUP!=='undefined'&&SETUP.cid)return SETUP.cid}catch(e){}return null};
 /* il Paese della partita: uno scenario usa i nomi di allora, una città quelli del suo Paese */
-const keys=c=>{const x=typeof C!=='undefined'&&c?C[c]:null,n=x?(x.cc||(typeof S!=='undefined'&&S&&S.cid===c?CID():x.id)):null;return [c,n].filter((k,i,a)=>k&&D[k]&&a.indexOf(k)===i)};
+const keys=c=>{const x=typeof C!=='undefined'&&c?C[c]:null,n=x?(x.cc||(typeof S!=='undefined'&&S&&S.cid===c?CID():x.id)):null;const s=live()&&S.saga&&window.SAGA171&&SAGA171.DATI[S.saga.c];/* storia lunga: prima il capitolo di oggi, poi i nomi nati in mezzo, poi gli altri capitoli dal più vicino */const L=s?s.cap.map(z=>z[0]).sort((a,b)=>Math.abs((C[a].t0||0)-S.t)-Math.abs((C[b].t0||0)-S.t)):[];return [c,...(s?[S.saga.c+'LUNGA',...L]:[]),n].filter((k,i,a)=>k&&D[k]&&a.indexOf(k)===i)};
 const isOn=()=>ls.get(KEY)==='1';
 const isL=c=>!!c&&c.toLowerCase()!==c.toUpperCase();
 let _k=null,M=null,RX=null;
@@ -62,7 +62,7 @@ let NM=-1;window.REALRESET=()=>{_k=null};
 function build(){const c=ctx(),nm=live()?Object.keys(S.P).length:0;if(c===_k&&NM===nm&&M)return;_k=c;NM=nm;M=new Map();const put=(a,b,w)=>{if(!M.has(a))M.set(a,[b,w]);const A=a.toUpperCase();if(A!==a&&!M.has(A))M.set(A,[b.toUpperCase(),w])};
  ['Partiti e leader sono di fantasia ma ricalcano le famiglie politiche reali','Partiti e leader sono di fantasia, ricalcati su quelli dell’epoca','Partiti e candidati sono di fantasia, ricalcati su quelli dell’epoca','Partiti e leader sono di fantasia'].forEach(s=>put(s,(s.includes('candidati')?'Partiti e candidati':'Partiti e leader')+' hanno nomi reali, la vicenda è inventata',0));
  const own=keys(c),scen=own[0]&&own[0].length>2;/* nello scenario valgono solo i nomi di allora */
- (scen?own.slice(0,1):own).forEach(k=>D[k].forEach(x=>put(x[0],x[1],x[2]||0)));
+ (scen&&!(live()&&S.saga)?own.slice(0,1):own).forEach(k=>D[k].forEach(x=>put(x[0],x[1],x[2]||0)));
  const all=!live();Object.keys(D).forEach(k=>{if(!own.includes(k)&&(k.length===2||all))D[k].forEach(x=>{if(!x[2]&&x[0].length>=(scen?8:5))put(x[0],x[1],0)})});
  mine(c).forEach(n=>{const w=n.split(' ');[n,w[w.length-1]].forEach((x,i)=>{const h=M.get(x);if(h&&(!i||h[1])){M.delete(x);M.delete(x.toUpperCase())}})});
  RX=new RegExp([...M.keys()].sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&')).join('|'),'g')}
@@ -74,7 +74,7 @@ window.realText=function(s){if(!isOn()||!s)return s;build();return String(s).rep
 window.realApply=function(root){if(!isOn()||typeof document==='undefined'||!root)return 0;let n=0;const one=x=>{const p=x.parentElement;if(p&&p.closest('script,style,textarea'))return;const s=x.nodeValue;if(!s||s.length<4)return;const r=realText(s);if(r!==s){x.nodeValue=r;n++}};
  if(root.nodeType===3){one(root);return n}if(root.nodeType!==1)return 0;if(root.querySelectorAll)root.querySelectorAll('input[data-cus^="name:"],input[data-cus^="leader:"]').forEach(x=>{if(x===document.activeElement)return;const r=realText(x.value);if(r!==x.value)x.value=r});const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode())one(x);return n};
 /* sigle: non si sostituiscono nel testo (PL, EL, SY sarebbero ambigue), le dà il gioco quando scrive un partito */
-window.REALAB=p=>{if(!isOn())return null;const c=ctx(),k=c&&keys(c)[0];const m=k&&SG[k];if(!m||!m[p])return null;const q=C[c]&&(C[c].parties||[]).find(x=>x.id===p);return q||C[c]&&C[c].city?m[p]:null};
+window.REALAB=p=>{if(!isOn())return null;const c=ctx(),K=c?keys(c):[];if(live()&&S.saga){const z=K.find(k=>SG[k]&&SG[k][p]);return z?SG[z][p]:null}const k=K[0];const m=k&&SG[k];if(!m||!m[p])return null;const q=C[c]&&(C[c].parties||[]).find(x=>x.id===p);return q||C[c]&&C[c].city?m[p]:null};
 window.REALON=isOn;
 /* i possibili successori, sempre gli stessi: così ognuno ha la sua persona vera */
 window.BENCH137={all:p=>{const k=keys(S.cid)[0],b=k&&BN[k];return b&&b[p]||[]},

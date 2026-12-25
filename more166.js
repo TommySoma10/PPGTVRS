@@ -6,7 +6,7 @@ const brv=()=>Object.assign(BRV,old()?BR72:BR0);
 const _br=bundesrat;bundesrat=function(){brv();const v=_br.apply(this,arguments);if(old()){v.tot=41;v.no=41-v.yes;v.pass=v.yes>=21}return v};
 const _r=render;render=function(){brv();return _r.apply(this,arguments)};
 const _tx=MON135.tx;MON135.tx=function(h){let x=_tx.apply(this,arguments);if(old()&&typeof x==='string')x=x.replace('Bundesrat · 69 voti','Bundesrat · 41 voti').replace('devono avere 35 voti','devono avere 21 voti');return x};
-const FP=(k,d)=>{initForeign();S.fp[k]=clamp((S.fp[k]||50)+d,0,100)},UR=d=>S.unrest=clamp((typeof S.unrest==='number'?S.unrest:8)+d,0,100),MI=d=>S.mil=clamp((S.mil==null?62:S.mil)+d,5,98),P=()=>S.gov.pm,CH=v=>ch(P(),v);
+const FP=(k,d)=>{initForeign();S.fp[k]=clamp((S.fp[k]||50)+d,0,100)},UR=d=>S.unrest=clamp((typeof S.unrest==='number'?S.unrest:8)+d,0,100),MI=d=>S.mil=clamp((S.mil==null?62:S.mil)+d,5,98),P=()=>S.gov?S.gov.pm:null,CH=v=>S.gov&&S.P[P()]&&ch(P(),v);
 /* due referendum sull'indipendenza: 1995 No 50,6%; 2014 No 55,3% */
 function queb(b){const y=clamp(.51-b+gauss()*.018+(45-approval())*.0006,.35,.65);satG({rur:-1});if(y>.5){CH(-.7);E().dem-=2;M().prem+=160;satAll(-5);if(S.P.BQ)ch('BQ',.4);return 'Vince il Sì con il '+pct(y)+'. Il dollaro crolla in una notte. Dopo mesi di trattative si firma un nuovo patto: un Québec quasi sovrano, dentro una cornice comune.'}
  CH(b>.03?.12:.06);M().prem-=20;if(b>.03){M().cost+=.1;satG({rur:-2,cet:2})}return 'Vince il No con il '+pct(1-y)+'. Una folla immensa aveva riempito Montréal il venerdì prima per chiedere loro di restare. '+(1-y<.52?'Bastavano poche migliaia di voti e il Paese non c’era più.':'Per una generazione la domanda è chiusa. Forse.')}

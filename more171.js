@@ -1,0 +1,243 @@
+/* ===== v168: la storia lunga — un solo motore per tutti i Paesi =====
+   Una partita che parte dalla prima elezione utile e arriva a oggi. Gli scenari storici diventano capitoli: quando la data li raggiunge
+   cambia S.cid, e con lui lessico, prezzi, fatti dell'epoca, nomi reali. I partiti nascono, si dividono, si fondono e spariscono
+   solo se nel tuo Paese ci sono le condizioni; se tocca al tuo, scegli tu.
+   I dati di ogni Paese stanno in un modulo a parte: SAGA171.add('IT',{…}). */
+(function(){
+const DATI={},Q=(y,q)=>4*(y-2026)+(q||0),sg=()=>S&&S.saga&&DATI[S.saga.c]?S.saga:null,dt=()=>DATI[S.saga.c];
+const lerp=(a,b,f)=>a+(b-a)*f,J=o=>JSON.parse(JSON.stringify(o));
+/* ---------- 1) i capitoli: C[...] segue la partita e torna com'era quando si gioca altro ---------- */
+const PRI={};let sporco=null;
+const puro=k=>PRI[k]||(PRI[k]=J({regions:C[k].regions,veto:C[k].veto||{},econ:C[k].econ,mon:C[k].mon||null,gdp:C[k].gdp,cur:C[k].cur,seats:C[k].seats,seats2:C[k].seats2??null,est:C[k].est??null,sva:C[k].sva??null,name:C[k].name}));
+function pulisci(){if(!sporco)return;const c=C[sporco],p=J(puro(sporco));sporco=null;c.regions.forEach((r,i)=>{r.b=p.regions[i].b;r.seats=p.regions[i].seats;if(p.regions[i].sen!=null)r.sen=p.regions[i].sen});
+ c.veto=p.veto;Object.assign(c.econ,p.econ);if(p.mon)c.mon=p.mon;else delete c.mon;c.gdp=p.gdp;c.cur=p.cur;c.name=p.name;['seats','seats2','est','sva'].forEach(k=>{if(p[k]==null)delete c[k];else c[k]=p[k]})}
+/* valore di una tabella [[t,{…}],…] a una data, in proporzione tra i due punti vicini (geo = crescita composta) */
+function tra(T,t,geo){let i=0;while(i<T.length-1&&T[i+1][0]<=t)i++;const a=T[i],b=T[Math.min(i+1,T.length-1)],f=b[0]>a[0]?clamp((t-a[0])/(b[0]-a[0]),0,1):0,o={};
+ Object.keys(a[1]).forEach(k=>{const x=a[1][k],y=b[1][k];o[k]=y==null||typeof x!=='number'?x:geo?x*Math.pow(y/x,f):lerp(x,y,f)});return o}
+const NUM=['gpot','ustar','pit','rn'];
+function econT(d){if(d.econT)return d.econT;const L=d.cap.map(([k,t])=>[t,Object.fromEntries(NUM.map(n=>[n,puro(k).econ[n]]))]);(d.econ||[]).forEach(([y,o])=>L.push([Q(y),o]));L.sort((a,b)=>a[0]-b[0]);
+ L.forEach((x,i)=>NUM.forEach(n=>{if(x[1][n]==null)x[1][n]=n==='rn'?2.5:n==='pit'?2:L[Math.max(0,i-1)][1][n]}));return d.econT=L}
+function scena(){const s=sg();if(!s||!C[S.cid]){pulisci();return}
+ if(sporco&&sporco!==S.cid)pulisci();const d=dt(),c=C[S.cid],p=puro(S.cid),sz=puro(s.sz||S.cid);sporco=S.cid;
+ /* regioni: seggi della riforma in vigore, radicamento dei partiti che qui hanno un'altra sigla */
+ c.regions.forEach((r,i)=>{const q=sz.regions.find(x=>x.id===r.id);if(q){r.seats=q.seats;if(q.sen!=null)r.sen=q.sen}const b={...p.regions[i].b};S.plist.forEach(x=>{const k=conc(x);if(b[x]==null&&k!==x&&b[k]!=null)b[x]=b[k];if(b[x]==null){const v=radici(x,r.id);if(v!=null)b[x]=v}});r.b=b});
+ ['seats','seats2','est','sva'].forEach(k=>{if(sz[k]!=null)c[k]=sz[k]});
+ const V=J(p.veto);S.plist.forEach(x=>{const k=conc(x);if(k!==x&&V[k]&&!V[x])V[x]=V[k]});Object.keys(V).forEach(k=>{S.plist.forEach(x=>{const z=conc(x);if(z!==x&&V[k].includes(z)&&!V[k].includes(x))V[k].push(x)})});c.veto=V;
+ if(d.nome)c.name=d.nome;
+ if(S.t<0){Object.assign(c.econ,tra(econT(d),S.t))}
+ if(d.mon&&S.t<0){const m=tra(d.mon,S.t,1),eu=isEuro();const base=p.mon||d.monB;if(p.mon||!eu)c.mon={...base,k:m.k,gdp:Math.round(m.gdp)}}
+ if(window.MON135)MON135.sync()}
+/* un partito senza dati in questo capitolo tiene il radicamento dell'ultimo in cui c'era */
+function radici(x,r){const d=dt(),k=conc(x),L=d.cap.map(z=>z[0]);let i=L.indexOf(S.cid);for(let n=1;n<L.length;n++)for(const j of [i-n,i+n]){if(!L[j])continue;const q=puro(L[j]).regions.find(z=>z.id===r);if(q&&q.b&&q.b[k]!=null)return q.b[k]}return null}
+/* ---------- 2) chi è chi: la sigla nella partita e quella nei libri ---------- */
+const conc=x=>{const s=sg();return s&&s.al[x]||x};
+const loc=k=>{if(!S)return null;return S.plist.find(x=>conc(x)===k)||null};
+const refP=r=>{if(!r)return null;const [c,k]=r.split(':');return C[c]&&C[c].parties.find(p=>p.id===k)||null};
+const quota=p=>computeShares().nat[p]||0;
+/* porta un partito a una certa quota di voti */
+function metti(p,v){if(!S.P[p])return;v=clamp(v,.001,.9);for(let i=0;i<14;i++){const c=clamp(quota(p),1e-6,.999);S.P[p].base+=.95*(Math.log(v/(1-v))-Math.log(c/(1-c)))}}
+const vuoti=o=>(S.pollsters||[]).forEach(ps=>{if(ps.h&&ps.h[o]==null)ps.h[o]=gauss()*.005});
+/* identità di un partito dai dati: ref prende uno scenario, o aggiunge o corregge */
+const carta=f=>{const r=refP(f.ref)||{},o=f.o||{};return {name:o.name||r.name,leader:o.leader||r.leader,fam:o.fam||r.fam,color:o.color||r.color,sg:o.sg||null,pos:[...(o.pos||r.pos||[0,0,0])]}};
+function nasci(f,id,v){const o=carta(f);S.P[id]={id,...o,ch:o.ch||5,tgt:0,base:0,camp:{},gm:{},saga:1};if(!S.plist.includes(id))S.plist.push(id);S.rel[id]=S.rel[id]||0;S.seats[id]=S.seats[id]||0;if(S.sseats)S.sseats[id]=S.sseats[id]||0;
+ S.coal=S.coal.map(c=>c.filter(x=>x!==id)).filter(c=>c.length);S.coal.push([id]);vuoti(id);try{genProfile(S.P[id])}catch(e){}scena();
+ metti(id,v);return id}
+/* i voti si spostano: da = {sigla: parte dei suoi voti}; senza da vengono un po' da tutti */
+function parte(f,id){const n0=computeShares().nat;let v=0;const via={};Object.entries(f.da||{}).forEach(([k,w])=>{const x=loc(k);if(x){if(x===S.me&&f.k==='nasce')w*=.55;via[x]=n0[x]*(1-w);v+=n0[x]*w}});
+ if(f.v)v=Math.max(v,f.v/100);nasci(f,id,v);for(let i=0;i<4;i++){Object.entries(via).forEach(([x,w])=>metti(x,w));metti(id,v)}
+ const da=loc(Object.keys(f.da||{})[0]);if(da)seggi(da,id,f.mp==null?Object.values(f.da)[0]*.6:f.mp);return id}
+function seggi(a,b,q){[S.seats,S.sseats].forEach(m=>{if(!m)return;const n=Math.round((m[a]||0)*q);m[a]=(m[a]||0)-n;m[b]=(m[b]||0)+n});
+ if(S.gov&&S.gov.pm!==b&&!govPartners().includes(b)&&(S.gov.pm===a||govPartners().includes(a))&&q>.02&&(S.seats[b]||0)>0){S.gov.sup.push(b);S.gov.psat[b]=42}}
+function identita(p,f){const P=S.P[p],o=carta(f),old=P.name,v=quota(p);P.name=o.name;P.color=o.color||P.color;P.fam=o.fam||P.fam;P.ab=f.n&&f.n!==p?f.n:null;P.sg=o.sg||null;
+ if(p===S.me)P.pos=P.pos.map((x,i)=>Math.round((x+o.pos[i])/2));else{P.pos=o.pos.map(x=>clamp(Math.round(x),-10,10));if(o.leader&&f.capo!==0)P.leader=o.leader}
+ scena();metti(p,v);return old}
+const segna=(p,k)=>{const s=sg();if(!k||p===k)delete s.al[p];else s.al[p]=k};
+/* ---------- 3) i fatti ---------- */
+const IDX=()=>dt().fatti;
+const detto=(f,ok,x)=>{const s=sg();s.f[f.id]=ok?1:-1;if(!ok&&f.altro)f.altro();s.st.push({i:f.id,t:Math.max(S.t,Math.min(f.t,S.t+1)),ok:ok?1:0,x:x||''})};
+const avviso=(f,t,x)=>{logm(t+'.');newsAdd('event',{t,c:x||''},2.2);if(!f.piano)openModal({kind:'msg',kick:'La storia lunga',t,tx:x})};
+const P_=k=>{const x=loc(k);return x?S.P[x].name:null};
+/* testo: {PSI} diventa il nome che quel partito ha in questa partita */
+const testo=x=>String(typeof x==='function'?x():x||'').replace(/\{([A-Z0-9]+)\}/g,(m,k)=>P_(k)||(s=>s||'un partito')(nomeStorico(k)));
+const nomeStorico=k=>{for(const [c] of dt().cap){const p=refP(c+':'+k);if(p)return p.name}const f=IDX().find(z=>z.n===k);return f?carta(f).name:null};
+/* chi c'è davvero tra i protagonisti di un fatto */
+const chi=f=>f.k==='fonde'?[loc(f.a),loc(f.b)]:f.p?[loc(f.p)]:[];
+function esegui(f){const s=sg();
+ if(f.k==='scinde'){parte(f,f.n);if(f.f)f.f();return}
+ if(f.k==='nasce'){parte(f,f.n);if(f.f)f.f();return}
+ if(f.k==='cambia'){const p=loc(f.p);identita(p,f);segna(p,f.n);scena();if(f.f)f.f();return}
+ if(f.k==='fonde'){const a=loc(f.a),b=loc(f.b);if(a&&b)fondi(a,b,f);const p=loc(f.a)||loc(f.b);if(p&&(f.ref||f.o)&&!(p===S.me&&s.mio===f.id))identita(p,f);if(p)segna(p,f.n);scena();if(f.f)f.f();return}
+ if(f.k==='muore'){const p=loc(f.p);sciogli(p,f);if(f.f)f.f();return}
+ if(f.k==='colpo'){if(f.f)f.f()}}
+function fondi(a,b,f){const v=quota(a)+quota(b)*(f&&f.tieni||.92),io=S.me===a||S.me===b,capo=io?S.P[S.me].leader:null,pos=[...S.P[a].pos],mia=S.me===a;mergeParties(a,b,null,false);if(io){S.P[a].leader=capo;if(!mia)S.mps=[]}else S.P[a].pos=pos;delete sg().al[b];scena();metti(a,v);if(io)try{syncMPs()}catch(e){}}
+function sciogli(p,f){const n0=computeShares().nat,v=n0[p],V=Object.entries(f.verso||{}).map(([k,w])=>[loc(k),w]).filter(x=>x[0]&&x[0]!==p);const to=V.length?V.slice().sort((a,b)=>b[1]-a[1])[0][0]:null;
+ if(to){const pos=[...S.P[to].pos],ch0=S.P[to].ch;mergeParties(to,p,null,false);S.P[to].pos=pos;S.P[to].ch=ch0}
+ else{[S.seats,S.sseats].forEach(m=>{if(m){m.ALT=(m.ALT||0)+(m[p]||0);m[p]=0}});S.plist=S.plist.filter(x=>x!==p);S.coal=S.coal.map(c=>c.filter(x=>x!==p)).filter(c=>c.length);if(S.gov){S.gov.cab=S.gov.cab.filter(x=>x!==p);S.gov.sup=S.gov.sup.filter(x=>x!==p);delete S.gov.psat[p];if(S.gov.pm===p)S.gov.pm=govPartners().sort((a,b)=>(S.seats[b]||0)-(S.seats[a]||0))[0]||S.plist.slice().sort((a,b)=>(S.seats[b]||0)-(S.seats[a]||0))[0]}
+  if(S.landGov)Object.keys(S.landGov).forEach(r=>S.landGov[r]=S.landGov[r].filter(x=>x!==p))}
+ delete sg().al[p];scena();for(let i=0;i<3;i++)V.forEach(([x,w])=>metti(x,n0[x]+v*w))}
+/* passare alla guida di un altro partito, con la propria faccia */
+function vai(id,u){const old=S.me,capo=S.P[old].leader;S.me=id;S.P[id].leader=capo;try{S.P[old].leader=genName(old)}catch(e){}
+ S.mps=[];try{syncMPs()}catch(e){}S.unity=u||70;S.coal=S.coal.map(c=>c.filter(x=>x!==id)).filter(c=>c.length);S.coal.push([id]);sg().mossa=S.t;const pos=S.P[id].pos;(S.cur||[]).forEach((c,i)=>{c.pos=pos.map(x=>i===2?x:clamp(Math.round(x*(i?1.4:.5)),-10,10));c.sat=64});scena()}
+/* ---------- 4) le scelte quando la storia bussa alla tua porta ---------- */
+const mio=f=>chi(f).includes(S.me);
+function scelte(f){const n=()=>carta(f).name;
+ if(f.k==='scinde')return [
+  ['Trattenerli a ogni costo',()=>{const ok=RNG()<.22+S.unity/170;if(ok){S.unity=clamp(S.unity-6,0,100);ch(S.me,-.1);detto(f,false,'li hai trattenuti');return 'Notti di riunioni, un posto in direzione per ciascuno e un documento che non dice niente. Restano tutti. La storia, qui, prende un’altra strada.'}
+    esegui({...f,da:Object.fromEntries(Object.entries(f.da).map(([k,w])=>[k,w*1.15]))});S.unity=clamp(S.unity-8,0,100);detto(f,true,'hai provato a fermarli');return 'Non basta. Se ne vanno sbattendo la porta, e portano via più gente del previsto: nasce '+n()+'.'}],
+  ['Lasciarli andare',()=>{esegui(f);S.unity=clamp(S.unity+9,0,100);detto(f,true,'li hai lasciati andare');return 'Vi salutate con freddezza. Nasce '+n()+'. Chi resta la pensa allo stesso modo, ed è già qualcosa.'}],
+  ['Andare con loro',()=>{esegui({...f,da:Object.fromEntries(Object.entries(f.da).map(([k,w])=>[k,Math.min(.6,w*1.35)]))});const old=S.P[S.me].name;vai(f.n,78);detto(f,true,'hai guidato la scissione');return 'Ti alzi, prendi il cappotto e metà della sala si alza con te. Da oggi guidi '+S.P[S.me].name+'. '+old+' va avanti senza di te.'}]];
+ if(f.k==='cambia')return [
+  [f.si||'Cambiare nome e simbolo',()=>{const old=S.P[S.me].name;esegui(f);const v=quota(S.me);S.unity=clamp(S.unity-7,0,100);metti(S.me,v*(f.guad||1.06));detto(f,true,'hai cambiato nome');return 'Si vota per alzata di mano, qualcuno piange. '+old+' diventa '+S.P[S.me].name+', un po’ più vicino ai tempi. I vecchi iscritti riconsegnano la tessera, qualcuno nuovo la prende.'}],
+  [f.no2||'Restare quello che siamo',()=>{const v=quota(S.me);segna(S.me,f.n);S.unity=clamp(S.unity+7,0,100);metti(S.me,v*(f.perd||.94));scena();detto(f,false,'hai tenuto il vecchio nome');return 'Il nome non si tocca. In sala cantano, fuori molti scuotono la testa. La storia vera andò diversamente.'}]];
+ if(f.k==='fonde'){const o=chi(f).find(x=>x&&x!==S.me);return [
+  ['Fondersi',()=>{esegui(f);S.unity=clamp(S.unity-6,0,100);detto(f,true,'hai unito i due partiti');return 'Due sedi, due casse, due inni: da domani uno solo. '+S.P[S.me].name+' ha '+(S.seats[S.me]||0)+' deputati e tu sei alla guida.'}],
+  ['Restare da soli',()=>{S.unity=clamp(S.unity+5,0,100);detto(f,false,'hai rifiutato la fusione');if(o)try{bump(S.me,o,-6)}catch(e){}return 'Meglio piccoli che annacquati, dici. '+(o?pn(o)+' ci resta male.':'')+' La fusione dei libri di storia qui non avviene.'}],
+  ['Solo un’alleanza',()=>{detto(f,false,'hai scelto l’alleanza, non la fusione');if(o){S.coal=S.coal.map(c=>c.filter(x=>x!==S.me&&x!==o)).filter(c=>c.length);S.coal.push([S.me,o]);try{bump(S.me,o,8)}catch(e){}}return 'Stesse liste, due tessere. '+(o?'Con '+pn(o)+' ci si presenta insieme e poi si vede.':'')}]]}
+ if(f.k==='muore'){const V=Object.keys(f.verso||{}).map(loc).filter(x=>x&&x!==S.me&&portata(x))[0];return [
+  ['Resistere',()=>{const v=quota(S.me);metti(S.me,v*.86);S.unity=clamp(S.unity+4,0,100);detto(f,false,'non hai chiuso il partito');return 'La sede resta aperta, con meno sedie e la stessa targa. Nella storia vera, in questi mesi, il partito chiudeva.'}],
+  ['Rifondarlo con facce nuove',()=>{const P=S.P[S.me],v=quota(S.me);P.name=/^Nuov/.test(P.name)?P.name:(/^(Unione|Lega|Sinistra|Alleanza|Socialdemocrazia|Democrazia|Rete|La )/.test(P.name)?'Nuova ':'Nuovo ')+P.name.replace(/^(Il|La) /,'');P.ch=clamp(P.ch+.7,0,10);S.unity=clamp(S.unity-12,0,100);metti(S.me,v*.97);scena();detto(f,false,'hai rifondato il partito');return 'Fuori i volti di sempre, dentro trentenni e un nome ripulito: '+P.name+'. Metà degli iscritti storici non si presenta.'}]].concat(V?[
+  ['Confluire in '+pn(V),()=>{const n=pn(V);const v=quota(S.me);sg().mio=f.id;const old=S.P[S.me].name;fondi(V,S.me,{tieni:.75});S.unity=52;scena();detto(f,true,'sei confluito in '+n);return old+' chiude. Porti in dote voti e uomini, e nel giro di un congresso la guida di '+n+' è tua. Non tutti applaudono.'}]]:[])}
+ return [['Avanti',()=>{esegui(f);detto(f,true);return ''}]]}
+/* un partito nuovo che promette: puoi lasciare il tuo, ma la gente se lo ricorda */
+/* si cambia partito solo verso casa di gente che la pensa in modo simile, e si prende la guida solo di partiti alla tua portata */
+const vicino=(a,b)=>a&&b&&dist3(a,b)<=5;
+const portata=p=>p&&S.P[p]&&vicino(S.P[p].pos,me().pos)&&quota(p)<=Math.max(.06,quota(S.me)*3);
+const puoi=f=>f.casa&&(sg().mossa==null||S.t-sg().mossa>=40)&&vicino((carta(f)||{}).pos,me().pos);
+const casa=f=>[['Buona fortuna a loro',()=>{return 'Mandi un telegramma di auguri. Da domani è un avversario in più.'}],
+ ['Lasciare tutto e guidarlo tu',()=>{const id=loc(f.n);if(!id)return '';const old=S.P[S.me].name;vai(id,58);S.P[id].ch=clamp(S.P[id].ch-.4,0,10);sg().st[sg().st.length-1].x='sei passato alla sua guida';return 'Lasci '+old+' con una lettera di mezza pagina. I giornali contano quante volte hai detto «mai». Ora guidi '+S.P[id].name+'.'}]];
+const eid=f=>'sg_'+f.id;
+function registra(d){d.fatti.forEach(f=>{if(evById(eid(f)))return;f.t=Q(f.y,f.q);
+ GEV.push({id:eid(f),cat:'par',cond:()=>false,t:f.h,tx:()=>testo(f.x),get ch(){return S&&S.saga&&S.saga.ap===f.id?S.saga.ap2?casa(f):scelte(f):scelte(f)}})})}
+const apri=(f,due)=>{const s=sg();s.ap=f.id;s.ap2=due?1:0;const id=eid(f);if(S.modal)S.queue.push({kind:'evq',id,ek:'x'});else openEvent(evById(id),'x')};
+/* si può ancora scegliere una volta sola: la risposta data resta */
+function passo(){const s=sg();if(!s||S.over||(S.regime&&S.regime!=='dem'))return;
+ for(const f of IDX()){if(s.f[f.id]||f.t>S.t+1)continue;
+  if(s.ap===f.id&&(S.modal&&S.modal.id===eid(f)||S.queue.some(q=>q.id===eid(f))))return;
+  const ci=f.k==='fonde'?chi(f).filter(Boolean).length>=1&&loc(f.a)!==loc(f.b):f.p?!!loc(f.p):true,gia=f.n&&f.k!=='cambia'&&f.k!=='fonde'&&loc(f.n);
+  if(!ci||gia){if(gia)s.f[f.id]=2;else if(f.non===''||f.piano)s.f[f.id]=-1;else detto(f,false,'mancava il protagonista');continue}
+  let ok=true;try{ok=!f.se||f.se()}catch(e){console.log('171 se',f.id,e.message)}
+  if(!ok){if(S.t>f.t+(f.fino||4)){if(f.non===''){s.f[f.id]=-1;continue}detto(f,false,testo(f.non)||'non c’erano le condizioni');if(f.non)avviso({piano:f.k!=='colpo'&&!f.casa},'Non succede: '+f.h.toLowerCase(),testo(f.non))}continue}
+  if(mio(f)&&f.k!=='colpo'&&f.k!=='nasce'){if(f.k==='fonde'&&chi(f).filter(Boolean).length<2){esegui(f);detto(f,true);continue}apri(f);return}
+  const x=testo(f.x);esegui(f);detto(f,true);
+  if(puoi(f)&&loc(f.n)&&loc(f.n)!==S.me&&!(S.gov&&S.gov.pm===S.me)){apri(f,1);logm(f.h+'.');newsAdd('event',{t:f.h,c:''},2.2);return}
+  avviso(f,f.h,x)}}
+/* i volti: chi guida i partiti cambia alle date dei libri, se il partito c'è e non è il tuo */
+function volti(){const s=sg();(dt().volti||[]).forEach(([y,q,k,n],i)=>{const t=Q(y,q);if(S.t<t||S.t>t+3||(s.v=s.v||{})[i])return;s.v[i]=1;const p=loc(k);if(!p||S.P[p].leader===n)return;if(p===S.me){testimone(n);return}const o=S.P[p].leader;S.P[p].leader=n;S.P[p].ch=clamp(4.8+RNG()*1.6,0,10);try{genProfile(S.P[p])}catch(e){}logm('Cambio di leader: '+n+' sostituisce '+o+' alla guida di '+S.P[p].name+'.')})}
+/* ---------- il testimone: nessuno guida un partito per ottant'anni ---------- */
+const mioNome=()=>{const a=SETUP.me154;return !!(a&&a.n&&me().leader===a.n)||S.saga.io===me().leader};
+function testimone(n){const s=sg();if(!S.P[S.me]||S.P[S.me].np||!S.plist.includes(S.me))return;s.nuovo=n;s.capoT=S.t;openEvent(evById('sg_volto'),'x')}
+function guida(){const s=sg(),l=me()&&me().leader;if(!l)return;if(s.capo!==l){s.capo=l;s.capoT=S.t;return}const v=S.t-(s.capoT||S.t),d=dt().volti||[];if(v<72||S.modal||S.elecT-S.t<2)return;
+ if(d.some(([y,q,k])=>loc(k)===S.me&&Q(y,q)>S.t&&Q(y,q)-S.t<12))return;testimone(genName())}
+const passaA=n=>{const o=me().leader;me().leader=n;S.saga.capo=n;S.saga.capoT=S.t;me().ch=clamp(5+RNG()*1.8,0,10);try{genProfile(me())}catch(e){}logm('Passaggio del testimone: '+n+' prende il posto di '+o+'.');return o};
+GEV.push({id:'sg_volto',cat:'par',cond:()=>false,t:'Il passaggio del testimone',tx:()=>{const s=S&&S.saga;return s?me().leader+' guida il partito da tempo, e nelle sezioni gira un altro nome: '+s.nuovo+'. Il congresso è convocato.':''},get ch(){const s=S&&S.saga;if(!s)return [];const n=s.nuovo||'';return [
+ ['Lasciare il posto a '+n,()=>{const o=passaA(n);S.unity=clamp(S.unity+7,0,100);if(S.rival)S.rival.str=clamp(S.rival.str-25,0,100);return o+' saluta dal palco e riceve l’applauso più lungo della sua vita. Da domani tratti, voti e comizi passano da '+n+'. La strategia resta tua.'}],
+ ['Restare ancora',()=>{initRival();S.rival.name=n;S.rival.str=clamp(S.rival.str+30,0,100);S.unity=clamp(S.unity-6,0,100);ch(S.me,-.3);return n+' stringe le mani in fondo alla sala e conta i delegati. Il congresso lo vinci tu, ma da stasera hai uno sfidante vero.'}],
+ ['Farne il tuo vice',()=>{const ok=RNG()<.35+S.unity/200;S.unity=clamp(S.unity+(ok?4:-3),0,100);if(ok){S.saga.capoT=S.t-52;return n+' accetta. Tra qualche anno toccherà a lui o a lei, e lo sapete tutti e due.'}initRival();S.rival.name=n;S.rival.str=clamp(S.rival.str+18,0,100);return n+' ringrazia e rifiuta: «Non faccio il vice a nessuno». Esce dalla sala con metà dei giovani.'}]]}});
+/* ---------- i conti dell'epoca: il debito vero come vento, le tue scelte come timone ---------- */
+function debT(d){if(d.debT)return d.debT;const L=d.cap.map(([k,t])=>[t,{d:puro(k).econ.debt}]);(d.debito||[]).forEach(([y,v])=>L.push([Q(y),{d:v}]));L.push([0,{d:puro(d.oggi||sg().c).econ.debt}]);return d.debT=L.sort((a,b)=>a[0]-b[0])}
+function epoca(){const s=sg();if(!s||S.t>=0||!C[S.cid])return 0;const d=dt(),c=C[S.cid],e=E(),T=debT(d),a=tra(T,S.t).d,b=tra(T,Math.min(0,S.t+4)).d;
+ const serve=b-a+a*(c.econ.gpot+(c.econ.pit||2))/100,sp=Object.keys(SPEND).reduce((x,k)=>x+c.spend[k],0),en=Object.keys(TAX).reduce((x,k)=>x+c.tax[k],0)+c.tax.tal;
+ return clamp(serve-(e.avgR*(a*.25+e.debt*.75)/100+sp-en),-9,14)}
+const _edE=econDerived;econDerived=function(){_edE.apply(this,arguments);try{const s=sg();if(s&&S.t<0){const v=epoca(),e=E();e.epoca=v;e.spend+=v;e.def+=v}else if(S&&S.econ)S.econ.epoca=0}catch(x){}};
+/* le leggi vecchie, nei decenni, diventano normale amministrazione: i governi altrui restano vicini ai conti veri, i tuoi se ne allontanano */
+const assorbi=()=>{const m=M(),k=S.gov&&S.gov.pm===S.me?.965:.86;m.cost*=k;m.rev*=k;m.gpot*=.99;m.ustar*=.99};
+/* ---------- 5) il vento: gli avversari tendono ai risultati veri, corretti da quanto la tua storia è diversa ---------- */
+function bersagli(t){const V=dt().voti;let i=0;while(i<V.length-1&&V[i+1][0]<=t)i++;const a=V[i],b=V[Math.min(i+1,V.length-1)],f=b[0]>a[0]?clamp((t-a[0])/(b[0]-a[0]),0,1):0,o={};
+ new Set([...Object.keys(a[1]),...Object.keys(b[1])]).forEach(k=>{const x=a[1][k],y=b[1][k];o[k]=(x==null?y:y==null?x:lerp(x,y,f))/100});return o}
+function vento(){const d=dt(),s=sg(),n=computeShares().nat,B=bersagli(S.t),ids=S.plist.filter(p=>!S.P[p].fixed&&(n[p]||0)>0);const T={};let sm=0;
+ ids.forEach(p=>{const k=conc(p);let v=B[k];(s.so&&s.so[p]||[]).forEach(z=>{if(!loc(z)&&B[z]!=null)v=(v||0)+B[z]});if(v==null||p===S.me)v=p===S.me?n[p]:k==='ALT'?.03:n[p];else if(d.spinta&&d.spinta[k])v*=clamp(d.spinta[k](),.55,1.6);T[p]=Math.max(.002,v)});
+ const io=n[S.me]||0,ot=ids.filter(p=>p!==S.me).reduce((a,p)=>a+T[p],0)||1;
+ ids.forEach(p=>{if(p===S.me)return;const v=T[p]/ot*(1-io);S.P[p].base+=clamp(.1*Math.log(v/Math.max(n[p],1e-4)),-.2,.2)});
+ /* le basi non scivolano tutte insieme nel tempo */
+ const m=ids.reduce((a,p)=>a+S.P[p].base,0)/ids.length;if(Math.abs(m)>.5)S.plist.forEach(p=>S.P[p].base-=m)}
+/* ---------- 6) il capitolo nuovo ---------- */
+/* chi manca perché la tua storia è diversa non ricompare da solo */
+const visto=k=>{const v=dt().voti.find(x=>x[1][k]!=null);return !!v&&S.t-v[0]>16};
+function capitolo(){const s=sg(),d=dt();let k=null;for(const [c,t] of d.cap)if(S.t>=t)k=c;if(!k||k===S.cid)return;
+ const e=E(),yld=e.yld,sh=computeShares().nat,eu=isEuro();pulisci();S.cid=k;if(S.intl)S.intl.euro=eu?1:0;scena();
+ S.plist.slice().forEach(p=>{const r=refP(k+':'+conc(p));if(!r||S.P[p].fixed||S.P[p].np||p===S.me)return;const P=S.P[p];if(P.name!==r.name&&!(s.st.some(x=>x.ok===0&&IDX().some(f=>f.id===x.i&&f.n===conc(p))))){logm(P.name+' ora si chiama '+r.name+'.');P.name=r.name;P.color=r.color||P.color}
+  P.leader=r.leader;P.fam=r.fam||P.fam;P.pos=P.pos.map((x,i)=>Math.round((x+r.pos[i])/2))});
+ if(d.auto!==0)C[k].parties.forEach(r=>{if(r.np||r.fixed||loc(r.id)||S.P[r.id]&&S.plist.includes(r.id)||IDX().some(f=>f.n===r.id)||visto(r.id))return;nasci({ref:k+':'+r.id},r.id,Math.min(.03,(r.tgt||1)/100));logm('Nasce '+r.name+'.')});
+ const nw=computeShares().reg;if(S.regColor)C[k].regions.forEach(r=>{if(!S.regColor[r.id]&&nw[r.id])S.regColor[r.id]=Object.keys(nw[r.id]).sort((a,b)=>nw[r.id][b]-nw[r.id][a])[0]});
+ for(let i=0;i<3;i++)S.plist.forEach(p=>{if(!S.P[p].fixed&&sh[p])metti(p,sh[p])});
+ econDerived();M().prem+=(yld-E().yld)*100;econDerived();
+ s.cap=(s.cap||0)+1}
+/* il numero dei parlamentari segue le riforme, a meno che non l'abbiate già cambiato voi */
+function camere(){const s=sg(),d=dt();for(const [y,q,k,c] of d.camere||[]){const t=Q(y,q);if(S.t<t||s.szt>=t)continue;s.szt=t;if(c&&!c())continue;const a=puro(s.sz||d.cap[0][0]),b=puro(k),x=S.const;if(x.sizeC!==a.seats)continue;s.sz=k;scena();x.sizeC=b.seats;if(b.seats2!=null)x.sizeS=b.seats2-(b.sva||0);
+  if(a.seats!==b.seats)logm('Dalle prossime elezioni la Camera avrà '+b.seats+' deputati'+(b.seats2?' e il Senato '+(b.seats2-(b.sva||0))+' senatori':'')+'.')}}
+/* ---------- 7) il trimestre ---------- */
+let VELOCE=false;
+function memoria(){const s=sg();s.g=s.g||{};const G=S.gov?[S.gov.pm,...S.gov.cab]:[];S.plist.forEach(p=>{const k=conc(p);s.g[k]=(s.g[k]||0)*.99+(G.includes(p)?.01:0)});
+ if(S.log.length>260)S.log.length=260;if(S.t>=0&&!s.oggi){s.oggi=1;const si=s.st.filter(x=>x.ok).length,no=s.st.length-si;logm('La storia lunga arriva ai giorni nostri.');openModal({kind:'msg',kick:'La storia lunga',t:'Sei arrivato a oggi',tx:'Dal '+dt().da+' sono passate '+S.stats.elections+' elezioni. Dei '+s.st.length+' passaggi della storia dei partiti, '+si+' sono avvenuti come nei libri e '+no+' no. Hai guidato il governo per '+Math.round(S.stats.qPM/4)+' anni. Da qui in avanti il futuro è scritto solo da te.'})}}
+const _eq=endQuarter;
+endQuarter=function(){const s=sg();if(!s)return _eq.apply(this,arguments);let r;
+ try{scena();if(S.screen==='gov'||S.screen==='ai'){capitolo();camere();passo()}}catch(e){console.log('171a',e.message)}
+ /* la legge elettorale cambia alle date della storia, non per capriccio di un governo altrui */
+ const ek=CID(),eo=ELOPT[ek],fr=S.t<0&&eo&&!(S.gov&&S.gov.pm===S.me);if(fr)ELOPT[ek]=[S.elaw];
+ try{r=_eq.apply(this,arguments)}finally{if(fr)ELOPT[ek]=eo}
+ try{if(sg()&&!S.over){scena();if(S.screen==='gov'||S.screen==='ai'){vento();volti();guida();memoria();if(S.t<0)assorbi()}econDerived()}}catch(e){console.log('171b',e.message)}
+ return r};
+/* due volte fuori dal Parlamento: in una storia di ottant'anni non è la fine, è un bivio */
+const casaV=()=>S.plist.filter(p=>p!==S.me&&!S.P[p].np&&!S.P[p].fixed&&(S.seats[p]||0)>4&&vicino(S.P[p].pos,me().pos)&&quota(p)<.16).sort((a,b)=>dist3(S.P[a].pos,me().pos)-dist3(S.P[b].pos,me().pos))[0];
+GEV.push({id:'sg_chiude',cat:'par',cond:()=>false,t:'La sede costa più dei voti',tx:()=>'Per due elezioni di fila nessun seggio. Il tesoriere ha messo sul tavolo le chiavi, la bolletta della luce e tre strade.',get ch(){const v=S&&S.saga&&casaV();return [
+ ['Resistere: ancora una legislatura',()=>{S.unity=clamp(S.unity-6,0,100);const q=quota(S.me);metti(S.me,Math.max(q,.012));return 'Si taglia il telefono, si tiene il ciclostile. Tra i pochi rimasti nasce quella testardaggine che a volte, dopo anni, diventa un partito.'}]].concat(v?[
+ ['Portare tutti in '+pn(v),()=>{const o=me().name,n=pn(v);fondi(v,S.me,{tieni:.6});S.unity=48;S.stats.noSeats=0;S.stats.noSeatMsg=0;return o+' chiude. In '+n+' entri dalla porta di servizio, e in un congresso confuso ne esci segretario. Metà del partito non ti ha votato.'}]]:[]).concat([
+ ['Chiudere qui la carriera',()=>{S.over={why:'La sede chiude, e tu con lei. Hai attraversato '+Math.round((S.t-S.saga.t0)/4)+' anni di storia.'};S.screen='over';return 'Consegni le chiavi al portiere. Ti chiede chi eri.'}]])}});
+const _cg=checkGameOver;checkGameOver=function(){if(sg()&&S.stats&&(S.stats.noSeats||0)>=(S.stats.hadSeats===0?3:2)){S.stats.noSeats=S.stats.hadSeats===0?2:1;S.stats.noSeatMsg=1;const id='sg_chiude';if(S.modal)S.queue.push({kind:'evq',id,ek:'x'});else openEvent(evById(id),'x')}return _cg.apply(this,arguments)};
+/* niente scissioni inventate: nella storia lunga i partiti hanno già una vita loro */
+const _as=aiSplits;aiSplits=function(){if(sg()&&S.t<0)return;return _as.apply(this,arguments)};
+const _ng=newGame;newGame=function(){pulisci();return _ng.apply(this,arguments)};
+function avvia(c){const d=DATI[c];S.saga={c,al:{...(d.al||{})},f:{},st:[],g:{...(d.gov0||{})},t0:S.t};if(d.inizio)d.inizio();scena();if(window.REALRESET)REALRESET()}
+const _r=render;render=function(){try{scena()}catch(e){console.log('171r',e.message)}return _r.apply(this,arguments)};
+/* ---------- 8) anni veloci ---------- */
+const _er=evRoll;evRoll=function(){const r=_er.apply(this,arguments);return VELOCE&&r?RNG()<.2:r};
+const gioco=()=>S&&(S.screen==='gov'||S.screen==='ai')&&!S.over;
+/* negli anni veloci le faccende ordinarie si risolvono da sole: il gruppo segue la linea del partito; leggi elettorali e riforme costituzionali restano a te */
+function sbriga(m,L){const via=()=>{if(S.modal===m){S.modal=null;if(S.queue.length)popModal()}return S.modal!==m};
+ if(m.kind==='voto136'){try{renderModal()}catch(e){}if(S.modal!==m)return true;if(m.src==='elec'||m.src==='cost')return false;act('voto136',m.nt||'a');return via()}
+ if(m.kind==='msg'){L.push([m.t]);act('mclose');return via()}
+ if(m.kind==='qsum'||m.kind==='vote'){act('mclose');return via()}
+ if(m.kind==='pers124'&&m.res==null)return via();
+ return false}
+function veloce(){if(!sg()||!gioco()||S.modal)return;const t0=S.t,rd=render,L=[];let perche='';const rit=S.wkmode;VELOCE=true;render=()=>{};
+ try{let n=0;while(n++<70&&gioco()&&!S.modal&&S.t<t0+4){const pm=S.gov&&S.gov.pm===S.me;if(pm&&S.t%4===3&&S.budgetT!==S.t){perche='C’è la legge di bilancio da approvare.';break}
+   if(!S.arc&&S.arcN!=null)S.arcN=Math.max(S.arcN,S.t*13+(S.wk||0)+16);if(rit==='w'&&!(S.wk>0))S.wkmode='q';const a=S.t;act('endq');if(!gioco())break;
+   let g=0;while(S.modal&&g++<30&&sbriga(S.modal,L));
+   S.queue=S.queue.filter(m=>m.kind!=='qsum'&&m.kind!=='vote'&&m.kind!=='pers124');if(S.modal){perche='Serve una tua decisione.';break}
+   if((S.pipe||[]).some(x=>typeof pipeNeedsMe==='function'&&pipeNeedsMe(x))){perche='Un provvedimento aspetta una tua decisione.';break}}
+ }finally{VELOCE=false;render=rd;if(S&&rit)S.wkmode=rit}
+ if(sg())S.saga.ril={a:t0,b:S.t,L:L.slice(0,9),p:perche||(S.screen==='campaign'?'Si torna alle urne.':'')};render()}
+/* ---------- 9) sullo schermo ---------- */
+function scheda(){const s=sg();if(!s)return '';const d=dt(),R=s.ril&&S.t-s.ril.b<1?s.ril:null,st=s.st.slice().reverse();
+ const rg=st.map(x=>{const f=IDX().find(z=>z.id===x.i);if(!f)return '';return '<div class="r171"><span class="chip '+(x.ok?'':'ko')+'">'+(x.ok?'Come nei libri':'Diverso')+'</span> <b>'+esc(f.h)+'</b> <small>'+seasonLabel(x.t).toLowerCase()+(x.x?' · '+esc(testo(x.x)):'')+'</small>'+(x.ok?'':'<small class="v171">Nella realtà: '+seasonLabel(f.t).toLowerCase()+'.</small>')+'</div>'}).join('');
+ return '<div class="card c171"><div class="row sp"><h3>La storia lunga</h3><span class="chip">'+(2026+Math.floor(S.t/4))+'</span></div>'+
+ (R?'<p class="l171" role="status"><b>'+(R.b>R.a?'Da '+seasonLabel(R.a).toLowerCase()+' a '+seasonLabel(R.b).toLowerCase():'Nello stesso trimestre')+'.</b> '+(R.L.length?R.L.map(x=>esc(x[0])).join(' · ')+'. ':'Mesi tranquilli. ')+esc(R.p)+'</p>':'')+
+ (S.t<0?'<button class="btn pri" data-a="veloce171" style="width:100%;margin-top:8px;justify-content:center">Un anno in avanti ▸▸</button><p class="l171 pic">Si ferma se serve una tua scelta, al bilancio e alle elezioni.</p>':'')+
+ (rg?'<details class="d171"><summary>La tua storia e quella vera <small>'+s.st.length+'</small></summary>'+rg+'</details>':'')+'</div>'}
+const testa=h=>{if(!sg()||S.tab!=='pan')return h;const k=scheda();const m=h.indexOf('<div class="dock"');return m>0?h.slice(0,m)+k+h.slice(m):h+k};
+const _rg=renderGov;renderGov=function(){return testa(_rg.apply(this,arguments))};
+const _ra=renderAI;renderAI=function(){return testa(_ra.apply(this,arguments))};
+const _sp=scenPanel;scenPanel=function(){let h=_sp.apply(this,arguments);const K=Object.keys(DATI);if(!K.length)return h;
+ const on=SETUP.saga;return '<div class="s171"><div class="row sp"><b>La storia lunga</b><span class="chip">novità</span></div><p class="l171">Una partita sola, dalla prima elezione a oggi. I partiti nascono, si dividono e spariscono mentre giochi, se nel tuo Paese ci sono le condizioni.</p>'+K.map(c=>'<button class="btn '+(on===c?'on':'')+'" aria-pressed="'+(on===c)+'" data-a="saga171" data-v="'+c+'">'+(window.flagSVG?flagSVG(c,13):'')+' '+esc(DATI[c].nome)+', dal '+DATI[c].da+' a oggi</button>').join('')+'</div>'+h};
+const _ac=act;act=function(a,v){
+ if(a==='saga171'){const d=DATI[v];if(!d)return;_ac('setc',d.cap[0][0]);SETUP.saga=v;render();return}
+ if(a==='setc'&&typeof SETUP!=='undefined')SETUP.saga=null;
+ if(a==='veloce171'){veloce();return}
+ const w=a==='start'&&SETUP.saga&&DATI[SETUP.saga]&&DATI[SETUP.saga].cap[0][0]===SETUP.cid?SETUP.saga:null,vecchio=S;
+ const r=_ac.apply(this,arguments);if(w&&S&&S!==vecchio&&!S.saga){avvia(w);if(S.screen!=='setup')render()}return r};
+/* sigle e successori veri anche per chi ha cambiato nome */
+if(window.REALAB){const _ab=REALAB;window.REALAB=p=>S&&S.saga&&S.P&&S.P[p]&&S.P[p].sg&&REALON()?S.P[p].sg:_ab(conc(p))||_ab(p)}
+if(window.BENCH137){const _b=BENCH137.all;BENCH137.all=p=>{const k=conc(p);const r=_b(k);return r&&r.length?r:_b(p)}}
+const st=typeof document!=='undefined'&&document.createElement?document.createElement('style'):null;
+if(st&&document.head){st.textContent='.s171{border:1.5px solid var(--accent);border-radius:14px;padding:12px;margin:0 0 12px}.s171 .btn{width:100%;min-height:46px;justify-content:center;margin-top:6px}.c171{margin-top:12px}.r171{border-top:1px solid var(--line);padding:9px 0;line-height:1.4}.r171 small{color:var(--muted)}.v171{display:block}.l171{margin:6px 0;line-height:1.45;font-size:15px}.l171.pic{font-size:13.5px;color:var(--muted)}.d171{margin-top:10px}.d171>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:700}';document.head.appendChild(st)}
+GUIDE131.push(()=>[['La storia lunga','Si sceglie tra gli scenari. È una partita unica dalla prima elezione a oggi: cambiano prezzi, moneta, leggi, parole e numero dei parlamentari. I partiti nascono, si dividono, si uniscono o chiudono alle date vere, ma solo se nel tuo Paese ci sono le condizioni. Se tocca al tuo partito decidi tu: cambiare nome, tenerlo, seguire chi se ne va, fonderti o restare solo. Se resti due volte senza seggi puoi resistere o portare tutti in un partito vicino. Ogni dieci anni puoi anche lasciare il tuo partito per guidarne uno appena nato, se la pensa come te.'],
+ ['Il testimone e i conti di un’epoca','Nella storia lunga nessuno guida un partito per sempre: a certe date il congresso propone un nome nuovo. Cedere il posto unisce il partito, restare crea uno sfidante. I conti pubblici seguono la storia vera: la voce «Spesa dell’epoca» in Conti dice quanto pesa. Le tue leggi e le tue manovre portano il debito sopra o sotto quello dei libri.'],
+ ['Il vento della storia','Ogni trimestre gli altri partiti si spostano un poco verso i risultati veri di quegli anni. Il tuo no: i tuoi voti dipendono solo da come giochi. Se la tua storia prende un’altra strada, il vento si adatta.'],
+ ['Un anno in avanti','Nella storia lunga, nel Quadro, il pulsante «Un anno in avanti» fa passare fino a quattro trimestri con pochi imprevisti. Il tuo gruppo vota secondo la linea del partito, tranne che su leggi elettorali e Costituzione. Si ferma per una scelta, per la legge di bilancio e per le elezioni. Il capitale politico oltre il massimo va perso.']].concat(S&&sg()&&dt().guida||[]));
+window.SAGA171={DATI,Q,loc,conc,quota,metti,sg,scena,pulisci,passo,avvia,capitolo,bersagli,veloce,testo,scheda,tolti:()=>sporco,parte,gov:k=>(sg()&&sg().g[k])||0,
+ add:(c,d)=>{DATI[c]=d;d.voti=d.voti.map(([y,q,o])=>[Q(y,q),o]);d.fatti.sort((a,b)=>Q(a.y,a.q)-Q(b.y,b.q));registra(d);
+  (d.eventi||[]).forEach(q=>{Object.defineProperty(q,'sc',{get(){return S&&S.saga&&S.saga.c===c&&(!q.se||q.se())?S.cid:'—'}});SC166.add(q)});SC166.sort()},
+ /* fatti del Paese scritti come nella v166: @anno|stagione|tema|titolo|testo|scelta IA    -scelta|gradimento|effetti|gruppi|esito */
+ leggi:(pre,raw,X)=>{const L=[];let q=null;raw.trim().split('\n').forEach(r=>{const f=r.slice(1).split('|');if(r[0]==='@'){const ai=f[5];q={id:pre+f[0]+f[1]+(L.some(z=>z.id===pre+f[0]+f[1])?'b':''),y:+f[0],t:Q(+f[0],+f[1]),cat:f[2],n:f[3],x:f[4],ai:p=>+ai[p.e<-2?0:p.e>2?2:1],ch:[]};L.push(q)}
+  else{const id=q.id,i=q.ch.length;q.ch.push([f[0],+f[1],()=>{const pu=/(?:^|\s)pul([-+][.\d]+)/.exec(f[2]||'');if(pu&&S.saga)S.saga.pul=(S.saga.pul||0)+ +pu[1];FX166((f[2]||'').replace(/(^|\s)pul[-+][.\d]+/,''),f[3]);const z=X&&X[id+':'+i];const o=z&&z();return typeof o==='string'?o:f[4]}])}});return L}};
+})();

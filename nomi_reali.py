@@ -249,3 +249,18 @@ TECN['AT2019']=('Brigitta Bierwald','Brigitte Bierlein')
 TECN['GR2012']=('Panagiotis Pikridis','Panagiotis Pikrammenos')
 TECN['CZ1998']=('Josef Tichovský','Josef Tošovský')
 TECN['RO1996']=('Nicolae Văcărescu','Nicolae Văcăroiu')
+
+# La storia lunga (v168): nomi che nascono tra un capitolo e l'altro. Paese -> (sigla, partito nel gioco, leader nel gioco, partito reale, leader reale, sigla reale). Date controllate su Wikipedia il 25/12/2026.
+LUNGA={'IT':[
+('PSU','','Pietro Nardini','','Pietro Nenni','PSI'),
+('PCL','','','','','PCI'),
+('PMP','Corona e Popolo','Gennaro Marittimi','Partito Monarchico Popolare','Achille Lauro','PMP'),
+('PNM','Unità Monarchica Italiana','Achille Laurenzi','Partito Democratico Italiano di Unità Monarchica','Alfredo Covelli','PDIUM'),
+('MR','','Leopoldo Piccini','','Leopoldo Piccardi','PR'),
+('UP','Socialisti di Unità Proletaria','Tullio Vecchini','Partito Socialista Italiano di Unità Proletaria','Tullio Vecchietti','PSIUP'),
+('SDI','','Mauro Tanassini','','Mario Tanassi','PSDI'),
+('PSD','Democratici per la Sinistra','Massimo Dallari','Democratici di Sinistra','Massimo D’Alema','DS'),
+('CI','Comunisti per l’Italia','Armando Cosso','Partito dei Comunisti Italiani','Armando Cossutta','PdCI'),
+('PPC','Il Girasole Democratico','Franco Rutolo','La Margherita','Francesco Rutelli','DL'),
+('UCD','','Amilcare Fantoni','','Amintore Fanfani',''),('UCD','','Alvise Mori','','Aldo Moro',''),('UCD','','Arnaldo Forlini','','Arnaldo Forlani',''),('UCD','','Ciro De Mitri','','Ciriaco De Mita',''),
+('PCL','','Luigi Longhi','','Luigi Longo',''),('PCL','','Alessio Natti','','Alessandro Natta',''),('PSD','','Piero Fassari','','Piero Fassino','')]}

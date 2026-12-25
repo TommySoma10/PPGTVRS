@@ -79,6 +79,7 @@ function tesTab(){
  tr.push(`<tr><td><b>Entrate totali</b></td><td class="r"><b>${f2(e.rev)}%</b></td><td class="r"><small>${mld2(e.rev)}</small></td></tr>`);
  h+=`<div class="card"><h3>Entrate</h3><table class="tbl"><tbody>${tr.join('')}</tbody></table></div>`;
  const sr=[];
+ if(e.epoca&&Math.abs(e.epoca)>=.05)sr.push(row('Spesa dell’epoca',(e.epoca>0?'+':'−')+f2(Math.abs(e.epoca))+'%',mld2(Math.abs(e.epoca)),'la storia vera spinge i conti: qui non decidi tu'));
  SKEYS().forEach(k=>{const dev=b[k];sr.push(row(E_(SPEND[k]),f2(c.spend[k]+b[k])+'%',mld2(c.spend[k]+b[k]),dev?`${dev>0?'+':'−'}${f2(Math.abs(dev))} rispetto al livello di partenza · servizi ${dev<-.1?'in peggioramento':dev>.1?'in miglioramento':''}`:'')) });
  if(M().cost)sr.push(row('Leggi in vigore',(M().cost>0?'+':'−')+f2(Math.abs(M().cost))+'%',mld2(Math.abs(M().cost))));
  const tmp=S.temp.reduce((a,t)=>a+t.c,0);if(tmp)sr.push(row('Misure temporanee',f2(tmp)+'%',mld2(tmp)));

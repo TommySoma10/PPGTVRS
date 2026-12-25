@@ -219,6 +219,10 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 168
+La storia lunga dell'Italia, 1948–2026, in una partita sola. Partite intere giocate da un giocatore capace a Normale: la DC governa 123 trimestri su 320 e crolla dopo il 1990; l'MSI parte dal 3% e arriva al governo una volta; il PRI resta quasi sempre sotto il 12%. Se governano gli altri il debito passa da 35% (1948) a 38 (1972), 64 (1984), 84 (2008) e 137 (2020).
+**Limiti:** PIL, prezzi e conti tra un capitolo e l'altro sono stime; il debito è preso da una fonte solo dal 2005; mancano alcune liste minori; la difficoltà della storia lunga non è stata tarata sulla tabella delle percentuali; «Un anno in avanti» si ferma ancora spesso, in media meno di due trimestri per tocco.
+
 ## Stato alla versione 167
 Pulizia delle schermate sul telefono (iPhone 13). La lista degli scenari aperta passa da circa 13.200 a circa 5.100 punti; Conti da 5,9 a 1,9 schermate, Elettori da 6,7 a 2,8, Bilancio da 5,2 a 3,1, Ministri da 4,4 a 1,9 (`bots/misura-v167-schermate.txt`). Nessun pulsante e nessuna parola persi in 9 Paesi e scenari.
 **Limiti:** non sono state riviste una per una le finestre degli eventi, i risultati elettorali e la formazione del governo; la chiarezza l'ha giudicata chi scrive guardando le foto, non un giocatore.
