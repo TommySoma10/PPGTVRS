@@ -1,5 +1,8 @@
 /* ===== v64: nuovi scenari storici ===== */
 (function(){
+/* Grecia: la legge del 1974 e quella, quasi senza premio, del 1989-90 (il metodo «pot» sta in more171.js) */
+ELAWS.grr={name:'Proporzionale rafforzata',desc:'I seggi vanno in proporzione, ma ai turni successivi del riparto passano solo i partiti più grandi: chi arriva primo prende molti più seggi dei suoi voti, chi arriva quarto molti meno.',uni:0,thr:.01,method:'pot',pr:'national'};
+ELAWS.gr89={name:'Proporzionale semplice',desc:'Seggi quasi uguali ai voti, senza premio: per governare da soli serve quasi la metà del Paese.',uni:0,thr:.01,method:'hare',pr:'national'};
 const UKV={SIP:['CON','REN'],LIB:['REN','CON'],LAB:['REN'],REN:['LAB','LIB','GRN','SIP','CYM'],CYM:['CON','REN'],GRN:['CON','REN']};
 const NEW={
 UK1997:{base:'UK',label:'Regno Unito 1997',sub:'Diciotto anni di governo conservatore sono al capolinea: scandali, divisioni sull’Europa e un leader laburista modernizzatore che promette un nuovo inizio. I laburisti sono largamente avanti in tutti i sondaggi.',
@@ -441,6 +444,36 @@ UK1979:{base:'UK',label:'Regno Unito 1979',sub:'Un inverno di scioperi ha lascia
   ['SIP','Scottish Independence Party','William Wolverton','Indipendentisti scozzesi','#d9c22e',[-2,-3,-4],3.5,1.6,11,0,{only:['SC']}],
   ['CYM','Cymru Rydd','Gwynfor Ellis','Indipendentisti gallesi','#2f7d4a',[-4,-4,-4],3.5,.4,3,0,{only:['WA']}]],
  veto:{REN:['*'],SIP:['REN'],LIB:['REN'],LAB:['REN','CON'],CON:['REN','LAB'],CYM:['CON','REN']},gov:{pm:'LAB',cab:[],sup:[],sat:22}},
+ES1977:{base:'ES',label:'Spagna 1977',sub:'Il dittatore è morto da diciotto mesi e il suo ultimo Parlamento ha votato la propria fine. Il partito comunista è legale da nove settimane. Dopo quarantuno anni si vota: nessuno sa quanto valgono i partiti, nemmeno i partiti.',
+ t0:-195,gdp:9200,elaw:'dhondt',rating:7,turn:.788,
+ econ:{gpot:3,ustar:6.5,g:2.8,u:5.3,i:24,debt:13,avgR:6.5,pol:8,base:12,basePrem:90,rn:13,pit:16},keep:['ALT'],keepv:{ALT:{tgt:8.5,seats:30,s:20}},alias:{UD:'UP',PSV:'PSE'},amul:{UD:.5,PSV:.5},bx:{UD:{CL:.4,GA:.45,CN:.55,CT:-.55,PV:-.75},PC:{CT:.65,MD:.25,AN:.2,GA:-.6,PV:-.4},UP:{GA:.2,CL:.2,CT:-.4},PSV:{MD:.9,VC:.2}},
+ parties:[['UD','Unión del Centro','Adolfo Suárdiz','Centristi della transizione','#f08a24',[2,2,-3],7.5,34.4,170,120],
+  ['PSE','Partido Socialista Español','Felipe Gonzalo','Socialisti','#e1251b',[-5,-5,-4],7,29.3,0,0],
+  ['PC','Partido Comunista Unido','Santiago Carreras','Comunisti','#a31d2d',[-8,-4,-1],5,9.3,0,0],
+  ['UP','Alianza Conservadora','Manuel Fraguas','Destra, ex ministri della dittatura','#1d6fb8',[4,8,5],4.5,8.2,150,67],
+  ['PSV','Socialistas de Cátedra','Enrique Tirado','Socialisti dei professori','#c2557a',[-5,-6,-4],6,4.5,0,0],
+  ['UC','Unitat Catalana','Jordi Pujadas','Centrodestra autonomista catalano','#1fb5a6',[2,1,-5],5.5,3.6,0,0,{only:['CT']}],
+  ['PNE','Partido Nacionalista de Euskadi','Juan Ajuriaga','Nazionalismo basco moderato','#0b7a3b',[2,3,-4],5,1.7,0,0,{only:['PV']}],
+  ['EC','Esquerra Catalana','Heribert Barreda','Sinistra indipendentista catalana','#f2a516',[-4,-4,-4],3.5,.8,0,0,{only:['CT']}]],
+ veto:{UP:['PC','EC'],PC:['UP'],PSE:['UP'],EC:['UP']},gov:{pm:'UD',cab:[],sup:[],sat:34}},
+PT1976:{base:'PT',label:'Portogallo 1976',sub:'Due anni fa i soldati hanno messo i garofani nei fucili. Da allora sei governi, un tentato golpe e mezzo milione di persone tornate dalle colonie. A mezzanotte entra in vigore la Costituzione, e il giorno dopo si vota.',
+ t0:-199,gdp:500,seats:263,elaw:'dhondtpt',rating:10,turn:.833,
+ econ:{gpot:3.5,ustar:7,g:4,u:6.3,i:18,debt:28,avgR:6,pol:6.5,base:10,basePrem:150,rn:10,pit:17},keep:['ALT'],keepv:{ALT:{tgt:4.2,seats:5}},alias:{CDS:'AS',UPO:'BR'},amul:{CDS:.6},bx:{CD:{ALE:.7,SET:.55,LIS:.15,NOR:-.8,POR:-.4,ISO:-1.1},CDS:{NOR:.4,CEN:.3,ALE:-.8,SET:-.6},AS:{ISO:.5,NOR:.2,ALE:-.7,SET:-.4}},
+ parties:[['PP','Partido Progressista','Mário Soeiro','Socialisti','#d0202e',[-3,-4,-5],6.5,36.6,116],
+  ['AS','Aliança Social','Francisco Sá Cardoso','Centrodestra popolare','#f58220',[2,0,-3],6,25.5,81],
+  ['CDS','Partido do Centro Social','Diogo Freitas Amarante','Conservatori democristiani','#2a5fb0',[5,5,-2],5,16.8,16],
+  ['CD','Partido Comunista Operário','Álvaro Cunhado','Comunisti','#b71c1c',[-10,1,4],5.5,15.1,30],
+  ['UPO','Frente Popular Operária','Acácio Barroca','Estrema sinistra rivoluzionaria','#7a1f1f',[-10,-6,4],4,1.7,1]],
+ veto:{CDS:['CD','UPO'],AS:['CD','UPO'],CD:['CDS','AS'],UPO:['CDS','AS'],PP:['UPO']},gov:{pm:'PP',cab:['AS'],sup:[],sat:32}},
+GR1974:{base:'GR',label:'Grecia 1974',sub:'I colonnelli sono caduti in una notte di luglio, dopo Cipro. Il vecchio premier è tornato da Parigi con un aereo prestato e quattro mesi dopo si vota. In Aula siedono ancora, sulla carta, gli eletti del 1964.',
+ t0:-205,gdp:600,seats:300,elaw:'grr',rating:9,turn:.795,
+ econ:{gpot:4.8,ustar:3,g:-6.4,u:2.4,i:26,debt:19,avgR:6,pol:9,base:11,basePrem:80,rn:11,pit:14},keep:['ALT'],keepv:{ALT:{tgt:1,seats:0}},alias:{EK:'PA',EDE:'ND'},amul:{EK:.6},bx:{KK:{ATT:.3,NAE:.4,PEL:-.5,THE:.1},EK:{CRE:.5,EPI:.2},EDE:{PEL:.7},ND:{PEL:.12,CRE:-.35}},
+ parties:[['ND','Nea Proodos','Konstantinos Karamanos','Centrodestra della transizione','#2a7fc4',[4,3,-5],8,54.4,107],
+  ['EK','Kentriki Enosi','Georgios Mavridis','Centristi','#e0912f',[0,-2,-5],4.5,20.4,171],
+  ['PA','Kinima Dimokratias','Andreas Papadreas','Socialisti','#2e7d32',[-6,-5,5],7,13.6,0],
+  ['KK','Laiki Aristera','Ilias Iliadis','Lista unita della sinistra','#b71c1c',[-9,-2,3],4.5,9.5,22],
+  ['EDE','Ethniki Enosi','Petros Garouflas','Destra nostalgica','#4a4a68',[4,9,8],2.5,1.1,0]],
+ veto:{EDE:['PA','KK','EK'],KK:['ND','EDE'],PA:['ND','EDE']},gov:{pm:'ND',cab:['EK'],sup:[],sat:46}},
 ES1982:{base:'ES',label:'Spagna 1982',sub:'Venti mesi fa un colonnello ha sparato in aria dentro il Parlamento. Il partito della transizione si è sbriciolato e un quarantenne socialista può vincere da solo. Resta da sapere se le caserme accetteranno il risultato.',
  t0:-173,gdp:19700,elaw:'dhondt',rating:6,turn:.8,
  econ:{gpot:2.6,ustar:14,g:1.2,u:15.8,i:14.4,debt:25,avgR:8,pol:15,base:12,basePrem:100,rn:12,pit:9},keep:['ALT'],keepv:{ALT:{tgt:4.5,seats:0}},alias:{UD:'UP',CDL:'UP',PC:'PC',AE:'AE'},amul:{UD:.5,CDL:.4},bx:{UD:{CL:.75,GA:.7,CM:.2,CT:-.4,PV:-.3},PC:{CT:.35,MD:.3},UC:{}},

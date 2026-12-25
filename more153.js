@@ -1,10 +1,12 @@
 /* ===== v160: scenari di Norvegia, Repubblica Ceca e Romania — premier senza tessera, ingresso in NATO e UE, referendum europeo del 1994 ===== */
 (function(){
 /* nel 1998 e nel 1996 il capo del governo non aveva una tessera */
-const PM0={IT1992:{n:'Giulio Andreani',p:'UCD',sk:4,t:'own'},CZ1998:{n:'Josef Tichovský',p:'CKD',sk:4},RO1996:{n:'Nicolae Văcărescu',p:'RPS',sk:3},ES1982:{n:'Leopoldo Calvente',p:'UD',sk:3,t:'own'}};
+const PM0={PT1976:{n:'José Pinheiro de Azeredo',p:'PP',sk:3},IT1992:{n:'Giulio Andreani',p:'UCD',sk:4,t:'own'},CZ1998:{n:'Josef Tichovský',p:'CKD',sk:4},RO1996:{n:'Nicolae Văcărescu',p:'RPS',sk:3},ES1982:{n:'Leopoldo Calvente',p:'UD',sk:3,t:'own'}};
 const _ng=newGame;newGame=function(){const r=_ng.apply(this,arguments);try{const x=S&&PM0[S.cid];if(x&&S.gov&&S.gov.pm===x.p&&!S.gov.pmn&&S.gov.pm!==S.me)S.gov.pmn={n:x.n,t:x.t||'ind',p:x.p,sk:x.sk,since:S.t}}catch(e){console.log('153',e.message)}return r};
 /* quando il Paese è entrato davvero: t = trimestri da inizio 2026 */
-const IN={ES:[['eu',-160,'1° gennaio 1986','Spagna e Portogallo entrano insieme nella Comunità europea, trent’anni dopo la prima domanda. Arrivano i fondi per strade e campagne, e la concorrenza delle fabbriche del Nord.']],
+const IN={GR:[['eu',-180,'1° gennaio 1981','La Grecia è il decimo Paese della Comunità europea. La domanda era del 1959, congelata durante la dittatura. Arrivano i fondi per l’agricoltura; metà dell’opposizione sventola ancora cartelli contro l’ingresso.']],
+ PT:[['eu',-160,'1° gennaio 1986','Portogallo e Spagna entrano insieme nella Comunità europea. La firma è di giugno, nel chiostro dei Jerónimos, con vista sul fiume da cui si partiva per le colonie. Arrivano i fondi per strade e scuole.']],
+ ES:[['eu',-160,'1° gennaio 1986','Spagna e Portogallo entrano insieme nella Comunità europea, trent’anni dopo la prima domanda. Arrivano i fondi per strade e campagne, e la concorrenza delle fabbriche del Nord.']],
  CZ:[['nato',-107,'12 marzo 1999','La bandiera ceca sale davanti al quartier generale di Bruxelles, dieci anni dopo la caduta del Muro. Il Paese ha un ombrello militare, e deve spendere di più per la difesa.'],['eu',-87,'1° maggio 2004','Dieci Paesi entrano insieme nell’Unione europea. Si aprono il mercato unico e i fondi per strade e ferrovie. Da oggi però ci sono direttive da recepire e regole sul deficit.']],
  RO:[['nato',-88,'29 marzo 2004','La Romania entra nella NATO con altri sei Paesi dell’Est. Il Mar Nero diventa un confine dell’alleanza.'],['eu',-76,'1° gennaio 2007','La Romania entra nell’Unione europea. Arrivano i fondi e milioni di persone possono lavorare all’estero. Bruxelles continuerà a controllare giustizia e corruzione.']]};
 const dem=()=>!S.regime||S.regime==='dem';

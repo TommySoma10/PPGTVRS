@@ -19,10 +19,15 @@ def pairs(rows):
         f=(f or '').strip();r=(r or '').strip()
         if f and r and f!='—' and f!=r and f not in seen: seen.add(f);out.append([f,r])
     return out
+SOLO={'Aníbal Cavaco Silva':'Cavaco Silva','Marcelo Rebelo de Sousa':'Rebelo de Sousa','Eduardo Ferro Rodrigues':'Ferro Rodrigues','Francisco Rodrigues dos Santos':'Rodrigues dos Santos','Antonio Hernández Mancha':'Hernández Mancha','José Luis Rodríguez Zapatero':'Zapatero','Josep Antoni Duran i Lleida':'Duran i Lleida'}
 def sur(lst):
     # cognomi usati da soli: solo se il cognome di fantasia e' unico in quel gioco e lungo almeno 5 lettere
-    cnt=Counter(lastname(a) for a,b in lst if ' ' in a)
-    return [[lastname(a),lastname(b),1] for a,b in lst if ' ' in a and ' ' in b and cnt[lastname(a)]==1 and len(lastname(a))>=5 and lastname(a)!=lastname(b)]
+    cnt=Counter(lastname(a) for a,b in lst if ' ' in a);ve={}
+    for a,b in lst:
+        if ' ' in a and ' ' in b: ve.setdefault(lastname(a),set()).add(lastname(b))
+    # padri, figli e nipoti: stesso cognome inventato, stesso cognome vero
+    ok={k for k,v in ve.items() if len(v)==1};lst=list({(lastname(a),lastname(b)):(a,b) for a,b in lst if ' ' in a and ' ' in b}.values());cnt={k:(1 if k in ok else 2) for k in cnt}
+    return [[lastname(a),SOLO.get(b,lastname(b)),1] for a,b in lst if ' ' in a and ' ' in b and cnt[lastname(a)]==1 and len(lastname(a))>=5 and lastname(a)!=lastname(b)]
 NAME={};base={};lead={};sig={};bench={}
 for row in wb['Partiti'].iter_rows(min_row=2,values_only=True):
     NAME[row[0]]=1
@@ -75,7 +80,7 @@ window.realApply=function(root){if(!isOn()||typeof document==='undefined'||!root
  if(root.nodeType===3){one(root);return n}if(root.nodeType!==1)return 0;if(root.querySelectorAll)root.querySelectorAll('input[data-cus^="name:"],input[data-cus^="leader:"]').forEach(x=>{if(x===document.activeElement)return;const r=realText(x.value);if(r!==x.value)x.value=r});const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode())one(x);return n};
 /* sigle: non si sostituiscono nel testo (PL, EL, SY sarebbero ambigue), le dà il gioco quando scrive un partito */
 window.REALAB=p=>{if(!isOn())return null;const c=ctx(),K=c?keys(c):[];if(live()&&S.saga){const z=K.find(k=>SG[k]&&SG[k][p]);return z?SG[z][p]:null}const k=K[0];const m=k&&SG[k];if(!m||!m[p])return null;const q=C[c]&&(C[c].parties||[]).find(x=>x.id===p);return q||C[c]&&C[c].city?m[p]:null};
-window.REALON=isOn;
+window.REALON=isOn;window.REALSG=(k,p)=>SG[k]&&SG[k][p]||null;
 /* i possibili successori, sempre gli stessi: così ognuno ha la sua persona vera */
 window.BENCH137={all:p=>{const k=keys(S.cid)[0],b=k&&BN[k];return b&&b[p]||[]},
  free:p=>{const u=S.used137||[],t=new Set(S.plist.map(q=>S.P[q].leader).concat(S.rival?[S.rival.name]:[],S.gov&&S.gov.pmn?[S.gov.pmn.n]:[]));const l=window.BENCH137.all(p).filter(n=>!t.has(n)),f=l.filter(n=>!u.includes(n));return f.length?f:l/* finiti i nomi nuovi, qualcuno torna */},

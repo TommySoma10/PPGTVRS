@@ -2,7 +2,7 @@
 (function(){
 const NATO_NO=['CH','AT','IE','JP'];
 /* Finlandia nella NATO dal 2023, Svezia dal 2024; l’alleanza nasce nel 1949 */
-const natoNo=c=>NATO_NO.includes(c)||YR0()<1949||(c==='FI'&&YR0()<2023)||(c==='SE'&&YR0()<2024)||(c==='CZ'&&YR0()<1999)||(c==='RO'&&YR0()<2004);
+const natoNo=c=>NATO_NO.includes(c)||YR0()<1949||(c==='FI'&&YR0()<2023)||(c==='SE'&&YR0()<2024)||(c==='ES'&&YR0()<1982)||(c==='CZ'&&YR0()<1999)||(c==='RO'&&YR0()<2004);
 const ORG={
  eu:{n:'Unione europea',short:'UE',ex:'Mercato unico, fondi europei e peso nelle decisioni comuni; in cambio regole di bilancio e direttive da recepire.',quarters:4,ref:true},
  euro:{n:'Euro',short:'Euro',ex:'Moneta comune e scudo della BCE; in cambio niente politica monetaria propria.',quarters:4,ref:true},

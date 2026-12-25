@@ -16,6 +16,9 @@ const ERA={
  UK1945:{k:.02,gdp:9.9,rate:.705,sym:'£',word:'sterline',mark:'£',name:'Sterlina',sub:'pence',bc:'Bank of England',era:1},
  DE1972:{k:.38,gdp:850,rate:1.95583,sym:'DM',word:'marchi',mark:'DM',name:'Marco',sub:'pfennig',bc:'Bundesbank',era:1},
  UK1979:{k:.16,gdp:200,rate:.705,sym:'£',word:'sterline',mark:'£',name:'Sterlina',sub:'pence',bc:'Bank of England',era:1},
+ ES1977:{k:17,gdp:9200,rate:166.386,sym:'Pta',word:'pesete',mark:'Pta',name:'Peseta',bc:'Banca di Spagna',era:1},
+ PT1976:{k:7.6,gdp:500,rate:200.482,sym:'Esc',word:'escudos',mark:'Esc',name:'Escudo',bc:'Banca del Portogallo',era:1},
+ GR1974:{k:6.7,gdp:600,rate:340.75,sym:'₯',word:'dracme',mark:'₯',name:'Dracma',bc:'Banca di Grecia',era:1},
  ES1982:{k:35,gdp:19700,rate:166.386,sym:'Pta',word:'pesete',mark:'Pta',name:'Peseta',bc:'Banca di Spagna',era:1},
  DE1998:{k:1.1,gdp:3950,rate:1.95583,sym:'DM',word:'marchi',mark:'DM',name:'Marco',sub:'pfennig',bc:'Bundesbank',era:1}};
 /* oggi: Paesi con prezzi in un'altra scala. rate = cambio di un'eventuale adesione all'euro */
@@ -29,7 +32,7 @@ const NOW={
  PL:{k:4,rate:4.25,sym:'zł',word:'złoty',name:'Złoty',bc:'Banca nazionale polacca',sub:'grosz'}};
 const BANK={UK:'Bank of England',US:'Federal Reserve',CA:'Banca del Canada',CH:'Banca nazionale svizzera',IT:'Banca d’Italia',DE:'Bundesbank',FR:'Banca di Francia',ES:'Banca di Spagna',PT:'Banca del Portogallo',GR:'Banca di Grecia',NL:'Banca centrale olandese',AT:'Banca nazionale austriaca',BE:'Banca nazionale del Belgio',IE:'Banca centrale d’Irlanda',FI:'Banca di Finlandia'};
 const WORD={'$':'dollari','C$':'dollari','£':'sterline','CHF':'franchi','₤':'lire','DM':'marchi','FF':'franchi','Pta':'pesete','₯':'dracme','Esc':'escudos','ƒ':'fiorini','öS':'scellini','FB':'franchi','IR£':'sterline','mk':'marchi','€':'euro'};
-const ONE={dollari:'un dollaro',sterline:'una sterlina',franchi:'un franco',lire:'una lira',marchi:'un marco',pesete:'una peseta',dracme:'una dracma',euro:'un euro',lei:'un leu'};
+const ONE={dollari:'un dollaro',sterline:'una sterlina',franchi:'un franco',lire:'una lira',marchi:'un marco',pesete:'una peseta',dracme:'una dracma',escudos:'un escudo',euro:'un euro',lei:'un leu'};
 const SUB={'£':'pence','IR£':'pence'};
 const isC=c=>typeof c==='string'&&C[c];
 /* --- tabelle: tutto in euro di oggi, una volta sola --- */
