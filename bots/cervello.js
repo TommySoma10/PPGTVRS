@@ -127,13 +127,13 @@ const out=[];
 JOB.cs.forEach(cid=>{for(let k=(JOB.da||0)+1;k<=(JOB.da||0)+JOB.seeds;k++){JOB.k=k;R0(k*7919+cid.charCodeAt(0)*31+cid.charCodeAt(1)*7);
  if(JOB.st==='caso')R0(k*104729+cid.charCodeAt(0)*17+cid.charCodeAt(1)*3);const ps=C[cid].parties.filter(p=>!p.np&&!p.fixed);const og=C[cid].gov,fuori=ps.filter(p=>p.id!==og.pm&&!og.cab.includes(p.id)&&!(og.sup||[]).includes(p.id)).sort((a,b)=>b.tgt-a.tgt)[0];const pid=JOB.pid||(JOB.sz==='grande'?(ps.some(p=>p.id===og.pm)?og.pm:[...ps].sort((a,b)=>b.tgt-a.tgt)[0].id):JOB.sz==='opposizione'&&fuori?fuori.id:(ps.filter(p=>p.tgt>=4&&p.tgt<9&&p.id!==C[cid].gov.pm)[0]||ps[ps.length-1]).id);
  X={dopo:{},sfide:0,err:[],unk:[],unans:0,win:0,summit:{},c0:null};const el=[];let fell=false,aS=0,aN=0,amin=100,amax=0,t0,sh0;
- try{SETUP.cid=cid;SETUP.pid=pid;SETUP.saga=JOB.saga||null;SETUP.mode=JOB.modo||'now';SETUP.diff=JOB.diff;act('start');S.diff=JOB.diff;S.wkmode=JOB.ritmo;S.wk=0;S.ui.tut=null;S.ui.intro101=0;t0=S.t;X.t0=t0;if(JOB.inizio)loseLead('Prova.',{k:'cong'});if(JOB.inizio==='new')windows();sh0=mine();
+ try{SETUP.cid=cid;SETUP.pid=pid;SETUP.saga=JOB.saga||null;SETUP.mode=JOB.modo||'now';SETUP.diff=JOB.diff;act('start');S.diff=JOB.diff;if(JOB.stato){S=JSON.parse(global.STATO(JOB.stato));S.diff=JOB.diff;S.modal=null;if(S.saga)SAGA171.scena();if(global.DOPO)global.DOPO()}S.wkmode=JOB.ritmo;S.wk=0;S.ui.tut=null;S.ui.intro101=0;t0=S.t;X.t0=t0;if(JOB.inizio)loseLead('Prova.',{k:'cong'});if(JOB.inizio==='new')windows();sh0=mine();
   let g=0,last=null;while(g++<9000&&S.screen!=='over'){
    windows();if(S.screen==='over')break;if(S.min125){minority();continue}
    if(S.screen==='gov'||S.screen==='ai'){if(last&&last.pm==null){last.pm=pmMe();last.in=govRole(S.me)>0;last.s=S.seats[S.me]||0;if(el.length>=JOB.leg)break}
     if(pmMe()){const a=approval();aS+=a;aN++;amin=Math.min(amin,a);amax=Math.max(amax,a);govern()}else{if(aN&&!el.length)fell=true;X.qo=(X.qo||0)+1;oppose()}
     windows();if(S.screen==='gov'||S.screen==='ai')act('endq')}
-   else if(S.screen==='campaign'){campaign();windows();if(S.screen==='campaign')endWeek()}
+   else if(S.screen==='campaign'){if(JOB.foto&&S.camp&&X.fotoT!==S.elecT){X.fotoT=S.elecT;(global.FOTO=global.FOTO||[]).push(JSON.stringify(S))}campaign();windows();if(S.screen==='campaign')endWeek()}
    else if(S.screen==='results'){if(!last||last.t!==S.t){last={t:S.t,v:S.lastRes.nat[S.me]||0,c0:X.c0||0,pm:null,me:S.me+(S.stats&&S.stats.lost125?'/persi'+S.stats.lost125:'')};el.push(last);X.c0=null}else if(S.lastRes&&S.lastRes!==last.r)last.v=S.lastRes.nat[S.me]||0;last.r=S.lastRes;if(window.DISP152&&DISP152.can())act('disp152',st==='caso'?['si','att','no'][Math.floor(Math.random()*3)]:'si');startFormation()}
    else if(S.screen==='formation'){formation()}
    else{X.err.push('schermata '+S.screen);break}

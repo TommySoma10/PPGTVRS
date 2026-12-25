@@ -20151,7 +20151,18 @@ function epoca(){const s=sg();if(!s||S.t>=0||!C[S.cid])return 0;const d=dt(),c=C
  const serve=b-a+a*(c.econ.gpot+(c.econ.pit||2))/100,sp=Object.keys(SPEND).reduce((x,k)=>x+c.spend[k],0),en=Object.keys(TAX).reduce((x,k)=>x+c.tax[k],0)+c.tax.tal;
  return clamp(serve-(e.avgR*(a*.25+e.debt*.75)/100+sp-en),-9,14)}
 const _edE=econDerived;econDerived=function(){_edE.apply(this,arguments);try{const s=sg();if(s&&S.t<0){const v=epoca(),e=E();e.epoca=v;e.spend+=v;e.def+=v}else if(S&&S.econ)S.econ.epoca=0}catch(x){}};
+const raffredda=(k,j)=>{Object.keys(S.rel).forEach(p=>S.rel[p]=clamp(S.rel[p]*(S.rel[p]<0?k:1),-60,60));S.plist.forEach(p=>{if(p!==S.me&&!S.P[p].np){const v=rel2(p,S.me);if(v<0)bump(S.me,p,-v*(1-k)*j)}})};
+/* la campagna di un partito piccolo: chi vota altrove da anni si sposta piano */
+const _ewk=endWeek;endWeek=function(){const s=sg(),c=S&&S.camp;if(!s||S.t>=0||!c)return _ewk.apply(this,arguments);
+ try{const i=c.v171==null?(c.v171=c.start!=null?c.start:quota(S.me)):c.v171,f=liv().cre;if(i<.1&&S.P[S.me]){const k=f+(1-f)*clamp((i-.06)/.04,0,1),a=c.w171==null?i:c.w171,b=quota(S.me);if(b>a&&b>i)S.P[S.me].base-=Math.log(b/(a+(b-a)*k))}}catch(e){console.log('171w',e.message)}
+ const r=_ewk.apply(this,arguments);
+ try{if(S.screen==='campaign')c.w171=quota(S.me);
+  /* finita la campagna si torna a parlarsi */
+  if(S.screen==='results'&&s.pace!==S.t){s.pace=S.t;raffredda((S.cs155!=null?S.cs155:quota(S.me))>=.2?liv().gr:liv().pace,.8)}}catch(e){console.log('171w',e.message)}return r};
 /* le leggi vecchie, nei decenni, diventano normale amministrazione: i governi altrui restano vicini ai conti veri, i tuoi se ne allontanano */
+/* i rancori sbiadiscono: nessun leader ricorda per trent'anni un voto contrario. Più lungo il livello, più lunga la memoria */
+const TAR=window.TAR171={arc:{mem:.84,gr:.25,pace:.35,cre:.6},easy:{mem:.87,gr:.3,pace:.3,cre:.6},norm:{mem:.89,gr:.33,pace:.43,cre:.58},hard:{mem:.91,gr:.25,pace:.48,cre:.4}},liv=()=>TAR[S.diff]||TAR.norm;
+const sbiadisce=()=>{const k=liv().mem;Object.keys(S.rel).forEach(p=>S.rel[p]=clamp(S.rel[p]*k,-60,60));S.plist.forEach(p=>{if(p!==S.me&&!S.P[p].np){const v=rel2(p,S.me);if(v)bump(S.me,p,-v*(1-k)*.6)}})};
 const assorbi=()=>{const m=M(),k=S.gov&&S.gov.pm===S.me?.965:.86;m.cost*=k;m.rev*=k;m.gpot*=.99;m.ustar*=.99};
 /* ---------- 5) il vento: gli avversari tendono ai risultati veri, corretti da quanto la tua storia è diversa ---------- */
 function bersagli(t){const V=dt().voti;let i=0;while(i<V.length-1&&V[i+1][0]<=t)i++;const a=V[i],b=V[Math.min(i+1,V.length-1)],f=b[0]>a[0]?clamp((t-a[0])/(b[0]-a[0]),0,1):0,o={};
@@ -20187,7 +20198,7 @@ endQuarter=function(){const s=sg();if(!s)return _eq.apply(this,arguments);let r;
  /* la legge elettorale cambia alle date della storia, non per capriccio di un governo altrui */
  const ek=CID(),eo=ELOPT[ek],fr=S.t<0&&eo&&!(S.gov&&S.gov.pm===S.me);if(fr)ELOPT[ek]=[S.elaw];
  try{r=_eq.apply(this,arguments)}finally{if(fr)ELOPT[ek]=eo}
- try{if(sg()&&!S.over){scena();if(S.screen==='gov'||S.screen==='ai'){vento();volti();guida();memoria();if(S.t<0)assorbi()}econDerived()}}catch(e){console.log('171b',e.message)}
+ try{if(sg()&&!S.over){scena();if(S.screen==='gov'||S.screen==='ai'){vento();volti();guida();sbiadisce();memoria();if(S.t<0)assorbi()}econDerived()}}catch(e){console.log('171b',e.message)}
  return r};
 /* due volte fuori dal Parlamento: in una storia di ottant'anni non è la fine, è un bivio */
 const casaV=()=>S.plist.filter(p=>p!==S.me&&!S.P[p].np&&!S.P[p].fixed&&(S.seats[p]||0)>4&&vicino(S.P[p].pos,me().pos)&&quota(p)<.16).sort((a,b)=>dist3(S.P[a].pos,me().pos)-dist3(S.P[b].pos,me().pos))[0];
