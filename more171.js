@@ -49,7 +49,9 @@ function nasci(f,id,v){const o=carta(f);S.P[id]={id,...o,ch:o.ch||5,tgt:0,base:0
  S.coal=S.coal.map(c=>c.filter(x=>x!==id)).filter(c=>c.length);S.coal.push([id]);vuoti(id);try{genProfile(S.P[id])}catch(e){}scena();
  metti(id,v);return id}
 /* i voti si spostano: da = {sigla: parte dei suoi voti}; senza da vengono un po' da tutti */
-function parte(f,id){const n0=computeShares().nat;let v=0;const via={};Object.entries(f.da||{}).forEach(([k,w])=>{const x=loc(k);if(x){if(x===S.me&&f.k==='nasce')w*=.55;via[x]=n0[x]*(1-w);v+=n0[x]*w}});
+/* chi nasce non prende il posto di chi porta ancora quella sigla con un altro nome (i comunisti greci del 1991, usciti dalla lista che era nata dalla loro) */
+function libero(k){let i=k,n=2;while(S.plist.includes(i))i=k+n++;segna(i,k);return i}
+function parte(f,id){id=libero(id);const n0=computeShares().nat;let v=0;const via={};Object.entries(f.da||{}).forEach(([k,w])=>{const x=loc(k);if(x){if(x===S.me&&f.k==='nasce')w*=.55;via[x]=n0[x]*(1-w);v+=n0[x]*w}});
  if(f.v)v=Math.max(v,f.v/100);nasci(f,id,v);for(let i=0;i<4;i++){Object.entries(via).forEach(([x,w])=>metti(x,w));metti(id,v)}
  const da=loc(Object.keys(f.da||{})[0]);if(da)seggi(da,id,f.mp==null?Object.values(f.da)[0]*.6:f.mp);return id}
 function seggi(a,b,q){[S.seats,S.sseats].forEach(m=>{if(!m)return;const n=Math.round((m[a]||0)*q);m[a]=(m[a]||0)-n;m[b]=(m[b]||0)+n});
@@ -179,7 +181,7 @@ function vento(){const d=dt(),s=sg(),n=computeShares().nat,B=bersagli(S.t),ids=S
 const visto=k=>{const v=dt().voti.find(x=>x[1][k]!=null);return !!v&&S.t-v[0]>16};
 function capitolo(){const s=sg(),d=dt();let k=null;for(const [c,t] of d.cap)if(S.t>=t)k=c;if(!k||k===S.cid)return;
  const e=E(),yld=e.yld,sh=computeShares().nat,eu=isEuro();pulisci();S.cid=k;if(S.intl)S.intl.euro=eu?1:0;scena();
- S.plist.slice().forEach(p=>{const r=refC(k,conc(p));if(!r||S.P[p].fixed||S.P[p].np||p===S.me)return;const P=S.P[p];if(P.name!==r.name&&!(s.st.some(x=>x.ok===0&&IDX().some(f=>f.id===x.i&&f.n===conc(p))))){logm(P.name+' ora si chiama '+r.name+'.');P.name=r.name;P.color=r.color||P.color}
+ S.plist.slice().forEach(p=>{const r=refC(k,conc(p));if(!r||S.P[p].fixed||S.P[p].np||p===S.me)return;const P=S.P[p];if(P.name!==r.name&&!(s.st.some(x=>x.ok===0&&IDX().some(f=>f.id===x.i&&f.n===conc(p))))){delete P.sg;logm(P.name+' ora si chiama '+r.name+'.');P.name=r.name;P.color=r.color||P.color}
   P.leader=r.leader;P.fam=r.fam||P.fam;P.pos=P.pos.map((x,i)=>Math.round((x+r.pos[i])/2))});
  if(d.auto!==0)C[k].parties.forEach(r=>{const z=conC(k,r.id);if(z==='-'||r.np||r.fixed||loc(z)||S.P[z]&&S.plist.includes(z)||IDX().some(f=>f.n===z)||visto(z))return;nasci({ref:k+':'+r.id,reg:d.chi||d.reg},z,Math.min(.03,(r.tgt||1)/100));logm('Nasce '+r.name+'.')});
  const nw=computeShares().reg;if(S.regColor)C[k].regions.forEach(r=>{if(!S.regColor[r.id]&&nw[r.id])S.regColor[r.id]=Object.keys(nw[r.id]).sort((a,b)=>nw[r.id][b]-nw[r.id][a])[0]});
@@ -255,7 +257,8 @@ const _ac=act;act=function(a,v){
  const w=a==='start'&&SETUP.saga&&DATI[SETUP.saga]&&DATI[SETUP.saga].cap[0][0]===SETUP.cid?SETUP.saga:null,vecchio=S;
  const r=_ac.apply(this,arguments);if(w&&S&&S!==vecchio&&!S.saga){avvia(w);if(S.screen!=='setup')render()}return r};
 /* sigle e successori veri anche per chi ha cambiato nome */
-const ultima=p=>{const c=conc(p),L=dt().cap.slice().sort((a,b)=>(a[0]===S.cid?-1:Math.abs(a[1]-S.t))-(b[0]===S.cid?-1:Math.abs(b[1]-S.t)));for(const [k] of L){const z=sigC(k,c),r=z&&window.REALSG&&REALSG(k,z);if(r)return r}return null};
+const ultima=p=>{const c=conc(p),L=dt().cap.slice().sort((a,b)=>(a[0]===S.cid?-1:Math.abs(a[1]-S.t))-(b[0]===S.cid?-1:Math.abs(b[1]-S.t)));const nm=S.P[p]&&S.P[p].name,g=(k,z)=>z&&window.REALSG?REALSG(k,z):null;for(const [k] of L){const z=sigC(k,c),x=z&&refP(k+':'+z);if(x&&x.name===nm){const r=g(k,z);if(r)return r}}
+ const n=window.REALSG&&dt().fatti.find(f=>f.n===c&&f.o&&f.o.name===nm);if(n){const r=n.o.sg||REALSG(sg().c+'LUNGA',c);if(r)return r}for(const [k] of L){const r=g(k,sigC(k,c));if(r)return r}return null};
 const sig=p=>{const k=conc(p);if(!sg()||!dt().chi)return k;const z=sigC(S.cid,k);return z==null?'':z};
 if(window.REALAB){const _ab=REALAB;window.REALAB=p=>S&&S.saga&&S.P&&S.P[p]&&S.P[p].sg&&REALON()?S.P[p].sg:sg()&&dt().chi?(REALON()?ultima(p):null):_ab(conc(p))||_ab(p)}
 if(window.BENCH137){const _b=BENCH137.all;BENCH137.all=p=>{const k=sg()&&dt().chi?sig(p)||'-':conc(p);const r=_b(k);return r&&r.length?r:_b(p)}}

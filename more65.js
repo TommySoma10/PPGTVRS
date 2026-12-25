@@ -460,7 +460,7 @@ PT1976:{base:'PT',label:'Portogallo 1976',sub:'Due anni fa i soldati hanno messo
  t0:-199,gdp:500,seats:263,elaw:'dhondtpt',rating:10,turn:.833,
  econ:{gpot:3.5,ustar:7,g:4,u:6.3,i:18,debt:28,avgR:6,pol:6.5,base:10,basePrem:150,rn:10,pit:17},keep:['ALT'],keepv:{ALT:{tgt:4.2,seats:5}},alias:{CDS:'AS',UPO:'BR'},amul:{CDS:.6},bx:{CD:{ALE:.7,SET:.55,LIS:.15,NOR:-.8,POR:-.4,ISO:-1.1},CDS:{NOR:.4,CEN:.3,ALE:-.8,SET:-.6},AS:{ISO:.5,NOR:.2,ALE:-.7,SET:-.4}},
  parties:[['PP','Partido Progressista','Mário Soeiro','Socialisti','#d0202e',[-3,-4,-5],6.5,36.6,116],
-  ['AS','Aliança Social','Francisco Sá Cardoso','Centrodestra popolare','#f58220',[2,0,-3],6,25.5,81],
+  ['AS','Partido Popular Novo','Francisco Sá Cardoso','Centrodestra popolare','#f58220',[2,0,-3],6,25.5,81],
   ['CDS','Partido do Centro Social','Diogo Freitas Amarante','Conservatori democristiani','#2a5fb0',[5,5,-2],5,16.8,16],
   ['CD','Partido Comunista Operário','Álvaro Cunhado','Comunisti','#b71c1c',[-10,1,4],5.5,15.1,30],
   ['UPO','Frente Popular Operária','Acácio Barroca','Estrema sinistra rivoluzionaria','#7a1f1f',[-10,-6,4],4,1.7,1]],

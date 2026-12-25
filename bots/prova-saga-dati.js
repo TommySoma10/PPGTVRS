@@ -19,4 +19,7 @@ for(const c in D){const d=D[c],V=new Set(),falsi=(d.cap.map(z=>z[0]).concat(c+'L
  let n=0;d.fatti.forEach(f=>{const k=f.p||f.a;if(!k||f.k==='colpo')return;for(let i=0;i<4;i++){const k0=d.cap.filter(z=>z[1]<=f.t).pop()[0],pid=(C[k0].parties.find(p=>(d.chi&&d.chi[k0+':'+p.id]||p.id)===k)||{}).id;if(!pid)return;
   try{newGame(k0,pid,'now');SAGA171.avvia(c);S.t=f.t;S.modal=null;S.queue=[];S.saga.ap=f.id;S.saga.ap2=0;openEvent(evById('sg_'+f.id),'x');const L=evById('sg_'+f.id).ch.length;if(i>=L)return;eventChoose(i);n++;const h=renderModal?String(renderModal()):'';if(S.modal&&S.modal.res==null||/undefined|NaN/.test(S.modal&&S.modal.res||''))no(c+' '+f.id+' scelta '+i+' senza esito')}catch(e){no(c+' '+f.id+' scelta '+i+' '+e.message)}finally{SAGA171.pulisci()}}});
  console.log(c,'scelte provate',n)}
+/* i comunisti greci che escono dalla lista comune non devono cancellarla */
+newGame('GR1974','PA','now');SAGA171.avvia('GR');const q=D.GR.fatti,F=i=>q.find(f=>f.id===i);S.t=F('gr_syn').t;q.forEach(f=>{if(!/gr_(syn|kk91|kes)$/.test(f.id))S.saga.f[f.id]=1});let g=0;while(!S.saga.f.gr_kk91&&g++<90){SAGA171.passo();S.modal=null;S.queue=[];S.t++}
+const syn=SAGA171.loc('SYN'),kk=SAGA171.loc('KK');if(!syn||!kk||syn===kk||S.P[syn].name===S.P[kk].name)no('GR 1991: '+syn+' '+kk);else console.log('ok GR 1991:',S.P[syn].name,'e',S.P[kk].name);SAGA171.pulisci();
 console.log('FALLITE',ko)})()`);
