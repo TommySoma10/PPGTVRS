@@ -30,7 +30,7 @@ const Q=[
 Q.forEach(q=>DEB.push({q:q[3],a:q[2],o:q[4],y0:q[0],y1:q[1],c:q[5]}));
 /* le sei domande di sempre hanno anche loro un'epoca */
 [[1945,2099],[1986,2099],[1966,2099],[1957,2099,noEU],[1960,2099],[2000,2099]].forEach((x,i)=>{if(DEB[i])Object.assign(DEB[i],{y0:x[0],y1:x[1],c:x[2]})});
-const yr=()=>2026+Math.floor(S.t/4),radio=()=>yr()<1955,city=()=>!!CO().city;
+const yr=()=>2026+Math.floor(S.t/4),radio=()=>S.t<-1&&yr()<((window.ETA165&&ETA165.TVY||{})[CID()]||1956),city=()=>!!CO().city;
 const okQ=(q,i)=>city()?i<N0:yr()>=(q.y0||0)&&yr()<=(q.y1||9999)&&(!q.c||q.c(S.cid));
 /* ---------- imprevisti ---------- */
 const has=(...t)=>t.some(x=>hasT(S.me,x)),pr=(b,good,bad)=>clamp(b+((me().ch||5)-5)*.05+(good&&has(...good)?.18:0)-(bad&&has(...bad)?.18:0),.1,.92);
@@ -103,7 +103,7 @@ const _a=act;act=function(a,v){const m=S&&S.modal&&S.modal.kind==='tv'?S.modal:n
  if(m&&a==='tvclose'&&m.st==='verdict'&&m.x9&&m.x9.length){const b=mossa(m);if(b&&S.camp&&S.camp.wlog)S.camp.wlog.push('Il momento della serata: «'+byId(b.id).n.replace(/[«»]/g,'')+'». '+b.res)}
  if(radio()&&S&&S.camp&&S.camp.wlog&&S.camp.wlog.length>w0)S.camp.wlog=S.camp.wlog.map(x=>typeof x==='string'?onde(x):x);return r};
 const mossa=m=>(m.x9||[]).filter(e=>e.res).sort((a,b)=>Math.abs(b.s)-Math.abs(a.s))[0];
-const onde=h=>h.replace(/Dibattito TV/g,'Dibattito alla radio').replace(/dibattito TV/g,'dibattito alla radio').replace(/Duello TV/g,'Duello alla radio').replace(/duello televisivo/g,'duello alla radio').replace(/dibattito televisivo/g,'dibattito alla radio');
+const onde=h=>h.replace(/Dibattito TV/g,'Dibattito alla radio').replace(/dibattito TV/g,'dibattito alla radio').replace(/Duello TV/g,'Duello alla radio').replace(/duello televisivo/g,'duello alla radio').replace(/dibattito televisivo/g,'dibattito alla radio').replace(/Spot TV/g,'Annunci alla radio').replace(/spot TV/g,'annunci alla radio').replace(/([Aa]nnunci alla radio) rivolto/g,'$1 rivolti').replace(/[Tt]alk show/g,'programma alla radio').replace(/\bin (TV|tv|televisione)\b/g,'alla radio');
 const _rm=renderModal;renderModal=function(){const m=S&&S.modal;if(!m||m.kind!=='tv'||!m.p9)return _rm.apply(this,arguments);let h;
  if(m.st==='ev9'){const ev=m.ev9,x=byId(ev.id);m.st='target';h=_rm.apply(this,arguments);m.st='ev9';const i=h.indexOf('<h2>');
   h=h.slice(0,i).replace(/domanda \d di 3/,'fuori programma')+'<h2>'+esc(x.n)+'</h2><p class="lead" style="margin:10px 0">'+esc(x.x(m,ev.r,ev))+'</p>'+(ev.res?'<div class="tvres"><p><b>'+esc(ev.lab)+'</b></p><p>'+esc(ev.res)+'</p><p class="'+(ev.s>.08?'ok':ev.s<-.08?'ko':'note')+'"><b>'+(ev.s>.08?'Il pubblico è con te':ev.s<-.08?'Perdi terreno':'Cambia poco')+'</b></p></div><button class="btn pri" data-a="tv9n" style="width:100%;margin-top:12px">Continua</button>'
@@ -113,6 +113,6 @@ const _rm=renderModal;renderModal=function(){const m=S&&S.modal;if(!m||m.kind!==
 const _r=typeof renderCampaign==='function'?renderCampaign:null;if(_r)renderCampaign=function(){const h=_r.apply(this,arguments);return S&&radio()&&typeof h==='string'?onde(h):h};
 /* le seconde e terze tappe delle storie arrivano solo dopo la prima */
 GEV.forEach(e=>{if(/^(en|bk|ep|sc|fl|di)[23]$/.test(e.id))e.cond=()=>false});
-if(typeof GUIDE131!=='undefined')GUIDE131.push(()=>[['Dibattiti e imprevisti','Le domande cambiano con l’epoca e non si ripetono finché ce ne sono di nuove. Dopo le prime due domande succede sempre qualcosa di imprevisto in studio: una cifra da sapere, un’interruzione, un microfono aperto, un fatto di quei mesi. Le risposte prudenti spostano poco; quelle coraggiose dipendono da quanto è popolare il leader e dal suo carattere. I dati su lavoro e prezzi sono nella scheda del Paese: chi li ha letti risponde bene.'+(S&&radio()?' Prima del 1955 si dibatte alla radio.':'')]]);
-window.TV169={X,Q,okQ,byId,scelte,esito,pesca,prepara,yr};
+if(typeof GUIDE131!=='undefined')GUIDE131.push(()=>[['Dibattiti e imprevisti','Le domande cambiano con l’epoca e non si ripetono finché ce ne sono di nuove. Dopo le prime due domande succede sempre qualcosa di imprevisto in studio: una cifra da sapere, un’interruzione, un microfono aperto, un fatto di quei mesi. Le risposte prudenti spostano poco; quelle coraggiose dipendono da quanto è popolare il leader e dal suo carattere. I dati su lavoro e prezzi sono nella scheda del Paese: chi li ha letti risponde bene.'+(S&&radio()?' Qui la televisione non c’è ancora: si dibatte alla radio.':'')]]);
+window.TV169={radio,X,Q,okQ,byId,scelte,esito,pesca,prepara,yr};
 })();

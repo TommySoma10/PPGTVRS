@@ -32,7 +32,7 @@ const NONET=[[/Mobilitazione online/g,'Mobilitazione nelle piazze'],[/Piccole do
 const NOTV=[[/Spot TV mirato/g,'Annunci alla radio'],[/Spot TV rivolto/g,'Annuncio alla radio rivolto'],[/spot TV rivolto/g,'annuncio alla radio rivolto'],[/Spot TV/g,'Annuncio alla radio'],[/spot TV/g,'annunci alla radio'],[/Dibattit(o|i) TV/g,'Confront$1 alla radio'],[/dibattit(o|i) (TV|tv|televisiv[oi])/g,'confront$1 alla radio'],[/Duello (TV|tv)/g,'Duello alla radio'],[/duello (TV|tv|televisivo)/g,'duello alla radio'],[/duelli TV/g,'duelli alla radio'],[/[Tt]alk show (politico )?/g,(m)=>(m[0]==='T'?'P':'p')+'rogramma radiofonico '],[/in prima serata/g,'la sera'],[/Animale televisivo/g,'Voce da radio'],[/\bTelevisione\b/g,'Radio'],[/\btelevisione\b/g,'radio'],[/televisiv([oaie])\b/g,(m,a)=>'radiofonic'+({o:'o',a:'a',i:'i',e:'he'})[a]],[/\b(una|la|Una|La|della|alla|sulla) (TV|tv)\b/g,'$1 radio'],[/\bin (TV|tv)\b/g,'alla radio']];
 /* anno fino al quale vale ogni gruppo di parole; la televisione arriva in tempi diversi */
 const NOEU=[[/([Dd])ell’Unione europea/g,'$1ella Comunità europea'],[/([Nn])ell’Unione europea/g,'$1ella Comunità europea'],[/([Aa])ll’Unione europea/g,'$1lla Comunità europea'],[/([Ss])ull’Unione europea/g,'$1ulla Comunità europea'],[/([Dd])all’Unione europea/g,'$1alla Comunità europea'],[/L’Unione europea/g,'La Comunità europea'],[/l’Unione europea/g,'la Comunità europea'],[/Unione europea/g,'Comunità europea']];
-const TVY={IT:1954,DE:1953,FR:1949,UK:1936,US:1941};
+const TVY={IT:1954,DE:1953,FR:1949,UK:1951,US:1948};
 const sets=()=>{if(!S||S.t>=-1)return null;const y=yr(),r=[];if(y<2008)r.push(NOSOC);if(y<1997)r.push(NONET);if(y<1993)r.push(NOEU);if(y<(TVY[CID()]||1956))r.push(NOTV);return r.length?r:null};
 const eta=s=>{const L=sets();if(!L||!s||!/[a-z]/.test(s))return s;L.forEach(R=>R.forEach(([a,b])=>{s=s.replace(a,b)}));return s};
 const ETA=h=>{if(typeof h!=='string'||!sets())return h;return h.replace(/<style[\s\S]*?<\/style>|<[^>]*>|[^<]+/g,m=>m[0]!=='<'?eta(m):/^<style/.test(m)?m:m.replace(/\b(title|aria-label)="([^"]*)"/g,(q,a,v)=>a+'="'+eta(v)+'"'))};
@@ -40,5 +40,5 @@ const _tx=MON135.tx;MON135.tx=function(h){return ETA(_tx.apply(this,arguments))}
 /* una scena di campagna non sopravvive alla campagna: niente schermate bloccate */
 const _rm=renderModal;renderModal=function(){if(S&&S.modal&&S.modal.kind==='scena129'&&!S.camp){S.modal=null;return ''}return _rm.apply(this,arguments)};
 const _ew=endWeek;endWeek=function(){if(!S||!S.camp)return;return _ew.apply(this,arguments)};
-window.ETA165={yr,DAL,EVY,tx:ETA};
+window.ETA165={TVY,yr,DAL,EVY,tx:ETA};
 })();

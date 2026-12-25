@@ -11651,7 +11651,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='165';
+window.GAME_VERSION='166';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -14258,7 +14258,7 @@ function diff(a,b){const c=[];const push=(n,d,min,dec,inv)=>{if(Math.abs(d)>=min
  push('Voti',(b.sh-a.sh)*100,.05,1);if(a.ap!=null&&b.ap!=null)push('Gradimento',b.ap-a.ap,.5,0);push('Unità',b.un-a.un,.5,0);
  const pd=Object.keys(b.ps).filter(p=>p!==S.me&&a.ps[p]!=null&&S.P[p]).map(p=>[p,b.ps[p]-a.ps[p]]).filter(x=>Math.abs(x[1])>=1).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])).slice(0,2);pd.forEach(([p,d])=>push('Fiducia '+(typeof lab==='function'?lab(p):p),d,1,0));
  return c}
-function show(lines,chips,cls){if(typeof document==='undefined'||!document.body||(!lines.length&&!chips.length))return;let t=document.getElementById('toast113');if(!t){t=document.createElement('div');t.id='toast113';t.setAttribute('role','status');t.setAttribute('aria-live','polite');t.addEventListener('click',()=>t.classList.remove('on'));document.body.appendChild(t)}
+function show(lines,chips,cls){const E1=window.ETA165&&ETA165.tx;if(E1&&Array.isArray(lines))lines=lines.map(x=>typeof x==='string'?E1(x):x);if(typeof document==='undefined'||!document.body||(!lines.length&&!chips.length))return;let t=document.getElementById('toast113');if(!t){t=document.createElement('div');t.id='toast113';t.setAttribute('role','status');t.setAttribute('aria-live','polite');t.addEventListener('click',()=>t.classList.remove('on'));document.body.appendChild(t)}
  t.innerHTML=MON135.tx(lines.map(x=>'<p>'+E_(x)+'</p>').join(''))+(chips.length?'<div>'+chips.join('')+'</div>':'');t.className='on '+(cls||'');t.dataset.s=S.screen;clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),Math.min(9000,3600+lines.join('').length*32))}
 window.toast113=show;
 function newLog(a){const out=[];for(const x of S.log){if(x===a.l0)break;out.push(x.s);if(out.length>=12)break}return out}
@@ -18811,7 +18811,7 @@ const NONET=[[/Mobilitazione online/g,'Mobilitazione nelle piazze'],[/Piccole do
 const NOTV=[[/Spot TV mirato/g,'Annunci alla radio'],[/Spot TV rivolto/g,'Annuncio alla radio rivolto'],[/spot TV rivolto/g,'annuncio alla radio rivolto'],[/Spot TV/g,'Annuncio alla radio'],[/spot TV/g,'annunci alla radio'],[/Dibattit(o|i) TV/g,'Confront$1 alla radio'],[/dibattit(o|i) (TV|tv|televisiv[oi])/g,'confront$1 alla radio'],[/Duello (TV|tv)/g,'Duello alla radio'],[/duello (TV|tv|televisivo)/g,'duello alla radio'],[/duelli TV/g,'duelli alla radio'],[/[Tt]alk show (politico )?/g,(m)=>(m[0]==='T'?'P':'p')+'rogramma radiofonico '],[/in prima serata/g,'la sera'],[/Animale televisivo/g,'Voce da radio'],[/\bTelevisione\b/g,'Radio'],[/\btelevisione\b/g,'radio'],[/televisiv([oaie])\b/g,(m,a)=>'radiofonic'+({o:'o',a:'a',i:'i',e:'he'})[a]],[/\b(una|la|Una|La|della|alla|sulla) (TV|tv)\b/g,'$1 radio'],[/\bin (TV|tv)\b/g,'alla radio']];
 /* anno fino al quale vale ogni gruppo di parole; la televisione arriva in tempi diversi */
 const NOEU=[[/([Dd])ell’Unione europea/g,'$1ella Comunità europea'],[/([Nn])ell’Unione europea/g,'$1ella Comunità europea'],[/([Aa])ll’Unione europea/g,'$1lla Comunità europea'],[/([Ss])ull’Unione europea/g,'$1ulla Comunità europea'],[/([Dd])all’Unione europea/g,'$1alla Comunità europea'],[/L’Unione europea/g,'La Comunità europea'],[/l’Unione europea/g,'la Comunità europea'],[/Unione europea/g,'Comunità europea']];
-const TVY={IT:1954,DE:1953,FR:1949,UK:1936,US:1941};
+const TVY={IT:1954,DE:1953,FR:1949,UK:1951,US:1948};
 const sets=()=>{if(!S||S.t>=-1)return null;const y=yr(),r=[];if(y<2008)r.push(NOSOC);if(y<1997)r.push(NONET);if(y<1993)r.push(NOEU);if(y<(TVY[CID()]||1956))r.push(NOTV);return r.length?r:null};
 const eta=s=>{const L=sets();if(!L||!s||!/[a-z]/.test(s))return s;L.forEach(R=>R.forEach(([a,b])=>{s=s.replace(a,b)}));return s};
 const ETA=h=>{if(typeof h!=='string'||!sets())return h;return h.replace(/<style[\s\S]*?<\/style>|<[^>]*>|[^<]+/g,m=>m[0]!=='<'?eta(m):/^<style/.test(m)?m:m.replace(/\b(title|aria-label)="([^"]*)"/g,(q,a,v)=>a+'="'+eta(v)+'"'))};
@@ -18819,7 +18819,7 @@ const _tx=MON135.tx;MON135.tx=function(h){return ETA(_tx.apply(this,arguments))}
 /* una scena di campagna non sopravvive alla campagna: niente schermate bloccate */
 const _rm=renderModal;renderModal=function(){if(S&&S.modal&&S.modal.kind==='scena129'&&!S.camp){S.modal=null;return ''}return _rm.apply(this,arguments)};
 const _ew=endWeek;endWeek=function(){if(!S||!S.camp)return;return _ew.apply(this,arguments)};
-window.ETA165={yr,DAL,EVY,tx:ETA};
+window.ETA165={TVY,yr,DAL,EVY,tx:ETA};
 })();
 
 /* ===== v165: i bivi veri di tre scenari — Germania Ovest 1972, Regno Unito 1979, Spagna 1982 ===== */
@@ -19794,7 +19794,7 @@ const Q=[
 Q.forEach(q=>DEB.push({q:q[3],a:q[2],o:q[4],y0:q[0],y1:q[1],c:q[5]}));
 /* le sei domande di sempre hanno anche loro un'epoca */
 [[1945,2099],[1986,2099],[1966,2099],[1957,2099,noEU],[1960,2099],[2000,2099]].forEach((x,i)=>{if(DEB[i])Object.assign(DEB[i],{y0:x[0],y1:x[1],c:x[2]})});
-const yr=()=>2026+Math.floor(S.t/4),radio=()=>yr()<1955,city=()=>!!CO().city;
+const yr=()=>2026+Math.floor(S.t/4),radio=()=>S.t<-1&&yr()<((window.ETA165&&ETA165.TVY||{})[CID()]||1956),city=()=>!!CO().city;
 const okQ=(q,i)=>city()?i<N0:yr()>=(q.y0||0)&&yr()<=(q.y1||9999)&&(!q.c||q.c(S.cid));
 /* ---------- imprevisti ---------- */
 const has=(...t)=>t.some(x=>hasT(S.me,x)),pr=(b,good,bad)=>clamp(b+((me().ch||5)-5)*.05+(good&&has(...good)?.18:0)-(bad&&has(...bad)?.18:0),.1,.92);
@@ -19867,7 +19867,7 @@ const _a=act;act=function(a,v){const m=S&&S.modal&&S.modal.kind==='tv'?S.modal:n
  if(m&&a==='tvclose'&&m.st==='verdict'&&m.x9&&m.x9.length){const b=mossa(m);if(b&&S.camp&&S.camp.wlog)S.camp.wlog.push('Il momento della serata: «'+byId(b.id).n.replace(/[«»]/g,'')+'». '+b.res)}
  if(radio()&&S&&S.camp&&S.camp.wlog&&S.camp.wlog.length>w0)S.camp.wlog=S.camp.wlog.map(x=>typeof x==='string'?onde(x):x);return r};
 const mossa=m=>(m.x9||[]).filter(e=>e.res).sort((a,b)=>Math.abs(b.s)-Math.abs(a.s))[0];
-const onde=h=>h.replace(/Dibattito TV/g,'Dibattito alla radio').replace(/dibattito TV/g,'dibattito alla radio').replace(/Duello TV/g,'Duello alla radio').replace(/duello televisivo/g,'duello alla radio').replace(/dibattito televisivo/g,'dibattito alla radio');
+const onde=h=>h.replace(/Dibattito TV/g,'Dibattito alla radio').replace(/dibattito TV/g,'dibattito alla radio').replace(/Duello TV/g,'Duello alla radio').replace(/duello televisivo/g,'duello alla radio').replace(/dibattito televisivo/g,'dibattito alla radio').replace(/Spot TV/g,'Annunci alla radio').replace(/spot TV/g,'annunci alla radio').replace(/([Aa]nnunci alla radio) rivolto/g,'$1 rivolti').replace(/[Tt]alk show/g,'programma alla radio').replace(/\bin (TV|tv|televisione)\b/g,'alla radio');
 const _rm=renderModal;renderModal=function(){const m=S&&S.modal;if(!m||m.kind!=='tv'||!m.p9)return _rm.apply(this,arguments);let h;
  if(m.st==='ev9'){const ev=m.ev9,x=byId(ev.id);m.st='target';h=_rm.apply(this,arguments);m.st='ev9';const i=h.indexOf('<h2>');
   h=h.slice(0,i).replace(/domanda \d di 3/,'fuori programma')+'<h2>'+esc(x.n)+'</h2><p class="lead" style="margin:10px 0">'+esc(x.x(m,ev.r,ev))+'</p>'+(ev.res?'<div class="tvres"><p><b>'+esc(ev.lab)+'</b></p><p>'+esc(ev.res)+'</p><p class="'+(ev.s>.08?'ok':ev.s<-.08?'ko':'note')+'"><b>'+(ev.s>.08?'Il pubblico è con te':ev.s<-.08?'Perdi terreno':'Cambia poco')+'</b></p></div><button class="btn pri" data-a="tv9n" style="width:100%;margin-top:12px">Continua</button>'
@@ -19877,8 +19877,8 @@ const _rm=renderModal;renderModal=function(){const m=S&&S.modal;if(!m||m.kind!==
 const _r=typeof renderCampaign==='function'?renderCampaign:null;if(_r)renderCampaign=function(){const h=_r.apply(this,arguments);return S&&radio()&&typeof h==='string'?onde(h):h};
 /* le seconde e terze tappe delle storie arrivano solo dopo la prima */
 GEV.forEach(e=>{if(/^(en|bk|ep|sc|fl|di)[23]$/.test(e.id))e.cond=()=>false});
-if(typeof GUIDE131!=='undefined')GUIDE131.push(()=>[['Dibattiti e imprevisti','Le domande cambiano con l’epoca e non si ripetono finché ce ne sono di nuove. Dopo le prime due domande succede sempre qualcosa di imprevisto in studio: una cifra da sapere, un’interruzione, un microfono aperto, un fatto di quei mesi. Le risposte prudenti spostano poco; quelle coraggiose dipendono da quanto è popolare il leader e dal suo carattere. I dati su lavoro e prezzi sono nella scheda del Paese: chi li ha letti risponde bene.'+(S&&radio()?' Prima del 1955 si dibatte alla radio.':'')]]);
-window.TV169={X,Q,okQ,byId,scelte,esito,pesca,prepara,yr};
+if(typeof GUIDE131!=='undefined')GUIDE131.push(()=>[['Dibattiti e imprevisti','Le domande cambiano con l’epoca e non si ripetono finché ce ne sono di nuove. Dopo le prime due domande succede sempre qualcosa di imprevisto in studio: una cifra da sapere, un’interruzione, un microfono aperto, un fatto di quei mesi. Le risposte prudenti spostano poco; quelle coraggiose dipendono da quanto è popolare il leader e dal suo carattere. I dati su lavoro e prezzi sono nella scheda del Paese: chi li ha letti risponde bene.'+(S&&radio()?' Qui la televisione non c’è ancora: si dibatte alla radio.':'')]]);
+window.TV169={radio,X,Q,okQ,byId,scelte,esito,pesca,prepara,yr};
 })();
 
 /* ===== Statistiche (v49) ===== */
