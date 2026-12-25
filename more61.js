@@ -104,26 +104,26 @@ const _sup=support;support=function(p,l,pr,o){let s=_sup.apply(this,arguments);
  if(S&&S.vd&&S.vd.length&&l){const meSide=pr===S.me||(pr==null&&S.gov&&S.gov.pm===S.me);if(meSide){const d=S.vd.find(x=>x.p===p&&x.until>=S.t);if(d)s+=d.b}}return s};
 const _neg=negotiate;negotiate=function(k,p){if(k!=='vscambio'&&k!=='corr'&&k!=='destab')return _neg.apply(this,arguments);
  initPrel();if(!S.P[p]||S.negT[p]===S.t)return;const cost=k==='vscambio'?1:2;if(S.cap<cost)return;
- S.cap-=cost;S.negT[p]=S.t;S.unrest=S.unrest||{};S.heat=S.heat||0;S.vd=S.vd||[];const w=willing(p,S.me);const P=S.P[p];
+ S.cap-=cost;S.negT[p]=S.t;S.crepe=S.crepe||{};S.heat=S.heat||0;S.vd=S.vd||[];const w=willing(p,S.me);const P=S.P[p];
  if(k==='vscambio'){
   if(RNG()*100<w*.7+4){S.vd=S.vd.filter(d=>d.p!==p);S.vd.push({p,until:S.t+3,b:3});const dem=demandFor(p);if(dem&&!S.deals.some(d=>d.p===p&&d.type==='law'))S.deals.push({p,type:'law',id:dem,until:S.t+6});bump(p,S.me,5);
    logm('Accordo di voto con '+pn(p)+': per tre trimestri sosterrà le tue leggi e la manovra'+(dem?'; in cambio ti sei impegnato su «'+lawName(getLaw(dem))+'»':'')+'.')}
   else{bump(p,S.me,-3);logm(P.leader+' ('+pn(p)+') rifiuta l’accordo di voto.')}return}
  if(k==='corr'){
   const seats=S.seats[p]||0;if(seats<2){S.cap+=cost;return}
-  const pr=clamp(.5-w/300+(S.unrest[p]||0)*.08,.15,.8);const n=Math.min(seats-1,1+Math.floor(RNG()*2));
+  const pr=clamp(.5-w/300+(S.crepe[p]||0)*.08,.15,.8);const n=Math.min(seats-1,1+Math.floor(RNG()*2));
   if(RNG()<pr){S.seats[p]-=n;S.seats[S.me]=(S.seats[S.me]||0)+n;syncMPs();S.heat+=1.6*n;bump(p,S.me,-9);ch(p,-.08);
    logm(n+(n===1?' deputato lascia ':' deputati lasciano ')+pn(p)+' e passa'+(n===1?'':'no')+' con te.');
    newsAdd('event',{t:'Cambio di casacca: '+n+(n===1?' deputato':' deputati')+' da '+pn(p)+' a '+pn(S.me),c:'Si parla di promesse di incarichi e denaro'},2.4);
    openModal({kind:'msg',kick:'Mercato dei parlamentari',t:'Hai convinto '+n+(n===1?' deputato':' deputati'),tx:'Incarichi, collegi sicuri e qualche favore: '+n+(n===1?' parlamentare di ':' parlamentari di ')+pn(p)+(n===1?' passa':' passano')+' al tuo gruppo. Il rischio che la procura se ne accorga cresce: il rischio scandalo è ora del '+Math.round(clamp(S.heat*.07,0,.6)*100)+'% a trimestre.'})}
   else{S.heat+=.8;bump(p,S.me,-12);logm('Tentativo di comprare deputati di '+pn(p)+' fallito: la cosa trapela e i rapporti si guastano.')}return}
  if(k==='destab'){
-  S.unrest[p]=Math.min(4,(S.unrest[p]||0)+1);ch(p,-.06);
+  S.crepe[p]=Math.min(4,(S.crepe[p]||0)+1);ch(p,-.06);
   if(RNG()<.25){bump(p,S.me,-14);ch(S.me,-.12);S.heat+=.5;newsAdd('event',{t:pn(p)+' accusa '+pn(S.me)+' di manovre per dividerlo',c:'Dossier e fughe di notizie'},1.8);logm('La manovra per dividere '+pn(p)+' viene scoperta: ti accusano di giocare sporco.')}
   else logm('Alimenti i dissidenti di '+pn(p)+': il partito comincia a scricchiolare.');return}
 };
 const _rt=rapTab;rapTab=function(){let h=_rt.apply(this,arguments);const m=/data-v="polem:([A-Za-z0-9_]+)"/.exec(h);if(!m)return h;const sel=m[1];const done=S.negT[sel]===S.t;const vd=(S.vd||[]).find(d=>d.p===sel&&d.until>=S.t);
- const btns=`<button class="btn sm" data-a="neg" data-v="vscambio:${sel}" ${done||S.cap<1||vd?'disabled':''}><b>Accordo di voto · 1</b><span>${vd?'Attivo fino a '+seasonLabel(vd.until).toLowerCase():'Vota con te per tre trimestri; tu ti impegni su una sua legge'}</span></button>${(S.seats[sel]||0)>=2?`<button class="btn sm" data-a="neg" data-v="corr:${sel}" ${done||S.cap<2?'disabled':''}><b>Compra deputati · 2</b><span>Incarichi e denaro: alcuni passano con te. Rischio di scandalo (ora ${Math.round(clamp((S.heat||0)*.07,0,.6)*100)}% a trimestre)</span></button>`:''}<button class="btn sm" data-a="neg" data-v="destab:${sel}" ${done||S.cap<2?'disabled':''}><b>Fomenta le divisioni · 2</b><span>Aiuti i dissidenti del suo partito: può arrivare una scissione${(S.unrest||{})[sel]?' (tensione '+S.unrest[sel]+'/4)':''}</span></button>`;
+ const btns=`<button class="btn sm" data-a="neg" data-v="vscambio:${sel}" ${done||S.cap<1||vd?'disabled':''}><b>Accordo di voto · 1</b><span>${vd?'Attivo fino a '+seasonLabel(vd.until).toLowerCase():'Vota con te per tre trimestri; tu ti impegni su una sua legge'}</span></button>${(S.seats[sel]||0)>=2?`<button class="btn sm" data-a="neg" data-v="corr:${sel}" ${done||S.cap<2?'disabled':''}><b>Compra deputati · 2</b><span>Incarichi e denaro: alcuni passano con te. Rischio di scandalo (ora ${Math.round(clamp((S.heat||0)*.07,0,.6)*100)}% a trimestre)</span></button>`:''}<button class="btn sm" data-a="neg" data-v="destab:${sel}" ${done||S.cap<2?'disabled':''}><b>Fomenta le divisioni · 2</b><span>Aiuti i dissidenti del suo partito: può arrivare una scissione${(S.crepe||{})[sel]?' (tensione '+S.crepe[sel]+'/4)':''}</span></button>`;
  return h.replace('<button class="btn sm" data-a="neg" data-v="polem:'+sel,btns+'<button class="btn sm" data-a="neg" data-v="polem:'+sel)};
 
 /* ---------- D) Modalità segretario di partito ---------- */
@@ -192,10 +192,10 @@ const _qp=quarterPendLaws;quarterPendLaws=function(){_qp.apply(this,arguments);
  try{
   /* accordi di voto, tensioni e scandali */
   if(S.vd)S.vd=S.vd.filter(d=>d.until>=S.t&&S.P[d.p]);
-  if(S.unrest){Object.keys(S.unrest).forEach(p=>{const u=S.unrest[p];if(!S.P[p]||!u)return;
+  if(S.crepe){Object.keys(S.crepe).forEach(p=>{const u=S.crepe[p];if(!S.P[p]||!u)return;
    if((S.seats[p]||0)>=6&&RNG()<.1*u){const P=S.P[p];const pos=P.pos.map(x=>clamp(x+Math.round(gauss()*2),-10,10));const id=splitParty(p,{name:pickSplitName(),leader:newName(),pos,frac:.12+.05*u});
-    logm('Scissione in '+pn(p)+': i dissidenti fondano '+S.P[id].name+'.');newsAdd('event',{t:'Scissione in '+pn(p),c:'Nasce '+S.P[id].name},2.4);S.unrest[p]=0}
-   else S.unrest[p]=u*.75})}
+    logm('Scissione in '+pn(p)+': i dissidenti fondano '+S.P[id].name+'.');newsAdd('event',{t:'Scissione in '+pn(p),c:'Nasce '+S.P[id].name},2.4);S.crepe[p]=0}
+   else S.crepe[p]=u*.75})}
   if(S.heat){if(RNG()<clamp(S.heat*.07,0,.6)){const n=Math.ceil(S.heat/2);ch(S.me,-.35-.05*n);S.unity=clamp(S.unity-6,0,100);if(S.gov&&S.gov.psat)govPartners().forEach(p=>{if(p!==S.me&&S.gov.psat[p]!=null)S.gov.psat[p]=clamp(S.gov.psat[p]-7,0,100)});
     newsAdd('event',{t:'La procura indaga su presunte compravendite di parlamentari',c:'Nel mirino '+pn(S.me)},2.6);logm('Scandalo: la procura apre un’inchiesta sulle promesse fatte ai parlamentari.');
     openModal({kind:'msg',kick:'Giustizia',t:'Inchiesta sul mercato dei parlamentari',tx:'Intercettazioni e testimonianze raccontano incarichi e denaro in cambio di voti. La tua credibilità ne risente e il partito è scosso.'});S.heat=S.heat*.4}

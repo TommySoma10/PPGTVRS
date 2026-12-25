@@ -12,6 +12,8 @@ const ERA={
  RO1996:{k:285,gdp:109000,rate:3900,sym:'lei',word:'lei',name:'Leu romeno (vecchio)',bc:'Banca nazionale romena',era:1},
  IT1994:{k:1000,gdp:1776000,rate:1936.27,sym:'lire',word:'lire',mark:'L.',name:'Lira',bc:'Banca d’Italia',era:1},
  /* prezzi e stipendi dell'epoca, stime: paga media 1972 circa 1.300 marchi al mese, 1979 circa 2 sterline l'ora, 1982 una peseta comprava quattro-cinque volte quella del 2001 */
+ IT1992:{k:930,gdp:1567000,rate:1936.27,sym:'lire',word:'lire',mark:'L.',name:'Lira',bc:'Banca d’Italia',era:1},
+ UK1945:{k:.02,gdp:9.9,rate:.705,sym:'£',word:'sterline',mark:'£',name:'Sterlina',sub:'pence',bc:'Bank of England',era:1},
  DE1972:{k:.38,gdp:850,rate:1.95583,sym:'DM',word:'marchi',mark:'DM',name:'Marco',sub:'pfennig',bc:'Bundesbank',era:1},
  UK1979:{k:.16,gdp:200,rate:.705,sym:'£',word:'sterline',mark:'£',name:'Sterlina',sub:'pence',bc:'Bank of England',era:1},
  ES1982:{k:35,gdp:19700,rate:166.386,sym:'Pta',word:'pesete',mark:'Pta',name:'Peseta',bc:'Banca di Spagna',era:1},

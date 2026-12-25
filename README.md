@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 165** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 166** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -649,3 +649,12 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Quanto è dura:** ogni scenario misurato lo dice sulla sua scheda. Numeri in `bots/misura-v165-scenari.txt`; `quote.js` ha l'opzione `SC`.
 - **Guida:** bivi dello scenario, leggi del loro tempo, peso del Paese sulla difficoltà.
 - Prova nuova: `node bots/prova-bivi.js index.html`.
+
+## v166 — scenari vivi: trattative, scelte, dibattiti
+- **Tre scenari nuovi** (`more65.js`): Italia 1992, Regno Unito 1945, Canada 1993. Ora sono 62.
+- **Ogni scenario ha i suoi fatti veri** (`more166.js`, `more167.js`): 177 eventi datati con tre scelte ciascuno, almeno due propri per scenario più i fatti mondiali di quegli anni (dal gelo del 1947 al 2023). Chi governa decide, chi è all'opposizione appoggia o attacca. I referendum francese del 2005 e svizzero del 2005 partono dal risultato vero e si possono ribaltare.
+- **Trattative con i creditori** (`more168.js`) in nove scenari del debito: Grecia 2012 e 2015, Portogallo 2011 e 2015, Irlanda 2011, Spagna 2011, Italia 1976, 2008 (dal 2011) e 2013. Per ogni misura si concede niente, metà o tutto; si può chiedere tempo, interessi più bassi o un taglio del debito; poi ultimatum, notte finale, referendum (Grecia), banche chiuse, uscita dall'euro, verifiche dopo sei mesi e un anno. Se governa un altro partito tratta lui.
+- **Dibattiti** (`more169.js`): 24 domande in più, legate all'epoca, e 34 imprevisti in studio (cifre da sapere, microfoni aperti, interruzioni, la domanda sui fatti di quei mesi). Prima del 1955 si dibatte alla radio.
+- **Eventi generici:** datati, quindi niente raccolte online o intelligenza artificiale nel 1948; tacciono quando c'è il fatto vero sullo stesso tema.
+- **Corretti:** le seconde e terze tappe delle storie potevano uscire senza la prima (in tutte le partite); rabbia di piazza e dissidenti del partito usavano la stessa memoria; la richiesta di aiuto al Fondo monetario si ripeteva ogni trimestre negli scenari antichi.
+- Prove: `node bots/prova-bivi.js index.html` (con i tavoli) e `node bots/prova-dibattiti.js index.html`.

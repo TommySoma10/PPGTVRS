@@ -1,0 +1,87 @@
+Scenari storici, livello Normale: quante volte si guida il governo giocando bene (v165 e v166 insieme).
+47 scenari con un partito oltre il 20% e sistema parlamentare; giocatori automatici competenti (DA=2000, 3000, 5000 e 9000).
+node bots/quote.js index.html N=940 DIFF=norm CL=primo,insegue SC=<scenari> DA=5000
+Non misurati: Francia, Stati Uniti e Svizzera (sistemi diversi), Belgio 2010 e Finlandia 2019 (nessun partito oltre il 20%).
+Errore: circa 12 punti dove ci sono 60 partite, 20 dove ce ne sono 20.
+
+scenario | chi parte primo | chi insegue
+AT2017 | 69% su 62 | 22% su 130
+AT2019 | 100% su 62 | 0% su 65
+CA1993 | 98% su 40 | -
+CA2015 | 50% su 92 | 8% su 156
+CA2019 | 27% su 92 | 29% su 78
+CZ1998 | 56% su 61 | 36% su 64
+CZ2006 | 0% su 61 | 80% su 64
+DE1972 | 68% su 62 | 31% su 65
+DE1998 | 92% su 62 | 14% su 65
+DE2005 | 32% su 62 | 43% su 65
+DE2021 | 92% su 62 | 46% su 65
+DK2011 | 63% su 62 | 53% su 64
+DK2019 | 70% su 61 | 33% su 64
+ES1982 | 100% su 91 | 0% su 78
+ES2011 | 100% su 62 | 8% su 65
+ES2016 | 87% su 62 | 20% su 128
+FI2011 | 70% su 61 | -
+GR2012 | 87% su 62 | 0% su 64
+GR2015 | 56% su 62 | 0% su 64
+IE2011 | 97% su 62 | -
+IE2020 | 60% su 62 | 43% su 128
+IT1948 | 89% su 62 | 0% su 64
+IT1976 | 77% su 62 | 34% su 64
+IT1992 | 98% su 40 | -
+IT1994 | 100% su 62 | 16% su 64
+IT2008 | 100% su 62 | 0% su 64
+IT2013 | 6% su 62 | 46% su 128
+IT2018 | 44% su 62 | -
+IT2022 | 100% su 62 | 2% su 64
+JP2009 | 100% su 62 | 6% su 63
+JP2012 | 100% su 62 | -
+NL2012 | 69% su 62 | 78% su 64
+NL2017 | 79% su 62 | -
+NO1993 | 97% su 61 | -
+NO2021 | 82% su 61 | 41% su 63
+PL2015 | 85% su 62 | 12% su 64
+PT2011 | 39% su 62 | 41% su 64
+PT2015 | 76% su 62 | 34% su 64
+RO1996 | 79% su 61 | 29% su 63
+RO2020 | 38% su 61 | 75% su 63
+SE2018 | 39% su 62 | -
+SE2022 | 44% su 62 | 2% su 64
+UK1945 | 100% su 40 | 0% su 81
+UK1979 | 99% su 93 | 12% su 77
+UK1997 | 100% su 92 | 0% su 77
+UK2010 | 89% su 92 | 6% su 154
+UK2017 | 98% su 61 | 2% su 53
+
+Partite di oggi, stile competente, stesse partite prima (v165) e dopo (v166):
+v165
+┌─────────────────────────┬─────────┬──────────┬────────┬──────────┬────────┬─────────┬──────────────┐
+│ (index)                 │ partite │ riesce % │ su 24  │ parte da │ voto ± │ guida % │ al governo % │
+├─────────────────────────┼─────────┼──────────┼────────┼──────────┼────────┼─────────┼──────────────┤
+│ norm competente primo   │ 100     │ 56       │ '13.4' │ '30.8'   │ '0.1'  │ 56      │ 60           │
+│ norm competente insegue │ 100     │ 48       │ '11.5' │ '24.1'   │ '2.2'  │ 48      │ 63           │
+│ norm competente medio   │ 100     │ 47       │ '11.3' │ '13.2'   │ '1.0'  │ 16      │ 47           │
+│ norm competente piccolo │ 100     │ 20       │ '4.8'  │ '4.8'    │ '0.7'  │ 3       │ 29           │
+│ hard competente primo   │ 100     │ 42       │ '10.1' │ '30.8'   │ '-3.5' │ 42      │ 50           │
+│ hard competente insegue │ 100     │ 32       │ '7.7'  │ '24.1'   │ '0.9'  │ 32      │ 48           │
+│ hard competente medio   │ 100     │ 37       │ '8.9'  │ '13.2'   │ '0.1'  │ 14      │ 37           │
+│ hard competente piccolo │ 100     │ 12       │ '2.9'  │ '4.8'    │ '0.2'  │ 2       │ 18           │
+└─────────────────────────┴─────────┴──────────┴────────┴──────────┴────────┴─────────┴──────────────┘
+errori 0 {}
+800 partite, 167 s
+
+v166
+┌─────────────────────────┬─────────┬──────────┬────────┬──────────┬────────┬─────────┬──────────────┐
+│ (index)                 │ partite │ riesce % │ su 24  │ parte da │ voto ± │ guida % │ al governo % │
+├─────────────────────────┼─────────┼──────────┼────────┼──────────┼────────┼─────────┼──────────────┤
+│ norm competente primo   │ 100     │ 60       │ '14.4' │ '30.8'   │ '0.0'  │ 60      │ 67           │
+│ norm competente insegue │ 100     │ 35       │ '8.4'  │ '24.1'   │ '2.0'  │ 35      │ 57           │
+│ norm competente medio   │ 100     │ 56       │ '13.4' │ '13.2'   │ '1.1'  │ 21      │ 56           │
+│ norm competente piccolo │ 100     │ 17       │ '4.1'  │ '4.8'    │ '0.6'  │ 1       │ 29           │
+│ hard competente primo   │ 100     │ 42       │ '10.1' │ '30.8'   │ '-3.1' │ 42      │ 50           │
+│ hard competente insegue │ 100     │ 33       │ '7.9'  │ '24.1'   │ '0.5'  │ 33      │ 45           │
+│ hard competente medio   │ 100     │ 42       │ '10.1' │ '13.2'   │ '0.4'  │ 12      │ 42           │
+│ hard competente piccolo │ 100     │ 13       │ '3.1'  │ '4.8'    │ '0.1'  │ 0       │ 19           │
+└─────────────────────────┴─────────┴──────────┴────────┴──────────┴────────┴─────────┴──────────────┘
+errori 0 {}
+800 partite, 186 s
