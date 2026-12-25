@@ -30,7 +30,7 @@ const Q=[
 Q.forEach(q=>DEB.push({q:q[3],a:q[2],o:q[4],y0:q[0],y1:q[1],c:q[5]}));
 /* le sei domande di sempre hanno anche loro un'epoca */
 [[1945,2099],[1986,2099],[1966,2099],[1957,2099,noEU],[1960,2099],[2000,2099]].forEach((x,i)=>{if(DEB[i])Object.assign(DEB[i],{y0:x[0],y1:x[1],c:x[2]})});
-const yr=()=>2026+Math.floor(S.t/4),radio=()=>S.t<-1&&yr()<((window.ETA165&&ETA165.TVY||{})[CID()]||1956),city=()=>!!CO().city;
+const yr=()=>2026+Math.floor(S.t/4),radio=()=>!!S&&S.t<-1&&yr()<((window.ETA165&&ETA165.TVY||{})[CID()]||1956),city=()=>!!CO().city;
 const okQ=(q,i)=>city()?i<N0:yr()>=(q.y0||0)&&yr()<=(q.y1||9999)&&(!q.c||q.c(S.cid));
 /* ---------- imprevisti ---------- */
 const has=(...t)=>t.some(x=>hasT(S.me,x)),pr=(b,good,bad)=>clamp(b+((me().ch||5)-5)*.05+(good&&has(...good)?.18:0)-(bad&&has(...bad)?.18:0),.1,.92);

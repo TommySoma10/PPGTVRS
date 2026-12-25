@@ -6,6 +6,7 @@ for(const k of Object.keys(REAL)){const c=C[k];if(!c){errs.push('manca '+k);cont
  for(let r=0;r<10;r++){try{newGame(k,me,'camp');S.opt={};S.cap=3;let g=0;while(S.screen==='campaign'&&g++<20){S.modal=null;if(S.queue)S.queue.length=0;act('endweek')}
   if(S.screen!=='results'){errs.push(k+' no results '+S.screen);continue}
   const tot=Object.values(S.seats).reduce((a,b)=>a+b,0);if(tot!==c.seats)errs.push(k+' seggi '+tot+' vs '+c.seats);
+  if(c.bicam&&/^IT(19|200|201)/.test(k)){const st=Object.values(S.sseats||{}).reduce((a,b)=>a+b,0);if(Math.abs(st-c.seats2)>1)errs.push(k+' senato '+st+' vs '+c.seats2)}
   Object.entries(S.seats).forEach(([p,v])=>acc[p]=(acc[p]||0)+v);runs++;
   act('toform');let h=0;while(S.screen==='formation'&&h++<12){act('propose');S.modal=null}
   if(S.gov)gov[S.gov.pm]=(gov[S.gov.pm]||0)+1;

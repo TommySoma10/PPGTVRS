@@ -85,3 +85,25 @@ v166
 └─────────────────────────┴─────────┴──────────┴────────┴──────────┴────────┴─────────┴──────────────┘
 errori 0 {}
 800 partite, 186 s
+
+Partite di oggi, stile ragiona, v166 (N=150 DIFF=easy,norm,hard ST=ragiona DA=600):
+┌──────────────────────┬─────────┬──────────┬────────┬──────────┬────────┬─────────┬──────────────┐
+│ (index)              │ partite │ riesce % │ su 24  │ parte da │ voto ± │ guida % │ al governo % │
+├──────────────────────┼─────────┼──────────┼────────┼──────────┼────────┼─────────┼──────────────┤
+│ easy ragiona primo   │ 150     │ 81       │ '19.5' │ '30.8'   │ '5.4'  │ 81      │ 81           │
+│ easy ragiona insegue │ 150     │ 69       │ '16.5' │ '24.0'   │ '6.9'  │ 69      │ 73           │
+│ easy ragiona medio   │ 150     │ 71       │ '17.0' │ '13.1'   │ '4.2'  │ 45      │ 71           │
+│ easy ragiona piccolo │ 150     │ 59       │ '14.1' │ '4.8'    │ '2.1'  │ 7       │ 48           │
+│ norm ragiona primo   │ 150     │ 67       │ '16.2' │ '30.8'   │ '1.5'  │ 67      │ 68           │
+│ norm ragiona insegue │ 150     │ 56       │ '13.4' │ '24.0'   │ '3.2'  │ 56      │ 57           │
+│ norm ragiona medio   │ 150     │ 47       │ '11.4' │ '13.1'   │ '2.2'  │ 27      │ 47           │
+│ norm ragiona piccolo │ 150     │ 42       │ '10.1' │ '4.8'    │ '1.5'  │ 3       │ 24           │
+│ hard ragiona primo   │ 150     │ 48       │ '11.5' │ '30.8'   │ '-1.6' │ 48      │ 55           │
+│ hard ragiona insegue │ 150     │ 38       │ '9.1'  │ '24.0'   │ '1.0'  │ 38      │ 44           │
+│ hard ragiona medio   │ 150     │ 31       │ '7.4'  │ '13.1'   │ '1.4'  │ 15      │ 31           │
+│ hard ragiona piccolo │ 150     │ 29       │ '7.0'  │ '4.8'    │ '1.0'  │ 1       │ 16           │
+└──────────────────────┴─────────┴──────────┴────────┴──────────┴────────┴─────────┴──────────────┘
+errori 0 {}
+1800 partite, 681 s
+
+Italia 1992 e 2008 rimisurate dopo la correzione dei seggi (Normale, competente): primo 29 su 30 in entrambe; 2008 insegue 0 su 60.

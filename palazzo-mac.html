@@ -9588,7 +9588,7 @@ ES1982:{base:'ES',label:'Spagna 1982',sub:'Venti mesi fa un colonnello ha sparat
   ['EC','Esquerra Catalana','Heribert Barreda','Sinistra indipendentista catalana','#f2a516',[-4,-4,-4],3.5,.7,1,1,{only:['CT']}]],
  veto:{UP:['PC','EC','AE'],PC:['UP','UD'],AE:['*'],PSE:['UP','AE'],UD:['PC','AE'],EC:['UP'],CDL:['AE']},gov:{pm:'UD',cab:[],sup:['UC'],sat:14}},
 IT1992:{base:'IT',label:'Italia 1992',sub:'Il Muro è caduto, i vecchi comunisti si sono divisi e al Nord cresce una Lega di protesta. A Milano hanno appena arrestato un amministratore socialista con le mazzette in tasca. Nessuno immagina che entro due anni i partiti di governo non esisteranno più.',
- t0:-135,gdp:810,seats:630,seats2:315,sva:3,elaw:'prpur',euro:false,rating:5,turn:.87,presUntil:-134,presName:'il Presidente eletto nel 1985',
+ t0:-135,gdp:810,seats:630,seats2:318,sva:3,elaw:'prpur',euro:false,rating:5,turn:.87,presUntil:-134,presName:'il Presidente eletto nel 1985',
  econ:{gpot:1.5,ustar:9,g:.8,u:8.8,i:5.3,debt:105,avgR:11,pol:12,base:10,basePrem:250,rn:9,pit:4.5},keep:['AUT','ALT'],keepv:{ALT:{tgt:5.4,seats:6},AUT:{tgt:.5,seats:3}},
  alias:{UCD:'FP',PSD:'PDP',PSU:'PDP',LN:'LEGA',RP:'AVS',MSI:'PL',PRI:'PE',PLN:'CR',VER:'AVS',SDI:'PDP',RET:'MC'},amul:{LN:1.5,PSD:1.4,PSU:.2,SDI:.3,VER:.5},
  bx:{UCD:{VEN:.25,CAM:.3,BAS:.4,MOL:.4,CAL:.2,PUG:.2,SIC:.25,EMR:-.3,TOS:-.2,LOM:-.15},PSU:{CAM:.2,CAL:.25,PUG:.25,LOM:.05},RET:{SIC:1.2,PIE:.1},MSI:{LAZ:.35,PUG:.3,CAM:.2,SIC:.15,LOM:-.4,VEN:-.4}},
@@ -9642,7 +9642,10 @@ Object.keys(NEW).forEach(k=>{const s=NEW[k];if(s.turn!=null){TURN[k]=s.turn;dele
  /* seggi della seconda camera */
  if(c.seats2){const fixed=c.parties.filter(p=>p.fixed).reduce((a,p)=>a+(p.s||0),0);const free=c.parties.filter(p=>!p.fixed);const w={};free.forEach(p=>{if(p.seats>0)w[p.id]=p.seats});const target=c.seats2-(c.sva||0)-0;const r=largestRem(w,target);free.forEach(p=>{p.s=r[p.id]||0})}
  if(s.coal)c.coal=JSON.parse(JSON.stringify(s.coal));
+ if(k==='IT1992')c.est=[0,0];
  if(k==='IT2008'){c.est=[12,6];const rw={};c.regions.forEach(r=>{if(!r.fixed)rw[r.id]=r.seats});const fx=c.regions.filter(r=>r.fixed).reduce((a,r)=>a+r.seats,0);const ac=largestRem(rw,630-12-fx);c.regions.forEach(r=>{if(!r.fixed)r.seats=ac[r.id]})}
+ /* i senatori erano 315, non i 200 di oggi: le regioni tornano ai numeri di allora */
+ if(s.seats2&&c.bicam){const w={};let fx=0;c.regions.forEach(r=>{if(r.fixed)fx+=r.sen||0;else w[r.id]=r.sen||0});const n=c.seats2-(c.sva||0)-((c.est||[0,0])[1]||0)-fx,a=largestRem(w,n);c.regions.forEach(r=>{if(!r.fixed)r.sen=a[r.id]})}
 });
 window.NEWSCEN=Object.keys(NEW).filter(k=>C[k]);
 })();
@@ -19794,7 +19797,7 @@ const Q=[
 Q.forEach(q=>DEB.push({q:q[3],a:q[2],o:q[4],y0:q[0],y1:q[1],c:q[5]}));
 /* le sei domande di sempre hanno anche loro un'epoca */
 [[1945,2099],[1986,2099],[1966,2099],[1957,2099,noEU],[1960,2099],[2000,2099]].forEach((x,i)=>{if(DEB[i])Object.assign(DEB[i],{y0:x[0],y1:x[1],c:x[2]})});
-const yr=()=>2026+Math.floor(S.t/4),radio=()=>S.t<-1&&yr()<((window.ETA165&&ETA165.TVY||{})[CID()]||1956),city=()=>!!CO().city;
+const yr=()=>2026+Math.floor(S.t/4),radio=()=>!!S&&S.t<-1&&yr()<((window.ETA165&&ETA165.TVY||{})[CID()]||1956),city=()=>!!CO().city;
 const okQ=(q,i)=>city()?i<N0:yr()>=(q.y0||0)&&yr()<=(q.y1||9999)&&(!q.c||q.c(S.cid));
 /* ---------- imprevisti ---------- */
 const has=(...t)=>t.some(x=>hasT(S.me,x)),pr=(b,good,bad)=>clamp(b+((me().ch||5)-5)*.05+(good&&has(...good)?.18:0)-(bad&&has(...bad)?.18:0),.1,.92);

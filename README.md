@@ -657,4 +657,6 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Dibattiti** (`more169.js`): 24 domande in più, legate all'epoca, e 34 imprevisti in studio (cifre da sapere, microfoni aperti, interruzioni, la domanda sui fatti di quei mesi). Prima del 1955 si dibatte alla radio.
 - **Eventi generici:** datati, quindi niente raccolte online o intelligenza artificiale nel 1948; tacciono quando c'è il fatto vero sullo stesso tema.
 - **Corretti:** le seconde e terze tappe delle storie potevano uscire senza la prima (in tutte le partite); rabbia di piazza e dissidenti del partito usavano la stessa memoria; la richiesta di aiuto al Fondo monetario si ripeteva ogni trimestre negli scenari antichi.
+- **Senato italiano negli scenari:** in Italia 2008, dopo il voto, il Senato aveva 209 senatori invece di 322 (difetto già nelle versioni precedenti); in Italia 1992 la Camera arrivava a 638 seggi invece di 630. Ora `tscen79.js` controlla anche il Senato.
+- **Prima della televisione** la campagna parla di annunci e duelli alla radio, avvisi compresi.
 - Prove: `node bots/prova-bivi.js index.html` (con i tavoli) e `node bots/prova-dibattiti.js index.html`.
