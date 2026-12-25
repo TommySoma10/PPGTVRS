@@ -99,11 +99,11 @@ const EV=A.leggi('sgpt',`@1976|3|soc|Quelli tornati dalle colonie|In un anno è 
 -Investire per crescere|2|cost+.15 dem+.6 prem+80|lav+3 imp+1|Un treno veloce sulla carta e un aeroporto nuovo in un plastico. I creditori chiedono di vedere il plastico.`,X);
 /* i due referendum sull'aborto: 50,9% di No nel 1998, 59,2% di Sì nel 2007; il risultato vale solo con più di metà dei votanti, ma pesa */
 const rif=(b,k)=>()=>{const g=S.gov&&S.gov.pm===S.me?1:.5,y=clamp(b+k*g*(computeShares().nat[S.gov.pm]||0)+gauss()*.02,.3,.72),si=y>.5;logm('Referendum sull’aborto: Sì '+pct(y)+', No '+pct(1-y)+'.');if(k)ch(S.gov.pm,(k>0)===si?.1:-.12);
- if(si){satG({stu:3,gio:3,pen:-1});S.saga.ivg=1;return 'Vince il Sì con il '+pct(y)+'. Ha votato meno della metà degli elettori: per legge non sarebbe obbligatorio obbedire, per buon senso sì.'}return 'Vince il No con il '+pct(1-y)+'. Due su tre sono rimasti a casa, o in spiaggia. Le cliniche di Badajoz, appena oltre confine, ringraziano.'};
+ if(si){satG({stu:3,gio:3,pen:-1});if(S.saga)S.saga.ivg=1;return 'Vince il Sì con il '+pct(y)+'. Ha votato meno della metà degli elettori: per legge non sarebbe obbligatorio obbedire, per buon senso sì.'}return 'Vince il No con il '+pct(1-y)+'. Due su tre sono rimasti a casa, o in spiaggia. Le cliniche di Badajoz, appena oltre confine, ringraziano.'};
 X['sgpt19981:0']=rif(.491,.12);X['sgpt19981:1']=rif(.491,-.12);X['sgpt19981:2']=rif(.491,0);
 X['sgpt20070:0']=rif(.592,.1);X['sgpt20070:1']=rif(.592,-.16);X['sgpt20070:2']=rif(.592,0);
-EV.forEach(e=>{if(e.id==='sgpt20070')e.se=()=>!S.saga.ivg;if(e.id==='sgpt19863')e.se=()=>!!intlIn('eu');if(e.id==='sgpt19781'||e.id==='sgpt19832')e.se=()=>!isEuro()});
-A.add('PT',{nome:'Portogallo',da:1976,
+EV.forEach(e=>{if(e.id==='sgpt20070')e.se=()=>!(S.saga&&S.saga.ivg);if(e.id==='sgpt19863')e.se=()=>!!intlIn('eu');if(e.id==='sgpt19781'||e.id==='sgpt19832')e.se=()=>!isEuro()});
+A.add('PT',{nome:'Portogallo',da:1976,solo:1,
  cap:[['PT1976',-199],['PT2011',-58],['PT2015',-41],['PT',0]],euro:1999,
  chi:{'PT2011:LM':'CDS'},nom:{'PT2011:LM':{name:'Partido Popular Cristão',color:'#2a5fb0'}},veti:{CDS:['CD','BR','UPO'],UPO:['CDS','AS']},
  gov0:{PP:.02},monB:MON135.ERA.PT1976,

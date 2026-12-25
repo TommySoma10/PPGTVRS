@@ -20327,7 +20327,7 @@ const _ec=eventChoose;eventChoose=function(i){const m=S.modal;if(!m||String(m.id
 const _du=distUnits;distUnits=function(pool,v,q,m){if(m!=='pot')return _du.apply(this,arguments);const w={...v};S.coal.forEach(c=>{const L=c.filter(p=>q.has(p)),t=L.reduce((a,p)=>a+(v[p]||0),0);if(t>0)L.forEach(p=>w[p]=(v[p]||0)*Math.pow(t,.6))});return _du(pool,w,q,'hare')};
 window.SAGA171={DATI,refC,conC,sigC,Q,loc,conc,quota,metti,sg,scena,pulisci,passo,avvia,capitolo,bersagli,veloce,testo,scheda,tolti:()=>sporco,parte,gov:k=>(sg()&&sg().g[k])||0,
  add:(c,d)=>{DATI[c]=d;d.voti=d.voti.map(([y,q,o])=>[Q(y,q),o]);d.fatti.sort((a,b)=>Q(a.y,a.q)-Q(b.y,b.q));registra(d);
-  (d.eventi||[]).forEach(q=>{Object.defineProperty(q,'sc',{get(){return S&&S.saga&&S.saga.c===c&&(!q.se||q.se())?S.cid:'—'}});SC166.add(q)});SC166.sort()},
+  (d.eventi||[]).forEach(q=>{Object.defineProperty(q,'sc',{get(){return S&&!S.saga&&d.solo&&S.cid===d.cap[0][0]&&q.y<=d.da+8&&(!q.se||q.se())/* lo scenario giocato da solo ha i momenti dei suoi primi anni */||S&&S.saga&&S.saga.c===c&&(!q.se||q.se())?S.cid:'—'}});SC166.add(q)});SC166.sort()},
  /* fatti del Paese scritti come nella v166: @anno|stagione|tema|titolo|testo|scelta IA    -scelta|gradimento|effetti|gruppi|esito */
  leggi:(pre,raw,X)=>{const L=[];let q=null;raw.trim().split('\n').forEach(r=>{const f=r.slice(1).split('|');if(r[0]==='@'){const ai=f[5];q={id:pre+f[0]+f[1]+(L.some(z=>z.id===pre+f[0]+f[1])?'b':''),y:+f[0],t:Q(+f[0],+f[1]),cat:f[2],n:f[3],x:f[4],ai:p=>+ai[p.e<-2?0:p.e>2?2:1],ch:[]};L.push(q)}
   else{const id=q.id,i=q.ch.length;q.ch.push([f[0],+f[1],()=>{const pu=/(?:^|\s)pul([-+][.\d]+)/.exec(f[2]||'');if(pu&&S.saga)S.saga.pul=(S.saga.pul||0)+ +pu[1];FX166((f[2]||'').replace(/(^|\s)pul[-+][.\d]+/,''),f[3]);const z=X&&X[id+':'+i];const o=z&&z();return typeof o==='string'?o:f[4]}])}});return L}};
@@ -20712,7 +20712,7 @@ X['sges20040:0']=atocha(.25,'Ogni tre ore un ministro dice che cosa si è trovat
 X['sges20040:1']=atocha(-.6,'Sabato notte migliaia di messaggi rimbalzano tra i telefoni: «Vogliamo la verità. Passalo». La mattina dopo la verità è su tutti i giornali del mondo, tranne sulle vostre dichiarazioni.');
 X['sges20040:2']=atocha(-.08,'I palchi si smontano in silenzio. Il silenzio, dopo due giorni, comincia a sembrare una risposta.');
 EV.forEach(e=>{if(e.id==='sges19813')e.se=()=>!intlIn('nato');if(e.id==='sges19923')e.se=()=>!isEuro();if(e.id==='sges19792')e.se=()=>S.const.terr!=='fed'});
-A.add('ES',{nome:'Spagna',da:1977,
+A.add('ES',{nome:'Spagna',da:1977,solo:1,
  cap:[['ES1977',-195],['ES1982',-173],['ES2011',-57],['ES2016',-38],['ES',0]],euro:1999,
  chi:{'ES1982:CDL':'CDS','ES2011:UD':'UPD','ES2016:CDL':'CS'},
  veti:{FNU:['*'],CS:['AC','EC','AE'],UPD:['AE','EC'],CDS:['AE']},
@@ -20837,11 +20837,11 @@ const EV=A.leggi('sgpt',`@1976|3|soc|Quelli tornati dalle colonie|In un anno è 
 -Investire per crescere|2|cost+.15 dem+.6 prem+80|lav+3 imp+1|Un treno veloce sulla carta e un aeroporto nuovo in un plastico. I creditori chiedono di vedere il plastico.`,X);
 /* i due referendum sull'aborto: 50,9% di No nel 1998, 59,2% di Sì nel 2007; il risultato vale solo con più di metà dei votanti, ma pesa */
 const rif=(b,k)=>()=>{const g=S.gov&&S.gov.pm===S.me?1:.5,y=clamp(b+k*g*(computeShares().nat[S.gov.pm]||0)+gauss()*.02,.3,.72),si=y>.5;logm('Referendum sull’aborto: Sì '+pct(y)+', No '+pct(1-y)+'.');if(k)ch(S.gov.pm,(k>0)===si?.1:-.12);
- if(si){satG({stu:3,gio:3,pen:-1});S.saga.ivg=1;return 'Vince il Sì con il '+pct(y)+'. Ha votato meno della metà degli elettori: per legge non sarebbe obbligatorio obbedire, per buon senso sì.'}return 'Vince il No con il '+pct(1-y)+'. Due su tre sono rimasti a casa, o in spiaggia. Le cliniche di Badajoz, appena oltre confine, ringraziano.'};
+ if(si){satG({stu:3,gio:3,pen:-1});if(S.saga)S.saga.ivg=1;return 'Vince il Sì con il '+pct(y)+'. Ha votato meno della metà degli elettori: per legge non sarebbe obbligatorio obbedire, per buon senso sì.'}return 'Vince il No con il '+pct(1-y)+'. Due su tre sono rimasti a casa, o in spiaggia. Le cliniche di Badajoz, appena oltre confine, ringraziano.'};
 X['sgpt19981:0']=rif(.491,.12);X['sgpt19981:1']=rif(.491,-.12);X['sgpt19981:2']=rif(.491,0);
 X['sgpt20070:0']=rif(.592,.1);X['sgpt20070:1']=rif(.592,-.16);X['sgpt20070:2']=rif(.592,0);
-EV.forEach(e=>{if(e.id==='sgpt20070')e.se=()=>!S.saga.ivg;if(e.id==='sgpt19863')e.se=()=>!!intlIn('eu');if(e.id==='sgpt19781'||e.id==='sgpt19832')e.se=()=>!isEuro()});
-A.add('PT',{nome:'Portogallo',da:1976,
+EV.forEach(e=>{if(e.id==='sgpt20070')e.se=()=>!(S.saga&&S.saga.ivg);if(e.id==='sgpt19863')e.se=()=>!!intlIn('eu');if(e.id==='sgpt19781'||e.id==='sgpt19832')e.se=()=>!isEuro()});
+A.add('PT',{nome:'Portogallo',da:1976,solo:1,
  cap:[['PT1976',-199],['PT2011',-58],['PT2015',-41],['PT',0]],euro:1999,
  chi:{'PT2011:LM':'CDS'},nom:{'PT2011:LM':{name:'Partido Popular Cristão',color:'#2a5fb0'}},veti:{CDS:['CD','BR','UPO'],UPO:['CDS','AS']},
  gov0:{PP:.02},monB:MON135.ERA.PT1976,
@@ -20991,10 +20991,10 @@ const EV=A.leggi('sggr',`@1974|3|gov|Il re o la Repubblica|Il re è a Londra e r
 -Dirlo piano, un pezzo alla volta|-4|prem+150 eu-10|cet-3 imp-4|Tre correzioni in cinque mesi: ogni volta che dite una cifra ne aspettano una peggiore.
 -Continuare con i numeri vecchi|-6|prem+60 eu-18 pul-.2|cet-4 stu-3|Dura fino a gennaio. A Bruxelles nasce una battuta: esistono le bugie, le grandi bugie e le statistiche greche.`,X);
 /* 8 dicembre 1974: 69,2% per la Repubblica */
-const rep=k=>()=>{const y=clamp(.692+k+gauss()*.02,.4,.85);logm('Referendum: Repubblica '+pct(y)+', monarchia '+pct(1-y)+'.');if(k)ch(S.gov.pm,(k>0)===(y>.5)?.08:-.15);if(y>.5){S.saga.rep=1;return 'La Repubblica vince con il '+pct(y)+'. «Un cancro è stato rimosso», mormora il premier. Il re, da Londra, augura buona fortuna e chiede dei suoi mobili.'}S.saga.rep=0;U(8);return 'Vince il re, con il '+pct(1-y)+'. Torna con la famiglia e un discorso già scritto. Nelle università si ricomincia a occupare.'};
+const rep=k=>()=>{const y=clamp(.692+k+gauss()*.02,.4,.85);logm('Referendum: Repubblica '+pct(y)+', monarchia '+pct(1-y)+'.');if(k)ch(S.gov.pm,(k>0)===(y>.5)?.08:-.15);if(y>.5){if(S.saga)S.saga.rep=1;return 'La Repubblica vince con il '+pct(y)+'. «Un cancro è stato rimosso», mormora il premier. Il re, da Londra, augura buona fortuna e chiede dei suoi mobili.'}if(S.saga)S.saga.rep=0;U(8);return 'Vince il re, con il '+pct(1-y)+'. Torna con la famiglia e un discorso già scritto. Nelle università si ricomincia a occupare.'};
 X['sggr19743:0']=rep(.03);X['sggr19743:1']=rep(0);X['sggr19743:2']=rep(-.1);
 EV.forEach(e=>{if(e.id==='sggr20093')e.se=()=>E().debt>95});
-A.add('GR',{nome:'Grecia',da:1974,
+A.add('GR',{nome:'Grecia',da:1974,solo:1,
  cap:[['GR1974',-205],['GR2012',-54],['GR2015',-44],['GR',0]],euro:2001,
  chi:{'GR2012:EL':'-','GR2012:FL':'-','GR2012:KA':'DIM','GR2015:AA':'-'},nom:{'GR2012:KA':{name:'Metarrythmistiki Aristera',color:'#a0558f'},'GR2015:EE':{leader:'Panos Kamenakis'}},
  veti:{EF:['*'],EDE:['PA','KK','KES'],LAO:['KK','SY','SYN'],SYN:['EDE'],EE:['PA','KK','EF'],MER:['ND','EL','EF']},

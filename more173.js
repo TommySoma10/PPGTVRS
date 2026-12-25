@@ -119,7 +119,7 @@ X['sges20040:0']=atocha(.25,'Ogni tre ore un ministro dice che cosa si è trovat
 X['sges20040:1']=atocha(-.6,'Sabato notte migliaia di messaggi rimbalzano tra i telefoni: «Vogliamo la verità. Passalo». La mattina dopo la verità è su tutti i giornali del mondo, tranne sulle vostre dichiarazioni.');
 X['sges20040:2']=atocha(-.08,'I palchi si smontano in silenzio. Il silenzio, dopo due giorni, comincia a sembrare una risposta.');
 EV.forEach(e=>{if(e.id==='sges19813')e.se=()=>!intlIn('nato');if(e.id==='sges19923')e.se=()=>!isEuro();if(e.id==='sges19792')e.se=()=>S.const.terr!=='fed'});
-A.add('ES',{nome:'Spagna',da:1977,
+A.add('ES',{nome:'Spagna',da:1977,solo:1,
  cap:[['ES1977',-195],['ES1982',-173],['ES2011',-57],['ES2016',-38],['ES',0]],euro:1999,
  chi:{'ES1982:CDL':'CDS','ES2011:UD':'UPD','ES2016:CDL':'CS'},
  veti:{FNU:['*'],CS:['AC','EC','AE'],UPD:['AE','EC'],CDS:['AE']},

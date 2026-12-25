@@ -692,7 +692,7 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 
 - **Spagna dal 1977, Portogallo dal 1976, Grecia dal 1974**, fino a oggi (`more173.js`, `more174.js`, `more175.js`). Ognuna ha i suoi partiti che nascono, si dividono e chiudono, i leader che si danno il cambio, il debito, i prezzi e la moneta dell'epoca (peseta, escudo, dracma).
 - **57 momenti d'epoca** con tre scelte ciascuno: il 23 febbraio 1981 in Spagna, le terre dell'Alentejo e Timor in Portogallo, il referendum sulla monarchia e il deficit vero del 2009 in Grecia.
-- **Tre scenari nuovi** giocabili anche da soli: Spagna 1977, Portogallo 1976, Grecia 1974. In tutto 65.
+- **Tre scenari nuovi** giocabili anche da soli: Spagna 1977, Portogallo 1976, Grecia 1974, con 8, 6 e 6 momenti propri. In tutto 65.
 - **Regole vere:** Portogallo con 263, poi 250, poi 230 deputati; proporzionale rafforzata greca (`grr`), sospesa nel 1989-90; ingresso in Europa nel 1981 (Grecia) e 1986; Grecia nell'euro dal 2001; Spagna fuori dalla NATO finché non decidi.
 - **Liste comuni:** nuovo tipo di fatto (`lista`), due partiti che si presentano insieme e restano due.
 - **Corretto anche nella storia italiana:** scegliendo di confluire in un altro partito la finestra si rompeva; e un partito senza seggi poteva chiudere dentro un partito che esiste in una sola regione.

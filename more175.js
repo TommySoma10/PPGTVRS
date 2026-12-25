@@ -128,10 +128,10 @@ const EV=A.leggi('sggr',`@1974|3|gov|Il re o la Repubblica|Il re è a Londra e r
 -Dirlo piano, un pezzo alla volta|-4|prem+150 eu-10|cet-3 imp-4|Tre correzioni in cinque mesi: ogni volta che dite una cifra ne aspettano una peggiore.
 -Continuare con i numeri vecchi|-6|prem+60 eu-18 pul-.2|cet-4 stu-3|Dura fino a gennaio. A Bruxelles nasce una battuta: esistono le bugie, le grandi bugie e le statistiche greche.`,X);
 /* 8 dicembre 1974: 69,2% per la Repubblica */
-const rep=k=>()=>{const y=clamp(.692+k+gauss()*.02,.4,.85);logm('Referendum: Repubblica '+pct(y)+', monarchia '+pct(1-y)+'.');if(k)ch(S.gov.pm,(k>0)===(y>.5)?.08:-.15);if(y>.5){S.saga.rep=1;return 'La Repubblica vince con il '+pct(y)+'. «Un cancro è stato rimosso», mormora il premier. Il re, da Londra, augura buona fortuna e chiede dei suoi mobili.'}S.saga.rep=0;U(8);return 'Vince il re, con il '+pct(1-y)+'. Torna con la famiglia e un discorso già scritto. Nelle università si ricomincia a occupare.'};
+const rep=k=>()=>{const y=clamp(.692+k+gauss()*.02,.4,.85);logm('Referendum: Repubblica '+pct(y)+', monarchia '+pct(1-y)+'.');if(k)ch(S.gov.pm,(k>0)===(y>.5)?.08:-.15);if(y>.5){if(S.saga)S.saga.rep=1;return 'La Repubblica vince con il '+pct(y)+'. «Un cancro è stato rimosso», mormora il premier. Il re, da Londra, augura buona fortuna e chiede dei suoi mobili.'}if(S.saga)S.saga.rep=0;U(8);return 'Vince il re, con il '+pct(1-y)+'. Torna con la famiglia e un discorso già scritto. Nelle università si ricomincia a occupare.'};
 X['sggr19743:0']=rep(.03);X['sggr19743:1']=rep(0);X['sggr19743:2']=rep(-.1);
 EV.forEach(e=>{if(e.id==='sggr20093')e.se=()=>E().debt>95});
-A.add('GR',{nome:'Grecia',da:1974,
+A.add('GR',{nome:'Grecia',da:1974,solo:1,
  cap:[['GR1974',-205],['GR2012',-54],['GR2015',-44],['GR',0]],euro:2001,
  chi:{'GR2012:EL':'-','GR2012:FL':'-','GR2012:KA':'DIM','GR2015:AA':'-'},nom:{'GR2012:KA':{name:'Metarrythmistiki Aristera',color:'#a0558f'},'GR2015:EE':{leader:'Panos Kamenakis'}},
  veti:{EF:['*'],EDE:['PA','KK','KES'],LAO:['KK','SY','SYN'],SYN:['EDE'],EE:['PA','KK','EF'],MER:['ND','EL','EF']},
