@@ -141,7 +141,7 @@ const mioNome=()=>{const a=SETUP.me154;return !!(a&&a.n&&me().leader===a.n)||S.s
 function testimone(n){const s=sg();if(!S.P[S.me]||S.P[S.me].np||!S.plist.includes(S.me))return;s.nuovo=n;s.capoT=S.t;openEvent(evById('sg_volto'),'x')}
 function guida(){const s=sg(),l=me()&&me().leader;if(!l)return;if(s.capo!==l){s.capo=l;s.capoT=S.t;return}const v=S.t-(s.capoT||S.t),d=dt().volti||[];if(v<72||S.modal||S.elecT-S.t<2)return;
  if(d.some(([y,q,k])=>loc(k)===S.me&&Q(y,q)>S.t&&Q(y,q)-S.t<12))return;testimone(genName())}
-const passaA=n=>{const o=me().leader;me().leader=n;S.saga.capo=n;S.saga.capoT=S.t;me().ch=clamp(5+RNG()*1.8,0,10);try{genProfile(me())}catch(e){}logm('Passaggio del testimone: '+n+' prende il posto di '+o+'.');return o};
+const passaA=n=>{const o=me().leader;if(S.saga.pot&&S.saga.pot[S.me])S.saga.pot[S.me]*=.4;me().leader=n;S.saga.capo=n;S.saga.capoT=S.t;me().ch=clamp(5+RNG()*1.8,0,10);try{genProfile(me())}catch(e){}logm('Passaggio del testimone: '+n+' prende il posto di '+o+'.');return o};
 GEV.push({id:'sg_volto',cat:'par',cond:()=>false,t:'Il passaggio del testimone',tx:()=>{const s=S&&S.saga;return s?me().leader+' guida il partito da tempo, e nelle sezioni gira un altro nome: '+s.nuovo+'. Il congresso è convocato.':''},get ch(){const s=S&&S.saga;if(!s)return [];const n=s.nuovo||'';return [
  ['Lasciare il posto a '+n,()=>{const o=passaA(n);S.unity=clamp(S.unity+7,0,100);if(S.rival)S.rival.str=clamp(S.rival.str-25,0,100);return o+' saluta dal palco e riceve l’applauso più lungo della sua vita. Da domani tratti, voti e comizi passano da '+n+'. La strategia resta tua.'}],
  ['Restare ancora',()=>{initRival();S.rival.name=n;S.rival.str=clamp(S.rival.str+30,0,100);S.unity=clamp(S.unity-6,0,100);ch(S.me,-.3);return n+' stringe le mani in fondo alla sala e conta i delegati. Il congresso lo vinci tu, ma da stasera hai uno sfidante vero.'}],
@@ -167,6 +167,14 @@ const zoccolo=()=>{const n=quota(S.me),L=S.lastRes&&S.lastRes.nat&&S.lastRes.nat
 const TAR=window.TAR171={arc:{mem:.84,gr:.22,pace:.35,cre:.8,zoc:.14},easy:{mem:.87,gr:.33,pace:.42,cre:.67,zoc:.11},norm:{mem:.89,gr:.36,pace:.54,cre:.63,zoc:.08},hard:{mem:.91,gr:.21,pace:.51,cre:.34,zoc:.05}},CRE={easy:.86,norm:.92,hard:.95},/* fuori dall'Italia i partiti piccoli partivano svantaggiati: misure in bots/misura-v170-saga.txt */
  liv=()=>{const d=TAR[S.diff]?S.diff:'norm',c=S.saga&&S.saga.c!=='IT'&&CRE[d];return c?{...TAR[d],cre:c}:TAR[d]};
 const sbiadisce=()=>{const k=liv().mem;Object.keys(S.rel).forEach(p=>S.rel[p]=clamp(S.rel[p]*k,-60,60));S.plist.forEach(p=>{if(p!==S.me&&!S.P[p].np){const v=rel2(p,S.me);if(v)bump(S.me,p,-v*(1-k)*.6)}})};
+/* la stanchezza del potere (v171): chi guida il governo da oltre quattro anni perde elettori ogni trimestre, chiunque sia. Prima chi partiva forte restava in testa per decenni.
+   io = quanto pesa su di te, lui = quanto pesa sull'avversario che governa mentre tu insegui */
+const STANCA=window.STANCA171={arc:{io:0,lui:.01},easy:{io:.008,lui:.015},norm:{io:.02,lui:.03},hard:{io:.02,lui:.03}};
+const anniPot=p=>{const s=sg(),x=s&&s.pot;return x&&x[p]||0},peso=p=>clamp((anniPot(p)-4)/8,0,1);
+function stanca(){const s=sg(),o=s.pot=s.pot||{},pm=S.gov&&S.gov.pm,k=STANCA[S.diff]||STANCA.norm,n=computeShares().nat;
+ S.plist.forEach(p=>{if(p===pm)o[p]=Math.min(16,(o[p]||0)+.25);else if(o[p])o[p]=Math.max(0,o[p]-.5)});Object.keys(o).forEach(p=>{if(!o[p]||!S.plist.includes(p))delete o[p]});
+ if(!pm||!S.P[pm]||S.P[pm].np)return;const mio=pm===S.me;if(!mio&&govRole(S.me)!==0)return;
+ S.P[pm].base-=(mio?k.io:k.lui)*peso(pm)*clamp(((n[pm]||0)-.12)/.15,0,1)}
 const assorbi=()=>{const m=M(),k=S.gov&&S.gov.pm===S.me?.965:.86;m.cost*=k;m.rev*=k;m.gpot*=.99;m.ustar*=.99};
 /* ---------- 5) il vento: gli avversari tendono ai risultati veri, corretti da quanto la tua storia è diversa ---------- */
 function bersagli(t){const V=dt().voti;let i=0;while(i<V.length-1&&V[i+1][0]<=t)i++;const a=V[i],b=V[Math.min(i+1,V.length-1)],f=b[0]>a[0]?clamp((t-a[0])/(b[0]-a[0]),0,1):0,o={};
@@ -203,7 +211,7 @@ endQuarter=function(){const s=sg();if(!s)return _eq.apply(this,arguments);let r;
  const ek=CID(),eo=ELOPT[ek],fr=S.t<0&&eo&&!(S.gov&&S.gov.pm===S.me);if(fr)ELOPT[ek]=[S.elaw];
  if(dt().euro&&S.t<Q(dt().euro,0)-1&&!S.eurNo){S.eurNo=1;s.euF=1}else if(s.euF&&S.t>=Q(dt().euro,0)-1){delete S.eurNo;s.euF=0}
  try{r=_eq.apply(this,arguments)}finally{if(fr)ELOPT[ek]=eo}
- try{if(sg()&&!S.over){scena();if(S.screen==='gov'||S.screen==='ai'){vento();volti();guida();sbiadisce();if(S.t<0)zoccolo();memoria();if(S.t<0)assorbi()}econDerived()}}catch(e){console.log('171b',e.message)}
+ try{if(sg()&&!S.over){scena();if(S.screen==='gov'||S.screen==='ai'){vento();volti();guida();sbiadisce();if(S.t<0)zoccolo();stanca();memoria();if(S.t<0)assorbi()}econDerived()}}catch(e){console.log('171b',e.message)}
  return r};
 /* due volte fuori dal Parlamento: in una storia di ottant'anni non è la fine, è un bivio */
 /* un partito che esiste in una sola regione non accoglie chi viene da un'altra */
@@ -239,12 +247,14 @@ function veloce(){if(!sg()||!gioco()||S.modal)return;const t0=S.t,rd=render,L=[]
  }finally{VELOCE=false;render=rd;if(S&&rit)S.wkmode=rit}
  if(sg())S.saga.ril={a:t0,b:S.t,L:L.slice(0,9),p:perche||(S.screen==='campaign'?'Si torna alle urne.':'')};render()}
 /* ---------- 9) sullo schermo ---------- */
+function stancaTx(){const pm=S.gov&&S.gov.pm;if(!pm||!S.P[pm]||S.P[pm].np)return '';const a=anniPot(pm),io=pm===S.me;if(a<=4||!(STANCA[S.diff]||STANCA.norm)[io?'io':'lui'])return '';const g=peso(pm);
+ return '<p class="l171"><b>Stanchezza del potere'+(g>.66?': alta':g>.33?': media':': bassa')+'.</b> '+(io?'Guidi il governo da tempo e ogni trimestre perdi qualche elettore. Un leader nuovo o qualche anno all’opposizione la fanno scendere.':esc(pn(pm))+' governa da tempo e perde qualche elettore ogni trimestre: è il momento di farsi avanti.')+'</p>'}
 function scheda(){const s=sg();if(!s)return '';const d=dt(),R=s.ril&&S.t-s.ril.b<1?s.ril:null,st=s.st.slice().reverse();
  const rg=st.map(x=>{const f=IDX().find(z=>z.id===x.i);if(!f)return '';return '<div class="r171"><span class="chip '+(x.ok?'':'ko')+'">'+(x.ok?'Come nei libri':'Diverso')+'</span> <b>'+esc(f.h)+'</b> <small>'+seasonLabel(x.t).toLowerCase()+(x.x?' · '+esc(testo(x.x)):'')+'</small>'+(x.ok?'':'<small class="v171">Nella realtà: '+seasonLabel(f.t).toLowerCase()+'.</small>')+'</div>'}).join('');
  return '<div class="card c171"><div class="row sp"><h3>La storia lunga</h3><span class="chip">'+(2026+Math.floor(S.t/4))+'</span></div>'+
  (R?'<p class="l171" role="status"><b>'+(R.b>R.a?'Da '+seasonLabel(R.a).toLowerCase()+' a '+seasonLabel(R.b).toLowerCase():'Nello stesso trimestre')+'.</b> '+(R.L.length?R.L.map(x=>esc(x[0])).join(' · ')+'. ':'Mesi tranquilli. ')+esc(R.p)+'</p>':'')+
  (S.t<0?'<button class="btn pri" data-a="veloce171" style="width:100%;margin-top:8px;justify-content:center">Un anno in avanti ▸▸</button><p class="l171 pic">Si ferma se serve una tua scelta, al bilancio e alle elezioni.</p>':'')+
- (rg?'<details class="d171"><summary>La tua storia e quella vera <small>'+s.st.length+'</small></summary>'+rg+'</details>':'')+'</div>'}
+ stancaTx()+(rg?'<details class="d171"><summary>La tua storia e quella vera <small>'+s.st.length+'</small></summary>'+rg+'</details>':'')+'</div>'}
 const testa=h=>{if(!sg()||S.tab!=='pan')return h;const k=scheda();const m=h.indexOf('<div class="dock"');return m>0?h.slice(0,m)+k+h.slice(m):h+k};
 const _rg=renderGov;renderGov=function(){return testa(_rg.apply(this,arguments))};
 const _ra=renderAI;renderAI=function(){return testa(_ra.apply(this,arguments))};
@@ -269,6 +279,7 @@ GUIDE131.push(()=>[['La storia lunga','Si sceglie tra gli scenari. È una partit
  ['Il testimone e i conti di un’epoca','Nella storia lunga nessuno guida un partito per sempre: a certe date il congresso propone un nome nuovo. Cedere il posto unisce il partito, restare crea uno sfidante. I conti pubblici seguono la storia vera: la voce «Spesa dell’epoca» in Conti dice quanto pesa. Le tue leggi e le tue manovre portano il debito sopra o sotto quello dei libri.'],
  ['Gli altri partiti, nel tempo','Nella storia lunga i rancori sbiadiscono: un voto contrario pesa oggi, non tra vent’anni. Dopo ogni elezione i toni si abbassano e si torna a trattare. Più alta è la difficoltà, più lunga è la memoria. Un partito piccolo ha elettori fedeli che restano anche negli anni magri, ma in campagna conquista gli altri più lentamente.'],
  ['Il vento della storia','Ogni trimestre gli altri partiti si spostano un poco verso i risultati veri di quegli anni. Il tuo no: i tuoi voti dipendono solo da come giochi. Se la tua storia prende un’altra strada, il vento si adatta.'],
+ ['La stanchezza del potere','Chi guida il governo da più di quattro anni di fila stanca: perde un po’ di elettori ogni trimestre, fino a dodici anni sempre di più. Vale per te e per gli avversari, e pesa di più in Normale e Difficile. Cambiare leader al congresso la dimezza abbondantemente; all’opposizione svanisce in pochi anni. La trovi nel Quadro, nella scheda «La storia lunga».'],
  ['Un anno in avanti','Nella storia lunga, nel Quadro, il pulsante «Un anno in avanti» fa passare fino a quattro trimestri con pochi imprevisti. Il tuo gruppo vota secondo la linea del partito, tranne che su leggi elettorali e Costituzione. Si ferma per una scelta, per la legge di bilancio e per le elezioni. Il capitale politico oltre il massimo va perso.']].concat(S&&sg()&&dt().guida||[]));
 /* le scelte di un fatto si fissano nel momento in cui rispondi: dopo, con un partito in meno, l'elenco sarebbe un altro e la finestra si romperebbe */
 let FISSO=null;const _ev=evById;evById=function(id){const e=_ev.apply(this,arguments);if(!e||String(id).slice(0,3)!=='sg_')return e;const m=S&&S.modal;if(FISSO&&FISSO.id===id)return Object.create(e,{ch:{value:FISSO.L}});if(m&&m.id===id&&m.lab&&m.res!=null)return Object.create(e,{ch:{value:m.lab.map(x=>[x,()=>''])}});return e};
