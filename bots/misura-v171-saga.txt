@@ -1,0 +1,74 @@
+Storia lunga v171: stanchezza del potere. Traguardi di quote.js a ogni elezione, giocatore 'ragiona', ritmo settimanale. Partite di verifica diverse da quelle usate per tarare.
+
+PRIMA (B: senza stanchezza, partiti forti) e DOPO (G: valori pubblicati, partiti di ogni grandezza). F: penultima versione.
+== B elezioni 302 errori 0
+norm grande   tab 58 |  91% su 141 | parte forte  91% su 126, no  93% su 15 | governava  91% su 118, no  96% su 23 | 1-5  96% su 48, 6-10  92% su 48, 11+  87% su 45
+      IT  93% su 14 ES  82% su 45 PT - GR  97% su 37 FR  93% su 15 DE  93% su 15 UK 100% su 15
+norm medio    tab 50 |  70% su 10 | parte forte  67% su 9, no 100% su 1 | governava  60% su 5, no  80% su 5 | 1-5 100% su 2, 6-10  50% su 2, 11+  67% su 6
+      IT   0% su 1 ES - PT - GR  75% su 8 FR 100% su 1 DE - UK -
+hard grande   tab 42 |  72% su 98 | parte forte  72% su 95, no 100% su 3 | governava  76% su 66, no  66% su 32 | 1-5  81% su 47, 6-10  67% su 33, 11+  61% su 18
+      IT  90% su 10 ES  56% su 36 PT - GR  91% su 23 FR 100% su 3 DE  42% su 12 UK  93% su 14
+hard medio    tab 33 |  37% su 35 | parte forte  36% su 25, no  40% su 10 | governava  25% su 8, no  41% su 27 | 1-5  67% su 3, 6-10  47% su 15, 11+  24% su 17
+      IT   0% su 3 ES   0% su 3 PT - GR  44% su 16 FR  40% su 10 DE  50% su 2 UK 100% su 1
+hard piccolo  tab 25 |  12% su 16 | parte forte  12% su 16, no - | governava   0% su 2, no  14% su 14 | 1-5 -, 6-10   0% su 2, 11+  14% su 14
+      IT   0% su 2 ES   0% su 7 PT - GR  17% su 6 FR - DE 100% su 1 UK -
+== F elezioni 301 errori 0
+norm grande   tab 58 |  56% su 84 | parte forte  53% su 66, no  67% su 18 | governava  55% su 42, no  57% su 42 | 1-5  70% su 40, 6-10  48% su 31, 11+  31% su 13
+      IT  33% su 12 ES  50% su 30 PT - GR  63% su 19 FR 100% su 9 DE  54% su 13 UK   0% su 1
+norm medio    tab 50 |  64% su 61 | parte forte  71% su 35, no  54% su 26 | governava  67% su 12, no  63% su 49 | 1-5  33% su 9, 6-10  82% su 17, 11+  63% su 35
+      IT 100% su 3 ES  55% su 11 PT - GR  76% su 25 FR  67% su 6 DE   0% su 2 UK  50% su 14
+norm piccolo  tab 42 |  60% su 5 | parte forte  50% su 4, no 100% su 1 | governava 100% su 2, no  33% su 3 | 1-5 100% su 1, 6-10  50% su 2, 11+  50% su 2
+      IT - ES  50% su 4 PT - GR 100% su 1 FR - DE - UK -
+hard grande   tab 42 |  52% su 65 | parte forte  49% su 57, no  75% su 8 | governava  62% su 29, no  44% su 36 | 1-5  71% su 34, 6-10  32% su 19, 11+  33% su 12
+      IT  21% su 14 ES  48% su 27 PT - GR  80% su 10 FR 100% su 4 DE  71% su 7 UK  33% su 3
+hard medio    tab 33 |  43% su 79 | parte forte  44% su 43, no  42% su 36 | governava  56% su 9, no  41% su 70 | 1-5  36% su 14, 6-10  55% su 29, 11+  36% su 36
+      IT   0% su 1 ES  44% su 16 PT - GR  55% su 31 FR  50% su 12 DE   0% su 7 UK  33% su 12
+hard piccolo  tab 25 |  67% su 6 | parte forte  50% su 4, no 100% su 2 | governava   0% su 1, no  80% su 5 | 1-5  50% su 2, 6-10  50% su 2, 11+ 100% su 2
+      IT - ES 100% su 2 PT - GR  33% su 3 FR - DE 100% su 1 UK -
+== G elezioni 361 errori 0
+arc  grande   tab 92 |  96% su 54 | parte forte  97% su 30, no  96% su 24 | governava  96% su 50, no 100% su 4 | 1-5  94% su 16, 6-10  95% su 20, 11+ 100% su 18
+      IT - ES  93% su 15 PT - GR 100% su 15 FR  92% su 13 DE - UK 100% su 11
+arc  medio    tab 89 |  83% su 6 | parte forte -, no  83% su 6 | governava 100% su 2, no  75% su 4 | 1-5  75% su 4, 6-10 -, 11+ 100% su 2
+      IT - ES - PT - GR - FR 100% su 2 DE - UK  75% su 4
+easy grande   tab 75 |  79% su 39 | parte forte  84% su 25, no  71% su 14 | governava  81% su 27, no  75% su 12 | 1-5  90% su 10, 6-10  69% su 16, 11+  85% su 13
+      IT - ES  75% su 12 PT - GR  92% su 13 FR  90% su 10 DE - UK  25% su 4
+easy medio    tab 71 |  76% su 21 | parte forte  40% su 5, no  88% su 16 | governava  67% su 6, no  80% su 15 | 1-5  70% su 10, 6-10 100% su 4, 11+  71% su 7
+      IT - ES   0% su 3 PT - GR 100% su 2 FR  80% su 5 DE - UK  91% su 11
+norm grande   tab 58 |  49% su 59 | parte forte  54% su 35, no  42% su 24 | governava  54% su 26, no  45% su 33 | 1-5  71% su 21, 6-10  26% su 19, 11+  47% su 19
+      IT 100% su 1 ES  44% su 16 PT - GR  42% su 19 FR  60% su 5 DE  33% su 3 UK  60% su 15
+norm medio    tab 50 |  61% su 49 | parte forte  44% su 9, no  65% su 40 | governava  44% su 9, no  65% su 40 | 1-5  57% su 14, 6-10  81% su 16, 11+  47% su 19
+      IT   0% su 2 ES  50% su 14 PT - GR  36% su 11 FR  70% su 10 DE 100% su 12 UK -
+norm piccolo  tab 42 |  40% su 10 | parte forte   0% su 1, no  44% su 9 | governava -, no  40% su 10 | 1-5  75% su 4, 6-10  25% su 4, 11+   0% su 2
+      IT  44% su 9 ES - PT - GR   0% su 1 FR - DE - UK -
+hard grande   tab 42 |  46% su 48 | parte forte  55% su 31, no  29% su 17 | governava  50% su 20, no  43% su 28 | 1-5  68% su 19, 6-10  27% su 15, 11+  36% su 14
+      IT - ES  50% su 12 PT - GR  50% su 10 FR  33% su 12 DE   0% su 1 UK  54% su 13
+hard medio    tab 33 |  58% su 53 | parte forte  73% su 11, no  55% su 42 | governava  67% su 9, no  57% su 44 | 1-5  44% su 16, 6-10  94% su 18, 11+  37% su 19
+      IT   0% su 2 ES  44% su 16 PT - GR  61% su 18 FR  33% su 3 DE  92% su 13 UK   0% su 1
+hard piccolo  tab 25 |  12% su 8 | parte forte  33% su 3, no   0% su 5 | governava -, no  12% su 8 | 1-5   0% su 1, 6-10   0% su 2, 11+  20% su 5
+      IT   0% su 2 ES   0% su 2 PT - GR   0% su 2 FR - DE   0% su 1 UK 100% su 1
+
+Partite della versione pubblicata: livello, partito, anni, percentuale a ogni elezione; * = guida il governo, + = ne fa parte
+arc PSE 56 anni · 40*(PSE) 32 54* 52* 44* 43* 45* 52* 43* 41* 48* 42* 44* 46* 45* 
+arc PSD 65 anni · 25+(PSD) 27* 34* 42* 40* 34 44* 44* 42* 43* 46* 40* 53* 38* 37* 
+arc ND 56 anni · 56*(ND) 58* 59* 52* 44* 51* 55* 60* 56* 55* 46* 53* 52* 44* 50* 
+arc LIB 70 anni · 17(LIB) 30* 37* 47* 48* 45* 45* 39* 39* 44* 28* 40* 37* 33* 26* 
+easy PSE 52 anni · 35*(PSE) 25 40* 39* 37* 39* 29 42* 34 28 33* 27* 21 24 36* 
+easy PSD 61 anni · 20+(PSD) 21+ 22+ 24 25 31* 31* 35* 29* 31* 31* 32* 28* 32* 24* 
+easy ND 51 anni · 55*(ND) 54* 54* 38* 37* 39 51* 50* 50* 38* 22* 30* 38*(ND/persi1) 36* 21* 
+easy LIB 66 anni · 15(LIB) 22* 25+ 20+ 22+ 20+ 22+ 19+ 21* 25+ 27+ 27* 30+ 20+ 21+ 
+hard LFP 56 anni · 13+(LFP) 11+ 14* 21* 23+ 14+ 14+(LFP/persi1) 14+ 13+ 16+ 19* 19+ 16+ 11(LFP/persi2) 9+(X1/persi3) 
+hard PC 54 anni · 11(PC) 18 20 21* 22+ 17* 17+(PC/persi1) 14+ 11(PC/persi2) 7(X2/persi3) 8 12 10 9 11 
+hard PSE 52 anni · 27(PSE) 34* 32* 31* 30* 31 30 30 23 30 28* 23* 17(PSE/persi1) 20* 22* 
+hard PSD 56 anni · 18+(PSD) 19 21 25 25 24 25 25 29* 30* 27* 22 25 31* 27(PSD/persi1) 
+hard ND 53 anni · 48*(ND) 41* 38* 22(ND/persi1) 34*(X2/persi2) 13+(X3/persi3) 8 22+ 12+ 12+ 13* 13 22+ 14+ 9(X3/persi4) 
+hard PA 50 anni · 15(PA) 21 18 27* 11(PA/persi1) 13+(X2/persi2) 9+ 11+ 8+ 8+ 10 15 20 24 21 
+hard PRI 70 anni · 2+(PRI) 2 2(PRI/persi1) 2 1 1+(PRI/persi2) 2 1 3(VER/persi2) 1(X1/persi3) 1(IDV/persi3) 2 8(RP/persi3) 9(RP/persi4) 9 
+hard LAB 67 anni · 45*(LAB) 47* 44* 39 43* 39 36* 25 33* 33 31+ 24 29* 26+(LAB/persi1) 10(X2/persi3) 
+norm LFP 56 anni · 13+(LFP) 13+ 17+ 15+ 22* 28* 31+ 16+ 19+ 15+ 15+ 15+ 21* 24+ 21+ 
+norm PC 53 anni · 11(PC) 17 19* 25* 23+ 14* 20+ 17+ 14* 12 14 20(AC) 21+ 24 19+ 
+norm PSE 53 anni · 31*(PSE) 39* 33* 38* 27 27 23 27 28 26 23 26* 22* 24 24 
+norm PSD 59 anni · 19*(PSD) 25* 23 21 21 23*(PSD/persi1) 14(X2/persi2) 15+ 11+ 17+ 15+ 18* 19+ 20(REN/persi2) 25* 
+norm ND 52 anni · 52*(ND) 51* 45* 35 68* 29(ND/persi1) 21+(X2/persi2) 19* 22+ 14* 12(X3/persi3) 11 13 19+ 8 
+norm PA 47 anni · 17(PA) 25 27+ 24 39* 26(PA/persi1) 29* 29 28 38* 31* 13(PA/persi2) 15 24 31 29 
+norm PRI 70 anni · 3+(PRI) 3 5 4+ 5 6+ 4+ 3+ 3 2 3 2+ 13(UCD) 15(FL) 35* 
+norm LAB 66 anni · 48*(LAB) 50* 52* 41 39* 39 38 40* 30 34 40* 41* 42* 29 24* 

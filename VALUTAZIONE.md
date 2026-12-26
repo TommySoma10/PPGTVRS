@@ -219,6 +219,20 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 171
+Storia lunga estesa a Francia, Germania e Regno Unito, e nuova regola della stanchezza del potere, perché chi partiva forte restava in testa per decenni. Verifica dei valori pubblicati: 24 partite, 361 elezioni, 0 errori. Percentuali di chi ragiona, tra parentesi la tabella:
+
+| Livello | Grande guida | Medio al governo | Piccolo cresce |
+|---|---|---|---|
+| Arcade | 96 (92) | 83 (89), solo 6 elezioni | non misurato |
+| Facile | 79 (75) | 76 (71) | non misurato |
+| Normale | 49 (58) | 61 (50) | 40 (42), solo 10 elezioni |
+| Difficile | 46 (42) | 58 (33) | 12 (25), solo 8 elezioni |
+
+Prima della regola, partendo da partiti forti, il grande guidava 91 volte su 100 in Normale e 72 in Difficile.
+
+**Limiti:** i medi restano sopra la tabella, soprattutto in Difficile; pesa il partito liberale tedesco (92 in Difficile), che anche nella realtà è stato quasi sempre al governo: senza, i medi sono a 49 in Normale e a 47 in Difficile. Una partita per partito e livello. In una partita su 144 la previsione nella finestra del voto non si è disegnata: causa non trovata, la finestra ora si apre comunque con i tre voti. Non misurati: chi gioca a caso, la scalata nella storia lunga, le partite oltre il 2026. PIL, prezzi e debito tra un capitolo e l'altro sono stime; gli eventi d'epoca dei tre Paesi nuovi non sono stati controllati uno per uno su una fonte.
+
 ## Stato alla versione 170
 Storia lunga estesa a Spagna, Portogallo e Grecia. Due verifiche su partite mai usate per tarare: 71 partite, 1.208 elezioni, 0 errori. Percentuali di chi ragiona, tra parentesi la tabella:
 

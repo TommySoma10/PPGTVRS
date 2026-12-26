@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 170** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 171** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -709,4 +709,5 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Corretto, era già online:** in 59 momenti delle storie di Italia, Spagna, Portogallo e Grecia i governi guidati dal computer facevano la scelta sbagliata per il loro colore politico (per esempio rifiutavano il patto della Moncloa).
 - **Corretto, era già online:** il Regno Unito del 1945 risultava già nell'Unione europea; sei date di partiti portoghesi e greci; i morti del terremoto di Salonicco (45, non 49).
 - **Stanchezza del potere**, solo nella storia lunga: chi guida il governo da più di due anni perde un po' di elettori ogni trimestre, fino a tornare verso il 20%; una parte passa al primo avversario, e dopo il voto gli alleati sono meno disposti a tornare con lui. Vale per te e per gli avversari, pesa in Normale e Difficile, poco in Facile; in Arcade il tuo partito non ne risente. Cambiare leader o stare all'opposizione la fa scendere. Serve perché chi partiva forte restava in testa per decenni.
-- Prova nuova sulla stanchezza in `prova-saga-livelli`. Prove aggiornate: `prova-saga`, `prova-saga-dati`, `prova-saga-isola`, `prova-bivi` sui tre Paesi nuovi. Misure: `bots/misura-v171-saga.txt`.
+- **Finestra del voto in Aula:** se la previsione non si può disegnare, si vota lo stesso.
+- Prove nuove: stanchezza in `prova-saga-livelli`, conteggi dei voti in `prova-conteggi`. Prove aggiornate: `prova-saga`, `prova-saga-dati`, `prova-saga-isola`, `prova-bivi` sui tre Paesi nuovi. Misure: `bots/misura-v171-saga.txt`.
