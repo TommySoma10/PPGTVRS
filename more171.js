@@ -169,14 +169,16 @@ const TAR=window.TAR171={arc:{mem:.84,gr:.22,pace:.35,cre:.8,zoc:.14},easy:{mem:
 const sbiadisce=()=>{const k=liv().mem;Object.keys(S.rel).forEach(p=>S.rel[p]=clamp(S.rel[p]*k,-60,60));S.plist.forEach(p=>{if(p!==S.me&&!S.P[p].np){const v=rel2(p,S.me);if(v)bump(S.me,p,-v*(1-k)*.6)}})};
 /* la stanchezza del potere (v171): chi guida il governo da oltre due anni perde elettori ogni trimestre, chiunque sia. Prima chi partiva forte restava in testa per decenni.
    io = quanto pesa su di te, lui = quanto pesa sull'avversario che governa mentre tu insegui, all = quanto si raffreddano gli alleati */
-const STANCA=window.STANCA171={arc:{io:0,lui:.01,all:0},easy:{io:.012,lui:.02,all:8},norm:{io:.035,lui:.035,all:26},hard:{io:.04,lui:.035,all:26}};
+const STANCA=window.STANCA171={arc:{io:0,lui:.01,all:0},easy:{io:.012,lui:.02,all:8},norm:{io:.04,lui:.035,all:42},hard:{io:.04,lui:.035,all:30}};
 const anniPot=p=>{const s=sg(),x=s&&s.pot;return x&&x[p]||0},peso=p=>clamp((anniPot(p)-2)/8,0,1);
 /* anche gli alleati si stancano: quando si forma il governo chiedono un volto diverso */
 const _wiS=willing;willing=function(p,f){const w=_wiS.apply(this,arguments);if(!w||p===f||!sg()||S.screen!=='formation'||!anniPot(f))return w;return clamp(w-(STANCA[S.diff]||STANCA.norm).all*peso(f),0,100)};
 function stanca(){const s=sg(),o=s.pot=s.pot||{},pm=S.gov&&S.gov.pm,k=STANCA[S.diff]||STANCA.norm,n=computeShares().nat;
  S.plist.forEach(p=>{if(p===pm)o[p]=Math.min(16,(o[p]||0)+.25);else if(o[p])o[p]=Math.max(0,o[p]-.5)});Object.keys(o).forEach(p=>{if(!o[p]||!S.plist.includes(p))delete o[p]});
  if(!pm||!S.P[pm]||S.P[pm].np)return;const mio=pm===S.me;if(!mio&&govRole(S.me)!==0)return;
- S.P[pm].base-=(mio?k.io:k.lui)*peso(pm)*clamp(((n[pm]||0)-.12)/.15,0,1)}
+ /* si scende verso il venti per cento, non nel nulla; chi se ne va sceglie soprattutto il primo degli avversari */
+ const v=n[pm]||0,d=(mio?k.io:k.lui)*peso(pm)*clamp((v-.2)/.1,0,1);if(!d)return;S.P[pm].base-=d;
+ const r=S.plist.filter(p=>p!==pm&&!S.P[p].np&&!S.P[p].fixed&&!(S.P[p].only&&S.P[p].only.length)&&govRole(p)===0&&(n[p]||0)>.06).sort((a,b)=>n[b]-n[a])[0];if(r)S.P[r].base+=Math.min(d,.6*d*v/n[r])}
 const assorbi=()=>{const m=M(),k=S.gov&&S.gov.pm===S.me?.965:.86;m.cost*=k;m.rev*=k;m.gpot*=.99;m.ustar*=.99};
 /* ---------- 5) il vento: gli avversari tendono ai risultati veri, corretti da quanto la tua storia è diversa ---------- */
 function bersagli(t){const V=dt().voti;let i=0;while(i<V.length-1&&V[i+1][0]<=t)i++;const a=V[i],b=V[Math.min(i+1,V.length-1)],f=b[0]>a[0]?clamp((t-a[0])/(b[0]-a[0]),0,1):0,o={};
@@ -250,7 +252,7 @@ function veloce(){if(!sg()||!gioco()||S.modal)return;const t0=S.t,rd=render,L=[]
  if(sg())S.saga.ril={a:t0,b:S.t,L:L.slice(0,9),p:perche||(S.screen==='campaign'?'Si torna alle urne.':'')};render()}
 /* ---------- 9) sullo schermo ---------- */
 function stancaTx(){const pm=S.gov&&S.gov.pm;if(!pm||!S.P[pm]||S.P[pm].np)return '';const a=anniPot(pm),io=pm===S.me;if(a<=2||!(STANCA[S.diff]||STANCA.norm)[io?'io':'lui'])return '';const g=peso(pm);
- return '<p class="l171"><b>Stanchezza del potere'+(g>.66?': alta':g>.33?': media':': bassa')+'.</b> '+(io?'Guidi il governo da tempo: ogni trimestre perdi qualche elettore e gli alleati, dopo il voto, sono più esigenti. Un leader nuovo o qualche anno all’opposizione la fanno scendere.':esc(pn(pm))+' governa da tempo e perde qualche elettore ogni trimestre: è il momento di farsi avanti.')+'</p>'}
+ return '<p class="l171"><b>Stanchezza del potere'+(g>.66?': alta':g>.33?': media':': bassa')+'.</b> '+(io?'Guidi il governo da tempo: ogni trimestre qualche elettore passa agli avversari e gli alleati, dopo il voto, sono più esigenti. Un leader nuovo o qualche anno all’opposizione la fanno scendere.':esc(pn(pm))+' governa da tempo e perde qualche elettore ogni trimestre: è il momento di farsi avanti.')+'</p>'}
 function scheda(){const s=sg();if(!s)return '';const d=dt(),R=s.ril&&S.t-s.ril.b<1?s.ril:null,st=s.st.slice().reverse();
  const rg=st.map(x=>{const f=IDX().find(z=>z.id===x.i);if(!f)return '';return '<div class="r171"><span class="chip '+(x.ok?'':'ko')+'">'+(x.ok?'Come nei libri':'Diverso')+'</span> <b>'+esc(f.h)+'</b> <small>'+seasonLabel(x.t).toLowerCase()+(x.x?' · '+esc(testo(x.x)):'')+'</small>'+(x.ok?'':'<small class="v171">Nella realtà: '+seasonLabel(f.t).toLowerCase()+'.</small>')+'</div>'}).join('');
  return '<div class="card c171"><div class="row sp"><h3>La storia lunga</h3><span class="chip">'+(2026+Math.floor(S.t/4))+'</span></div>'+
