@@ -75,7 +75,7 @@ const EV=A.leggi('sgfr',`@1958|3|eco|Un franco che pesi|Per comprare il pane ser
 @1968|1|soc|Maggio|È cominciata per una visita ai dormitori delle ragazze. Adesso il Quartiere Latino è un cantiere di barricate e dieci milioni di persone scioperano. Sui muri c’è scritto di essere realisti e chiedere l’impossibile.|011
 -Aumentare i salari e aspettare che finisca|2|ur-8 cost+.3 shock+1|lav+8 pre+5 imp-6 stu-2|Il salario minimo sale di un terzo. Gli operai rientrano, gli studenti scoprono di essere rimasti soli e che le vacanze sono vicine.
 -Sciogliere l’Assemblea|3|ur-6 ch+.12|rur+6 pen+6 cet+3 stu-8 gio-6|Il Presidente sparisce per un giorno: era in Germania, dai generali. Torna, parla alla radio quattro minuti, e mezzo milione di persone riempie gli Champs-Élysées per lui.
--Sgomberare la Sorbona|-6|ur+17 mi+2|rur+3 stu-13 gio-10 lav-5|La notte delle barricate finisce all’alba, tra seicento auto bruciate. Gli operai, che fino a ieri guardavano, entrano in sciopero.
+-Sgomberare la Sorbona|-6|ur+17 mi+2|rur+3 stu-13 gio-10 lav-5|La notte delle barricate finisce all’alba, tra le auto bruciate. Gli operai, che fino a ieri guardavano, entrano in sciopero.
 @1969|1|gov|Una domanda di troppo|Il Generale vuole un referendum su regioni e Senato. L’argomento non interessa a nessuno, e lo sanno tutti: si voterà su di lui.|110
 -Sì alla riforma|0|||.
 -No alla riforma|0|||.
@@ -112,7 +112,7 @@ const EV=A.leggi('sgfr',`@1958|3|eco|Un franco che pesi|Per comprare il pane ser
 -Ammettere tutto|1|pul+.12 us+2|cet+4 stu+3 rur-2|Cade il ministro della Difesa. «La verità è crudele», dice il premier in quattro minuti.
 -Negare|-5|pul-.15 ch-.12|stu-5 cet-4 rur+1|Un’inchiesta ufficiale assolve tutti in un pomeriggio. Un giornale, il mese dopo, pubblica i nomi dei sommozzatori.
 -Difendere l’operazione|-2|us-3 mi+4|rur+4 stu-7|«Ragion di Stato.» Il burro neozelandese, chissà perché, ha problemi alla dogana.
-@1986|3|soc|Le lavagne nere|Gli studenti sono in piazza contro una legge che lascia scegliere alle università i propri iscritti. Di notte due agenti in moto hanno inseguito un ragazzo di ventidue anni, che andava a sentire il jazz, fino nell’androne di casa. È morto.|000
+@1986|3|soc|Le lavagne nere|Gli studenti sono in piazza contro una legge che lascia scegliere alle università i propri iscritti. Di notte due agenti in moto hanno inseguito un ragazzo di ventidue anni, che usciva da un locale di jazz, fino nell’androne di casa. È morto.|000
 -Ritirare la legge|2|ur-9|stu+7 gio+6 cet+2 rur-2|Il ministro lascia. Le moto della polizia finiscono in deposito, per trentatré anni.
 -Andare avanti|-7|ur+13|rur+3 stu-10 gio-9|La legge resta, il ministro della Ricerca no. Quattrocentomila persone sfilano in silenzio.
 -Inchiesta sugli agenti, legge rinviata|1|ur-4 pul+.04|stu+2 cet+3|Rinviata a un’altra stagione, che non arriva.
@@ -128,7 +128,7 @@ const EV=A.leggi('sgfr',`@1958|3|eco|Un franco che pesi|Per comprare il pane ser
 -Referendum, con noi per il Sì|2|||.
 -Referendum, con noi per il No|-1|||.
 -Votarlo in Aula|-2|eu+3|cet-1 imp+3 rur-3|Passa largo. Chi avrebbe votato No se lo ricorda più a lungo di chi avrebbe votato Sì.
-@1995|2|est|Sotto l’atollo|Mancano otto esperimenti nucleari, dicono i generali: poi basteranno i computer. L’atollo è lontano ventimila chilometri. Non abbastanza, a quanto pare.|110
+@1995|2|est|Sotto l’atollo|Mancano otto esperimenti nucleari, dicono i generali: poi basteranno i computer. L’atollo è dall’altra parte del mondo. Non abbastanza, a quanto pare.|110
 -Fare i test|-5|us-3 eu-6 mi+6 t.12x4|rur+2 stu-8 gio-5 imp-2|In Australia versano il Beaujolais nei tombini. Dopo sei esplosioni si smette, per sempre.
 -Rinunciare|3|us+2 eu+4 mi-5|stu+6 cet+2 rur-2|I generali consegnano le dimissioni e i fisici un computer molto grande.
 -Tre test e un trattato|0|eu-2 mi+2 us+1|cet+1 stu-3|Tre su otto. Si firma la messa al bando con la cenere ancora calda.

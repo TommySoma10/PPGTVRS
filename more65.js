@@ -3,6 +3,8 @@
 /* Grecia: la legge del 1974 e quella, quasi senza premio, del 1989-90 (il metodo «pot» sta in more171.js) */
 ELAWS.grr={name:'Proporzionale rafforzata',desc:'I seggi vanno in proporzione, ma ai turni successivi del riparto passano solo i partiti più grandi: chi arriva primo prende molti più seggi dei suoi voti, chi arriva quarto molti meno.',uni:0,thr:.01,method:'pot',pr:'national'};
 ELAWS.de49={name:'Proporzionale con soglia nei Länder',desc:'Basta superare il 5% in un solo Land per entrare in Parlamento: i partiti di una sola regione hanno seggi.',uni:0,thr:.017,method:'dhondt',pr:'national'};
+ELAWS.at4={name:'Proporzionale con soglia nazionale del 4%',desc:'Entra in Parlamento chi supera il 4% dei voti a livello nazionale; i seggi sono ripartiti in proporzione.',uni:0,thr:.04,method:'hare',pr:'national'};
+ELAWS.be46={name:'Proporzionale D’Hondt senza soglia',desc:'Trenta circoscrizioni e nessuna soglia: con poco più dell’uno per cento, raccolto nel posto giusto, si entra alla Camera.',uni:0,thr:.009,method:'dhondt',pr:'national'};
 ELAWS.gr89={name:'Proporzionale semplice',desc:'Seggi quasi uguali ai voti, senza premio: per governare da soli serve quasi la metà del Paese.',uni:0,thr:.01,method:'hare',pr:'national'};
 const UKV={SIP:['CON','REN'],LIB:['REN','CON'],LAB:['REN'],REN:['LAB','LIB','GRN','SIP','CYM'],CYM:['CON','REN'],GRN:['CON','REN']};
 const NEW={
@@ -34,6 +36,34 @@ DE1949:{base:'DE',label:'Germania Ovest 1949',sub:'Quattro anni fa era un cumulo
   ['NPD','Nationale Rechte','Adolf von Thalen','Estrema destra','#6b4a2a',[2,9,10],3.5,1.8,0]],
  veto:{KOM:['CU','LFP','BP','DP','ZEN','WAV','NPD'],NPD:['*'],CU:['KOM','NPD'],SDA:['KOM','NPD','DP'],LFP:['KOM','NPD'],DP:['KOM','SDA'],BP:['KOM','NPD'],ZEN:['KOM','NPD'],WAV:['KOM']},
  landGov:{BY:['CU'],BW:['CU','SDA'],NW:['CU','SDA'],NO:['SDA'],MI:['CU','SDA']},gov:{pm:'CU',cab:[],sup:[],sat:42}},
+AT1945:{base:'AT',label:'Austria 1945',sub:'La guerra è finita da sei mesi, Vienna è divisa in quattro settori e si mangia quello che arriva dai soldati. Per la prima volta dopo quindici anni si vota davvero. Mezzo milione di ex iscritti al partito nazista stavolta non può farlo.',
+ t0:-321,gdp:20,seats:165,elaw:'at4',rating:9,turn:.94,
+ econ:{gpot:9,ustar:5,g:12,u:4.5,i:9,debt:45,avgR:3,pol:3.5,base:6,basePrem:120,rn:3.5,pit:12},keep:['ALT'],keepv:{ALT:{tgt:.2,seats:0}},alias:{KPO:''},
+ bx:{CU:{WI:-.05,TV:.05},SDA:{KT:.05,NO:-.05,TV:-.45,SZ:-.15},KPO:{WI:.35,ST:.05,KT:.35,NO:.05,TV:-.8,OO:-.6}},
+ parties:[['CU','Österreichische Volksunion','Leopold Fiegel','Popolari cattolici','#4a5560',[3,5,-2],6,49.8,65],
+  ['SDA','Sozialistische Union','Adolf Scharner','Socialisti','#d6221b',[-6,-3,0],5.6,44.6,75],
+  ['KPO','Kommunistische Volksfront','Johann Koppler','Comunisti','#8b1a1a',[-10,0,4],4,5.4,25]],
+ veto:{KPO:[],CU:[],SDA:[]},gov:{pm:'SDA',cab:['CU','KPO'],sup:[],sat:50}},
+BE1946:{base:'BE',label:'Belgio 1946',sub:'Il porto di Anversa è intatto, i negozi sono pieni e il re è in Svizzera: metà del Paese lo rivuole, l’altra metà non gli perdona il 1940. Si vota per la prima volta dopo la guerra. Le donne, ancora no.',
+ t0:-320,gdp:240,seats:202,elaw:'be46',euro:false,rating:5,turn:.903,
+ econ:{gpot:4.5,ustar:3.5,g:6,u:3.4,i:4,debt:118,avgR:3.2,pol:3,base:5.5,basePrem:40,rn:3.5,pit:2.5},keep:['ALT'],keepv:{ALT:{tgt:4.2,seats:2}},alias:{KPB:''},
+ bx:{CDV:{FL:.3,WA:.45,BR:-.35},PS:{FL:.85,WA:-.05,BR:-.2},VLD:{FL:-.1,WA:1,BR:.55},KPB:{FL:-.75,WA:.55,BR:.35}},
+ parties:[['CDV','Partito Sociale Cristiano','August De Schrooten','Democristiani fedeli al re','#d97a1f',[2,5,-3],5.5,42.5,73],
+  ['PS','Partito Socialista Belga','Max Buysse','Socialisti','#c8201f',[-6,-3,-3],5.4,31.6,64],
+  ['KPB','Partito Comunista del Belgio','Julien Lahaye','Comunisti della Resistenza','#8b1a1a',[-10,-1,4],4.8,12.7,9],
+  ['VLD','Partito Liberale','Roger Moth','Liberali laici','#2f6db5',[6,-3,-3],4.6,8.9,33]],
+ veto:{CDV:['KPB'],KPB:['CDV']},gov:{pm:'PS',cab:['VLD','KPB'],sup:[],sat:46}},
+CA1945:{base:'CA',label:'Canada 1945',sub:'In Europa la guerra è finita da un mese, un milione di uomini in uniforme deve tornare a casa e il primo ministro è in carica da quasi vent’anni. Nelle praterie i socialisti governano già una provincia e promettono di prendersi il resto.',
+ t0:-323,gdp:12,seats:245,elaw:'fptp',rating:3,turn:.75,
+ econ:{gpot:3.2,ustar:3,g:-2,u:1.6,i:1.5,debt:150,avgR:3,pol:1.5,base:3.5,basePrem:0,rn:3,pit:3},keep:['ALT'],keepv:{ALT:{tgt:7.5,seats:8}},alias:{BPQ:'',COM:'',SOC:''},
+ bx:{LIB:{ON:.05,QC:.4,BC:-.35,AB:-.65,PR:-.2,AT:.3},PCD:{ON:.5,QC:-1.2,BC:.05,AB:-.4,PR:-.05,AT:.45},NDP:{ON:-.05,QC:-1.9,BC:.75,AB:.25,PR:1.05,AT:-.8},SOC:{ON:-3,QC:-.4,BC:-.2,AB:2.4,PR:.3,AT:-3},COM:{ON:.2,QC:.1,BC:.6,AB:.5,PR:.3,AT:-1.5}},
+ parties:[['LIB','Unione Liberale Canadese','William King Mackay','Liberali al governo da dieci anni','#d71920',[-1,1,-2],5,39.8,178],
+  ['PCD','Partito Conservatore Progressista','John Brackenridge','Conservatori','#1a4782',[4,4,2],4.6,27.6,39],
+  ['NDP','Federazione Cooperativa','James Caldwell','Socialisti delle praterie','#f58220',[-7,-3,-2],5,15.6,10],
+  ['SOC','Credito Sociale','Solon Lowell','Cristiani, contadini e nemici delle banche','#2f8f6b',[3,7,5],4.6,4.1,10],
+  ['BPQ','Blocco Popolare','Maxime Rémond','Nazionalisti del Québec contro la leva','#5b7fb0',[-1,5,-3],4.4,3.3,0,0,{only:['QC']}],
+  ['COM','Partito Operaio Progressista','Tim Buckley','Comunisti','#8b1a1a',[-10,-1,3],3.8,2.1,0]],
+ veto:{COM:['*'],PCD:['COM','NDP'],SOC:['COM','NDP'],NDP:['PCD','SOC']},gov:{pm:'LIB',cab:[],sup:[],sat:44}},
 UK1997:{base:'UK',label:'Regno Unito 1997',sub:'Diciotto anni di governo conservatore sono al capolinea: scandali, divisioni sull’Europa e un leader laburista modernizzatore che promette un nuovo inizio. I laburisti sono largamente avanti in tutti i sondaggi.',
  t0:-115,gdp:870,seats:659,elaw:'fptp',rating:1,turn:.71,
  econ:{gpot:2.4,ustar:6.5,g:3.2,u:7,i:2.4,debt:50,avgR:7.1,pol:6.3,base:5.5,basePrem:0},keep:['ALT','CB','NI'],keepv:{ALT:{tgt:.4,seats:1,s:30}},

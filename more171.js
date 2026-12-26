@@ -26,7 +26,9 @@ function econT(d){if(d.econT)return d.econT;const L=d.cap.map(([k,t])=>[t,Object
 function scena(){const s=sg();if(!s||!C[S.cid]){pulisci();return}
  if(sporco&&sporco!==S.cid)pulisci();const d=dt(),c=C[S.cid],p=puro(S.cid),sz=puro(s.sz||S.cid);sporco=S.cid;
  /* regioni: seggi della riforma in vigore, radicamento dei partiti che qui hanno un'altra sigla */
- c.regions.forEach((r,i)=>{const q=sz.regions.find(x=>x.id===r.id);if(q){r.seats=q.seats;if(q.sen!=null)r.sen=q.sen}const b={...tr(S.cid,p.regions[i].b)};S.plist.forEach(x=>{const k=conc(x);if(b[x]==null&&k!==x&&b[k]!=null)b[x]=b[k];if(b[x]==null){const v=radici(x,r.id);if(v!=null)b[x]=v}});r.b=b});
+ c.regions.forEach((r,i)=>{const q=sz.regions.find(x=>x.id===r.id);if(q){r.seats=q.seats;if(q.sen!=null)r.sen=q.sen}const b={...tr(S.cid,p.regions[i].b)};S.plist.forEach(x=>{const k=conc(x);if(b[x]==null&&k!==x&&b[k]!=null)b[x]=b[k];if(b[x]==null){const v=radici(x,r.id);if(v!=null)b[x]=v}});
+  /* il radicamento cambia con gli anni anche dentro il primo capitolo */
+  if(S.cid===d.cap[0][0])(d.luoghi||[]).forEach(([t,o])=>{if(S.t>=t)S.plist.forEach(x=>{const z=o[conc(x)];if(z&&z[r.id]!=null)b[x]=z[r.id]})});r.b=b});
  ['seats','seats2','est','sva'].forEach(k=>{if(sz[k]!=null)c[k]=sz[k]});
  const V={...(d.veti?J(d.veti):{}),...tr(S.cid,J(p.veto))};if(d.chi)Object.keys(V).forEach(k=>V[k]=V[k].map(x=>x==='*'?x:conC(S.cid,x)));S.plist.forEach(x=>{const k=conc(x);if(k!==x&&V[k]&&!V[x])V[x]=V[k]});Object.keys(V).forEach(k=>{S.plist.forEach(x=>{const z=conc(x);if(z!==x&&V[k].includes(z)&&!V[k].includes(x))V[k].push(x)})});c.veto=V;
  if(d.nome)c.name=d.nome;
@@ -70,7 +72,12 @@ const testo=x=>String(typeof x==='function'?x():x||'').replace(/\{([A-Z0-9]+)\}/
 const nomeStorico=k=>{for(const [c] of dt().cap){const p=refC(c,k);if(p)return p.name}const f=IDX().find(z=>z.n===k);return f?carta(f).name:null};
 /* chi c'è davvero tra i protagonisti di un fatto */
 const chi=f=>f.k==='fonde'||f.k==='lista'?[loc(f.a),loc(f.b)]:f.p?[loc(f.p)]:[];
-function esegui(f){const s=sg();
+/* un fatto può legare i partiti a una parte del Paese (dove: il Belgio che si divide per lingua) e dare un nome nuovo a chi resta (resta) */
+function esegui(f){const n0=f.dove?computeShares().nat:null,r=esegui0(f);
+ if(f.dove){const L=Object.keys(f.dove).map(k=>[loc(k),k]).filter(x=>x[0]);const v={};L.forEach(([p])=>v[p]=quota(p));L.forEach(([p,k])=>{S.P[p].only=[...f.dove[k]]});for(let i=0;i<5;i++)L.forEach(([p])=>metti(p,v[p]));L.forEach(([a])=>L.forEach(([b])=>{if(a<b)try{bump(a,b,14)}catch(e){}}))}
+ if(f.resta){const p=loc(f.p);if(p&&p!==loc(f.n))identita(p,{...f.resta,capo:f.resta.o&&f.resta.o.leader||f.resta.ref?1:0})}
+ return r}
+function esegui0(f){const s=sg();
  if(f.k==='scinde'){parte(f,f.n);if(f.f)f.f();return}
  if(f.k==='nasce'){parte(f,f.n);if(f.f)f.f();return}
  if(f.k==='cambia'){const p=loc(f.p);identita(p,f);segna(p,f.n);scena();if(f.f)f.f();return}
@@ -80,7 +87,8 @@ function esegui(f){const s=sg();
  if(f.k==='colpo'){if(f.f)f.f()}}
 function fondi(a,b,f){const v=quota(a)+quota(b)*(f&&f.tieni||.92),io=S.me===a||S.me===b,capo=io?S.P[S.me].leader:null,pos=[...S.P[a].pos],mia=S.me===a;mergeParties(a,b,null,false);if(io){S.P[a].leader=capo;if(!mia)S.mps=[]}else S.P[a].pos=pos;delete sg().al[b];scena();metti(a,v);if(io)try{syncMPs()}catch(e){}}
 function sciogli(p,f){const n0=computeShares().nat,v=n0[p],V=Object.entries(f.verso||{}).map(([k,w])=>[loc(k),w]).filter(x=>x[0]&&x[0]!==p);const to=V.length?V.slice().sort((a,b)=>b[1]-a[1])[0][0]:null;
- if(to){const pos=[...S.P[to].pos],ch0=S.P[to].ch;mergeParties(to,p,null,false);S.P[to].pos=pos;S.P[to].ch=ch0}
+ if(to){/* chi raccoglie i resti di un altro resta nelle Regioni in cui era */
+  const pos=[...S.P[to].pos],ch0=S.P[to].ch,on=S.P[to].only;mergeParties(to,p,null,false);S.P[to].pos=pos;S.P[to].ch=ch0;if(on&&on.length)S.P[to].only=on}
  else{[S.seats,S.sseats].forEach(m=>{if(m){m.ALT=(m.ALT||0)+(m[p]||0);m[p]=0}});S.plist=S.plist.filter(x=>x!==p);S.coal=S.coal.map(c=>c.filter(x=>x!==p)).filter(c=>c.length);if(S.gov){S.gov.cab=S.gov.cab.filter(x=>x!==p);S.gov.sup=S.gov.sup.filter(x=>x!==p);delete S.gov.psat[p];if(S.gov.pm===p)S.gov.pm=govPartners().sort((a,b)=>(S.seats[b]||0)-(S.seats[a]||0))[0]||S.plist.slice().sort((a,b)=>(S.seats[b]||0)-(S.seats[a]||0))[0]}
   if(S.landGov)Object.keys(S.landGov).forEach(r=>S.landGov[r]=S.landGov[r].filter(x=>x!==p))}
  delete sg().al[p];scena();for(let i=0;i<3;i++)V.forEach(([x,w])=>metti(x,n0[x]+v*w))}
@@ -168,11 +176,14 @@ const TAR=window.TAR171={arc:{mem:.84,gr:.22,pace:.35,cre:.8,zoc:.14},easy:{mem:
  liv=()=>{const d=TAR[S.diff]?S.diff:'norm',c=S.saga&&S.saga.c!=='IT'&&CRE[d];return c?{...TAR[d],cre:c}:TAR[d]};
 const sbiadisce=()=>{const k=liv().mem;Object.keys(S.rel).forEach(p=>S.rel[p]=clamp(S.rel[p]*k,-60,60));S.plist.forEach(p=>{if(p!==S.me&&!S.P[p].np){const v=rel2(p,S.me);if(v)bump(S.me,p,-v*(1-k)*.6)}})};
 /* la stanchezza del potere (v171): chi guida il governo da oltre due anni perde elettori ogni trimestre, chiunque sia. Prima chi partiva forte restava in testa per decenni.
-   io = quanto pesa su di te, lui = quanto pesa sull'avversario che governa mentre tu insegui, all e alt = quanto si raffreddano i tuoi alleati e i loro, rim = quanto rende la campagna a un partito che è stato grande e oggi è piccolo, med = diffidenza verso un partito medio che vuole entrare al governo */
-const STANCA=window.STANCA171={arc:{io:0,lui:.01,all:0,alt:0,rim:1,med:0},easy:{io:.012,lui:.02,all:8,alt:8,rim:1,med:0},norm:{io:.04,lui:.03,all:42,alt:24,rim:1.6,med:12},hard:{io:.04,lui:.018,all:40,alt:4,rim:1.3,med:11}};
+   io = quanto pesa su di te, lui = quanto pesa sull'avversario che governa mentre tu insegui, all e alt = quanto si raffreddano i tuoi alleati e i loro, rim = quanto rende la campagna a un partito che è stato grande e oggi è piccolo, med = diffidenza verso un partito medio che vuole entrare al governo, fuori = quante volte chi forma il governo prova prima una maggioranza senza di lui */
+const STANCA=window.STANCA171={arc:{io:0,lui:.01,all:0,alt:0,rim:1,med:0},easy:{io:.012,lui:.02,all:8,alt:8,rim:1,med:0},norm:{io:.04,lui:.03,all:42,alt:24,rim:1.6,med:14,fuori:.42},hard:{io:.052,lui:.014,all:48,alt:2,rim:1.2,med:18,fuori:.88}};
 const anniPot=p=>{const s=sg(),x=s&&s.pot;return x&&x[p]||0},peso=p=>clamp((anniPot(p)-2)/8,0,1);
 /* anche gli alleati si stancano: quando si forma il governo chiedono un volto diverso */
 const _wiS=willing;willing=function(p,f){const w=_wiS.apply(this,arguments);if(!w||p===f||!sg()||S.screen!=='formation')return w;const k=STANCA[S.diff]||STANCA.norm,q=S.cs155!=null?S.cs155:quota(S.me),md=(p===S.me||f===S.me)&&q>=.08&&q<.2?k.med:0;return clamp(w-md-(STANCA[S.diff]||STANCA.norm)[f===S.me?'all':'alt']*peso(f),0,100)};
+const _aiS=aiCoalition;aiCoalition=function(f,ex){const s=sg(),k=s&&(STANCA[S.diff]||STANCA.norm).fuori;if(!k||f===S.me||f==='TEC'||(ex||[]).includes(S.me))return _aiS.apply(this,arguments);
+ const q=S.cs155!=null?S.cs155:quota(S.me);if(q<.08||q>=.2)return _aiS.apply(this,arguments);const e=S.lastRes?S.lastRes.t:S.t;if(!s.fuo||s.fuo.e!==e)s.fuo={e,r:RNG()};
+ return s.fuo.r<k&&_aiS.call(this,f,[...(ex||[]),S.me])||_aiS.apply(this,arguments)};
 function stanca(){const s=sg();s.cima=Math.max(s.cima||0,quota(S.me));const o=s.pot=s.pot||{},pm=S.gov&&S.gov.pm,k=STANCA[S.diff]||STANCA.norm,n=computeShares().nat;
  S.plist.forEach(p=>{if(p===pm)o[p]=Math.min(16,(o[p]||0)+.25);else if(o[p])o[p]=Math.max(0,o[p]-.5)});Object.keys(o).forEach(p=>{if(!o[p]||!S.plist.includes(p))delete o[p]});
  if(!pm||!S.P[pm]||S.P[pm].np)return;const mio=pm===S.me;if(!mio&&govRole(S.me)!==0)return;
@@ -291,7 +302,7 @@ const _ec=eventChoose;eventChoose=function(i){const m=S.modal;if(!m||String(m.id
 /* il premio nascosto della proporzionale rafforzata greca: chi arriva primo prende molto più della sua parte */
 const _du=distUnits;distUnits=function(pool,v,q,m){if(m!=='pot')return _du.apply(this,arguments);const w={...v};S.coal.forEach(c=>{const L=c.filter(p=>q.has(p)),t=L.reduce((a,p)=>a+(v[p]||0),0);if(t>0)L.forEach(p=>w[p]=(v[p]||0)*Math.pow(t,.6))});return _du(pool,w,q,'hare')};
 window.SAGA171={stanca,DATI,refC,conC,sigC,Q,loc,conc,quota,metti,sg,scena,pulisci,passo,avvia,capitolo,bersagli,veloce,testo,scheda,tolti:()=>sporco,parte,gov:k=>(sg()&&sg().g[k])||0,
- add:(c,d)=>{DATI[c]=d;d.voti=d.voti.map(([y,q,o])=>[Q(y,q),o]);d.fatti.sort((a,b)=>Q(a.y,a.q)-Q(b.y,b.q));registra(d);
+ add:(c,d)=>{DATI[c]=d;d.voti=d.voti.map(([y,q,o])=>[Q(y,q),o]);if(d.luoghi)d.luoghi=d.luoghi.map(([y,o])=>[Q(y),o]);d.fatti.sort((a,b)=>Q(a.y,a.q)-Q(b.y,b.q));registra(d);
   (d.eventi||[]).forEach(q=>{Object.defineProperty(q,'sc',{get(){return S&&!S.saga&&d.solo&&S.cid===d.cap[0][0]&&q.y<=d.da+8&&(!q.se||q.se())/* lo scenario giocato da solo ha i momenti dei suoi primi anni */||S&&S.saga&&S.saga.c===c&&(!q.se||q.se())?S.cid:'—'}});SC166.add(q)});SC166.sort()},
  /* fatti del Paese scritti come nella v166: @anno|stagione|tema|titolo|testo|scelta IA    -scelta|gradimento|effetti|gruppi|esito */
  leggi:(pre,raw,X)=>{const L=[];let q=null;raw.trim().split('\n').forEach(r=>{const f=r.slice(1).split('|');if(r[0]==='@'){const ai=f[5];q={id:pre+f[0]+f[1]+(L.some(z=>z.id===pre+f[0]+f[1])?'b':''),y:+f[0],t:Q(+f[0],+f[1]),cat:f[2],n:f[3],x:f[4],ai:p=>+ai[p.e<-2?0:p.e>2?2:1],ch:[]};L.push(q)}

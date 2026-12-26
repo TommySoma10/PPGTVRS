@@ -1,5 +1,7 @@
 /* eseguito dentro il gioco (th.js): qui si vedono S, act, LAWS… */
-const R0=sd=>{let s=sd>>>0;Math.random=()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296}};
+/* stesso seme = stessa partita: anche l'orologio e il caso interno del gioco sono controllati */
+{let ora=1767000000000;Date.now=()=>ora+=1000}
+const R0=sd=>{RNG=()=>Math.random();let s=sd>>>0;Math.random=()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296}};
 const decode=s=>s.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>');
 /* pulsanti attivi di un pezzo di pagina */
 const btns=h=>[...String(h||'').matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)].map(m=>{const at=m[1];if(/\sdisabled(\s|=|>|$)/.test(at))return null;const g=k=>{const x=new RegExp('data-'+k+'="([^"]*)"').exec(at);return x?decode(x[1]):undefined};const a=g('a');return a?{a,v:g('v'),t:m[2].replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()}:null}).filter(Boolean);

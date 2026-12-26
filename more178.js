@@ -93,7 +93,7 @@ const EV=A.leggi('sguk',`@1949|2|eco|Due dollari e ottanta|Le riserve d’oro ba
 -Via tutte le regole|2|gp+.12 dem+.4|imp+8 cet+2 lav-3 pre-2|In un anno gli stipendi della City raddoppiano e i pranzi si dimezzano. Alcune delle regole tolte serviranno di nuovo, nel 2008.
 -Aprire, con un controllore vero|1|gp+.07|imp+3 cet+3|Il controllore ha quaranta impiegati e una pianta di ficus. È già qualcosa.
 -Rinviare|-2|gp-.04|imp-6 lav+1|Francoforte manda fiori.
-@1990|0|soc|Il duca e lo spazzino|Una tassa locale uguale per tutti: stessa cifra per il duca e per il suo giardiniere. Un milione e mezzo di persone non l’ha pagata. Ieri a Trafalgar Square bruciavano le auto.|000
+@1990|0|soc|Il duca e lo spazzino|Una tassa locale uguale per tutti: stessa cifra per il duca e per il suo giardiniere. Milioni di persone non la pagano. Ieri a Trafalgar Square bruciavano le auto.|000
 -Ritirarla|1|cost+.12 ur-9 ch-.08|pre+6 lav+5 cet+3 rur-2|Torna una tassa sulla casa, in otto fasce. La persona che voleva quella vecchia, a novembre, lascia Downing Street in lacrime.
 -Tenerla|-10|ur+14|pre-8 lav-6 cet-5 imp+2|Alcune prigioni riservano un corridoio ai pensionati che non hanno pagato.
 -Sconti ai più poveri|-4|cost+.08 ur-2|pre+2 cet-3|Un impiegato comunale su tre fa solo sconti.
