@@ -11,10 +11,10 @@ const V=['y','a','n'],VN={y:'sì',a:'astenuti',n:'no'};
 function split(c){
  if(c.lands)return c.lands.map(([id,n,y])=>({nm:rname(id),y:y?n:0,a:0,n:y?0:n}));
  const L=order().filter(p=>c.pv&&c.pv[p]).map(p=>({p,nm:pn(p),y:c.pv[p][0],n:c.pv[p][1],a:c.pv[p][2]}));Object.keys(c.pv||{}).forEach(p=>{if(!L.some(x=>x.p===p))L.push({p,nm:pn(p),y:c.pv[p][0],n:c.pv[p][1],a:c.pv[p][2]})});
- const s=k=>L.reduce((a,x)=>a+x[k],0);return L.length&&s('y')===c.yes&&s('n')===c.no&&s('a')===(c.abs||0)?L:null}
+ const s=k=>L.reduce((a,x)=>a+x[k],0);return L.length&&!L.some(x=>x.y<0||x.n<0||x.a<0)&&s('y')===c.yes&&s('n')===c.no&&s('a')===(c.abs||0)?L:null}
 const arc=(a,b,r)=>{const f=x=>[(200+Math.cos(x)*r).toFixed(1),(206-Math.sin(x)*r).toFixed(1)].join(' ');return `M${f(a)}A${r} ${r} 0 0 1 ${f(b)}`};
 function one(c,o){const n=c.yes+c.no+(c.abs||0);if(!n)return '';const G=geo(n);let L=o.sec?null:split(c);const party=!!L;if(!L)L=[{nm:'',y:c.yes,a:c.abs||0,n:c.no}];
- let i=0,h='',ring='';L.forEach((x,j)=>{const i0=i;V.forEach(k=>{if(!x[k])return;let d='';for(let z=0;z<x[k];z++){const p=G.P[i++];d+='M'+p[0]+' '+p[1]+'h.01'}h+=`<path class="h${k}" d="${d}" stroke-width="${G.d.toFixed(1)}"${o.anim?` style="animation-delay:${(j*.09).toFixed(2)}s"`:''}><title>${E(x.nm?x.nm+': ':'')}${x[k]} ${VN[k]}</title></path>`});
+ let i=0,h='',ring='';L.forEach((x,j)=>{const i0=i;V.forEach(k=>{if(!x[k])return;let d='';for(let z=0;z<x[k];z++){const p=G.P[i++];if(!p)break;d+='M'+p[0]+' '+p[1]+'h.01'}h+=`<path class="h${k}" d="${d}" stroke-width="${G.d.toFixed(1)}"${o.anim?` style="animation-delay:${(j*.09).toFixed(2)}s"`:''}><title>${E(x.nm?x.nm+': ':'')}${x[k]} ${VN[k]}</title></path>`});
   if(party&&i>i0){const g=.006,a=Math.PI*(1-i0/n)-g,b=Math.PI*(1-i/n)+g,me=x.p===S.me;if(a>b)ring+=`<path d="${arc(a,b,me?197:195)}" stroke="${x.p?col(x.p):'var(--muted)'}" stroke-width="${me?9:4}"/>`;
    if(me){const m=(a+b)/2;ring+=`<text x="${(200+Math.cos(m)*212).toFixed(1)}" y="${(210-Math.sin(m)*211).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">tu</text>`}}});
  const T=(x,v,k,t)=>`<text x="${x}" y="190" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="800" font-size="29" fill="var(--v${k})">${v}</text><text x="${x}" y="205" text-anchor="middle" font-size="12.5" fill="var(--muted)">${t}</text>`;

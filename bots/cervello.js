@@ -17,7 +17,7 @@ const tryAct=(b)=>{const keep=clone(),rnd=Math.random;let sc=0;try{for(let k=1;k
 const NAV=new Set(['close','tab','stab','mode','rhythm','help','opts','home','newgame','lopen','clopen','guide','goto','sty','noop','share','replay','resign']);
 const sig=()=>S.modal?S.modal.kind+'|'+JSON.stringify(S.modal).length+'|'+JSON.stringify(S.modal):'';
 function windows(){let g=0;const seen={};
- while(S.modal&&g++<60&&S.screen!=='over'){const m=S.modal,k=m.kind;let h='';try{h=renderModal()}catch(e){X.err.push('finestra '+k+': '+e.message)}if(S.modal!==m)continue;/* finestra superata dai fatti: il gioco l'ha già chiusa */
+ while(S.modal&&g++<60&&S.screen!=='over'){const m=S.modal,k=m.kind;let h='';try{h=renderModal()}catch(e){X.err.push('finestra '+k+': '+e.message)}if(window.ERR136){X.err.push('voto136 '+window.ERR136.slice(0,600)+' ## '+S.cid+' t'+S.t+' '+JSON.stringify({src:m.src,id:m.id,nt:m.nt,p:m.p,by:m.by})+' '+JSON.stringify(S.seats));window.ERR136=null}if(S.modal!==m)continue;/* finestra superata dai fatti: il gioco l'ha già chiusa */
   let B=btns(h).filter(b=>!NAV.has(b.a));if(m.kind==='sfida'&&!m.res)X.sfide++;if(m.kind==='segm'&&m.k!=='res')X.sfide++;
   if(m.kind==='event'&&m.res==null&&B.length>1)B=B.filter(b=>b.a!=='mclose');
   const s0=sig();const key=b=>s0+b.a+b.v;let P=B.filter(b=>(seen[key(b)]||0)<1);
