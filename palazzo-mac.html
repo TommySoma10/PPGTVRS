@@ -20255,7 +20255,7 @@ const TAR=window.TAR171={arc:{mem:.84,gr:.22,pace:.35,cre:.8,zoc:.14},easy:{mem:
 const sbiadisce=()=>{const k=liv().mem;Object.keys(S.rel).forEach(p=>S.rel[p]=clamp(S.rel[p]*k,-60,60));S.plist.forEach(p=>{if(p!==S.me&&!S.P[p].np){const v=rel2(p,S.me);if(v)bump(S.me,p,-v*(1-k)*.6)}})};
 /* la stanchezza del potere (v171): chi guida il governo da oltre due anni perde elettori ogni trimestre, chiunque sia. Prima chi partiva forte restava in testa per decenni.
    io = quanto pesa su di te, lui = quanto pesa sull'avversario che governa mentre tu insegui, all e alt = quanto si raffreddano i tuoi alleati e i loro, rim = quanto rende la campagna a un partito che è stato grande e oggi è piccolo, med = diffidenza verso un partito medio che vuole entrare al governo */
-const STANCA=window.STANCA171={arc:{io:0,lui:.01,all:0,alt:0,rim:1,med:0},easy:{io:.012,lui:.02,all:8,alt:8,rim:1,med:0},norm:{io:.04,lui:.03,all:42,alt:24,rim:1.6,med:4},hard:{io:.04,lui:.018,all:32,alt:4,rim:1.3,med:8}};
+const STANCA=window.STANCA171={arc:{io:0,lui:.01,all:0,alt:0,rim:1,med:0},easy:{io:.012,lui:.02,all:8,alt:8,rim:1,med:0},norm:{io:.04,lui:.03,all:42,alt:24,rim:1.6,med:12},hard:{io:.04,lui:.018,all:40,alt:4,rim:1.3,med:11}};
 const anniPot=p=>{const s=sg(),x=s&&s.pot;return x&&x[p]||0},peso=p=>clamp((anniPot(p)-2)/8,0,1);
 /* anche gli alleati si stancano: quando si forma il governo chiedono un volto diverso */
 const _wiS=willing;willing=function(p,f){const w=_wiS.apply(this,arguments);if(!w||p===f||!sg()||S.screen!=='formation')return w;const k=STANCA[S.diff]||STANCA.norm,q=S.cs155!=null?S.cs155:quota(S.me),md=(p===S.me||f===S.me)&&q>=.08&&q<.2?k.med:0;return clamp(w-md-(STANCA[S.diff]||STANCA.norm)[f===S.me?'all':'alt']*peso(f),0,100)};
