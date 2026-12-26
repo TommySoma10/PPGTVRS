@@ -11,4 +11,11 @@ via('US','norm',0);S.rel.FL=-300;passa(8);ok('nella partita normale nulla cambia
 const z={};D.forEach(d=>{let t=0;for(let i=0;i<4;i++){via('PRI',d,1);S.lastRes={nat:{PRI:.04},t:S.t};S.P.PRI.base-=1.2;passa(16);t+=SAGA171.quota('PRI')}z[d]=t/4});ok('un partito piccolo non evapora',z.arc>z.hard&&z.arc>.02,D.map(d=>d+' '+(z[d]*100).toFixed(1)+'%').join(', '));
 /* fusione con una minoranza linguistica */
 for(const c of ['IT','IT2018','IT1948']){newGame(c,C[c].parties[0].id,'now');const p=S.plist.find(p=>S.P[p].minority)||S.plist.find(p=>!S.P[p].np&&p!==S.me);S.P[p].minority=true;delete S.P[p].only;let e='';try{const sh=computeShares();qualify(sh.nat,sh.reg,ELAWS[S.elaw])}catch(x){e=x.message}ok('seggi dopo la fusione con una minoranza, '+c,!e,e||'conteggio riuscito')}
+/* stanchezza del potere: chi governa a lungo scende, ma non sotto il venti per cento; il ricambio di leader e l'opposizione la fanno passare */
+const st={};D.forEach(d=>{via('UCD',d,1);S.gov.pm='UCD';const o=STANCA171[d],q0=SAGA171.quota('UCD');S.saga.pot={UCD:10};const w0=(S.screen='formation',willing('PRI','UCD')),z=S.saga.pot;S.saga.pot={};const w1=willing('PRI','UCD');S.saga.pot=z;S.screen='gov';const n0=S.P.UCD.base;for(let i=0;i<12;i++)SAGA171.stanca();const giu=n0-S.P.UCD.base;const p1=S.saga.pot.UCD;S.gov.pm='FL';for(let i=0;i<8;i++)SAGA171.stanca();st[d]={giu,all:w1-w0,p1,p2:S.saga.pot.UCD||0,q:SAGA171.quota('UCD')};S.gov.pm='UCD'});
+ok('il potere stanca: niente in Arcade, sempre di più salendo',st.arc.giu===0&&st.easy.giu>0&&st.norm.giu>st.easy.giu&&st.hard.giu>=st.easy.giu,D.map(d=>d+' '+st[d].giu.toFixed(2)).join(', '));
+ok('gli alleati si raffreddano',st.arc.all<=0&&st.norm.all>0,D.map(d=>d+' '+Math.round(st[d].all)).join(', '));
+ok('all’opposizione passa',D.every(d=>st[d].p2<=st[d].p1-3.9),D.map(d=>d+' '+st[d].p1+'→'+st[d].p2).join(', '));
+via('UCD','norm',1);S.gov.pm='UCD';S.saga.pot={UCD:16};for(let i=0;i<400;i++)SAGA171.stanca();ok('non si scende nel nulla',SAGA171.quota('UCD')>.17,(SAGA171.quota('UCD')*100).toFixed(1)+'%');
+S.screen='gov';S.tab='pan';S.saga.pot={UCD:12};ok('si legge nel Quadro',/Stanchezza del potere/.test(renderGov()),'scheda');
 console.log('FALLITE',ko)})()`)

@@ -20374,7 +20374,7 @@ let FISSO=null;const _ev=evById;evById=function(id){const e=_ev.apply(this,argum
 const _ec=eventChoose;eventChoose=function(i){const m=S.modal;if(!m||String(m.id).slice(0,3)!=='sg_')return _ec.apply(this,arguments);const L=evById(m.id).ch;m.lab=L.map(c=>c[0]);FISSO={id:m.id,L};try{return _ec.apply(this,arguments)}finally{FISSO=null}};
 /* il premio nascosto della proporzionale rafforzata greca: chi arriva primo prende molto più della sua parte */
 const _du=distUnits;distUnits=function(pool,v,q,m){if(m!=='pot')return _du.apply(this,arguments);const w={...v};S.coal.forEach(c=>{const L=c.filter(p=>q.has(p)),t=L.reduce((a,p)=>a+(v[p]||0),0);if(t>0)L.forEach(p=>w[p]=(v[p]||0)*Math.pow(t,.6))});return _du(pool,w,q,'hare')};
-window.SAGA171={DATI,refC,conC,sigC,Q,loc,conc,quota,metti,sg,scena,pulisci,passo,avvia,capitolo,bersagli,veloce,testo,scheda,tolti:()=>sporco,parte,gov:k=>(sg()&&sg().g[k])||0,
+window.SAGA171={stanca,DATI,refC,conC,sigC,Q,loc,conc,quota,metti,sg,scena,pulisci,passo,avvia,capitolo,bersagli,veloce,testo,scheda,tolti:()=>sporco,parte,gov:k=>(sg()&&sg().g[k])||0,
  add:(c,d)=>{DATI[c]=d;d.voti=d.voti.map(([y,q,o])=>[Q(y,q),o]);d.fatti.sort((a,b)=>Q(a.y,a.q)-Q(b.y,b.q));registra(d);
   (d.eventi||[]).forEach(q=>{Object.defineProperty(q,'sc',{get(){return S&&!S.saga&&d.solo&&S.cid===d.cap[0][0]&&q.y<=d.da+8&&(!q.se||q.se())/* lo scenario giocato da solo ha i momenti dei suoi primi anni */||S&&S.saga&&S.saga.c===c&&(!q.se||q.se())?S.cid:'—'}});SC166.add(q)});SC166.sort()},
  /* fatti del Paese scritti come nella v166: @anno|stagione|tema|titolo|testo|scelta IA    -scelta|gradimento|effetti|gruppi|esito */
