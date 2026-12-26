@@ -1,5 +1,5 @@
 /* ===== v170: la storia lunga della Spagna, 1977–oggi =====
-   Percentuali elettorali: Wikipedia (en), raccolte il 25/12/2026; date dei partiti e fatti d’epoca: a memoria, da ricontrollare. Nomi e volti di fantasia; quelli veri stanno nell'Excel («ESLUNGA» e capitoli).
+   Percentuali elettorali: Wikipedia (en), raccolte il 25/12/2026; date dei partiti principali confrontate con le schede di Wikipedia il 26/12/2026; le altre e i fatti d’epoca a memoria. Nomi e volti di fantasia; quelli veri stanno nell'Excel («ESLUNGA» e capitoli).
    PIL, prezzi e debito tra un capitolo e l'altro sono stime. */
 (function(){
 const A=SAGA171,L=A.loc,q=k=>L(k)?A.quota(L(k)):0,ingov=k=>{const p=L(k);return !!(p&&S.gov&&(S.gov.pm===p||S.gov.cab.includes(p)||S.gov.sup.includes(p)))},capo=k=>S.gov&&S.gov.pm===L(k);
@@ -31,23 +31,23 @@ const FATTI=[
  f('es_sumar',2023,1,'cambia','La ministra del lavoro somma','Quindici sigle in dieci giorni di trattative, compresa quella che le aveva dato il posto. Firma tardi e senza sorridere.',{p:'AC',n:'PC',ref:'ES:PC',o:{leader:'Jimena Daza'},si:'Entrare nella nuova piattaforma',no2:'Restare con il proprio simbolo',perd:.85})];
 /* ---------- fatti d'epoca ---------- */
 const X={};
-const EV=A.leggi('sges',`@1977|3|eco|Quattro giorni alla Moncloa|I prezzi salgono del ventisei per cento e gli scioperi non si contano più. Si potrebbero chiudere tutti i partiti in una stanza, comunisti compresi, e uscirne con un patto: meno aumenti di salario, più diritti.|111
+const EV=A.leggi('sges',`@1977|3|eco|Quattro giorni alla Moncloa|I prezzi salgono del ventisei per cento e gli scioperi non si contano più. Si potrebbero chiudere tutti i partiti in una stanza, comunisti compresi, e uscirne con un patto: meno aumenti di salario, più diritti.|000
 -Un patto con tutti|6|shock-3 ur-7 cost+.15 gp+.05|cet+4 imp+3 lav+1 pen+2|Firmano quasi tutti. Il capo comunista offre una sigaretta all’ex ministro della dittatura, che non fuma.
 -Stretta sui salari per decreto|-3|shock-3.5 ur+8|imp+5 lav-7|I prezzi rallentano. Le fabbriche pure, perché sono ferme.
 -Niente patto: decide il mercato|-4|shock+1.5 dem+.3|imp+2 lav-2 pen-4|A Natale un chilo di patate costa come un’ora di lavoro. Si ricomincia a contrattare, ma arrabbiati.
-@1978|3|gov|Una Costituzione per tutti|Sette deputati hanno discusso per un anno, qualche volta a cena. Una monarchia che non comanda, diritti per tutti, e una parola che ha richiesto più tempo delle altre: «nazionalità».|111
+@1978|3|gov|Una Costituzione per tutti|Sette deputati hanno discusso per un anno, qualche volta a cena. Una monarchia che non comanda, diritti per tutti, e una parola che ha richiesto più tempo delle altre: «nazionalità».|001
 -In campagna per il Sì|7||cet+4 stu+4 lav+2 rur-1|.
 -Sì, ma senza le «nazionalità»|-1|ur+4|rur+4 pen+2 stu-2|.
 -Libertà di voto|0||cet-1|.
-@1979|2|gov|Chi comanda a Barcellona e a Bilbao|I catalani vogliono indietro il governo che la dittatura aveva abolito, i baschi anche le tasse. I generali leggono le bozze con la matita rossa.|011
+@1979|2|gov|Chi comanda a Barcellona e a Bilbao|I catalani vogliono indietro il governo che la dittatura aveva abolito, i baschi anche le tasse. I generali leggono le bozze con la matita rossa.|001
 -Statuti larghi, a chi li chiede|4|cost+.1 ur-4 mi-7|cet+2 rur-1 stu+2|Due referendum, due Sì. A Madrid un generale chiede se adesso serve il passaporto per la Diagonale.
 -Le stesse competenze per tutti, piano|2|cost+.12 mi-2|cet+2 dip+3|«Caffè per tutti», dice un ministro. Diciassette governi, diciassette televisioni.
 -Un decentramento soltanto amministrativo|-4|ur+9 mi+6|rur+4 stu-4|Le caserme brindano. A Bilbao gli scioperi durano un mese.
-@1980|1|sic|Una bara ogni quattro giorni|Quest’anno i terroristi baschi hanno già ucciso più che in tutta la dittatura: guardie, militari, un barbiere. Ai funerali si grida contro il governo.|021
+@1980|1|sic|Una bara ogni quattro giorni|Quest’anno i terroristi baschi hanno già ucciso più che in tutta la dittatura: guardie, militari, un barbiere. Ai funerali si grida contro il governo.|001
 -Polizia e giudici, dentro la legge|2|cost+.05 mi-4|cet+2 stu+3 rur-2|Lento, noioso e pieno di sconfitte. Tra trent’anni si dirà che ha funzionato.
 -Mano libera ai servizi|-5|ur+6 mi+6 ch-.12 pul-.1|rur+5 stu-6 cet-2|Oltre confine qualcuno comincia a sparare anche da questa parte. Le ricevute delle spese, purtroppo, verranno conservate.
 -Offrire una via d’uscita a chi lascia le armi|3|ur-3 mi-8|stu+3 cet+1 rur-5|Una delle due bande si scioglie. L’altra risponde con una bomba.
-@1981|0|gov|Tutti a terra|Durante il voto di fiducia un colonnello con il tricorno è entrato in Aula e ha sparato al soffitto. A Valencia ci sono i carri armati in strada. In tre non si sono buttati sotto i banchi. È notte e nessuno sa con chi stiano le caserme.|111
+@1981|0|gov|Tutti a terra|Durante il voto di fiducia un colonnello con il tricorno è entrato in Aula e ha sparato al soffitto. A Valencia ci sono i carri armati in strada. In tre non si sono buttati sotto i banchi. È notte e nessuno sa con chi stiano le caserme.|000
 -Resistere e chiamare i generali uno per uno|6||stu+4 cet+4 rur-1|.
 -Trattare la resa, senza vendette|0||cet+1 stu-3 rur+3|.
 -La piazza davanti al Parlamento|2|ur+10|stu+6 lav+4 pen-2|.
@@ -55,7 +55,7 @@ const EV=A.leggi('sges',`@1977|3|eco|Quattro giorni alla Moncloa|I prezzi salgon
 -Approvare il divorzio|3|ur+1|stu+5 gio+5 cet+3 pen-3 agr-2|I giudici si aspettavano una valanga. Arrivano soprattutto coppie che non si parlano dal 1960.
 -Solo in casi gravi|1||cet+2 pen+1 stu-2|Bisogna dimostrare la colpa. Gli investigatori privati assumono.
 -Rimandare|-3||pen+3 agr+2 stu-5 gio-5|Il testo dorme in commissione. Chi può divorzia in Messico, per posta.
-@1981|3|est|Entrare nella NATO?|Il premier vuole firmare subito, prima delle elezioni: chi viene dopo potrebbe non volere. Nei quartieri compare una scritta: «NATO, di entrata No».|102
+@1981|3|est|Entrare nella NATO?|Il premier vuole firmare subito, prima delle elezioni: chi viene dopo potrebbe non volere. Nei quartieri compare una scritta: «NATO, di entrata No».|100
 -Entrare subito|-2|nato ur+6|imp+3 stu-6 lav-3 cet+1|In maggio siete il sedicesimo membro. L’opposizione promette un referendum. Se ne pentirà.
 -Aspettare il voto dei cittadini|3|us-7|stu+4 lav+2|A Washington prendono nota. Le basi americane, intanto, restano dove sono dal 1953.
 -Neutrali|1|us-14 ru+4 mi-6|stu+5 lav+3 imp-3|I pacifisti festeggiano. Chi tratta l’ingresso in Europa scopre che le due porte hanno la stessa maniglia.
@@ -67,31 +67,31 @@ const EV=A.leggi('sges',`@1977|3|eco|Quattro giorni alla Moncloa|I prezzi salgon
 -Ritirare il piano e aprire la borsa|3|cost+.35 ur-8|lav+6 gio+5 pen+4 imp-3|Pensioni e sussidi crescono. I sindacati, che non credevano di vincere, non sanno che cosa chiedere dopo.
 -Trattare, senza ritirare|0|cost+.12 ur-2|lav+1 cet+1|Sei mesi di tavoli. Alla fine tutti firmano qualcosa che nessuno rivendica.
 -Tenere duro|-6|ur+9 gp+.05|lav-7 gio-6 imp+4|Otto milioni a casa e il governo che parla di normalità. L’amicizia col sindacato fondato dallo stesso tipografo è finita.
-@1992|0|eco|L’anno di tutte le feste|Un’Olimpiade a Barcellona, un’Esposizione universale a Siviglia, un treno ad alta velocità tra due città che si odiavano. Mancano poche settimane e parecchi cantieri.|011
+@1992|0|eco|L’anno di tutte le feste|Un’Olimpiade a Barcellona, un’Esposizione universale a Siviglia, un treno ad alta velocità tra due città che si odiavano. Mancano poche settimane e parecchi cantieri.|001
 -Finire tutto, bene|5|t.4x4 gp+.05|cet+4 imp+3 gio+3|La freccia dell’arciere accende il braciere. O così sembra dalla tribuna.
 -Finire tutto, e in fretta|1|t.6x4 gp+.03 pul-.08|imp+4 cet+1|Il padiglione delle scoperte ha preso fuoco e la replica di una caravella è affondata al varo. Il resto riesce benissimo.
 -Tagliare le spese per le feste|-5|t-.2x3|cet-4 gio-4 pen+1|I conti ringraziano. Il mondo viene lo stesso, e trova le impalcature.
-@1992|3|eco|La peseta sotto assedio|Un finanziere a Londra ha già fatto cadere la sterlina e la lira. La peseta è la prossima. La disoccupazione è al venti per cento.|011
+@1992|3|eco|La peseta sotto assedio|Un finanziere a Londra ha già fatto cadere la sterlina e la lira. La peseta è la prossima. La disoccupazione è al venti per cento.|000
 -Svalutare e ripartire|1|shock+1 dem+1.2 gp+.1|imp+3 lav+1 pen-2|Tre svalutazioni in nove mesi. Le arance tornano convenienti, i viaggi a Londra no.
 -Difendere il cambio|-4|dem-1.2 prem+30|imp-4 lav-3 cet-1|Si brucia metà delle riserve per difendere una cifra. Cade comunque, a novembre.
 -Svalutare, e insieme cambiare il lavoro|-1|shock+1 dem+.8 gp+.22 ur+6|imp+6 gio-5 lav-5|Nascono i contratti a termine per tutti. I giovani trovano lavoro ogni sei mesi.
-@1994|1|scan|Il capo della polizia è scappato|Il primo civile a comandare la Guardia civile è sparito con due valigie. Aveva preso percentuali anche sulle caserme. Intanto un giudice riapre il fascicolo sugli squadroni della morte.|121
+@1994|1|scan|Il capo della polizia è scappato|Il primo civile a comandare la Guardia civile è sparito con due valigie. Aveva preso percentuali anche sulle caserme. Intanto un giudice riapre il fascicolo sugli squadroni della morte.|100
 -Dimissioni e carte ai giudici|2|pul+.15 ch-.05|cet+4 stu+4|Lo trovano dopo dieci mesi, in un aeroporto del Laos o forse a Bangkok: anche la consegna è un imbroglio.
 -Una commissione d’inchiesta|0|pul+.05|cet+1 stu-1|Sei mesi di sedute. Tutti hanno saputo dai giornali.
 -«Non ne sapevo niente»|-7|ch-.25 pul-.12 ur+4|cet-5 stu-5|Per anni il Paese risponderà così anche a chi chiede l’ora.
-@1997|2|sic|Quarantotto ore|I terroristi hanno rapito un consigliere comunale di ventinove anni che suonava la batteria. Se entro sabato alle quattro i detenuti baschi non tornano vicino a casa, lo uccidono.|111
+@1997|2|sic|Quarantotto ore|I terroristi hanno rapito un consigliere comunale di ventinove anni che suonava la batteria. Se entro sabato alle quattro i detenuti baschi non tornano vicino a casa, lo uccidono.|000
 -Non trattare, e chiamare la gente in piazza|5|ur-4|cet+5 rur+4 stu+3|Sei milioni di persone con le mani dipinte di bianco. Lo uccidono lo stesso. Quel sabato, però, comincia la loro sconfitta.
 -Guadagnare tempo con un gesto|0|mi-5|stu+1 rur-4 cet-1|Due trasferimenti annunciati, nessuno creduto. Lo uccidono lo stesso.
 -Leggi speciali|-1|ur+3 dem+.1 mi+4|rur+4 stu-4|Passano in una settimana, sull’onda del lutto. Alcune le annulleranno a Strasburgo.
-@2002|3|soc|Fili di plastilina|Una petroliera vecchia di ventisei anni si è rotta al largo della Galizia. Un porto le ha detto di no, un altro anche. Ora affonda a duecentocinquanta chilometri, e la costa è nera per centinaia.|011
+@2002|3|soc|Fili di plastilina|Una petroliera vecchia di ventisei anni si è rotta al largo della Galizia. Un porto le ha detto di no, un altro anche. Ora affonda a duecentocinquanta chilometri, e la costa è nera per centinaia.|001
 -Esercito, scienziati e verità|5|t.3x5 ch+.04|agr+5 cet+3 stu+3|Tute bianche e pale. I volontari arrivano prima dei soldati, ma almeno qualcuno porta i panini.
 -«Escono solo dei piccoli fili»|-8|ch-.3 ur+6|agr-6 stu-6 cet-3|Il ministro parla di plastilina. I fili pesano sessantamila tonnellate.
 -Risarcire subito i pescatori|2|t.35x4|agr+6 cet+1 stu-2|Assegni in un mese, quasi un record europeo. Qualcuno dice che è per farli stare zitti.
-@2003|0|est|La foto delle Azzorre|Stati Uniti e Regno Unito invadono l’Iraq e cercano compagnia. Una foto su un’isola portoghese costa poco. Nove spagnoli su dieci, dicono i sondaggi, non vogliono la guerra.|001
+@2003|0|est|La foto delle Azzorre|Stati Uniti e Regno Unito invadono l’Iraq e cercano compagnia. Una foto su un’isola portoghese costa poco. Nove spagnoli su dieci, dicono i sondaggi, non vogliono la guerra.|210
 -Nella foto, e con i soldati|-9|us+12 eu-5 ur+9 cost+.03|imp+1 rur+1 stu-9 gio-8 cet-4|Tre uomini in giacca scura sorridono al vento. Nelle capitali europee la foto è appesa accanto alle freccette.
 -Appoggio a parole|-2|us+3|stu-3 cet-1|Una dichiarazione firmata da otto governi. I manifestanti non notano la differenza.
 -No alla guerra|7|us-12 eu+5|stu+7 gio+6 cet+3 rur-2|L’ambasciatore americano annulla una cena. In piazza ballano.
-@2004|0|sic|Dieci zaini|Tre giorni prima delle elezioni, dieci bombe su quattro treni di pendolari: centonovantatré morti. Al governo converrebbe che fossero stati i baschi. In un furgone la polizia ha trovato un nastro in arabo.|111
+@2004|0|sic|Dieci zaini|Tre giorni prima delle elezioni, dieci bombe su quattro treni di pendolari: centonovantatré morti. Al governo converrebbe che fossero stati i baschi. In un furgone la polizia ha trovato un nastro in arabo.|001
 -Dire quello che si sa, ora per ora|6||cet+5 stu+5 rur+1|.
 -Insistere sulla pista basca|-9||stu-8 cet-6 gio-6 rur+2|.
 -Sospendere la campagna e tacere|0||cet+1 stu-1|.
@@ -99,11 +99,11 @@ const EV=A.leggi('sges',`@1977|3|eco|Quattro giorni alla Moncloa|I prezzi salgon
 -Matrimonio per tutti, con le adozioni|5|ur+3|stu+7 gio+7 cet+2 pen-3 agr-2|Si sposano a migliaia il primo anno. Al Paese, il lunedì dopo, non è successo niente.
 -Unioni civili|1||cet+2 stu-2 gio-2 pen+1|Gli stessi diritti con un nome diverso. È il nome, però, che volevano.
 -Rinviare|-3||pen+3 agr+2 stu-6 gio-6|I vescovi in piazza ringraziano con gli striscioni.
-@2006|1|gov|Nazione, nel preambolo|Il Parlamento catalano ha votato uno Statuto nuovo: più tasse in casa, più tribunali, e la parola «nazione». In Aula se ne discute fino alle virgole.|011
+@2006|1|gov|Nazione, nel preambolo|Il Parlamento catalano ha votato uno Statuto nuovo: più tasse in casa, più tribunali, e la parola «nazione». In Aula se ne discute fino alle virgole.|112
 -Approvarlo, quasi intero|1|cost+.08 ur-2|cet+1 stu+2 rur-5|Il referendum passa. Quattro anni dopo i giudici ne cancelleranno un pezzo, e un milione di persone scenderà in strada.
 -Approvarlo dopo averlo limato|2|cost+.04|cet+2 rur-2|Lo limano di notte, alla Moncloa, fumando. «Nazione» finisce nel preambolo, dove non fa male a nessuno.
 -Respingerlo|-2|ur+7|rur+5 stu-3 cet-1|Applausi a Madrid. A Barcellona chi parlava di autonomia comincia a parlare d’altro.
-@2007|1|eco|Il mattone|Si costruiscono più case che in Francia, Germania e Italia messe insieme. Le città finiscono in campi di gru. La banca centrale scrive note preoccupate che nessuno legge.|010
+@2007|1|eco|Il mattone|Si costruiscono più case che in Francia, Germania e Italia messe insieme. Le città finiscono in campi di gru. La banca centrale scrive note preoccupate che nessuno legge.|112
 -Frenare i mutui e il suolo facile|-4|dem-.8 gp+.12 cost-.05|imp-6 cet-3 gio+4|I costruttori vi tolgono il saluto. Tra due anni, chi sa contare, ve lo ridarà.
 -Mettere da parte l’avanzo|1|t-.5x6|cet+1 gio-1|Il cassetto è pieno. Non basterà, ma ce l’avevano in pochi.
 -Finché dura|4|dem+.9 gp-.12 ur-2|imp+5 lav+3 gio-2|Ai cantieri si guadagna più che all’università. Un aeroporto apre senza aerei.`,X);

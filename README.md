@@ -698,3 +698,14 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Corretto anche nella storia italiana:** scegliendo di confluire in un altro partito la finestra si rompeva; e un partito senza seggi poteva chiudere dentro un partito che esiste in una sola regione.
 - **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.
+
+## v171 — La storia lunga: Francia, Germania, Regno Unito
+
+- **Francia dal 1958, Germania dal 1949, Regno Unito dal 1945**, fino a oggi (`more176.js`, `more177.js`, `more178.js`): 87 passaggi della vita dei partiti e 71 momenti d'epoca con tre scelte ciascuno.
+- **Due scenari nuovi**, giocabili anche da soli: Francia 1958 e Germania Ovest 1949.
+- **Francia:** il Presidente resta in carica sette anni fino al referendum del 2000, poi cinque; prima elezione diretta nel 1965. Chi è già all'Eliseo parte avanti e gli estremi al ballottaggio trovano un muro. Nel 1985 si può passare alla proporzionale, che dopo il voto viene cancellata se cambia il governo.
+- **Germania:** soglia del 5% in un solo Land nel 1949 (`de49`), in tutto il Paese dal 1953; nel 1955 si decide se avere un esercito; con la riunificazione arrivano i Länder dell'Est e i loro governi regionali.
+- **Regno Unito:** ingresso in Europa deciso nel 1971, referendum nel 1975 e nel 2016. Se vince «Restare» la crisi dell'uscita non arriva.
+- **Corretto, era già online:** in 59 momenti delle storie di Italia, Spagna, Portogallo e Grecia i governi guidati dal computer facevano la scelta sbagliata per il loro colore politico (per esempio rifiutavano il patto della Moncloa).
+- **Corretto, era già online:** il Regno Unito del 1945 risultava già nell'Unione europea; sei date di partiti portoghesi e greci; i morti del terremoto di Salonicco (45, non 49).
+- Prove aggiornate: `prova-saga`, `prova-saga-dati`, `prova-saga-isola`, `prova-bivi` sui tre Paesi nuovi. Misure: `bots/misura-v171-saga.txt`.

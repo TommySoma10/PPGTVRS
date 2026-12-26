@@ -16,6 +16,8 @@ const ERA={
  UK1945:{k:.02,gdp:9.9,rate:.705,sym:'£',word:'sterline',mark:'£',name:'Sterlina',sub:'pence',bc:'Bank of England',era:1},
  DE1972:{k:.38,gdp:850,rate:1.95583,sym:'DM',word:'marchi',mark:'DM',name:'Marco',sub:'pfennig',bc:'Bundesbank',era:1},
  UK1979:{k:.16,gdp:200,rate:.705,sym:'£',word:'sterline',mark:'£',name:'Sterlina',sub:'pence',bc:'Bank of England',era:1},
+ FR1958:{k:.48,gdp:250,rate:6.55957,sym:'F',word:'franchi',mark:'F',name:'Franco',sub:'centesimi',bc:'Banque de France',era:1},
+ DE1949:{k:.23,gdp:80,rate:1.95583,sym:'DM',word:'marchi',mark:'DM',name:'Marco',sub:'pfennig',bc:'Bank deutscher Länder',era:1},
  ES1977:{k:17,gdp:9200,rate:166.386,sym:'Pta',word:'pesete',mark:'Pta',name:'Peseta',bc:'Banca di Spagna',era:1},
  PT1976:{k:7.6,gdp:500,rate:200.482,sym:'Esc',word:'escudos',mark:'Esc',name:'Escudo',bc:'Banca del Portogallo',era:1},
  GR1974:{k:6.7,gdp:600,rate:340.75,sym:'₯',word:'dracme',mark:'₯',name:'Dracma',bc:'Banca di Grecia',era:1},

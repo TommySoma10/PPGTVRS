@@ -94,7 +94,7 @@ FR2002:{base:'FR',label:'Francia 2002',sub:'Coabitazione da cinque anni: preside
  alias:{RR:'LRU',FN:'RP',UDF:'MDC',VER:'VU',PCF:'GC',EXT:'FRB',MRC:'ALT',CPN:'ALT'},amul:{EXT:.6,MRC:.2,CPN:.2},
  parties:[['RR','Rassemblement Républicain','Jacques Chardin','Gollisti',  '#2f6db3',[5,3,3],4,26,160],
   ['PSD','Parti Socialiste Démocrate','Lionel Jospart','Socialisti al governo','#e0457b',[-3,-3,-4],4.5,24,250],
-  ['FN','Front Patriotique','Jean-Marc Le Penne','Destra radicale','#1b2f5e',[2,6,9],6.5,11,1],
+  ['FN','Front Patriotique','Jean-Marie Le Penne','Destra radicale','#1b2f5e',[2,6,9],6.5,11,1],
   ['UDF','Union des Démocrates','François Bayrot','Centristi','#f08a24',[3,-1,-5],4,8,113],
   ['VER','Verts de France','Noël Mamerre','Ecologisti','#3e9b3e',[-5,-7,-5],3.5,5,7],
   ['PCF','Parti Communiste','Robert Huet','Comunisti','#b71c1c',[-8,-1,2],3.5,4,36],

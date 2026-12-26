@@ -1,5 +1,5 @@
 /* ===== v170: la storia lunga della Grecia, 1974–oggi =====
-   Percentuali elettorali: Wikipedia (en), raccolte il 25/12/2026; date dei partiti e fatti d’epoca: a memoria, da ricontrollare. Nomi e volti di fantasia; quelli veri nell'Excel («GRLUNGA» e capitoli).
+   Percentuali elettorali: Wikipedia (en), raccolte il 25/12/2026; date dei partiti principali confrontate con le schede di Wikipedia il 26/12/2026; le altre e i fatti d’epoca a memoria. Nomi e volti di fantasia; quelli veri nell'Excel («GRLUNGA» e capitoli).
    PIL, prezzi e debito tra un capitolo e l'altro sono stime. */
 (function(){
 const A=SAGA171,L=A.loc,q=k=>L(k)?A.quota(L(k)):0,ingov=k=>{const p=L(k);return !!(p&&S.gov&&(S.gov.pm===p||S.gov.cab.includes(p)||S.gov.sup.includes(p)))},capo=k=>S.gov&&S.gov.pm===L(k);
@@ -26,14 +26,14 @@ const FATTI=[
  f('gr_dikki04',2004,1,'muore','L’amico dei contadini si ritira','I contadini hanno votato per qualcun altro.',{p:'DIK',verso:{SYN:.35,SY:.35,PA:.3,KK:.2},piano:1}),
  f('gr_syriza',2004,0,'cambia','Una coalizione di dodici sigle','Ecologisti, trotzkisti, ex comunisti e un paio di professori. Non arrivano al quattro per cento e discutono come se fossero al governo.',{p:'SYN',n:'SY',ref:'GR2012:SY',o:{leader:'Alekos Alvanidis'},si:'Aprire a tutta la sinistra radicale',no2:'Restare un partito moderato'}),
  f('gr_legge05',2008,0,'colpo','Cinquanta seggi al primo','La legge elettorale adesso è semplice: proporzionale per tutti, più un premio fisso a chi arriva davanti.',{piano:1,se:()=>S.elaw==='grr',non:'',fino:20,f:legge(['grr'],'gr50')}),
- f('gr_dimar',2010,2,'scinde','Quelli che non vogliono urlare','Un avvocato gentile lascia il partito con quattro deputati. Vuole una sinistra che si possa invitare a cena.',{p:'SY',n:'DIM',da:{SY:.28},ref:'GR2012:KA',v:2}),
+ f('gr_dimar',2010,1,'scinde','Quelli che non vogliono urlare','Un avvocato gentile lascia il partito con quattro deputati. Vuole una sinistra che si possa invitare a cena.',{p:'SY',n:'DIM',da:{SY:.28},ref:'GR2012:KA',v:2}),
  f('gr_anel',2012,0,'scinde','Il No dentro il centrodestra','Il partito ha votato il secondo piano di tagli. Ventuno deputati no: sono fuori prima di cena, e uno di loro ha già una pagina con centomila iscritti.',{p:'ND',n:'EE',da:{ND:.2},ref:'GR2015:EE',o:{leader:'Panos Kamenakis'},v:7,casa:1,se:crisi,non:'Senza piani di salvataggio da votare, il centrodestra non ha su che cosa spezzarsi.',fino:4}),
  f('gr_alba',2012,1,'nasce','Il braccio teso','Per vent’anni sono stati una rivista e qualche aggressione. Ora distribuiscono pacchi di cibo «solo per Greci» e il sette per cento li vota.',{n:'EF',ref:'GR2015:EF',o:{leader:'Nikos Michelakis'},da:{ND:.06,LAO:.45,PA:.04},v:6,mp:0,se:crisi,non:'Senza la grande miseria i nostalgici del braccio teso restano una rivista.',fino:6}),
  f('gr_laos12',2012,2,'muore','Chi ha votato i tagli','Il partito della televendita era entrato nel governo dei tecnici. Tre mesi dopo i suoi elettori avevano già trovato qualcuno che urlava di più.',{p:'LAO',verso:{ND:.45,EF:.3},se:()=>q('LAO')<.05||S.saga.f.gr_alba===1,non:'La destra ortodossa ha ancora il suo pubblico.',fino:3}),
  f('gr_potami',2014,0,'nasce','Uno zaino in spalla','Un giornalista che girava il Paese con lo zaino fonda un partito in tre mesi. Il programma arriva dopo.',{n:'NR',ref:'GR2015:NR',da:{PA:.12,DIM:.4,ND:.04},v:5,casa:1}),
  f('gr_dimar15',2015,0,'muore','La sinistra gentile esce di scena','Era entrata al governo per moderarlo. È uscita con mezzo punto.',{p:'DIM',verso:{PA:.4,SY:.4},piano:1}),
  f('gr_zoi',2016,1,'nasce','La presidente che non dava la parola','Guidava il Parlamento nella notte dell’accordo coi creditori, e fece durare la seduta fino all’alba. Ora ha un partito, e la parola è sempre sua.',{n:'PL',ref:'GR:PL',da:{SY:.05},v:1.3,piano:1}),
- f('gr_soluzione',2016,2,'nasce','Le lettere di Gesù','Vende in televisione pomate miracolose e manoscritti autografi di Cristo. Ha fondato un partito, e i sondaggisti ridono. Per ora.',{n:'EL',ref:'GR:EL',da:{EF:.1,ND:.02},v:1.2,piano:1}),
+ f('gr_soluzione',2016,1,'nasce','Le lettere di Gesù','Vende in televisione pomate miracolose e manoscritti autografi di Cristo. Ha fondato un partito, e i sondaggisti ridono. Per ora.',{n:'EL',ref:'GR:EL',da:{EF:.1,ND:.02},v:1.2,piano:1}),
  f('gr_mera',2018,0,'nasce','Il ministro in motocicletta','Per cinque mesi ha trattato con l’Europa a colpi di teoria dei giochi. L’Europa giocava ad altro. Adesso ha un partito in nove lingue.',{n:'MER',o:{name:'Evropaiki Anypakoi',leader:'Giannis Varoulis',fam:'Sinistra europea radicale',color:'#e4572e',pos:[-8,-6,-1],sg:'MeRA25'},da:{SY:.07},v:2.6,casa:1}),
  f('gr_anel19',2019,1,'muore','Alleati per caso','Erano al governo con la sinistra radicale perché dicevano no alle stesse cose. Poi i sì sono arrivati, e gli elettori se ne sono andati.',{p:'EE',verso:{ND:.35,EL:.35},piano:1}),
  f('gr_potami19',2019,1,'muore','Il fiume è andato in secca','Il giornalista toglie lo zaino e torna alla televisione.',{p:'NR',verso:{ND:.5,PA:.35},piano:1}),
@@ -51,19 +51,19 @@ const EV=A.leggi('sggr',`@1974|3|gov|Il re o la Repubblica|Il re è a Londra e r
 -In campagna per la Repubblica|4||stu+5 cet+3 lav+3 rur-3|.
 -Restare neutrali|1||cet+1|.
 -In campagna per il re|-5|ur+4|rur+5 pen+2 stu-7 lav-4|.
-@1975|2|gov|I colonnelli alla sbarra|Gli uomini che hanno governato sette anni con i carri armati siedono in un’aula di Atene. La sentenza è scontata, la pena no: per alto tradimento c’è il plotone.|011
+@1975|2|gov|I colonnelli alla sbarra|Gli uomini che hanno governato sette anni con i carri armati siedono in un’aula di Atene. La sentenza è scontata, la pena no: per alto tradimento c’è il plotone.|000
 -Condanna a morte, commutata in ergastolo|5|mi-3 pul+.08|cet+4 stu+2 rur-1|«Quando diciamo ergastolo, intendiamo ergastolo», dice il premier. Uno di loro morirà in cella trentacinque anni dopo.
 -Eseguire la sentenza|-2|mi-14 eu-6|stu+4 lav+3 rur-6|L’Europa a cui avete chiesto di entrare inorridisce. Le caserme prendono appunti.
 -Pene leggere, per voltare pagina|-6|mi+8 ur+8 pul-.1|rur+4 stu-9 cet-3|Gli studenti del Politecnico tornano davanti ai cancelli, con i nomi dei morti.
-@1976|1|soc|La lingua che si parla|Per un secolo e mezzo i documenti, i giornali e i libri di scuola sono stati scritti in un greco che nessuno usa per chiedere il pane. I colonnelli lo adoravano.|012
+@1976|1|soc|La lingua che si parla|Per un secolo e mezzo i documenti, i giornali e i libri di scuola sono stati scritti in un greco che nessuno usa per chiedere il pane. I colonnelli lo adoravano.|000
 -Il greco di tutti, a scuola e negli uffici|5|gp+.04|stu+5 pre+4 gio+3 pen-1|I bambini capiscono il primo rigo del libro. I professori devono rifare gli appunti.
 -A scuola sì, negli uffici no|1||stu+2 dip+1|Per pagare una multa serve ancora il dizionario.
 -Lasciare la lingua dei padri|-3||pen+3 rur+3 stu-5|I padri, in casa, parlavano come tutti.
-@1978|2|soc|Salonicco trema|Una scossa di sera, in giugno: un palazzo di otto piani crolla nel centro della seconda città. Quarantanove morti, e un milione di persone che dorme in macchina.|011
+@1978|2|soc|Salonicco trema|Una scossa di sera, in giugno: un palazzo di otto piani crolla nel centro della seconda città. Quarantacinque morti, e un milione di persone che dorme in macchina.|001
 -Controllare ogni edificio|4|t.3x8|cet+4 pre+2 imp-1|Bollini verdi, gialli e rossi sui portoni. La prima mappa del genere al mondo.
 -Prestiti per ricostruire|2|t.35x6|cet+3 imp+3|Si ricostruisce in fretta, un piano più alto di prima.
 -Tende e pazienza|-4|t.1x3 ur+4|pre-4 cet-3|L’estate aiuta. Poi viene ottobre.
-@1980|3|est|Tornare nel comando militare|Nel 1974, dopo Cipro, il Paese uscì dal comando della NATO sbattendo la porta. Senza la Turchia non si rientra, e la Turchia, per una volta, ha detto di sì.|102
+@1980|3|est|Tornare nel comando militare|Nel 1974, dopo Cipro, il Paese uscì dal comando della NATO sbattendo la porta. Senza la Turchia non si rientra, e la Turchia, per una volta, ha detto di sì.|120
 -Rientrare|0|us+9 mi+7 ur+4|imp+2 rur+2 stu-5 lav-3|Firma un generale turco appena salito al potere con un golpe. La democrazia ha compagni di viaggio strani.
 -Restare fuori|2|us-9 mi-6|stu+4 lav+3 rur-1|«Fuori», ripete la piazza. Le basi americane, che nessuno nomina, restano dentro.
 -Rientrare in cambio di garanzie sull’Egeo|1|us+4 mi+3|cet+2 rur+1|Una lettera di tre pagine. Le parti importanti sono ambigue nelle due lingue.
@@ -75,55 +75,55 @@ const EV=A.leggi('sggr',`@1974|3|gov|Il re o la Repubblica|Il re è a Londra e r
 -Un servizio nazionale, medici a tempo pieno|7|cost+.45 gp+.04|pre+6 pen+5 agr+4 imp-3|Ambulatori nei paesi, elicotteri sulle isole. La bustina col contante per il chirurgo, però, sopravvive a ogni riforma.
 -Più fondi alle casse mutue|2|cost+.2|lav+2 pen+3|Le casse sono centinaia. I ferrovieri si curano benissimo.
 -Costa troppo|-5||imp+3 pre-6 agr-4|Il traghetto delle sei resta l’ambulanza dell’Egeo.
-@1985|3|eco|Dopo la festa|Dieci giorni dopo aver promesso «giorni ancora migliori» il ministro delle Finanze ha aperto i conti: deficit doppio, dracma in caduta, Bruxelles che presta solo a condizioni.|011
+@1985|3|eco|Dopo la festa|Dieci giorni dopo aver promesso «giorni ancora migliori» il ministro delle Finanze ha aperto i conti: deficit doppio, dracma in caduta, Bruxelles che presta solo a condizioni.|000
 -Stretta: salari fermi e svalutazione|-6|cost-.4 shock+1.5 dem-1 prem-50 gp+.08 ur+8|lav-8 imp+4 pen-2|Metà dei sindacati lascia il partito. Il professore delle Finanze durerà due anni, poi gli toglieranno la sedia da sotto.
 -Una correzione leggera|-2|cost-.15 dem-.3 prem+15|lav-2 cet-1|Le cifre migliorano, soprattutto quelle mandate a Bruxelles.
 -I giorni migliori continuano|4|cost+.35 dem+.8 prem+60 shock+1.5|lav+4 dip+5 imp-4|Trentamila assunzioni negli uffici pubblici. Qualcuno, un giorno, dovrà pagarle: è scritto in piccolo.
-@1987|0|est|Una nave cerca petrolio|La nave turca da ricerca è uscita dai Dardanelli scortata. Le flotte sono in mare, i riservisti ascoltano la radio. Basta che un capitano sbagli a leggere una carta.|111
+@1987|0|est|Una nave cerca petrolio|La nave turca da ricerca è uscita dai Dardanelli scortata. Le flotte sono in mare, i riservisti ascoltano la radio. Basta che un capitano sbagli a leggere una carta.|000
 -Flotta schierata e una telefonata|5|mi+7|rur+4 cet+3 pen+2|Per due notti l’Egeo trattiene il fiato. Poi le navi rientrano e i due premier si danno appuntamento sulla neve, in Svizzera.
 -Chiudere la base americana finché dura|2|us-10 mi+4|stu+3 lav+3 rur+2|A Washington si svegliano prima. La nave rientra.
 -Portare le carte al tribunale dell’Aia|-1|eu+3 mi-4|cet+1 rur-5|Giusto e lentissimo. I giornali vi chiamano «avvocati».
-@1988|3|scan|Pannolini pieni di banconote|Un banchiere di trentaquattro anni, con squadra di calcio e giornali, ha svuotato la sua banca di duecento milioni di dollari. Dice che parte dei contanti viaggiava in scatole di pannolini, verso ministri.|111
+@1988|3|scan|Pannolini pieni di banconote|Un banchiere di trentaquattro anni, con squadra di calcio e giornali, ha svuotato la sua banca di duecento milioni di dollari. Dice che parte dei contanti viaggiava in scatole di pannolini, verso ministri.|100
 -Carte ai giudici, chiunque ci sia dentro|2|pul+.18 ch-.06|cet+5 stu+4 dip-1|Finisce in tribunale anche un ex premier. Verrà assolto per un voto, sette a sei.
 -«Un complotto americano»|-5|ch-.15 pul-.12 us-6|cet-5 lav+1 stu-3|Il banchiere, intanto, è scappato proprio in America. La teoria ne soffre.
 -Una commissione d’inchiesta|0|pul+.05|cet+1|Interroga centoventi testimoni. I pannolini non si trovano.
-@1992|0|est|Il nome del vicino|La Jugoslavia non c’è più e a Nord è nato uno Stato che vuole chiamarsi Macedonia, come la nostra regione. A Salonicco un milione di persone è sceso in piazza con le bandiere.|102
+@1992|0|est|Il nome del vicino|La Jugoslavia non c’è più e a Nord è nato uno Stato che vuole chiamarsi Macedonia, come la nostra regione. A Salonicco un milione di persone è sceso in piazza con le bandiere.|110
 -Nessun nome che contenga «Macedonia»|4|eu-7 ur-3|rur+7 cet+3 imp-1 stu-1|Applausi in patria e porte chiuse fuori. Il vicino userà quel nome comunque, per ventisette anni.
 -Un nome composto|-4|eu+7 ur+7|rur-7 cet-1 imp+3|«Traditori», scrivono sui muri. Nel 2019 si firmerà più o meno lo stesso foglio.
 -Embargo|1|eu-12 dem-.3|rur+5 imp-5|Camion fermi al confine. Bruxelles vi porta in tribunale, i contrabbandieri vi portano nel cuore.
-@1996|0|est|Due isolotti e alcune capre|Una nave turca si è incagliata su due scogli disabitati. Un sindaco ci ha piantato la bandiera, dei giornalisti turchi l’hanno cambiata. Ora ci sono le due flotte, è notte e un nostro elicottero è caduto.|111
+@1996|0|est|Due isolotti e alcune capre|Una nave turca si è incagliata su due scogli disabitati. Un sindaco ci ha piantato la bandiera, dei giornalisti turchi l’hanno cambiata. Ora ci sono le due flotte, è notte e un nostro elicottero è caduto.|001
 -Via le navi, via le bandiere|-3|us+5 mi-6 ur+2|cet+2 rur-6 imp+2|Tre aviatori morti e nessuna guerra. In Aula ringraziate gli americani, e vi fischiano.
 -Restare sugli scogli|0|us-7 mi+6 dem-.5 prem+40|rur+6 cet-3 imp-4|Quarantotto ore di dita sul grilletto. Alla fine se ne vanno insieme, e nessuno ricorda chi per primo.
 -Chiedere un arbitrato|1|eu+4 mi-2|cet+2 rur-3|L’Aia riceve un altro fascicolo sull’Egeo. Hanno uno scaffale apposta.
-@1999|2|est|Due terremoti|In agosto è crollata Izmit e i primi soccorritori stranieri erano greci. In settembre ha tremato Atene e un turco si è calato tra le macerie. Per la prima volta in un secolo si potrebbe non odiarsi.|111
+@1999|2|est|Due terremoti|In agosto è crollata Izmit e i primi soccorritori stranieri erano greci. In settembre ha tremato Atene e un turco si è calato tra le macerie. Per la prima volta in un secolo si potrebbe non odiarsi.|000
 -Togliere il veto alla Turchia in Europa|3|eu+9 cost-.05 mi-2|cet+4 stu+4 imp+4 rur-3|Un ministro turco e uno greco ballano su una spiaggia. I nazionalisti dei due Paesi guardano la stessa fotografia, ugualmente disgustati.
 -Aiuti sì, politica no|1|eu+1|cet+2 rur+1|I soccorritori si scrivono ancora per Natale.
 -Prima si parla di Cipro|-1|eu-5|rur+4 stu-2|Si parla di Cipro, come nel 1974.
-@1999|3|eco|La Borsa nei villaggi|Nei caffè di montagna si commentano i listini: l’indice è cresciuto di sette volte in tre anni. Contadini hanno venduto il trattore. Un ministro ha detto che salirà ancora.|011
+@1999|3|eco|La Borsa nei villaggi|Nei caffè di montagna si commentano i listini: l’indice è cresciuto di sette volte in tre anni. Contadini hanno venduto il trattore. Un ministro ha detto che salirà ancora.|101
 -Raffreddare, e controllare i truffatori|-1|dem-.4 pul+.06 gp+.03|imp-3 cet-1|L’indice scende di un terzo. Chi ha perso poco vi odia, non sapendo quanto poteva perdere.
 -Dire che va tutto bene|2|dem+.5 pul-.08|imp+3 cet+1|Regge fino alle elezioni. Poi un milione e mezzo di piccoli azionisti impara la parola «liquidazione».
 -Non è affare del governo|-2|dem+.1|cet-3|La bolla scoppia da sola, educatamente, dopo le feste.
-@2001|1|soc|La riforma che durò dieci giorni|Tra dieci anni i contributi non basteranno a pagare le pensioni. Un ministro onesto lo ha scritto in un disegno di legge. In piazza ci sono mezzo milione di persone.|012
+@2001|1|soc|La riforma che durò dieci giorni|Tra dieci anni i contributi non basteranno a pagare le pensioni. Un ministro onesto lo ha scritto in un disegno di legge. In piazza ci sono mezzo milione di persone.|110
 -Farla lo stesso|-7|cost-.4 gp+.05 ur+13 prem-10|pen-8 lav-7 dip-5 imp+4 gio+1|Passa con le finestre chiuse per i gas. Tra dieci anni molti la rimpiangeranno, ma non lo diranno a voi.
 -Ritirarla|2|ur-6 prem+8|pen+3 lav+3 imp-3|Il ministro raccoglie i fogli. Il problema, invece, resta sul tavolo.
 -Una versione piccola|0|cost-.1 ur+2|pen-1 imp+1|Tocca chi andrà in pensione nel 2030, cioè chi non sta ascoltando.
-@2002|2|sic|La bomba in mano|Per ventisette anni un gruppo ha ucciso ministri, industriali e diplomatici senza lasciare un’impronta. Ieri sera, al Pireo, una bomba è scoppiata in mano a un pittore di icone. Sta parlando.|111
+@2002|2|sic|La bomba in mano|Per ventisette anni un gruppo ha ucciso ministri, industriali e diplomatici senza lasciare un’impronta. Ieri sera, al Pireo, una bomba è scoppiata in mano a un pittore di icone. Sta parlando.|000
 -Processo regolare, in un’aula aperta|6|us+6 pul+.05|cet+5 rur+3 stu+1|Il capo aspettava la polizia sull’isola di Leipsoi, in salotto. Nel covo c’erano le bandiere e l’elenco di tutti i conti pagati.
 -Tribunale speciale|1|us+8|rur+4 stu-4|In fretta, dietro un vetro. Gli avvocati ne parlano ancora.
 -Vantarsene in televisione ogni sera|-1|ch+.05|cet-1 rur+1|Era un incidente, lo sanno tutti. Ma siete voi quelli con il microfono.
-@2004|1|eco|I Giochi tornano a casa|Mancano due mesi e il tetto dello stadio non c’è ancora. Il conto è già il doppio del previsto. Il Comitato olimpico chiama ogni mattina.|011
+@2004|1|eco|I Giochi tornano a casa|Mancano due mesi e il tetto dello stadio non c’è ancora. Il conto è già il doppio del previsto. Il Comitato olimpico chiama ogni mattina.|000
 -Finire tutto, a ogni costo|5|t1.4x4 gp+.03 dem+.4|cet+5 imp+4 gio+3|La vernice si asciuga durante la cerimonia. È bellissima. Vent’anni dopo nella piscina olimpica nuoteranno le rane.
 -Finire, con impianti da smontare|3|t.8x4 dem+.3|cet+3 stu+2 imp-1|Tribune di legno e tubi. Meno maestose, ma nessuna rana.
 -Controlli sugli appalti|-1|t.9x4 pul+.12|cet+1 imp-4|Si arriva con un giorno di ritardo sulla scherma. I giudici arrivano con dieci anni di ritardo sugli appalti.
-@2007|2|soc|Il Peloponneso in fiamme|Sessanta incendi in un giorno. Il fuoco è arrivato agli ulivi di Olimpia, a venti metri dal museo. I morti sono più di sessanta. Mancano tre settimane al voto.|011
+@2007|2|soc|Il Peloponneso in fiamme|Sessanta incendi in un giorno. Il fuoco è arrivato agli ulivi di Olimpia, a venti metri dal museo. I morti sono più di sessanta. Mancano tre settimane al voto.|110
 -Tremila euro in mano a chi ha perso tutto|2|t.35x3|rur+4 agr+5 cet-2 stu-2|Basta un’autodichiarazione, allo sportello di una banca. Tornano a chiederli anche persone che abitano in città.
 -Una guardia forestale vera|4|cost+.06|stu+4 rur+2 cet+2|Un corpo unico, mappe, vedette. Servirà la prossima volta, che non è lontana.
 -«È una guerra asimmetrica»|-6|ch-.1|cet-4 stu-5 rur-2|Un ministro parla di nemici invisibili. Molti sospettano le discariche.
-@2008|3|sic|Un ragazzo di quindici anni|Sabato sera, quartiere di Exarchia: un poliziotto ha sparato ad Alexis, che beveva una bibita con gli amici. Dopo un’ora bruciano i cassonetti, dopo due giorni l’albero di Natale davanti al Parlamento.|002
+@2008|3|sic|Un ragazzo di quindici anni|Sabato sera, quartiere di Exarchia: un poliziotto ha sparato ad Alexis, che beveva una bibita con gli amici. Dopo un’ora bruciano i cassonetti, dopo due giorni l’albero di Natale davanti al Parlamento.|000
 -Agente in carcere e scuse in televisione|3|ur-6|stu+5 gio+5 cet+2 rur-2|Prenderà l’ergastolo. Gli studenti restano in strada tre settimane, ma i negozi riaprono.
 -Polizia ovunque|-5|ur+13|rur+3 imp+1 stu-8 gio-8|Finiscono i lacrimogeni: se ne ordinano altri in Israele. Una generazione si dà appuntamento.
 -Difendere le vetrine e aspettare|-3|ur+5 dem-.3|imp-3 cet-3 gio-3|Brucia l’albero di Natale. Il giorno dopo lo ripiantano, con la polizia intorno.
-@2009|3|eco|Il numero vero|Il nuovo ministro delle Finanze ha aperto i cassetti: il deficit non è il sei per cento, come sta scritto a Bruxelles. È il doppio, e forse di più. Bisogna dirlo a qualcuno.|011
+@2009|3|eco|Il numero vero|Il nuovo ministro delle Finanze ha aperto i cassetti: il deficit non è il sei per cento, come sta scritto a Bruxelles. È il doppio, e forse di più. Bisogna dirlo a qualcuno.|002
 -Dirlo a tutti, subito|-2|prem+110 eu-4 pul+.12|cet+1 imp-3|In sala, a Lussemburgo, nessuno parla per un minuto. Poi parlano i mercati. Almeno il numero, adesso, è quello.
 -Dirlo piano, un pezzo alla volta|-4|prem+150 eu-10|cet-3 imp-4|Tre correzioni in cinque mesi: ogni volta che dite una cifra ne aspettano una peggiore.
 -Continuare con i numeri vecchi|-6|prem+60 eu-18 pul-.2|cet-4 stu-3|Dura fino a gennaio. A Bruxelles nasce una battuta: esistono le bugie, le grandi bugie e le statistiche greche.`,X);

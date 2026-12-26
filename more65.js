@@ -2,9 +2,38 @@
 (function(){
 /* Grecia: la legge del 1974 e quella, quasi senza premio, del 1989-90 (il metodo «pot» sta in more171.js) */
 ELAWS.grr={name:'Proporzionale rafforzata',desc:'I seggi vanno in proporzione, ma ai turni successivi del riparto passano solo i partiti più grandi: chi arriva primo prende molti più seggi dei suoi voti, chi arriva quarto molti meno.',uni:0,thr:.01,method:'pot',pr:'national'};
+ELAWS.de49={name:'Proporzionale con soglia nei Länder',desc:'Basta superare il 5% in un solo Land per entrare in Parlamento: i partiti di una sola regione hanno seggi.',uni:0,thr:.017,method:'dhondt',pr:'national'};
 ELAWS.gr89={name:'Proporzionale semplice',desc:'Seggi quasi uguali ai voti, senza premio: per governare da soli serve quasi la metà del Paese.',uni:0,thr:.01,method:'hare',pr:'national'};
 const UKV={SIP:['CON','REN'],LIB:['REN','CON'],LAB:['REN'],REN:['LAB','LIB','GRN','SIP','CYM'],CYM:['CON','REN'],GRN:['CON','REN']};
 const NEW={
+FR1958:{base:'FR',label:'Francia 1958',sub:'In primavera i paracadutisti di Algeri minacciavano di scendere su Parigi. È tornato il Generale, ha scritto una Costituzione nuova e quattro francesi su cinque l’hanno approvata. Adesso si elegge la prima Assemblea della Quinta Repubblica, con la guerra d’Algeria ancora aperta.',
+ t0:-269,gdp:250,seats:466,elaw:'tr2',euro:false,rating:6,turn:.772,
+ econ:{gpot:5.4,ustar:1.6,g:2.7,u:1.2,i:15,debt:30,avgR:4.5,pol:4.5,base:6,basePrem:60,rn:4.5,pit:5},keep:['ALT'],keepv:{ALT:{tgt:.6,seats:4}},
+ bx:{RR:{GES:.35,NOR:.2,IDF:.15,HDF:.1,OCC:-.35,NAQ:-.1},PCF:{IDF:.35,HDF:.3,PACA:.3,CVL:.05,GES:-.6,BRE:-.55,PDL:-.7},PSD:{HDF:.05,GES:-.3,PDL:-.2,IDF:-.3},MRP:{BRE:.8,GES:.85,PDL:.6,PACA:-.7,OCC:-.3,IDF:-.2},CNI:{PDL:.3,NOR:.35,BFC:.25,ARA:.1,HDF:-.3},RAD:{OCC:.5,NAQ:.4,CVL:.35,BRE:-.6,GES:-.5},POU:{OCC:.3,NAQ:.2,HDF:-.3}},
+ parties:[['CNI','Centre National des Indépendants','Antoine Pinet','Destra moderata e contadina','#5b7fb0',[5,4,0],5,20,95],
+  ['PCF','Parti Communiste','Maurice Thoret','Comunisti','#b71c1c',[-9,1,4],4.5,18.9,150],
+  ['RR','Union Nouvelle République','Michel Debray','Gollisti','#1f4e9e',[1,1,1],7.5,18.6,22],
+  ['PSD','Section Ouvrière Socialiste','Guy Mollard','Socialisti','#e46aa3',[-4,-2,-2],4.5,15.5,95],
+  ['RAD','Parti Radical-Républicain','Félix Gaillon','Radicali laici','#c98a2b',[0,-3,-3],4,11.8,91],
+  ['MRP','Mouvement Populaire Républicain','Pierre Pflimmel','Democristiani','#2e9e8f',[0,3,-7],4.5,11.6,83],
+  ['POU','Défense des Commerçants','Pierre Poujol','Protesta di bottegai e nostalgici','#6b4a2a',[4,8,8],3,3,52]],
+ veto:{PCF:['RR','CNI','MRP','POU'],RR:['PCF'],CNI:['PCF'],MRP:['PCF','POU'],PSD:['POU','PCF'],RAD:['PCF','POU'],POU:['PCF','PSD','MRP','RAD']},gov:{pm:'RR',cab:['PSD','CNI','MRP','RAD'],sup:[],sat:60},
+ semiScen:{party:'RR',name:'Charles de Garonne'},far:['PCF','POU']},
+DE1949:{base:'DE',label:'Germania Ovest 1949',sub:'Quattro anni fa era un cumulo di macerie diviso in zone. Ora tre di quelle zone hanno una Costituzione provvisoria, una moneta nuova e nessun governo. Si vota per il primo Parlamento: in lista ci sono sedici partiti e otto milioni di profughi aspettano una casa.',
+ t0:-306,gdp:80,seats:402,elaw:'de49',rating:7,turn:.785,noreg:['OS','BE'],
+ econ:{gpot:8,ustar:7,g:9,u:8.3,i:1.5,debt:19,avgR:4,pol:4.5,base:6,basePrem:60,rn:4,pit:2},keep:['ALT'],keepv:{ALT:{tgt:6.2,seats:8}},alias:{NPD:'',KOM:''},
+ bx:{KOM:{NW:.3,NO:.1,BY:-.3},LFP:{BW:.4,MI:.35,BY:-.35,NW:-.3},CU:{BY:-.15,NW:.1,NO:-.4},SDA:{NO:.2,MI:.1,BY:-.25,BW:-.15}},
+ parties:[['CU','Christliche Union','Konrad Adlauer','Cristiano-democratici','#5f6673',[3,5,-5],6,31,167],
+  ['SDA','Sozialdemokratische Allianz','Kurt Schumann','Socialdemocratici','#e3000f',[-7,-2,3],5.5,29.2,167],
+  ['LFP','Liberale Freiheitspartei','Theodor Heussen','Liberali e nazional-liberali','#e8bd00',[6,1,0],5,11.9,31],
+  ['KOM','Kommunistische Volkspartei','Max Reinhard','Comunisti','#8b1a1a',[-10,1,3],4,5.7,12],
+  ['BP','Bayernbund','Josef Baumgarten','Autonomisti bavaresi','#5aa5d6',[3,6,3],5,4.2,3,0,{only:['BY']}],
+  ['DP','Norddeutsche Partei','Heinrich Helwig','Conservatori del Nord','#3d3d56',[5,6,4],5,4,12,0,{only:['NO']}],
+  ['ZEN','Zentrumsbund','Helene Wessling','Cattolici sociali','#2b6a4f',[-2,4,-3],4.5,3.1,12,0,{only:['NW']}],
+  ['WAV','Wiederaufbau-Union','Alfred Lorenz','Protesta bavarese','#a06a2c',[1,4,5],4,2.9,0,0,{only:['BY']}],
+  ['NPD','Nationale Rechte','Adolf von Thalen','Estrema destra','#6b4a2a',[2,9,10],3.5,1.8,0]],
+ veto:{KOM:['CU','LFP','BP','DP','ZEN','WAV','NPD'],NPD:['*'],CU:['KOM','NPD'],SDA:['KOM','NPD','DP'],LFP:['KOM','NPD'],DP:['KOM','SDA'],BP:['KOM','NPD'],ZEN:['KOM','NPD'],WAV:['KOM']},
+ landGov:{BY:['CU'],BW:['CU','SDA'],NW:['CU','SDA'],NO:['SDA'],MI:['CU','SDA']},gov:{pm:'CU',cab:[],sup:[],sat:42}},
 UK1997:{base:'UK',label:'Regno Unito 1997',sub:'Diciotto anni di governo conservatore sono al capolinea: scandali, divisioni sull’Europa e un leader laburista modernizzatore che promette un nuovo inizio. I laburisti sono largamente avanti in tutti i sondaggi.',
  t0:-115,gdp:870,seats:659,elaw:'fptp',rating:1,turn:.71,
  econ:{gpot:2.4,ustar:6.5,g:3.2,u:7,i:2.4,debt:50,avgR:7.1,pol:6.3,base:5.5,basePrem:0},keep:['ALT','CB','NI'],keepv:{ALT:{tgt:.4,seats:1,s:30}},
@@ -542,6 +571,7 @@ Object.keys(NEW).forEach(k=>{const s=NEW[k];if(s.turn!=null){TURN[k]=s.turn;dele
  /* seggi della seconda camera */
  if(c.seats2){const fixed=c.parties.filter(p=>p.fixed).reduce((a,p)=>a+(p.s||0),0);const free=c.parties.filter(p=>!p.fixed);const w={};free.forEach(p=>{if(p.seats>0)w[p.id]=p.seats});const target=c.seats2-(c.sva||0)-0;const r=largestRem(w,target);free.forEach(p=>{p.s=r[p.id]||0})}
  if(s.coal)c.coal=JSON.parse(JSON.stringify(s.coal));
+ if(s.semiScen){c.semiScen=s.semiScen;c.far=s.far}
  if(k==='IT1992')c.est=[0,0];
  if(k==='IT2008'){c.est=[12,6];const rw={};c.regions.forEach(r=>{if(!r.fixed)rw[r.id]=r.seats});const fx=c.regions.filter(r=>r.fixed).reduce((a,r)=>a+r.seats,0);const ac=largestRem(rw,630-12-fx);c.regions.forEach(r=>{if(!r.fixed)r.seats=ac[r.id]})}
  /* i senatori erano 315, non i 200 di oggi: le regioni tornano ai numeri di allora */

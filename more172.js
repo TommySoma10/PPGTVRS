@@ -63,7 +63,7 @@ const FATTI=[
  f('generale',2026,0,'scinde','Il generale si mette in proprio','Un libro venduto a centinaia di migliaia di copie, un posto da vice, poi la rottura. Adesso ha il suo partito.',{p:'LEGA',n:'FN',da:{LEGA:.4},ref:'IT:FN',v:3,casa:1,fino:2})];
 /* ---------- fatti d'epoca: gli anni che gli scenari non coprivano ---------- */
 const X={};
-const EV=A.leggi('sgit',`@1950|2|eco|Una cassa per il Mezzogiorno|Metà del Paese non ha fogne. Si propone un ente speciale, fuori dai ministeri, con mille miliardi da spendere in dieci anni tra acquedotti, strade e bonifiche.|011
+const EV=A.leggi('sgit',`@1950|2|eco|Una cassa per il Mezzogiorno|Metà del Paese non ha fogne. Si propone un ente speciale, fuori dai ministeri, con mille miliardi da spendere in dieci anni tra acquedotti, strade e bonifiche.|200
 -Un ente autonomo, con i tecnici al comando|5|t.35x16 gp+.12|agr+4 rur+3 pre+2 imp-1|Gli ingegneri lavorano quattordici ore al giorno. In qualche paese l’acqua esce dal rubinetto e la gente applaude il rubinetto.
 -Soldi ai ministeri e ai deputati del posto|2|t.35x16 gp+.03 ch+.1|agr+2 dip+3 cet-2|Ogni collegio ha la sua strada. Alcune portano da qualche parte.
 -Prima le fabbriche del Nord|-3|gp+.08|imp+4 agr-5 pre-3|I treni per Torino e Milano partono pieni. Tornano a Natale, con le valigie di cartone.
@@ -71,7 +71,7 @@ const EV=A.leggi('sgit',`@1950|2|eco|Una cassa per il Mezzogiorno|Metà del Paes
 -Approvarla, costi quel che costi|-5|ur+9 ch-.12|stu-4 lav-4 imp+2|Passa a notte fonda, tra senatori contusi. Alle prossime elezioni chi supera la metà dei voti con gli alleati prende il premio.
 -Lasciar perdere|3|ur-3 ch+.02|lav+2 cet+1|Il testo finisce in un cassetto, uno di quelli ancora interi.
 -Farla votare ai cittadini|1|ur+2|stu+3 cet+1|Un referendum sulla legge elettorale non si è mai visto. La maggioranza prende tempo, e il tempo prende la legge.
-@1954|0|soc|La televisione è arrivata|Da gennaio si trasmette ogni sera. Un apparecchio costa sei mesi di stipendio e ci si ritrova in trenta davanti a quello del bar.|011
+@1954|0|soc|La televisione è arrivata|Da gennaio si trasmette ogni sera. Un apparecchio costa sei mesi di stipendio e ci si ritrova in trenta davanti a quello del bar.|001
 -Un canale di Stato che insegni a leggere|5|cost+.02|pre+4 agr+3 stu+2|Un maestro con il gesso in mano, alle sette di sera, insegna l’alfabeto a un milione di adulti.
 -Che non dia fastidio a nessuno|-1|ch+.05|cet-1 stu-3 pen+2|Le ballerine portano calzamaglie nere e spesse. Il telegiornale apre con le inaugurazioni.
 -Aprire subito ai privati|0|dem+.1|imp+4 cet+1 pre-1|Tre industriali chiedono la licenza lo stesso giorno. Uno vende dentifricio.
@@ -79,7 +79,7 @@ const EV=A.leggi('sgit',`@1950|2|eco|Una cassa per il Mezzogiorno|Metà del Paes
 -Accogliere i profughi|4|t.04x6 us+4 ru-6|cet+3 stu+3|Quattromila ungheresi scendono dai treni con una coperta. Chi li ospita non chiede che tessera avessero.
 -Una nota di condanna|1|us+2 ru-3|cet+1|La nota è ferma, chiara e viene archiviata lo stesso pomeriggio.
 -Fuori i comunisti dagli uffici pubblici|-4|ur+6 us+5|lav-5 stu-3 imp+3|Si licenziano maestri e ferrovieri. Le liste le fanno in fretta, e si vede.
-@1957|0|est|Sei firme in Campidoglio|Piove, e per la fretta alcuni fogli del trattato sono ancora bianchi. Sei Paesi abolirebbero i dazi tra loro nel giro di dodici anni.|011
+@1957|0|est|Sei firme in Campidoglio|Piove, e per la fretta alcuni fogli del trattato sono ancora bianchi. Sei Paesi abolirebbero i dazi tra loro nel giro di dodici anni.|200
 -Firmare|5|gp+.2 us+4|imp+5 cet+3 agr+1|I frigoriferi italiani invadono la Germania. Nessuno, quel giorno di pioggia, se l’era immaginato.
 -Firmare, ma proteggendo l’agricoltura|3|gp+.12|agr+5 imp+2 cet+1|Si ottiene una clausola sul grano e una sulle arance. Quella sulle arance la scrivono male.
 -Restare fuori|-4|gp-.15|agr+3 imp-6 lav+1|Gli altri cinque firmano lo stesso. Al confine le code dei camion si allungano da una parte sola.
@@ -87,11 +87,11 @@ const EV=A.leggi('sgit',`@1950|2|eco|Una cassa per il Mezzogiorno|Metà del Paes
 -Case popolari per chi arriva|6|t.4x12 gp+.05|lav+5 pre+4 imp-1|Palazzi grigi in fondo al tram, con il bagno in casa. Per molti è il primo.
 -Autostrade|4|t.4x12 gp+.14|imp+4 cet+3 rur-1|Settecentocinquantacinque chilometri in otto anni. Sotto si vedono paesi che non ci si ferma più a guardare.
 -Lasciar fare a chi costruisce|-2|gp+.08 cost-.1|imp+5 pre-4 stu-2|Si costruisce ovunque, anche dove c’era un parco. Su chi ha dato i permessi non si indaga.
-@1960|2|gov|Le magliette a strisce|A Genova, città della Resistenza, la destra nazionale ha convocato il suo congresso. I portuali hanno le magliette a strisce e i ganci in mano. In altre città la polizia ha già sparato.|102
+@1960|2|gov|Le magliette a strisce|A Genova, città della Resistenza, la destra nazionale ha convocato il suo congresso. I portuali hanno le magliette a strisce e i ganci in mano. In altre città la polizia ha già sparato.|021
 -Vietare il congresso|3|ur-8|lav+4 stu+4 rur-3|Il teatro resta vuoto, la piazza si svuota cantando. La destra parla di resa.
 -Difendere il congresso con la polizia|-7|ur+16 ch-.3|lav-7 stu-6 rur+3|Cinque morti a Reggio Emilia. Una canzone ne ricorderà i nomi più a lungo di qualsiasi inchiesta.
 -Spostarlo in un’altra città|0|ur+3|cet+1 lav-1|Nessuna città lo vuole. Dopo tre rifiuti si rinuncia per stanchezza.
-@1962|3|eco|La luce è di tutti?|Un terzo delle campagne è ancora al buio e milleduecento aziende elettriche fanno ognuna il suo prezzo. La sinistra chiede un ente unico di Stato.|012
+@1962|3|eco|La luce è di tutti?|Un terzo delle campagne è ancora al buio e milleduecento aziende elettriche fanno ognuna il suo prezzo. La sinistra chiede un ente unico di Stato.|002
 -Nazionalizzare e indennizzare le aziende|4|cost+.1 gp+.06|lav+4 agr+5 imp-7 pre+3|Nasce l’ente nazionale. La lampadina arriva nelle cascine; i miliardi degli indennizzi, invece, prendono altre strade.
 -Tariffe uguali per tutti, aziende private|2|gp+.03|agr+3 imp-2 cet+2|Un compromesso senza nemici, e quindi senza titoli di giornale.
 -Lasciare le cose come stanno|-3|dem+.1|imp+5 agr-5 pre-2|La Borsa sale. Nelle valli si compra ancora petrolio per le lampade.
@@ -103,7 +103,7 @@ const EV=A.leggi('sgit',`@1950|2|eco|Una cassa per il Mezzogiorno|Metà del Paes
 -Processo ai responsabili e case nuove|4|t.25x8 ch+.05|stu+3 cet+3 imp-3|Il processo si sposta lontano, all’Aquila. La sentenza arriva a quindici giorni dalla prescrizione.
 -Risarcire in fretta, in silenzio|-4|t.2x4 ch-.1|cet-3 imp+2 stu-4|Ai sopravvissuti si fa firmare un foglio. Alcuni non sanno leggere che cosa firmano.
 -Commissione d’inchiesta in Parlamento|2|t.15x6|stu+2 cet+2|Tre relazioni diverse per tre colori politici. I fatti, però, sono gli stessi in tutte e tre.
-@1963|3|gov|La stanza dei bottoni|I socialisti hanno rotto con i comunisti da anni e chiedono di entrare al governo con i cattolici. Il Vaticano è freddo, Washington ha detto di sì, le banche spostano capitali in Svizzera.|000
+@1963|3|gov|La stanza dei bottoni|I socialisti hanno rotto con i comunisti da anni e chiedono di entrare al governo con i cattolici. Il Vaticano è freddo, Washington ha detto di sì, le banche spostano capitali in Svizzera.|002
 -Socialisti al governo, con un programma|3|dem-.2 ur-3|lav+4 pre+3 stu+2 imp-5|Scuola, pensioni, elettricità: le riforme entrano nel programma. Il leader socialista si affaccia nella stanza dei bottoni e scopre che i bottoni non ci sono.
 -Solo un appoggio in Parlamento|1||lav+1 imp-1|Votano le leggi una per una. È un fidanzamento con gli avvocati presenti.
 -Mai con i socialisti|-1|ur+3|imp+4 cet+1 lav-3|Le borse festeggiano. I socialisti tornano a parlare con i comunisti.
@@ -119,19 +119,19 @@ const EV=A.leggi('sgit',`@1950|2|eco|Una cassa per il Mezzogiorno|Metà del Paes
 -Dalla parte dei contratti|2|gp-.05 shock+.8 ur-7|lav+8 pre+3 imp-6|Quaranta ore e il sabato libero. Gli industriali firmano a Natale, con la penna del ministro.
 -Uno Statuto dei lavoratori|5|ur-5 shock+.3|lav+7 stu+3 imp-4|«La Costituzione entra nelle fabbriche», si dice. Non si potrà più licenziare chi ha la tessera sbagliata.
 -Dalla parte delle imprese|-6|ur+13 gp+.04|imp+6 lav-8 stu-4|Le fabbriche si fermano a singhiozzo per un anno. La paga la decide chi resiste di più.
-@1969|3|sic|La banca di piazza Fontana|Venerdì pomeriggio, una bomba sotto il tavolo di una banca affollata di agricoltori: diciassette morti. Si arrestano gli anarchici. Uno cade dalla finestra della questura.|102
+@1969|3|sic|La banca di piazza Fontana|Venerdì pomeriggio, una bomba sotto il tavolo di una banca affollata di agricoltori: diciassette morti. Si arrestano gli anarchici. Uno cade dalla finestra della questura.|012
 -Indagare in ogni direzione, servizi compresi|2|ur+3|stu+5 cet+2 rur-3|Si scopre che qualcuno, dentro lo Stato, sapeva. I processi dureranno trentasei anni.
 -La pista anarchica|-3|ur+9|rur+4 pen+2 stu-7|I colpevoli erano già sui giornali della sera. Non erano loro.
 -Leggi speciali|-1|ur+6 cost+.03|rur+4 cet+1 stu-5|Fermo di polizia e perquisizioni. La stagione delle bombe, però, è appena cominciata.
-@1970|1|gov|Quindici Regioni sulla carta|La Costituzione le prevede da ventidue anni. Il Centro teme una fascia rossa da Bologna a Perugia; i sindaci chiedono di decidere da soli.|010
+@1970|1|gov|Quindici Regioni sulla carta|La Costituzione le prevede da ventidue anni. Il Centro teme una fascia rossa da Bologna a Perugia; i sindaci chiedono di decidere da soli.|012
 -Farle nascere, con poteri veri|4|cost+.08 ur-3|cet+3 rur+2 dip+3|A giugno si vota. Tre Regioni diventano subito rosse, e gli ospedali cominciano a dipendere da loro.
 -Farle nascere, ma senza soldi propri|1|cost+.05|dip+3 cet+1|Hanno un presidente, un palazzo e una carta intestata. Per il resto, chiedere a Roma.
 -Rimandare ancora|-3|ur+4 ch-.05|cet-2 rur-2 dip-1|Un altro anno, dite. È la stessa frase del 1948.
-@1970|3|soc|Il divorzio|Dopo diciotto ore di seduta si vota. Ci sono un milione di coppie separate che per la legge non esistono. Il Vaticano ha scritto due volte.|002
+@1970|3|soc|Il divorzio|Dopo diciotto ore di seduta si vota. Ci sono un milione di coppie separate che per la legge non esistono. Il Vaticano ha scritto due volte.|012
 -Approvarlo|2|ur+3|stu+6 gio+5 cet+3 pen-5 agr-4|Passa all’alba. Fuori, qualcuno balla e qualcuno comincia a raccogliere firme per abolirlo.
 -Libertà di coscienza|1||cet+1 stu+2 pen-2|Passa lo stesso, ma nessuno può dire che sia colpa tua. Né merito.
 -Fermarlo|-3|ur+5|pen+5 agr+4 stu-7 gio-6|Il testo torna in commissione. Le coppie separate tornano nella clandestinità.
-@1974|1|soc|Sì vuol dire No|Si vota per abolire il divorzio: chi lo vuole tenere deve scrivere No. È il primo referendum da quando c’è la Repubblica.|001
+@1974|1|soc|Sì vuol dire No|Si vota per abolire il divorzio: chi lo vuole tenere deve scrivere No. È il primo referendum da quando c’è la Repubblica.|011
 -Campagna per il No: il divorzio resta|4||stu+6 gio+5 cet+3 pen-4|.
 -Campagna per il Sì: abolirlo|-4||pen+5 agr+4 stu-7 gio-5|.
 -Ciascuno voti come crede|0||cet+1|.
@@ -151,7 +151,7 @@ const EV=A.leggi('sgit',`@1950|2|eco|Una cassa per il Mezzogiorno|Metà del Paes
 -Pubblicarla e sciogliere la loggia|4|pul+.14 ch-.05|stu+5 cet+4 imp-1|I giornali stampano due pagine di nomi in corpo piccolo. Si dimettono in molti, si ricordano di tutto in pochi.
 -Una commissione, con calma|0|pul+.05|cet+1 stu-2|Lavora tre anni e scrive centoventi volumi. Li leggono in quattro.
 -Minimizzare|-7|pul-.1 ch-.3 ur+5|stu-6 cet-5|«Una burla», dite. Il governo dura altre tre settimane di titoli.
-@1984|0|eco|Tre punti di contingenza|Le buste paga salgono da sole insieme ai prezzi, e i prezzi insieme alle buste paga. Il governo può tagliare lo scatto per decreto, contro metà del sindacato.|011
+@1984|0|eco|Tre punti di contingenza|Le buste paga salgono da sole insieme ai prezzi, e i prezzi insieme alle buste paga. Il governo può tagliare lo scatto per decreto, contro metà del sindacato.|200
 -Tagliare per decreto|1|shock-2.2 ur+7 gp+.06|lav-6 imp+6 cet+2|Un milione di persone a Roma. L’anno dopo un referendum chiede di tornare indietro, e perde. L’inflazione scende.
 -Un patto con tutti i sindacati|3|shock-1.1 cost+.1|lav+1 imp+2 cet+2|Meno scatti in cambio di meno tasse. Firmano tutti, dopo sei notti.
 -La scala mobile non si tocca|-1|shock+.5|lav+5 imp-5 pen-3|Il punto è salvo. Anche l’inflazione.
@@ -163,7 +163,7 @@ const EV=A.leggi('sgit',`@1950|2|eco|Una cassa per il Mezzogiorno|Metà del Paes
 -Collegi uninominali per tre quarti|4||cet+3 imp+2 stu+1|.
 -Proporzionale con soglia al 5%|-2||lav+1 cet-1|.
 -Tenere la legge di sempre|-8|ur+9 ch-.25|cet-4 stu-4|I partiti si salvano la sedia. Fuori dal Palazzo le monetine costano poco.
-@1997|1|eco|Una tassa per l’Europa|Per entrare nella moneta unica il deficit deve scendere sotto il tre per cento entro dicembre. Mancano migliaia di miliardi di lire.|011
+@1997|1|eco|Una tassa per l’Europa|Per entrare nella moneta unica il deficit deve scendere sotto il tre per cento entro dicembre. Mancano migliaia di miliardi di lire.|001
 -Un contributo straordinario, da restituire|1|t-.6x4 prem-40 eu+4|cet-1 imp+2 lav-2|Si paga una volta sola e una parte torna indietro. A Bruxelles non ci credevano.
 -Tagliare le spese|-3|cost-.3 dem-.2 prem-30 eu+2|dip-5 pen-4 imp+3|Turni scoperti e treni più vecchi. Il numero magico, però, si avvicina.
 -Entrare dopo, con calma|-2|prem+45 eu-6|imp-3 rur+2|I tassi sul debito risalgono in una mattina. Calma, dicono, è una parola che i mercati non traducono.
@@ -171,15 +171,15 @@ const EV=A.leggi('sgit',`@1950|2|eco|Una cassa per il Mezzogiorno|Metà del Paes
 -Inchiesta sulla polizia e sulla scuola Diaz|2|ur-4|stu+6 gio+5 rur-4|Sangue sui termosifoni di una scuola dove si dormiva. Le condanne arriveranno dopo undici anni.
 -Con le forze dell’ordine, sempre|-1|ur+7|rur+5 pen+2 stu-7 gio-5|Medaglie e promozioni. Una corte europea, un giorno, userà la parola tortura.
 -Tutti colpevoli, nessun colpevole|-2|ur+3|cet+1 stu-3|Una commissione d’indagine, non d’inchiesta: la differenza la capiscono solo i commissari.
-@2005|3|leg|Una legge fatta in tre mesi|A pochi mesi dal voto la maggioranza vuole tornare al proporzionale, con un premio a chi arriva primo e liste bloccate. Il ministro che l’ha scritta la chiamerà, in televisione, «una porcata».|102
+@2005|3|leg|Una legge fatta in tre mesi|A pochi mesi dal voto la maggioranza vuole tornare al proporzionale, con un premio a chi arriva primo e liste bloccate. Il ministro che l’ha scritta la chiamerà, in televisione, «una porcata».|120
 -Approvarla|-4||imp+1 cet-3 stu-3|.
 -Tenere i collegi|2||cet+2|Si voterà come le ultime tre volte. I partiti piccoli tengono il broncio.
 -Proporzionale puro con soglia al 3%|-1||lav+1 cet-1|.
-@2016|3|gov|Un Senato di sindaci|La riforma toglie al Senato la fiducia e quasi tutte le leggi: non più eletti ma sindaci e consiglieri regionali. A dicembre decide un referendum, e il premier ha detto che se perde va a casa.|112
+@2016|3|gov|Un Senato di sindaci|La riforma toglie al Senato la fiducia e quasi tutte le leggi: non più eletti ma sindaci e consiglieri regionali. A dicembre decide un referendum, e il premier ha detto che se perde va a casa.|002
 -Metterci la faccia|-2||cet+1 stu-2|.
 -Spiegarla, senza minacciare dimissioni|1||cet+2|.
 -Ritirarla prima del voto|0|ch-.08|cet-1 imp-1|Due anni di lavoro in un cassetto. Almeno il cassetto è solido.
-@2017|3|leg|Ancora una legge elettorale|La Corte ha bocciato la legge del 2005 e pure quella dopo. Ne serve una prima del voto.|111
+@2017|3|leg|Ancora una legge elettorale|La Corte ha bocciato la legge del 2005 e pure quella dopo. Ne serve una prima del voto.|100
 -Un terzo collegi, due terzi liste|0||cet+1|.
 -Proporzionale con soglia al 3%|1||lav+1 stu+1|.
 -Tornare ai collegi|2||cet+2 imp+1|.

@@ -218,7 +218,7 @@ const _as=aiSplits;aiSplits=function(){if(sg()&&S.t<0)return;return _as.apply(th
 /* una minoranza linguistica che si fonde con un partito nazionale non è più una minoranza (prima bloccava il conteggio dei seggi, in ogni partita) */
 const _qu=qualify;qualify=function(){S.plist.forEach(p=>{const P=S.P[p];if(P&&P.minority&&!(P.only&&P.only.length))P.minority=false});return _qu.apply(this,arguments)};
 const _ng=newGame;newGame=function(){pulisci();return _ng.apply(this,arguments)};
-function avvia(c){const d=DATI[c];S.saga={c,al:{...(d.al||{})},f:{},st:[],g:{...(d.gov0||{})},t0:S.t};if(d.inizio)d.inizio();scena();if(window.REALRESET)REALRESET()}
+function avvia(c){const d=DATI[c];S.saga={c,al:{...(d.al||{})},f:{},st:[],g:{...(d.gov0||{})},t0:S.t};S.plist.forEach(p=>{const k=(d.chi||{})[S.cid+':'+p];if(k&&k!=='-'&&k!==p)S.saga.al[p]=k});if(d.inizio)d.inizio();scena();if(window.REALRESET)REALRESET()}
 const _r=render;render=function(){try{scena()}catch(e){console.log('171r',e.message)}return _r.apply(this,arguments)};
 /* ---------- 8) anni veloci ---------- */
 const _er=evRoll;evRoll=function(){const r=_er.apply(this,arguments);return VELOCE&&r?RNG()<.2:r};

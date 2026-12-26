@@ -5,7 +5,7 @@ global.VERI=(()=>{const i=src.indexOf('const D=')+8;let d=0,j=i,q=false;for(;j<s
 require('../th.js')(require('path').resolve(process.argv[2]||'index.html'),`(function(){let ko=0;/* somma oltre 100: prima e dopo una fusione valgono tutte e due le sigle */const no=x=>{ko++;console.log('NO '+x)},D=SAGA171.DATI,visti={},ev={};
 let sd=5;RNG=()=>{sd=(sd*1103515245+12345)%2147483648;return sd/2147483648};
 for(const c in D){const d=D[c],V=new Set(),falsi=(d.cap.map(z=>z[0]).concat(c+'LUNGA')).flatMap(k=>(VERI[k]||[]).map(x=>x[0]));const vero=n=>falsi.includes(n);
- d.cap.forEach(([k,t],i)=>{if(!C[k])no(c+' capitolo '+k);else if((C[k].t0||0)!==t)no(c+' '+k+' comincia a '+C[k].t0+', non a '+t);if(i&&d.cap[i-1][1]>=t)no(c+' capitoli in disordine');C[k].parties.forEach(p=>V.add(SAGA171.conC?(d.chi&&d.chi[k+':'+p.id]||p.id):p.id))});
+ d.cap.forEach(([k,t],i)=>{if(!C[k])no(c+' capitolo '+k);else if((C[k].t0||0)!==t&&!(d.presto||[]).includes(k))no(c+' '+k+' comincia a '+C[k].t0+', non a '+t);if(i&&d.cap[i-1][1]>=t)no(c+' capitoli in disordine');C[k].parties.forEach(p=>V.add(SAGA171.conC?(d.chi&&d.chi[k+':'+p.id]||p.id):p.id))});
  d.fatti.forEach(f=>{if(visti[f.id])no('fatto doppio '+f.id+' in '+c+' e '+visti[f.id]);visti[f.id]=c;if(!isFinite(f.t))no(c+' '+f.id+' senza data');if(f.n)V.add(f.n);
   if(f.ref){const [k,p]=f.ref.split(':');if(!C[k]||!C[k].parties.some(x=>x.id===p))no(c+' '+f.id+' rimanda a '+f.ref)}
   if((f.k==='nasce'||f.k==='scinde')&&!f.ref&&!(f.o&&f.o.name&&f.o.leader&&f.o.pos&&f.o.color))no(c+' '+f.id+' carta incompleta');
