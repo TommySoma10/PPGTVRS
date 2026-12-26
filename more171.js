@@ -80,8 +80,8 @@ function esegui(f){const n0=f.dove?computeShares().nat:null,r=esegui0(f);
 function esegui0(f){const s=sg();
  if(f.k==='scinde'){parte(f,f.n);if(f.f)f.f();return}
  if(f.k==='nasce'){parte(f,f.n);if(f.f)f.f();return}
- if(f.k==='cambia'){const p=loc(f.p);identita(p,f);segna(p,f.n);scena();if(f.f)f.f();return}
- if(f.k==='fonde'){const a=loc(f.a),b=loc(f.b);if(a&&b)fondi(a,b,f);const p=loc(f.a)||loc(f.b);if(p&&(f.ref||f.o)&&!(p===S.me&&s.mio===f.id))identita(p,f);if(p)segna(p,f.n);scena();if(f.f)f.f();return}
+ if(f.k==='cambia'){const p=loc(f.p);identita(p,f);segna(p,f.n||f.p);scena();if(f.f)f.f();return}
+ if(f.k==='fonde'){const a=loc(f.a),b=loc(f.b);if(a&&b)fondi(a,b,f);const p=loc(f.a)||loc(f.b);if(p&&(f.ref||f.o)&&!(p===S.me&&s.mio===f.id))identita(p,f);if(p)segna(p,f.n||(p===a?f.a:conc(p)));/* v174: senza un nome nuovo resta quello che era: prima un partito nato da una fusione, alla seconda fusione, perdeva il filo della sua storia */scena();if(f.f)f.f();return}
  if(f.k==='muore'){const p=loc(f.p);sciogli(p,f);if(f.f)f.f();return}
  if(f.k==='lista'){const a=loc(f.a),b=loc(f.b);if(a&&b){S.coal=S.coal.map(c=>c.filter(x=>x!==a&&x!==b)).filter(c=>c.length);S.coal.push([a,b]);try{bump(a,b,12)}catch(e){}}if(f.f)f.f();return}
  if(f.k==='colpo'){if(f.f)f.f()}}
@@ -163,7 +163,7 @@ const _edE=econDerived;econDerived=function(){_edE.apply(this,arguments);try{con
 const raffredda=(k,j)=>{Object.keys(S.rel).forEach(p=>S.rel[p]=clamp(S.rel[p]*(S.rel[p]<0?k:1),-60,60));S.plist.forEach(p=>{if(p!==S.me&&!S.P[p].np){const v=rel2(p,S.me);if(v<0)bump(S.me,p,-v*(1-k)*j)}})};
 /* la campagna di un partito piccolo: chi vota altrove da anni si sposta piano */
 const _ewk=endWeek;endWeek=function(){const s=sg(),c=S&&S.camp;if(!s||S.t>=0||!c)return _ewk.apply(this,arguments);
- try{const i=c.v171==null?(c.v171=c.start!=null?c.start:quota(S.me)):c.v171,f=S.saga.cima>=.18?Math.max(liv().cre,(STANCA[S.diff]||STANCA.norm).rim):liv().cre;if(i<.1&&S.P[S.me]){const k=f+(1-f)*clamp((i-.06)/.04,0,1),a=c.w171==null?i:c.w171,b=quota(S.me);if(b>a&&b>i)S.P[S.me].base-=Math.log(b/(a+(b-a)*k))}}catch(e){console.log('171w',e.message)}
+ try{const i=c.v171==null?(c.v171=c.start!=null?c.start:quota(S.me)):c.v171,f=S.saga.cima>=.18?Math.max(liv().cre,stk().rim):liv().cre;if(i<.1&&S.P[S.me]){const k=f+(1-f)*clamp((i-.06)/.04,0,1),a=c.w171==null?i:c.w171,b=quota(S.me);if(b>a&&b>i)S.P[S.me].base-=Math.log(b/(a+(b-a)*k))}}catch(e){console.log('171w',e.message)}
  const r=_ewk.apply(this,arguments);
  try{if(S.screen==='campaign')c.w171=quota(S.me);
   /* finita la campagna si torna a parlarsi */
@@ -178,13 +178,15 @@ const sbiadisce=()=>{const k=liv().mem;Object.keys(S.rel).forEach(p=>S.rel[p]=cl
 /* la stanchezza del potere (v171): chi guida il governo da oltre due anni perde elettori ogni trimestre, chiunque sia. Prima chi partiva forte restava in testa per decenni.
    io = quanto pesa su di te, lui = quanto pesa sull'avversario che governa mentre tu insegui, all e alt = quanto si raffreddano i tuoi alleati e i loro, rim = quanto rende la campagna a un partito che è stato grande e oggi è piccolo, med = diffidenza verso un partito medio che vuole entrare al governo, fuori = quante volte chi forma il governo prova prima una maggioranza senza di lui */
 const STANCA=window.STANCA171={arc:{io:0,lui:.01,all:0,alt:0,rim:1,med:0},easy:{io:.012,lui:.02,all:8,alt:8,rim:1,med:0},norm:{io:.04,lui:.03,all:42,alt:24,rim:1.6,med:13,fuori:.4},hard:{io:.044,lui:.017,all:42,alt:4,rim:1.4,med:11,fuori:.6}};
+/* v174: un Paese può avere i suoi valori (dove i grandi partono fortissimi e restano in testa) */
+function stk(){const a=STANCA[S.diff]||STANCA.norm;try{const f=sg()&&dt().fatica,b=f&&f[S.diff];return b?{...a,...b}:a}catch(e){return a}}
 const anniPot=p=>{const s=sg(),x=s&&s.pot;return x&&x[p]||0},peso=p=>clamp((anniPot(p)-2)/8,0,1);
 /* anche gli alleati si stancano: quando si forma il governo chiedono un volto diverso */
-const _wiS=willing;willing=function(p,f){const w=_wiS.apply(this,arguments);if(!w||p===f||!sg()||S.screen!=='formation')return w;const k=STANCA[S.diff]||STANCA.norm,q=S.cs155!=null?S.cs155:quota(S.me),md=(p===S.me||f===S.me)&&q>=.08&&q<.2?k.med:0;return clamp(w-md-(STANCA[S.diff]||STANCA.norm)[f===S.me?'all':'alt']*peso(f),0,100)};
-const _aiS=aiCoalition;aiCoalition=function(f,ex){const s=sg(),k=s&&(STANCA[S.diff]||STANCA.norm).fuori;if(!k||f===S.me||f==='TEC'||(ex||[]).includes(S.me))return _aiS.apply(this,arguments);
+const _wiS=willing;willing=function(p,f){const w=_wiS.apply(this,arguments);if(!w||p===f||!sg()||S.screen!=='formation')return w;const k=stk(),q=S.cs155!=null?S.cs155:quota(S.me),md=(p===S.me||f===S.me)&&q>=.08&&q<.2?k.med:f===S.me&&q>=.2&&q<.45?k.gra||0:0;return clamp(w-md-stk()[f===S.me?'all':'alt']*peso(f),0,100)};
+const _aiS=aiCoalition;aiCoalition=function(f,ex){const s=sg(),k=s&&stk().fuori;if(!k||f===S.me||f==='TEC'||(ex||[]).includes(S.me))return _aiS.apply(this,arguments);
  const q=S.cs155!=null?S.cs155:quota(S.me);if(q<.08||q>=.2)return _aiS.apply(this,arguments);const e=S.lastRes?S.lastRes.t:S.t;if(!s.fuo||s.fuo.e!==e)s.fuo={e,r:RNG()};
  return s.fuo.r<k&&_aiS.call(this,f,[...(ex||[]),S.me])||_aiS.apply(this,arguments)};
-function stanca(){const s=sg();s.cima=Math.max(s.cima||0,quota(S.me));const o=s.pot=s.pot||{},pm=S.gov&&S.gov.pm,k=STANCA[S.diff]||STANCA.norm,n=computeShares().nat;
+function stanca(){const s=sg();s.cima=Math.max(s.cima||0,quota(S.me));const o=s.pot=s.pot||{},pm=S.gov&&S.gov.pm,k=stk(),n=computeShares().nat;
  S.plist.forEach(p=>{if(p===pm)o[p]=Math.min(16,(o[p]||0)+.25);else if(o[p])o[p]=Math.max(0,o[p]-.5)});Object.keys(o).forEach(p=>{if(!o[p]||!S.plist.includes(p))delete o[p]});
  if(!pm||!S.P[pm]||S.P[pm].np)return;const mio=pm===S.me;if(!mio&&govRole(S.me)!==0)return;
  /* si scende verso il venti per cento, non nel nulla; chi se ne va sceglie soprattutto il primo degli avversari */
@@ -263,7 +265,7 @@ function veloce(){if(!sg()||!gioco()||S.modal)return;const t0=S.t,rd=render,L=[]
  }finally{VELOCE=false;render=rd;if(S&&rit)S.wkmode=rit}
  if(sg())S.saga.ril={a:t0,b:S.t,L:L.slice(0,9),p:perche||(S.screen==='campaign'?'Si torna alle urne.':'')};render()}
 /* ---------- 9) sullo schermo ---------- */
-function stancaTx(){const pm=S.gov&&S.gov.pm;if(!pm||!S.P[pm]||S.P[pm].np)return '';const a=anniPot(pm),io=pm===S.me;if(a<=2||!(STANCA[S.diff]||STANCA.norm)[io?'io':'lui'])return '';const g=peso(pm);
+function stancaTx(){const pm=S.gov&&S.gov.pm;if(!pm||!S.P[pm]||S.P[pm].np)return '';const a=anniPot(pm),io=pm===S.me;if(a<=2||!stk()[io?'io':'lui'])return '';const g=peso(pm);
  return '<p class="l171"><b>Stanchezza del potere'+(g>.66?': alta':g>.33?': media':': bassa')+'.</b> '+(io?'Guidi il governo da tempo: ogni trimestre qualche elettore passa agli avversari e gli alleati, dopo il voto, sono più esigenti. Un leader nuovo o qualche anno all’opposizione la fanno scendere.':esc(pn(pm))+' governa da tempo e perde qualche elettore ogni trimestre: è il momento di farsi avanti.')+'</p>'}
 function scheda(){const s=sg();if(!s)return '';const d=dt(),R=s.ril&&S.t-s.ril.b<1?s.ril:null,st=s.st.slice().reverse();
  const rg=st.map(x=>{const f=IDX().find(z=>z.id===x.i);if(!f)return '';return '<div class="r171"><span class="chip '+(x.ok?'':'ko')+'">'+(x.ok?'Come nei libri':'Diverso')+'</span> <b>'+esc(f.h)+'</b> <small>'+seasonLabel(x.t).toLowerCase()+(x.x?' · '+esc(testo(x.x)):'')+'</small>'+(x.ok?'':'<small class="v171">Nella realtà: '+seasonLabel(f.t).toLowerCase()+'.</small>')+'</div>'}).join('');
@@ -295,7 +297,7 @@ GUIDE131.push(()=>[['La storia lunga','Si sceglie tra gli scenari. È una partit
  ['Il testimone e i conti di un’epoca','Nella storia lunga nessuno guida un partito per sempre: a certe date il congresso propone un nome nuovo. Cedere il posto unisce il partito, restare crea uno sfidante. I conti pubblici seguono la storia vera: la voce «Spesa dell’epoca» in Conti dice quanto pesa. Le tue leggi e le tue manovre portano il debito sopra o sotto quello dei libri.'],
  ['Gli altri partiti, nel tempo','Nella storia lunga i rancori sbiadiscono: un voto contrario pesa oggi, non tra vent’anni. Dopo ogni elezione i toni si abbassano e si torna a trattare. Più alta è la difficoltà, più lunga è la memoria. Un partito piccolo ha elettori fedeli che restano anche negli anni magri, ma in campagna conquista gli altri più lentamente.'],
  ['Il vento della storia','Ogni trimestre gli altri partiti si spostano un poco verso i risultati veri di quegli anni. Il tuo no: per te contano come giochi e, se governi a lungo, la stanchezza del potere. Se la tua storia prende un’altra strada, il vento si adatta.'],
- ['La stanchezza del potere','Chi guida il governo da più di due anni di fila stanca: perde un po’ di elettori ogni trimestre, sempre di più fino a dieci anni, e dopo il voto gli alleati accettano meno volentieri di tornare con lui. Vale per te e per gli avversari, e pesa di più in Normale e Difficile. Cambiare leader al congresso la dimezza abbondantemente; all’opposizione svanisce in pochi anni. La trovi nel Quadro, nella scheda «La storia lunga». Un partito che è stato grande e oggi è piccolo, in campagna elettorale rimonta più in fretta. Per un partito medio, tra l’8 e il 20%, c’è un ostacolo in più: in Normale e Difficile chi ha vinto prova spesso a fare una maggioranza senza di te, e ti chiama solo se i numeri non bastano.'],
+ ['La stanchezza del potere','Chi guida il governo da più di due anni di fila stanca: perde un po’ di elettori ogni trimestre, sempre di più fino a dieci anni, e dopo il voto gli alleati accettano meno volentieri di tornare con lui. Vale per te e per gli avversari, e pesa di più in Normale e Difficile. Cambiare leader al congresso la dimezza abbondantemente; all’opposizione svanisce in pochi anni. La trovi nel Quadro, nella scheda «La storia lunga». Un partito che è stato grande e oggi è piccolo, in campagna elettorale rimonta più in fretta. Per un partito medio, tra l’8 e il 20%, c’è un ostacolo in più: in Normale e Difficile chi ha vinto prova spesso a fare una maggioranza senza di te, e ti chiama solo se i numeri non bastano. In Finlandia, Irlanda e Giappone, a questi livelli, anche un partito grande trova alleati più esigenti: curare i rapporti prima del voto conta di più.'],
  ['Un anno in avanti','Nella storia lunga, nel Quadro, il pulsante «Un anno in avanti» fa passare fino a quattro trimestri con pochi imprevisti. Il tuo gruppo vota secondo la linea del partito, tranne che su leggi elettorali e Costituzione. Si ferma per una scelta, per la legge di bilancio e per le elezioni. Il capitale politico oltre il massimo va perso.']].concat(S&&sg()&&dt().guida||[]));
 /* le scelte di un fatto si fissano nel momento in cui rispondi: dopo, con un partito in meno, l'elenco sarebbe un altro e la finestra si romperebbe */
 let FISSO=null;const _ev=evById;evById=function(id){const e=_ev.apply(this,arguments);if(!e||String(id).slice(0,3)!=='sg_')return e;const m=S&&S.modal;if(FISSO&&FISSO.id===id)return Object.create(e,{ch:{value:FISSO.L}});if(m&&m.id===id&&m.lab&&m.res!=null)return Object.create(e,{ch:{value:m.lab.map(x=>[x,()=>''])}});return e};

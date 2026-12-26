@@ -219,6 +219,40 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 174
+Leggi ed economia riviste; storia lunga estesa a Finlandia, Irlanda e Giappone.
+
+**I tre Paesi nuovi.** Verifica dei valori pubblicati: 24 partite mai usate per tarare, 360 elezioni, 0 errori. Tra parentesi la tabella:
+
+| Livello | Grande guida | Medio al governo | Piccolo cresce |
+|---|---|---|---|
+| Normale | 54 (58) su 107 | 64 (50) su 69 | solo 4 elezioni |
+| Difficile | 40 (42) su 82 | 41 (33) su 93 | solo 3 elezioni |
+
+Prima della taratura i grandi erano a 66 in Normale e 57 in Difficile. Rifare le stesse partite senza le leggi nuove dava 68 e 65: la causa era nei Paesi, non nell'economia. La prima correzione, più stanchezza del potere, non è servita (69 e 62); ha funzionato rendere gli alleati più esigenti con un partito grande (`fatica` e `gra` in `more171.js`, `more185-187.js`). I 13 Paesi già pubblicati non cambiano regola.
+
+**L'economia nuova sposta poco la difficoltà.** Stesse 12 partite in Italia, Regno Unito, Germania e Francia prima e dopo (361 elezioni): grandi da 65 a 60 in Normale, da 50 a 54 in Difficile. Chi al governo sceglie solo leggi per la crescita non vince di più: 63 e 58 contro 68 e 62 del giocatore solito.
+
+**Seconda elezione, dopo una legislatura intera** (480 partite di oggi, 240 per versione, stessi semi, 0 errori). Prima → dopo:
+
+| Livello | Grande guida | Medio al governo | Piccolo cresce | Chi governava resta |
+|---|---|---|---|---|
+| Normale | 61 → 65 | 37 → 32 | 50 → 50 | 77 → 74 |
+| Difficile | 37 → 45 | 22 → 29 | 29 → 39 | 51 → 51 |
+
+Le caselle vanno da 20 a 63 partite: differenze di 5-10 punti sono dentro l'errore. Si può dire che l'economia nuova non stravolge la difficoltà, non che l'effetto sia zero.
+
+**Prima elezione, partite di oggi** (2.560 partite, 0 errori). Misura le campagne, non l'economia: fino al primo voto nessuna legge è passata.
+
+| Livello | Grande guida | Medio al governo | Piccolo cresce |
+|---|---|---|---|
+| Arcade | 92 (92) | 91 (89) | 89 (88) |
+| Facile | 73 (75) | 74 (71) | 67 (67) |
+| Normale | 64 (58) | 47 (50) | 46 (42) |
+| Difficile | 42 (42) | 39 (33) | 27 (25) |
+
+**Limiti:** nei Paesi nuovi una partita per partito e livello, solo Normale e Difficile. I partiti medi irlandesi entrano al governo più della tabella (Normale 69, Difficile 50). Costi, date ed effetti delle leggi sono stime a memoria, non controllate una per una sulle fonti. Alcune leggi quasi doppie sono rimaste: approvata una, l'altra non si può più proporre.
+
 ## Stato alla versione 173
 Storia lunga estesa a Svizzera, Danimarca e Repubblica Ceca. Verifica dei valori pubblicati: 24 partite, 361 elezioni, 0 errori. Percentuali di chi ragiona, tra parentesi la tabella:
 

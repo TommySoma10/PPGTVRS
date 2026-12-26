@@ -12,7 +12,8 @@ const val=l=>{const g=expandG(l.g||{}),P=pop();return GROUPS.reduce((a,x)=>a+(g[
 const cost=l=>(l.cost||0)-(l.rev||0);
 const pmMe=()=>!!(S.gov&&S.gov.pm===S.me);
 /* ragiona = competente, ma in campagna decide liste, stile, slogan e programma e sceglie la mossa che rende di più */
-const rag=JOB.st==='ragiona',st=rag?'competente':JOB.st,smart=st==='competente'||st==='opportunista';
+/* crescita = ragiona, ma al governo sceglie le leggi che fanno correre l'economia: serve a vedere se è una scorciatoia */
+const cre=JOB.st==='crescita',ecoV=l=>{let i=0;try{i=window.IMP174(l)}catch(e){}const x=l.x||{};return (x.gpot||0)*8-(x.ustar||0)*2+i*.5},rag=JOB.st==='ragiona'||cre,st=rag?'competente':JOB.st,smart=st==='competente'||st==='opportunista';
 /* valore della situazione: voti, più un po' di unità interna e tenuta della maggioranza */
 const score=()=>{if(S.screen==='over')return -9;const low=pmMe()?Math.min(60,...govPartners().filter(p=>p!==S.me).map(p=>S.gov.psat[p]??60)):60;return mine()+S.unity*.0004+Math.min(0,(low-32))*.001+(pmMe()?approval()*.0003:0)};
 const tryAct=(b)=>{const keep=clone(),rnd=Math.random;let sc=0;try{for(let k=1;k<=2;k++){R0(k*999331);act(b.a,b.v);sc+=score()/2;S=JSON.parse(keep)}}catch(e){sc=-5}S=JSON.parse(keep);Math.random=rnd;return sc};
@@ -86,7 +87,7 @@ function govern(){pipeline();budget();if(st==='inerte')return;
  if(st!=='impopolare')rival();if(S.t%4===3&&S.budgetT!==S.t&&S.cap<=1)return;
  if(st==='spendaccione'){law(l=>val(l)>0&&cost(l)>.1,(a,b)=>val(b)-val(a));return}
  if(st==='impopolare'){law(l=>val(l)<0,(a,b)=>val(a)-val(b));return}
- if(st==='competente'){if(Q()%3===0)law(l=>val(l)>0&&cost(l)<=.15&&(S.unity>60||S.unity+partyCost(l)*3>40),(a,b)=>val(b)-val(a));if(Q()%4===2&&S.cap>=2){const k=['media','tavolo'][Math.floor(Q()/4)%2];act('gact',k);windows()}return}
+ if(st==='competente'){if(Q()%3===0)law(l=>val(l)>0&&cost(l)<=.15&&(S.unity>60||S.unity+partyCost(l)*3>40)&&(!cre||ecoV(l)>.1),(a,b)=>cre?ecoV(b)-ecoV(a):val(b)-val(a));if(Q()%4===2&&S.cap>=2){const k=['media','tavolo'][Math.floor(Q()/4)%2];act('gact',k);windows()}return}
  if(st==='opportunista'){if(Q()%2)return;let g=0;while(S.cap>=1&&g++<3){if(Q()%2===0&&law(l=>val(l)>0,(a,b)=>val(b)-val(a)))continue;const b=best(['pan','med','est']);if(!b)break;act(b.a,b.v);windows()}}}
 function minority(){const k=['giro','critica','patto','aula','leale'],a=S.min125,falling=(computeShares().nat[a.p]||0)<a.v0-.004;const L=smart?[...(falling?['critica']:[]),...(a.deb<1?['patto']:[]),'giro','leale']:[0,1].map(()=>k[Math.floor(Math.random()*5)]);L.slice(0,2).forEach(x=>act('d125','mv:'+x));windows();act('d125','avanti');X.minq=(X.minq||0)+1;windows()}
 function oppose(){if(st==='inerte'||!S.gov)return;if(st==='ripetitivo'){if(Q()===0||Q()===6){act('oact','attack');windows()}return}

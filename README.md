@@ -6,11 +6,11 @@ Simulatore politico in italiano, in un solo file HTML. Partiti e leader sono di 
 
 | | |
 |---|---|
-| Paesi | 19 (IT DE ES UK GR PT FR NL PL AT SE BE IE DK FI CA JP US CH) |
-| Partiti (esclusi «altre liste») | 162 |
+| Paesi | 22 (IT DE ES UK GR PT FR NL PL AT SE BE IE DK FI CA JP US CH NO CZ RO) |
+| Partiti (esclusi «altre liste») | 187 |
 | Città giocabili | 274 (15 o più per Paese) |
-| Scenari storici | 44 |
-| Leggi da proporre | 899, di cui 171 specifiche di un Paese |
+| Scenari storici | 76 |
+| Leggi da proporre | 794 diverse contando tutti gli scenari (`bots/prova-leggi.js`); ogni Paese e ogni epoca ha le sue |
 | Leggi già in vigore all'inizio | da 26 (Canada) a 64 (Francia) per Paese, quasi tutte abrogabili |
 | Eventi | 175 di governo, 57 di campagna, 55 di opposizione, 17 di Consiglio europeo, 14 di carriera |
 | Sistemi elettorali | 71 varianti (leggi elettorali di Paesi e scenari) |
@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 173** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 174** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -698,6 +698,30 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Corretto anche nella storia italiana:** scegliendo di confluire in un altro partito la finestra si rompeva; e un partito senza seggi poteva chiudere dentro un partito che esiste in una sola regione.
 - **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.
+
+## v174 — Leggi, economia e storia lunga di Finlandia, Irlanda, Giappone
+
+**Leggi**
+- **96 leggi nuove** (`more188.js`): 51 di oggi e 45 d'epoca o quasi (riforma agraria, divorzio, Statuto dei lavoratori…). Due sono solo americane e si vedranno con la storia lunga degli Stati Uniti.
+- **Conti ed effetti rivisti:** 89 leggi con costi o entrate corretti (abolire l'IRAP costava lo 0,1% del PIL, ora lo 0,8), 145 con effetti economici cambiati; quelle che toccano la disoccupazione passano da 10 a 37.
+- **Ogni legge alla sua epoca:** anche le leggi già in vigore all'inizio seguono l'anno dello scenario.
+
+**Economia** (`more189.js`)
+- **Subito:** spesa, tagli e tasse decisi con una legge muovono il PIL (prima cambiavano solo deficit e debito). L'effetto è più forte in recessione, più debole se l'economia corre troppo.
+- **Nel tempo:** le riforme alzano la crescita un po' per volta, a regime in 3–4 anni; oltre mezzo punto ognuna rende meno.
+- **Si vede:** ogni legge ha il riquadro «Effetti sull'economia»; nuovi filtri (fa crescere, crea lavoro, frena i prezzi) e ordine per crescita; in Economia tre pulsanti portano a quelle leggi.
+- Prove nuove: `bots/prova-leggi.js` (tutte le leggi in 98 scenari) e `bots/prova-crescita.js` (la stessa partita con e senza una legge).
+
+**Storia lunga**
+
+- **Finlandia dal 1945, Irlanda dal 1948, Giappone dal 1955**, fino a oggi (`more185.js`, `more186.js`, `more187.js`): 66 passaggi della vita dei partiti e 85 momenti d'epoca con tre scelte ciascuno.
+- **Tre scenari nuovi**, giocabili anche da soli: Finlandia 1945, Irlanda 1948, Giappone 1955.
+- **Irlanda:** la Camera cresce con la popolazione (147 seggi nel 1948, 174 dal 2024); ingresso in Europa nel 1973. **Finlandia:** Europa nel 1995, NATO nel 2023. **Giappone:** collegi da tre a cinque seggi fino alla riforma del 1994, poi la legge attuale.
+- **Monete dell'epoca:** marchi finlandesi (nuovi, anche prima del 1963), sterline irlandesi, yen.
+- **Corretto nel motore** (`more171.js`): un partito nato da una fusione, se ne faceva una seconda senza cambiare nome, tornava a chiamarsi come prima della nascita e perdeva il filo della sua storia. Tra i Paesi già pubblicati non capitava a nessuno.
+- **Previsione di voto:** nell'elenco delle leggi il pallino, il filtro «ha i voti» e il riquadro aperto ora dicono lo stesso; prima in circa una legge su cento si contraddicevano.
+- **Difficoltà:** in questi tre Paesi gli alleati sono più esigenti anche con un partito grande (`fatica` nei tre moduli); gli altri Paesi non cambiano.
+- Misure: `bots/misura-v174-saga.txt`.
 
 ## v173 — La storia lunga: Svizzera, Danimarca, Repubblica Ceca
 

@@ -5,6 +5,9 @@ ELAWS.grr={name:'Proporzionale rafforzata',desc:'I seggi vanno in proporzione, m
 ELAWS.de49={name:'Proporzionale con soglia nei Länder',desc:'Basta superare il 5% in un solo Land per entrare in Parlamento: i partiti di una sola regione hanno seggi.',uni:0,thr:.017,method:'dhondt',pr:'national'};
 ELAWS.at4={name:'Proporzionale con soglia nazionale del 4%',desc:'Entra in Parlamento chi supera il 4% dei voti a livello nazionale; i seggi sono ripartiti in proporzione.',uni:0,thr:.04,method:'hare',pr:'national'};
 ELAWS.dk2={name:'Proporzionale con soglia del 2%',desc:'Modello danese: Sainte-Laguë modificato e soglia nazionale del 2% dei voti; molti partiti entrano in Parlamento.',uni:0,thr:.02,method:'ste',pr:'national'};
+ELAWS.fi={name:'D’Hondt per circoscrizione senza soglia',desc:'Modello finlandese: gli elettori votano un singolo candidato in grandi circoscrizioni; i seggi vanno con il D’Hondt e non c’è una soglia nazionale.',uni:0,thr:0,method:'dhondt',pr:'district',ds:40};
+ELAWS.ie48={name:'Voto singolo trasferibile',desc:'Collegi da tre a cinque seggi: l’elettore mette i candidati in ordine e i voti in più passano al successivo. Il risultato è quasi proporzionale; chi vale meno del 2% resta quasi sempre fuori.',uni:0,thr:.02,method:'dhondt',pr:'national'};
+ELAWS.jp55={name:'Collegi da tre a cinque seggi',desc:'Ogni elettore vota un solo candidato, ogni collegio ne elegge da tre a cinque. I partiti grandi presentano più candidati, che si combattono tra loro. Nessuna soglia: chi è forte in un quartiere entra. In vigore fino al 1994.',uni:0,thr:0,method:'dhondt',pr:'district',ds:14};
 ELAWS.be46={name:'Proporzionale D’Hondt senza soglia',desc:'Trenta circoscrizioni e nessuna soglia: con poco più dell’uno per cento, raccolto nel posto giusto, si entra alla Camera.',uni:0,thr:.009,method:'dhondt',pr:'national'};
 ELAWS.gr89={name:'Proporzionale semplice',desc:'Seggi quasi uguali ai voti, senza premio: per governare da soli serve quasi la metà del Paese.',uni:0,thr:.01,method:'hare',pr:'national'};
 const UKV={SIP:['CON','REN'],LIB:['REN','CON'],LAB:['REN'],REN:['LAB','LIB','GRN','SIP','CYM'],CYM:['CON','REN'],GRN:['CON','REN']};
@@ -101,6 +104,38 @@ CZ1990:{base:'CZ',label:'Repubblica Ceca 1990',sub:'Sei mesi fa la polizia picch
   ['CKD','Unione Cristiana Popolare Ceca','Josef Bartošek','Cristiano-democratici','#e0a81c',[1,6,-3],4.4,8.4,20],
   ['CSD','Socialdemocratici Cechi','Jiří Horáček','Socialdemocratici tornati dall’esilio','#e8842c',[-4,-1,-4],4,4.1,0]],
  veto:{CSC:['OFO','CKD','MOR','CSD'],OFO:['CSC'],CKD:['CSC']},gov:{pm:'OFO',cab:['CKD','CSC'],sup:[],sat:62}},
+FI1945:{base:'FI',label:'Finlandia 1945',sub:'La guerra è persa ma il Paese non è occupato: un caso quasi unico. In albergo, a Helsinki, siede una commissione sovietica che legge i giornali. I comunisti, fino a ieri in carcere, si presentano alle elezioni.',
+ t0:-324,gdp:1.3,seats:200,elaw:'fi',rating:4,turn:.749,
+ econ:{gpot:5,ustar:2,g:-5.9,u:2.4,i:18,debt:62,avgR:4,pol:5,base:6,basePrem:15,rn:5,pit:7},keep:['ALT'],keepv:{ALT:{tgt:1.5,seats:0}},alias:{LIB:'NK'},amul:{LIB:.4},
+ bx:{SDF:{HE:.05,SO:.05,PI:.15,IT:-.05,NO:-.5},SV:{HE:.05,SO:-.1,PI:.1,IT:-.15,NO:.35},CE:{HE:-1.3,SO:0,PI:-.2,IT:.45,NO:.55},NK:{HE:.05,SO:.15,PI:.15,IT:-.1,NO:-.3},LIB:{HE:.5,SO:0,PI:-.1,IT:-.1,NO:-.2}},
+ parties:[['SDF','Socialdemocratici Finlandesi','Onni Hiltula','Socialdemocrazia','#d62d2d',[-6,-2,0],4.4,25.1,85],
+  ['SV','Unione Democratica del Popolo','Cay Sundholm','Comunisti e socialisti di sinistra','#a31c3c',[-9,-2,4],5.4,23.5,0],
+  ['CE','Lega Agraria','Viljami Kalliola','Contadini','#3ca046',[0,5,3],4.4,21.3,56],
+  ['NK','Coalizione Nazionale','Edvard Linkola','Conservatori','#2e7fd1',[5,6,4],4,15,33],
+  ['SW','Unione Svedese di Finlandia','Ernst von Bornholm','Minoranza svedese','#f4b400',[4,1,-3],4,8.4,18],
+  ['LIB','Partito Progressista Nazionale','Tyko Tarponiemi','Liberali repubblicani','#5b8fd0',[3,-1,-1],3.6,5.2,8]],
+ veto:{SV:['NK'],NK:['SV']},gov:{pm:'NK',cab:['SDF','CE','SV','SW','LIB'],sup:[],sat:46}},
+IE1948:{base:'IE',label:'Irlanda 1948',sub:'Lo stesso uomo governa da sedici anni e indossa lo stesso cappotto. L’inverno scorso è mancato il carbone, le ragazze partono per Coventry con la valigia di cartone. Un partito nato da diciotto mesi riempie i cinema con un filmato di propaganda.',
+ t0:-312,gdp:.36,seats:147,elaw:'ie48',rating:7,turn:.742,
+ econ:{gpot:2,ustar:7,g:4.5,u:9,i:3,debt:42,avgR:3,pol:2.5,base:3.2,basePrem:5,rn:4,pit:4},keep:['IND','ALT'],keepv:{ALT:{tgt:.3,seats:0},IND:{tgt:7.9,seats:10}},alias:{CNP:'',CNT:'',NLP:'LAB'},amul:{NLP:.3},
+ bx:{FF:{DU:.02,LE:0,MU:.02,CN:0},FG:{DU:0,LE:.1,MU:-.1,CN:.05},LAB:{DU:.1,LE:.25,MU:.3,CN:-1.4},NLP:{DU:-1,LE:.9,MU:.3,CN:-3},CNP:{DU:.45,LE:.05,MU:-.2,CN:-.1},CNT:{DU:-5,LE:-.8,MU:-.1,CN:1.2}},
+ parties:[['FF','Partito della Repubblica','Éamon De Valeran','Repubblicani al governo','#3a8a4a',[0,5,4],4.2,41.9,80],
+  ['FG','Famiglia degli Irlandesi','Richard Mulcairn','Conservatori','#3b82c4',[4,5,0],4,19.8,32],
+  ['CNP','Figli della Repubblica','Seán MacBrian','Repubblicani radicali','#c98a1b',[-4,1,5],5.6,13.2,0],
+  ['LAB','Partito del Lavoro Irlandese','William Nortson','Laburisti','#d8222a',[-5,3,1],4,8.7,9],
+  ['CNT','Figli della Terra','Joseph Blowden','Piccoli contadini dell’Ovest','#7a6a2a',[-1,5,3],4,5.6,11],
+  ['NLP','Laburisti Nazionali','James Everard','Sindacalisti anticomunisti','#b5505a',[-3,5,3],3.6,2.6,5]],
+ veto:{FG:['FF'],CNP:['FF'],LAB:['FF'],FF:['FG','CNP']},gov:{pm:'FF',cab:[],sup:[],sat:36}},
+JP1955:{base:'JP',label:'Giappone 1955',sub:'L’occupazione è finita da tre anni. L’economia è tornata a dov’era prima della guerra, e il governo scrive che «non siamo più nel dopoguerra». Quattro partiti, due conservatori e due socialisti, litigano a coppie.',
+ t0:-284,gdp:8600,seats:467,elaw:'jp55',rating:3,turn:.758,
+ econ:{gpot:8.5,ustar:2,g:8.6,u:2.5,i:-1,debt:11,avgR:5.5,pol:7.3,base:7.5,basePrem:10,rn:6,pit:3},keep:['ALT'],keepv:{ALT:{tgt:5.6,seats:18}},alias:{JDP:'LDP',LIB:'LDP',SIN:'',DES:'',JCP:'JCP'},amul:{JDP:.6,LIB:.6},
+ bx:{JDP:{HT:.15,TK:-.05,KT:.05,CB:.1,KN:-.05,CS:.1,KY:-.2},LIB:{HT:-.05,TK:-.25,KT:0,CB:.05,KN:-.15,CS:.1,KY:.25},SIN:{HT:.25,TK:.05,KT:.05,CB:0,KN:-.05,CS:-.1,KY:.05},DES:{HT:-.3,TK:.25,KT:.05,CB:0,KN:.2,CS:-.05,KY:-.15},JCP:{HT:-.2,TK:.4,KT:-.1,CB:0,KN:.4,CS:-.1,KY:-.4}},
+ parties:[['JDP','Partito Democratico del Sol Levante','Ichiro Hatomura','Conservatori nazionalisti','#c25b2e',[3,6,6],5.2,36.6,111],
+  ['LIB','Partito Liberale del Giappone','Taketora Ogawa','Conservatori filoamericani','#3a6ea5',[6,4,-1],3.6,26.6,199],
+  ['SIN','Socialisti di Sinistra','Mosaburo Suzukawa','Socialisti neutrali','#c42b3a',[-8,-4,-1],5,15.3,72],
+  ['DES','Socialisti di Destra','Jotaro Kawahara','Socialisti moderati','#e2786a',[-4,-1,0],4.4,13.9,66],
+  ['JCP','Partito della Sinistra Operaia','Sanzo Nozawa','Comunisti','#a31c3c',[-10,-4,2],3.8,2,1]],
+ veto:{JCP:['*'],SIN:['LIB'],LIB:['SIN']},gov:{pm:'JDP',cab:[],sup:[],sat:52}},
 UK1997:{base:'UK',label:'Regno Unito 1997',sub:'Diciotto anni di governo conservatore sono al capolinea: scandali, divisioni sull’Europa e un leader laburista modernizzatore che promette un nuovo inizio. I laburisti sono largamente avanti in tutti i sondaggi.',
  t0:-115,gdp:870,seats:659,elaw:'fptp',rating:1,turn:.71,
  econ:{gpot:2.4,ustar:6.5,g:3.2,u:7,i:2.4,debt:50,avgR:7.1,pol:6.3,base:5.5,basePrem:0},keep:['ALT','CB','NI'],keepv:{ALT:{tgt:.4,seats:1,s:30}},
