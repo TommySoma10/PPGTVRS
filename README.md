@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 171** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 172** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -698,6 +698,17 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Corretto anche nella storia italiana:** scegliendo di confluire in un altro partito la finestra si rompeva; e un partito senza seggi poteva chiudere dentro un partito che esiste in una sola regione.
 - **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.
+
+## v172 — La storia lunga: Austria, Belgio, Canada
+
+- **Austria dal 1945, Belgio dal 1946, Canada dal 1945**, fino a oggi (`more179.js`, `more180.js`, `more181.js`): 61 passaggi della vita dei partiti e 77 momenti d'epoca con tre scelte ciascuno.
+- **Tre scenari nuovi**, giocabili anche da soli: Austria 1945, Belgio 1946, Canada 1945.
+- **Austria:** occupata fino al 1955, poi neutrale e fuori dalla NATO; nell'Unione europea dal 1995 solo se nel 1994 vince il Sì.
+- **Belgio:** cattolici, liberali e socialisti nascono nazionali e si dividono per lingua nel 1968, 1972 e 1978. Da allora prendono voti solo nella loro parte del Paese e a Bruxelles (`dove` e `resta` in `more171.js`). Se guidi il partito puoi trattenere l'altra metà.
+- **Canada:** collegi secchi; il radicamento cambia con gli anni (`luoghi`): l'Ovest ai conservatori dal 1958, il Québec contendibile dal 1984.
+- **Partiti medi:** nella storia lunga, in Normale e Difficile, chi forma il governo prova spesso a farlo senza un partito medio come il tuo (`fuori` in `more171.js`). Prima entravano troppo spesso.
+- **Corretto, era già online:** chi raccoglieva i voti di un partito che chiude perdeva il legame con la propria Regione; quattro dettagli storici in eventi di Francia e Regno Unito; «Elezioni tra 1 trimestri».
+- **Prove ripetibili:** con lo stesso seme i giocatori automatici fanno ora la stessa identica partita (prima l'orologio e il caso interno del gioco sfuggivano). `prova-saga-dati` controlla anche ogni effetto di ogni scelta e la divisione del Belgio, e accetta i Paesi da provare. Misure: `bots/misura-v172-saga.txt`.
 
 ## v171 — La storia lunga: Francia, Germania, Regno Unito
 

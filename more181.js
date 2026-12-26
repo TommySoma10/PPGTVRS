@@ -79,7 +79,7 @@ const EV=A.leggi('sgca',`@1945|2|sic|L’impiegato dei codici|Un impiegato dell�
 -Minacciare di tagliare i fondi|-4|ur+7 prem+5|rur+4 stu-5|A Québec ringraziano sentitamente.
 @1980|1|gov|Quaranta contro sessanta|Il Québec vota se trattare la separazione. La domanda è lunga cento parole, e nessuna è «separazione». Una ministra ha chiamato «Yvette», come la bambina ubbidiente dei libri di scuola, le donne del No. Quindicimila Yvette hanno riempito lo stadio.|000
 -Promettere una Costituzione nuova|3|ur-6|cet+4 stu+2|Vince il No, sessanta a quaranta. «Alla prossima», dice lo sconfitto, con la voce rotta. La promessa, ora, qualcuno deve mantenerla.
--Paura: pensioni, dollari, petrolio|1|ur+2 prem+4|pen+4 stu-4|Vince il No. I ragazzi appendono i manifesti in camera e aspettano di avere quarant’anni.
+-Paura: pensioni, passaporto, petrolio|1|ur+2 prem+4|pen+4 stu-4|Vince il No. I ragazzi appendono i manifesti in camera e aspettano di avere quarant’anni.
 -Restarne fuori|-4|ur+6 prem+10|cet-3 rur-3|Il No passa per un soffio, senza ringraziare.
 @1981|3|gov|La notte dei coltelli lunghi|La Costituzione canadese è una legge inglese, conservata a Londra. Per riportarla a casa servono le province. Di notte, nella cucina di un albergo, nove su dieci si sono messe d’accordo. La decima dorme dall’altra parte del fiume.|111
 -Aspettare anche il Québec|-1|ur-2|stu+1 cet-1|Si aspetta. A Londra tengono la pratica in un cassetto, con simpatia.

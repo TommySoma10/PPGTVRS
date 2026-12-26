@@ -30,7 +30,7 @@ todoItems=function(){
  }else{
   const a=(S.apipe||[]).length;if(a)out.push(['dn',a+(a>1?' testi del governo sono':' testo del governo è')+' in commissione: puoi contrastarli o emendarli.','leg','Vai a Leggi']);
   if(S.cap>0)out.push(['ok','Hai '+S.cap+' punti di capitale: usali per farti vedere prima di chiudere il trimestre.','pan','Vai alle Azioni']);
-  if(S.elecT&&S.elecT-S.t<=2&&S.elecT>=S.t)out.push(['',S.elecT===S.t?'Si vota questo trimestre.':'Elezioni tra '+(S.elecT-S.t)+' trimestri.','ele','Vai alle Elezioni']);
+  if(S.elecT&&S.elecT-S.t<=2&&S.elecT>=S.t)out.push(['',S.elecT===S.t?'Si vota questo trimestre.':'Elezioni tra '+(S.elecT-S.t)+(S.elecT-S.t===1?' trimestre.':' trimestri.'),'ele','Vai alle Elezioni']);
  }
  if((S.unrest||0)>65)add('dn','Le piazze sono in ebollizione ('+Math.round(S.unrest)+'/100).','par','Vai a Partito');
  return out};

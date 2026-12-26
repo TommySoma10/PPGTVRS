@@ -219,6 +219,20 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 172
+Storia lunga estesa ad Austria, Belgio e Canada. I partiti medi entravano troppo spesso al governo (in Difficile 58 volte su 100, tabella 33): ora chi vince prova spesso a fare a meno di loro. Verifica dei valori pubblicati: 20 partite, 302 elezioni, 0 errori. Tra parentesi la tabella:
+
+| Livello | Grande guida | Medio al governo | Piccolo cresce |
+|---|---|---|---|
+| Normale | 48 (58) su 46 | 50 (50) su 68 | 33 (42), solo 6 elezioni |
+| Difficile | 37 (42) su 68 | 30 (33) su 94 | 25 (25), solo 16 elezioni |
+
+I grandi in Normale, sommando tutte le misure fatte con la stessa regola per loro (261 elezioni), sono a 56. Arcade e Facile non sono stati toccati né rimisurati.
+
+**Finestra del voto:** la previsione che una volta non si era disegnata non si è più ripresentata in 20 partite cercate apposta con la versione vecchia; la causa resta sconosciuta. Le partite automatiche ora si ripetono identiche a parità di seme, quindi se ricapita si potrà rifare.
+
+**Limiti:** differenze forti tra Paesi (in Canada un partito medio non entra quasi mai, com'è nella realtà; in Austria quasi sempre). Austria: soglia del 4% dall'inizio, mentre è del 1992. Belgio: prima del 1978 la divisione dei voti tra le due metà linguistiche è stimata. Canada: i creditisti del Québec sono un partito a parte; seggi per provincia con le proporzioni di oggi. Eventi di Francia, Germania e Regno Unito: riletti tutti, corretti quattro dettagli, ma solo una parte confrontata con una fonte. Non misurati: chi gioca a caso e la scalata nella storia lunga.
+
 ## Stato alla versione 171
 Storia lunga estesa a Francia, Germania e Regno Unito, e nuova regola della stanchezza del potere, perché chi partiva forte restava in testa per decenni. Verifica dei valori pubblicati: 24 partite, 361 elezioni, 0 errori. Percentuali di chi ragiona, tra parentesi la tabella:
 

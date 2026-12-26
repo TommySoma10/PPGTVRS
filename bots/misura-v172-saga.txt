@@ -1,0 +1,70 @@
+Storia lunga v172: Austria, Belgio, Canada e partiti medi (regola 'fuori' in more171.js). Traguardi di quote.js a ogni elezione, giocatore 'ragiona', ritmo settimanale, una partita per partito.
+VALORI PUBBLICATI: O (Normale, 8 partite) e P (Difficile, 12 partite), semi mai usati per tarare.
+Tentativi: H = Difficile fuori .6 e Normale .3 (codice precedente ad alcune correzioni); I = .88/.42; L = .76/.5; N = Difficile .68.
+Una partita non giocata in H (2 volte) e in I: sigla scritta male nella richiesta, non un difetto del gioco.
+
+== O elezioni 120 errori 0
+norm grande   tab 58 |  48% su 46 | parte forte  48% su 21, no  48% su 25 | governava  50% su 16, no  47% su 30 | 1-5  54% su 13, 6-10  45% su 20, 11+  46% su 13
+      IT - ES - PT - GR  50% su 8 FR  67% su 6 DE 100% su 2 UK - AT  44% su 16 BE   0% su 3 CA  45% su 11
+norm medio    tab 50 |  50% su 68 | parte forte  29% su 7, no  52% su 61 | governava  58% su 12, no  48% su 56 | 1-5  57% su 23, 6-10  60% su 20, 11+  36% su 25
+      IT - ES - PT - GR  40% su 5 FR  44% su 9 DE  77% su 13 UK - AT  45% su 11 BE  42% su 26 CA  50% su 4
+norm piccolo  tab 42 |  33% su 6 | parte forte  50% su 2, no  25% su 4 | governava -, no  33% su 6 | 1-5  25% su 4, 6-10 -, 11+  50% su 2
+      IT - ES - PT - GR  50% su 2 FR - DE - UK - AT  33% su 3 BE   0% su 1 CA -
+== P elezioni 182 errori 0
+hard grande   tab 42 |  37% su 68 | parte forte  55% su 33, no  20% su 35 | governava  42% su 26, no  33% su 42 | 1-5  42% su 24, 6-10  33% su 27, 11+  35% su 17
+      IT - ES  43% su 7 PT  14% su 7 GR  18% su 11 FR  33% su 3 DE   0% su 1 UK   0% su 5 AT  86% su 7 BE  25% su 8 CA  53% su 19
+hard medio    tab 33 |  30% su 94 | parte forte  50% su 10, no  27% su 84 | governava  50% su 6, no  28% su 88 | 1-5  31% su 29, 6-10  26% su 27, 11+  32% su 38
+      IT - ES  25% su 8 PT  11% su 9 GR  25% su 4 FR   9% su 11 DE  54% su 13 UK  30% su 10 AT  75% su 8 BE  35% su 20 CA   0% su 11
+hard piccolo  tab 25 |  25% su 16 | parte forte  50% su 2, no  21% su 14 | governava   0% su 2, no  29% su 14 | 1-5  20% su 5, 6-10  33% su 6, 11+  20% su 5
+      IT - ES - PT - GR - FR   0% su 1 DE 100% su 1 UK - AT  25% su 12 BE   0% su 2 CA -
+
+--- tentativi ---
+NON GIOCATA ['H', 'hard', 'IT', 'PSD', '5000']
+NON GIOCATA ['H', 'norm', 'IT', 'PSD', '5000']
+== H elezioni 331 errori 2
+norm grande   tab 58 |  59% su 87 | parte forte  66% su 53, no  47% su 34 | governava  56% su 45, no  62% su 42 | 1-5  57% su 30, 6-10  58% su 33, 11+  62% su 24
+      IT - ES  40% su 10 PT  57% su 7 GR - FR - DE   0% su 1 UK   0% su 1 AT  71% su 21 BE  43% su 7 CA  62% su 40
+norm medio    tab 50 |  57% su 75 | parte forte  50% su 20, no  60% su 55 | governava  57% su 14, no  57% su 61 | 1-5  58% su 24, 6-10  59% su 22, 11+  55% su 29
+      IT - ES  67% su 6 PT  50% su 8 GR - FR - DE  93% su 14 UK  38% su 13 AT  57% su 7 BE  55% su 22 CA  20% su 5
+norm piccolo  tab 42 |  75% su 4 | parte forte 100% su 2, no  50% su 2 | governava -, no  75% su 4 | 1-5   0% su 1, 6-10 -, 11+ 100% su 3
+      IT - ES - PT - GR - FR - DE - UK 100% su 1 AT 100% su 2 BE   0% su 1 CA -
+hard grande   tab 42 |  49% su 83 | parte forte  56% su 55, no  36% su 28 | governava  50% su 38, no  49% su 45 | 1-5  50% su 32, 6-10  64% su 28, 11+  30% su 23
+      IT - ES  50% su 2 PT  56% su 9 GR - FR - DE   0% su 2 UK   0% su 2 AT  50% su 18 BE  88% su 8 CA  45% su 42
+hard medio    tab 33 |  40% su 78 | parte forte  53% su 19, no  36% su 59 | governava  20% su 10, no  43% su 68 | 1-5  29% su 21, 6-10  46% su 26, 11+  42% su 31
+      IT - ES  33% su 12 PT   0% su 5 GR - FR - DE  54% su 13 UK  23% su 13 AT  73% su 11 BE  43% su 21 CA   0% su 3
+hard piccolo  tab 25 |  25% su 4 | parte forte 100% su 1, no   0% su 3 | governava -, no  25% su 4 | 1-5   0% su 2, 6-10 100% su 1, 11+   0% su 1
+      IT - ES   0% su 1 PT   0% su 1 GR - FR - DE - UK - AT 100% su 1 BE   0% su 1 CA -
+NON GIOCATA ['I', 'norm', 'PT', 'PA', '6000']
+== I elezioni 286 errori 1
+norm grande   tab 58 |  45% su 47 | parte forte  37% su 35, no  67% su 12 | governava  50% su 14, no  42% su 33 | 1-5  56% su 16, 6-10  38% su 16, 11+  40% su 15
+      IT - ES - PT - GR  57% su 7 FR  88% su 8 DE  25% su 4 UK - AT  36% su 14 BE  29% su 14 CA -
+norm medio    tab 50 |  48% su 27 | parte forte  30% su 10, no  59% su 17 | governava  29% su 7, no  55% su 20 | 1-5  44% su 9, 6-10  56% su 9, 11+  44% su 9
+      IT - ES - PT - GR  38% su 8 FR  17% su 6 DE  82% su 11 UK - AT   0% su 1 BE   0% su 1 CA -
+norm piccolo  tab 42 | 100% su 1 | parte forte -, no 100% su 1 | governava -, no 100% su 1 | 1-5 -, 6-10 -, 11+ 100% su 1
+      IT - ES - PT - GR - FR 100% su 1 DE - UK - AT - BE - CA -
+hard grande   tab 42 |  47% su 129 | parte forte  54% su 76, no  38% su 53 | governava  56% su 55, no  41% su 74 | 1-5  62% su 45, 6-10  44% su 48, 11+  33% su 36
+      IT  83% su 6 ES  39% su 23 PT  56% su 9 GR - FR  46% su 13 DE   0% su 1 UK   0% su 3 AT  62% su 21 BE  41% su 17 CA  44% su 36
+hard medio    tab 33 |  24% su 74 | parte forte  18% su 22, no  27% su 52 | governava   0% su 10, no  28% su 64 | 1-5  29% su 24, 6-10  24% su 21, 11+  21% su 29
+      IT  12% su 8 ES   0% su 7 PT   0% su 7 GR - FR  50% su 2 DE  36% su 14 UK  25% su 12 AT  50% su 6 BE  36% su 11 CA  14% su 7
+hard piccolo  tab 25 |  12% su 8 | parte forte  14% su 7, no   0% su 1 | governava -, no  12% su 8 | 1-5   0% su 1, 6-10 100% su 1, 11+   0% su 6
+      IT 100% su 1 ES - PT - GR - FR - DE - UK - AT   0% su 3 BE   0% su 2 CA   0% su 2
+== L elezioni 302 errori 0
+norm grande   tab 58 |  63% su 81 | parte forte  71% su 51, no  50% su 30 | governava  67% su 46, no  57% su 35 | 1-5  75% su 24, 6-10  55% su 29, 11+  61% su 28
+      IT - ES  60% su 10 PT - GR - FR - DE - UK  73% su 11 AT  50% su 18 BE  80% su 15 CA  59% su 27
+norm medio    tab 50 |  35% su 37 | parte forte  11% su 9, no  43% su 28 | governava  29% su 7, no  37% su 30 | 1-5  38% su 13, 6-10  36% su 11, 11+  31% su 13
+      IT - ES  60% su 5 PT - GR - FR - DE - UK   0% su 4 AT  36% su 11 BE  43% su 14 CA   0% su 3
+norm piccolo  tab 42 |  67% su 3 | parte forte -, no  67% su 3 | governava -, no  67% su 3 | 1-5  67% su 3, 6-10 -, 11+ -
+      IT - ES - PT - GR - FR - DE - UK - AT 100% su 2 BE   0% su 1 CA -
+hard grande   tab 42 |  40% su 78 | parte forte  58% su 26, no  31% su 52 | governava  38% su 24, no  41% su 54 | 1-5  47% su 17, 6-10  37% su 35, 11+  38% su 26
+      IT - ES  25% su 4 PT  40% su 10 GR - FR  71% su 7 DE - UK   0% su 4 AT  36% su 14 BE  20% su 15 CA  54% su 24
+hard medio    tab 33 |  26% su 82 | parte forte   0% su 3, no  27% su 79 | governava  20% su 5, no  26% su 77 | 1-5  32% su 34, 6-10  30% su 20, 11+  14% su 28
+      IT - ES   0% su 10 PT  20% su 5 GR - FR   0% su 8 DE  47% su 15 UK  36% su 11 AT   8% su 12 BE  53% su 15 CA   0% su 6
+hard piccolo  tab 25 |  15% su 13 | parte forte 100% su 1, no   8% su 12 | governava -, no  15% su 13 | 1-5  12% su 8, 6-10 -, 11+  20% su 5
+      IT   0% su 7 ES   0% su 1 PT - GR - FR - DE - UK - AT  50% su 4 BE   0% su 1 CA -
+== N elezioni 181 errori 0
+hard grande   tab 42 |  39% su 66 | parte forte  52% su 27, no  31% su 39 | governava  56% su 18, no  33% su 48 | 1-5  35% su 23, 6-10  46% su 26, 11+  35% su 17
+      IT - ES   0% su 2 PT   9% su 11 GR  67% su 3 FR  57% su 7 DE - UK   0% su 5 AT  46% su 13 BE   0% su 2 CA  57% su 23
+hard medio    tab 33 |  18% su 80 | parte forte  20% su 15, no  17% su 65 | governava  38% su 8, no  15% su 72 | 1-5  23% su 30, 6-10  19% su 21, 11+  10% su 29
+      IT - ES  14% su 7 PT  25% su 4 GR  33% su 9 FR   0% su 9 DE  27% su 15 UK  30% su 10 AT   0% su 4 BE  13% su 15 CA   0% su 7
+hard piccolo  tab 25 |  47% su 32 | parte forte 100% su 3, no  41% su 29 | governava 100% su 1, no  45% su 31 | 1-5  33% su 6, 6-10  46% su 13, 11+  54% su 13
+      IT - ES  33% su 6 PT - GR 100% su 3 FR - DE - UK - AT  83% su 12 BE   0% su 11 CA -

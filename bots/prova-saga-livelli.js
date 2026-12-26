@@ -18,4 +18,8 @@ ok('gli alleati si raffreddano',st.arc.all<=0&&st.norm.all>0,D.map(d=>d+' '+Math
 ok('all’opposizione passa',D.every(d=>st[d].p2<=st[d].p1-3.9),D.map(d=>d+' '+st[d].p1+'→'+st[d].p2).join(', '));
 via('UCD','norm',1);S.gov.pm='UCD';S.saga.pot={UCD:16};for(let i=0;i<400;i++)SAGA171.stanca();ok('non si scende nel nulla',SAGA171.quota('UCD')>.17,(SAGA171.quota('UCD')*100).toFixed(1)+'%');
 S.screen='gov';S.tab='pan';S.saga.pot={UCD:12};ok('si legge nel Quadro',/Stanchezza del potere/.test(renderGov()),'scheda');
+/* un partito medio: chi vince prova prima senza di lui (Normale e Difficile), ma se i numeri non bastano lo chiama lo stesso */
+const con=(d,r,S0)=>{via('UQ',d,1);Object.keys(S.seats).forEach(p=>S.seats[p]=S0[p]||0);S.cs155=.12;S.lastRes={t:S.t,nat:{}};S.saga.fuo={e:S.t,r};const x=aiCoalition('UCD',[]);return x?(/"UQ"/.test(JSON.stringify(x))?'dentro':'fuori'):'nessuno'};
+const MIN={UCD:230,UQ:80,US:70,FL:194},SOLI={UCD:230,UQ:80,FL:264};
+{const F=D.map(d=>con(d,0,MIN)),K=con('hard',.999,MIN),N=con('hard',0,SOLI),K2=con('hard',.999,SOLI);ok('un partito medio può restare fuori, solo in Normale e Difficile',F[2]==='fuori'&&F[3]==='fuori'&&F[0]==='dentro'&&F[1]==='dentro'&&K==='dentro',F.join(', ')+' · senza prova '+K);ok('se i numeri non bastano lo chiamano',N==='dentro'&&K2==='dentro',N+' / '+K2)}
 console.log('FALLITE',ko)})()`)
