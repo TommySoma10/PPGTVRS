@@ -121,7 +121,7 @@ const EV=A.leggi('sgch',`@1948|0|soc|Una rendita per tutti|L’assicurazione vec
 -Ancora no|-2|eu-3|rur+4 pen+2 stu-5 imp-3|A Ginevra gli affitti restano alti lo stesso.
 @2009|3|gov|Quattro minareti|In tutta la Svizzera i minareti sono quattro. Un’iniziativa vuole vietare il quinto. I sondaggi la danno perdente; sul manifesto le torri sembrano missili.|001
 -Campagna per il no|0|dem+.1 mi+1|stu+5 imp+3 rur-4|Cinquantasette per cento di sì. I sondaggisti spiegano che la gente si vergognava di rispondere.
--«Decida il popolo»|1|mi-2|cet+1 rur+2 stu-3|Decide.
+-«Decida il popolo»|1|mi-2|cet+1 rur+2 stu-3|Decide. Cinquantasette per cento di sì, e nessuno al governo ha un discorso pronto.
 -Sostenerla|1|mi-7 dem-.3|rur+6 pen+3 stu-7 imp-3|Il quinto minareto non si farà. Gli altri quattro diventano una meta turistica.
 @2014|0|est|Diciannovemila voti|Un’iniziativa contro l’«immigrazione di massa» è passata: cinquanta virgola tre. Chiede tetti per tutti, anche per gli europei. Con gli europei avete firmato che i tetti non ci sono, e il contratto si annulla tutto insieme.|011
 -Applicarla alla lettera|0|eu-10 gp-.12|rur+6 pen+2 imp-7 stu-5|Bruxelles chiude i fondi per la ricerca il lunedì. Gli ospedali contano gli infermieri: metà è di là dal confine.

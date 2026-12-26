@@ -16,7 +16,7 @@ const CH_=()=>dt().chi||{},conC=(k,id)=>CH_()[k+':'+id]||id,sigC=(k,c)=>{const X
 const refC=(k,c)=>{const z=sigC(k,c);return z==null?null:refP(k+':'+z)};
 const tr=(k,o)=>{if(!dt().chi)return o;const r={};Object.keys(o||{}).forEach(i=>r[conC(k,i)]=o[i]);return r};
 function pulisci(){if(!sporco)return;const c=C[sporco],p=J(puro(sporco));sporco=null;c.regions.forEach((r,i)=>{r.b=p.regions[i].b;r.seats=p.regions[i].seats;if(p.regions[i].sen!=null)r.sen=p.regions[i].sen});
- c.veto=p.veto;Object.assign(c.econ,p.econ);if(p.mon)c.mon=p.mon;else delete c.mon;c.gdp=p.gdp;c.cur=p.cur;c.name=p.name;['seats','seats2','est','sva'].forEach(k=>{if(p[k]==null)delete c[k];else c[k]=p[k]})}
+ c.veto=p.veto;Object.keys(c.econ).forEach(k=>{if(!(k in p.econ))delete c.econ[k]});Object.assign(c.econ,p.econ);if(p.mon)c.mon=p.mon;else delete c.mon;c.gdp=p.gdp;c.cur=p.cur;c.name=p.name;['seats','seats2','est','sva'].forEach(k=>{if(p[k]==null)delete c[k];else c[k]=p[k]})}
 /* valore di una tabella [[t,{…}],…] a una data, in proporzione tra i due punti vicini (geo = crescita composta) */
 function tra(T,t,geo){let i=0;while(i<T.length-1&&T[i+1][0]<=t)i++;const a=T[i],b=T[Math.min(i+1,T.length-1)],f=b[0]>a[0]?clamp((t-a[0])/(b[0]-a[0]),0,1):0,o={};
  Object.keys(a[1]).forEach(k=>{const x=a[1][k],y=b[1][k];o[k]=y==null||typeof x!=='number'?x:geo?x*Math.pow(y/x,f):lerp(x,y,f)});return o}

@@ -20180,7 +20180,7 @@ const CH_=()=>dt().chi||{},conC=(k,id)=>CH_()[k+':'+id]||id,sigC=(k,c)=>{const X
 const refC=(k,c)=>{const z=sigC(k,c);return z==null?null:refP(k+':'+z)};
 const tr=(k,o)=>{if(!dt().chi)return o;const r={};Object.keys(o||{}).forEach(i=>r[conC(k,i)]=o[i]);return r};
 function pulisci(){if(!sporco)return;const c=C[sporco],p=J(puro(sporco));sporco=null;c.regions.forEach((r,i)=>{r.b=p.regions[i].b;r.seats=p.regions[i].seats;if(p.regions[i].sen!=null)r.sen=p.regions[i].sen});
- c.veto=p.veto;Object.assign(c.econ,p.econ);if(p.mon)c.mon=p.mon;else delete c.mon;c.gdp=p.gdp;c.cur=p.cur;c.name=p.name;['seats','seats2','est','sva'].forEach(k=>{if(p[k]==null)delete c[k];else c[k]=p[k]})}
+ c.veto=p.veto;Object.keys(c.econ).forEach(k=>{if(!(k in p.econ))delete c.econ[k]});Object.assign(c.econ,p.econ);if(p.mon)c.mon=p.mon;else delete c.mon;c.gdp=p.gdp;c.cur=p.cur;c.name=p.name;['seats','seats2','est','sva'].forEach(k=>{if(p[k]==null)delete c[k];else c[k]=p[k]})}
 /* valore di una tabella [[t,{…}],…] a una data, in proporzione tra i due punti vicini (geo = crescita composta) */
 function tra(T,t,geo){let i=0;while(i<T.length-1&&T[i+1][0]<=t)i++;const a=T[i],b=T[Math.min(i+1,T.length-1)],f=b[0]>a[0]?clamp((t-a[0])/(b[0]-a[0]),0,1):0,o={};
  Object.keys(a[1]).forEach(k=>{const x=a[1][k],y=b[1][k];o[k]=y==null||typeof x!=='number'?x:geo?x*Math.pow(y/x,f):lerp(x,y,f)});return o}
@@ -22260,7 +22260,7 @@ const EV=A.leggi('sgch',`@1948|0|soc|Una rendita per tutti|L’assicurazione vec
 -Ancora no|-2|eu-3|rur+4 pen+2 stu-5 imp-3|A Ginevra gli affitti restano alti lo stesso.
 @2009|3|gov|Quattro minareti|In tutta la Svizzera i minareti sono quattro. Un’iniziativa vuole vietare il quinto. I sondaggi la danno perdente; sul manifesto le torri sembrano missili.|001
 -Campagna per il no|0|dem+.1 mi+1|stu+5 imp+3 rur-4|Cinquantasette per cento di sì. I sondaggisti spiegano che la gente si vergognava di rispondere.
--«Decida il popolo»|1|mi-2|cet+1 rur+2 stu-3|Decide.
+-«Decida il popolo»|1|mi-2|cet+1 rur+2 stu-3|Decide. Cinquantasette per cento di sì, e nessuno al governo ha un discorso pronto.
 -Sostenerla|1|mi-7 dem-.3|rur+6 pen+3 stu-7 imp-3|Il quinto minareto non si farà. Gli altri quattro diventano una meta turistica.
 @2014|0|est|Diciannovemila voti|Un’iniziativa contro l’«immigrazione di massa» è passata: cinquanta virgola tre. Chiede tetti per tutti, anche per gli europei. Con gli europei avete firmato che i tetti non ci sono, e il contratto si annulla tutto insieme.|011
 -Applicarla alla lettera|0|eu-10 gp-.12|rur+6 pen+2 imp-7 stu-5|Bruxelles chiude i fondi per la ricerca il lunedì. Gli ospedali contano gli infermieri: metà è di là dal confine.
