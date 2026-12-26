@@ -22,4 +22,7 @@ S.screen='gov';S.tab='pan';S.saga.pot={UCD:12};ok('si legge nel Quadro',/Stanche
 const con=(d,r,S0)=>{via('UQ',d,1);Object.keys(S.seats).forEach(p=>S.seats[p]=S0[p]||0);S.cs155=.12;S.lastRes={t:S.t,nat:{}};S.saga.fuo={e:S.t,r};const x=aiCoalition('UCD',[]);return x?(/"UQ"/.test(JSON.stringify(x))?'dentro':'fuori'):'nessuno'};
 const MIN={UCD:230,UQ:80,US:70,FL:194},SOLI={UCD:230,UQ:80,FL:264};
 {const F=D.map(d=>con(d,0,MIN)),K=con('hard',.999,MIN),N=con('hard',0,SOLI),K2=con('hard',.999,SOLI);ok('un partito medio può restare fuori, solo in Normale e Difficile',F[2]==='fuori'&&F[3]==='fuori'&&F[0]==='dentro'&&F[1]==='dentro'&&K==='dentro',F.join(', ')+' · senza prova '+K);ok('se i numeri non bastano lo chiamano',N==='dentro'&&K2==='dentro',N+' / '+K2)}
+/* Svizzera (v173): il collegio lo guida il primo per seggi, da Normale in su; negli scenari singoli come prima */
+{const G=(d,saga)=>{SETUP.diff=d;if(saga){act('saga171','CH');SETUP.pid='UDC';act('start')}else newGame('CH1947','UDC','now');S.diff=d;S.modal=null;S.queue=[];['PSS','PLR','CEN','UDC','AdI'].forEach((p,i)=>S.seats[p]=[56,47,43,22,7][i]);startFormation();return S.gov.pm+(S.gov.pm==='UDC'||S.gov.cab.includes('UDC')?' dentro':' fuori')};
+ const A=['arc','easy','norm','hard'].map(d=>G(d,1)),B=G('hard',0);ok('Svizzera: chi guida',A[0]==='UDC dentro'&&A[1]==='UDC dentro'&&A[2]==='PSS dentro'&&A[3]==='PSS dentro'&&B==='UDC dentro',A.join(', ')+' · scenario singolo '+B)}
 console.log('FALLITE',ko)})()`)

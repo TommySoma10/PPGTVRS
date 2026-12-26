@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 172** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 173** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -698,6 +698,15 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Corretto anche nella storia italiana:** scegliendo di confluire in un altro partito la finestra si rompeva; e un partito senza seggi poteva chiudere dentro un partito che esiste in una sola regione.
 - **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.
+
+## v173 — La storia lunga: Svizzera, Danimarca, Repubblica Ceca
+
+- **Svizzera dal 1947, Danimarca dal 1945, Repubblica Ceca dal 1990**, fino a oggi (`more182.js`, `more183.js`, `more184.js`): 65 passaggi della vita dei partiti e 79 momenti d'epoca con tre scelte ciascuno.
+- **Tre scenari nuovi**, giocabili anche da soli: Svizzera 1947, Danimarca 1945, Repubblica Ceca 1990.
+- **Svizzera:** il governo è dei primi quattro partiti. Finora chi giocava lo guidava appena entrava tra i quattro, anche col 12%; nella storia lunga, in Normale e Difficile, lo guida il primo per seggi e gli altri tre hanno i loro ministri (`more110.js`). In Facile e Arcade, e negli scenari svizzeri singoli, resta come prima.
+- **Danimarca:** la firma del patto atlantico nel 1949 è una scelta; ingresso in Europa nel 1973; la corona resta. **Repubblica Ceca:** NATO nel 1999, Unione europea nel 2004; la corona resta (`noeuro` in `more171.js`: l'euro non arriva da solo, si può chiedere da Esteri).
+- **Monete dell'epoca:** franchi, corone danesi, corone cecoslovacche.
+- Prove aggiornate: `prova-saga`, `prova-saga-dati`, `prova-saga-isola`, `prova-saga-livelli` (chi guida in Svizzera). Misure: `bots/misura-v173-saga.txt`.
 
 ## v172 — La storia lunga: Austria, Belgio, Canada
 

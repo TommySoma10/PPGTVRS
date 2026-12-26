@@ -1,0 +1,30 @@
+Storia lunga v173: Svizzera, Danimarca, Repubblica Ceca. Traguardi di quote.js a ogni elezione, giocatore 'ragiona', ritmo settimanale, una partita per partito.
+VALORI PUBBLICATI: R tutta, e di Q solo Danimarca e Repubblica Ceca (codice identico per loro). Q svizzera = prima della regola sul primo partito.
+ATTENZIONE: Q e R sommate senza la Svizzera di Q danno la tabella in VALUTAZIONE.md.
+
+== R elezioni 181 errori 0
+norm grande   tab 58 |  69% su 42 | parte forte  78% su 18, no  62% su 24 | governava  81% su 27, no  47% su 15 | 1-5  67% su 21, 6-10  70% su 10, 11+  73% su 11
+      IT - ES - PT - GR - FR - DE - UK - AT - BE - CA - CH  83% su 23 DK  50% su 6 CZ  54% su 13
+norm medio    tab 50 |  89% su 45 | parte forte 100% su 27, no  72% su 18 | governava 100% su 3, no  88% su 42 | 1-5  75% su 8, 6-10  89% su 19, 11+  94% su 18
+      IT - ES - PT - GR - FR - DE - UK - AT - BE - CA - CH 100% su 37 DK  33% su 6 CZ  50% su 2
+norm piccolo  tab 42 |  25% su 4 | parte forte -, no  25% su 4 | governava   0% su 1, no  33% su 3 | 1-5 100% su 1, 6-10   0% su 1, 11+   0% su 2
+      IT - ES - PT - GR - FR - DE - UK - AT - BE - CA - CH - DK   0% su 3 CZ 100% su 1
+hard grande   tab 42 |  47% su 47 | parte forte  42% su 26, no  52% su 21 | governava  53% su 19, no  43% su 28 | 1-5  37% su 19, 6-10  40% su 15, 11+  69% su 13
+      IT - ES - PT - GR - FR - DE - UK - AT - BE - CA - CH  48% su 29 DK  38% su 13 CZ  60% su 5
+hard medio    tab 33 |  58% su 38 | parte forte  47% su 15, no  65% su 23 | governava  40% su 5, no  61% su 33 | 1-5  70% su 10, 6-10  62% su 13, 11+  47% su 15
+      IT - ES - PT - GR - FR - DE - UK - AT - BE - CA - CH  70% su 27 DK   0% su 2 CZ  33% su 9
+hard piccolo  tab 25 |  50% su 4 | parte forte  33% su 3, no 100% su 1 | governava -, no  50% su 4 | 1-5 100% su 1, 6-10   0% su 2, 11+ 100% su 1
+      IT - ES - PT - GR - FR - DE - UK - AT - BE - CA - CH  33% su 3 DK - CZ 100% su 1
+== Q elezioni 270 errori 0
+norm grande   tab 58 |  67% su 43 | parte forte  81% su 27, no  44% su 16 | governava  85% su 27, no  38% su 16 | 1-5  87% su 23, 6-10  56% su 9, 11+  36% su 11
+      IT - ES - PT - GR - FR - DE - UK - AT - BE - CA - CH 100% su 10 DK  71% su 17 CZ  44% su 16
+norm medio    tab 50 |  58% su 76 | parte forte  71% su 21, no  53% su 55 | governava  74% su 34, no  45% su 42 | 1-5  56% su 18, 6-10  58% su 31, 11+  59% su 27
+      IT - ES - PT - GR - FR - DE - UK - AT - BE - CA - CH  87% su 31 DK  43% su 21 CZ  33% su 24
+norm piccolo  tab 42 |  46% su 13 | parte forte  56% su 9, no  25% su 4 | governava   0% su 1, no  50% su 12 | 1-5  25% su 4, 6-10 100% su 2, 11+  43% su 7
+      IT - ES - PT - GR - FR - DE - UK - AT - BE - CA - CH  25% su 4 DK  75% su 4 CZ  40% su 5
+hard grande   tab 42 |  60% su 40 | parte forte  63% su 35, no  40% su 5 | governava  73% su 22, no  44% su 18 | 1-5  79% su 19, 6-10  47% su 15, 11+  33% su 6
+      IT - ES - PT - GR - FR - DE - UK - AT - BE - CA - CH 100% su 6 DK  60% su 25 CZ  33% su 9
+hard medio    tab 33 |  37% su 63 | parte forte  42% su 19, no  34% su 44 | governava  65% su 23, no  20% su 40 | 1-5  32% su 22, 6-10  50% su 24, 11+  24% su 17
+      IT - ES - PT - GR - FR - DE - UK - AT - BE - CA - CH  75% su 20 DK  13% su 15 CZ  21% su 28
+hard piccolo  tab 25 |  37% su 27 | parte forte  67% su 6, no  29% su 21 | governava 100% su 1, no  35% su 26 | 1-5   0% su 4, 6-10  40% su 5, 11+  44% su 18
+      IT - ES - PT - GR - FR - DE - UK - AT - BE - CA - CH  53% su 15 DK  40% su 5 CZ   0% su 7

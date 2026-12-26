@@ -219,6 +219,18 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 173
+Storia lunga estesa a Svizzera, Danimarca e Repubblica Ceca. Verifica dei valori pubblicati: 24 partite, 361 elezioni, 0 errori. Percentuali di chi ragiona, tra parentesi la tabella:
+
+| Livello | Grande guida | Medio al governo | Piccolo cresce |
+|---|---|---|---|
+| Normale | 64 (58) su 75 | 63 (50) su 90 | 46 (42), solo 13 elezioni |
+| Difficile | 49 (42) su 81 | 37 (33) su 81 | 25 (25), solo 16 elezioni |
+
+**Differenze forti tra Paesi.** In Svizzera un partito medio è quasi sempre al governo (100 in Normale, 70 in Difficile), com'è nella realtà: entrano i primi quattro. In Danimarca e Repubblica Ceca è più difficile della tabella (Normale 41 e 35, Difficile 12 e 24). Un partito svizzero grande in Normale guida 83 volte su 100: più della tabella. Prima della nuova regola era 100 in tutti e due i livelli.
+
+**Limiti:** una partita per partito e livello. Arcade e Facile non misurati in questi tre Paesi, e nemmeno la scalata. Molti dettagli degli eventi vengono dalla memoria. Svizzera: seggi per regione con le proporzioni di oggi. Repubblica Ceca: fino al 1992 si guarda solo il parlamento ceco, non quello federale.
+
 ## Stato alla versione 172
 Storia lunga estesa ad Austria, Belgio e Canada. I partiti medi entravano troppo spesso al governo (in Difficile 58 volte su 100, tabella 33): ora chi vince prova spesso a fare a meno di loro. Verifica dei valori pubblicati: 20 partite, 302 elezioni, 0 errori. Tra parentesi la tabella:
 

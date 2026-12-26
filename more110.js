@@ -11,9 +11,9 @@ const calm=()=>{if(S.gov)govPartners().forEach(p=>S.gov.psat[p]=Math.max(70,S.go
 const _sf=startFormation;
 startFormation=function(ex){
  if(!coll())return _sf.apply(this,arguments);
- const t=top4(),pm=t.includes(S.me)?S.me:t[0];S.presNote=null;S.form=null;
+ const t=top4(),pm=t.includes(S.me)&&!(S.saga&&(S.diff==='norm'||S.diff==='hard'))?S.me:t[0];/* v173: nella storia lunga, da Normale in su, il collegio lo guida il primo partito */S.presNote=null;S.form=null;
  const nat=computeShares().nat;S.chF=[...t].sort((a,b)=>(nat[b]||0)-(nat[a]||0));formGov(pm,t.filter(p=>p!==pm),[]);calm();
- if(S.modal&&S.modal.kick==='Giuramento')S.modal.tx='Il Parlamento elegge il governo collegiale secondo la formula proporzionale: entrano '+t.map(pn).join(', ')+'. '+(t.includes(S.me)?'Il tuo partito è dentro.':'Il tuo partito resta fuori: servono più seggi per entrare tra i primi quattro.')};
+ if(S.modal&&S.modal.kick==='Giuramento')S.modal.tx='Il Parlamento elegge il governo collegiale secondo la formula proporzionale: entrano '+t.map(pn).join(', ')+'. '+(t.includes(S.me)?(pm===S.me?'Il tuo partito è dentro.':'Il tuo partito è dentro con i suoi ministri; il collegio lo guida '+pn(pm)+', che ha più seggi.'):'Il tuo partito resta fuori: servono più seggi per entrare tra i primi quattro.')};
 const _ic=initConst;
 initConst=function(){_ic.apply(this,arguments);if(CID()==='CH'){S.const.dir=true;S.const.dd=true}};
 const _ng=newGame;

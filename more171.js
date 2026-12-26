@@ -224,6 +224,7 @@ endQuarter=function(){const s=sg();if(!s)return _eq.apply(this,arguments);let r;
  try{scena();if(S.screen==='gov'||S.screen==='ai'){capitolo();camere();passo()}}catch(e){console.log('171a',e.message)}
  /* la legge elettorale cambia alle date della storia, non per capriccio di un governo altrui */
  const ek=CID(),eo=ELOPT[ek],fr=S.t<0&&eo&&!(S.gov&&S.gov.pm===S.me);if(fr)ELOPT[ek]=[S.elaw];
+ if(dt().noeuro&&!S.eurNo&&!isEuro())S.eurNo=1;/* corona danese e ceca: l'euro si può chiedere da Esteri, non arriva da solo */
  if(dt().euro&&S.t<Q(dt().euro,0)-1&&!S.eurNo){S.eurNo=1;s.euF=1}else if(s.euF&&S.t>=Q(dt().euro,0)-1){delete S.eurNo;s.euF=0}
  try{r=_eq.apply(this,arguments)}finally{if(fr)ELOPT[ek]=eo}
  try{if(sg()&&!S.over){scena();if(S.screen==='gov'||S.screen==='ai'){vento();volti();guida();sbiadisce();if(S.t<0)zoccolo();stanca();memoria();if(S.t<0)assorbi()}econDerived()}}catch(e){console.log('171b',e.message)}

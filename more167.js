@@ -579,7 +579,7 @@ window.FX166=(fx,gr,f)=>{f=f==null?1:f;String(fx||'').trim().split(/\s+/).forEac
   let m=x.match(/^t([-.\d]+)x(\d+)$/);if(m){tempCost(+m[1]*f,+m[2]);return}m=x.match(/^([a-z]+)([-+][.\d]+)$/);if(!m||!A[m[1]])throw new Error('effetto '+x);A[m[1]](+m[2]*f)});
  const o={};String(gr||'').trim().split(/\s+/).forEach(x=>{if(!x)return;const m=x.match(/^([a-z]{3})([-+][.\d]+)$/);if(!m||!GR[m[1]])throw new Error('gruppo '+x);o[m[1]]=+m[2]*f});if(Object.keys(o).length)satG(o)};
 const GR={};'gio stu cet lav pen rur imp dip pre agr'.split(' ').forEach(k=>GR[k]=1);
-const NOW={19471:0,19860:0,19861:/^(US|CA|JP|DE)/,19893:/^(US|CA|JP|DE)/,19502:/^(US|CA)/,19793:/^(US|UK)/,19902:/^US/,19961:/^(US|JP|UK|CA)/,19741:/^(US|BE|CA)/,20012:/^(US|JP)/,20031:/^(CA|CN)/,20101:/^(US|CA|JP)/,20110:/^JP/,20132:/^US/,20152:/^(US|CA|JP|UK|AT)/,20161:/^(US|CA|JP|UK|NO|CH)/,20191:/^SE/};
+const NOW={19471:0,19860:0,19861:/^(US|CA|JP|DE)/,19893:/^(US|CA|JP|DE)/,19502:/^(US|CA)/,19793:/^(US|UK)/,19902:/^US/,19961:/^(US|JP|UK|CA)/,19741:/^(US|BE|CA|DK)/,20012:/^(US|JP)/,20031:/^(CA|CN)/,20101:/^(US|CA|JP)/,20110:/^JP/,20132:/^US/,20152:/^(US|CA|JP|UK|AT|DK|CZ)/,20161:/^(US|CA|JP|UK|NO|CH)/,20191:/^SE/};
 const L=[];let q=null;RAW.split('\n').forEach(r=>{const f=r.slice(1).split('|');if(r[0]==='@'){const y=+f[1],ai=f[6];q={id:'st_'+f[0].replace('*','w')+'_'+y+f[2],sc:f[0],y,t:(y-2026)*4+ +f[2],cat:f[3],n:f[4],x:f[5],no:f[0]==='*'?NOW[f[1]+f[2]]||null:null,ai:p=>+ai[p.e<-2?0:p.e>2?2:1],ch:[]};L.push(q)}
  else q.ch.push([f[0],+f[1],()=>{FX166(f[2],f[3]);return f[4]}])});
 /* tre referendum veri: il risultato di allora è il punto di partenza, ma conta chi fa campagna e quanti voti ha */
