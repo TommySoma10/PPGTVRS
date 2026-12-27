@@ -28,7 +28,7 @@ const R=[
 ['moschee','Controlli sui luoghi di culto','Trasparenza sui finanziamenti esteri e regole per i ministri di culto.','AT:2015=Legge sull’Islam;FR:2021=Legge sui princìpi della Repubblica'],
 ['ergastolo','Nessun ergastolo','La pena massima è di 25 anni.','PT:<1900'],
 /* sicurezza e giustizia */
-['servmil','Leva obbligatoria','I giovani svolgono il servizio militare o, se obiettori, quello civile.','FI:<1950;DK:<1950;GR:<1950;AT:1955;SE:2017;NO:<1950'],
+['servmil','Leva obbligatoria','I giovani svolgono il servizio militare o, se obiettori, quello civile.','FI:<1950;DK:<1950;GR:<1950;AT:1955;SE:2017;NO:<1950;NL:<1950-1997;PL:<1950-2009'],
 ['legdifesa','Legittima difesa in casa','La difesa in casa propria è considerata sempre proporzionata.','IT:2019'],
 ['braccial','Braccialetto elettronico per chi perseguita','Controllo a distanza di chi ha un divieto di avvicinamento.','ES:2009;IT:2023;CZ:2018;RO:2022'],
 ['castraz','Trattamento farmacologico per i reati sessuali','Il giudice può disporlo dopo la pena.','PL:2010'],
@@ -99,7 +99,7 @@ const R=[
 ['previdenza','Iscrizione automatica al fondo pensione','Una quota della paga va alla pensione integrativa, salvo rinuncia.','NL:<1960=Fondi pensione di categoria;DK:<1995=Pensioni integrative contrattuali;UK:2012;PL:2019;US:2025;IE:2026;IT:2026'],
 /* sociale, scuola, salute */
 ['reddito','Reddito minimo','Un sostegno per chi è sotto la soglia di povertà.','JP:1950;CA:1966;NL:1965;BE:1974;DK:1974;AT:<1976;IE:1977;SE:1982;FI:1984;FR:1988;PT:1996;PL:2004;DE:2005;UK>1;GR:2017;ES>3;NO:1965;CZ:<1995;RO:2001',{rn:'Reddito minimo più alto'}],
-['univ','Università senza rette o quasi','Chi studia non paga, oppure non paga sotto una soglia di reddito.','SE:<1950;DK:<1950;FI:<1975;GR:1964;PL:1997;AT:2009;DE:2014;IT:2017=Esenzione dalle tasse universitarie per redditi bassi;NO:<1970;CZ:<1991;RO:<1990=Posti all’università pagati dallo Stato'],
+['univ','Università senza rette o quasi','Chi studia non paga, oppure non paga sotto una soglia di reddito.','SE:<1950;DK:<1950;FI:<1975;GR:1964;PL:<1970;AT:2009;DE:2014;IT:2017=Esenzione dalle tasse universitarie per redditi bassi;NO:<1970;CZ:<1991;RO:<1990=Posti all’università pagati dallo Stato'],
 ['librigratis','Libri scolastici gratuiti','La scuola fornisce i libri nell’età dell’obbligo.','UK:<1950;US!:<1950;SE:<1970;FI:<1970;DK:<1970;GR:<1970;JP:1963;FR:<1980;NL:2009;PL:2014;PT:2019;IE:2023;NO:<1970;CZ:<1960;RO:<1990'],
 ['mensa','Mensa scolastica gratuita','Un pasto caldo gratuito per ogni alunno.','FI:1948;SE:1997'],
 ['tempopieno','Scuola fino al pomeriggio','Le primarie coprono anche il pomeriggio, con mensa o attività.','FR:<1950;UK:<1950;US:<1950;JP:<1950;BE:<1950;PT:2006;DE:2026'],

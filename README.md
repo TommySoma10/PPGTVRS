@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 174** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 175** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -698,6 +698,19 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Corretto anche nella storia italiana:** scegliendo di confluire in un altro partito la finestra si rompeva; e un partito senza seggi poteva chiudere dentro un partito che esiste in una sola regione.
 - **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.
+
+## v175 — Storia lunga: Paesi Bassi, Norvegia, Polonia
+
+- **Paesi Bassi dal 1946, Norvegia dal 1945, Polonia dal 1991**, fino a oggi (`more190.js`, `more191.js`, `more192.js`): 79 passaggi della vita dei partiti e 66 momenti d'epoca con tre scelte ciascuno.
+- **Tre scenari nuovi**, giocabili anche da soli: Paesi Bassi 1946, Norvegia 1945, Polonia 1991 (tredici liste, compresa quella degli amici della birra).
+- **Paesi Bassi:** la Camera passa da 100 a 150 seggi nel 1956; NATO nel 1949, Comunità europea nel 1958, euro nel 1999. **Norvegia:** leggi elettorali del 1945, 1953 e 1989; sull'Europa decide il referendum del 1994. **Polonia:** nessuna soglia nel 1991, soglia del 5% dal 1993; NATO nel 1999, Unione europea nel 2004.
+- **Monete dell'epoca:** fiorini, corone, vecchi złoty fino al 1994 e nuovi dal 1995 (diecimila per uno).
+- **Tassi polacchi** (`more171.js`): partendo dall'inflazione al 60% del 1991, il costo del debito restava al 19% anche nel 2005; ora scende con gli anni.
+- **Coalizioni olandesi** (`more171.js`): nella storia lunga chi riceve l'incarico cerca prima una maggioranza vera, e se un alleato esce e i seggi non bastano il governo cade. Guidando un partito piccolo i governi di minoranza passano da 11 su 40 a 0 su 42.
+- **Leggi in vigore:** la leva obbligatoria non manca più negli scenari olandesi fino al 1997 e in quelli polacchi fino al 2009; università polacca gratuita anche prima del 1997.
+- **Temi del dibattito con il nome della loro epoca**, in tutti gli scenari storici: nel 1946 si parla di «Energia e materie prime», non di «Clima ed energia».
+- **Difficoltà:** in questi tre Paesi i grandi partiti hanno alleati più esigenti, i medi entrano più spesso al governo (`fatica` nei tre moduli).
+- Misure: `bots/misura-v175-saga.txt`.
 
 ## v174 — Leggi, economia e storia lunga di Finlandia, Irlanda, Giappone
 

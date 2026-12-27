@@ -219,6 +219,22 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 175
+Storia lunga estesa a Paesi Bassi, Norvegia, Polonia.
+
+**Difficoltà nei tre Paesi.** Partite mai usate per tarare quei valori: 12 in Normale (180 elezioni) e 12 in Difficile (181), 0 errori. Tra parentesi la tabella:
+
+| Livello | Grande guida | Medio al governo | Piccolo cresce |
+|---|---|---|---|
+| Normale | 51 (58) su 76 | 53 (50) su 94 | solo 10 elezioni |
+| Difficile | 42 (42) su 103 | 33 (33) su 67 | solo 7 elezioni |
+
+Prima della taratura i grandi erano a 69 e 53, i medi a 47 e 27. In Polonia i grandi in Normale restano a 41 su 27: poche elezioni, ma da tenere d'occhio. Non misurati qui: Arcade, Facile, scalata.
+
+**Difetti trovati giocando le storie lunghe.** Il costo del debito polacco restava al 19% nel 2005 (ora 6). In Olanda, guidando un partito piccolo, 11 governi su 40 erano di minoranza, ora 0 su 42. Se invece guidi un partito che serve ai numeri e dici sempre di no, ne nascono ancora (8 su 20).
+
+**Fonti.** Percentuali di voto delle elezioni prese da Wikipedia; date ed episodi principali degli eventi controllati lì, con quattro correzioni. A memoria restano dettagli degli eventi, date di alcuni leader, PIL e cambi degli anni Quaranta e Cinquanta.
+
 ## Stato alla versione 174
 Leggi ed economia riviste; storia lunga estesa a Finlandia, Irlanda e Giappone.
 

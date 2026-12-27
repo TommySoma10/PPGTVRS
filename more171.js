@@ -32,8 +32,8 @@ function scena(){const s=sg();if(!s||!C[S.cid]){pulisci();return}
  ['seats','seats2','est','sva'].forEach(k=>{if(sz[k]!=null)c[k]=sz[k]});
  const V={...(d.veti?J(d.veti):{}),...tr(S.cid,J(p.veto))};if(d.chi)Object.keys(V).forEach(k=>V[k]=V[k].map(x=>x==='*'?x:conC(S.cid,x)));S.plist.forEach(x=>{const k=conc(x);if(k!==x&&V[k]&&!V[x])V[x]=V[k]});Object.keys(V).forEach(k=>{S.plist.forEach(x=>{const z=conc(x);if(z!==x&&V[k].includes(z)&&!V[k].includes(x))V[k].push(x)})});c.veto=V;
  if(d.nome)c.name=d.nome;
- if(S.t<0){Object.assign(c.econ,tra(econT(d),S.t))}
- if(d.mon&&S.t<0){const m=tra(d.mon,S.t,1),eu=isEuro();const base=p.mon||d.monB;if(p.mon||!eu)c.mon={...base,k:m.k,gdp:Math.round(m.gdp)}}
+ if(S.t<0){Object.assign(c.econ,tra(econT(d),S.t));/* v175: dove i tassi di partenza sono da inflazione altissima, il livello di riferimento scende con gli anni */if(d.tassi&&S.cid===d.cap[0][0])Object.assign(c.econ,tra(d.tassi.map(([y,base,pol])=>[Q(y),{base,pol}]),S.t))}
+ if(d.mon&&S.t<0){const m=tra(d.mon,S.t,1),eu=isEuro();const base=d.monC&&d.monC()||p.mon||d.monB;if(p.mon||!eu)c.mon={...base,k:m.k,gdp:Math.round(m.gdp)}}
  if(window.MON135)MON135.sync()}
 /* un partito senza dati in questo capitolo tiene il radicamento dell'ultimo in cui c'era */
 function radici(x,r){const d=dt(),k=conc(x),L=d.cap.map(z=>z[0]);let i=L.indexOf(S.cid);for(let n=1;n<L.length;n++)for(const j of [i-n,i+n]){if(!L[j])continue;const q=puro(L[j]).regions.find(z=>z.id===r),z=q&&q.b&&tr(L[j],q.b)[k];if(z!=null)return z}return null}
@@ -202,6 +202,12 @@ function vento(){const d=dt(),s=sg(),n=computeShares().nat,B=bersagli(S.t),ids=S
  ids.forEach(p=>{if(p===S.me)return;const v=T[p]/ot*(1-io);S.P[p].base+=clamp(.1*Math.log(v/Math.max(n[p],1e-4)),-.2,.2)});
  /* le basi non scivolano tutte insieme nel tempo */
  const m=ids.reduce((a,p)=>a+S.P[p].base,0)/ids.length;if(Math.abs(m)>.5)S.plist.forEach(p=>S.P[p].base-=m)}
+/* v175: dove si governa solo in coalizione, se un alleato se ne va e i seggi non bastano più il governo cade */
+let uscita=0;const _plM=partnerLeaves;partnerLeaves=function(){uscita++;try{return _plM.apply(this,arguments)}finally{uscita--}};
+/* e chi riceve l’incarico cerca prima una maggioranza vera: il governo di minoranza nasce solo se non la trova nessuno di quelli che vengono dopo */
+const _aiM=aiCoalition;aiCoalition=function(f,ex){if(uscita||!S||!S.gov&&!S.form||!sg()||!dt().maggioranza||S.const&&S.const.head==='pres')return _aiM.apply(this,arguments);const vera=x=>{uscita++;try{return _aiM.call(this,x,ex)}finally{uscita--}};const r=vera(f);if(r)return r;const F=S.form;if(F&&F.order&&F.order.slice(F.i+1).some(x=>x!==S.me&&S.P[x]&&vera(x)))return null;return _aiM.apply(this,arguments)};
+const _cfM=confidence;confidence=function(f,cab,sup){const r=_cfM.apply(this,arguments);if(!uscita||r.pres||!r.pass||!sg()||!dt().maggioranza||r.ch&&!r.ch.length)return r;return [f,...(cab||[]),...(sup||[])].reduce((a,p)=>a+(S.seats[p]||0),0)>=majority()?r:{...r,pass:false}};
+
 /* ---------- 6) il capitolo nuovo ---------- */
 /* chi manca perché la tua storia è diversa non ricompare da solo */
 const visto=k=>{const v=dt().voti.find(x=>x[1][k]!=null);return !!v&&S.t-v[0]>16};
@@ -311,3 +317,7 @@ window.SAGA171={stanca,DATI,refC,conC,sigC,Q,loc,conc,quota,metti,sg,scena,pulis
  leggi:(pre,raw,X)=>{const L=[];let q=null;raw.trim().split('\n').forEach(r=>{const f=r.slice(1).split('|');if(r[0]==='@'){const ai=f[5];q={id:pre+f[0]+f[1]+(L.some(z=>z.id===pre+f[0]+f[1])?'b':''),y:+f[0],t:Q(+f[0],+f[1]),cat:f[2],n:f[3],x:f[4],ai:p=>+ai[p.e<-2?0:p.e>2?2:1],ch:[]};L.push(q)}
   else{const id=q.id,i=q.ch.length;q.ch.push([f[0],+f[1],()=>{const pu=/(?:^|\s)pul([-+][.\d]+)/.exec(f[2]||'');if(pu&&S.saga)S.saga.pul=(S.saga.pul||0)+ +pu[1];FX166((f[2]||'').replace(/(^|\s)pul[-+][.\d]+/,''),f[3]);const z=X&&X[id+':'+i];const o=z&&z();return typeof o==='string'?o:f[4]}])}});return L}};
 })();
+
+/* v175: i temi del dibattito hanno il nome della loro epoca (nel 1946 nessuno parlava di clima) */
+(function(){const N={2:[[1975,'Frontiere e migrazioni']],4:[[1965,'Diritti e costumi']],5:[[1950,'Politica estera'],[1958,'Europa e alleanze']],6:[[1975,'Energia e materie prime'],[1990,'Energia e ambiente']]};
+Object.keys(N).forEach(i=>{const a=AGENDA[i];if(!a)return;const oggi=a[0];Object.defineProperty(a,0,{configurable:true,enumerable:true,get:()=>{const y=S&&typeof S.t==='number'?2026+S.t/4:2026,x=N[i].find(z=>y<z[0]);return x?x[1]:oggi}})})})();

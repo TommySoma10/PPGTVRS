@@ -1,5 +1,7 @@
 /* ===== v156: Norvegia — dati del Paese (via mkCountry). Risultati e seggi del voto dell'8 settembre 2025, sondaggi di dicembre 2026 ===== */
 ELAWS.nor={name:'Proporzionale con seggi di livellamento',desc:'Modello norvegese: 150 seggi si assegnano nelle 19 contee con il Sainte-Laguë modificato, senza soglia; altri 19 riequilibrano il risultato, ma solo tra i partiti che superano il 4% nel Paese. Chi resta sotto può vincere qualche seggio locale.',uni:0,thr:0,method:'ste',pr:'district',ds:9,lev:1};
+ELAWS.no45={name:'Proporzionale D’Hondt nelle contee',desc:'La legge norvegese fino al 1949: seggi divisi contea per contea con il D’Hondt, senza soglia né recupero. Chi è forte ovunque prende molti più seggi che voti.',uni:0,thr:0,method:'dhondt',pr:'district',ds:7};
+ELAWS.no53={name:'Sainte-Laguë modificato nelle contee',desc:'La legge norvegese dal 1953 al 1985: seggi divisi contea per contea, senza soglia, con un metodo che aiuta i partiti medi. Nessun seggio di livellamento.',uni:0,thr:0,method:'ste',pr:'district',ds:7};
 ELAWS.nor93={...ELAWS.nor,name:'Proporzionale con otto seggi di livellamento',desc:'Modello norvegese degli anni Novanta: 157 seggi nelle contee con il Sainte-Laguë modificato, senza soglia, e solo otto di livellamento per chi supera il 4%.',levn:8};
 mkCountry('NO',{
  core:{name:'Norvegia',short:'Storting',chamber:'Storting',seats:169,gdp:5400,instab:1.05,rating:0,elaw:'nor',thr:.04,term:4,elecT:14,pmTitle:'Primo Ministro',cur:'kr',euro:false,
