@@ -709,6 +709,7 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Legge di bilancio negli scenari storici** (`build68.py`): prima del 2026 il gioco non riconosceva l'autunno e la sessione di bilancio non si apriva mai, in nessuno scenario storico né nella storia lunga. Ora si apre ogni autunno; se la manovra non passa scatta l'esercizio provvisorio, come nelle partite di oggi. Prova: `bots/prova-bilancio-storico.js`.
 - **Referendum negli scenari storici:** quelli chiesti prima del 2026 finivano in calendario per la primavera del 2026; ora si vota la primavera seguente.
 - **Governi tecnici:** due partite su 432 si interrompevano con un errore quando un evento toccava il carisma di un governo senza partito; corretto.
+- **Partiti medi** (`more171.js`): partendo da un anno a scelta entravano al governo troppo di rado; ora 43% in Normale e 30% in Difficile (prima 37 e 21).
 - Restano spenti prima del 2026, perché parlano di oggi: Consigli europei, vertici NATO e G7, stoccaggi di gas, elezioni comunali, giudizi delle agenzie di rating.
 - Prove nuove: `bots/prova-saga-anni.js` (ogni partenza contro i libri, più partite giocate), `bots/prova-anni-schermo.js` (telefono), `bots/quote-anni.js` (difficoltà). Misure: `bots/misura-v176-anni.txt`.
 

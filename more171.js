@@ -180,7 +180,8 @@ const sbiadisce=()=>{const k=liv().mem;Object.keys(S.rel).forEach(p=>S.rel[p]=cl
    io = quanto pesa su di te, lui = quanto pesa sull'avversario che governa mentre tu insegui, all e alt = quanto si raffreddano i tuoi alleati e i loro, rim = quanto rende la campagna a un partito che è stato grande e oggi è piccolo, med = diffidenza verso un partito medio che vuole entrare al governo, fuori = quante volte chi forma il governo prova prima una maggioranza senza di lui */
 const STANCA=window.STANCA171={arc:{io:0,lui:.01,all:0,alt:0,rim:1,med:0},easy:{io:.012,lui:.02,all:8,alt:8,rim:1,med:0},norm:{io:.04,lui:.03,all:42,alt:24,rim:1.6,med:13,fuori:.4},hard:{io:.044,lui:.017,all:42,alt:4,rim:1.4,med:11,fuori:.6}};
 /* v174: un Paese può avere i suoi valori (dove i grandi partono fortissimi e restano in testa) */
-function stk(){const a=STANCA[S.diff]||STANCA.norm;try{const f=sg()&&dt().fatica,b=f&&f[S.diff];return b?{...a,...b}:a}catch(e){return a}}
+function stk(){const a=STANCA[S.diff]||STANCA.norm;try{const f=sg()&&dt().fatica,b=f&&f[S.diff];const r=b?{...a,...b}:a;/* v176: chi parte da un anno a scelta può guidare qualunque partito medio, non solo quelli usati per tarare: meno diffidenza */return s_da()?{...r,med:Math.max(0,(r.med||0)-(S.diff==='hard'?11:8)),fuori:(r.fuori||0)*(S.diff==='hard'?.2:.3)}:r}catch(e){return a}}
+const s_da=()=>{const s=sg();return s&&s.da!=null};
 const anniPot=p=>{const s=sg(),x=s&&s.pot;return x&&x[p]||0},peso=p=>clamp((anniPot(p)-2)/8,0,1);
 /* anche gli alleati si stancano: quando si forma il governo chiedono un volto diverso */
 const _wiS=willing;willing=function(p,f){const w=_wiS.apply(this,arguments);if(!w||p===f||!sg()||S.screen!=='formation')return w;const k=stk(),q=S.cs155!=null?S.cs155:quota(S.me),md=(p===S.me||f===S.me)&&q>=.08&&q<.2?k.med:f===S.me&&q>=.2&&q<.45?k.gra||0:0;return clamp(w-md-stk()[f===S.me?'all':'alt']*peso(f),0,100)};

@@ -219,6 +219,26 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 176
+La storia lunga può cominciare da qualunque elezione vera dei 19 Paesi.
+
+**Partenze.** 388 su 388 provate: voti a 0,05 punti in media dai libri (massimo 0,35), nessun partito doppio o senza leader, governo, leggi, moneta e debito coerenti. 87 partite giocate per sette anni, comprese tutte quelle con un governo tecnico: 0 errori.
+
+**Legge di bilancio.** Prima del 2026 non si apriva mai. Ora 101 scenari su 101 la aprono in autunno.
+
+**Difficoltà da un anno a scelta** (tra parentesi la tabella). Grandi e piccoli: 432 partite. Medi in Normale e Difficile: 120 partite nuove, dopo la correzione.
+
+| Livello | Grande guida | Medio al governo | Piccolo cresce |
+|---|---|---|---|
+| Arcade | 94 (92) | 94 (89) | 95 (88) |
+| Facile | 85 (75) | 70 (71) | 80 (67) |
+| Normale | 61 (58) | 43 (50) | 58 (42) |
+| Difficile | 47 (42) | 30 (33) | 34 (25) |
+
+I piccoli in Normale e i grandi in Facile restano sopra la tabella: da tenere d'occhio.
+
+**Limiti.** I governi uscenti vengono dalla conoscenza generale; confrontati con gli elenchi di Wikipedia solo Belgio e Finlandia. I seggi uscenti sono ricalcolati dai voti veri con la legge di allora, non copiati. La difficoltà della storia lunga dal primo anno non è stata rimisurata con la legge di bilancio attiva; la scalata neppure.
+
 ## Stato alla versione 175
 Storia lunga estesa a Paesi Bassi, Norvegia, Polonia.
 
