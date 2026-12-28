@@ -19055,7 +19055,7 @@ GUIDE131.push(()=>[['Chi sei nella partita','Nel menu, dopo il partito, scegli c
 (function(){
 const E_=s=>esc(s),N=()=>MIN125,A=()=>N().A(),LD=()=>N().LD(),pick=a=>a[Math.floor(RNG()*a.length)],share=p=>computeShares().nat[p]||0,on=()=>{const a=A();return a&&a.scal?a:null},D=()=>S.diff||'norm';
 /* passo = quanto rende ogni mossa, mod = quanto è aperto il partito, riv = passo del rivale, giu = quanto perdi nel momento sbagliato, perdi = quanto resta dopo un congresso perso, cala = iscritti che si raffreddano ogni trimestre */
-const T155=window.T155={arc:{passo:.33,mod:0,riv:.3,giu:.2,perdi:.95,cala:.5,im:.6,ce:.5,cp:14},easy:{passo:.24,mod:-.12,riv:.6,giu:.7,perdi:.85,cala:.5,im:.5,ce:.36,cp:14},norm:{passo:.225,mod:-.15,riv:1,giu:1.3,perdi:.75,cala:.9,im:.6,ce:.25,cp:16},hard:{passo:.225,mod:-.14,riv:1.3,giu:2.6,perdi:.6,cala:1.9,im:.35,ce:.17,cp:16}};
+const T155=window.T155={arc:{passo:.33,mod:0,riv:.3,giu:.2,perdi:.95,cala:.5,im:.6,ce:.5,cp:14},easy:{passo:.205,mod:-.2,riv:.6,giu:.7,perdi:.85,cala:.5,im:.5,ce:.36,cp:14},norm:{passo:.225,mod:-.18,riv:1.15,giu:1.3,perdi:.75,cala:.9,im:.6,ce:.25,cp:16},hard:{passo:.225,mod:-.18,riv:1.6,giu:2.6,perdi:.6,cala:1.9,im:.35,ce:.17,cp:16}};
 const T=()=>T155[D()]||T155.norm;
 
 /* ---------- l'aria che tira: ogni trimestre c'è una mossa giusta e una sbagliata ---------- */
@@ -20623,12 +20623,12 @@ const _ewk=endWeek;endWeek=function(){const s=sg(),c=S&&S.camp;if(!s||S.t>=0||!c
 const zoccolo=()=>{const n=quota(S.me),L=S.lastRes&&S.lastRes.nat&&S.lastRes.nat[S.me];if(!S.P[S.me]||n>=.12)return;const r=bersagli(S.t)[conc(S.me)],u=L==null?n:L,o=clamp(.6*u+.4*(r==null?u:r),.012,.12);if(n<o)S.P[S.me].base+=clamp(liv().zoc*Math.log(o/Math.max(n,1e-4)),0,.2)};
 /* le leggi vecchie, nei decenni, diventano normale amministrazione: i governi altrui restano vicini ai conti veri, i tuoi se ne allontanano */
 /* i rancori sbiadiscono: nessun leader ricorda per trent'anni un voto contrario. Più lungo il livello, più lunga la memoria */
-const TAR=window.TAR171={arc:{mem:.84,gr:.22,pace:.35,cre:.8,zoc:.14},easy:{mem:.87,gr:.33,pace:.42,cre:.67,zoc:.11},norm:{mem:.89,gr:.36,pace:.54,cre:.63,zoc:.08},hard:{mem:.91,gr:.21,pace:.51,cre:.34,zoc:.05}},CRE={easy:.86,norm:.92,hard:.95},/* fuori dall'Italia i partiti piccoli partivano svantaggiati: misure in bots/misura-v170-saga.txt */
+const TAR=window.TAR171={arc:{mem:.84,gr:.22,pace:.35,cre:.8,zoc:.14},easy:{mem:.88,gr:.35,pace:.5,cre:.6,zoc:.08},norm:{mem:.89,gr:.36,pace:.54,cre:.63,zoc:.08},hard:{mem:.91,gr:.21,pace:.51,cre:.34,zoc:.05}},CRE={easy:.86,norm:.92,hard:.95},/* fuori dall'Italia i partiti piccoli partivano svantaggiati: misure in bots/misura-v170-saga.txt */
  liv=()=>{const d=TAR[S.diff]?S.diff:'norm',c=S.saga&&S.saga.c!=='IT'&&CRE[d];return c?{...TAR[d],cre:c}:TAR[d]};
 const sbiadisce=()=>{const k=liv().mem;Object.keys(S.rel).forEach(p=>S.rel[p]=clamp(S.rel[p]*k,-60,60));S.plist.forEach(p=>{if(p!==S.me&&!S.P[p].np){const v=rel2(p,S.me);if(v)bump(S.me,p,-v*(1-k)*.6)}})};
 /* la stanchezza del potere (v171): chi guida il governo da oltre due anni perde elettori ogni trimestre, chiunque sia. Prima chi partiva forte restava in testa per decenni.
    io = quanto pesa su di te, lui = quanto pesa sull'avversario che governa mentre tu insegui, all e alt = quanto si raffreddano i tuoi alleati e i loro, rim = quanto rende la campagna a un partito che è stato grande e oggi è piccolo, med = diffidenza verso un partito medio che vuole entrare al governo, fuori = quante volte chi forma il governo prova prima una maggioranza senza di lui */
-const STANCA=window.STANCA171={arc:{io:0,lui:.01,all:0,alt:0,rim:1,med:0},easy:{io:.012,lui:.02,all:8,alt:8,rim:1,med:0},norm:{io:.04,lui:.03,all:42,alt:24,rim:1.6,med:13,fuori:.4},hard:{io:.044,lui:.017,all:42,alt:4,rim:1.4,med:11,fuori:.6}};
+const STANCA=window.STANCA171={arc:{io:0,lui:.01,all:0,alt:0,rim:1,med:0},easy:{io:.03,lui:.022,all:30,alt:12,rim:1.3,med:26,gra:14,fuori:.8},norm:{io:.04,lui:.03,all:42,alt:24,rim:1.6,med:13,fuori:.4},hard:{io:.044,lui:.017,all:42,alt:4,rim:1.4,med:11,fuori:.6}};
 /* v174: un Paese può avere i suoi valori (dove i grandi partono fortissimi e restano in testa) */
 function stk(){const a=STANCA[S.diff]||STANCA.norm;try{const f=sg()&&dt().fatica,b=f&&f[S.diff];const r=b?{...a,...b}:a;/* v176: chi parte da un anno a scelta può guidare qualunque partito medio, non solo quelli usati per tarare: meno diffidenza */return s_da()?{...r,med:Math.max(0,(r.med||0)-(S.diff==='hard'?11:8)),fuori:(r.fuori||0)*(S.diff==='hard'?.2:.3)}:r}catch(e){return a}}
 const s_da=()=>{const s=sg();return s&&s.da!=null};
@@ -24300,6 +24300,39 @@ const _ro=renderOver;renderOver=function(){let h=_ro.apply(this,arguments);try{c
 const st=typeof document!=='undefined'&&document.createElement?document.createElement('style'):null;
 if(st&&document.head){st.textContent='.f196 h3{margin:18px 0 6px}.f196 h4{margin:4px 0}.f196 .kpi small{display:block;color:var(--muted);line-height:1.3}.f196 .kpis{margin:12px 0}.g196{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:480px){.g196{grid-template-columns:1fr}}.b196{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin:6px 0;line-height:1.3}.b196 i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.b196 u,.m196 u{display:block;height:100%;background:var(--accent);border-radius:inherit}.m196{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}';document.head.appendChild(st)}
 GUIDE131.push(()=>[['Il finale','Quando la storia lunga arriva a oggi il gioco la mette a confronto con quella vera: chi ha vinto e chi ha governato, le svolte, i conti, le istituzioni. Ci sono '+FIN.length+' finali, secondo come hai giocato; quelli scoperti restano segnati anche nelle partite dopo. Puoi continuare oltre oggi o chiudere lì. Prima di arrivarci, nel Quadro, «La tua storia fin qui» mostra il confronto fino a quel momento.']]);
+})();
+
+/* ===== v181: le coalizioni guidate da altri possono rompersi =====
+   Misurato con bots/alleato.js: con un altro partito a palazzo il governo arrivava sempre in fondo (304 partite, cadute 0-3%). */
+(function(){
+/* quante volte, in un trimestre qualunque, un governo di coalizione rischia: Italia, Belgio e Finlandia del dopoguerra ne cambiavano uno ogni uno o due anni */
+const BASE=()=>{const c=CID(),y=2026+S.t/4;return c==='IT'?(y<1994?.075:.04):c==='FI'?(y<1983?.06:.012):c==='BE'?.035:c==='DK'?(y<1995?.035:.02):c==='NL'?.028:c==='JP'?.02:c==='PT'||c==='GR'?.025:c==='NO'?.022:.014};
+const altri=()=>S.gov.cab.filter(p=>p!==S.me&&p!==S.gov.pm&&S.P[p]&&!S.P[p].np&&S.gov.psat[p]!=null);
+function rischio(){
+ if(!S||!S.gov||S.over||S.preview||S.form||S.screen!=='gov'&&S.screen!=='ai'||CO().city||CID()==='CH')return null;
+ const g=S.gov;if(g.pm===S.me||g.pm==='TEC'||!S.P[g.pm]||S.const&&S.const.head==='pres'||S.regime&&S.regime!=='dem')return null;
+ const A=altri();if(!A.length||S.elecT-S.t<3)return null;const q=A.slice().sort((a,b)=>g.psat[a]-g.psat[b])[0];
+ const n=A.length+(g.cab.includes(S.me)?1:0);
+ return {q,p:clamp(2*BASE()*clamp((68-g.psat[q])/14,.3,2.6)*clamp(1+(46-approval())/22,.5,2)*(1+.2*(n-1)),0,.3)}}
+window.CRISI197={rischio,BASE};
+const nome=p=>S.P[p].name;
+/* senza più i seggi il governo cade, tranne dove i governi di minoranza sono la normalità */
+let forte=0;const _cf=confidence;confidence=function(f,cab,sup){const r=_cf.apply(this,arguments);if(!forte||r.pres||!r.pass||['DK','NO','ES','PT','SE','CA'].includes(CID()))return r;return [f,...(cab||[]),...(sup||[])].reduce((a,p)=>a+(S.seats[p]||0),0)>=majority()?r:{...r,pass:false}};
+const via=p=>{forte++;try{partnerLeaves(p)}finally{forte--}};
+const rompe=q=>{const x=S.gov.pm;ch(x,-.08);via(q)};
+const MOT=['Ha chiesto una verifica e nessuno gliel’ha data.','Al vertice si è alzato prima del caffè.','I suoi sottosegretari hanno già svuotato i cassetti.','Dice che il programma firmato insieme è rimasto in un cassetto.'];
+GEV.push({id:'crisi197',cat:'pol',cond:()=>false,t:'La coalizione scricchiola',
+ tx:()=>{const c=S.cr197;return !c||!S.P[c.q]?'Un alleato minaccia di andarsene.':nome(c.q)+' minaccia di uscire dal governo. '+c.m+' Il capo del governo ti chiama: da che parte stai?'},
+ ch:[['Fai da mediatore',()=>{const c=S.cr197;if(!c||!S.gov||!S.gov.cab.includes(c.q))return 'La crisi è già rientrata.';if(S.cap>=1)S.cap--;else return prova(c,.3,'Hai provato a mediare senza avere niente da offrire. ');return prova(c,.62,'')}],
+  ['Stai con il capo del governo',()=>{const c=S.cr197;if(!c||!S.gov||!S.gov.cab.includes(c.q))return 'La crisi è già rientrata.';S.rel[S.gov.pm]=clamp((S.rel[S.gov.pm]||0)+9,-60,60);S.rel[c.q]=clamp((S.rel[c.q]||0)-10,-60,60);if(S.gov.psat[S.me]!=null)S.gov.psat[S.me]=clamp(S.gov.psat[S.me]+5,0,100);return prova(c,.36,'Il capo del governo se ne ricorderà. ')}],
+  ['Stacca la spina anche tu',()=>{const c=S.cr197,ap=approval();if(!S.gov||!S.gov.cab.includes(S.me))return 'Il governo non c’è già più.';S.rel[S.gov.pm]=clamp((S.rel[S.gov.pm]||0)-14,-60,60);ch(S.me,ap<40?.12:-.18);via(S.me);return ap<40?'Il governo piaceva a pochi: gli elettori capiscono la scelta.':'Il governo piaceva ancora: molti si chiedono perché l’hai fatto.'}]]});
+function prova(c,p,pre){const s=S.gov.psat[c.q]||30;if(RNG()<clamp(p+(s-35)/160+(S.rel[c.q]||0)/250,.1,.9)){S.gov.psat[c.q]=clamp(s+18,0,100);return pre+'Dopo una notte di riunioni '+nome(c.q)+' resta. Per ora.'}
+ const n=nome(c.q);rompe(c.q);return pre+n+' se ne va lo stesso.'}
+const _eq=endQuarter;endQuarter=function(){const t=S&&S.t,g=S&&S.gov&&S.gov.pm;const r=_eq.apply(this,arguments);
+ try{if(S&&S.t!==t&&S.gov&&S.gov.pm===g){const c=rischio();if(c&&!(S.cr197&&S.t-S.cr197.t<3)&&!(S.modal&&S.modal.after)&&RNG()<c.p){S.cr197={q:c.q,t:S.t,m:MOT[Math.floor(RNG()*MOT.length)]};
+   if(S.gov.cab.includes(S.me)){if(S.modal)S.queue.push({kind:'evq',id:'crisi197',ek:'x'});else openEvent(evById('crisi197'),'x')}
+   else if(!S.modal)rompe(c.q);else S.gov.psat[c.q]=clamp(S.gov.psat[c.q]-15,0,100)}}}catch(e){console.log('197',e.message)}return r};
+if(typeof GUIDE131!=='undefined')GUIDE131.push(()=>[['Le crisi degli altri','Anche un governo guidato da un altro partito può rompersi. Il rischio cresce se un alleato è scontento, se il governo piace poco e se i partiti in maggioranza sono tanti; in Paesi come l’Italia, il Belgio e la Finlandia di una volta capita più spesso. Se sei nel governo puoi mediare (1 punto di capitale), schierarti con chi lo guida o uscire anche tu. Se il governo cade si aprono le consultazioni e può toccare a te.']]);
 })();
 
 /* ===== Statistiche (v49) ===== */

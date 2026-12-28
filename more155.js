@@ -2,7 +2,7 @@
 (function(){
 const E_=s=>esc(s),N=()=>MIN125,A=()=>N().A(),LD=()=>N().LD(),pick=a=>a[Math.floor(RNG()*a.length)],share=p=>computeShares().nat[p]||0,on=()=>{const a=A();return a&&a.scal?a:null},D=()=>S.diff||'norm';
 /* passo = quanto rende ogni mossa, mod = quanto è aperto il partito, riv = passo del rivale, giu = quanto perdi nel momento sbagliato, perdi = quanto resta dopo un congresso perso, cala = iscritti che si raffreddano ogni trimestre */
-const T155=window.T155={arc:{passo:.33,mod:0,riv:.3,giu:.2,perdi:.95,cala:.5,im:.6,ce:.5,cp:14},easy:{passo:.24,mod:-.12,riv:.6,giu:.7,perdi:.85,cala:.5,im:.5,ce:.36,cp:14},norm:{passo:.225,mod:-.15,riv:1,giu:1.3,perdi:.75,cala:.9,im:.6,ce:.25,cp:16},hard:{passo:.225,mod:-.14,riv:1.3,giu:2.6,perdi:.6,cala:1.9,im:.35,ce:.17,cp:16}};
+const T155=window.T155={arc:{passo:.33,mod:0,riv:.3,giu:.2,perdi:.95,cala:.5,im:.6,ce:.5,cp:14},easy:{passo:.205,mod:-.2,riv:.6,giu:.7,perdi:.85,cala:.5,im:.5,ce:.36,cp:14},norm:{passo:.225,mod:-.18,riv:1.15,giu:1.3,perdi:.75,cala:.9,im:.6,ce:.25,cp:16},hard:{passo:.225,mod:-.18,riv:1.6,giu:2.6,perdi:.6,cala:1.9,im:.35,ce:.17,cp:16}};
 const T=()=>T155[D()]||T155.norm;
 
 /* ---------- l'aria che tira: ogni trimestre c'è una mossa giusta e una sbagliata ---------- */
