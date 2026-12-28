@@ -126,7 +126,7 @@ const EV=A.leggi('sgcz',`@1990|3|eco|Lo zar delle aste|Lo Stato possiede tutto, 
 -Difenderlo|-6|dem-.1|cet-5 stu-5|«Non ho violato la legge.» Era il ministro della legge.
 -Darli ai centri contro le dipendenze|2|dem+.1|cet+3 stu+3 imp-1|C’è una certa circolarità.`);
 A.add('CZ',{nome:'Repubblica Ceca',da:1990,solo:1,
- cap:[['CZ1990',-143],['CZ1998',-110],['CZ2006',-79],['CZ',0]],
+ chi:{'CZ2006:CSU':'CUS'},cap:[['CZ1990',-143],['CZ1998',-110],['CZ2006',-79],['CZ',0]],
  nom:{},veti:{CSC:['COD','CDA','CUS','CTO','OFO','CKD','CST'],CSR:['*'],CSP:['CPI','CST','CTO','CVE'],CMO:['CPI','CST','CVE']},
  noeuro:1,gov0:{},monB:MON135.ERA.CZ1990,
  /* k = quante corone di allora valeva un euro di oggi; PIL della sola parte ceca, in miliardi di corone */

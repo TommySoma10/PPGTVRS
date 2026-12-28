@@ -41,7 +41,7 @@ function shape(w){
   /* altri scenari, scenari creati, città */
   const rs=[...main.querySelectorAll('[data-a="setsg"]')].map(x=>x.closest('.row')).find(Boolean);const mine=[...main.querySelectorAll('[data-a="edopen"]')].map(x=>x.closest('.row')).find(Boolean);
   const nodes=[];let sys=null;
-  if(rs){let x=rs;while(x&&!(x.querySelector&&(x.querySelector('.stepn')))&&x.tagName!=='H3'){const nx=x.nextElementSibling;if(x.tagName==='P'&&x.classList.contains('note')&&cid&&x.textContent===C[cid].sys)sys=x;else if(x.classList.contains('mkparty')||x.classList.contains('det119')){}else nodes.push(x);x=nx}}
+  if(rs){let x=rs;while(x&&!(x.querySelector&&(x.querySelector('.stepn')))&&x.tagName!=='H3'){const nx=x.nextElementSibling;if(x.tagName==='P'&&x.classList.contains('note')&&cid&&x.textContent===C[cid].sys)sys=x;else if(x.classList.contains('mkparty')||x.classList.contains('det119')||x.classList.contains('a193')){}else nodes.push(x);x=nx}}
   fold('altri','Altri scenari e città',SETUP.cid&&C[SETUP.cid].city?esc(C[SETUP.cid].name):'storici, tuoi, comunali',nodes);
   if(sys)fold('sys','Come funziona il sistema politico','',[sys]);
   /* partito: i due pulsanti facevano la stessa cosa */

@@ -57,17 +57,17 @@ const BN=%s;
 const live=()=>typeof S!=='undefined'&&S&&S.screen&&S.screen!=='setup'&&!S.preview&&S.cid;
 const ctx=()=>{try{if(live())return S.cid;if(typeof SETUP!=='undefined'&&SETUP.cid)return SETUP.cid}catch(e){}return null};
 /* il Paese della partita: uno scenario usa i nomi di allora, una città quelli del suo Paese */
-const keys=c=>{const x=typeof C!=='undefined'&&c?C[c]:null,n=x?(x.cc||(typeof S!=='undefined'&&S&&S.cid===c?CID():x.id)):null;const s=live()&&S.saga&&window.SAGA171&&SAGA171.DATI[S.saga.c];/* storia lunga: prima il capitolo di oggi, poi i nomi nati in mezzo, poi gli altri capitoli dal più vicino */const L=s?s.cap.map(z=>z[0]).sort((a,b)=>Math.abs((C[a].t0||0)-S.t)-Math.abs((C[b].t0||0)-S.t)):[];return [c,...(s?[S.saga.c+'LUNGA',...L]:[]),n].filter((k,i,a)=>k&&D[k]&&a.indexOf(k)===i)};
+const keys=c=>{const x=typeof C!=='undefined'&&c?C[c]:null,n=x?(x.cc||(typeof S!=='undefined'&&S&&S.cid===c?CID():x.id)):null;const an=!live()&&typeof SETUP!=='undefined'&&SETUP.saga&&SETUP.anno171!=null?SETUP.anno171:null,qt=an!=null?an:live()?S.t:0,sc=an!=null?SETUP.saga:live()&&S.saga?S.saga.c:null,s=sc&&window.SAGA171&&SAGA171.DATI[sc];/* storia lunga: prima il capitolo di oggi, poi i nomi nati in mezzo, poi gli altri capitoli dal più vicino */const L=s?s.cap.map(z=>z[0]).sort((a,b)=>Math.abs((C[a].t0||0)-qt)-Math.abs((C[b].t0||0)-qt)):[];return [c,...(s?[sc+'LUNGA',...L]:[]),n].filter((k,i,a)=>k&&D[k]&&a.indexOf(k)===i)};
 const isOn=()=>ls.get(KEY)==='1';
 const isL=c=>!!c&&c.toLowerCase()!==c.toUpperCase();
 let _k=null,M=null,RX=null;
 /* i nomi scritti da chi gioca non si toccano mai, nemmeno se somigliano a uno di fantasia */
 const mine=c=>{const L=[];try{const cu=allCustoms()[c]||{};(cu.newp||[]).forEach(o=>L.push(o.name,o.leader));Object.keys(cu).forEach(p=>{if(cu[p]&&!Array.isArray(cu[p]))L.push(cu[p].name,cu[p].leader)});if(live())Object.values(S.P).forEach(P=>{if(P.mano)L.push(P.name,P.mano===2?P.leader:null)});if(live()&&S.car&&S.car.name)L.push(S.car.name)}catch(e){}return L.filter(Boolean)};
 let NM=-1;window.REALRESET=()=>{_k=null};
-function build(){const c=ctx(),nm=live()?Object.keys(S.P).length:0;if(c===_k&&NM===nm&&M)return;_k=c;NM=nm;M=new Map();const put=(a,b,w)=>{if(!M.has(a))M.set(a,[b,w]);const A=a.toUpperCase();if(A!==a&&!M.has(A))M.set(A,[b.toUpperCase(),w])};
+function build(){const c=ctx(),nm=live()?Object.keys(S.P).length:0;const an=!live()&&typeof SETUP!=='undefined'&&SETUP.saga&&SETUP.anno171!=null,kk=c+(an?'|'+SETUP.anno171:'');if(kk===_k&&NM===nm&&M)return;_k=kk;NM=nm;M=new Map();const put=(a,b,w)=>{if(!M.has(a))M.set(a,[b,w]);const A=a.toUpperCase();if(A!==a&&!M.has(A))M.set(A,[b.toUpperCase(),w])};
  ['Partiti e leader sono di fantasia ma ricalcano le famiglie politiche reali','Partiti e leader sono di fantasia, ricalcati su quelli dell’epoca','Partiti e candidati sono di fantasia, ricalcati su quelli dell’epoca','Partiti e leader sono di fantasia'].forEach(s=>put(s,(s.includes('candidati')?'Partiti e candidati':'Partiti e leader')+' hanno nomi reali, la vicenda è inventata',0));
  const own=keys(c),scen=own[0]&&own[0].length>2;/* nello scenario valgono solo i nomi di allora */
- (scen&&!(live()&&S.saga)?own.slice(0,1):own).forEach(k=>D[k].forEach(x=>put(x[0],x[1],x[2]||0)));
+ (scen&&!an&&!(live()&&S.saga)?own.slice(0,1):own).forEach(k=>D[k].forEach(x=>put(x[0],x[1],x[2]||0)));
  const all=!live();Object.keys(D).forEach(k=>{if(!own.includes(k)&&(k.length===2||all))D[k].forEach(x=>{if(!x[2]&&x[0].length>=(scen?8:5))put(x[0],x[1],0)})});
  mine(c).forEach(n=>{const w=n.split(' ');[n,w[w.length-1]].forEach((x,i)=>{const h=M.get(x);if(h&&(!i||h[1])){M.delete(x);M.delete(x.toUpperCase())}})});
  RX=new RegExp([...M.keys()].sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&')).join('|'),'g')}
