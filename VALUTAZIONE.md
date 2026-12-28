@@ -219,6 +219,20 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 179
+Partiti specifici: 306 terne di correnti diverse su 748 partiti (prima una sola per tutti), 504 scritte a mano, le altre per famiglia politica.
+
+**Governare** (grande partito, 13 Paesi e scenari, 26 partite per riga, stessi semi; tra parentesi la v178):
+
+| Giocatore | Livello | Governo caduto | Unità a fine mandato | Leggi approvate |
+|---|---|---|---|---|
+| Inesperto | Facile | 12% (12%) | 61 (59) | 85% (84%) |
+| Inesperto | Normale | 19% (19%) | 58 (55) | 83% (83%) |
+| Inesperto | Difficile | 31% (27%) | 57 (57) | 78% (80%) |
+| Attento | Difficile | 4% (0%) | 73 (71) | 97% (97%) |
+
+Differenze di un governo su 26: dentro il rumore. Scissioni nel partito del giocatore: nessuna in 360 partite, né prima né dopo; una corrente se ne va solo se trascurata a lungo. Non misurato: elezioni in partite intere (i voti cambiano solo, di poco, quando si dà spazio a una corrente).
+
 ## Stato alla versione 178
 Governi caduti prima del voto (grande partito, 13 Paesi e scenari, 104 partite nuove per riga):
 

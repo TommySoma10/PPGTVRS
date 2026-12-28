@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 178** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 179** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -698,6 +698,14 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Corretto anche nella storia italiana:** scegliendo di confluire in un altro partito la finestra si rompeva; e un partito senza seggi poteva chiudere dentro un partito che esiste in una sola regione.
 - **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.
+
+## v179 — Partiti più specifici
+
+- Prima tutti i partiti avevano le stesse tre correnti («Ala moderata», «Ala radicale», «Area del leader»). Ora ogni partito ha una descrizione e tre correnti con un nome, una richiesta, un tema e una base sociale (`more195.js`).
+- 504 partiti su 748, contando tutti gli scenari, hanno correnti scritte apposta, spesso diverse a seconda dell'epoca (`correnti195.txt`). Gli altri le prendono dalla famiglia politica (`famiglie195.txt`); se l'etichetta è generica si aggiungono i tratti letti dalle posizioni.
+- Al governo una legge sul tema di una corrente, o che aiuta la sua gente, la rende contenta; se la colpisce la allontana. Dare spazio a una corrente avvicina un poco i suoi elettori, una volta all'anno.
+- In Rapporti si legge chi vota ogni partito e dove è forte, calcolato sulla partita in corso. Nella scelta del partito c'è la descrizione al posto dell'etichetta.
+- Prove: `bots/prova-partiti.js`. Misure: `bots/misura-v179-partiti.txt`.
 
 ## v178 — In Arcade il governo può di nuovo cadere
 
