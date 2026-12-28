@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 175** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 176** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -698,6 +698,15 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Corretto anche nella storia italiana:** scegliendo di confluire in un altro partito la finestra si rompeva; e un partito senza seggi poteva chiudere dentro un partito che esiste in una sola regione.
 - **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.
+
+## v176 — La storia lunga da un anno a scelta
+
+- **Da che anno cominci** (`more193.js`): nella storia lunga, dopo il Paese, si sceglie il decennio e poi l'elezione. Ci sono tutte le elezioni vere dei 19 Paesi: 388 partenze.
+- **Ogni anno ha il suo Paese:** partiti e leader di allora, quote del voto vero, seggi del Parlamento uscente, governo alla vigilia, legge elettorale, leggi in vigore, moneta, debito, Unione europea e NATO. Le scelte degli anni prima risultano già fatte da chi c'era.
+- **Come nasce la fotografia:** il gioco ripercorre in silenzio la storia fino a quell'anno e la calibra sui voti veri; dove in quell'anno comincia uno scenario, usa i dati dello scenario. Si può partire dal leader, con il proprio nome, da deputato o con un partito creato da sé.
+- **Leader italiani in più** (`more172.js`, `nomi_reali.py`): socialisti, missini, repubblicani, liberali e socialdemocratici cambiano segretario negli anni giusti, anche con i nomi reali.
+- **Correzioni:** il PIL irlandese del 1948 veniva arrotondato a zero; nella storia lunga il deficit d'epoca non supera più il 15% del PIL; la Repubblica Ceca del 2006 aveva due partiti con lo stesso nome.
+- Prove nuove: `bots/prova-saga-anni.js` (ogni partenza contro i libri, più partite giocate), `bots/prova-anni-schermo.js` (telefono), `bots/quote-anni.js` (difficoltà). Misure: `bots/misura-v176-anni.txt`.
 
 ## v175 — Storia lunga: Paesi Bassi, Norvegia, Polonia
 

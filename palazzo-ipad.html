@@ -11862,7 +11862,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='175';
+window.GAME_VERSION='176';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -23953,7 +23953,8 @@ const anni=c=>{const d=D[c],no=NOVOTO[c]||[],L=[];d.voti.forEach(([t],i)=>{if(t>
  L.forEach(x=>x.n=x.y+(L.filter(z=>z.y===x.y).length>1?' '+['inverno','primavera','estate','autunno'][x.v-4*Math.floor(x.v/4)]:''));return L};
 function governo(c,t){const k=chiave(t);let r=null;(GOV[c]||'').split(';').forEach(z=>{const m=/^(\*?)([\d.]+) ([^/]+)(?:\/(.+))?$/.exec(z);if(!m)return;if(m[1]?anno(t)>=+m[2]:Math.abs(+m[2]-k)<.05)r={pm:m[3].split('+')[0],cab:m[3].split('+').slice(1),sup:m[4]?m[4].split('+'):[]}});return r}
 /* ---------- il giro silenzioso ---------- */
-function calibra(o){const ids=S.plist.filter(p=>!S.P[p].fixed);ids.forEach(p=>S.P[p].base=clamp(S.P[p].base||0,-12,12));const T={};let sm=0;ids.forEach(p=>{const v=o[A.conc(p)];T[p]=v==null?(S.P[p].minority?.5:S.P[p].np?.3:.05):Math.max(v,.05);sm+=T[p]});
+/* mio: all'inizio vera e propria un partito creato, o ritoccato da te, tiene la quota che gli hai dato e gli altri si dividono il resto */
+function calibra(o,mio){const ids=S.plist.filter(p=>!S.P[p].fixed);ids.forEach(p=>S.P[p].base=clamp(S.P[p].base||0,-12,12));const T={};let sm=0;ids.forEach(p=>{const v=o[A.conc(p)];T[p]=v==null?(S.P[p].minority?.5:S.P[p].np?.3:.05):Math.max(v,.05);sm+=T[p]});if(mio){const cu=loadCustom()||{},fx={};ids.forEach(p=>{const z=S.P[p].custom?+S.P[p].tgt:cu[p]&&typeof cu[p].tgt==='number'?cu[p].tgt:null;if(z>0)fx[p]=clamp(z,.3,45)});const f=Object.keys(fx),q=Math.min(85,f.reduce((a,p)=>a+fx[p],0));if(f.length){const al=ids.filter(p=>!(p in fx)).reduce((a,p)=>a+T[p],0)||1;f.forEach(p=>T[p]=fx[p]*al/(100-q));sm=ids.reduce((a,p)=>a+T[p],0)}}
  for(let i=0;i<16;i++){const n=computeShares().nat;ids.forEach(p=>S.P[p].base+=.9*Math.log(T[p]/sm/Math.max(n[p],1e-6)))}}
 const locali=L=>[...new Set(L.map(A.loc).filter(Boolean))];
 function unisci(L){L.forEach(g=>{const x=locali(g);if(x.length<2)return;S.coal=S.coal.map(z=>z.filter(p=>!x.includes(p))).filter(z=>z.length);S.coal.push(x)})}
@@ -24022,7 +24023,7 @@ function parti(F){const c=F.c,Y=anno(F.v),T=F.t;S.saga=J(F.s);S.intl={eu:UE[c]&&
  /* le scelte degli anni prima le ha già fatte chi c'era */
  S.v165=S.v165||{};(D[c].eventi||[]).forEach(q=>{if(q.t<T)S.v165[q.id]='storia'});
  if(c==='FR'&&S.semi){const e=ELISEO[Y];if(e&&e[2]){S.preFirst=false;S.semiT=Q(e[2],e[3])}else if(e){S.preFirst=true;S.semiT=null}}
- A.scena();econDerived();calibra(votiDi(c,F.v));pollNow();S.startShare=computeShares().nat[S.me]||0;S.share0={...computeShares().nat};S.startDebt=E().debt;S.startU=E().u;S.econ0={...S.econ0,debt:E().debt,def:E().def};
+ A.scena();econDerived();calibra(votiDi(c,F.v),1);pollNow();S.startShare=computeShares().nat[S.me]||0;S.share0={...computeShares().nat};S.startDebt=E().debt;S.startU=E().u;S.econ0={...S.econ0,debt:E().debt,def:E().def};
  if(S.camp){S.camp.start=S.startShare;S.camp.v171=null}
  if(window.REALRESET)REALRESET()}
 const scelto=()=>typeof SETUP!=='undefined'&&SETUP.saga&&SETUP.anno171!=null?SETUP.anno171:null;
@@ -24042,7 +24043,7 @@ function box(){const c=typeof SETUP!=='undefined'&&SETUP.saga;if(!c||!D[c])retur
  return '<div class="a193" id="a193"><h3>Da che anno cominci</h3><p class="l171">Ogni anno è una vera elezione. Trovi i partiti, i leader, i seggi, le leggi e la moneta di allora; gli anni prima sono andati come nei libri.</p>'+'<div class="d193" role="group" aria-label="Decennio">'+Object.keys(dec).map(k=>'<button class="btn sm '+(k==kd?'on':'')+'" aria-pressed="'+(k==kd)+'" data-a="dec193" data-v="'+k+'">'+(k<2000?'Anni ’'+String(k).slice(2):'Dal '+k)+'</button>').join('')+'</div><div class="d193 y" role="group" aria-label="Anno">'+dec[kd].map(x=>'<button class="btn sm '+(on(x)?'on':'')+'" aria-pressed="'+on(x)+'" data-a="anno171" data-v="'+x.v+'">'+x.n+'</button>').join('')+'</div>'+'<p class="l171" role="status"><b>Si comincia dal '+q.y+'.</b> '+(v!=null?esc(chi(foto(c,v)))+' ':'')+(n>1?'Mancano '+n+' anni a oggi, poi si va oltre.':'Un anno appena e sei a oggi, poi si va oltre.')+'</p></div>'}
 const _rs=renderSetup;renderSetup=function(){const h=_rs.apply(this,arguments);if(typeof h!=='string'||SETUP.ed||!SETUP.saga)return h;const m=h.indexOf('2 · Scegli il tuo partito');if(m<0)return h;const i=h.lastIndexOf('<h3',m),j=h.lastIndexOf('<div class="row sp wrapr"',i),z=j>=0&&i-j<120?j:i;return h.slice(0,z)+box()+h.slice(z)};
 const st=typeof document!=='undefined'&&document.createElement?document.createElement('style'):null;
-if(st&&document.head){st.textContent='.a193{border:1.5px solid var(--accent);border-radius:14px;padding:12px;margin:8px 0 14px}.a193 h3{margin:0}.d193{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.d193.y{border-top:1px solid var(--line);padding-top:8px}.d193 .btn{min-height:44px;min-width:62px;justify-content:center;font-variant-numeric:tabular-nums}';document.head.appendChild(st)}
+if(st&&document.head){st.textContent='.a193{border:1.5px solid var(--accent);border-radius:14px;padding:12px;margin:8px 0 14px}.a193 h3{margin:0}.d193{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.d193.y{border-top:1px solid var(--line);padding-top:8px}#a193 .d193 .btn.sm{min-height:44px;min-width:62px;justify-content:center;font-variant-numeric:tabular-nums}';document.head.appendChild(st)}
 GUIDE131.push(()=>[['Cominciare da un anno a scelta','Nella storia lunga, dopo il Paese, scegli da quale elezione cominciare: gli anni proposti sono quelli in cui si votò davvero. Gli anni prima si considerano andati come nei libri: trovi i partiti, i leader, i seggi del voto precedente, il governo uscente, la legge elettorale, le leggi in vigore, la moneta e il debito di allora. Da quel voto in poi la storia è tua e segue le stesse regole di chi comincia dal primo anno: fatti, scelte, vento della storia e stanchezza del potere.']]);
 window.ANNO193={anni,foto,monta,smonta,parti,scegli,governo,su:()=>su,voti:votiDi,GOV,chiave};
 })();
