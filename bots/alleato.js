@@ -1,0 +1,18 @@
+/* Com'è governare da alleato minore: si parte nel governo ma senza guidarlo e si arriva al voto dopo.
+   node bots/alleato.js index.html [DIFF=arc,easy,norm,hard] [ST=competente,caso] [N=2] [C=IT,DE] [DA=0] [JOBS=4] */
+const path=require('path'),fs=require('fs'),cp=require('child_process'),os=require('os');
+const arg=(k,d)=>{const x=process.argv.find(a=>a.startsWith(k+'='));return x?x.slice(k.length+1):d};
+const FILE=path.resolve(process.argv.slice(2).find(a=>/\.html$/.test(a))||path.join(__dirname,'..','index.html'));
+if(process.env.R_J){global.console.error=()=>{};const RIS=[];global.LAV=JSON.parse(fs.readFileSync(process.env.R_J,'utf8'));global.RIS=RIS;global.FINE=()=>fs.writeFileSync(process.env.R_O,JSON.stringify(RIS));
+ global.CORPO='(function(){'+fs.readFileSync(path.join(__dirname,'cervello.js'),'utf8')+'})()';
+ require(path.join(__dirname,'..','th.js'))(FILE,`let G=null;
+ const _e=endQuarter;endQuarter=function(){const in_=S.gov&&S.gov.pm!==S.me&&S.gov.cab.includes(S.me);if(G){const v=computeShares().nat[S.me]||0;if(G.v0==null){G.v0=v;G.t0=S.t;G.in0=in_}G.v1=v;G.q++;if(in_)G.qi++;if(G.pm0==null)G.pm0=S.gov.pm;G.t1=S.t}return _e.apply(this,arguments)};
+ const _n=newGame;newGame=function(c,p){const r=_n.call(this,c,p,'now');if(!S.preview)S.elecT=Math.max(S.elecT,S.t+12);return r};
+ for(const J of global.LAV){G={q:0,qi:0};global.JOB=J;global.SEND=o=>o.forEach(x=>global.RIS.push({j:J,g:G,el:x.el,err:x.err,over:x.over,fell:x.fell}));eval(global.CORPO)}global.FINE()`)}
+else{const DF=arg('DIFF','arc,easy,norm,hard').split(','),ST=arg('ST','competente,caso').split(','),N=+arg('N','2'),K=+arg('JOBS','4'),CC=arg('C','IT,DE,NL,BE,AT,DK,FI,NO,IE,IT1976,IT1994,DE1949,BE1946,NL1946,FR1958').split(',');
+ let P;require('../th.js')(FILE,'global.PP=(k=>{const o={};k.forEach(c=>{if(C[c])o[c]=C[c].gov.cab.filter(p=>p!==C[c].gov.pm&&C[c].parties.some(x=>x.id===p&&!x.np&&!x.fixed))});return o})('+JSON.stringify(CC)+')');P=global.PP;
+ const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'al-')),jobs=[];CC.forEach(c=>(P[c]||[]).slice(0,2).forEach(p=>{for(let i=0;i<N;i++)DF.forEach(d=>ST.forEach(st=>jobs.push({leg:1,seeds:1,da:+arg('DA','0')+i,cs:[c],pid:p,sz:'medio',st,diff:d,modo:'now',ritmo:'q',inizio:''})))}));
+ const t0=Date.now(),Z=[];let run=0;for(let w=0;w<K;w++){const f=path.join(tmp,w+'.j'),o=path.join(tmp,w+'.o');fs.writeFileSync(f,JSON.stringify(jobs.filter((_,i)=>i%K===w)));run++;const c=cp.spawn(process.execPath,['--max-old-space-size=1500',__filename,FILE],{env:{...process.env,R_J:f,R_O:o},stdio:['ignore','ignore','pipe']});let e='';c.stderr.on('data',x=>e+=x);c.on('exit',()=>{try{Z.push(...JSON.parse(fs.readFileSync(o,'utf8')))}catch(x){console.log('FALLITO',e.slice(0,700))}if(!--run)fine()})}
+ const fine=()=>{const A={},m=(L,f)=>{const X=L.map(f).filter(x=>x!=null&&isFinite(x));return X.length?X.reduce((a,b)=>a+b,0)/X.length:NaN},pc=(L,f)=>Math.round(100*m(L,z=>f(z)?1:0));
+  ST.forEach(st=>DF.forEach(d=>{const L=Z.filter(z=>z.j.st===st&&z.j.diff===d&&z.g.q);if(L.length)A[st+' '+d]={partite:L.length,'parte al governo %':pc(L,z=>z.g.in0),'trimestri al governo %':Math.round(100*m(L,z=>z.g.qi/z.g.q)),'governo caduto %':pc(L,z=>z.g.qi<z.g.q),'voto ±':(100*m(L,z=>z.g.v1-z.g.v0)).toFixed(1),'dopo il voto al governo %':pc(L,z=>z.el[0]&&z.el[0].in),'dopo il voto premier %':pc(L,z=>z.el[0]&&z.el[0].pm)}}));console.table(A);
+  const er=[...new Set(Z.flatMap(z=>z.err||[]))];console.log('partite',Z.length,'di',jobs.length,'errori',er.length,er.slice(0,3).join(' | ').slice(0,400),'secondi',Math.round((Date.now()-t0)/1000));fs.rmSync(tmp,{recursive:true,force:true})}}
