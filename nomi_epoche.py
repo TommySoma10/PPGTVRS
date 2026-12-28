@@ -71,3 +71,57 @@ CAPI={
 'NL':[('Carl Rommers',1961,1963,'Willem de Kort'),('Emiel Rooijers',2018,2023,'Lilian Marijnissen'),('Emiel Rooijers',2024,2025,'Jimmy Dijk'),('Ria Beckman',1994,1994,'Ina Brouwer'),('Maarten Engwerda',1982,1982.2,'Jan Terlouw'),('Farid Azarkani',2023,2025,'Stephan van Baarle'),('Thierry Baudon',2025,2025,'Lidewij de Vos')],
 'PL':[('Leszek Millerski',2011,2011,'Grzegorz Napieralski')]}
 CAPI['JP']=[x for x in CAPI['JP'] if x[0]!='Saburo Tsukahara']
+
+# v181: correzioni dopo il confronto con le fonti (elenchi di segretari e presidenti nelle pagine dei partiti e nelle schede personali di
+# Wikipedia, tabelle delle elezioni, Wikidata; letti il 28/12/2026). Dove due nomi si sovrappongono vale questo.
+# «*» in fondo = nessun elenco trovato: esponente vero del partito in quegli anni (deputato o ricordo), non è certo che lo guidasse.
+GIUSTI={
+'AT':[('Peter Pils',1988,1991,'Johannes Voggenhuber'),('Heide Schmied',2001,2008,'Alexander Zach'),('Jörg Haidinger',2006.2,2008.1,'Peter Westenthaler')],
+'BE':[('Paul Vanden Boeynen',1966.1,1970,'Robert Houben','*'),('Paul Vanden Boeynen',1971,1972,'Robert Vandekerckhove'),('Charles-Ferdinand Nothin',1979.3,1981,'Paul Vanden Boeynants'),('Maurice Destenaert',1958.1,1961.1,'Roger Motz'),
+ ('Willy De Klerck',1973,1977.1,'Frans Grootjans'),('Guy Verhoeven',1985.3,1988,'Annemie Neyts'),('Guy Verhoeven',1995.2,1997.1,'Herman De Croo'),('Karel De Gught',2004.2,2009,'Bart Somers'),
+ ('Jean Golaux',1973,1979,'André Damseaux','*'),('Jean Golaux',1982,1989,'Louis Michel','*'),('Jean Golaux',1990,1992.1,'Antoine Duquesne','*'),('Louis Michaux',1999.3,2003.1,'Daniel Ducarme'),('Louis Michaux',2003.2,2004,'Antoine Duquesne'),('Charles Michaux',2014.3,2018,'Olivier Chastel'),
+ ('Bert Ancieux',1998,2000,'Patrik Vankrunkelsven'),('Louis Tobbeck',1998.3,1999.2,'Fred Erdman'),('Luc Versteegen',1982,1988,'Leo Cox'),('Luc Versteegen',1989,1995.1,'Johan Malcorps'),('Luc Versteegen',1995.2,1997,'Wilfried Bervoets'),
+ ('Paul Lanoye-Dubois',1994,1999,'Jacky Morael','*'),('Paul Lanoye-Dubois',2000,2003.2,'Philippe Defeyt','*'),('Paul Lanoye-Dubois',2003.3,2009,'Jean-Michel Javaux','*'),
+ ('Paul Bronte',1967,1971,'Albert Peeters'),('Paul Bronte',1972,1974,'André Lagasse'),('Paul Bronte',1975,1977.1,'Léon Defosset'),('Paul Bronte',1977.2,1982,'Antoinette Spaak'),('François Perron',1974.2,1979.1,'Paul-Henry Gendebien','*'),('François Perron',1979.2,1981,'Henri Mordant','*')],
+'CA':[('Jean Charette',1993.2,1993,'Kim Campbell'),('Robert Thomason',1967,1970,'Alexander Bell Patterson'),('Trevor Hanson',1984,1987,'Seymour Trieger'),('Trevor Hanson',1988,1989,'Kathryn Cholette'),('Trevor Hanson',1990,1995,'Chris Lea')],
+'CH':[('Nello Celioni',1964.2,1968,'Pierre Glasson','*'),('Josef Eschler',1950.2,1955,'Max Rohr'),('Josef Eschler',1956,1959,'Jean Bourgknecht'),('Albert Picoz',1958,1966,'Gaston Clottu','*'),('Albert Picoz',1967,1974,'Louis Guisan','*'),('Albert Picoz',1975,1980,'Claude Bonnard','*'),('Albert Picoz',1981,1984,'Lukas Burckhardt'),
+ ('Gilbert Coutin',1989,1992,'Claude Bonnard'),('François Jeannin',1997.2,2001,'Jacques-Simon Eggly'),('Rudolf Suterli',1973,1977,'Claudius Alder'),('Valentin Oehling',1980,1985,'Hans Zwicky'),
+ ('Paul Zingerli',1957,1967,'Otto Zwygart','*'),('Paul Zingerli',1968,1983.2,'Heinrich Schalcher','*'),('Paul Zingerli',1983.3,1991,'Max Dünki'),('Paul Zingerli',1992,1999,'Otto Zwygart'),('Paul Zingerli',2000,2004,'Ruedi Aeschbacher'),('Ruedi Aeschbach',2008.2,2014,'Heiner Studer'),
+ ('Max Wahlen',1979,1988,'Peter Rüst'),('Max Wahlen',1989,1994,'Werner Scherrer'),('Max Wahlen',1995,2000,'Christian Waber'),('Hans Moosmann',2020,2025,'Daniel Frischknecht'),('Michael Dreyfuss',1987,1994,'Jürg Scherrer'),('Michael Dreyfuss',1995,1998,'Roland Borer'),
+ ('Jean Vincentin',1980,1986,'Armand Magnin','*'),('Jean Vincentin',1987,1998,'Jean Spielmann','*'),('Jean Vincentin',1999,2010,'Josef Zisyadis','*'),('Verena Dienerin',1995.2,1997,'Hanspeter Thür')],
+'CZ':[('Boleslav Bártek',1991.2,1992,'Jan Kryčer'),('Jiří Pospíchal',2015.3,2017,'Miroslav Kalousek'),('Vít Rakovec',2014,2018,'Petr Gazdík'),('Jan Gregorek',2024.3,2025,'Marek Výborný')],
+'DE':[('Joschka Fendt',1987,1988,'Jutta Ditfurth','*'),('Joschka Fendt',1989,1990,'Hans-Christian Ströbele','*'),('Joschka Fendt',1991,1994,'Ludger Volmer'),('Adolf von Thalen',1953,1960,'Wilhelm Meinberg'),('Adolf von Thalen',1964,1967.2,'Friedrich Thielen'),('Martin Mussgruber',2023,2025,'Peter Schreiber'),
+ ('Waldemar Kranich',1955,1958,'Friedrich von Kessel'),('Josef Baumgarten',1960,1962,'Joseph Panholzer'),('Josef Baumgarten',1963,1966,'Robert Wehgartner'),('Helene Wessling',1952,1960,'Johannes Brockmann','*')],
+'DK':[('Poul Sørholm',1970,1970,'Poul Møller'),('Poul Sørholm',1971,1974,'Erik Ninn-Hansen'),('Hilmar Baunsholt',1975.2,1977,'Svend Haugaard'),('Alex Vandersloot',2019,2019.1,'Anders Samuelsen'),('Erik Sigsgård-Holm',1975,1978,'Steen Folke','*'),('Erik Sigsgård-Holm',1979,1988,'Preben Wilhjelm','*'),('Keld Albrektholm',2007,2008,'Johanne Schmidt-Nielsen','*')],
+'ES':[('Juan Ajuriaga',1977,1979,'Carlos Garaikoetxea'),('Íñigo Aguirrezabal',1980,1983,'Xabier Arzalluz'),('Íñigo Aguirrezabal',1984,1984,'Román Sudupe'),('Íñigo Aguirrezabal',1985,1986,'Jesús Insausti'),('Íñigo Aguirrezabal',1987,2003,'Xabier Arzalluz'),('Iñigo Urcullu',2013,2015,'Andoni Ortuzar'),('Aitor Esnal',2016,2025.01,'Andoni Ortuzar'),
+ ('Iñaki Esnal',1982,1997,'Jon Idigoras','*'),('Iñaki Esnal',1998,2009,'Arnaldo Otegi','*'),('Mikel Urrutia',2011,2015,'Iñaki Antigüedad','*'),('Alejandro Rosas',1997,2003,'Antonio Ortega'),('Alejandro Rosas',2004,2008.1,'Julián Álvarez'),('Gerardo Iglesuela',1982,1982,'Santiago Carrillo')],
+'FI':[('Viljami Kalliola',1945.2,1963,'V. J. Sukselainen','*'),('Cay Sundholm',1946,1948,'Kusti Kulo'),('Ernst von Bornholm',1945.2,1954,'Ralf Törngren'),('Harras Kyttälä',1951,1957,'Eino Saari'),('Esa Kaitala',1961,1964,'Harras Kyttä'),('Emil Skogström',1964,1969,'Aarre Simonen'),
+ ('Kristian Gestrén',1974.2,1976,'Carl Olof Tallgren'),('Heidi Hautamäki',1983,1986,'Ville Komsi','*'),('Heidi Hautamäki',1987,1987.1,'Kalle Könkkölä'),('Raino Westerlund',1970,1972,'Olavi Majlander')],
+'FR':[('Pierre Pflimmel',1959.1,1963.1,'André Colin','*'),('Michel Roquard',1974,1978,'Michel Mousel'),('Michel Roquard',1984,1988,'Jean-Claude Le Scornet'),('Jean Saint-Josue',1989,1997,'André Goustat')],
+'IE':[('Liam Cosgrove-Hart',1959.3,1965.1,'James Dillon'),('Tomás Mac Giollagh',1992,1995,'Marian Donnelly')],
+'IT':[('Ugo Ferrandi',1975.3,1979,'Oddo Biasini'),('Giorgio Malvezzi',2001,2016,'Francesco Nucara'),('Giorgio Malvezzi',2017,2025,'Corrado De Rinaldis Saponaro','*'),('Umberto Riva',2012.2,2013,'Roberto Maroni'),('Leopoldo Piccini',1963,1974,'Marco Pannella'),
+ ('Florian Hofer',1948.2,1950,'Josef Menz-Popp'),('Florian Hofer',1951,1951,'Toni Ebner'),('Florian Hofer',1952,1953,'Otto von Guggenberg'),('Florian Hofer',1954,1955,'Karl Tinzl'),('Florian Hofer',1956,1956,'Toni Ebner'),('Florian Hofer',1957,1991.01,'Silvius Magnago'),('Florian Hofer',1991.1,1991,'Roland Riz'),('Florian Hofer',1992,1992.1,'Roland Riz'),('Florian Hofer',1992.2,2004.01,'Siegfried Brugger'),
+ ('Florian Hofer',2004.1,2008,'Elmar Pichler Rolle'),('Florian Hofer',2009,2013,'Richard Theiner'),('Florian Hofer',2014,2023,'Philipp Achammer'),('Florian Hofer',2024,2025,'Dieter Steger')],
+'JP':[('Tetsuzo Fujiwara',1970.2,1982.1,'Kenji Miyamoto'),('Yohei Konoda',1979.3,1984.1,'Seiichi Tagawa'),('Saburo Tsukahara',1989,1990.01,'Eiichi Nagasue'),('Saburo Tsukahara',1990.1,1992,'Keigo Ouchi'),('Mizue Fukumoto',2013.3,2017,'Tadatomo Yoshida'),('Masayoshi Takemoto',1996.2,1998,'Shōichi Ide'),
+ ('Kenta Izumida',2021,2021,'Yukio Edano'),('Nobuyuki Babata',2021,2022.1,'Ichirō Matsui'),('Hirofumi Yoshihara',2022.2,2024,'Nobuyuki Baba'),('Tetsuo Saitani',2024,2024,'Keiichi Ishii')],
+'NL':[('Steven Bieremans',1946,1947,'Dirk Stikker'),('Sieuwert Bruinsma',1956,1959,'Jelle Zijlstra'),('Hendrik Tilander',1958.2,1965,'Henk Beernink'),('Berend Jan Udinga',1972,1973,'Arnold Tilanus'),('Paul de Grootveld',1967,1970,'Marcus Bakker'),('Norbert Schmelter',1971,1971,'Gerard Veringa'),('Hans Wiegman',1970,1971.1,'Molly Geertsema'),
+ ('Cor van Dissel',1971,1980,'Hette Abma'),('Ruud Nijhuis',1977,1977.1,'Willem Drees jr.'),('Mat Herbers',2006.2,2007,'Olaf Stuger','*'),('Thom de Graaff',1998,1998.1,'Els Borst'),('Boris Dittmar',2003,2003.01,'Thom de Graaf')],
+'NO':[('Sigurd Allernes',1975,1978,'Pål Steigan'),('Sigurd Allernes',1979,1980,'Hilde Haugsgjerd'),('Sigurd Allernes',1981,1982,'Finn Sjue'),('Sigurd Allernes',1983,1986,'Jahn Arne Olsen'),('Sigurd Allernes',1987,1992,'Aksel Nærstad'),('Lars Korvik',1979,1982,'Kåre Kristiansen'),('Hans Hammond Rossvoll',1982,1986.1,'Odd Einar Dørum'),
+ ('Rasmus Hansholm',1993,1994,'Jan Bojer Vindheim'),('Rasmus Hansholm',2008,2011,'Hanna E. Marcussen','*')],
+'PL':[('Jan Krzysztof Bielak',1991,1994,'Donald Tusk'),('Janusz Korwin-Mirowski',2002,2004,'Stanisław Wojtera'),('Janusz Korwin-Mirowski',2005,2007,'Wojciech Popiela'),('Janusz Korwin-Mirowski',2008,2010,'Bolesław Witczak'),('Janusz Korwin-Mirowski',2011,2014,'Bartosz Józwiak'),('Roman Gierczak',2001,2001,'Marek Kotlinowski'),('Marian Krzaklewicz',2001,2001,'Jerzy Buzek','*')],
+'PT':[('Hermínio Marinho',1986.2,1987.2,'Ramalho Eanes')],
+'UK':[('Natalie Hart',2000,2003,'Margaret Wright'),('Natalie Hart',2004,2007,'Caroline Lucas')],
+}
+def _q(v,fine): # trimestri interi: 1965 = tutto l'anno, 1965.1 = primavera, 1965.01 = inverno
+    y=int(v);d=round((v-y)*10);return y*4+(d if v!=y else (3 if fine else 0))
+def _da(q): return q//4+(q%4)/10
+def _a(q): return q//4 if q%4==3 else (q//4+.01 if q%4==0 else q//4+(q%4)/10)
+for _c,_L in GIUSTI.items():
+    for _r in _L:
+        n,a,b=_r[0],_q(_r[1],0),_q(_r[2],1);assert a<=b,_r;new=[]
+        for r in CAPI.get(_c,[]):
+            x,y=_q(r[1],0),(_q(r[2],1) if not (r[1]==1987 and r[2]==1987 and type(r[2]) is float) else 1987*4)
+            if r[0]!=n or y<a or x>b: new.append(r);continue
+            if x<a: new.append((n,round(_da(x),2),round(_a(a-1),2),r[3]))
+            if y>b: new.append((n,round(_da(b+1),2),round(_a(y),2),r[3]))
+        CAPI[_c]=new+[(n,_r[1],_r[2],_r[3])]
