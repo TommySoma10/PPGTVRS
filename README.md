@@ -706,6 +706,10 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Come nasce la fotografia:** il gioco ripercorre in silenzio la storia fino a quell'anno e la calibra sui voti veri; dove in quell'anno comincia uno scenario, usa i dati dello scenario. Si può partire dal leader, con il proprio nome, da deputato o con un partito creato da sé.
 - **Leader italiani in più** (`more172.js`, `nomi_reali.py`): socialisti, missini, repubblicani, liberali e socialdemocratici cambiano segretario negli anni giusti, anche con i nomi reali.
 - **Correzioni:** il PIL irlandese del 1948 veniva arrotondato a zero; nella storia lunga il deficit d'epoca non supera più il 15% del PIL; la Repubblica Ceca del 2006 aveva due partiti con lo stesso nome.
+- **Legge di bilancio negli scenari storici** (`build68.py`): prima del 2026 il gioco non riconosceva l'autunno e la sessione di bilancio non si apriva mai, in nessuno scenario storico né nella storia lunga. Ora si apre ogni autunno; se la manovra non passa scatta l'esercizio provvisorio, come nelle partite di oggi. Prova: `bots/prova-bilancio-storico.js`.
+- **Referendum negli scenari storici:** quelli chiesti prima del 2026 finivano in calendario per la primavera del 2026; ora si vota la primavera seguente.
+- **Governi tecnici:** due partite su 432 si interrompevano con un errore quando un evento toccava il carisma di un governo senza partito; corretto.
+- Restano spenti prima del 2026, perché parlano di oggi: Consigli europei, vertici NATO e G7, stoccaggi di gas, elezioni comunali, giudizi delle agenzie di rating.
 - Prove nuove: `bots/prova-saga-anni.js` (ogni partenza contro i libri, più partite giocate), `bots/prova-anni-schermo.js` (telefono), `bots/quote-anni.js` (difficoltà). Misure: `bots/misura-v176-anni.txt`.
 
 ## v175 — Storia lunga: Paesi Bassi, Norvegia, Polonia

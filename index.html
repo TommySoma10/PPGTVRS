@@ -1958,8 +1958,8 @@ function pollNow(){const sh=computeShares().nat;const out={};const ids=S.plist.f
  S.polls=S.pollsters.map(ps=>{const o={};ids.forEach(p=>{const v=sh[p]||0;o[p]=Math.max(.002,v+(ps.h[p]||0)*OPT('pollErr')+gauss()*OPT('pollErr')*Math.sqrt(Math.max(v,.003)*(1-v)/ps.size))});const t=Object.values(o).reduce((a,b)=>a+b,0);ids.forEach(p=>o[p]/=t);return {n:ps.n,o,size:ps.size}});
  ids.forEach(p=>out[p]=S.polls.reduce((a,x)=>a+x.o[p],0)/S.polls.length);S.lastPoll=out;return out}
 function camp(p,r,v){S.P[p].camp[r]=(S.P[p].camp[r]||0)+v}
-function gm(p,g,v){S.P[p].gm[g]=(S.P[p].gm[g]||0)+v}
-function ch(p,v){S.P[p].ch=clamp(S.P[p].ch+v,0,10)}
+function gm(p,g,v){if(!S.P[p])return;S.P[p].gm[g]=(S.P[p].gm[g]||0)+v}
+function ch(p,v){if(!S.P[p])return;S.P[p].ch=clamp(S.P[p].ch+v,0,10)}
 function ROLL(){const p=S&&S.P&&S.P[S.me];const sk=p?clamp((p.ch-5)*.035,-.15,.15):0;const un=S?clamp(((S.unity??60)-60)*.0015,-.06,.06):0;return RNG()-sk-un}
 function riskTxt(){const v=me().ch;return v>=7?'il tuo carisma ('+fmt1(v)+') gioca a tuo favore':v<=4?'il tuo carisma basso ('+fmt1(v)+') ti espone':'conta il carisma del leader ('+fmt1(v)+')'}
 function rallyEff(r,big,rs){const c=S.camp;const P=me();const v=(c.visits&&c.visits[r])||0;rs=rs||computeShares().reg[r]||{};
@@ -11209,7 +11209,7 @@ const EUEV73=[
 EUEV73.forEach(e=>EUEV.push(e));
 
 /* il Consiglio europeo pesca tra tutti i temi, senza ripetere */
-euCouncil=function(){const pm=S.gov&&S.gov.pm;if(!pm)return;
+euCouncil=function(){const pm=S.gov&&S.gov.pm;if(!pm||!S.P[pm])return;
  const pool=CID()==='UK'?[evById('ukeu')]:EUEV.filter(e=>/^cons_/.test(e.id));
  const ev=pickEv(pool,0);
  if(pm===S.me){if(S.modal)S.queue.push({kind:'evq',id:ev.id,ek:'u'});else openEvent(ev,'u');return}

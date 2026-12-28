@@ -1,5 +1,5 @@
 /* La storia lunga da un anno a scelta. Uso: node bots/prova-saga-anni.js index.html dati|gioca IT,ES [trimestri]
-   dati: comincia davvero da OGNI anno proposto e confronta il Paese con i libri. gioca: da alcuni anni gioca rispondendo a ogni finestra. */
+   dati: comincia davvero da OGNI anno proposto e confronta il Paese con i libri. gioca: da alcuni anni, e da ogni governo tecnico, gioca rispondendo a ogni finestra. */
 const [,,file,cosa='dati',paesi='',trim='24']=process.argv;
 require('../th.js')(require('path').resolve(file),`(function(){
 const COSA=${JSON.stringify(cosa)},QUANTI=${+trim};let ko=0;const ERR={};const no=(x,c)=>{ko++;const k=x.replace(/[-\\d.]+/g,'#');ERR[k]=(ERR[k]||0)+1;if(ERR[k]<4)_l('NO',c||'',x)};
@@ -28,7 +28,7 @@ for(const c of K){const d=A.DATI[c],L=N.anni(c);
   if(S.sseats&&CO().bicam&&!Object.values(S.sseats).some(z=>z>0))no('Senato vuoto',w);if(CO().bicam&&!(S.pres&&S.pres.until>S.t))no('Quirinale scaduto',w);if(c==='FR'&&!(S.semi&&S.plist.includes(S.semi.party)&&(S.preFirst||S.semiT>S.t)))no('Eliseo '+JSON.stringify(S.semi)+S.semiT,w);
   try{render()}catch(z){no('schermo '+z.message,w)}
   if(N.su())no('la fotografia è rimasta montata',w);A.pulisci();d.cap.forEach(([k])=>{if(foto(k)!==prima[k]){no('capitolo cambiato '+k,w);prima[k]=foto(k)}})})}
- else{const M=L.slice(1),q=M.length;[.12,.4,.66,.9].map(f=>M[Math.min(q-1,Math.floor(q*f))]).forEach((x,i)=>{const w=c+' '+x.n,p=via(c,x,i,i*331+17),t0=S.t;partite++;let n=0,fermo=0,ult='';
+ else{const M=L.slice(1),q=M.length;[...new Set([...[.12,.4,.66,.9].map(f=>M[Math.min(q-1,Math.floor(q*f))]),...M.filter(x=>N.foto(c,x.v).gov.pm==='TEC')])].forEach((x,i)=>{const w=c+' '+x.n,p=via(c,x,i,i*331+17),t0=S.t;partite++;let n=0,fermo=0,ult='';
   while(S.t<t0+QUANTI&&n++<3000&&!S.over){const sig=S.t+S.screen+(S.modal?S.modal.kind+S.modal.id+!!S.modal.res:'')+S.queue.length+(S.camp?S.camp.week:'')+S.saga.st.length;fermo=sig===ult?fermo+1:0;ult=sig;if(fermo>25){no('fermo in '+S.screen+' '+(S.modal&&S.modal.kind+'/'+S.modal.id),w);break}
    try{if(S.modal){const m=S.modal;if(m.kind==='event'&&m.res==null){const e=evById(m.id);eventChoose(Math.floor(RNG()*e.ch.length));if(/undefined|NaN|\\{[A-Z]/.test(m.res+' '+(typeof e.tx==='function'?e.tx(m.ctx):e.tx)))no('testo sporco '+m.id,w)}else{act('mclose');if(S.modal===m){S.modal=null;if(S.queue.length)popModal()}}continue}
     if(S.screen==='gov'||S.screen==='ai'){if(S.gov&&S.gov.pm===S.me&&QT4(S.t)===3)S.budgetT=S.t;endQuarter();const v=Object.values(computeShares().nat).reduce((a,b)=>a+b,0);if(Math.abs(v-1)>.01)no('quote '+v,w);if(!S.plist.includes(S.me))no('il tuo partito non c’è più',w);if(S.gov&&S.gov.pm!=='TEC'&&!S.plist.includes(S.gov.pm))no('governo di chi non esiste',w)}

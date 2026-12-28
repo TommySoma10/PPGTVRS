@@ -121,4 +121,8 @@ P("if(!CO().city){let t=S.t+1;while(t%4!==1)t++;","if(!CO().city&&S.t>=0){let t=
 P("function nextSpring(t){","/* il trimestre dell'anno, 0-3, anche prima del 2026 */\nfunction QT4(t){return((t%4)+4)%4}\nfunction nextSpring(t){")
 P("Mercati e Bruxelles reagiscono male.'","'+(isEU()?'Mercati e Bruxelles reagiscono male.':'I mercati reagiscono male.')")
 h=h.replace("S.budgetT===S.t?'Manovra approvata per quest’anno.':","S.budgetT===S.t?'Manovra approvata per quest’anno.':S.budgetTry===S.t&&QT4(S.t)===3?'Il Parlamento ha già bocciato la manovra in questa sessione: si va all’esercizio provvisorio e se ne riparla il prossimo autunno.':")
+# --- v176: un governo tecnico non è un partito: niente carisma né consensi da muovere ---
+P("function gm(p,g,v){S.P[p].gm","function gm(p,g,v){if(!S.P[p])return;S.P[p].gm")
+P("function ch(p,v){S.P[p].ch=","function ch(p,v){if(!S.P[p])return;S.P[p].ch=")
+P("euCouncil=function(){const pm=S.gov&&S.gov.pm;if(!pm)return;","euCouncil=function(){const pm=S.gov&&S.gov.pm;if(!pm||!S.P[pm])return;")
 open('palazzo_v68.html','w').write(h)
