@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 177** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 178** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -698,6 +698,12 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Corretto anche nella storia italiana:** scegliendo di confluire in un altro partito la finestra si rompeva; e un partito senza seggi poteva chiudere dentro un partito che esiste in una sola regione.
 - **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.
+
+## v178 — In Arcade il governo può di nuovo cadere
+
+- Con gli aiuti della v177 in Arcade il governo non cadeva mai. Le cadute vengono quasi tutte dalle mozioni di sfiducia, che in Arcade partivano solo sotto 30 di gradimento: ora partono sotto 46, in Facile sotto 41 (`more144.js`).
+- Gli sgarbi agli alleati pesano come in Normale (`more194.js`).
+- Le regole del voto non cambiano. Misure: `bots/misura-v178-cadute.txt`.
 
 ## v177 — Arcade e Facile anche al governo
 

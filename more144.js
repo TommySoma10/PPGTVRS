@@ -58,7 +58,8 @@ function choose(k){const m=S.modal;if(!m||m.kind!=='att144'||m.res!=null)return;
  A.h=[{t:S.t,p:m.p,n:m.t,r:k,ok},...A.h].slice(0,8);logm('Attacco di '+n+': '+m.lab.toLowerCase()+(k==='ign'?'':ok?', funziona':', non funziona')+'.')}
 
 /* ---------- la sfiducia al governo: si vede chi vota e si può ancora fare qualcosa ---------- */
-const SF={arc:[30,.05],easy:[34,.09],norm:[40,.15],hard:[44,.24]};
+/* v178: con gli aiuti a chi governa il gradimento non scende quasi mai sotto 30 e in Arcade la sfiducia non arrivava più: soglia più alta */
+const SF={arc:[46,.13],easy:[41,.12],norm:[40,.15],hard:[44,.24]};
 const collegial=()=>!!(window.collegial110&&collegial110());
 const pDef=(q,b)=>{const s=S.gov.psat[q]??60;return s>=34?0:clamp(.25+(34-s)*.025+(b||0),0,.85)};
 function count(def){const yesP=foes().concat(def),by={},pv={};let yes=0,no=0;order().forEach(p=>{const n=S.seats[p]||0;if(!n)return;const y=yesP.includes(p);if(!y&&p!==S.me&&!govPartners().includes(p)&&!(S.gov.sup||[]).includes(p)){by[p]='a';pv[p]=[0,0,n];return}by[p]=y?'y':'n';pv[p]=y?[n,0,0]:[0,n,0];y?yes+=n:no+=n});

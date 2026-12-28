@@ -219,6 +219,16 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 178
+Governi caduti prima del voto (grande partito, 13 Paesi e scenari, 104 partite nuove per riga):
+
+| Giocatore | Arcade | Facile | Normale |
+|---|---|---|---|
+| Inesperto | 3% | 12% | 28% |
+| Attento | 1% | 0% | 2% |
+
+In Arcade cadono soprattutto i governi di minoranza (Francia e Portogallo di oggi). Le elezioni vinte in partite intere non sono state rimisurate: le regole del voto sono quelle della v177.
+
 ## Stato alla versione 177
 Arcade e Facile ora aiutano anche chi governa. Le elezioni restano difficili come prima.
 

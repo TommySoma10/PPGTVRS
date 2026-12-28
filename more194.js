@@ -1,9 +1,9 @@
 /* ===== v177: la difficoltà si sente anche a Palazzo =====
    Arcade e Facile aiutavano in campagna e nelle trattative, ma una volta al governo gradimento, voti in aula e punti di capitale erano quelli di Normale.
-   su = dove tende il gradimento, st = quanto pesa la stanchezza, ri = quanto in fretta si recupera, neg = quanto pesano gli errori, cap = punti in più ogni trimestre,
+   su = dove tende il gradimento, st = quanto pesa la stanchezza, ri = quanto in fretta si recupera, neg = quanto pesano gli errori, al = quanto pesano gli sgarbi agli alleati (sotto 1 il governo non cadeva mai), cap = punti in più ogni trimestre,
    sup = quanto sono ben disposti in aula gli altri partiti verso le tue leggi, man = lo stesso per la legge di bilancio, bis = si può ripresentare la manovra bocciata */
 (function(){
-const L=window.LV194={arc:{su:16,st:.3,ri:.13,neg:.45,cap:1,sup:2,man:4.6,bis:1},easy:{su:7,st:.65,ri:.08,neg:.7,cap:0,sup:.7,man:1.8,bis:1}};
+const L=window.LV194={arc:{su:16,st:.3,ri:.13,neg:.45,al:1,cap:1,sup:2,man:4.6,bis:1},easy:{su:7,st:.65,ri:.08,neg:.7,al:1,cap:0,sup:.7,man:1.8,bis:1}};
 const lv=()=>S&&L[S.diff]&&S.gov&&S.gov.pm===S.me&&S.P&&S.P[S.me]?L[S.diff]:null;
 /* gli aiuti rendono più facile governare, non vincere: S.li194 tiene, gruppo per gruppo, quanta soddisfazione viene dagli aiuti, e il voto non la conta */
 const li=()=>S.li194||(S.li194={}),NV=(fat,s)=>.06*(47-fat-s);
@@ -15,7 +15,7 @@ window.VERSO194=(fat,s,g)=>{const k=lv(),L0=S.li194&&S.li194[g]||0;let v=NV(fat,
 const attutito=(f,a,k,pieno)=>{const s0={...S.sat};f.apply(null,a);const s1={...S.sat};Object.keys(pieno).forEach(g=>{if(s0[g]==null)return;const L0=li()[g]||0,v0=s0[g]-L0;li()[g]=s1[g]-clamp(v0+pieno[g],0,100)})};
 const _g=satG;satG=function(o){const k=lv();if(!k||!o||!Object.values(o).some(v=>v<0))return _g.apply(this,arguments);const q={};Object.entries(o).forEach(([a,v])=>q[a]=v<0?v*k.neg:v);attutito(_g,[q],k,expandG(o))};
 const _a=satAll;satAll=function(d){const k=lv();if(!k||!(d<0))return _a.apply(this,arguments);const q={};GROUPS.forEach(g=>q[g.id]=d);attutito(_a,[d*k.neg],k,q)};
-const _p=partnersSat;partnersSat=function(d){const k=lv();return _p.call(this,k&&d<0?d*k.neg:d)};
+const _p=partnersSat;partnersSat=function(d){const k=lv();return _p.call(this,k&&d<0?d*k.al:d)};
 const _o=OPT;OPT=function(c){const v=_o.apply(this,arguments),k=c==='cap'&&lv();return k&&S.screen!=='setup'?v+k.cap:v};
 const _s=support;support=function(p,l,pr){const s=_s.apply(this,arguments),k=lv();return !k||p===S.me||typeof s!=='number'||!l||pr!=null&&pr!==S.me?s:s+(l.id==='_budget'?k.man:k.sup)};
 /* la manovra bocciata si può correggere e ripresentare, con un altro punto di capitale */
