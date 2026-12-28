@@ -9,6 +9,8 @@ K.forEach(k=>C[k].parties.filter(p=>!p.np&&!p.fixed&&p.id!=='ALT').forEach(p=>{n
  T(new Set(d.c.map(c=>c.n)).size===3,k+p.id+' nomi doppi');const f=d.c.map(c=>c.n).join('/');(firme[f]=firme[f]||new Set()).add(k.slice(0,2)+p.id);
  if(d.k==='altri')console.log('senza famiglia:',k,p.id,p.fam)}));
 console.log(np,'partiti;',mano,'scritti a mano;',Object.keys(firme).length,'terne diverse; la piu ripetuta',Math.max(...Object.values(firme).map(s=>s.size)));console.log(JSON.stringify(gen));
+/* nessuna descrizione contiene un nome di fantasia: con i nomi reali accesi resterebbe sullo schermo */
+{const N={};K.forEach(k=>C[k].parties.forEach(p=>{const c=k.slice(0,2);(N[c]=N[c]||new Set()).add(p.name);if(p.leader)N[c].add(p.leader)}));PARTITI195.RIGHE.forEach(r=>{const t=(r.x+' | '+r.c.map(o=>o.n+' | '+o.v).join(' | ')).toLowerCase();N[r.cc].forEach(n=>T(n.length<5||!t.includes(n.toLowerCase()),r.cc+' '+r.id+' contiene il nome '+n))})}
 /* in partita */
 K.forEach(k=>{const L=C[k].parties.filter(p=>!p.np&&!p.fixed&&p.id!=='ALT');const p=L[0].id;try{newGame(k,p,C[k].scen?'camp':'now');render();T(S.cur.every(c=>c.t&&c.g&&!/Ala moderata|Ala radicale|Ala identitaria|Area del leader/.test(c.name)),k+' correnti in partita '+S.cur.map(c=>c.name));
  T(Math.abs(S.cur.reduce((a,c)=>a+c.w,0)-1)<.01,k+' pesi');L.forEach(q=>{const h=PARTITI195.identikit(q.id,1);T(h.includes('Lo votano')&&!/undefined|NaN/.test(h),k+' '+q.id+' identikit')});T(!/undefined|NaN/.test(partyTab()),k+' scheda')}catch(e){T(0,k+' '+e.message)}});
