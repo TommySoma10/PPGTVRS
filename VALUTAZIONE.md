@@ -219,6 +219,9 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 180
+Nomi reali per anno: 388 anni di 19 Paesi, 2.976 partiti letti dalla schermata di scelta. Nessun nome ripetuto, straniero o di un'altra epoca tra quelli controllati (`bots/prova-nomi-anni.js`). Limite noto: alcuni leader non sono quelli di quell'anno (per esempio Portogallo 1980, Italia 1996).
+
 ## Stato alla versione 179
 Partiti specifici: 306 terne di correnti diverse su 748 partiti (prima una sola per tutti), 504 scritte a mano, le altre per famiglia politica.
 

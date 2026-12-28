@@ -58,6 +58,12 @@ for k,n in d.get('LG',[]):
     if n not in noti: print('SENZA NOME VERO nella storia lunga',k,n)
 style(w4,[10,16,8,34,26,34,26,12])
 # esponenti che possono succedere al leader: nome nel gioco (di fantasia, sempre lo stesso) e persona reale
+from nomi_epoche import EPOCHE,CAPI
+w6=wb.create_sheet('Nomi per epoca');w6.append(['Paese','Partito (nel gioco)','Dal','Al','Nome reale','Sigla reale (o «leader»)'])
+for k,L in EPOCHE.items():
+    for r in L: w6.append([k,*r])
+for k,L in CAPI.items():
+    for r in L: w6.append([k,*r,'leader'])
 w5=wb.create_sheet('Altri esponenti');w5.append(['Paese o scenario','Sigla','Nome nel gioco','Nome reale'])
 fin={r[0]:r[1] for r in d['P']};ln=lambda n:n.split()[-1].lower()
 for k,T in list(ALT.items())+sorted(SALT.items()):

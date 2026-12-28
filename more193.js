@@ -21,7 +21,7 @@ CH:'1951.3 PLR+CEN+UDC+PSS;1955.3 PLR+CEN+UDC;1959.3 PLR+CEN+UDC;*1963 PLR+CEN+P
 DK:'1947.3 VE;1950.2 SU;1953.1 VE+KF;1953.2 VE+KF;1957.1 SU;1960.3 SU+RV+RET;1964.2 SU+RV;1966.3 SU;1968.0 SU;1971.2 RV+VE+KF;1973.3 SU;1975.0 VE;1977.0 SU;1979.3 SU+VE;1981.3 SU;1984.0 KF+VE+CED+KRI;1987.2 KF+VE+CED+KRI;1988.1 KF+VE+CED+KRI;1990.3 KF+VE+RV;1994.2 SU+RV+CED+KRI;1998.0 SU+RV;2001.3 SU+RV;2005.0 VE+KF/DF;2007.3 VE+KF/DF;2015.1 SU+RV;2022.3 SU/RV+VG+EL',
 CZ:'1992.1 OFO+CKD+CDA;1996.1 COD+CKD+CDA;2002.1 CSD;2010.1 TEC/COD+CSD;2013.3 TEC/CSD;2017.3 CSD+CAN+CKD;2021.3 CAN+CSD/CSC;2025.3 COD+CST+CTO+CKD',
 FI:'1948.2 SV+SDF+CE+SW;1951.2 CE+SDF+SW+LIB;1954.0 TEC/NK+SW+LIB;1958.2 TEC/CE+SDF;1962.0 CE;1966.0 CE+NK+SW+LIB;1970.0 SDF+CE+SV+TPS+SW;1972.0 TEC/SDF+CE;1975.2 TEC/SDF+CE;1979.0 SDF+CE+SV+LIB;1983.0 SDF+CE+SW+LIB;1987.0 SDF+CE+SW+SMP;1991.0 NK+SDF+SW;1995.0 CE+NK+SW;1999.0 SDF+NK+SV+SW+VL;2003.0 SDF+NK+SV+SW;2007.0 CE+SDF+SW;2015.1 NK+SDF+SW+KR;2023.1 SDF+CE+VL+SV+SW',
-IE:'1951.1 FG+LAB+CNP+CNT;1954.1 FF;1957.0 FG+LAB+CNT;1961.3 FF;1965.1 FF;1969.1 FF;1973.0 FF;1977.1 FG+LAB;1981.1 FF;1982.0 FG+LAB;1982.3 FF;1987.0 FG;1989.1 FF;1992.3 FF;1997.1 FG+LAB+DL;2002.1 FF+PD;2007.1 FF+PD;2016.0 FG+LAB;2024.3 FF+FG+GRN',
+IE:'1951.1 FG+LAB+CNP+CNT;1954.1 FF;1957.0 FG+LAB+CNT;1961.3 FF;1965.1 FF;1969.1 FF;1973.0 FF;1977.1 FG+LAB;1981.1 FF;1982.0 FG+LAB;1982.3 FF;1987.0 FG;1989.1 FF;1992.3 FF;1997.1 FG+LAB+DL;2002.1 FF+PD;2007.1 FF+PD;2016.0 FG+LAB;2024.3 FG+FF+GRN',
 JP:'*1958 LDP;1986.2 LDP+NLC;1996.3 LDP+REW+SAK;*2000 LDP+KMT',
 NL:'1948.2 KVP+PVA;1952.1 PVA+KVP+CHU+LVP;1956.1 PVA+KVP+ARP+CHU;1959.0 KVP+ARP+CHU;1963.1 KVP+ARP+CHU+LVP;1967.0 ARP+KVP;1971.1 KVP+ARP+CHU+LVP;1972.3 ARP+KVP+CHU+LVP;1977.1 PVA+CDV+PPR+DP;1981.1 CDV+LVP;1982.2 CDV+DP;1986.1 CDV+LVP;1989.2 CDV+LVP;1994.1 CDV+PVA;1998.1 PVA+LVP+DP;2002.1 PVA+LVP+DP;2003.0 CDV+LPF+LVP;2006.3 CDV+LVP;2010.1 CDV+CP;2021.0 LVP+CDV+DP+CP;2023.3 LVP+CDV+DP+CP;2025.3 TEC/LVP+BBP',
 NO:'*1949 NAP;1969.2 NSP+NHO+NVE+NKF;1973.2 NKF+NSP+NVE;1977.2 NAP;1981.2 NAP;1985.2 NHO+NKF+NSP;1989.2 NAP;1997.2 NAP;2001.2 NAP;2005.2 NKF+NHO+NVE;2009.2 NAP+NSV+NSP;2013.2 NAP+NSV+NSP;2017.2 NHO+NFP/NKF+NVE;2025.2 NAP/NSP+NSV',
@@ -31,8 +31,8 @@ const COAL={IT:{1953.1:[['UCD','SDI','PLN','PRI']],1996.1:[['PSD','PPC','VER','P
 /* leggi elettorali nate da una scelta del governo di allora, non da un fatto */
 const LEGGE={IT:{1953.1:'pr53'},FR:{1986:'pr5'}},DOPO={IT:[[1993,2,'matt'],[2005,3,'porc'],[2017,3,'rosat']],CZ:[[2001,0,'cz06'],[2021,2,'cz5']],BE:[[2003,0,'be5']]};
 /* partiti che i libri contano già divisi e che allora erano ancora uno solo */
-const UNITI={BE:{1968:['CDV','EN']}};
-const votiDi=(c,t)=>{const o={...D[c].voti.find(x=>x[0]===t)[1]},u=(UNITI[c]||{})[chiave(t)];if(u){o[u[0]]+=o[u[1]];delete o[u[1]]}return o};
+const UNITI={BE:{1968:['CDV','EN']},/* nel 1994 i socialisti avevano ancora il vecchio nome */IT:{1994:['PSU','SOC']}};
+const votiDi=(c,t)=>{const o={...D[c].voti.find(x=>x[0]===t)[1]},u=(UNITI[c]||{})[chiave(t)];if(u){o[u[0]]=(o[u[0]]||0)+(o[u[1]]||0);delete o[u[1]]}return o};
 /* chi è al Quirinale e all'Eliseo */
 const QUIR=[[1948,1],[1955,1],[1962,1],[1964,3],[1971,3],[1978,2],[1985,1],[1992,1],[1999,1],[2006,1],[2013,1],[2015,0],[2022,0],[2029,0]];
 const ELISEO={1962:['RR','Charles de Garonne',1965,3],1967:['RR','Charles de Garonne',1972,3],1968:['RR','Charles de Garonne',1972,3],1973:['RR','Georges Pompignan',1976,1],1978:['UDF','Valéry Giscourt',1981,1],1981:['UDF','Valéry Giscourt'],1986:['PSD','François Mitteraud',1988,1],1988:['PSD','François Mitteraud'],1993:['PSD','François Mitteraud',1995,1],1997:['RR','Jacques Chardin',2002,1],2024:['REN','Emmanuel Marcel',2027,1]};
@@ -141,4 +141,6 @@ const st=typeof document!=='undefined'&&document.createElement?document.createEl
 if(st&&document.head){st.textContent='.a193{border:1.5px solid var(--accent);border-radius:14px;padding:12px;margin:8px 0 14px}.a193 h3{margin:0}.d193{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.d193.y{border-top:1px solid var(--line);padding-top:8px}#a193 .d193 .btn.sm{min-height:44px;min-width:62px;justify-content:center;font-variant-numeric:tabular-nums}';document.head.appendChild(st)}
 GUIDE131.push(()=>[['Cominciare da un anno a scelta','Nella storia lunga, dopo il Paese, scegli da quale elezione cominciare: gli anni proposti sono quelli in cui si votò davvero. Gli anni prima si considerano andati come nei libri: trovi i partiti, i leader, i seggi del voto precedente, il governo uscente, la legge elettorale, le leggi in vigore, la moneta e il debito di allora. Da quel voto in poi la storia è tua e segue le stesse regole di chi comincia dal primo anno: fatti, scelte, vento della storia e stanchezza del potere.']]);
 window.ANNO193={anni,foto,monta,smonta,parti,scegli,governo,su:()=>su,voti:votiDi,GOV,chiave};
+/* la sigla vera di allora */
+if(window.REALAB&&window.REALEP){const _ab=REALAB;window.REALAB=p=>REALEP(p)||_ab(p)}
 })();

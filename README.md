@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 179** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 180** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -698,6 +698,13 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Corretto anche nella storia italiana:** scegliendo di confluire in un altro partito la finestra si rompeva; e un partito senza seggi poteva chiudere dentro un partito che esiste in una sola regione.
 - **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.
+
+## v180 — Nomi reali giusti per ogni anno
+
+- Con i nomi reali accesi, scegliendo un anno alcuni partiti uscivano storpiati («Svizzero Svizzero Svizzero»), con il nome di un partito straniero (il PLI diventava belga) o con un nome di un'altra epoca («RPR / UMP» nel 1981). Ora un testo già tradotto non si ripassa, e i nomi veri di un Paese non si confondono più con quelli di fantasia di un altro (`mknomi.py`).
+- Nuovo foglio «Nomi per epoca» nell'Excel (da `nomi_epoche.py`): lo stesso partito prende il nome vero di quegli anni, nella scelta dell'anno e nella storia lunga.
+- Nel 1994 mancava il Partito Socialista Italiano.
+- Prova: `bots/prova-nomi-anni.js` (tutti i 388 anni di 19 Paesi).
 
 ## v179 — Partiti più specifici
 

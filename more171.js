@@ -228,7 +228,7 @@ function camere(){const s=sg(),d=dt();for(const [y,q,k,c] of d.camere||[]){const
 /* ---------- 7) il trimestre ---------- */
 let VELOCE=false;
 function memoria(){const s=sg();s.g=s.g||{};const G=S.gov?[S.gov.pm,...S.gov.cab]:[];S.plist.forEach(p=>{const k=conc(p);s.g[k]=(s.g[k]||0)*.99+(G.includes(p)?.01:0)});
- if(S.log.length>260)S.log.length=260;if(S.t>=0&&!s.oggi){s.oggi=1;const si=s.st.filter(x=>x.ok).length,no=s.st.length-si;logm('La storia lunga arriva ai giorni nostri.');openModal({kind:'msg',kick:'La storia lunga',t:'Sei arrivato a oggi',tx:'Dal '+(s.da||dt().da)+' sono passate '+S.stats.elections+' elezioni. Dei '+s.st.length+' passaggi della storia dei partiti, '+si+' sono avvenuti come nei libri e '+no+' no. Hai guidato il governo per '+Math.round(S.stats.qPM/4)+' anni. Da qui in avanti il futuro è scritto solo da te.'})}}
+ if(S.log.length>260)S.log.length=260;if(S.t>=0&&!s.oggi){s.oggi=1;const si=s.st.filter(x=>x.ok).length,no=s.st.length-si;logm('La storia lunga arriva ai giorni nostri.');if(!(window.FINE196&&FINE196.apri()))openModal({kind:'msg',kick:'La storia lunga',t:'Sei arrivato a oggi',tx:'Dal '+(s.da||dt().da)+' sono passate '+S.stats.elections+' elezioni. Dei '+s.st.length+' passaggi della storia dei partiti, '+si+' sono avvenuti come nei libri e '+no+' no. Hai guidato il governo per '+Math.round(S.stats.qPM/4)+' anni. Da qui in avanti il futuro è scritto solo da te.'})}}
 const _eq=endQuarter;
 endQuarter=function(){const s=sg();if(!s)return _eq.apply(this,arguments);let r;
  try{scena();if(S.screen==='gov'||S.screen==='ai'){capitolo();camere();passo()}}catch(e){console.log('171a',e.message)}
@@ -260,7 +260,7 @@ const gioco=()=>S&&(S.screen==='gov'||S.screen==='ai')&&!S.over;
 /* negli anni veloci le faccende ordinarie si risolvono da sole: il gruppo segue la linea del partito; leggi elettorali e riforme costituzionali restano a te */
 function sbriga(m,L){const via=()=>{if(S.modal===m){S.modal=null;if(S.queue.length)popModal()}return S.modal!==m};
  if(m.kind==='voto136'){try{renderModal()}catch(e){}if(S.modal!==m)return true;if(m.src==='elec'||m.src==='cost')return false;act('voto136',m.nt||'a');return via()}
- if(m.kind==='msg'){L.push([m.t]);act('mclose');return via()}
+ if(m.kind==='msg'&&!m.fine196){L.push([m.t]);act('mclose');return via()}
  if(m.kind==='qsum'||m.kind==='vote'){act('mclose');return via()}
  if(m.kind==='pers124'&&m.res==null)return via();
  return false}
@@ -280,7 +280,7 @@ function scheda(){const s=sg();if(!s)return '';const d=dt(),R=s.ril&&S.t-s.ril.b
  return '<div class="card c171"><div class="row sp"><h3>La storia lunga</h3><span class="chip">'+(2026+Math.floor(S.t/4))+'</span></div>'+
  (R?'<p class="l171" role="status"><b>'+(R.b>R.a?'Da '+seasonLabel(R.a).toLowerCase()+' a '+seasonLabel(R.b).toLowerCase():'Nello stesso trimestre')+'.</b> '+(R.L.length?R.L.map(x=>esc(x[0])).join(' · ')+'. ':'Mesi tranquilli. ')+esc(R.p)+'</p>':'')+
  (S.t<0?'<button class="btn pri" data-a="veloce171" style="width:100%;margin-top:8px;justify-content:center">Un anno in avanti ▸▸</button><p class="l171 pic">Si ferma se serve una tua scelta, al bilancio e alle elezioni.</p>':'')+
- stancaTx()+(rg?'<details class="d171"><summary>La tua storia e quella vera <small>'+s.st.length+'</small></summary>'+rg+'</details>':'')+'</div>'}
+ stancaTx()+(window.FINE196&&s.fin&&S.t-s.fin.da>=4?'<button class="btn" data-a="storia196" style="width:100%;margin-top:8px;justify-content:center">La tua storia fin qui</button>':'')+(rg?'<details class="d171"><summary>La tua storia e quella vera <small>'+s.st.length+'</small></summary>'+rg+'</details>':'')+'</div>'}
 const testa=h=>{if(!sg()||S.tab!=='pan')return h;const k=scheda();const m=h.indexOf('<div class="dock"');return m>0?h.slice(0,m)+k+h.slice(m):h+k};
 const _rg=renderGov;renderGov=function(){return testa(_rg.apply(this,arguments))};
 const _ra=renderAI;renderAI=function(){return testa(_ra.apply(this,arguments))};
