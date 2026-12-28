@@ -219,6 +219,20 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 177
+Arcade e Facile ora aiutano anche chi governa. Le tabelle precedenti misuravano le elezioni vinte, non quanto è duro governare: per questo il difetto non si era visto.
+
+Grande partito, da capo del governo fino al voto, 13 Paesi e scenari, partite mai usate per tarare (39 per riga). «Prima» solo per l'inesperto, con gli stessi scenari.
+
+| Giocatore | Livello | Gradimento a 2 anni | Resta premier |
+|---|---|---|---|
+| Inesperto | Arcade | 58 (prima 54) | 79% (prima 64%) |
+| Inesperto | Facile | 54 | 54% |
+| Attento | Arcade | 57 | 92% |
+| Attento | Facile | 53 | 82% |
+
+**Limiti.** In Facile un giocatore esperto con un partito grande vince il 92% delle elezioni, contro il 75 della tabella (72 elezioni). Non misurato: governare in coalizione da alleato minore, e la scalata.
+
 ## Stato alla versione 176
 La storia lunga può cominciare da qualunque elezione vera dei 19 Paesi.
 

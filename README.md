@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 176** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 177** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -698,6 +698,14 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Corretto anche nella storia italiana:** scegliendo di confluire in un altro partito la finestra si rompeva; e un partito senza seggi poteva chiudere dentro un partito che esiste in una sola regione.
 - **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.
+
+## v177 — Arcade e Facile anche al governo
+
+- **Il difetto:** la difficoltà aiutava in campagna e nelle trattative, ma una volta a Palazzo gradimento, voti in aula e punti di capitale erano quelli di Normale.
+- **Arcade** (`more194.js`): un punto di capitale in più a trimestre, errori che pesano meno della metà, gradimento che risale in fretta, altri partiti ben disposti verso le tue leggi, voti guadagnati se governi con più di 45 di gradimento.
+- **Facile:** gli stessi aiuti a metà forza, senza il punto in più.
+- **Legge di bilancio bocciata:** in Arcade e Facile si corregge e si ripresenta nello stesso trimestre.
+- Normale e Difficile non cambiano. Prove: `bots/prova-palazzo-facile.js`, `bots/governare.js`. Misure: `bots/misura-v177-governare.txt`.
 
 ## v176 — La storia lunga da un anno a scelta
 

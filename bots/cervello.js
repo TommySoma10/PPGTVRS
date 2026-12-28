@@ -85,6 +85,7 @@ function govern(){pipeline();budget();if(st==='inerte')return;
  const low=Math.min(100,...govPartners().filter(p=>p!==S.me).map(p=>S.gov.psat[p]??60));
  if(low<45&&S.cap>=1&&!X.summit[S.t]){X.summit[S.t]=1;act('gact','summit');windows()}
  if(st!=='impopolare')rival();if(QT4(S.t)===3&&S.budgetT!==S.t&&S.cap<=1)return;
+ if(st==='novizio'){/* chi gioca senza leggere i numeri: due leggi a caso ogni trimestre, tra quelle che piacciono almeno a qualcuno */for(let i=0;i<2;i++)if(S.cap>=1)law(l=>true,()=>Math.random()-.5);return}
  if(st==='spendaccione'){law(l=>val(l)>0&&cost(l)>.1,(a,b)=>val(b)-val(a));return}
  if(st==='impopolare'){law(l=>val(l)<0,(a,b)=>val(a)-val(b));return}
  if(st==='competente'){if(Q()%3===0)law(l=>val(l)>0&&cost(l)<=.15&&(S.unity>60||S.unity+partyCost(l)*3>40)&&(!cre||ecoV(l)>.1),(a,b)=>cre?ecoV(b)-ecoV(a):val(b)-val(a));if(Q()%4===2&&S.cap>=2){const k=['media','tavolo'][Math.floor(Q()/4)%2];act('gact',k);windows()}return}
