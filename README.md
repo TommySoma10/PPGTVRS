@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 180** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 181** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -698,6 +698,15 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Corretto anche nella storia italiana:** scegliendo di confluire in un altro partito la finestra si rompeva; e un partito senza seggi poteva chiudere dentro un partito che esiste in una sola regione.
 - **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.
+
+## v181 — Leader reali presi dalle fonti, e governi altrui che cadono
+
+- **Leader reali.** Ho confrontato tutti i leader dei 19 Paesi con la storia lunga, anno per anno, con le pagine dei partiti e dei politici su Wikipedia (inglese) e con Wikidata. 173 periodi corretti (`GIUSTI` in `nomi_epoche.py`). Delle 2.955 coppie partito-anno, 2.463 coincidono con una fonte che dà le date; per altre 426 è confermato che la persona era di quel partito, non che lo guidasse proprio in quell'anno; 66 restano senza conferma automatica. L'elenco con fonte è in `bots/leader-fonti.json` e la prova dei nomi lo ricontrolla.
+- **Le crisi degli altri** (`more197.js`). Se sei un alleato minore o all'opposizione, il governo guidato da un altro partito ora può rompersi. Puoi mediare, schierarti o uscire. Chi lo fa cadere resta fuori da quello subito dopo, e si cerca prima una maggioranza vera. Prova: `bots/prova-crisi.js`.
+- **Difficoltà.** Scalata da deputato e storia lunga in Facile più vicine alla tabella approvata; la storia intera dal dopoguerra e quella che parte da un anno a scelta hanno ora valori separati.
+- **Quirinale solo in Italia.** La finestra delle consultazioni diceva «Quirinale» anche negli altri Paesi: ora nomina l'istituzione giusta, secondo il Paese e l'epoca.
+- **Aggiornamento.** Il gioco installato sul telefono controlla subito se c'è una versione nuova, invece di mostrare quella in memoria.
+- Misure: `bots/misura-v181.txt`. Fuori da questa versione: la storia lunga di Romania, Svezia e Stati Uniti.
 
 ## v180 — Il finale, e nomi e leader reali giusti per ogni anno
 

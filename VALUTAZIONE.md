@@ -219,6 +219,21 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 181
+**Leader reali**: 2.955 coppie partito-anno in 19 Paesi. 2.463 (83%) coincidono con una fonte con le date, 426 (14%) hanno conferma solo del partito, 66 (2%) sono senza conferma automatica. I meno coperti: Italia (60% con date), Francia (68%), Svizzera (69%). 35 delle 173 correzioni indicano un esponente vero del partito, senza la certezza che ne fosse il capo (asterisco in `nomi_epoche.py`).
+
+**Alleato minore al governo** (114 partite, giocatore competente): il governo cade nel 21% dei casi in Facile, 29% in Normale, 26% in Difficile. Prima, su 304 partite, tra 0 e 3%.
+
+**Scalata, alla guida entro 8 anni** (120 partite nuove per livello, tra parentesi la tabella): Facile 70% (71), Normale 54% (50), Difficile 34% (33). Prima, su 200 partite: 85, 57, 43.
+
+**Storia lunga in Facile, partendo da un anno a scelta** (450 partite nuove; tra parentesi la tabella): grandi 80% (75), medi 69% (71), piccoli 69% (67). Prima: 90, 84, 74.
+
+**Storia lunga in Facile, intera dal dopoguerra** (24 partite nuove, 240 elezioni in Belgio, Germania e Norvegia): grandi 72% (75), medi 67% (71), piccoli 70% (67; solo 10 casi). La prima taratura, fatta sugli anni a scelta, qui era troppo dura (55% e 47%, 12 partite): ora i due modi hanno valori separati (`easy` ed `easyA` in `more171.js`). Italia: @@IT@@.
+
+**Storia lunga in Arcade** (16 partite, 160 elezioni, quattro Paesi): grandi 98% (92), medi 96% (89), piccoli 100% (88; 13 casi).
+
+**Non misurato in questa versione**: la prova su un telefono vero (solo schermo simulato), la scalata in Arcade dopo i ritocchi (i suoi valori non sono cambiati).
+
 ## Stato alla versione 180
 Nomi reali per anno: 388 anni di 19 Paesi, 2.976 partiti letti dalla schermata di scelta. Nessun nome ripetuto, straniero o di un'altra epoca tra quelli controllati (`bots/prova-nomi-anni.js`).
 
