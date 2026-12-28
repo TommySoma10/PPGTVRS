@@ -220,18 +220,20 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
 ## Stato alla versione 177
-Arcade e Facile ora aiutano anche chi governa. Le tabelle precedenti misuravano le elezioni vinte, non quanto è duro governare: per questo il difetto non si era visto.
+Arcade e Facile ora aiutano anche chi governa. Le elezioni restano difficili come prima.
 
-Grande partito, da capo del governo fino al voto, 13 Paesi e scenari, partite mai usate per tarare (39 per riga). «Prima» solo per l'inesperto, con gli stessi scenari.
+**Governare** (grande partito, da capo del governo fino al voto, 13 Paesi e scenari, 26 partite per riga, stessi semi; tra parentesi la v176):
 
-| Giocatore | Livello | Gradimento a 2 anni | Resta premier |
-|---|---|---|---|
-| Inesperto | Arcade | 58 (prima 54) | 79% (prima 64%) |
-| Inesperto | Facile | 54 | 54% |
-| Attento | Arcade | 57 | 92% |
-| Attento | Facile | 53 | 82% |
+| Giocatore | Livello | Gradimento a fine mandato | Governo caduto | Bilanci approvati |
+|---|---|---|---|---|
+| Inesperto | Arcade | 65 (51) | 0% (19%) | 100% (84%) |
+| Inesperto | Facile | 55 (51) | 8% (19%) | 98% (84%) |
+| Attento | Arcade | 62 (56) | 0% (0%) | 100% (80%) |
+| Attento | Facile | 56 (53) | 0% (0%) | 92% (81%) |
 
-**Limiti.** In Facile un giocatore esperto con un partito grande vince il 92% delle elezioni, contro il 75 della tabella (72 elezioni). Non misurato: governare in coalizione da alleato minore, e la scalata.
+**Elezioni** (84 partite per versione, stessi semi; tra parentesi la v176): Arcade grande 98 (96), medio 91 (96), piccolo 96 (96); Facile grande 91 (91), medio 70 (67), piccolo 79 (77). Differenze dentro il rumore.
+
+**Limiti.** Chi fa cadere meno governi e approva più leggi arriva al voto un po' meglio: l'inesperto in Arcade guadagna 3 punti in più. Non misurato: governare da alleato minore, e la scalata.
 
 ## Stato alla versione 176
 La storia lunga può cominciare da qualunque elezione vera dei 19 Paesi.

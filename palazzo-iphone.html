@@ -1773,7 +1773,7 @@ function mixOf(r){const PP=POP();const m={};let tot=0;const mx=k=>(r.mix&&r.mix[
 function util(p,g,r){
  let d=0;for(let a=0;a<3;a++)d+=g.w[a]*S.sal[a]*Math.abs(p.pos[a]-g.ideal[a])/10;
  const role=govRole(p.id);
- return p.base+.12*p.ch-2*d+((r.b&&r.b[p.id])||0)+(p.home===r.id?(p.homeB||0):0)+(typeof CK==='function'?CK():1)*((p.camp[r.id]||0)+(p.gm[g.id]||0))+role*(S.sat[g.id]-50)*.026+(S.gov&&S.gov.pm===p.id?(S.regGov[r.id]||0):0);
+ return p.base+.12*p.ch-2*d+((r.b&&r.b[p.id])||0)+(p.home===r.id?(p.homeB||0):0)+(typeof CK==='function'?CK():1)*((p.camp[r.id]||0)+(p.gm[g.id]||0))+role*(VOTO194(g.id)-50)*.026+(S.gov&&S.gov.pm===p.id?(S.regGov[r.id]||0):0);
 }
 function computeShares(){
  const c=CO();const nat={};const reg={};let W=0;
@@ -2186,7 +2186,7 @@ function formGov(pm,cab,sup,offers){
  S.gov={pm,cab:[...cab],sup:[...sup],since:S.t,psat:{},pmn:window.PM137?PM137.take(pm):null};
  [...cab,...sup].forEach(p=>S.gov.psat[p]=58+8*(offers[p]||0));
  /* un governo nuovo parte con un credito di fiducia; se il capo del governo è dello stesso partito di prima, il credito è piccolo */
- {const lp=S.lpm||(CO().gov&&CO().gov.pm),k=pm!==lp?.6:S.lastRes&&S.lastRes.t===S.t?.35:.12;S.lpm=pm;GROUPS.forEach(g=>S.sat[g.id]=S.sat[g.id]*(1-k)+56*k)}
+ {const lp=S.lpm||(CO().gov&&CO().gov.pm),k=pm!==lp?.6:S.lastRes&&S.lastRes.t===S.t?.35:.12;S.lpm=pm;GROUPS.forEach(g=>S.sat[g.id]=S.sat[g.id]*(1-k)+56*k);TAGLIA194(1-k)}
  const pmsg=S.form&&S.form.presMsg;S.form=null;S.noMaj=0;
  const afterVote=S.lastRes&&S.lastRes.t===S.t;
  if(afterVote||S.elecT<=S.t)S.elecT=S.t+termY()*4;
@@ -4805,7 +4805,7 @@ function econStep(){
  S.temp.forEach(t=>t.q--);S.temp=S.temp.filter(t=>t.q>0);
  econDerived();
  const fat=S.gov?Math.min(10,(S.t-S.gov.since)*.35):0;const dx=Math.min(4,Math.max(0,e.def-3.5));const yx=Math.max(0,e.yld-5);
- GROUPS.forEach(g=>{let d=g.ec.g*(e.g-1)*.8-g.ec.u*(e.u-e.prevU)*3-g.ec.i*Math.max(0,e.i-Math.max(2.5,(CO().econ.pit||2)+.5))*.7;d-=({cet:.4,imp:.5,pen:.2}[g.id]||.1)*dx+({cet:.3,imp:.2,gio:.2}[g.id]||0)*yx;S.sat[g.id]=clamp(S.sat[g.id]+d+VERSO194(fat,S.sat[g.id]),0,100)});
+ GROUPS.forEach(g=>{let d=g.ec.g*(e.g-1)*.8-g.ec.u*(e.u-e.prevU)*3-g.ec.i*Math.max(0,e.i-Math.max(2.5,(CO().econ.pit||2)+.5))*.7;d-=({cet:.4,imp:.5,pen:.2}[g.id]||.1)*dx+({cet:.3,imp:.2,gio:.2}[g.id]||0)*yx;S.sat[g.id]=clamp(S.sat[g.id]+d+VERSO194(fat,S.sat[g.id],g.id),0,100)});
  const btc=2.05-premium()/600-Math.max(0,e.def-4)*.06-.012*(S.rating?S.rating.i:0)+gauss()*.1;S.auc={y:e.yld,b:btc,t:S.t};
  if(btc<1.25){M().prem+=20;newsAdd('asta',{},1.4);logm('Asta dei titoli di Stato sotto le attese: domanda debole, rendimenti in rialzo.');openModal({kind:'msg',kick:'Mercati',t:'Asta flop',tx:'Il Tesoro colloca i titoli a 10 anni con un rapporto di copertura di '+fmt1(btc)+': la domanda è debole e i rendimenti salgono.'})}
  S.ehist.push({t:S.t,rw:e.rw||0,g:e.g,u:e.u,i:e.i,def:e.def,debt:e.debt,yld:e.yld,prem:premium()});
@@ -12524,7 +12524,7 @@ endQuarter=function(){
  return r};
 /* chi governa risponde della soddisfazione dei gruppi più di prima */
 const _ut=util;
-util=function(p,g,r){return _ut(p,g,r)+govRole(p.id)*(S.sat[g.id]-50)*CONS.role};
+util=function(p,g,r){return _ut(p,g,r)+govRole(p.id)*(VOTO194(g.id)-50)*CONS.role};
 /* chi governa raccoglie consenso dai gruppi che le sue leggi aiutano (e lo perde da chi colpiscono) */
 const _ap=afterPass;
 afterPass=function(l){const r=_ap.apply(this,arguments);
@@ -24054,22 +24054,26 @@ window.ANNO193={anni,foto,monta,smonta,parti,scegli,governo,su:()=>su,voti:votiD
 /* ===== v177: la difficoltà si sente anche a Palazzo =====
    Arcade e Facile aiutavano in campagna e nelle trattative, ma una volta al governo gradimento, voti in aula e punti di capitale erano quelli di Normale.
    su = dove tende il gradimento, st = quanto pesa la stanchezza, ri = quanto in fretta si recupera, neg = quanto pesano gli errori, cap = punti in più ogni trimestre,
-   sup = quanto sono ben disposti in aula gli altri partiti verso le tue leggi, man = lo stesso per la legge di bilancio, bis = si può ripresentare la manovra bocciata, pre = voti guadagnati ogni trimestre per dieci punti di gradimento sopra 45 */
+   sup = quanto sono ben disposti in aula gli altri partiti verso le tue leggi, man = lo stesso per la legge di bilancio, bis = si può ripresentare la manovra bocciata */
 (function(){
-const L=window.LV194={arc:{su:16,st:.3,ri:.13,neg:.45,cap:1,sup:2,man:4.6,bis:1,pre:.016},easy:{su:7,st:.65,ri:.08,neg:.7,cap:0,sup:.7,man:1.8,bis:1,pre:.007}};
+const L=window.LV194={arc:{su:16,st:.3,ri:.13,neg:.45,cap:1,sup:2,man:4.6,bis:1},easy:{su:7,st:.65,ri:.08,neg:.7,cap:0,sup:.7,man:1.8,bis:1}};
 const lv=()=>S&&L[S.diff]&&S.gov&&S.gov.pm===S.me&&S.P&&S.P[S.me]?L[S.diff]:null;
-/* la chiama il conto del gradimento di ogni trimestre: verso dove si muove un gruppo e quanto in fretta */
-window.VERSO194=(fat,s)=>{const k=lv();if(!k)return .06*(47-fat-s);const d=47+k.su-fat*k.st-s;return (d>0?k.ri:.06)*d};
-const _g=satG;satG=function(o){const k=lv();if(!k||!o)return _g.apply(this,arguments);const q={};Object.entries(o).forEach(([a,v])=>q[a]=v<0?v*k.neg:v);return _g.call(this,q)};
-const _a=satAll;satAll=function(d){const k=lv();return _a.call(this,k&&d<0?d*k.neg:d)};
+/* gli aiuti rendono più facile governare, non vincere: S.li194 tiene, gruppo per gruppo, quanta soddisfazione viene dagli aiuti, e il voto non la conta */
+const li=()=>S.li194||(S.li194={}),NV=(fat,s)=>.06*(47-fat-s);
+window.VOTO194=g=>S.sat[g]-(S.li194&&S.li194[g]||0);
+window.TAGLIA194=x=>{if(S.li194)for(const g in S.li194)S.li194[g]*=x};
+/* il conto del gradimento di ogni trimestre: verso dove si muove un gruppo e quanto in fretta */
+window.VERSO194=(fat,s,g)=>{const k=lv(),L0=S.li194&&S.li194[g]||0;let v=NV(fat,s);if(k){const d=47+k.su-fat*k.st-s;v=(d>0?k.ri:.06)*d}if(k||L0)li()[g]=clamp(L0+v-NV(fat,s-L0),-100,100);return v};
+/* un colpo attutito: la differenza resta fuori dal voto */
+const attutito=(f,a,k,pieno)=>{const s0={...S.sat};f.apply(null,a);const s1={...S.sat};Object.keys(pieno).forEach(g=>{if(s0[g]==null)return;const L0=li()[g]||0,v0=s0[g]-L0;li()[g]=s1[g]-clamp(v0+pieno[g],0,100)})};
+const _g=satG;satG=function(o){const k=lv();if(!k||!o||!Object.values(o).some(v=>v<0))return _g.apply(this,arguments);const q={};Object.entries(o).forEach(([a,v])=>q[a]=v<0?v*k.neg:v);attutito(_g,[q],k,expandG(o))};
+const _a=satAll;satAll=function(d){const k=lv();if(!k||!(d<0))return _a.apply(this,arguments);const q={};GROUPS.forEach(g=>q[g.id]=d);attutito(_a,[d*k.neg],k,q)};
 const _p=partnersSat;partnersSat=function(d){const k=lv();return _p.call(this,k&&d<0?d*k.neg:d)};
 const _o=OPT;OPT=function(c){const v=_o.apply(this,arguments),k=c==='cap'&&lv();return k&&S.screen!=='setup'?v+k.cap:v};
 const _s=support;support=function(p,l,pr){const s=_s.apply(this,arguments),k=lv();return !k||p===S.me||typeof s!=='number'||!l||pr!=null&&pr!==S.me?s:s+(l.id==='_budget'?k.man:k.sup)};
 /* la manovra bocciata si può correggere e ripresentare, con un altro punto di capitale */
 const _b=submitBudget;submitBudget=function(){const r=_b.apply(this,arguments),k=lv();if(k&&k.bis&&S.budgetTry===S.t&&S.budgetT!==S.t)S.budgetTry=-999;return r};
-/* chi governa bene raccoglie: il gradimento sopra 45 diventa voti un po' alla volta */
-const _e=endQuarter;endQuarter=function(){const k=lv();if(k&&S.screen==='gov'){const a=approval();if(a>45)S.P[S.me].base=clamp((S.P[S.me].base||0)+k.pre*Math.min(2,(a-45)/10),-12,12)}return _e.apply(this,arguments)};
-GUIDE131.push(()=>[['Governare in Arcade e in Facile','La difficoltà vale anche dopo le elezioni. In Arcade, se guidi il governo, hai un punto di capitale politico in più ogni trimestre, gli errori pesano meno della metà, il gradimento risale in fretta e tende verso l’alto, gli altri partiti votano più volentieri le tue leggi e chi governa con più di 45 di gradimento guadagna voti ogni trimestre. In Facile gli stessi aiuti ci sono, a metà forza e senza il punto in più. In tutti e due, se il Parlamento boccia la legge di bilancio puoi correggerla e ripresentarla nello stesso trimestre. In Normale e Difficile non cambia nulla.']]);
+GUIDE131.push(()=>[['Governare in Arcade e in Facile','La difficoltà vale anche dopo le elezioni. In Arcade, se guidi il governo, hai un punto di capitale politico in più ogni trimestre, gli errori pesano meno della metà, il gradimento risale in fretta e tende verso l’alto, gli altri partiti votano più volentieri le tue leggi. Questi aiuti servono a governare, non a vincere: alle urne il voto si conta con le regole di sempre. In Facile gli stessi aiuti ci sono, a metà forza e senza il punto in più. In tutti e due, se il Parlamento boccia la legge di bilancio puoi correggerla e ripresentarla nello stesso trimestre. In Normale e Difficile non cambia nulla.']]);
 })();
 
 /* ===== Statistiche (v49) ===== */

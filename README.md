@@ -702,7 +702,8 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 ## v177 — Arcade e Facile anche al governo
 
 - **Il difetto:** la difficoltà aiutava in campagna e nelle trattative, ma una volta a Palazzo gradimento, voti in aula e punti di capitale erano quelli di Normale.
-- **Arcade** (`more194.js`): un punto di capitale in più a trimestre, errori che pesano meno della metà, gradimento che risale in fretta, altri partiti ben disposti verso le tue leggi, voti guadagnati se governi con più di 45 di gradimento.
+- **Arcade** (`more194.js`): un punto di capitale in più a trimestre, errori che pesano meno della metà, gradimento che risale in fretta, altri partiti ben disposti verso le tue leggi.
+- **Le elezioni non cambiano:** la soddisfazione dovuta agli aiuti è tenuta in un conto a parte (`S.li194`) e il voto non la conta.
 - **Facile:** gli stessi aiuti a metà forza, senza il punto in più.
 - **Legge di bilancio bocciata:** in Arcade e Facile si corregge e si ripresenta nello stesso trimestre.
 - Normale e Difficile non cambiano. Prove: `bots/prova-palazzo-facile.js`, `bots/governare.js`. Misure: `bots/misura-v177-governare.txt`.

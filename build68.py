@@ -126,6 +126,9 @@ P("function gm(p,g,v){S.P[p].gm","function gm(p,g,v){if(!S.P[p])return;S.P[p].gm
 P("function ch(p,v){S.P[p].ch=","function ch(p,v){if(!S.P[p])return;S.P[p].ch=")
 P("euCouncil=function(){const pm=S.gov&&S.gov.pm;if(!pm)return;","euCouncil=function(){const pm=S.gov&&S.gov.pm;if(!pm||!S.P[pm])return;")
 # --- v177: Arcade e Facile anche al governo ---
-P("+.06*(47-fat-S.sat[g.id])","+VERSO194(fat,S.sat[g.id])")
+P("+.06*(47-fat-S.sat[g.id])","+VERSO194(fat,S.sat[g.id],g.id)")
+P("+role*(S.sat[g.id]-50)*.026","+role*(VOTO194(g.id)-50)*.026")
+P("govRole(p.id)*(S.sat[g.id]-50)*CONS.role","govRole(p.id)*(VOTO194(g.id)-50)*CONS.role")
+P("GROUPS.forEach(g=>S.sat[g.id]=S.sat[g.id]*(1-k)+56*k)}","GROUPS.forEach(g=>S.sat[g.id]=S.sat[g.id]*(1-k)+56*k);TAGLIA194(1-k)}")
 P("'Cinque azioni a settimana e i consigli dello staff. Gli avversari perdonano quasi tutto.'","'Cinque azioni a settimana e i consigli dello staff. Al governo hai un punto in più a trimestre e gli errori pesano meno della metà.'")
 open('palazzo_v68.html','w').write(h)
