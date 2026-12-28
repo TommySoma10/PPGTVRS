@@ -1,0 +1,36 @@
+v180, misure del ripasso finale
+
+Partiti piccoli — node bots/quote.js index.html N=60 DIFF=arc,easy,norm,hard ST=ragiona CL=piccolo DA=2500
+livello     riesce %   tabella   voto +-   guida %   al governo %
+Arcade      90         88        +3,7      20        93
+Facile      73         67        +2,2      5         40
+Normale     47         42        +1,6      2         32
+Difficile   27         25        +1,1      0         23
+
+Campagna settimana per settimana — node bots/campagna.js index.html DIFF=easy,norm K=3 ST=bene,caso
+grande        n    sett.1  2     4     6    voto   ±err
+easy bene     18     5.2   6.4   7.1   9.0   8.7   ±0.8
+easy caso     18     1.5   2.6   3.1   4.0   3.7   ±0.6
+norm bene     18     2.9   2.7   2.6   4.5   3.2   ±0.4
+norm caso     18     0.4   0.2  -0.1   0.7  -0.5   ±0.8
+
+Scalata — node bots/prova-scalata.js index.html N=60 ST=ragiona DA=4000
+┌──────────────┬─────────┬────────────────┬────────┬────────┬────────┬─────────┬───────┬─────────────────┬────────────────────────┬───────────────┬─────────┐
+│ (index)      │ partite │ entro 8 anni % │ su 24  │ grandi │ medi   │ piccoli │ anni  │ congressi persi │ arriva prima il rivale │ alleati persi │ episodi │
+├──────────────┼─────────┼────────────────┼────────┼────────┼────────┼─────────┼───────┼─────────────────┼────────────────────────┼───────────────┼─────────┤
+│ arc ragiona  │ 60      │ 90             │ '21.6' │ '21.6' │ '21.6' │ '21.6'  │ '3.1' │ '0.6'           │ '0.1'                  │ '0.1'         │ '10.5'  │
+│ easy ragiona │ 60      │ 82             │ '19.7' │ '18.0' │ '19.2' │ '21.6'  │ '4.5' │ '0.6'           │ '0.3'                  │ '0.3'         │ '15.1'  │
+│ norm ragiona │ 60      │ 43             │ '10.3' │ '9.6'  │ '8.4'  │ '13.2'  │ '5.6' │ '0.6'           │ '0.8'                  │ '0.5'         │ '19.7'  │
+│ hard ragiona │ 60      │ 43             │ '10.3' │ '8.4'  │ '13.2' │ '9.6'   │ '6.1' │ '0.3'           │ '0.8'                  │ '0.5'         │ '20.4'  │
+└──────────────┴─────────┴────────────────┴────────┴────────┴────────┴─────────┴───────┴─────────────────┴────────────────────────┴───────────────┴─────────┘
+riuscita % per provenienza
+┌─────────┬─────────────┬──────────────┬──────────────┬──────────────┐
+│ (index) │ arc ragiona │ easy ragiona │ norm ragiona │ hard ragiona │
+├─────────┼─────────────┼──────────────┼──────────────┼──────────────┤
+│ dir     │ 92          │ 92           │ 42           │ 42           │
+│ sin     │ 92          │ 83           │ 58           │ 50           │
+│ tv      │ 100         │ 75           │ 58           │ 25           │
+│ pro     │ 75          │ 83           │ 25           │ 42           │
+│ att     │ 92          │ 75           │ 33           │ 58           │
+└─────────┴─────────────┴──────────────┴──────────────┴──────────────┘
+errori 0 

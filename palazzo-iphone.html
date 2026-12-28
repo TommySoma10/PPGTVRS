@@ -13526,6 +13526,31 @@ BLD.US.push(
 ['Clean Air Act','amb','Standard federali sulla qualità dell’aria e sulle emissioni.',1970,0,-3,-2,0,.05,0,{imp:3,agr:2,cet:-1}],
 ['Glass–Steagall Act','eco','Separazione tra banche commerciali e d’investimento.',1933,1999,-3,0,0,.0,0,{imp:2,cet:1}]);
 
+/* v180: gli scenari del dopoguerra partivano con una o due leggi in vigore: queste c'erano davvero. Costo e consensi sono quelli dell'abrogazione: togliere un sussidio fa risparmiare */
+const VECCHIE98={
+AT:[['Assicurazione malattia dei lavoratori','soc','Obbligatoria dal 1888: la pagano insieme operai e padroni.',1888,1955,-3,0,0,-.3,0,{lav:-4,pre:-2,imp:1}],
+['Giornata di otto ore','lav','In vigore dal 1919: oltre le otto ore il lavoro si paga di più.',1919,1969,-4,0,0,0,0,{lav:-4,pre:-2,imp:3}],
+['Blocco degli affitti','soc','La legge del 1922 tiene fermi i canoni delle case costruite prima della Grande guerra.',1922,1981,-4,0,0,0,0,{pre:-4,lav:-3,pen:-2,imp:2}],
+['Divieto del partito nazista','dir','La legge del maggio 1945 scioglie il partito e punisce chi prova a rifondarlo.',1945,0,0,-3,0,0,0,{stu:-3,cet:-2}]],
+CH:[['Segreto bancario','eco','Dal 1935 chi rivela i conti di un cliente rischia il carcere.',1935,2017,4,0,0,0,.1,{imp:-3,cet:-1,stu:1}],
+['Legge sulle fabbriche','lav','Orari massimi, niente lavoro ai bambini, ispettori: è del 1877.',1878,1964,-3,0,0,0,0,{lav:-4,pre:-1,imp:2}],
+['Indennità per chi è sotto le armi','soc','Dal 1940 chi fa il servizio militare non perde il salario.',1940,0,-2,0,0,-.2,0,{lav:-3,gio:-2,imp:1}],
+['Prezzo garantito del grano','eco','La Confederazione compra il raccolto a un prezzo fissato in anticipo.',1933,2001,-2,1,0,-.15,0,{rur:-4,agr:-4,cet:1}]],
+IE:[['Assegni per i figli','soc','Dal 1944 lo Stato versa un assegno dal terzo figlio in poi.',1944,0,-3,0,0,-.3,0,{pre:-3,lav:-2,rur:-2}],
+['Divieto di divorzio','dir','È scritto nella Costituzione del 1937.',1937,1995,0,5,0,0,0,{gio:2,stu:3,cet:1,rur:-3,pen:-3}],
+['Censura di libri e riviste','dir','Una commissione, dal 1929, decide che cosa si può leggere.',1929,1967,0,5,0,0,0,{stu:4,gio:2,rur:-2,pen:-2}],
+['Irlandese obbligatorio a scuola','ist','Si studia in ogni classe dalla nascita dello Stato.',1922,0,0,2,3,0,0,{gio:1,rur:-2,stu:-1}]],
+CA:[['Assegni familiari','soc','Dal 1945 ogni madre riceve un assegno mensile per ogni figlio.',1945,1992,-3,0,0,-.4,0,{pre:-3,lav:-3,rur:-1}],
+['Assicurazione contro la disoccupazione','lav','Nata nel 1940, dopo un accordo con le province.',1941,1995,-3,0,0,-.3,0,{lav:-4,pre:-3,imp:1}],
+['Pensione di vecchiaia per i poveri','soc','Dal 1927, a settant’anni, solo a chi dimostra di non avere altro.',1927,1951,-2,0,0,-.2,0,{pen:-4,pre:-2}]],
+FI:[['Pensione nazionale','soc','L’istituto nato nel 1937 raccoglie i contributi e paga le prime pensioni.',1937,0,-3,0,0,-.3,0,{pen:-5,rur:-2,lav:-1}],
+['Terre ai profughi e ai reduci','eco','La legge del 1945 divide i campi per chi ha perso la casa in Carelia.',1945,1958,-3,0,0,-.2,0,{rur:-4,agr:-2,pre:-2}]],
+NL:[['Assegni familiari','soc','Dal 1941 li ricevono i dipendenti, a partire dal terzo figlio.',1941,0,-3,0,0,-.3,0,{lav:-3,pre:-2}],
+['Salari fissati dallo Stato','lav','Un collegio di mediatori, dal 1945, approva ogni aumento.',1945,1963,-4,1,0,0,0,{lav:1,imp:1,cet:1}]],
+GR:[['Assicurazione sociale IKA','soc','Dal 1937 copre pensioni e malattia nelle città.',1937,2016,-3,0,0,-.4,0,{pen:-4,lav:-3,imp:1}],
+['Partiti di nuovo liberi','ist','Il decreto del settembre 1974 cancella il bando che dal 1947 colpiva i comunisti.',1974,0,0,-4,0,0,0,{stu:-4,gio:-3,lav:-1}]],
+ES:[['Divieto di divorzio','dir','Dal 1939 il matrimonio finisce solo con la morte.',1939,1980,0,6,0,0,0,{gio:3,stu:3,cet:2,rur:-3,pen:-3}],
+['Regime speciale dei minatori','soc','Dal 1973 chi scende in miniera va in pensione prima, con contributi a parte.',1973,0,-3,0,0,-.15,0,{lav:-3,rur:-2,cet:1}]]};
 /* ===== v111: leggi già in vigore in ogni Paese e in ogni scenario (e abrogazioni) ===== */
 (function(){
 const E=s=>esc(s);
@@ -13533,6 +13558,7 @@ const mk=(cc,i,r)=>{const [nm,cat,d,y0,y1,e,s,v,cost,rev,g]=r;const pos={};if(e)
  return {B:{id:'bl_'+cc+i,name:nm,cat,d,pos,g:{},base:true,only:[],y0,y1,cc},
          R:{id:'br_'+cc+i,name:'Abrogare: '+nm.charAt(0).toLowerCase()+nm.slice(1),cat,d:'Abroga la norma in vigore. '+d,pos:neg,g:{...g},cost:cost||undefined,rev:rev||undefined,cap:2,only:[cc],rep:'bl_'+cc+i,dl:false}}};
 Object.keys(BLD).forEach(cc=>BLD[cc].forEach((r,i)=>{const o=mk(cc,i,r);LAWS.push(o.B);LAWS.push(o.R)}));
+Object.keys(VECCHIE98).forEach(cc=>VECCHIE98[cc].forEach((r,i)=>{const o=mk(cc,'v'+i,r);LAWS.push(o.B);LAWS.push(o.R)}));
 const _la=lawAvail;
 lawAvail=function(l){if(l&&l.base)return false;if(l&&l.rep)return !!(S&&S.passed&&S.passed.includes(l.rep))&&_la(l);return _la(l)};
 function yearNow(){const m=/(\d{4})$/.exec(String(S.cid||''));return m?+m[1]:2026}

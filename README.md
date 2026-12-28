@@ -699,12 +699,17 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.
 
-## v180 — Nomi reali giusti per ogni anno
+## v180 — Il finale, e nomi e leader reali giusti per ogni anno
 
 - Con i nomi reali accesi, scegliendo un anno alcuni partiti uscivano storpiati («Svizzero Svizzero Svizzero»), con il nome di un partito straniero (il PLI diventava belga) o con un nome di un'altra epoca («RPR / UMP» nel 1981). Ora un testo già tradotto non si ripassa, e i nomi veri di un Paese non si confondono più con quelli di fantasia di un altro (`mknomi.py`).
 - Nuovo foglio «Nomi per epoca» nell'Excel (da `nomi_epoche.py`): lo stesso partito prende il nome vero di quegli anni, nella scelta dell'anno e nella storia lunga.
 - Nel 1994 mancava il Partito Socialista Italiano.
-- Prova: `bots/prova-nomi-anni.js` (tutti i 388 anni di 19 Paesi).
+- Anche i leader reali seguono l'anno: corrette 225 coppie partito-anno sbagliate (`CAPI` in `nomi_epoche.py`).
+- Il finale (`more196.js`): quando la storia lunga arriva a oggi si apre il confronto tra la tua storia e quella vera. Uno tra 12 epiloghi, la distanza dai libri da 0 a 100, le svolte, chi ha governato da te e nella realtà, voto per voto, il Paese che lasci. Gli epiloghi scoperti restano in un album. «La tua storia fin qui» si apre in ogni momento dal Quadro.
+- In Austria, Irlanda, Svizzera, Canada, Finlandia, Paesi Bassi, Grecia e Spagna gli scenari del dopoguerra partivano con 1-4 leggi in vigore: ora sono almeno 5, con norme dell'epoca (`more98.js`).
+- Il ripasso delle richieste senza una prova propria: `bots/prova-richieste.js` (proteste, colpi di Stato, regimi, titoli di Stato, organismi internazionali, scissione, ordine e filtri delle leggi, leggi in vigore ovunque, Quirinale solo in Italia, trattative con i creditori, moneta, livelli).
+- Altre prove: `bots/prova-nomi-anni.js` (tutti i 388 anni di 19 Paesi), `bots/prova-finale.js`. Misure: `bots/misura-v180-ripasso.txt`.
+- Fuori da questa versione: la storia lunga di Romania, Svezia e Stati Uniti.
 
 ## v179 — Partiti più specifici
 

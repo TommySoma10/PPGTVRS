@@ -220,7 +220,19 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
 ## Stato alla versione 180
-Nomi reali per anno: 388 anni di 19 Paesi, 2.976 partiti letti dalla schermata di scelta. Nessun nome ripetuto, straniero o di un'altra epoca tra quelli controllati (`bots/prova-nomi-anni.js`). Limite noto: alcuni leader non sono quelli di quell'anno (per esempio Portogallo 1980, Italia 1996).
+Nomi reali per anno: 388 anni di 19 Paesi, 2.976 partiti letti dalla schermata di scelta. Nessun nome ripetuto, straniero o di un'altra epoca tra quelli controllati (`bots/prova-nomi-anni.js`).
+
+Leader reali: 225 coppie partito-anno corrette, in gran parte a memoria e non su una fonte per ognuna; quelli di alcuni partiti piccoli (soprattutto svizzeri) sono approssimativi.
+
+**Partiti piccoli** (60 partite nuove per livello, giocatore che ragiona; tra parentesi la tabella): Arcade 90% (88), Facile 73% (67), Normale 47% (42), Difficile 27% (25).
+
+**Campagna, crescita massima in 8 settimane** (18 partite per riga, grande partito, giocatore molto bravo): Facile +9,0 punti, Normale +4,5.
+
+**Scalata del partito, alla guida entro 8 anni** (60 partite nuove per livello; tra parentesi la tabella): Arcade 90% (90), Facile 82% (71), Normale 43% (50), Difficile 43% (33). Con 60 partite il caso sposta di circa 6 punti in più o in meno, spesso anche 10: Normale e Difficile qui non si distinguono; su 399 partite della v164 erano 54% e 39%.
+
+**Partite salvate con la v179** e riprese con «Continua»: 4 su 4 senza errori, compresa una storia lunga portata fino al finale (`bots/prova-ripresa.js`).
+
+**Non misurato in questa versione**: il governo da alleato minore, la prova su un telefono vero (solo schermo simulato). Per la storia lunga il confronto con i governi veri vale per 18 Paesi: in Svizzera, dove il governo è collegiale, c'è un testo al posto del confronto.
 
 ## Stato alla versione 179
 Partiti specifici: 306 terne di correnti diverse su 748 partiti (prima una sola per tutti), 504 scritte a mano, le altre per famiglia politica.

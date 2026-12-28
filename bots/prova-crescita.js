@@ -3,7 +3,8 @@
 const path=require('path');require('../th.js')(path.resolve(process.argv[2]||'index.html'),`{const err=[];gauss=()=>0;const bad=t=>err.push(t);let n=0;const ok=(c,t)=>{n++;if(!c)bad(t)};
 const go=c=>{SETUP.cid=c;SETUP.pid=C[c].gov.pm;SETUP.mode='now';act('start')};
 const L=i=>{const l=LAWS.find(q=>q.id===i);return composeLaw(l,parOf(l)?defLv(l):null,[],AMD[i]?emDef(i):null)};
-const run=(c,f,q)=>{go(c);f();const o=[];let y=0;for(let i=0;i<q;i++){econStep();S.t++;y+=E().g/4;o.push({g:E().g,u:E().u,i:E().i,d:E().debt,def:E().def,y})}return o};
+/* v180: stesse crisi mondiali nelle due partite a confronto, altrimenti si misura il caso */let sd=11;RNG=()=>{sd=(sd*1103515245+12345)%2147483648;return sd/2147483648};
+const run=(c,f,q)=>{sd=11;go(c);f();const o=[];let y=0;for(let i=0;i<q;i++){econStep();S.t++;y+=E().g/4;o.push({g:E().g,u:E().u,i:E().i,d:E().debt,def:E().def,y})}return o};
 ['IT','DE','US','JP','PL','IT1948'].forEach(c=>{const b=run(c,()=>{},20),sp=run(c,()=>applyLaw({id:'_x',cat:'inf',pos:{},g:{},cost:1},false),20),tg=run(c,()=>applyLaw({id:'_x',cat:'inf',pos:{},g:{},cost:-1},false),20),tx=run(c,()=>applyLaw({id:'_x',cat:'eco',pos:{},g:{},rev:1},false),20);
  const D=(a,q)=>a[q].y-b[q].y;ok(D(sp,3)>.2&&D(sp,3)<1.3,c+' spesa 1%: PIL '+D(sp,3).toFixed(2));ok(D(tg,3)<-.2&&D(tg,3)>-1.3,c+' tagli 1%: PIL '+D(tg,3).toFixed(2));ok(D(tx,3)<-.05&&D(tx,3)>-.8,c+' tasse 1%: PIL '+D(tx,3).toFixed(2));
  ok(sp[7].u<b[7].u,c+' la spesa non dà lavoro');ok(sp[19].def>b[19].def+.4,c+' lo stimolo non pesa sui conti');console.log(c,'PIL dopo un anno: spesa',D(sp,3).toFixed(2),'tagli',D(tg,3).toFixed(2),'tasse',D(tx,3).toFixed(2))});
