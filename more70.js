@@ -77,6 +77,11 @@ function consHtml(){
  return `<div class="kick">Quirinale</div><h2>Salita al Colle</h2><p class="lead" style="margin:8px 0 12px">Il governo di ${esc(S.P[S.gov.pm].leader)} è caduto. Il Presidente della Repubblica riceve le delegazioni. Il tuo partito ha il ${pct(sh)} dei seggi: più pesi, più la tua indicazione conta. Cosa chiedi?</p><div class="stack">${consOptions().map(([k,t,s])=>`<button class="btn" data-a="cons" data-v="${k}"><b>${esc(t)}</b><span>${esc(s)}</span></button>`).join('')}</div>`;
 }
 function consAct(v){
+ /* fuori dall'Italia non c'è il Quirinale: le parole le mette a posto more197 */
+ const G=window.DOVE197||(x=>x),_om=openModal,_lg=logm;openModal=function(m){return _om.call(this,m&&m.kind==='msg'?{...m,kick:G(m.kick),tx:G(m.tx)}:m)};logm=function(x){return _lg.call(this,G(x))};
+ try{return consAct0(v)}finally{openModal=_om;logm=_lg}
+}
+function consAct0(v){
  const tot=totalSeats()||1;const share=(S.seats[S.me]||0)/tot;let msg='';popModal();
  if(v==='urne'){
   const p=clamp(.12+share*1.1,.1,.65);
@@ -270,7 +275,7 @@ const _rm=renderModal;
 renderModal=function(){
  if(S&&S.modal){const m=S.modal;
   if(m.kind==='qsum')return wrapModal(qsumHtml(m));
-  if(m.kind==='cons'&&S.gov)return wrapModal(consHtml());
+  if(m.kind==='cons'&&S.gov)return wrapModal((window.DOVE197||(x=>x))(consHtml()));
   if(m.kind==='mid')return wrapModal(midHtml(m));
  }
  return _rm.apply(this,arguments);
