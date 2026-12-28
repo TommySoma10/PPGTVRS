@@ -4610,7 +4610,9 @@ function openModal(m){if(S.modal)S.queue.push(m);else S.modal=m}
 function revertLaw(l,f){f=f||1;if(S.lawFx&&S.lawFx[l.id])l={...l,...S.lawFx[l.id]};else if(S.lawLv&&S.lawLv[l.id]!=null)l=lawInst(l,S.lawLv[l.id]);if(l.g)Object.entries(expandG(l.g)).forEach(([g,v])=>S.sat[g]=clamp(S.sat[g]-v*f*.6,0,100));const x=l.x||{};
  if(x.gpot)M().gpot-=x.gpot*f;if(x.ustar)M().ustar-=x.ustar*f;if(x.prem)M().prem-=x.prem*f;if(l.cost)M().cost-=l.cost*f;if(l.rev)M().rev-=l.rev*f;
  if(l.reg)Object.keys(l.reg).forEach(r=>regGov(r,-l.reg[r]*f));if(f>=1)S.passed=S.passed.filter(i=>i!==l.id)}
-function nextSpring(t){let x=Math.floor(t)+2;while(x%4!==1)x++;return x}
+/* il trimestre dell'anno, 0-3, anche prima del 2026 */
+function QT4(t){return((t%4)+4)%4}
+function nextSpring(t){let x=Math.floor(t)+2;while(QT4(x)!==1)x++;return x}
 function afterPass(l){
  ccCheck(l);
  if(!CO().bicam||l.elec)return;
@@ -4828,9 +4830,9 @@ function endQuarter(){
   S.dlq.forEach(d=>{const l=lawInst(LAWS.find(x=>x.id===d.id),d.lv);const vt=voteLaw(l,null,{dl:true,fid:true});
    if(vt.pass){logm('Convertito in legge il decreto su «'+lawName(l)+'».');afterPass(l)}else{revertLaw(l,1);ch(S.gov.pm,-.3);logm('Il decreto su «'+lawName(l)+'» non viene convertito e decade.');newsAdd('dl',{n:'«'+lawName(l)+'»'},1.6);openModal({kind:'msg',kick:'Parlamento',t:'Decreto decaduto',tx:'Camera e Senato non hanno convertito il decreto su «'+lawName(l)+'». I suoi effetti cessano dall’inizio.'})}});
   S.dlq=[];
-  if(playerPM&&S.t%4===3&&S.budgetT!==S.t){satAll(-2);M().prem+=20;partnersSat(-5);ch(S.me,-.3);logm('La legge di bilancio non è approvata entro il 31 dicembre: scatta l’esercizio provvisorio.');openModal({kind:'msg',kick:'Conti pubblici',t:'Esercizio provvisorio',tx:'Senza legge di bilancio lo Stato può spendere solo un dodicesimo al mese degli stanziamenti. Mercati e Bruxelles reagiscono male.'})}
+  if(playerPM&&QT4(S.t)===3&&S.budgetT!==S.t){satAll(-2);M().prem+=20;partnersSat(-5);ch(S.me,-.3);logm('La legge di bilancio non è approvata entro il 31 dicembre: scatta l’esercizio provvisorio.');openModal({kind:'msg',kick:'Conti pubblici',t:'Esercizio provvisorio',tx:'Senza legge di bilancio lo Stato può spendere solo un dodicesimo al mese degli stanziamenti. '+(isEU()?'Mercati e Bruxelles reagiscono male.':'I mercati reagiscono male.')})}
  }
- if(!IT&&playerPM&&S.t%4===3&&S.budgetT!==S.t&&!(S.lastRes&&S.lastRes.t===S.t)){satAll(-2);M().prem+=15;partnersSat(-5);ch(S.me,-.3);logm('La legge di bilancio non è approvata entro il 31 dicembre: scatta l’esercizio provvisorio.');openModal({kind:'msg',kick:'Conti pubblici',t:'Esercizio provvisorio',tx:'Senza legge di bilancio lo Stato può spendere solo in dodicesimi gli stanziamenti dell’anno prima. Mercati e alleati reagiscono male.'})}
+ if(!IT&&playerPM&&QT4(S.t)===3&&S.budgetT!==S.t&&!(S.lastRes&&S.lastRes.t===S.t)){satAll(-2);M().prem+=15;partnersSat(-5);ch(S.me,-.3);logm('La legge di bilancio non è approvata entro il 31 dicembre: scatta l’esercizio provvisorio.');openModal({kind:'msg',kick:'Conti pubblici',t:'Esercizio provvisorio',tx:'Senza legge di bilancio lo Stato può spendere solo in dodicesimi gli stanziamenti dell’anno prima. Mercati e alleati reagiscono male.'})}
  if(!IT&&S.gov&&dlName()&&S.dlq.length){S.dlq.forEach(d=>{const l=lawInst(LAWS.find(x=>x.id===d.id),d.lv);const vt=voteLaw(l,null,{dl:true,fid:true,only:['C']});
   if(vt.pass)logm((CID()==='ES'?'Il Congreso convalida':'Il Parlamento ratifica')+' il decreto su «'+lawName(l)+'».');else{revertLaw(l,1);ch(S.gov.pm,-.3);logm('Il decreto su «'+lawName(l)+'» non viene '+(CID()==='ES'?'convalidato':'ratificato')+' e decade.');openModal({kind:'msg',kick:'Parlamento',t:'Decreto decaduto',tx:'Il Parlamento non ha '+(CID()==='ES'?'convalidato':'ratificato')+' il decreto su «'+lawName(l)+'». I suoi effetti cessano.'})}});S.dlq=[]}
  const shBefore=computeShares().nat;
@@ -5538,7 +5540,7 @@ function govPan(){
 function quirinaleCard(){
  if(!CO().bicam)return '';
  const it=[];
- if(S.t%4===3)it.push(['Sessione di bilancio',S.budgetT===S.t?'Manovra approvata':'La manovra va approvata entro il 31 dicembre']);
+ if(QT4(S.t)===3)it.push(['Sessione di bilancio',S.budgetT===S.t?'Manovra approvata':'La manovra va approvata entro il 31 dicembre']);
  S.dlq.forEach(d=>it.push(['Decreto da convertire',lawName(LAWS.find(x=>x.id===d.id))]));
  Object.keys(S.costit).forEach(id=>{const st=S.costit[id];it.push(['Riforma costituzionale',lawName(getLaw(id))+': '+stageText(st)])});
  S.refs.forEach(r=>it.push(['Referendum abrogativo',lawName(LAWS.find(x=>x.id===r.id))+', '+seasonLabel(r.t).toLowerCase()]));
@@ -5564,10 +5566,10 @@ function ecoTab(){
  return h;
 }
 function budgetTab(){
- const can=S.t%4===3&&S.budgetT!==S.t&&S.budgetTry!==S.t;const d=S.ui.bdraft||{...S.budget};S.ui.bdraft=d;const c=CO();
+ const can=QT4(S.t)===3&&S.budgetT!==S.t&&S.budgetTry!==S.t;const d=S.ui.bdraft||{...S.budget};S.ui.bdraft=d;const c=CO();
  const pv=budgetPreview(d);const vt=voteLaw(pv.law);
  const newDef=E().def+pv.defChange;
- let h=`<div class="grid g2"><div class="card span"><div class="row sp wrapr"><div><h3>Legge di bilancio</h3><p class="note">${can?'Sessione di bilancio: la manovra va approvata entro il 31 dicembre, altrimenti scatta l’esercizio provvisorio. In aula gli alleati presenteranno i loro emendamenti di spesa.':S.budgetT===S.t?'Manovra approvata per quest’anno.':'La legge di bilancio si presenta in autunno, con la sessione di bilancio. Puoi preparare la bozza fin da ora.'}${isEuro()?' Dopo il voto arriva il parere della Commissione europea.':''}</p></div><div><div class="lbl">Manovra</div><b class="big" style="font-size:24px">${mld(Object.keys(d).reduce((a,k)=>a+Math.abs(d[k]-(S.budget[k]||0)),0))}</b></div><div><div class="lbl">Deficit stimato</div><b class="big ${newDef>3?'ko':''}" style="font-size:30px">${fmt1(newDef)}%</b></div></div></div>`;
+ let h=`<div class="grid g2"><div class="card span"><div class="row sp wrapr"><div><h3>Legge di bilancio</h3><p class="note">${can?'Sessione di bilancio: la manovra va approvata entro il 31 dicembre, altrimenti scatta l’esercizio provvisorio. In aula gli alleati presenteranno i loro emendamenti di spesa.':S.budgetT===S.t?'Manovra approvata per quest’anno.':S.budgetTry===S.t&&QT4(S.t)===3?'Il Parlamento ha già bocciato la manovra in questa sessione: si va all’esercizio provvisorio e se ne riparla il prossimo autunno.':'La legge di bilancio si presenta in autunno, con la sessione di bilancio. Puoi preparare la bozza fin da ora.'}${isEuro()?' Dopo il voto arriva il parere della Commissione europea.':''}</p></div><div><div class="lbl">Manovra</div><b class="big" style="font-size:24px">${mld(Object.keys(d).reduce((a,k)=>a+Math.abs(d[k]-(S.budget[k]||0)),0))}</b></div><div><div class="lbl">Deficit stimato</div><b class="big ${newDef>3?'ko':''}" style="font-size:30px">${fmt1(newDef)}%</b></div></div></div>`;
  const slider=(k,label,base)=>`<div class="sl"><label for="b-${k}">${label} <small class="muted">${fmt1(base+d[k])}% · ${mld(base+d[k])}</small></label><span class="d ${d[k]>0?'ok':d[k]<0?'ko':''}">${d[k]>0?'+':''}${mld(d[k])}</span><input id="b-${k}" type="range" min="-2" max="2" step="0.1" value="${d[k]}" data-sl="${k}" ${can?'':'disabled'}></div>`;
  h+='<div class="card stack"><h3>Spesa</h3>'+Object.keys(SPEND).map(k=>slider(k,SPEND[k],c.spend[k])).join('')+'</div>';
  h+='<div class="card stack"><h3>Entrate</h3>'+Object.keys(TAX).map(k=>slider(k,TAX[k],c.tax[k])).join('')+'</div>';
@@ -6618,10 +6620,10 @@ function bdVigore(){const bl=Object.entries(S.bl||{}).filter(([k,v])=>Math.abs(v
  <div class="card"><h3>Misure approvate</h3>${ms.length?`<div class="stack" style="gap:4px">${ms.map(x=>`<div class="row sp"><span>${esc(BMK[x.id]?BMK[x.id].nm:x.id)}</span><span class="muted">trim. ${x.t+1}</span></div>`).join('')}</div>`:'<p class="note">Ancora nessuna misura approvata.</p>'}</div>
  <div class="card span"><h3>In sospeso</h3>${S.clause?`<p class="note">Clausola di salvaguardia: scatta dal trimestre ${S.clause.t+1} se il deficit supera il 3% (IVA +${fmt1(S.clause.amt)}% del PIL).</p>`:'<p class="note">Nessuna clausola di salvaguardia in vigore.</p>'}<p class="note">${pend.length?pend.length+' verifiche sui conti ancora da chiudere: stime di gettito, sforamenti di costo o incassi una tantum da confermare.':'Nessuna verifica sui conti in corso.'}</p></div></div>`}
 budgetTab=function(){
- const can=S.t%4===3&&S.budgetT!==S.t&&S.budgetTry!==S.t;const sub=S.ui.bsub||'q';
+ const can=QT4(S.t)===3&&S.budgetT!==S.t&&S.budgetTry!==S.t;const sub=S.ui.bsub||'q';
  const d=bdDraft();S.ui.bdraft=d;const pv=budgetPreview(d);const nd=E().def+pv.defChange;
  const sz=Object.keys(d).reduce((a,k)=>a+Math.abs(d[k]-(S.budget[k]||0)),0);
- let h=`<div class="card" style="margin-bottom:12px"><div class="row sp wrapr"><div><h3>Legge di bilancio</h3><p class="note">${can?'Sessione di bilancio: la manovra va approvata entro il 31 dicembre, altrimenti scatta l’esercizio provvisorio. In aula gli alleati presenteranno i loro emendamenti di spesa.':S.budgetT===S.t?'Manovra approvata per quest’anno.':'La legge di bilancio si presenta in autunno, con la sessione di bilancio. Puoi preparare la bozza fin da ora.'}${isEuro()?' Dopo il voto arriva il parere della Commissione europea.':''}</p></div><div><div class="lbl">Manovra</div><b class="big" style="font-size:24px">${mld(sz)}</b></div><div><div class="lbl">Deficit stimato</div><b class="big ${nd>3?'ko':''}" style="font-size:30px">${fmt1(nd)}%</b></div></div>
+ let h=`<div class="card" style="margin-bottom:12px"><div class="row sp wrapr"><div><h3>Legge di bilancio</h3><p class="note">${can?'Sessione di bilancio: la manovra va approvata entro il 31 dicembre, altrimenti scatta l’esercizio provvisorio. In aula gli alleati presenteranno i loro emendamenti di spesa.':S.budgetT===S.t?'Manovra approvata per quest’anno.':S.budgetTry===S.t&&QT4(S.t)===3?'Il Parlamento ha già bocciato la manovra in questa sessione: si va all’esercizio provvisorio e se ne riparla il prossimo autunno.':'La legge di bilancio si presenta in autunno, con la sessione di bilancio. Puoi preparare la bozza fin da ora.'}${isEuro()?' Dopo il voto arriva il parere della Commissione europea.':''}</p></div><div><div class="lbl">Manovra</div><b class="big" style="font-size:24px">${mld(sz)}</b></div><div><div class="lbl">Deficit stimato</div><b class="big ${nd>3?'ko':''}" style="font-size:30px">${fmt1(nd)}%</b></div></div>
  <div class="tabs" role="tablist" style="margin-top:10px">${BSUB.map(([k,l])=>`<button class="tab ${sub===k?'on':''}" role="tab" data-a="bsub" data-v="${k}">${l}</button>`).join('')}</div></div>`;
  if(sub==='sp')h+=bdAgg(SPEND,can);else if(sub==='en')h+=bdAgg(TAX,can);else if(sub==='mi')h+=bdMeasTab(can);else if(sub==='vi')h+=bdVigore();else h+=bdQuadro(can,d,pv);
  return h};
@@ -7198,7 +7200,7 @@ function todoItems(){
  const out=[];if(!S||!S.gov||S.gov.pm!==S.me)return out;
  const np=(S.pipe||[]).filter(pipeNeedsMe).length;
  if(np)out.push(['dn',np+(np>1?' provvedimenti aspettano':' provvedimento aspetta')+' una tua decisione (emendamenti, pareri o rinvio del '+pipeHead()+').','leg','Vai a Leggi']);
- if(S.t%4===3&&S.budgetT!==S.t)out.push(['dn','È la sessione di bilancio: la manovra va approvata entro fine anno, altrimenti scatta l’esercizio provvisorio.','bil','Vai al Bilancio']);
+ if(QT4(S.t)===3&&S.budgetT!==S.t)out.push(['dn','È la sessione di bilancio: la manovra va approvata entro fine anno, altrimenti scatta l’esercizio provvisorio.','bil','Vai al Bilancio']);
  const weak=govPartners().filter(p=>S.gov.psat&&S.gov.psat[p]!=null&&S.gov.psat[p]<40).map(p=>pn(p));
  if(weak.length)out.push(['dn','Alleati scontenti: '+weak.join(', ')+'. Sotto il 25% rischi la crisi di governo.','pan','Vai alla Panoramica']);
  if(S.unity!=null&&S.unity<45)out.push(['dn','L’unità della maggioranza è bassa ('+Math.round(S.unity)+'): i voti in aula diventano rischiosi.','pan','Vai alla Panoramica']);
@@ -12451,7 +12453,7 @@ function weeklyNews(){
    if(pm){const pool=GEV.filter(e=>!e.cond||e.cond());const ev=pickEv(pool,8);if(ev)openEvent(ev,'g')}
    else if(S.gov){const ev=pickEv(OEV,6);if(ev)openEvent(ev,'o')}}
   const wl=S.wk;
-  if(S.t%4===3&&S.budgetT!==S.t&&pm&&[4,8,11].includes(wl)){const left=13-wl;logm('Legge di bilancio: mancano '+left+' settimane al 31 dicembre'+(left<=2?'. Se non è approvata scatta l’esercizio provvisorio.':'.'))}
+  if(QT4(S.t)===3&&S.budgetT!==S.t&&pm&&[4,8,11].includes(wl)){const left=13-wl;logm('Legge di bilancio: mancano '+left+' settimane al 31 dicembre'+(left<=2?'. Se non è approvata scatta l’esercizio provvisorio.':'.'))}
   (S.refs||[]).filter(r=>r.t===S.t+1&&wl===9).forEach(()=>logm('Il referendum è fra quattro settimane.'));
  }catch(e){}}
 /* 2) turno settimanale */
@@ -12482,7 +12484,7 @@ if(typeof document!=='undefined'&&document.addEventListener){/* nessun listener:
 /* 3) interfaccia: dock e date */
 function dockFix(h){if(!wmode()||typeof h!=='string')return h;
  const k=(S.wk||0)+1;const left=S.elecT!=null?Math.max(0,Math.round((S.elecT-S.t)*13-(S.wk||0))):null;
- h=h.replace(/<span class="note">[^<]*?(\d+) (punti di capitale|azioni)<\/span><button class="btn pri" data-a="endq">Chiudi il trimestre<\/button>/,(m,n,u)=>`<span class="note">Settimana ${k} di 13 · ${seasonLabel(S.t)} · ${n} ${u}${left!=null?' · '+(left>52?'voto: '+seasonLabel(S.elecT).toLowerCase():'al voto tra '+wlabel(left)):''}${(S.t%4===3&&S.budgetT!==S.t&&S.gov&&S.gov.pm===S.me)?' · bilancio entro '+wlabel(13-(S.wk||0)):''}</span><button class="btn pri" data-a="endq">${k>=13?'Chiudi la settimana · fine trimestre':'Chiudi la settimana'}</button>`);
+ h=h.replace(/<span class="note">[^<]*?(\d+) (punti di capitale|azioni)<\/span><button class="btn pri" data-a="endq">Chiudi il trimestre<\/button>/,(m,n,u)=>`<span class="note">Settimana ${k} di 13 · ${seasonLabel(S.t)} · ${n} ${u}${left!=null?' · '+(left>52?'voto: '+seasonLabel(S.elecT).toLowerCase():'al voto tra '+wlabel(left)):''}${(QT4(S.t)===3&&S.budgetT!==S.t&&S.gov&&S.gov.pm===S.me)?' · bilancio entro '+wlabel(13-(S.wk||0)):''}</span><button class="btn pri" data-a="endq">${k>=13?'Chiudi la settimana · fine trimestre':'Chiudi la settimana'}</button>`);
  return h}
 const _rg=renderGov;renderGov=function(){return dockFix(_rg.apply(this,arguments))};
 const _ra=renderAI;renderAI=function(){return dockFix(_ra.apply(this,arguments))};
@@ -14439,11 +14441,11 @@ const _ci=calItems;
 calItems=function(){const o=_ci.apply(this,arguments);if(!S||!S.gov)return o;
  try{
   const pm=S.gov.pm===S.me,add=(t,k,txt,u)=>o.push({t:Math.max(S.t,Math.floor(t+EPS)),k,txt,u});
-  if(pm&&S.t%4===3&&S.budgetT!==S.t)add(S.t,'Bilancio','La manovra va approvata '+(weekly()?'entro '+wl(13-wk()):'entro il trimestre')+', altrimenti scatta l’esercizio provvisorio',true);
-  else{let t=S.t+1;while(t%4!==3)t++;if(t<S.elecT||!S.elecT)add(t,'Bilancio',pm?'Sessione di bilancio: serve almeno 1 punto di capitale':'Il governo presenta la manovra',false)}
+  if(pm&&QT4(S.t)===3&&S.budgetT!==S.t)add(S.t,'Bilancio','La manovra va approvata '+(weekly()?'entro '+wl(13-wk()):'entro il trimestre')+', altrimenti scatta l’esercizio provvisorio',true);
+  else{let t=S.t+1;while(QT4(t)!==3)t++;if(t<S.elecT||!S.elecT)add(t,'Bilancio',pm?'Sessione di bilancio: serve almeno 1 punto di capitale':'Il governo presenta la manovra',false)}
   if(S.intl&&S.intl.eu)(S.dirs||[]).forEach(d=>{const l=getLaw(d.id);if(l&&!S.passed.includes(d.id))add(d.due,'Direttiva UE','«'+lawName(l)+'» va recepita '+when(d.due)+(pm?': dopo arrivano multa e tensioni con Bruxelles (scheda Esteri)':' dal governo'),pm&&d.due-S.t<=1.05)});
   if(CO().rcal&&!CO().city){const n=nextIn(CO().rcal,CO().rcyc,S.t+1);if(n&&n.t-S.t<=6)add(n.t,'Territori','Si vota in '+(n.r.length>4?n.r.length+' territori':n.r.map(rname).join(', ')),n.t-S.t<=1)}
-  if(!CO().city){let t=S.t+1;while(t%4!==1)t++;if(CITIES[CID()]&&S.elecT-t>1)add(t,'Comunali','Elezioni in due grandi città',false)}
+  if(!CO().city&&S.t>=0){let t=S.t+1;while(t%4!==1)t++;if(CITIES[CID()]&&S.elecT-t>1)add(t,'Comunali','Elezioni in due grandi città',false)}
   if(CO().bicam&&S.pres&&S.pres.until&&(!S.const||S.const.head==='parl')&&S.pres.until-S.t<=6)add(S.pres.until,'Quirinale','Il Parlamento elegge il Presidente della Repubblica',S.pres.until-S.t<=1);
   if(S.prog&&!S.prog.done&&pm){const n=promLeft();if(n)add(S.elecT,'Promesse',n+(n===1?' promessa ancora da mantenere':' promesse ancora da mantenere')+' prima del voto',S.elecT-S.t<=3)}
   o.sort((a,b)=>a.t-b.t);
@@ -14497,7 +14499,7 @@ function stopWhy(b){
  if((S.pipe||[]).filter(pipeNeedsMe).length>b.need)return 'Un provvedimento aspetta una tua decisione.';
  if(S.passed.length!==b.pass)return 'Il Parlamento ha votato.';
  const pm=S.gov&&S.gov.pm===S.me;
- if(pm&&S.t%4===3&&S.budgetT!==S.t){if(wk()===9)return 'Mancano 4 settimane per approvare il bilancio.';if(wk()===12)return 'Ultima settimana per approvare il bilancio: poi scatta l’esercizio provvisorio.'}
+ if(pm&&QT4(S.t)===3&&S.budgetT!==S.t){if(wk()===9)return 'Mancano 4 settimane per approvare il bilancio.';if(wk()===12)return 'Ultima settimana per approvare il bilancio: poi scatta l’esercizio provvisorio.'}
  if(S.cap>=CAPMAX()&&b.cap<CAPMAX())return 'Hai il massimo di capitale politico: usalo.';
  if((S.dirs||[]).length>b.dirs&&pm)return 'È arrivata una direttiva europea da recepire.';
  if(S.unity<30&&b.un>=30)return 'L’unità del tuo partito è scesa sotto 30.';
@@ -20674,7 +20676,7 @@ function sbriga(m,L){const via=()=>{if(S.modal===m){S.modal=null;if(S.queue.leng
  if(m.kind==='pers124'&&m.res==null)return via();
  return false}
 function veloce(){if(!sg()||!gioco()||S.modal)return;const t0=S.t,rd=render,L=[];let perche='';const rit=S.wkmode;VELOCE=true;render=()=>{};
- try{let n=0;while(n++<70&&gioco()&&!S.modal&&S.t<t0+4){const pm=S.gov&&S.gov.pm===S.me;if(pm&&S.t%4===3&&S.budgetT!==S.t){perche='C’è la legge di bilancio da approvare.';break}
+ try{let n=0;while(n++<70&&gioco()&&!S.modal&&S.t<t0+4){const pm=S.gov&&S.gov.pm===S.me;if(pm&&QT4(S.t)===3&&S.budgetT!==S.t){perche='C’è la legge di bilancio da approvare.';break}
    if(!S.arc&&S.arcN!=null)S.arcN=Math.max(S.arcN,S.t*13+(S.wk||0)+16);if(rit==='w'&&!(S.wk>0))S.wkmode='q';const a=S.t;act('endq');if(!gioco())break;
    let g=0;while(S.modal&&g++<30&&sbriga(S.modal,L));
    S.queue=S.queue.filter(m=>m.kind!=='qsum'&&m.kind!=='vote'&&m.kind!=='pers124');if(S.modal){perche='Serve una tua decisione.';break}

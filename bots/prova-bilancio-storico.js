@@ -1,0 +1,10 @@
+/* In ogni scenario e in ogni Paese la sessione di bilancio si apre in autunno, la manovra si presenta coi pulsanti e, se passa, vale: node bots/prova-bilancio-storico.js index.html [parte/quante] */
+const [,,file,parte='1/1']=process.argv;
+require('../th.js')(require('path').resolve(file),`(function(){const _l=console.log,[a,b]=${JSON.stringify(parte)}.split('/').map(Number);let ko=0,n=0,ok=0,boc=0;const no=(...x)=>{ko++;_l('NO',...x)};console.log=()=>{};
+Object.keys(C).filter(k=>!C[k].city).forEach((k,i)=>{if(i%b!==a-1)return;let s=i*31+7;RNG=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648};const w=k;try{
+ const P=C[k].parties.filter(p=>!p.np&&!p.fixed).sort((x,y)=>y.tgt-x.tgt)[0];newGame(k,P.id,'now');S.gov={...S.gov,pm:S.me,cab:S.gov.cab.filter(p=>p!==S.me),sup:S.gov.sup.filter(p=>p!==S.me)};S.screen='gov';S.modal=null;S.queue=[];let aperte=0;
+ for(let j=0;j<4;j++){S.budgetT=-999;S.budgetTry=null;S.ui.bdraft=null;const au=/^Autunno/.test(seasonLabel(S.t)),h=budgetTab(),ap=/Sessione di bilancio: la manovra/.test(h);if(ap!==au)no(w,seasonLabel(S.t),'sessione',ap);if(/undefined|NaN/.test(h))no(w,'testo sporco');
+  if(ap){aperte++;S.cap=6;const pu=[...h.matchAll(/<button[^>]*data-a="([^"]+)"([^>]*)>([^<]*(?:<[^>]*>)?[^<]*)/g)].filter(z=>/presenta|aula|parlamento/i.test(z[3])&&!/disabled/.test(z[2]));if(!pu.length)no(w,'nessun pulsante per presentare la manovra');else{const v=(/data-v="([^"]*)"/.exec(pu[0][0])||[])[1];act(pu[0][1],v);if(S.modal&&S.modal.kind==='manovra'&&S.budgetT!==S.t)budgetFinal(false);if(S.budgetT===S.t)ok++;else if(S.budgetTry===S.t)boc++;else no(w,'premuto «'+pu[0][3]+'» e non succede niente',S.modal&&S.modal.kind)}S.modal=null;S.queue=[]}
+  const r=nextSpring(S.t);if(r-S.t>6||!/^Primavera/.test(seasonLabel(r)))no(w,'referendum fissato per '+seasonLabel(r));S.t++}
+ if(aperte!==1)no(w,'sessioni aperte in un anno: '+aperte);n++}catch(e){no(w,e.message,(e.stack||'').split('\\n')[1])}});
+_l('scenari',n,'manovre passate',ok,'bocciate',boc,'· bilancio storico FALLITE',ko)})()`);

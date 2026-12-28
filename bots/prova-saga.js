@@ -11,7 +11,7 @@ function gioca(pid,seme){let s=seme*7919+13;RNG=()=>{s=(s*1103515245+12345)%2147
   R.cap[S.cid]=1;try{
   if(S.modal){const m=S.modal;if(m.kind==='event'&&m.res==null){const e=evById(m.id),L=e.ch.length;let i=MODO==='prima'?0:MODO==='seconda'?Math.min(1,L-1):MODO==='terza'?L-1:Math.floor(RNG()*L);eventChoose(i);if(S.modal===m&&m.res==null)no('evento senza esito '+m.id,pid);if(/undefined|NaN|\\bnull\\b|\\{[A-Z]/.test(m.res+' '+e.t+' '+(typeof e.tx==='function'?e.tx(m.ctx):e.tx)))no('testo sporco '+m.id+' '+m.res,pid)}
    else{const h=typeof m.tx==='string'?m.t+m.tx:'';if(/undefined|NaN|\\{[A-Z]/.test(h))no('testo sporco '+h.slice(0,80),pid);act('mclose');if(S.modal===m){S.modal=null;if(S.queue.length)popModal()}}continue}
-  if(S.screen==='gov'||S.screen==='ai'){if(S.gov&&S.gov.pm===S.me){R.gov++;if(S.t%4===3)S.budgetT=S.t}endQuarter();
+  if(S.screen==='gov'||S.screen==='ai'){if(S.gov&&S.gov.pm===S.me){R.gov++;if(QT4(S.t)===3)S.budgetT=S.t}endQuarter();
    const nat=computeShares().nat,tot=Object.values(nat).reduce((a,b)=>a+b,0);if(!(Math.abs(tot-1)<.01))no('quote '+tot,pid+' '+S.t);if(!S.P[S.me]||!S.plist.includes(S.me))no('il tuo partito non c’è più',pid+' '+S.t);
    Object.keys(S.seats).forEach(p=>{if(S.seats[p]<0)no('seggi negativi '+p,pid);if(S.seats[p]>0&&!S.plist.includes(p)&&!S.P[p])no('seggi a chi non esiste '+p)});if(S.gov&&S.gov.pm!=='TEC'&&!S.plist.includes(S.gov.pm))no('governo di chi non esiste '+S.gov.pm,2026+S.t/4);
    ['g','u','i','debt','def'].forEach(k=>{if(!isFinite(E()[k]))no('economia '+k)})}

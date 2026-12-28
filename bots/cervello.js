@@ -55,7 +55,7 @@ function law(filter,sort){if(S.cap<1||(S.pipe||[]).length>=3)return false;const 
 /* pulsante della commissione: sceglie sempre, come farebbe una persona */
 function pipeline(){(S.pipe||[]).filter(i=>i.stage==='comm'&&i.ready).forEach(()=>{let g=0;while(g++<8){const it=(S.pipe||[]).find(i=>i.stage==='comm'&&i.ready);if(!it)return;let h='';try{h=typeof pipeCard==='function'?pipeCard(it):lawsTab()}catch(e){return}
   const B=btns(h).filter(b=>/^(it|pipe|pp|iter)/.test(b.a)&&!NAV.has(b.a));const am=B.find(b=>/accetta|accogli/i.test(b.t))||B.find(b=>/aula/i.test(b.t));if(!am)return;const s=JSON.stringify(S.pipe);act(am.a,am.v);windows();if(JSON.stringify(S.pipe)===s)return}})}
-function budget(){if(S.t%4!==3||S.budgetT===S.t||S.budgetTry===S.t||S.cap<1||!pmMe())return;S.tab='bil';const d={...S.budget};
+function budget(){if(QT4(S.t)!==3||S.budgetT===S.t||S.budgetTry===S.t||S.cap<1||!pmMe())return;S.tab='bil';const d={...S.budget};
  if(st==='spendaccione')['san','wel','pen','ist'].forEach(k=>{if(k in d)d[k]=clamp(d[k]+.4,-2,2)});
  if(st==='impopolare')['san','wel','pen','ist'].forEach(k=>{if(k in d)d[k]=clamp(d[k]-.4,-2,2)});
  if(smart&&E().def>3.2){const ex=Math.min(.6,(E().def-3)/3);['dif','inf'].forEach(k=>{if(k in d)d[k]=clamp(d[k]-ex/2,-2,2)})}
@@ -84,7 +84,7 @@ function govern(){pipeline();budget();if(st==='inerte')return;
  if(st==='ripetitivo'){if(Q()===0||Q()===6)act('gact','media');windows();return}
  const low=Math.min(100,...govPartners().filter(p=>p!==S.me).map(p=>S.gov.psat[p]??60));
  if(low<45&&S.cap>=1&&!X.summit[S.t]){X.summit[S.t]=1;act('gact','summit');windows()}
- if(st!=='impopolare')rival();if(S.t%4===3&&S.budgetT!==S.t&&S.cap<=1)return;
+ if(st!=='impopolare')rival();if(QT4(S.t)===3&&S.budgetT!==S.t&&S.cap<=1)return;
  if(st==='spendaccione'){law(l=>val(l)>0&&cost(l)>.1,(a,b)=>val(b)-val(a));return}
  if(st==='impopolare'){law(l=>val(l)<0,(a,b)=>val(a)-val(b));return}
  if(st==='competente'){if(Q()%3===0)law(l=>val(l)>0&&cost(l)<=.15&&(S.unity>60||S.unity+partyCost(l)*3>40)&&(!cre||ecoV(l)>.1),(a,b)=>cre?ecoV(b)-ecoV(a):val(b)-val(a));if(Q()%4===2&&S.cap>=2){const k=['media','tavolo'][Math.floor(Q()/4)%2];act('gact',k);windows()}return}

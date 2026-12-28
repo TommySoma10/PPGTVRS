@@ -112,4 +112,13 @@ P("'L’equilibrio pensato per il gioco.'","'Tre azioni a settimana e nessun con
 P("'Avversari agguerriti, mercati nervosi, alleati litigiosi.'","'Tre azioni a settimana. Gli avversari leggono i dati e rispondono alle tue mosse; mercati nervosi, alleati litigiosi.'")
 # --- v148: il partito creato da te sta in cima alla lista ---
 P("[...c.parties.filter(p=>!p.np&&!(((allCustoms()[SETUP.cid]||{}).removed)||[]).includes(p.id)),...mine]","[...mine,...c.parties.filter(p=>!p.np&&!(((allCustoms()[SETUP.cid]||{}).removed)||[]).includes(p.id))]")
+# --- v176: prima del 2026 t è negativo e -205%4 fa -1, non 3: la sessione di bilancio non si apriva mai negli scenari storici ---
+import re as _re
+h,_n=_re.subn(r"S\.t%4===3(?=&&S\.budgetT|\)it\.push\(\['Sessione)","QT4(S.t)===3",h);assert _n>=11,_n
+P("while(t%4!==3)t++;","while(QT4(t)!==3)t++;")
+P("while(x%4!==1)x++;","while(QT4(x)!==1)x++;")
+P("if(!CO().city){let t=S.t+1;while(t%4!==1)t++;","if(!CO().city&&S.t>=0){let t=S.t+1;while(t%4!==1)t++;")
+P("function nextSpring(t){","/* il trimestre dell'anno, 0-3, anche prima del 2026 */\nfunction QT4(t){return((t%4)+4)%4}\nfunction nextSpring(t){")
+P("Mercati e Bruxelles reagiscono male.'","'+(isEU()?'Mercati e Bruxelles reagiscono male.':'I mercati reagiscono male.')")
+h=h.replace("S.budgetT===S.t?'Manovra approvata per quest’anno.':","S.budgetT===S.t?'Manovra approvata per quest’anno.':S.budgetTry===S.t&&QT4(S.t)===3?'Il Parlamento ha già bocciato la manovra in questa sessione: si va all’esercizio provvisorio e se ne riparla il prossimo autunno.':")
 open('palazzo_v68.html','w').write(h)
