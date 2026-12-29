@@ -9,6 +9,7 @@ const SOLO='${process.argv[3]||''}'.split(',').filter(Boolean);for(const c in D)
  d.fatti.forEach(f=>{if(visti[f.id])no('fatto doppio '+f.id+' in '+c+' e '+visti[f.id]);visti[f.id]=c;if(!isFinite(f.t))no(c+' '+f.id+' senza data');if(f.n)V.add(f.n);
   if(f.ref){const [k,p]=f.ref.split(':');if(!C[k]||!C[k].parties.some(x=>x.id===p))no(c+' '+f.id+' rimanda a '+f.ref)}
   if((f.k==='nasce'||f.k==='scinde')&&!f.ref&&!(f.o&&f.o.name&&f.o.leader&&f.o.pos&&f.o.color))no(c+' '+f.id+' carta incompleta');
+  if(f.n&&['nasce','scinde','cambia'].includes(f.k)){const r=f.ref&&(()=>{const [q,k]=f.ref.split(':');return C[q]&&C[q].parties.find(p=>p.id===k)})()||{},o=f.o||{};if(!(o.name||r.name)||!(o.pos||r.pos))no(c+' '+f.id+' senza nome o posizione')}
   if(f.o&&f.o.leader&&!vero(f.o.leader))no(c+' '+f.id+' senza nome vero: '+f.o.leader)});
  d.fatti.forEach(f=>{[f.p,f.a,f.b,...Object.keys(f.da||{}),...Object.keys(f.verso||{})].filter(Boolean).forEach(k=>{if(!V.has(k))no(c+' '+f.id+' parla di '+k+', che non esiste')});if(/\\{([A-Z0-9]+)\\}/.test(f.x)&&!V.has(RegExp.$1))no(c+' '+f.id+' testo con '+RegExp.$1);if(/ \\{?undefined/.test(f.h+f.x))no(c+' '+f.id+' testo')});
  (d.volti||[]).forEach(v=>{if(!V.has(v[2]))no(c+' volto di '+v[2]);if(!vero(v[3]))no(c+' senza nome vero: '+v[3])});

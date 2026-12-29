@@ -2,6 +2,7 @@
 # Valgono nella storia lunga e quando si comincia da un anno a scelta. Finiscono nel foglio «Nomi per epoca» dell'Excel.
 Z=2099
 EPOCHE={
+'RO':[('Democrazia Sociale Romena',1992,1992,'Frontul Democrat al Salvării Naționale','FDSN'),('Democrazia Sociale Romena',1993,2000,'Partidul Democrației Sociale din România','PDSR'),('Fronte Riformatore',1992,1992,'Frontul Salvării Naționale (Petre Roman)','FSN'),('Fronte Riformatore',1993,1995,'Partidul Democrat (FSN)','PD'),('Rinnova la Romania',2016,2016,'Uniunea Salvați Bucureștiul / România','USR')],
 'IT':[('Forza Popolare',2008,2013,'Il Popolo della Libertà','PdL'),('Forza Popolare',2014,Z,'Forza Italia','FI'),
  ('Centro Riformista',2012,2016,'Scelta Civica','SC'),('Centro Riformista',2017,2018,'Civica Popolare','CP'),('Centro Riformista',2019,Z,'Azione','Az'),
  ('Sinistra Ecologista',2008,2008,'La Sinistra – L’Arcobaleno','SA'),('Sinistra Ecologista',2009,2017,'Sinistra Ecologia Libertà','SEL'),('Sinistra Ecologista',2019,Z,'Alleanza Verdi e Sinistra','AVS'),
@@ -76,6 +77,9 @@ CAPI['JP']=[x for x in CAPI['JP'] if x[0]!='Saburo Tsukahara']
 # Wikipedia, tabelle delle elezioni, Wikidata; letti il 28/12/2026). Dove due nomi si sovrappongono vale questo.
 # «*» in fondo = nessun elenco trovato: esponente vero del partito in quegli anni (deputato o ricordo), non è certo che lo guidasse.
 GIUSTI={
+'SE':[('Birger Schlyter',1991,1991,'Jan Axelsson'),('Per Garborn',1981,1982,'Per Gahrton','*'),('Vivianne Frantzén',1998,1998,'Per Anders Gustavsson')],
+'RO':[('Valeriu Tabărescu',2002,2006,'Mircea Chelaru'),('Toma Maiorean',1992,1996,'Toma George Maiorescu','*')],
+'US':[('George Wallingford',1972,1973,'John G. Schmitz'),('Ross Peyton',2000,2001,'Pat Buchanan')],
 'AT':[('Peter Pils',1988,1991,'Johannes Voggenhuber'),('Heide Schmied',2001,2008,'Alexander Zach'),('Jörg Haidinger',2006.2,2008.1,'Peter Westenthaler')],
 'BE':[('Paul Vanden Boeynen',1966.1,1970,'Robert Houben','*'),('Paul Vanden Boeynen',1971,1972,'Robert Vandekerckhove'),('Charles-Ferdinand Nothin',1979.3,1981,'Paul Vanden Boeynants'),('Maurice Destenaert',1958.1,1961.1,'Roger Motz'),
  ('Willy De Klerck',1973,1977.1,'Frans Grootjans'),('Guy Verhoeven',1985.3,1988,'Annemie Neyts'),('Guy Verhoeven',1995.2,1997.1,'Herman De Croo'),('Karel De Gught',2004.2,2009,'Bart Somers'),

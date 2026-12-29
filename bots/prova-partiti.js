@@ -3,7 +3,7 @@ require('../th.js')(process.argv[2]||'index.html',`
 let ok=0,no=0;const T=(c,m)=>{if(c)ok++;else{no++;if(no<40)console.log('NO',m)}};
 const K=Object.keys(C).filter(k=>/^[A-Z]{2}([0-9]{4})?$/.test(k)),firme={},gen={};let np=0,mano=0;
 const G=GROUPS.map(g=>g.id);
-PARTITI195.RIGHE.forEach(r=>{T(K.some(k=>k.slice(0,2)===r.cc&&C[k].parties.some(p=>p.id===r.id))||r.cc==='RO',r.cc+' '+r.id+' riga senza partito')});
+PARTITI195.RIGHE.forEach(r=>{T(K.some(k=>k.slice(0,2)===r.cc&&C[k].parties.some(p=>p.id===r.id))||(SAGA171.DATI[r.cc]||{fatti:[]}).fatti.some(f=>f.n===r.id),r.cc+' '+r.id+' riga senza partito')});
 K.forEach(k=>C[k].parties.filter(p=>!p.np&&!p.fixed&&p.id!=='ALT').forEach(p=>{np++;const y=2026+Math.floor((C[k].t0||0)/4),d=PARTITI195.carta(k,p.id,p,y);if(d.mano)mano++;else gen[d.k]=(gen[d.k]||0)+1;
  T(d.x&&d.c.length===3,k+p.id+' carta');d.c.forEach(c=>T(c.n&&c.v&&VALS[c.t]&&c.g.length===2&&c.g.every(g=>G.includes(g)),k+' '+p.id+' corrente '+c.n));
  T(new Set(d.c.map(c=>c.n)).size===3,k+p.id+' nomi doppi');const f=d.c.map(c=>c.n).join('/');(firme[f]=firme[f]||new Set()).add(k.slice(0,2)+p.id);

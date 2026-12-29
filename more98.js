@@ -279,6 +279,23 @@ BLD.US.push(
 
 /* v180: gli scenari del dopoguerra partivano con una o due leggi in vigore: queste c'erano davvero. Costo e consensi sono quelli dell'abrogazione: togliere un sussidio fa risparmiare */
 const VECCHIE98={
+US:[['Legge Taft-Hartley sui sindacati','lav','Dal 1947 vieta gli scioperi di solidarietà e lascia agli Stati la scelta di non obbligare nessuno a iscriversi.',1947,0,4,1,0,0,0,{lav:4,pre:1,imp:-3}],
+['Chiamata alle armi','sic','La leva in tempo di pace: ogni giovane maschio si iscrive a una lista, e la lista viene estratta.',1948,1973,0,2,1,-.3,0,{gio:4,stu:3,rur:-2,pen:-1}],
+['Studi pagati ai reduci (GI Bill)','ist','Dal 1944 chi ha fatto la guerra ha l’università pagata e un mutuo garantito per la casa.',1944,1956,-3,0,0,-.4,0,{stu:-3,gio:-3,lav:-3,cet:-2}],
+['Prezzi agricoli garantiti','eco','Dal 1933 lo Stato compra i raccolti che il mercato non vuole, e li tiene nei silos.',1933,1996,-2,1,0,-.25,0,{rur:-5,agr:-4,imp:1}],
+['Quote d’ingresso per nazionalità','dir','La legge del 1924: molti posti agli inglesi, pochissimi agli italiani, nessuno agli asiatici.',1924,1965,0,5,8,0,0,{stu:3,imp:1,rur:-3,lav:-1}],
+['Autostrade interstatali','inf','La rete federale decisa nel 1956 e pagata con una tassa sulla benzina.',1956,0,-1,0,0,-.2,-.1,{cet:-3,imp:-3,lav:-2}],
+['Legge sul diritto di voto','dir','Dal 1965 niente esami di lettura né tasse per chi si iscrive alle liste elettorali; il governo federale controlla gli Stati del Sud.',1965,0,0,-4,-2,0,0,{stu:-4,cet:-2,lav:-1,rur:1}],
+['Parità tra donne e uomini a scuola (Title IX)','ist','Chi discrimina perde i fondi federali: dal 1972 vale anche per le squadre sportive.',1972,0,-1,-4,0,0,0,{stu:-3,gio:-2,rur:1}],
+['Patriot Act','sic','Intercettazioni e controlli più larghi dopo l’11 settembre 2001.',2001,2020,0,4,3,0,0,{stu:3,gio:1,cet:-1,pen:-2}]],
+SE:[['Pensione popolare','soc','Nata nel 1913 e rifatta nel 1946: la stessa cifra per tutti, dai sessantasette anni.',1914,1998,-3,0,0,-.6,0,{pen:-6,rur:-2,lav:-2}],
+['Assegno per ogni figlio','soc','Dal gennaio 1948 arriva a tutte le madri, ricche e povere.',1948,0,-3,0,0,-.4,0,{pre:-3,lav:-3,cet:-2}],
+['Chiamata alle armi','sic','La leva per tutti gli uomini, del 1901.',1901,2010,0,1,1,-.3,0,{gio:4,stu:2,rur:-2,pen:-2}],
+['Ferie pagate','lav','Due settimane dal 1938, tre dal 1951, cinque dal 1978.',1938,0,-4,0,0,0,0,{lav:-5,pre:-3,imp:2}],
+['Libretto degli alcolici','soc','Una razione mensile timbrata su un libretto personale. Le donne sposate non ne hanno diritto.',1917,1955,0,5,0,0,0,{lav:3,cet:2,pen:-1}],
+['Alcolici solo nei negozi dello Stato','soc','Dal 1955 il monopolio vende vino e liquori, con orari corti e nessuno sconto.',1955,0,-2,3,0,0,-.1,{gio:2,imp:2,pen:-2,stu:-1}],
+['Pensione integrativa obbligatoria (ATP)','soc','Approvata nel 1959 con un solo voto di scarto: aggiunge alla pensione popolare una quota legata al salario.',1960,1998,-4,0,0,-.3,0,{lav:-5,pen:-4,imp:2}],
+['Legge sulla sicurezza del posto','lav','Dal 1974 si licenzia solo con un motivo, e l’ultimo arrivato esce per primo.',1974,0,-4,0,0,0,0,{lav:-5,pre:1,imp:4}]],
 AT:[['Assicurazione malattia dei lavoratori','soc','Obbligatoria dal 1888: la pagano insieme operai e padroni.',1888,1955,-3,0,0,-.3,0,{lav:-4,pre:-2,imp:1}],
 ['Giornata di otto ore','lav','In vigore dal 1919: oltre le otto ore il lavoro si paga di più.',1919,1969,-4,0,0,0,0,{lav:-4,pre:-2,imp:3}],
 ['Blocco degli affitti','soc','La legge del 1922 tiene fermi i canoni delle case costruite prima della Grande guerra.',1922,1981,-4,0,0,0,0,{pre:-4,lav:-3,pen:-2,imp:2}],

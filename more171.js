@@ -8,14 +8,14 @@ const DATI={},Q=(y,q)=>4*(y-2026)+(q||0),sg=()=>S&&S.saga&&DATI[S.saga.c]?S.saga
 const lerp=(a,b,f)=>a+(b-a)*f,J=o=>JSON.parse(JSON.stringify(o));
 /* ---------- 1) i capitoli: C[...] segue la partita e torna com'era quando si gioca altro ---------- */
 const PRI={};let sporco=null;
-const puro=k=>PRI[k]||(PRI[k]=k.includes('#')?taglia(k):J({regions:C[k].regions,veto:C[k].veto||{},econ:C[k].econ,mon:C[k].mon||null,gdp:C[k].gdp,cur:C[k].cur,seats:C[k].seats,seats2:C[k].seats2??null,est:C[k].est??null,sva:C[k].sva??null,name:C[k].name}));
+const puro=k=>PRI[k]||(PRI[k]=k.includes('#')?taglia(k):J({regions:C[k].regions,veto:C[k].veto||{},econ:C[k].econ,mon:C[k].mon||null,gdp:C[k].gdp,cur:C[k].cur,seats:C[k].seats,seats2:C[k].seats2??null,est:C[k].est??null,sva:C[k].sva??null,name:C[k].name,term:C[k].term,ec:C[k].ec||null}));
 /* 'PT1976#250' = i collegi di quello scenario con un altro numero di seggi */
 function taglia(k){const [c,n]=k.split('#'),o=J(puro(c)),w={};let fx=0;o.regions.forEach(r=>{if(r.fixed)fx+=r.seats;else w[r.id]=r.seats});const a=largestRem(w,+n-fx);o.regions.forEach(r=>{if(!r.fixed)r.seats=a[r.id]});o.seats=+n;return o}
 /* la stessa sigla può essere un altro partito in un altro capitolo: chi={'ES1982:CDL':'CDS'}; '-' = partito che la storia lunga chiama in altro modo */
 const CH_=()=>dt().chi||{},conC=(k,id)=>CH_()[k+':'+id]||id,sigC=(k,c)=>{const X=CH_();for(const q in X)if(X[q]===c&&q.startsWith(k+':'))return q.slice(k.length+1);return X[k+':'+c]?null:c};
 const refC=(k,c)=>{const z=sigC(k,c);return z==null?null:refP(k+':'+z)};
 const tr=(k,o)=>{if(!dt().chi)return o;const r={};Object.keys(o||{}).forEach(i=>r[conC(k,i)]=o[i]);return r};
-function pulisci(){if(!sporco)return;const c=C[sporco],p=J(puro(sporco));sporco=null;c.regions.forEach((r,i)=>{r.b=p.regions[i].b;r.seats=p.regions[i].seats;if(p.regions[i].sen!=null)r.sen=p.regions[i].sen});
+function pulisci(){if(!sporco)return;const c=C[sporco],p=J(puro(sporco));sporco=null;c.term=p.term;if(p.ec)c.ec=p.ec;Object.values(DATI).forEach(x=>x.via&&x.via());c.regions.forEach((r,i)=>{r.b=p.regions[i].b;r.seats=p.regions[i].seats;if(p.regions[i].sen!=null)r.sen=p.regions[i].sen});
  c.veto=p.veto;Object.keys(c.econ).forEach(k=>{if(!(k in p.econ))delete c.econ[k]});Object.assign(c.econ,p.econ);if(p.mon)c.mon=p.mon;else delete c.mon;c.gdp=p.gdp;c.cur=p.cur;c.name=p.name;['seats','seats2','est','sva'].forEach(k=>{if(p[k]==null)delete c[k];else c[k]=p[k]})}
 /* valore di una tabella [[t,{…}],…] a una data, in proporzione tra i due punti vicini (geo = crescita composta) */
 function tra(T,t,geo){let i=0;while(i<T.length-1&&T[i+1][0]<=t)i++;const a=T[i],b=T[Math.min(i+1,T.length-1)],f=b[0]>a[0]?clamp((t-a[0])/(b[0]-a[0]),0,1):0,o={};
@@ -31,9 +31,12 @@ function scena(){if(MUTO)return;const s=sg();if(!s||!C[S.cid]){pulisci();return}
   if(S.cid===d.cap[0][0])(d.luoghi||[]).forEach(([t,o])=>{if(S.t>=t)S.plist.forEach(x=>{const z=o[conc(x)];if(z&&z[r.id]!=null)b[x]=z[r.id]})});r.b=b});
  ['seats','seats2','est','sva'].forEach(k=>{if(sz[k]!=null)c[k]=sz[k]});
  const V={...(d.veti?J(d.veti):{}),...tr(S.cid,J(p.veto))};if(d.chi)Object.keys(V).forEach(k=>V[k]=V[k].map(x=>x==='*'?x:conC(S.cid,x)));S.plist.forEach(x=>{const k=conc(x);if(k!==x&&V[k]&&!V[x])V[x]=V[k]});Object.keys(V).forEach(k=>{S.plist.forEach(x=>{const z=conc(x);if(z!==x&&V[k].includes(z)&&!V[k].includes(x))V[k].push(x)})});c.veto=V;
- if(d.nome)c.name=d.nome;
+ if(d.nome)c.name=d.nome;if(d.durata)c.term=d.durata.filter(z=>z[0]<=S.t).pop()[1];
  if(S.t<0){Object.assign(c.econ,tra(econT(d),S.t));/* v175: dove i tassi di partenza sono da inflazione altissima, il livello di riferimento scende con gli anni */if(d.tassi&&S.cid===d.cap[0][0])Object.assign(c.econ,tra(d.tassi.map(([y,base,pol])=>[Q(y),{base,pol}]),S.t))}
  if(d.mon&&S.t<0){const m=tra(d.mon,S.t,1),eu=isEuro();const base=d.monC&&d.monC()||p.mon||d.monB;if(p.mon||!eu)c.mon={...base,k:m.k,gdp:m.gdp<30?+m.gdp.toFixed(2):Math.round(m.gdp)/* v176: nell'Irlanda del 1948 il PIL arrotondato era zero */}}
+ /* v182: seggi per area, data per data, e ritocchi di un solo Paese (i grandi elettori americani) */
+ if(d.posti&&S.t<0&&!(s.sz)){const o=(d.posti.filter(x=>x[0]<=S.t).pop()||d.posti[0])[1];c.regions.forEach(r=>{if(o[r.id]!=null)r.seats=o[r.id]})}
+ if(d.scena)d.scena(c);
  if(window.MON135)MON135.sync()}
 /* un partito senza dati in questo capitolo tiene il radicamento dell'ultimo in cui c'era */
 function radici(x,r){const d=dt(),k=conc(x),L=d.cap.map(z=>z[0]);let i=L.indexOf(S.cid);for(let n=1;n<L.length;n++)for(const j of [i-n,i+n]){if(!L[j])continue;const q=puro(L[j]).regions.find(z=>z.id===r),z=q&&q.b&&tr(L[j],q.b)[k];if(z!=null)return z}return null}

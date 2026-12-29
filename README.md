@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 181** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 182** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -698,6 +698,20 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Corretto anche nella storia italiana:** scegliendo di confluire in un altro partito la finestra si rompeva; e un partito senza seggi poteva chiudere dentro un partito che esiste in una sola regione.
 - **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.
+
+## v182 — La storia lunga anche per Svezia, Romania e Stati Uniti
+
+Ora la storia lunga c'è in tutti i 22 Paesi, e si può cominciare da 441 elezioni vere.
+
+- **Svezia, dal 1948** (`more198.js`), **Romania, dal 1990** (`more199.js`), **Stati Uniti, dal 1948** (`more200.js`). Partiti che nascono, si spezzano e cambiano nome alle date vere, 92 eventi d'epoca con tre scelte, moneta, tassi, debito e governi di ogni anno.
+- **Tre capitoli iniziali nuovi**: `SE1948`, `RO1990` (`more65.js`), `US1948` (`more67.js`).
+- **La mappa elettorale americana cambia con gli anni.** I grandi elettori di ogni Stato sono quelli del censimento di allora (531 nel 1948, 538 dal 1964), i seggi della Camera per area pure, e le simpatie di ogni Stato vengono dai risultati veri delle presidenziali. Alaska e Hawaii compaiono dal 1960.
+- **Romania**: nel luglio 2005 la moneta perde quattro zeri; soglia dallo zero al 3 e poi al 5%.
+- **Leggi elettorali nuove**: Svezia 1948 e 1952, Romania 1990 (`more145.js`). Leggi d'epoca già in vigore: 9 per gli Stati Uniti, 8 per la Svezia (`more98.js`).
+- **Leader reali dalle fonti** anche qui: 275 coppie partito-elezione su 298 hanno una fonte (Wikidata o la pagina di quell'elezione).
+- 22 partiti d'epoca con correnti scritte apposta (`correnti195.txt`).
+- `bots/prova-saga-dati.js` controlla anche che ogni partito che nasce o cambia abbia nome e posizione.
+- Misure: `bots/misura-v182-saga.txt`.
 
 ## v181 — Leader reali presi dalle fonti, e governi altrui che cadono
 

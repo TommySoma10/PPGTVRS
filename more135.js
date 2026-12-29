@@ -9,6 +9,8 @@
 const ERA={
  IT1948:{k:25,gdp:7500,rate:1936.27,sym:'lire',word:'lire',mark:'L.',name:'Lira',bc:'Banca d’Italia',era:1},
  IT1976:{k:150,gdp:187000,rate:1936.27,sym:'lire',word:'lire',mark:'L.',name:'Lira',bc:'Banca d’Italia',era:1},
+ RO1990:{k:4.8,gdp:858,rate:22,sym:'lei',word:'lei',name:'Leu romeno (vecchio)',bc:'Banca nazionale romena',era:1},
+ US1948:{k:.097,gdp:275,rate:1,sym:'$',word:'dollari',mark:'$',name:'Dollaro',bc:'Federal Reserve',era:1},
  RO1996:{k:285,gdp:109000,rate:3900,sym:'lei',word:'lei',name:'Leu romeno (vecchio)',bc:'Banca nazionale romena',era:1},
  IT1994:{k:1000,gdp:1776000,rate:1936.27,sym:'lire',word:'lire',mark:'L.',name:'Lira',bc:'Banca d’Italia',era:1},
  /* prezzi e stipendi dell'epoca, stime: paga media 1972 circa 1.300 marchi al mese, 1979 circa 2 sterline l'ora, 1982 una peseta comprava quattro-cinque volte quella del 2001 */
@@ -26,6 +28,7 @@ const ERA={
  IE1948:{k:.024,gdp:.36,rate:.787564,sym:'£',word:'sterline',mark:'£',name:'Sterlina irlandese',sub:'pence',bc:'Banca centrale d’Irlanda',era:1},
  JP1955:{k:24,gdp:8600,rate:150,sym:'¥',word:'yen',mark:'¥',name:'Yen',sub:'sen',bc:'Banca del Giappone',era:1},
  NL1946:{k:.18,gdp:11,rate:2.20371,sym:'ƒ',word:'fiorini',mark:'ƒ',name:'Fiorino',sub:'centesimi',bc:'Banca centrale olandese',era:1},
+ SE1948:{k:.32,gdp:27,rate:11,sym:'kr',word:'corone',mark:'kr',name:'Corona svedese',sub:'öre',bc:'Riksbank',era:1},
  NO1945:{k:.38,gdp:10,rate:11.6,sym:'kr',word:'corone',mark:'kr',name:'Corona norvegese',sub:'øre',bc:'Norges Bank',era:1},
  PL1991:{k:2900,gdp:820000,rate:42500,sym:'zł',word:'vecchi złoty',mark:'zł',name:'Złoty (vecchio)',bc:'Banca nazionale polacca',era:1},
  CA1945:{k:.067,gdp:12,rate:1.6,sym:'C$',word:'dollari',mark:'C$',name:'Dollaro canadese',sub:'cent',bc:'Banca del Canada',era:1},
