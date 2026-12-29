@@ -228,7 +228,7 @@ Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano
 
 **Storia lunga in Facile, partendo da un anno a scelta** (450 partite nuove; tra parentesi la tabella): grandi 80% (75), medi 69% (71), piccoli 69% (67). Prima: 90, 84, 74.
 
-**Storia lunga in Facile, intera dal dopoguerra** (24 partite nuove, 240 elezioni in Belgio, Germania e Norvegia): grandi 72% (75), medi 67% (71), piccoli 70% (67; solo 10 casi). La prima taratura, fatta sugli anni a scelta, qui era troppo dura (55% e 47%, 12 partite): ora i due modi hanno valori separati (`easy` ed `easyA` in `more171.js`). Italia: @@IT@@.
+**Storia lunga in Facile, intera dal dopoguerra** (24 partite nuove, 240 elezioni in Belgio, Germania e Norvegia): grandi 72% (75), medi 67% (71), piccoli 70% (67; solo 10 casi). La prima taratura, fatta sugli anni a scelta, qui era troppo dura (55% e 47%, 12 partite): ora i due modi hanno valori separati (`easy` ed `easyA` in `more171.js`). In Italia (8 partite, 80 elezioni): grandi 81%, medi 68%, piccoli 78%.
 
 **Storia lunga in Arcade** (16 partite, 160 elezioni, quattro Paesi): grandi 98% (92), medi 96% (89), piccoli 100% (88; 13 casi).
 
