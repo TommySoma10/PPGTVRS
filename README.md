@@ -711,6 +711,7 @@ Ora la storia lunga c'è in tutti i 22 Paesi, e si può cominciare da 441 elezio
 - **Leader reali dalle fonti** anche qui: 275 coppie partito-elezione su 298 hanno una fonte (Wikidata o la pagina di quell'elezione).
 - 22 partiti d'epoca con correnti scritte apposta (`correnti195.txt`).
 - `bots/prova-saga-dati.js` controlla anche che ogni partito che nasce o cambia abbia nome e posizione.
+- Difficoltà tarata per ognuno dei tre (`fatica` nei moduli): numeri e scarti in `VALUTAZIONE.md`.
 - Misure: `bots/misura-v182-saga.txt`.
 
 ## v181 — Leader reali presi dalle fonti, e governi altrui che cadono

@@ -219,6 +219,26 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 182
+
+**Storia lunga in Svezia, Romania e Stati Uniti**, partite nuove dopo la taratura (tra parentesi la tabella; 0 errori):
+
+| Paese | Partito | Facile | Normale | Difficile |
+|---|---|---|---|---|
+| Svezia | grande | 68% (75) | 46% (58) | 45% (42) |
+| Svezia | medio | 58% (71) | 53% (50) | 21% (33) |
+| Svezia | piccolo | 71% (67), 14 casi | 70% (42), 10 casi | 19% (25) |
+| Romania | grande | 84% (75) | 55% (58) | 74% (42) |
+| Romania | medio | 62% (71) | 48% (50) | 30% (33) |
+| Romania | piccolo | 75% (67), 8 casi | 37% (42) | 40% (25) |
+| Stati Uniti | grande | 70% (75) | 59% (58) | 42% (42) |
+
+**Fuori tabella**: in Romania il partito del 1990 parte dal 66%, come nella realtà, e nei primi due voti vince a ogni livello; in Difficile, su altri due giri con valori quasi uguali, i grandi avevano fatto 45% e 21%. In Svezia i medi in Difficile restano sotto (21% contro 33): i socialdemocratici governano spesso da soli. Negli Stati Uniti i partiti medi e piccoli non vincono quasi mai (0 su 20 in Difficile): si vota in collegi secchi, e la tabella lì non si applica.
+
+**Verifica dei dati**: 53 anni di partenza, distanza media dai voti veri 0,06 punti (massima 0,22). In Svezia e Romania si vota negli anni veri. Leader reali: 275 su 298 con una fonte; gli altri 23 li conosco ma non ho trovato conferma automatica.
+
+**Non misurato in questa versione**: telefono vero (solo schermo simulato); Arcade in Romania con poche partite (30 elezioni).
+
 ## Stato alla versione 181
 **Leader reali**: 2.955 coppie partito-anno in 19 Paesi. 2.463 (83%) coincidono con una fonte con le date, 426 (14%) hanno conferma solo del partito, 66 (2%) sono senza conferma automatica. I meno coperti: Italia (60% con date), Francia (68%), Svizzera (69%). 35 delle 173 correzioni indicano un esponente vero del partito, senza la certezza che ne fosse il capo (asterisco in `nomi_epoche.py`).
 
