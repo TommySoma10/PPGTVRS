@@ -123,7 +123,7 @@ const _sp=X154.speak;X154.speak=function(k){const a=on();if(!a||!S.modal||S.moda
 
 /* ---------- dopo il voto: chi forma il governo cerca prima chi è cresciuto ---------- */
 /* att = quanti punti bisogna guadagnare perché ti cerchino, p = quanto pesa ogni punto in più o in meno, w = pazienza degli alleati, g = la stessa pazienza con un partito che partiva sopra il 20% */
-const CB=window.CB155={arc:{att:.5,p:5,w:17,g:3},easy:{att:1.6,p:4,w:16,g:-3},norm:{att:.8,p:4,w:5,g:-2},hard:{att:1,p:5,w:-1,g:-11}};
+const CB=window.CB155={arc:{att:.5,p:5,w:17,g:3},easy:{att:1.6,p:4,w:16,g:-3},norm:{att:.8,p:4,w:5,g:-6},hard:{att:1,p:5,w:-1,g:-14}};
 const cb=()=>CB[D()]||CB.norm,cresci=()=>{const v=S.lastRes&&S.lastRes.nat?S.lastRes.nat[S.me]||0:0,b=S.cs155!=null?S.cs155:v;return (v-b)*100};
 /* da dove eri partito: serve anche quando la campagna è già archiviata */
 const _ew=endWeek;endWeek=function(){try{if(S.camp){const i=S.camp.start!=null?S.camp.start:share(S.me);S.cs155=i;if(S.camp.p155==null){const n=computeShares().nat;S.camp.p155=i>=.2&&!PIDS().some(q=>q!==S.me&&S.P[q]&&!S.P[q].np&&!S.P[q].fixed&&(n[q]||0)>(n[S.me]||0))?1:0}S.cs155p=S.camp.p155}}catch(e){}return _ew.apply(this,arguments)};
