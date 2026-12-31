@@ -25061,6 +25061,9 @@ const parola=(i,v)=>{const a=Math.abs(v),k=a<1.5?-1:a<4?0:a<7?1:2;return k<0?'al
 /* un asse: il pallino pieno è il partito, il cerchio vuoto sei tu */
 function asse(i,v,col,mio){const x=z=>(clamp(z,-10,10)+10)*5,a=ASSI[i];
  return '<div class="as202" role="img" aria-label="'+a[0]+': '+E_(parola(i,v))+(mio!=null?'; tu: '+E_(parola(i,mio)):'')+'"><div class="row sp"><b>'+a[0]+'</b><span>'+E_(parola(i,v))+'</span></div><div class="ln202">'+(mio!=null?'<u style="left:'+x(mio)+'%"></u>':'')+'<i style="left:'+x(v)+'%;background:'+E_(col)+'"></i></div><div class="row sp es202"><span>'+a[1]+'</span><span>'+a[2]+'</span></div></div>'}
+/* una riga per tema: il testo a destra dice già da che parte sta */
+const riga8=(i,v,col,mio)=>{const x=z=>(clamp(z,-10,10)+10)*5,t=TEMI203.T[i],w=TEMI203.parte(i,v);return '<div class="as202 te202" role="img" aria-label="'+E_(t.n+': '+w)+(mio!=null?'; tu: '+E_(TEMI203.parte(i,mio)):'')+'"><div class="row sp"><b>'+E_(t.n)+'</b><span>'+E_(w)+'</span></div><div class="ln202">'+(mio!=null?'<u style="left:'+x(mio)+'%"></u>':'')+'<i style="left:'+x(v)+'%;background:'+E_(col)+'"></i></div></div>'};
+const otto=(P,M)=>{const a=TEMI203.di(P),m=M&&TEMI203.di(M);return '<h4>Sui temi</h4>'+a.map((v,i)=>riga8(i,v,P.color,m?m[i]:null)).join('')};
 /* una barra da 0 a max; tacca = dove sei tu, o la media del Paese */
 const barra=(n,v,max,t,tacca)=>'<div class="ba202"><div class="row sp"><b>'+E_(n)+'</b><span>'+t+'</span></div><div class="bx202"><div class="meter"><i style="width:'+clamp(v/max*100,0,100)+'%"></i></div>'+(tacca!=null?'<u style="left:'+clamp(tacca/max*100,0,100)+'%"></u>':'')+'</div></div>';
 const posto=(L,p,f)=>{const v=f(p);return L.length>2&&L.includes(p)?' <span class="nw202">· '+(1+L.filter(q=>f(q)>v+1e-9).length)+'° su '+L.length+'</span>':''};
@@ -25078,14 +25081,14 @@ function territorio(p){const V=dati().V,L=CO().regions.filter(r=>!r.fixed&&V.sh.
 function aula(p){const D=dati();if(D.leg[p])return D.leg[p];const o={},T=[],g=S.gov;try{S.gov=null;LAWS.forEach(l=>{if(l.elec||l.inst||l.ct||l.rep||!l.pos||!lawAvail(l)||S.passed.includes(l.id))return;let s;try{s=support(p,l,null,{norl:1})}catch(e){return}if(typeof s!=='number'||isNaN(s))return;const k=l.cat,x=o[k]||(o[k]={n:0,s:0});x.n++;if(s>1)x.s++;T.push([l,s])})}finally{S.gov=g}
  T.sort((a,b)=>b[1]-a[1]);const cat=CATS.filter(c=>o[c[0]]&&o[c[0]].n>=5).map(c=>({n:c[1],v:o[c[0]].s/o[c[0]].n,k:o[c[0]].n})).sort((a,b)=>b.v-a.v);
  return D.leg[p]={cat,n:T.length,si:T.filter(x=>x[1]>1).length,no:T.filter(x=>x[1]<-1).length,su:T.filter(x=>x[1]>1&&Object.keys(x[0].pos).length).slice(0,3).map(x=>x[0]),giu:T.filter(x=>x[1]<-1).slice(-3).reverse().map(x=>x[0])}}
-function vicini(p){const L=dati().L.filter(q=>q!==p).map(q=>[q,dist(p,q)]).sort((a,b)=>a[1]-b[1]);return L}
+function vicini(p){const L=dati().L.filter(q=>q!==p).map(q=>[q,(dist(p,q)+TEMI203.lont(p,q))/2]).sort((a,b)=>a[1]-b[1]);return L}
 /* un anno fa */
 function anno(p){const H=S.hist||[],h=H.filter(x=>x.t<=S.t-4).pop();return h&&h.sh&&h.sh[p]!=null?dati().V.sh.nat[p]-h.sh[p]:null}
 /* ---------- in partita ---------- */
 function html(p){if(!vero(p)||S.t==null||!window.ORG121)return '';const D=dati(),P=S.P[p],o=ORG121.get(p),me_=p!==S.me&&vero(S.me)?S.me:null,M=me_&&S.P[me_],om=me_&&ORG121.get(me_),n=D.V.sh.nat[p]||0,d=anno(p),L=D.L,sg=S.seats[p]||0;
  let h='<div class="in202">';
  if(me_)h+='<p class="le202"><u></u> il segno vuoto sei tu ('+E_(pn(me_))+')</p>';
- h+='<h4>Le idee</h4>'+[0,1,2].map(i=>asse(i,P.pos[i],P.color,M?M.pos[i]:null)).join('');
+ h+='<h4>La linea</h4>'+[0,1,2].map(i=>asse(i,P.pos[i],P.color,M?M.pos[i]:null)).join('')+otto(P,M);
  h+='<h4>La forza</h4>'+barra('Consensi',n*100,Math.max(40,n*100),pct(n)+(d!=null&&Math.abs(d)>=.0005?' <small class="'+(d<0?'ko':'ok')+'">'+(d<0?'−':'+')+N1(Math.abs(d)*100)+' in un anno</small>':'')+posto(L,p,q=>D.V.sh.nat[q]),me_?D.V.sh.nat[me_]*100:null)
   +barra('Radicamento',o.rad,100,R(o.rad)+' · '+ORG121.wd(o.rad)+posto(L,p,q=>ORG121.get(q).rad),om?om.rad:null)
   +barra('Credibilità',o.cre,100,R(o.cre)+' · '+ORG121.wdF(o.cre)+posto(L,p,q=>ORG121.get(q).cre),om?om.cre:null)
@@ -25104,22 +25107,76 @@ const carta=()=>{try{return vero(S.me)&&!S.preview?'<div class="card"><h3>La car
 const riga=()=>{const G=gente(S.me)[0],p=S.P[S.me].pos;return [N1(dati().V.sh.nat[S.me]*100)+'%'+(G?' · più elettori: '+G.n.toLowerCase():''),'']};
 /* ---------- prima di cominciare: il partito scelto ---------- */
 function scelta(cid,p,altri){if(!p||!p.pos||p.id==='ALT'||!window.ORG121)return '';const l=(typeof LD!=='undefined'&&LD[cid]&&LD[cid][p.id])||null,tr=p.tr||(l&&l.tr)||[],o=ORG121.calc(p.id,{...p,sty:p.sty||(l&&l.sty)},cid,tr),
- L=altri.filter(q=>q.pos&&q.id!==p.id&&q.id!=='ALT'&&!q.np&&!q.fixed&&(q.tgt||0)>=1).map(q=>[q,p.pos.reduce((a,v,i)=>a+Math.abs(v-q.pos[i]),0)]).sort((a,b)=>a[1]-b[1]),ch=+p.ch||5;
- return '<details class="i195 in202 sc202" id="ind202" '+(INDIC202.ap?'open':'')+' ontoggle="INDIC202.ap=this.open"><summary>'+E_(p.name)+' in cifre</summary><h4>Le idee</h4>'+[0,1,2].map(i=>asse(i,p.pos[i],p.color,null)).join('')+'<h4>La forza</h4>'+barra('Radicamento',o.rad,100,R(o.rad)+' · '+ORG121.wd(o.rad))+(l||p.tr?barra('Credibilità',o.cre,100,R(o.cre)+' · '+ORG121.wdF(o.cre)):'')+barra('Carisma',ch,10,N1(ch)+' · '+carisma(ch))
+ tm=TEMI203.di({...p,val:p.val||(l&&l.val)||[]}),L=altri.filter(q=>q.pos&&q.id!==p.id&&q.id!=='ALT'&&!q.np&&!q.fixed&&(q.tgt||0)>=1).map(q=>{const z=(typeof LD!=='undefined'&&LD[cid]&&LD[cid][q.id])||{},t=TEMI203.di({...q,val:q.val||z.val||[]});return [q,p.pos.reduce((a,v,i)=>a+Math.abs(v-q.pos[i]),0)/3+tm.reduce((a,v,i)=>a+Math.abs(v-t[i]),0)/8]}).sort((a,b)=>a[1]-b[1]),ch=+p.ch||5;
+ return '<details class="i195 in202 sc202" id="ind202" '+(INDIC202.ap?'open':'')+' ontoggle="INDIC202.ap=this.open"><summary>'+E_(p.name)+' in cifre</summary><h4>La linea</h4>'+[0,1,2].map(i=>asse(i,p.pos[i],p.color,null)).join('')+otto({...p,val:p.val||(l&&l.val)||[]})+'<h4>La forza</h4>'+barra('Radicamento',o.rad,100,R(o.rad)+' · '+ORG121.wd(o.rad))+(l||p.tr?barra('Credibilità',o.cre,100,R(o.cre)+' · '+ORG121.wdF(o.cre)):'')+barra('Carisma',ch,10,N1(ch)+' · '+carisma(ch))
   +'<p>'+E_(ORG121.FIN[o.fin][0])+' · '+E_(ORG121.GUI[o.gui][0].toLowerCase())+'.</p>'+(tr.length?'<p><b>Il leader:</b> '+E_(tr.map(t=>TRAITS[t]?TRAITS[t][0].toLowerCase():'').filter(x=>x).join(', '))+'.</p>':'')+(L.length>1?'<p><b>Più vicino a:</b> '+E_(L[0][0].name)+'. <b>Più lontano da:</b> '+E_(L[L.length-1][0].name)+'.</p>':'')+'</details>'}
 const _rs=renderSetup;renderSetup=function(){const h=_rs.apply(this,arguments);try{const i=h.indexOf('data-a="setp" data-v="'+SETUP.pid+'"'),j=h.indexOf('</button>',i)+9;if(i<0||j<9)return h;const cus=(allCustoms()[SETUP.cid]||{}),f=q=>({...q,...(cus[q.id]||{}),id:q.id}),P=PSCEL()&&f(PSCEL());if(!P)return h;return h.slice(0,j)+scelta(SETUP.cid,P,C[SETUP.cid].parties.map(f))+h.slice(j)}catch(e){console.log('202s',e.message);return h}};
 let ult=null;const _r195=RIGA195;window.RIGA195=function(p){if(p&&p.id===SETUP.pid)ult=p;return _r195.apply(this,arguments)};const PSCEL=()=>ult&&ult.id===SETUP.pid?ult:null;
 if(typeof document!=='undefined'&&document.createElement&&document.head){const st=document.createElement('style');st.textContent=`
 .in202 h4{margin:16px 0 6px;font-size:1rem}.in202 p{margin:8px 0;line-height:1.45}
 .as202,.ba202{margin:10px 0}.as202 .row,.ba202 .row{gap:8px;align-items:baseline;flex-wrap:nowrap}.as202 .row>span,.ba202 .row>span{text-align:right;font-size:.92em}
-.ln202{position:relative;height:6px;border-radius:3px;background:var(--line);margin:9px 8px}.ln202:before{content:"";position:absolute;left:50%;top:-3px;width:2px;height:12px;margin-left:-1px;background:var(--muted)}
+.ln202{position:relative;height:6px;border-radius:3px;background:var(--line);margin:9px 12px}.ln202:before{content:"";position:absolute;left:50%;top:-3px;width:2px;height:12px;margin-left:-1px;background:var(--muted)}
 .ln202 i,.ln202 u{position:absolute;top:50%;border-radius:50%;box-sizing:border-box;transform:translate(-50%,-50%)}.ln202 i{width:16px;height:16px;border:2px solid var(--card,#fff)}.ln202 u{width:22px;height:22px;border:2px solid var(--ink);background:none}
-.es202{font-size:.82em;color:var(--muted)}.es202>span{font-size:1em!important}
+.te202 .ln202{margin:7px 12px 10px}.es202{font-size:.82em;color:var(--muted)}.es202>span{font-size:1em!important}
 .bx202{position:relative;margin-top:5px}.bx202 .meter{height:8px}.bx202 u{position:absolute;top:-3px;height:14px;width:3px;margin-left:-1.5px;background:var(--ink);border-radius:2px}
 .nw202{white-space:nowrap}.le202{display:flex;align-items:center;gap:8px;font-size:.9em}.le202 u{width:16px;height:16px;border:2px solid var(--ink);border-radius:50%;flex:none}
 .sc202{grid-column:1/-1;margin:0 0 6px;border:1px solid var(--line);border-radius:10px;padding:2px 12px}.sc202[open]{padding-bottom:8px}.sc202[open]>summary:before{content:"▾"!important}.sc202>h4:first-of-type{margin-top:0}`;document.head.appendChild(st)}
-GUIDE131.push(()=>[['Gli indicatori di un partito','Quando scegli un partito, sotto il suo nome ne vedi le idee e la forza. In partita trovi la scheda completa in Partito, alla voce «La carta d’identità», e in Rapporti per gli altri partiti, dove il segno vuoto sei tu. Le idee sono tre: più Stato o più mercato, progressisti o conservatori, aperti al mondo o nazione prima. Più due partiti sono vicini, più è facile governare insieme. La forza comprende consensi, radicamento, credibilità e carisma del leader, con il posto in classifica tra i partiti sopra l’1%. «I suoi elettori» dice da quali gruppi arrivano i voti, dove è forte e con chi se li contende. «Come vota in aula» conta le leggi non ancora in vigore che voterebbe per convinzione: nel voto vero contano anche governo, accordi e pressioni.']]);
+GUIDE131.push(()=>[['Gli indicatori di un partito','Quando scegli un partito, sotto il suo nome ne vedi le idee e la forza. In partita trovi la scheda completa in Partito, alla voce «La carta d’identità», e in Rapporti per gli altri partiti, dove il segno vuoto sei tu. La linea ha tre assi: più Stato o più mercato, progressisti o conservatori, aperti al mondo o nazione prima. Sotto ci sono gli otto temi del dibattito. Più due partiti sono vicini, più è facile governare insieme. La forza comprende consensi, radicamento, credibilità e carisma del leader, con il posto in classifica tra i partiti sopra l’1%. «I suoi elettori» dice da quali gruppi arrivano i voti, dove è forte e con chi se li contende. «Come vota in aula» conta le leggi non ancora in vigore che voterebbe per convinzione: nel voto vero contano anche governo, accordi e pressioni.']]);
 window.INDIC202={ap:true,html,carta,riga,scelta,gente,contesi,territorio,aula,vicini,dati,parola};
+})();
+
+/* ===== v184: gli otto temi di un partito =====
+   Due partiti con la stessa linea generale possono pensarla in modo diverso sul clima o sulle tasse.
+   Ogni tema parte dai tre assi del partito e poi si sposta secondo la sua famiglia politica e i valori del leader.
+   Conta in tre posti: il voto sulle leggi, la voglia di governare insieme, gli elettori quando se ne parla nel dibattito. */
+(function(){
+/* n nome · a argomento del dibattito (AGENDA) · l argomenti di legge · x asse della legge · m peso dei tre assi · le due parti */
+const T=[
+ {k:'tas',n:'Tasse',a:0,l:['tax'],x:'e',m:[1,0,0],p:['più tasse ai ricchi','meno tasse']},
+ {k:'soc',n:'Stato sociale',a:7,l:['pen','san','cas','fam'],x:'e',m:[1,0,0],p:['più aiuti pubblici','più privato']},
+ {k:'lav',n:'Lavoro',a:1,l:['lav'],x:'e',m:[1,0,0],p:['più tutele','più flessibilità']},
+ {k:'dir',n:'Diritti civili',a:4,l:['dir'],x:'s',m:[0,1,0],p:['nuovi diritti','tradizione']},
+ {k:'sic',n:'Sicurezza',a:3,l:['sic','giu'],x:'s',m:[0,.75,.25],p:['più garanzie','mano dura']},
+ {k:'imm',n:'Immigrazione',a:2,l:['imm'],x:'v',m:[0,.3,.7],p:['accoglienza','frontiere chiuse']},
+ {k:'mon',n:'Rapporti col mondo',a:5,l:['dif','ban','ist','imp'],x:'v',m:[0,0,1],p:['cooperazione','prima la nazione']},
+ {k:'cli',n:'Clima',a:6,l:['ene','amb'],x:'s',m:[.35,.45,.2],p:['prima il clima','prima la produzione']}];
+const I=Object.fromEntries(T.map((t,i)=>[t.k,i])),AX={e:0,s:1,v:2};
+/* spostamenti per famiglia politica: valgono tutti quelli riconosciuti */
+const F=[[/verd|ecolog|ambient/,{cli:-4,imm:-1}],[/social(?!e)|socialist|laburist|comunis|sinistra radical|sindacal|operai/,{lav:-2.5,soc:-1.5}],[/liberal|libertar|riformis/,{tas:2,lav:1.5,dir:-1.5}],[/cristian|cattolic|popolar/,{soc:-2,dir:2}],
+ [/nazional|sovran|identit|patriot|destra radical|estrema destra/,{imm:2,mon:1,sic:1}],[/destra social|populis/,{soc:-2,sic:1}],[/agrar|contadin|rural|centrist/,{cli:2.5}],[/conservat/,{sic:1.5,tas:1}],[/europeis/,{mon:-2}],[/region|autonom|indipend|separat/,{tas:1,imm:-.5}],[/animal/,{cli:-4}],[/pensionat/,{soc:-4}],[/pirat|digital/,{dir:-3}]];
+const V={eco:{tas:1.5},lav:{lav:-2},soc:{soc:-2},dir:{dir:-1.5},sic:{sic:2.5},amb:{cli:-2.5},eur:{mon:-2.5},sov:{mon:2,imm:1},fam:{dir:2.5},leg:{sic:1},lib:{dir:-2}};
+const SP=new WeakMap();
+/* sp = quanto il partito si scosta, tema per tema, da quello che direbbe la sua linea generale */
+function sp(P){const c=SP.get(P);if(c&&c.f===P.fam&&c.v===P.val&&c.n===(P.val||[]).length&&c.e===P.pos)return c.o;const o=T.map(()=>0),f=String(P.fam||'').toLowerCase(),pos=P.pos||[0,0,0],su=(d,k)=>Object.keys(d).forEach(x=>o[I[x]]+=d[x]*k);
+ F.forEach(r=>{if(r[0].test(f))su(r[1],1)});
+ (P.val||[]).forEach(v=>{const d=V[v];if(!d)return;/* chi ha l'ambiente o il lavoro tra i suoi valori ma sta dall'altra parte li difende a modo suo */
+  su(d,(v==='amb'&&pos[1]>4)||(v==='lav'&&pos[0]>4)||(v==='dir'&&pos[1]>4)||(v==='eco'&&pos[0]<-2)?0:1)});
+ for(let i=0;i<o.length;i++)o[i]=clamp(o[i],-5,5);SP.set(P,{f:P.fam,v:P.val,n:(P.val||[]).length,e:P.pos,o});return o}
+const di=P=>{const o=sp(P);return T.map((t,i)=>clamp(t.m.reduce((a,m,j)=>a+m*P.pos[j],0)+o[i],-10,10))};
+const parte=(i,v)=>Math.abs(v)<1.5?'a metà strada':T[i].p[v<0?0:1];
+const vero=p=>!!(S&&S.P&&S.P[p]&&S.P[p].pos&&!S.P[p].np&&!S.P[p].fixed&&p!=='TEC');
+/* ---------- le leggi ---------- */
+const TL=new Map();
+/* di che tema è una legge e da che parte tira: [tema, forza da −1 a 1] */
+function tema(l){if(!l||!l.pos||l.elec||l.inst||String(l.id)[0]==='_')return null;const k=LTH.of(l);let i=TL.get(k);if(i===undefined){i=T.findIndex(t=>t.l.includes(k));TL.set(k,i)}if(i<0)return null;const a=l.pos[T[i].x]||0;return Math.abs(a)<1?null:[i,clamp(a/4,-1,1)]}
+const K={legge:.4,patto:.9,voto:.011};
+const _su=support;support=function(p,l){const s=_su.apply(this,arguments);if(typeof s!=='number'||!vero(p)||(S.vover&&l&&S.vover[l.id]&&p===S.me))return s;const t=tema(l);return t?s+clamp(sp(S.P[p])[t[0]]*t[1]*K.legge,-2,2):s};
+/* ---------- governare insieme: conta la distanza sui temi, oltre a quella generale ---------- */
+const lont=(p,f)=>{const a=di(S.P[p]),b=di(S.P[f]);return a.reduce((s,v,i)=>s+Math.abs(v-b[i]),0)/a.length};
+/* in media zero: chi litiga sui temi è più lontano, chi li condivide più vicino */
+const patto=(p,f)=>clamp(-(lont(p,f)-dist(p,f)-1)*K.patto*5/3,-6,6);
+const _wi=willing;willing=function(p,f){const w=_wi.apply(this,arguments);return !w||p===f||!vero(p)||!vero(f)?w:clamp(w+patto(p,f),1,100)};
+/* ---------- gli elettori: ogni gruppo ha i suoi temi, e pesano di più quando sono caldi ---------- */
+const GS={gio:{cli:-3,dir:-1.5,lav:-1},lav:{lav:-3,soc:-1.5},cet:{tas:2,mon:-1},pen:{soc:-3,sic:2},imp:{tas:3,lav:3,cli:1.5},rur:{cli:2,imm:1,soc:-1},stu:{cli:-3,dir:-2,soc:-1},pre:{lav:-3,tas:1.5},dip:{soc:-2.5,lav:-1.5},agr:{cli:4,tas:1}};
+const GV={};GROUPS.forEach(g=>GV[g.id]=T.map(t=>(GS[g.id]||{})[t.k]||0));
+let wm=null;const caldi=()=>{const q=S.issues;if(!q)return null;let z=0;for(let i=0;i<8;i++)z+=q[i]||0;if(wm&&wm.q===q&&wm.z===z&&wm.a===q[0]&&wm.b===q[4])return wm.w;wm={q,z,a:q[0],b:q[4],w:T.map(t=>z?(q[t.a]||0)*8/z:1)};return wm.w};
+/* quanto i temi avvicinano un gruppo a un partito */
+const presa=(P,g)=>{const o=sp(P),v=GV[g],w=caldi();let s=0;if(!v)return 0;for(let i=0;i<8;i++)if(v[i]&&o[i])s+=o[i]*v[i]*(w?w[i]:1);return s*K.voto};
+/* le partite cominciate prima della 184 tengono i conti di prima sugli elettori: niente salti nei sondaggi */
+let nuova=0;const _ut=util;util=function(p,g,r){const u=_ut.apply(this,arguments);return S&&(S.tm203||nuova)&&p&&p.pos&&!p.np&&!p.fixed?u+presa(p,g.id):u};
+const _ng=newGame;newGame=function(){nuova=1;try{const r=_ng.apply(this,arguments);if(S)S.tm203=1;return r}finally{nuova=0}};
+GUIDE131.push(()=>[['Gli otto temi','Due partiti con la stessa linea possono pensarla in modo diverso su tasse, Stato sociale, lavoro, diritti, sicurezza, immigrazione, rapporti col mondo e clima. Dipende dalla famiglia politica e dai valori del leader: un partito verde è più netto sul clima, uno agrario difende la produzione. I temi contano in tre momenti. Quando si vota una legge su quel tema, il partito è più favorevole o più contrario. Quando si tratta per un governo, chi è lontano sui temi accetta meno volentieri. E quando un tema è caldo nel dibattito, i gruppi sociali che ci tengono si avvicinano a chi la pensa come loro e si allontanano dagli altri.']]);
+window.TEMI203={T,sp,di,parte,tema,lont,patto,presa,K,GV};
 })();
 
 /* ===== Statistiche (v49) ===== */

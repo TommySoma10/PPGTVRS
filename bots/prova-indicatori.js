@@ -15,6 +15,17 @@ K.forEach(cid=>{const c=C[cid],L=c.parties.filter(p=>!p.np&&!p.fixed&&p.id!=='AL
   diverse.add(A.su.map(l=>l.id).join()+cid)});
  T(S.gov===gov&&foto()===f0,'guardare non cambia la partita',cid);
  const c1=Q.carta();T(c1&&!bad(c1)&&bal(c1),'carta d’identità',cid);T(!bad(partyTab()),'scheda Partito',cid);try{T(!bad(rapTab()),'scheda Rapporti',cid)}catch(e){T(0,'Rapporti',cid+' '+e.message)}});
+/* gli otto temi */
+const TM=TEMI203,ix=Object.fromEntries(TM.T.map((t,i)=>[t.k,i]));let verdi=0,destre=0,mosse=0,tot=0;
+K.forEach(cid=>{const c=C[cid];c.parties.filter(p=>!p.np&&!p.fixed&&p.pos).forEach(p=>{const a=TM.di(p);T(a.length===8&&a.every(x=>isFinite(x)&&Math.abs(x)<=10)&&TM.sp(p).every(x=>Math.abs(x)<=5),'temi nei limiti',cid+' '+p.id);
+ if(/^verd/i.test(p.fam)){verdi++;T(a[ix.cli]<=-5,'i verdi sono netti sul clima',cid+' '+p.id+' '+a[ix.cli])}if(/sovranista radicale|destra radicale|estrema destra/i.test(p.fam)){destre++;T(a[ix.imm]>=4,'la destra radicale chiude le frontiere',cid+' '+p.id+' '+a[ix.imm])}
+ if(/^(social|comunis|laburist)/i.test(p.fam))T(a[ix.lav]<0,'la sinistra vuole più tutele',cid+' '+p.id+' '+a[ix.lav])});T((Q.scelta(cid,c.parties[0],c.parties).match(/te202/g)||[]).length===8,'otto temi alla scelta',cid)});
+['IT','DE','SE','US','FR'].forEach(cid=>{newGame(cid,C[cid].parties[0].id,'now');T((Q.html(S.me).match(/te202/g)||[]).length===8,'otto temi in partita',cid);const V=S.plist.filter(p=>S.P[p].pos&&!S.P[p].np&&!S.P[p].fixed),k0=TM.K.legge,L=LAWS.filter(l=>lawAvail(l)&&!l.rep&&TM.tema(l));
+ V.forEach(p=>{const w=V.filter(q=>q!==p).map(q=>TM.patto(p,q));T(w.every(x=>Math.abs(x)<=6),'accordi nei limiti',cid);L.forEach(l=>{const a=support(p,l);TM.K.legge=0;const b=support(p,l);TM.K.legge=k0;const d=a-b,[i,z]=TM.tema(l),o=TM.sp(S.P[p])[i];tot++;if(Math.abs(d)>1e-9)mosse++;T(Math.abs(d)<=2.0001&&(d===0||Math.sign(d)===Math.sign(o*z)),'la legge segue il tema',cid+' '+p+' '+l.id+' '+d)})});
+ /* un tema caldo avvicina a un partito chi la pensa come lui */
+ const g=V.find(p=>/^verd/i.test(S.P[p].fam));if(g){applyAgenda();const q=S.issues,n=computeShares().nat[g];const a=TM.presa(S.P[g],'stu');S.issues={...q};S.issues[6]=6;const b=TM.presa(S.P[g],'stu'),m=computeShares().nat[g];S.issues=q;T(b>a&&m>n,'clima caldo: i verdi salgono tra gli studenti e nel Paese',cid+' '+[a,b,n,m].map(x=>x.toFixed(3)));console.log(cid,'verdi',(n*100).toFixed(1)+'% → '+(m*100).toFixed(1)+'% quando si parla solo di clima')}
+ const s0=JSON.stringify(computeShares().nat);S.tm203=0;const v0=computeShares().nat;S.tm203=1;T(JSON.stringify(v0)!==s0,'i temi muovono gli elettori',cid)});
+console.log('verdi',verdi,'· destre radicali',destre,'· giudizi sulle leggi spostati dai temi',mosse,'su',tot);
 /* i conti rispondono al gioco */
 newGame('IT','PL','now');{const a=Q.html('PDP');T(/Il partito|il segno vuoto sei tu/.test(a)&&!/segno vuoto/.test(Q.html('PL')),'confronto solo per gli altri','IT');
  const g=S.gov;const s0=Q.aula('PL').si;S.t++;S.gov={...g,pm:'PDP',cab:['PDP'],sup:[]};T(Q.aula('PL').si===s0,'il voto per convinzione non dipende dal governo','IT');S.gov=g;
