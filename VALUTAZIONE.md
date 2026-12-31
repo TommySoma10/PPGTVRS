@@ -219,6 +219,18 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 185
+
+**50 leggi nuove** su pensioni, crescita e tagli di spesa: 48.394 controlli in 104 Paesi e scenari, 0 errori.
+
+**Commissione**: emendamenti che contano da 2,2 a 3,3 per legge (861 leggi, le stesse nelle due versioni). La difficoltà di far passare una legge non cambia: 80% respingendo tutto (prima 80), 89% accogliendo gli alleati (88), 97% scegliendo bene (98). Dall'opposizione un emendamento passa in media nel 30% dei casi, da alleati nel 50-60%.
+
+**Governare**, 180 partite per versione, 0 errori: gradimento e leggi approvate uguali entro 2 punti. Resta premier: Arcade 90% (82), Facile 82 (82), Normale 62 (59), Difficile 51 (41), su 39 partite per livello.
+
+**Obiettivi**, 1.200 partite nuove, 100 per casella (tra parentesi la tabella): Facile grandi 74,5 (75), medi 64 (71), piccoli 65 (67); Normale 59,5 (58), 49 (50), 44 (42); Difficile 45 (42), 43 (33), 25 (25). Il medio a Difficile era al 34% su 200 partite con la 184: insieme fa 37%.
+
+**Non provato**: telefono vero, Mac; i giocatori automatici non rispondono agli emendamenti durante le partite intere.
+
 ## Stato alla versione 184
 
 Indicatori dei partiti: 802 partiti in 108 Paesi e scenari, 0 errori. Radicamento e credibilità mostrati alla scelta sono gli stessi della partita; aprire la scheda non cambia la partita. Le leggi votate per convinzione vanno dal 2% al 95% secondo il partito (metà dei partiti sotto il 39%).
