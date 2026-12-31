@@ -706,7 +706,8 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - Aprire la scheda non cambia la partita. In `more121.js` il calcolo di partenza è una funzione a parte (`calc`), usata anche prima di cominciare.
 - **Otto temi** (`more203.js`): tasse, Stato sociale, lavoro, diritti civili, sicurezza, immigrazione, rapporti col mondo, clima. Ogni partito parte dai suoi tre assi e si sposta secondo famiglia politica e valori del leader (al massimo 5 punti su 10).
 - **I temi contano**: nel voto sulle leggi di quell'argomento (fino a 2 punti di favore), nella disponibilità a governare insieme (fino a 6 punti, in media zero), negli elettori quando il tema è caldo nel dibattito. Le partite salvate prima della 184 tengono i conti di prima sugli elettori.
-- Prova: `bots/prova-indicatori.js`.
+- **Difficoltà ritarata** dopo gli otto temi (`more155.js`): a Normale e Difficile gli alleati pazientano un po' meno con chi parte da grande. Misure: `bots/misura-v184.txt`.
+Prova: `bots/prova-indicatori.js`.
 
 ## v183 — Scaglioni variabili e «Grandi opere»
 

@@ -223,6 +223,22 @@ Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano
 
 Indicatori dei partiti: 802 partiti in 108 Paesi e scenari, 0 errori. Radicamento e credibilità mostrati alla scelta sono gli stessi della partita; aprire la scheda non cambia la partita. Le leggi votate per convinzione vanno dal 2% al 95% secondo il partito (metà dei partiti sotto il 39%).
 
+**Difficoltà dopo gli otto temi**, 1.600 partite nuove, 200 per casella, 0 errori (tra parentesi la tabella):
+
+| Partito | Normale | Difficile |
+|---|---|---|
+| Grande, primo in partenza | 62% | 52% |
+| Grande, che insegue | 50% | 32% |
+| Grande, media | 56% (58) | 42% (42) |
+| Medio | 50% (50) | 34% (33) |
+| Piccolo | 48% (42) | 25% (25) |
+
+Arcade e Facile, 150 partite per casella: 91,5/88/89 (92/89/88) e 74,5/69/63 (75/71/67); il piccolo a Facile, su 350 partite, 65%.
+
+**Storie lunghe**, 36 partite nuove in sei Paesi e le stesse 36 con la 183, 0 errori: grandi 73/60/52% (prima 73/56/44), medi 62/57/30% (prima 64/56/42) a Facile/Normale/Difficile. Sei partite per Paese: scoprono guasti grossi, non misurano la difficoltà del singolo Paese. Sui piccoli i casi sono troppo pochi (14-21).
+
+**Non provato**: telefono vero, schermate su Mac, storie lunghe degli altri sedici Paesi dopo questa taratura.
+
 ## Stato alla versione 183
 
 Scaglioni variabili: 4.310 controlli in 104 Paesi e scenari, 0 errori (dividere non cambia le tasse di nessuno finché non si tocca un'aliquota; l'aliquota unica proposta rende quanto oggi entro 0,3 punti di PIL). Nomi reali: 724.597 testi di legge letti, nessuno con un cognome vero al posto di una parola.
