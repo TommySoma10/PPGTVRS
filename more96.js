@@ -139,7 +139,7 @@ function filt(){const f=LF();const G=GROUPS.map(g=>[g.id,g.name]);
  row('Non penalizza',ch('pen','','Nessun vincolo')+G.map(([k,nn])=>ch('pen',k,E(nn))).join(''))+
  row('Effetto sui conti',ch('bud','','Tutti')+ch('bud','cost','Costa')+ch('bud','save','Risparmia')+ch('bud','rev','Aumenta le entrate')+ch('bud','neutral','Neutro'))+
  row('Voto in Parlamento',ch('vote','','Tutte')+ch('vote','y','Passerebbe')+ch('vote','n','Non passerebbe'))+
- row('Effetto sull’economia',ch('eco','','Tutti')+ch('eco','cre','Fa crescere')+ch('eco','lav','Crea lavoro')+ch('eco','pre','Frena i prezzi'))+
+ row('Effetto sull’economia',ch('eco','','Tutti')+ch('eco','cre','Fa crescere')+ch('eco','lav','Crea lavoro')+ch('eco','pre','Frena i prezzi')+ch('eco','tag','Taglia la spesa')+ch('eco','pens','Riguarda le pensioni'))+
  row('Altro',`<button class="btn sm ${f.dl?'on pri':''}" data-a="lf" data-v="dl:${f.dl?'':'1'}">Solo decretabili</button>`)+
  row('Ordina per',ch('sort','','Nome A–Z')+ch('sort','prog','Vicinanza al programma')+ch('sort','cost','Costo (dal più basso)')+ch('sort','rev','Entrate (dalle più alte)')+ch('sort','cre','Crescita (dalla più alta)')+(f.grp?ch('sort','grp','Beneficio al gruppo scelto'):''))+
  `<div class="row" style="margin-top:10px"><button class="btn sm" data-a="lf" data-v="reset:1">Azzera i filtri</button></div></div></details>`}

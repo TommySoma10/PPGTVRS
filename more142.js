@@ -570,7 +570,7 @@ function place(nm,c){let t=nm;
  return t}
 window.place142=place;
 const LN={imp:'Aiuti alle imprese più colpite',lav:'Indennizzi ai lavoratori colpiti',agr:'Indennizzi agli agricoltori colpiti',dip:'Compensi ai dipendenti pubblici colpiti',rur:'Aiuti ai piccoli centri colpiti'};
-const DIMOK=/^(tax|imp|san|pen|fam|scu|cas|ene|amb|cul|pa|sic|giu|imm|dif|tra)$/;
+const DIMOK=/^(tax|spe|imp|san|pen|fam|scu|cas|ene|amb|cul|pa|sic|giu|imm|dif|tra)$/;
 univItems=function(id){const l=law(id);if(!l)return[];const K=kind(l),A=AMD[id],o=[];if(K.abr)return o;
  const g=l.g||{},sl=(A&&A.it||[]).some(it=>!it.tg&&own(it)&&it.e&&(Math.abs(it.e.cost||0)+Math.abs(it.e.rev||0))*(it.max-it.min)>.25*(K.sp?K.bc:K.br));
  if(!PAR[id]&&K.money&&!K.works&&!sl&&!(A&&A.post)&&DIMOK.test(K.t)&&!/abolizion|gratuit[aoi]|unificaz|registro|orari|confisca|isee|obbligator|religione|agile per|separazione|donazione|federalis|stop a|daspo|codice|magistrat|silenzio|affitti brevi|monopattin|libri|obbligo|tassa di scopo|concessioni|espuls|stupro/.test(K.n))o.push({k:'_int',nm:K.tx||K.sg?'Quanto incide rispetto alla proposta base':'Fondi rispetto alla proposta base',n:100,d:100,min:50,max:150,step:10,u:'%',grp:'Attuazione'});

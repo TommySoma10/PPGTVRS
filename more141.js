@@ -1,6 +1,6 @@
-/* ===== v151: le leggi divise in 21 argomenti piccoli, raccolti in 5 gruppi ===== */
+/* ===== v151: le leggi divise in 22 argomenti piccoli, raccolti in 5 gruppi ===== */
 (function(){
-const G=[['Soldi e lavoro',[['tax','💶','Tasse e fisco'],['imp','🏭','Imprese e commercio'],['ban','🏦','Banche e conti pubblici'],['lav','🛠️','Lavoro e salari']]],
+const G=[['Soldi e lavoro',[['tax','💶','Tasse e fisco'],['imp','🏭','Imprese e commercio'],['ban','🏦','Banche e conti pubblici'],['spe','✂️','Tagli e revisione della spesa'],['lav','🛠️','Lavoro e salari']]],
 ['Persone',[['san','🩺','Sanità'],['pen','🤲','Pensioni e aiuti sociali'],['fam','👶','Famiglia e figli'],['scu','🎓','Scuola e università']]],
 ['Territorio',[['cas','🏠','Casa e affitti'],['tra','🚆','Trasporti'],['ope','🏗️','Grandi opere'],['ene','⚡','Energia e clima'],['amb','🌿','Ambiente e agricoltura']]],
 ['Sicurezza ed estero',[['sic','👮','Ordine e sicurezza'],['giu','⚖️','Giustizia'],['imm','🧭','Immigrazione'],['dif','🌍','Difesa ed esteri']]],
@@ -76,7 +76,7 @@ const nz=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,
 const CD={eco:'imp',lav:'lav',soc:'pen',dir:'dir',sic:'sic',amb:'amb',inf:'tra',ist:'ist',giu:'giu',gov:'pa',sal:'san'};
 const FIX={};
 const M=new Map(),how=new Map();
-const of=l=>{if(!l)return 'ist';const k=l.id;if(k&&M.has(k))return M.get(k);let t=FIX[k],h='fix';if(!t){const n=nz(l.name||'');const r=R.find(r=>r[1].test(n));if(r){t=r[0];h='regola'}}if(!t){t=CD[l.cat]||'ist';h='base'}if(k){M.set(k,t);how.set(k,h)}return t};
+const of=l=>{if(!l)return 'ist';const k=l.id;if(k&&M.has(k))return M.get(k);let t=FIX[k]||(/^sp_/.test(k)||/^(spending|cnel|bloccopub|vitalizi|stipmanager|vendimm)$/.test(k)?'spe':/^pn_/.test(k)?'pen':/^cr_(dazi|base)$/.test(k)?'imp':0),h='fix';if(!t){const n=nz(l.name||'');const r=R.find(r=>r[1].test(n));if(r){t=r[0];h='regola'}}if(!t){t=CD[l.cat]||'ist';h='base'}if(k){M.set(k,t);how.set(k,h)}return t};
 GUIDE131.push(()=>[['Come sono divise le leggi','In Parlamento › Leggi scegli prima un argomento, per esempio Sanità o Casa e affitti. Dentro trovi le leggi in ordine alfabetico, divise tra quelle che oggi hanno i voti, quelle che non li hanno e le abrogazioni. Toccane una per aprire tutti i dettagli. La ricerca guarda in tutti gli argomenti; i filtri, dentro un argomento, valgono solo per quello.']]);
 window.LTH={G,N,of,how,name:k=>N[k]?N[k][2]:k};
 })();

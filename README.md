@@ -699,6 +699,16 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.
 
+## v185 — Pensioni, crescita, tagli di spesa e una commissione vera
+
+- **50 leggi nuove** (`more188.js`): 16 sulle pensioni, 15 per la crescita, 19 per tagliare o rivedere la spesa. Ognuna ha costi o entrate, effetti sull'economia, tre voci sue e l'epoca giusta (dal prezzo politico del pane nel dopoguerra alle pratiche solo online).
+- **Dove**: in Leggi c'è l'argomento nuovo «Tagli e revisione della spesa» (22 in tutto); nei filtri «Taglia la spesa» e «Riguarda le pensioni»; in Economia la scheda «Spesa e pensioni».
+- **Commissione rifatta** (`more204.js`). Ogni partito prova tutte le modifiche possibili di quella legge e chiede quella che conviene di più alla sua linea e ai suoi elettori; chi vuole la stessa cosa firma insieme. Tocchi una richiesta e vedi perché la fa, chi conquisti, chi perdi e quanto costa.
+- **Tre risposte**: respingere, accogliere, promettere (il testo non cambia; dopo ogni promessa, per un anno, le altre pesano meno). Un alleato respinto si raffredda, di più se era una linea rossa. Chi fa muro, se accontentato, ritira l'ostruzionismo.
+- **Si decide subito**: gli emendamenti si vedono appena la legge arriva in commissione; se hai scelto, alla scadenza si va in aula senza aspettare.
+- **Quando governano altri**: fino a due emendamenti tuoi per testo, voce per voce, con la probabilità; anche gli altri partiti ci provano.
+- Prova: `bots/prova-commissione.js`. Misure: `bots/misura-v185.txt`.
+
 ## v184 — Gli indicatori dei partiti
 
 - **`more202.js`**: tre assi di linea generale (Economia, Valori, Identità), otto temi, consensi con variazione in un anno e posto in classifica, radicamento, credibilità, carisma, partiti più vicino e più lontano. In due voci da aprire: da quali gruppi arrivano i voti, territorio e concorrenti; quante leggi voterebbe per convinzione, con esempi.

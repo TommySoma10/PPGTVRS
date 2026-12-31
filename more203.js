@@ -6,7 +6,7 @@
 /* n nome · a argomento del dibattito (AGENDA) · l argomenti di legge · x asse della legge · m peso dei tre assi · le due parti */
 const T=[
  {k:'tas',n:'Tasse',a:0,l:['tax'],x:'e',m:[1,0,0],p:['più tasse ai ricchi','meno tasse']},
- {k:'soc',n:'Stato sociale',a:7,l:['pen','san','cas','fam'],x:'e',m:[1,0,0],p:['più aiuti pubblici','più privato']},
+ {k:'soc',n:'Stato sociale',a:7,l:['pen','san','cas','fam','spe'],x:'e',m:[1,0,0],p:['più aiuti pubblici','più privato']},
  {k:'lav',n:'Lavoro',a:1,l:['lav'],x:'e',m:[1,0,0],p:['più tutele','più flessibilità']},
  {k:'dir',n:'Diritti civili',a:4,l:['dir'],x:'s',m:[0,1,0],p:['nuovi diritti','tradizione']},
  {k:'sic',n:'Sicurezza',a:3,l:['sic','giu'],x:'s',m:[0,.75,.25],p:['più garanzie','mano dura']},
