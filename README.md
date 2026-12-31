@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 183** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 184** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -698,6 +698,13 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Corretto anche nella storia italiana:** scegliendo di confluire in un altro partito la finestra si rompeva; e un partito senza seggi poteva chiudere dentro un partito che esiste in una sola regione.
 - **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.
+
+## v184 — Gli indicatori dei partiti
+
+- **`more202.js`**: tre assi di idee (Economia, Valori, Identità), consensi con variazione in un anno e posto in classifica, radicamento, credibilità, carisma, partiti più vicino e più lontano. In due voci da aprire: da quali gruppi arrivano i voti, territorio e concorrenti; quante leggi voterebbe per convinzione, con esempi.
+- **Dove**: alla scelta del partito, sotto quello scelto; in Partito, alla voce «La carta d'identità»; in Rapporti, alla voce «Il partito e chi lo guida», col segno vuoto che mostra il tuo partito.
+- Sono i numeri che il gioco usa già: la scheda non cambia la partita. In `more121.js` il calcolo di partenza è una funzione a parte (`calc`), usata anche prima di cominciare.
+- Prova: `bots/prova-indicatori.js`.
 
 ## v183 — Scaglioni variabili e «Grandi opere»
 

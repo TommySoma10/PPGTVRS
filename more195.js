@@ -53,6 +53,7 @@ function chi(p){const v=voto(),n=v.sh.nat[p]||1e-6,PP=POP(),L=GROUPS.filter(q=>(
  return {su:su.map(q=>q.name.toLowerCase()),giu:giu.name.toLowerCase(),re:re.map(r=>r.name)}}
 /* la carta d'identità: c = con le correnti */
 function identikit(p,c){if(!ok(p))return '';const d=di(p);let h='<div class="i195"><p>'+E_(d.x)+'.</p>';try{const q=chi(p);h+='<p><b>Lo votano soprattutto</b> '+E_(q.su.join(', '))+(q.re.length?', con le percentuali più alte in '+E_(nomi(q.re)):'')+'. Fatica di più con: '+E_(q.giu)+'.</p>'}catch(e){console.log('195v',e.message)}
+ try{if(window.INDIC202)h+=INDIC202.html(p)}catch(e){console.log('202i',e.message)}
  if(c){const w=pesi(p);h+='<details><summary>Le sue correnti</summary>'+d.c.map((o,i)=>'<p><b>'+E_(o.n)+'</b> · '+Math.round(w[i]*100)+'%<br>Vogliono: '+E_(o.v)+'.</p>').join('')+'</details>'}return h+'</div>'}
 /* ---------- sullo schermo ---------- */
 const _lb=leaderBlock;leaderBlock=function(p,full){const h=_lb.apply(this,arguments);return full||p===S.me||!ok(p)||S.t==null?h:identikit(p,1)+h};
@@ -63,7 +64,7 @@ const _pt=partyTab;partyTab=function(){let h=_pt.apply(this,arguments);if(!S.cur
 /* al momento di scegliere: una riga per tutti, le correnti solo per il partito scelto */
 window.RIGA195=p=>{try{const k=SETUP.cid,y=2026+Math.floor((C[k].t0||0)/4),d=carta(k,p.id,p,y);return p.mineP||p.custom||p.id==='ALT'?p.fam:SETUP.pid===p.id?d.x+'. Correnti: '+nomi(d.c.map(o=>o.n))+'.':d.mano?d.x:d.fam}catch(e){return p.fam}};
 const st=typeof document!=='undefined'&&document.createElement?document.createElement('style'):null;
-if(st&&document.head){st.textContent='.i195{margin:10px 0;line-height:1.45}.i195 p{margin:6px 0}.i195 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}.v195{margin:6px 0;line-height:1.4}.v195 small{font-size:.9em}';document.head.appendChild(st)}
+if(st&&document.head){st.textContent='.i195{margin:10px 0;line-height:1.45}.i195 p{margin:6px 0}.i195 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}.i195 summary:before{content:"▸";margin-right:8px}.i195 details[open]>summary:before{content:"▾"}.v195{margin:6px 0;line-height:1.4}.v195 small{font-size:.9em}';document.head.appendChild(st)}
 GUIDE131.push(()=>[['Le correnti e l’identità dei partiti','Ogni partito ha una descrizione, un elettorato e tre correnti proprie: le tue sono in Partito, quelle degli altri in Rapporti. Ogni corrente ha un tema e una base sociale. Se al governo approvi una legge sul suo tema, o che aiuta la sua gente, è più contenta; se la colpisci si allontana, e una corrente molto scontenta può andarsene e fondare un partito. Il peso delle correnti dipende da chi decide nel partito: con un leader solo al comando pesa di più la sua area, con le primarie contano di più le altre. Dare spazio a una corrente avvicina un poco anche i suoi elettori, una volta all’anno. Chi vota un partito e dove è forte sono calcolati sulla tua partita e cambiano nel tempo.']]);
-window.PARTITI195={carta,di,vesti,effetto,chi,identikit,RIGHE,FAM,pesi};
+window.PARTITI195={voto,carta,di,vesti,effetto,chi,identikit,RIGHE,FAM,pesi};
 })();

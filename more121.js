@@ -6,14 +6,16 @@ const GUI={lea:['Un leader solo al comando','campagne più efficaci (+6%), ma se
 /* ---------- com'è fatto ogni partito all'inizio: famiglia politica, peso e leader ---------- */
 const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%9973;return h/9973};
 const segR=p=>{if(p!==S.me||!S.seg||!S.seg.on||!S.seg.lq)return null;const v=Object.values(S.seg.lq);return v.length?clamp(v.reduce((a,b)=>a+b,0)/v.length,0,100):null};
-function org(p){S.org=S.org||{};if(S.org[p]){const q=segR(p);if(q!=null)S.org[p].rad=q;return S.org[p]}const P=S.P[p],f=(P.fam||'').toLowerCase(),j=k=>hash(p+k+S.cid)*14-7;const sh=(P.tgt||5)/100;
+function org(p){S.org=S.org||{};if(S.org[p]){const q=segR(p);if(q!=null)S.org[p].rad=q;return S.org[p]}return S.org[p]=calc(p,S.P[p],S.cid,S.P[p].tr||[])}
+/* tr = tratti del leader: serve anche prima di cominciare, quando la partita non c'è ancora */
+function calc(p,P,cid,tr){const f=(P.fam||'').toLowerCase(),j=k=>hash(p+k+cid)*14-7;const sh=(P.tgt||5)/100;
  let rad=36+45*Math.sqrt(Math.min(.4,sh))+(/social|comun|cristi|democr|agrar|contad|region|autonom|conserv/.test(f)?9:0)-(/liberal|populis|civic|riform|nuov/.test(f)?9:0)+j('r');
- let cre=54+(P.sty==='tec'?5:P.sty==='pop'?-5:0)+(hasT(p,'scand')?-9:0)+(hasT(p,'camal')?-5:0)+j('c');
+ let cre=54+(P.sty==='tec'?5:P.sty==='pop'?-5:0)+(tr.includes('scand')?-9:0)+(tr.includes('camal')?-5:0)+j('c');
  const e=P.pos[0];const fin=e<=-3?'isc':e>=4?'don':hash(p+'f')<.35?'isc':'pub';
  const gui=(P.sty==='pop'||P.sty==='aggr')&&P.ch>=5.5?'lea':e<=-3||/verd|eco/.test(f)?'dem':'col';
- return S.org[p]={rad:clamp(rad,12,88),cre:clamp(cre,25,80),r0:clamp(rad,12,88),fin,gui}}
+ return {rad:clamp(rad,12,88),cre:clamp(cre,25,80),r0:clamp(rad,12,88),fin,gui}}
 const add=(p,k,v)=>{const o=org(p);o[k]=clamp(o[k]+v,0,100)};
-window.ORG121={get:org,add,inq:p=>(p===S.me&&hasT(p,'scand')?2.6:1)*(real(p)&&org(p).fin==='don'?(p===S.me?2.6:1.6):1)};
+window.ORG121={get:org,calc,FIN,GUI,wd:v=>wd(v),wdF:v=>wdF(v),add,inq:p=>(p===S.me&&hasT(p,'scand')?2.6:1)*(real(p)&&org(p).fin==='don'?(p===S.me?2.6:1.6):1)};
 /* ---------- temi del leader ---------- */
 const THEME={eur:l=>(l.pos||{}).v<=-2,sov:l=>(l.pos||{}).v>=2,fam:l=>(l.pos||{}).s>=2,lib:l=>(l.pos||{}).s<=-2,leg:l=>l.cat==='giu'||(l.id!=='amnistia'&&/corrott|corruz|mafi|evasione|lobby|conflitto di interess|appalt|whistle|magistrat|tribunal|giustizia|processi |confiscat|prescrizion|immunit|illeciti/i.test(l.name||''))};
 const themeOf=(l,p)=>{const P=S.P[p];if(!P||!P.val||!l||l.base||l.rep)return null;return P.val.find(v=>VALS[v]&&(VALS[v][1]?VALS[v][1]===l.cat:THEME[v]&&THEME[v](l)))||null};
@@ -85,7 +87,7 @@ const _mc=mpsCard;mpsCard=function(){const h=_mc.apply(this,arguments);const x=M
 const wd=v=>v>=70?'forte':v>=50?'discreto':v>=35?'debole':'molto debole',wdF=v=>v>=70?'alta':v>=50?'discreta':v>=35?'bassa':'molto bassa';
 const line=p=>{const o=org(p);return `<p class="note" style="margin-top:6px">Radicamento ${wd(o.rad)} (${Math.round(o.rad)}) · credibilità ${wdF(o.cre)} (${Math.round(o.cre)}) · ${E_(FIN[o.fin][0].toLowerCase())} · ${E_(GUI[o.gui][0].toLowerCase())}</p>`};
 const SX={aggr:'attacchi +20%, trattative più difficili (−4)',dial:'trattative più facili (+4)',pop:'in campagna guadagna ogni settimana in provincia e tra i lavoratori',tec:'in campagna guadagna ogni settimana tra ceto medio e imprese'};
-const _lb=leaderBlock;leaderBlock=function(p,full){let h=_lb.apply(this,arguments);if(h&&full&&p===S.me){const y=S.P[p].sty;h=h.replace('Sulle leggi di questi temi il partito si schiera con più decisione.','Se il Paese ne parla guadagni voti; se governi e approvi una legge su questi temi crescono unità e credibilità.');if(SX[y])h+=`<p style="margin-top:4px;font-size:.88em;color:var(--muted)"><b>Stile ${E_(STY[y].toLowerCase())}:</b> ${SX[y]}.</p>`}return h&&!full&&real(p)&&S.t!=null?h+line(p):h};
+const _lb=leaderBlock;leaderBlock=function(p,full){let h=_lb.apply(this,arguments);if(h&&full&&p===S.me){const y=S.P[p].sty;h=h.replace('Sulle leggi di questi temi il partito si schiera con più decisione.','Se il Paese ne parla guadagni voti; se governi e approvi una legge su questi temi crescono unità e credibilità.');if(SX[y])h+=`<p style="margin-top:4px;font-size:.88em;color:var(--muted)"><b>Stile ${E_(STY[y].toLowerCase())}:</b> ${SX[y]}.</p>`}return h&&!full&&real(p)&&S.t!=null&&!window.INDIC202?h+line(p):h};
 const free=()=>{if(S.org0==null)S.org0=S.t;return S.t-S.org0<1};
 function card(){const o=org(S.me),A=S.orgA||{},cap=S.cap,busy=S.orgT!=null&&S.t-S.orgT<4&&!free(),c=free()?0:2;
  const m=(n,v,w,d,k,b)=>`<div><div class="row sp"><b>${n}</b><span class="mono">${Math.round(v)} · ${w}</span></div><div class="meter"><i style="width:${v}%"></i></div><p class="note" style="margin:4px 0 6px">${d}</p>${k==='rad'&&segR(S.me)!=null?'<p class="note">Dipende dalle sedi locali che curi come segretario.</p>':`<button class="btn sm" data-a="org121" data-v="${k}" ${cap<1||A[k]===S.t?'disabled':''}>${b}${A[k]===S.t?' · già fatto':' · 1'}</button>`}</div>`;

@@ -37,6 +37,7 @@ const IT=[
  {m:/^Il tuo sfidante interno/,k:'sfid',s:()=>[S.rival.name+' · forza '+R(S.rival.str)+' su 100',S.rival.str>=65?'dn':S.rival.str>=45?'wa':'']},
  {m:/^Le correnti di/,k:'corr',t:'Le correnti',s:()=>{const c=low();return ['Unità '+R(S.unity)+(c?' · la meno contenta: '+c.name+', '+R(c.sat):''),S.unity<25||(c&&c.sat<20)?'dn':S.unity<38||(c&&c.sat<35)?'wa':'']}},
  {m:/^Il tuo gruppo parlamentare/,k:'grup',s:()=>{const L=S.mps||[];return [L.length+' parlamentari · fedeltà media '+fmt1(L.reduce((a,m)=>a+m.loy,0)/(L.length||1))+' su 5','']}},
+ {m:/^La carta d’identità/,k:'iden',s:()=>INDIC202.riga()},
  {m:/^Com’è fatto il partito/,k:'orga',s:()=>{const o=ORG121.get(S.me);return ['Radicamento '+R(o.rad)+' · credibilità '+R(o.cre),o.cre<25?'dn':o.cre<35||o.rad<25?'wa':'']}},
  {m:/^Il tuo leader/,k:'lead',s:()=>[me().leader+' · carisma '+fmt1(me().ch),'']},
  {m:/^Le promesse/,k:'prom',s:()=>{const L=S.prog&&S.prog.list;if(!L)return ['Si presentano in campagna elettorale',''];const k=L.filter(i=>/^kept/.test(promStatus(i))).length,b=L.filter(i=>/^broken/.test(promStatus(i))).length;return [k+' mantenute su '+L.length+(b?' · '+b+(b===1?' tradita':' tradite'):''),b?'wa':'']}},
@@ -97,8 +98,8 @@ const rows=(got,keys)=>{const w=h=>/<span class="chip dn">Attenzione/.test(h.sli
 const inject=(h,x)=>{const i=h.lastIndexOf('</div>');return /<div class="grid g2">/.test(h)&&i>=0?h.slice(0,i)+x+h.slice(i):h+'<div class="grid g2" style="align-items:start">'+x+'</div>'};
 
 /* ---------- Partito ---------- */
-const PA=[['La tua segreteria',['terr']],['Chi conta nel partito',['conto','giud','pers','sfid','corr','grup']],['Il tuo partito',['orga','lead','prom']],['La tua storia',['obie','carr']],['Piazza e territori',['piaz','indi','rico']]];
-const _pt=partyTab;partyTab=function(){const h0=_pt.apply(this,arguments);try{const [h,g]=pull(h0,PA.flatMap(x=>x[1]));return inject(h,PA.map(([t,k])=>list(t,rows(g,k))).join(''))}catch(e){console.log('128 par',e.message);return h0}};
+const PA=[['La tua segreteria',['terr']],['Chi conta nel partito',['conto','giud','pers','sfid','corr','grup']],['Il tuo partito',['iden','orga','lead','prom']],['La tua storia',['obie','carr']],['Piazza e territori',['piaz','indi','rico']]];
+const _pt=partyTab;partyTab=function(){const h0=_pt.apply(this,arguments)+(window.INDIC202?INDIC202.carta():'');try{const [h,g]=pull(h0,PA.flatMap(x=>x[1]));return inject(h,PA.map(([t,k])=>list(t,rows(g,k))).join(''))}catch(e){console.log('128 par',e.message);return h0}};
 /* il gruppo parlamentare: righe basse, prima i più in vista */
 const _mc=mpsCard;mpsCard=function(){const h=_mc.apply(this,arguments);if(!h)return h;try{const note=(/<p class="note"[\s\S]*?<\/p>/.exec(h)||[''])[0],L=S.mps,free=Object.keys(MPROLE).some(r=>!L.some(x=>x.role===r)),v=m=>(m.role?20:0)+(m.star?10:0)+m.sk,all=S.ui.mp128;
  const P=L.map((m,i)=>[m,i]).sort((a,b)=>v(b[0])-v(a[0])).slice(0,all?12:5);
@@ -127,7 +128,7 @@ const bal=x=>(x.match(/<div\b/g)||[]).length===(x.match(/<\/div>/g)||[]).length;
 const det=(k,t,s,x)=>`<details class="fd128 in" ${S.ui.fold&&S.ui.fold[k]?'open':''}><summary data-a="fold128" data-v="${k}"><span><b>${t}</b>${s?`<small>${s}</small>`:''}</span></summary><div class="fb">${x}</div></details>`;
 const _rt=rapTab;rapTab=function(){const h0=_rt.apply(this,arguments);try{const C=split(h0),li=C.findIndex(c=>c.t==='I tuoi rapporti'),A=C[li],D=C[li+1];if(!A||!D)return h0;const sel=(/data-v="polem:([A-Za-z0-9_]+)"/.exec(D.x)||[])[1],open=S.ui.rapSel===sel;
  let d=D.x.replace(/^<div\b[^>]*>/,'').replace(/<\/div>$/,'');
- const a=d.indexOf('</div></div></div>')+18,b=d.indexOf('<div class="row sp" style="margin-top:10px"><span>Rapporto con te');if(a>18&&b>a&&bal(d.slice(a,b))&&d.slice(a,b).trim())d=d.slice(0,a)+det('rell','Chi è '+E_(S.P[sel].leader),'Storia, tratti e valori',d.slice(a,b))+d.slice(b);
+ const a=d.indexOf('</div></div></div>')+18,b=d.indexOf('<div class="row sp" style="margin-top:10px"><span>Rapporto con te');if(a>18&&b>a&&bal(d.slice(a,b))&&d.slice(a,b).trim())d=d.slice(0,a)+det('rell','Il partito e chi lo guida','Idee, forza, elettori, correnti e leader',d.slice(a,b))+d.slice(b);
  const o=d.search(/<div class="lbl"[^>]*>I suoi rapporti con gli altri/);if(o>=0&&bal(d.slice(o)))d=d.slice(0,o)+det('relo','I suoi rapporti con gli altri partiti','',d.slice(o).replace(/^<div class="lbl"[^>]*>[^<]*<\/div>/,''));
  let l=A.x.replace('class="card"','class="card span rel128"').replace('Tocca un partito per trattare.','Tocca un partito per trattare.');const i=l.indexOf('data-a="rapsel" data-v="'+sel+'"'),e=l.indexOf('</button>',i)+9;if(i<0||e<9)return h0;if(!open)l=l.slice(0,i).replace(/on" $/,'" ')+l.slice(i);
  const e2=l.indexOf('</button>',l.indexOf('data-a="rapsel" data-v="'+sel+'"'))+9;l=l.slice(0,e2)+`<div class="rd128" ${open?'':'hidden'}>${d}</div>`+l.slice(e2);

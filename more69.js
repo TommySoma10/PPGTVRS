@@ -98,7 +98,7 @@ function uxPost(){
    const h2=h3s.find(h=>/^2 ·/.test(h.textContent));
    if(h2){const po=h2.parentElement.nextElementSibling;
     if(po&&po.classList.contains('opts')&&SETUP.pid&&!UX.showP){
-     [...po.children].forEach(b=>{if(!b.classList.contains('on'))b.style.display='none'});
+     [...po.children].forEach(b=>{if(!b.classList.contains('on')&&b.id!=='ind202')b.style.display='none'});
      const bt=el('<button class="btn sm" data-a="uxp" style="margin-top:2px">Cambia partito</button>');po.parentNode.insertBefore(bt,po.nextSibling)}
     else if(po&&po.classList.contains('opts')&&SETUP.pid&&UX.showP){po.parentNode.insertBefore(el('<div class="row" style="justify-content:flex-end"><button class="btn sm" data-a="uxp">Chiudi elenco</button></div>'),po)}}
    h3s.forEach(h=>{const m=/^(\d) · (.*)$/.exec(h.textContent);if(m){h.innerHTML='<span class="stepn">'+m[1]+'</span>'+esc(m[2])}});
