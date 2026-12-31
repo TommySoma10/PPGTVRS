@@ -7741,7 +7741,7 @@ mkCountry('US',{
   names:[['James','Emily','Michael','Ashley','David','Sarah','Daniel','Jessica','Matthew','Megan','Chris','Laura','Ryan','Olivia','Andrew'],['Smith','Johnson','Williams','Brown','Jones','Miller','Davis','Garcia','Wilson','Anderson','Taylor','Moore','Martin','Lee','Thompson']],
   papers:[['La Gazzetta Nazionale',0],['Il Messaggero della Frontiera',5],['La Voce del Popolo',-5],['Wall Street Daily',2,1]],poll:['Istituto Capitol','Opinione Washington','Sondaggi Prairie','Data Liberty'],
   union:'la federazione dei sindacati',indus:'la camera di commercio',fp:{us:80,cn:25,ru:10},turn:.63,ep:0,
-  tax:{nm:'Imposta federale sul reddito',nt:14600,b:[[11600,10],[47150,12],[100525,22],[191950,24],[243725,32],[609350,35],[null,37]],med:59000,sh:12},prison:{cap:1200000,occ:1,c:40000},defb:3.4,ccn:{a:'La',n:'Corte suprema'},ccp:.9,ret:67,topr:40.8,
+  tax:{nm:'Imposta federale sul reddito',nt:14600,b:[[26200,10],[61750,12],[115125,22],[206550,24],[258325,32],[623950,35],[null,37]]/* v183: soglie sul reddito lordo, deduzione compresa */,med:59000,sh:12},prison:{cap:1200000,occ:1,c:40000},defb:3.4,ccn:{a:'La',n:'Corte suprema'},ccp:.9,ret:67,topr:40.8,
   unit:['Stato o gruppo di Stati','Stati'],cdef:{head:'parl',premier:'parl',sen:'senado',constr:true,age16:false,refProp:false,quorum:true},
   cproc:'Servono due terzi di Camera e Senato e la ratifica di tre quarti degli Stati. Nel gioco: due terzi della Camera.',size:[400,470],
   salmin:{n:7.25,d:12,min:7.25,max:20,step:.25,u:'$ l’ora'},k:4.9,pAvg:1900,medNet:4500,cons:5200,pop:335},
@@ -11843,8 +11843,13 @@ function build(){const c=ctx(),nm=live()?Object.keys(S.P).length:0;const an=!liv
  const rx=()=>new RegExp([...M.keys()].sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'));const r0=rx();[...new Set([...M.values()].filter(x=>!x[1]).map(x=>x[0]))].forEach(b=>{if(!M.has(b)&&r0.test(b))put(b,b,0)});
  RX=new RegExp([...M.keys()].sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g')}
 window.realMap=()=>{if(!isOn())return [];build();return [...M].filter(([a,x])=>a!==x[0]).map(([a,x])=>[a,x[0],x[1]])};
+/* cognomi inventati che sono anche parole comuni («Grandi opere», «Quaranta giorni», «Paesi Bassi»): da soli cambiano solo se si parla di una persona */
+const COM=/^(Grandi|Bassi|Quaranta|Lunghi|Russo|Fortuna|Fiore|Sesti|Gallo|Volpi|Serra|Marittimi|Ferri)$/i,
+ PRIMA=/(^|[^\p{L}])(governo|presidente|premier|ministro|ministra|cancelliere|sindaco|sindaca|segretario|segretaria|leader|onorevole|senatore|senatrice|di|da|a|ad|con|per|su|contro|tra|e|ed|o|che|se|come)\s$/iu,
+ DOPO=/^\s+(ha|è|non|si|vince|perde|guida|dice|resta|va|viene|propone|promette|attacca|risponde|chiede|lascia|sale|scende|parla|vuole|può|sarà|era|aveva|avrà|e i suoi)(?![\p{L}])/u;
+const persona=(a,i,t)=>{const p=t.slice(0,i),d=t.slice(i+a.length);if(/paesi\s$/i.test(p))return false;return !p.trim()&&!d.trim()||PRIMA.test(p)||DOPO.test(d)};
 /* una passata sola: un nome già sostituito non viene toccato di nuovo */
-window.realText=function(s){if(!isOn()||!s)return s;build();return String(s).replace(RX,(a,i,t)=>{const x=M.get(a);if(isL(t[i-1])||isL(t[i+a.length]))return a;
+window.realText=function(s){if(!isOn()||!s)return s;build();return String(s).replace(RX,(a,i,t)=>{const x=M.get(a);if(isL(t[i-1])||isL(t[i+a.length]))return a;if(x[1]&&(COM.test(a)&&!persona(a,i,t)||t[i-1]==='-'&&isL(t[i-2])))return a;/* «Taft-Hartley» è una legge, non un leader */
   if(x[1]&&t[i-1]===' '){let k=i-1;while(k>0&&isL(t[k-1]))k--;const pw=t.slice(k,i-1);if(pw&&pw[0]!==pw[0].toLowerCase()&&!/^(Governo|Presidente|Premier|Ministro|Cancelliere|Sindaco|Con|Per|Da|Di|A|E|Il|La|GOVERNO)$/.test(pw)&&!/[.!?:]/.test(t[k-2]||'x'))return a}
   return x[0]})};
 /* un testo già scritto con i nomi veri non si ripassa */
@@ -11916,7 +11921,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='182';
+window.GAME_VERSION='183';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -13824,8 +13829,9 @@ window.taxCard=function(){
  if(!S.gov)return '';const pm=S.gov.pm===S.me;const now=cur();const d=pm&&S.ui.fd?S.ui.fd:now;const b=base();const scen=!!CO().scen;
  const line=(l,c)=>`<div class="row sp" style="gap:8px;padding:5px 0;border-bottom:1px solid var(--line);flex-wrap:wrap"><span>${l}</span>${c}</div>`;
  let h=`<div class="card span"><h3>Imposte</h3><p class="note">${scen?'Negli scenari storici la struttura è quella di oggi, semplificata: non sono le aliquote dell’epoca.':(CID()==='CH'?'Confederazione, Cantone e Comune insieme, come media indicativa: ogni Cantone ha le sue aliquote. ':'')+'Struttura semplificata sul sistema del '+b.y+': non comprende detrazioni, contributi e addizionali.'}</p><div class="lbl" style="margin-top:8px">Imposta sul reddito · scaglioni</div>`;
- h+=d.br.map((x,i)=>{const hi=i+1<d.br.length?d.br[i+1][0]:null;return line(`${i?'Da '+money(x[0]):'Fino a '+money(hi||0)}${i&&hi?' a '+money(hi):i?' in su':''}`,`<span class="row wrapr" style="gap:10px">${pm&&i?`<span class="row" style="gap:4px"><span class="note">soglia</span><button class="btn sm" data-a="tax" data-v="t:${i}:-1" aria-label="Abbassa la soglia">−</button><button class="btn sm" data-a="tax" data-v="t:${i}:1" aria-label="Alza la soglia">+</button></span>`:''}${stepper('r',i,num(x[1])+'%',!pm)}</span>`)}).join('');
- if(pm)h+=`<div class="row wrapr" style="gap:6px;margin-top:8px"><button class="btn sm" data-a="tax" data-v="add:0:0" ${d.br.length>=8?'disabled':''}>Aggiungi uno scaglione in alto</button><button class="btn sm" data-a="tax" data-v="del:0:0" ${d.br.length<=2?'disabled':''}>Togli lo scaglione più alto</button><button class="btn sm" data-a="tax" data-v="flat:0:0">Aliquota unica</button></div>`;
+ h+=d.br.map((x,i)=>{const hi=i+1<d.br.length?d.br[i+1][0]:null;return line(`${i?'Da '+money(x[0]):hi?'Fino a '+money(hi):'Su tutto il reddito'}${i&&hi?' a '+money(hi):i?' in su':''}`,`<span class="row wrapr" style="gap:10px">${pm&&i&&S.ui.scm?`<span class="row" style="gap:4px"><span class="muted">soglia</span><button class="btn sm" data-a="tax" data-v="t:${i}:-1" aria-label="Abbassa la soglia">−</button><button class="btn sm" data-a="tax" data-v="t:${i}:1" aria-label="Alza la soglia">+</button></span>`:''}${stepper('r',i,num(x[1])+'%',!pm)}${pm&&S.ui.scm?`<span class="row" style="gap:4px"><button class="btn sm" data-a="tax" data-v="spl:${i}:0" ${d.br.length>=10?'disabled':''} aria-label="Dividi in due lo scaglione ${i+1}">Dividi</button><button class="btn sm" data-a="tax" data-v="rm:${i}:0" ${d.br.length<=1?'disabled':''} aria-label="Togli lo scaglione ${i+1}">Togli</button></span>`:''}</span>`)}).join('');
+ if(pm&&!S.ui.scm)h+=`<div style="margin-top:8px"><button class="btn sm" data-a="tax" data-v="scm:0:0">Cambia soglie e scaglioni</button></div>`;
+ if(pm&&S.ui.scm)h+=`<div class="row wrapr" style="gap:6px;margin-top:8px"><button class="btn sm" data-a="tax" data-v="add:0:0" ${d.br.length>=10?'disabled':''}>Aggiungi uno scaglione in alto</button><button class="btn sm" data-a="tax" data-v="del:0:0" ${d.br.length<=1?'disabled':''}>Togli lo scaglione più alto</button><button class="btn sm" data-a="tax" data-v="flat:0:0">Aliquota unica</button><button class="btn sm" data-a="tax" data-v="scm:0:0">Fatto</button></div>`;
  h+=`<div class="lbl" style="margin-top:14px">Consumi e imprese</div>`;
  const ivaL=S.passed.includes('iva')?(S.lawLv&&S.lawLv.iva!=null?+S.lawLv.iva:2):0;if(d.vat)h+=line('IVA ordinaria'+(ivaL?` <span class="note">· di cui −${num(ivaL)} per la legge approvata</span>`:''),stepper('v',0,num(Math.max(0,d.vat[0]-ivaL))+'%',!pm))+line('IVA ridotta',stepper('v',1,num(d.vat[1])+'%',!pm));
  else h+=line('IVA','<span class="note">Non esiste un’IVA nazionale</span>');
@@ -13848,9 +13854,13 @@ act=function(a,v){
  if(k==='t'&&i>0){const lo=d.br[i-1][0]+med*.05,hi=i+1<d.br.length?d.br[i+1][0]-med*.05:med*200;d.br[i][0]=cl(round(d.br[i][0]*(s>0?1.1:1/1.1)),lo,hi)}
  if(k==='v'&&d.vat){d.vat[i]=cl(d.vat[i]+s,0,30);if(d.vat[1]>d.vat[0])d.vat[i]=d.vat[1-i]}
  if(k==='c')d.corp=cl(d.corp+s,0,50);
- if(k==='add'&&d.br.length<8){const l=d.br[d.br.length-1];d.br.push([round(Math.max(l[0]*2,med*3)),cl(l[1]+3,0,75)])}
- if(k==='del'&&d.br.length>2)d.br.pop();
+ if(k==='add'&&d.br.length<10){const l=d.br[d.br.length-1];d.br.push([round(Math.max(l[0]*2,med*3)),cl(l[1]+3,0,75)])}
+ if(k==='del'&&d.br.length>1)d.br.pop();
+ /* v183: ogni scaglione si divide o si toglie */
+ if(k==='spl'&&d.br[i]&&d.br.length<10){const lo=d.br[i][0],hi=i+1<d.br.length?d.br[i+1][0]:null,t=round(hi==null?Math.max(lo*2,med*3):(lo+hi)/2);if(t>lo+med*.02&&(hi==null||t<hi-med*.02))d.br.splice(i+1,0,[t,d.br[i][1]])}
+ if(k==='rm'&&d.br[i]&&d.br.length>1){if(!i)d.br[1][0]=0;d.br.splice(i,1)}
  if(k==='flat'){const free=d.br[0][1]===0&&d.br[1]?d.br[1][0]:0;d.br=free?[[0,0],[free,23]]:[[0,20],[med*4,20]]}
+ if(k==='scm'){S.ui.scm=!S.ui.scm;render();return}
  if(k==='reset'){S.ui.fd=null;render();return}
  if(k==='send'){if(S.cap<2||S.t-(S.fiscT??-99)<4||same(d,cur())){render();return}
   const pv=preview(d);const vt=voteLaw(pv.law);const c=vt.ch[0]||{yes:0,no:0,abs:0};S.cap-=2;S.fiscT=S.t;
@@ -19000,8 +19010,9 @@ if(typeof GUIDE131!=='undefined')GUIDE131.push(()=>S&&S.cid==='NO1993'?[['Il ref
 const FUORI={NO1993:'no_cavi no_vento',CZ1998:'cz_ets2 cz_eet cz_reatt cz_agenti',CZ2006:'cz_ets2 cz_eet',RO1996:'ro_progr ro_iva ro_spec ro_boschi',RO2020:'ro_iva'};
 const _la=lawAvail;lawAvail=function(l){const f=l&&S&&FUORI[S.cid];if(f&&f.split(' ').includes(l.rep||l.id))return false;return _la.apply(this,arguments)};
 /* imposta sul reddito dell'epoca: Cechia 2006 a quattro aliquote; Cechia 1998 e Romania 1996 stimate */
-const T=(k,b)=>{const o=TAXS[k]||TAXS[k.slice(0,2)];if(o)TAXS[k]={...o,b:b.map(([t,r])=>[t==null?null:Math.round(o.med*t/500)*500,r])}};
-T('DE1972',[[1,19],[2,30],[4,42],[null,53]]);T('UK1945',[[.03,15],[.15,33],[.5,50],[2,70],[null,90]]);T('UK1979',[[.2,25],[2,33],[3,50],[5,65],[null,83]]);T('ES1982',[[.6,15],[1.2,20],[2,28],[4,40],[null,60]]);
+/* con nt (quota del reddito mediano) le soglie partono da dove finisce l'esenzione */
+const T=(k,b,nt)=>{const o=TAXS[k]||TAXS[k.slice(0,2)];if(!o)return;const e=nt?Math.round(o.med*nt/500)*500:0;TAXS[k]={...o,...(nt?{nt:e,ph:null}:{}),b:b.map(([t,r])=>[t==null?null:e+Math.max(500,Math.round(o.med*t/500)*500),r])}};
+T('DE1972',[[1,19],[2,30],[4,42],[null,53]]);T('UK1945',[[.03,15],[.15,33],[.5,50],[2,70],[null,90]],.3);T('UK1979',[[.2,25],[2,33],[3,50],[5,65],[null,83]],.23);T('ES1982',[[.6,15],[1.2,20],[2,28],[4,40],[null,60]]);
 T('CZ2006',[[.55,12],[1,19],[1.5,25],[null,32]]);T('CZ1998',[[.7,15],[1.4,20],[2.1,25],[3.5,32],[null,40]]);T('RO1996',[[.7,15],[1.5,28],[3,38],[null,45]]);
 /* aliquota unica romena: si può aggiungere una seconda aliquota sopra una soglia */
 ['RO','RO2020'].forEach(k=>T(k,[[2,10],[null,10]]));const FL=()=>S&&/^(RO|RO2020)$/.test(S.cid);
@@ -24971,6 +24982,67 @@ A.add('US',{nome:'Stati Uniti',da:1948,solo:1,
  /* taratura: con due soli partiti in Difficile si vinceva quanto in Normale */
  fatica:{hard:{io:.07,lui:.008,alt:0,gra:19}},
  guida:[['La storia lunga degli Stati Uniti','Si comincia la sera del voto del 1948, quella del giornale che annunciò il vincitore sbagliato. Si vota ogni quattro anni; a metà mandato si rinnova il Congresso. Conta il collegio elettorale: i grandi elettori di ogni Stato sono quelli del censimento di allora (la California ne aveva 25, oggi 54) e le simpatie degli Stati cambiano con gli anni, sulla base dei risultati veri. Il Sud, all’inizio, è tutto democratico. Con il maggioritario secco un terzo partito può prendere milioni di voti e nessun seggio: qui conviene guidare uno dei due grandi.']]});
+})();
+
+/* ===== v183: scaglioni variabili nell'imposta sul reddito =====
+   Nella «Riforma dell'imposta sul reddito» il numero di scaglioni non è più fisso: si dividono, si tolgono, fino all'aliquota unica (da 1 a 10).
+   Le voci della legge restano nt (soglia esente), r0, t0, r1, t1…; la novità è ns, il numero di scaglioni. Senza ns valgono quelli di oggi:
+   così le partite salvate prima non cambiano. */
+(function(){
+const MAX=10,E=s=>esc(String(s));
+const nB=()=>taxBase().b.length,num=v=>v&&v.ns!=null?clamp(Math.round(v.ns),1,MAX):nB();
+const passo=t=>t>100000?5000:t>=5000?500:t>=500?50:5,tondo=(x,p)=>Math.round(x/p)*p;
+const base=()=>taxSch(Object.fromEntries(taxItems().map(i=>[i.k,i.n])));
+taxSch=function(v){const B=taxBase(),n=num(v);return {nt:v.nt,ph:B.ph,b:Array.from({length:n},(_,i)=>[i<n-1?v['t'+i]:null,v['r'+i]])}};
+/* aliquota che si paga oggi su quel reddito: ogni scaglione, anche nuovo, può muoversi di 15 punti da lì */
+const oggi=y=>{const s=base();for(const [hi,r] of s.b)if(hi==null||y<hi)return r;return 0};
+const lista=v=>{const n=num(v);return Array.from({length:n},(_,i)=>({lo:i?v['t'+(i-1)]:0,hi:i<n-1?v['t'+i]:null,r:v['r'+i]}))};
+const limiti=x=>{const m=x.hi==null?(x.lo||taxBase().med*1.2):(x.lo+x.hi)/2,o=oggi(m);return {o,min:Math.min(x.r,Math.max(0,o-15)),max:Math.max(x.r,Math.min(Math.max(65,o),o+15))}};
+const metti=(v,L)=>{const o={nt:v.nt};L.forEach((x,i)=>{o['r'+i]=x.r;if(i<L.length-1)o['t'+i]=x.hi});o.ns=L.length;return o};
+/* dove si può tagliare in due uno scaglione */
+const taglio=(v,i)=>{const L=lista(v),x=L[i],B=taxBase();if(!x||L.length>=MAX)return null;const lo=Math.max(x.lo,v.nt||0);if(x.hi==null){const m=Math.max(lo*2,B.med*2),p=passo(m);return tondo(m,p)}const m=(lo+x.hi)/2,p=passo(m),t=tondo(m,p);return t>x.lo+p*.9&&t<x.hi-p*.9&&t>lo?t:null};
+const dividi=(v,i)=>{const t=taglio(v,i);if(t==null)return v;const L=lista(v);L.splice(i,1,{...L[i],hi:t},{...L[i],lo:t});return metti(v,L)};
+/* chi sta nello scaglione tolto paga l'aliquota di quello sotto; se era il primo, quella del secondo */
+const togli=(v,i)=>{const L=lista(v);if(L.length<2||!L[i])return v;if(i)L[i-1].hi=L[i].hi;else L[1].lo=0;L.splice(i,1);return metti(v,L)};
+/* aliquota unica che rende quanto oggi, al mezzo punto */
+const unica=v=>{let a=0,b=75;const g=r=>taxSim({nt:v.nt,r0:r,ns:1}).rev;for(let i=0;i<14;i++){const m=(a+b)/2;if(g(m)<0)a=m;else b=m}return metti(v,[{lo:0,hi:null,r:clamp(tondo((a+b)/2,.5),5,60)}])};
+window.SCAG201={MAX,num,lista,dividi,togli,unica,taglio,limiti};
+const _ed=emDef;emDef=function(id){const o=_ed.apply(this,arguments);if(id==='irpef'&&o)o.ns=nB();return o};
+const _tf=taxFx;taxFx=function(v,l){const r=_tf.apply(this,arguments),L=lista(v),B=taxBase(),p=x=>fmt1(x).replace(',0','')+'%',u=L.every(x=>x.r===L[0].r);
+ l.name=B.nm+': '+(u?p(L[0].r)+' per tutti':L.map(x=>p(x.r)).join(' · '))+(v.nt!==B.nt?' · esenzione '+MON135.num(Math.round(v.nt),'€'):'');return r};
+/* ---------- la scheda ---------- */
+const EU=x=>MON135.num(Math.round(x),'€');
+const _ui=emUI;emUI=function(l0){
+ if(l0.id!=='irpef')return _ui.apply(this,arguments);
+ const id='irpef';if(S.ui.dr===id&&S.ui.drs===1&&!(S.ui.emo&&id in S.ui.emo))(S.ui.emo=S.ui.emo||{})[id]=true;
+ const v=curEm(id),L=lista(v),n=L.length,B=taxBase(),nt0=taxItems()[0],b0=nB();
+ if(!(S.ui.emo&&S.ui.emo[id])){const d=emDef(id),k=['nt','ns',...L.flatMap((_,i)=>['r'+i,'t'+i])].filter(k=>v[k]!=null&&v[k]!==d[k]&&!(k==='t'+(n-1))).length;return `<div><button class="btn sm" data-a="emopen" data-v="${id}">✎ Scaglioni e aliquote${k?' ('+k+')':''}</button></div>`}
+ const sl=(k,nm,val,min,max,st,sub)=>`<label class="sl"><span class="note">${nm}: <b style="color:var(--ink)">${val}</b>${sub||''}</span><input type="range" data-em="${id}:${k}" min="${min}" max="${max}" step="${st}" value="${v[k]}" aria-label="${E(nm)}"></label>`;
+ const pz=x=>fmt1(x).replace(',0','')+'%';
+ const cu=' '+CO().cur,ap=S.ui.sca;
+ const righe=L.map((x,i)=>{const da=Math.max(x.lo,v.nt),vuoto=x.hi!=null&&x.hi<=v.nt,m=limiti(x),nx=L[i+1],op=n===1||ap===i;
+  const dove=vuoto?'tutto sotto la soglia esente':n===1?(v.nt>0?'su quello che supera '+EU(v.nt)+cu:'su tutto il reddito'):x.hi!=null?'da '+EU(da)+' a '+EU(x.hi)+cu:'oltre '+EU(da)+cu;
+  const testa=`<span><b>${n===1?'Aliquota unica':(i+1)+'° scaglione'}</b><small>${dove}</small></span><b class="mono">${pz(x.r)}</b>`;
+  if(!op)return `<div class="sca"><button class="scat" data-a="sca201" data-v="apri:${i}" aria-expanded="false">${testa}</button></div>`;
+  const t=x.hi!=null?(()=>{const p=passo(x.hi),mn=x.lo+p,mx=nx.hi!=null?nx.hi-p:Math.max(x.hi,tondo((B.b.length>1?B.b[B.b.length-2][0]:B.med*3)*2.5,p));return sl('t'+i,'Finisce a',EU(x.hi)+cu,Math.min(mn,x.hi),Math.max(mx,x.hi),p)})():'';
+  return `<div class="sca on"><button class="scat" data-a="sca201" data-v="apri:${i}" aria-expanded="true">${testa}</button>
+   ${sl('r'+i,'Aliquota',pz(x.r),n===1?Math.min(5,x.r):m.min,n===1?Math.max(60,x.r):m.max,.5,n>1&&m.o!==x.r?` <span class="muted">(oggi ${pz(m.o)})</span>`:'')}${t}${n>1&&x.lo>B.med*14?'<small>Quasi nessuno guadagna così tanto: è più un segnale che un’entrata.</small>':''}
+   <div class="row wrapr" style="gap:6px;margin-top:6px"><button class="btn sm" data-a="sca201" data-v="div:${i}" ${taglio(v,i)==null?'disabled':''}>Dividi in due</button>${n>1?`<button class="btn sm" data-a="sca201" data-v="via:${i}">Togli</button>`:''}</div></div>`}).join('');
+ return `<div class="emb"><div class="row sp"><b>Scaglioni e aliquote</b><button class="btn sm" data-a="emopen" data-v="${id}">Chiudi</button></div>${String(ccLineFor(id,v)||'')}
+  <p style="margin:10px 0 0"><b>${n===1?'Aliquota unica':n+' scaglioni'}</b><span class="muted">${n!==b0?' · oggi '+(b0===1?'uno solo':'sono '+b0):''}${n>1?' · toccane uno per cambiarlo':''}</span></p>${L.some((x,i)=>i&&x.r===L[i-1].r)?'<small class="scan">Due scaglioni vicini hanno la stessa aliquota: finché non ne cambi una, per chi paga non cambia niente.</small>':''}${L.some((x,i)=>i&&x.r<L[i-1].r)?'<small class="scan wa">Attento: più in alto si paga un’aliquota più bassa.</small>':''}
+  <div class="scal">${righe}</div>
+  ${sl('nt','Soglia esente',EU(v.nt)+cu,nt0.min,nt0.max,nt0.step,v.nt!==nt0.n?` <span class="muted">(oggi ${EU(nt0.n)})</span>`:'')}
+  <div class="row wrapr" style="gap:6px;margin-top:10px"><button class="btn sm" data-a="sca201" data-v="su:0" ${n>=MAX?'disabled':''}>＋ Scaglione per i redditi più alti</button>${n>1?'<button class="btn sm" data-a="sca201" data-v="uno:0">Aliquota unica</button>':''}</div>
+  ${taxInfo(v)}<div class="row wrapr" style="gap:6px;margin-top:8px"><button class="btn sm" data-a="emreset" data-v="${id}">Ripristina</button><button class="btn sm" data-a="empre" data-v="${id}:sx">Versione di sinistra</button><button class="btn sm" data-a="empre" data-v="${id}:dx">Versione di destra</button></div></div>`};
+const _act=act;act=function(a,x){
+ if(a!=='sca201')return _act.apply(this,arguments);
+ const [k,i]=String(x).split(':'),v=curEm('irpef');let w=v;
+ if(k==='apri'){S.ui.sca=S.ui.sca===+i?null:+i;render();return}
+ if(k==='div'){w=dividi(v,+i);if(w!==v)S.ui.sca=+i+1}if(k==='via'){w=togli(v,+i);S.ui.sca=null}if(k==='uno'){w=unica(v);S.ui.sca=null}
+ if(k==='su'){w=dividi(v,num(v)-1);if(w!==v)w['r'+(w.ns-1)]=Math.min(limiti(lista(w)[w.ns-1]).max,w['r'+(w.ns-1)]+3);S.ui.sca=w.ns-1}
+ S.ui.em=S.ui.em||{};S.ui.em.irpef=w;const y=typeof window!=='undefined'?window.scrollY:0;render();try{window.scrollTo(0,y)}catch(e){}};
+if(typeof document!=='undefined'&&document.head){const st=document.createElement('style');st.textContent='.scal{border:1px solid var(--line);border-radius:12px;margin:8px 0 12px;overflow:hidden}.sca+.sca{border-top:1px solid var(--line)}.sca.on{padding-bottom:12px}.sca.on>*:not(.scat){margin-left:12px;margin-right:12px}.scat{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;min-height:48px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}.scat small,.scan{display:block;opacity:.75;font-size:13px}';document.head.appendChild(st)}
+GUIDE131.push(()=>[['Scaglioni dell’imposta sul reddito','Apri la «Riforma dell’imposta sul reddito», poi «Misure». Tocca uno scaglione per aprirlo: ha un’aliquota e un punto in cui finisce. «Dividi in due» ne crea uno nuovo: all’inizio le due metà pagano uguale, poi cambi quella che vuoi. «Togli» lo elimina, e chi ci stava paga l’aliquota dello scaglione sotto. Puoi arrivare a dieci scaglioni o scendere all’aliquota unica. La tabella sotto dice subito chi ci guadagna, chi ci perde e quanto cambia il gettito. Anche nella scheda Imposte, con «Cambia soglie e scaglioni», ognuno si può dividere o togliere.']]);
 })();
 
 /* ===== Statistiche (v49) ===== */

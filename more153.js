@@ -53,8 +53,9 @@ if(typeof GUIDE131!=='undefined')GUIDE131.push(()=>S&&S.cid==='NO1993'?[['Il ref
 const FUORI={NO1993:'no_cavi no_vento',CZ1998:'cz_ets2 cz_eet cz_reatt cz_agenti',CZ2006:'cz_ets2 cz_eet',RO1996:'ro_progr ro_iva ro_spec ro_boschi',RO2020:'ro_iva'};
 const _la=lawAvail;lawAvail=function(l){const f=l&&S&&FUORI[S.cid];if(f&&f.split(' ').includes(l.rep||l.id))return false;return _la.apply(this,arguments)};
 /* imposta sul reddito dell'epoca: Cechia 2006 a quattro aliquote; Cechia 1998 e Romania 1996 stimate */
-const T=(k,b)=>{const o=TAXS[k]||TAXS[k.slice(0,2)];if(o)TAXS[k]={...o,b:b.map(([t,r])=>[t==null?null:Math.round(o.med*t/500)*500,r])}};
-T('DE1972',[[1,19],[2,30],[4,42],[null,53]]);T('UK1945',[[.03,15],[.15,33],[.5,50],[2,70],[null,90]]);T('UK1979',[[.2,25],[2,33],[3,50],[5,65],[null,83]]);T('ES1982',[[.6,15],[1.2,20],[2,28],[4,40],[null,60]]);
+/* con nt (quota del reddito mediano) le soglie partono da dove finisce l'esenzione */
+const T=(k,b,nt)=>{const o=TAXS[k]||TAXS[k.slice(0,2)];if(!o)return;const e=nt?Math.round(o.med*nt/500)*500:0;TAXS[k]={...o,...(nt?{nt:e,ph:null}:{}),b:b.map(([t,r])=>[t==null?null:e+Math.max(500,Math.round(o.med*t/500)*500),r])}};
+T('DE1972',[[1,19],[2,30],[4,42],[null,53]]);T('UK1945',[[.03,15],[.15,33],[.5,50],[2,70],[null,90]],.3);T('UK1979',[[.2,25],[2,33],[3,50],[5,65],[null,83]],.23);T('ES1982',[[.6,15],[1.2,20],[2,28],[4,40],[null,60]]);
 T('CZ2006',[[.55,12],[1,19],[1.5,25],[null,32]]);T('CZ1998',[[.7,15],[1.4,20],[2.1,25],[3.5,32],[null,40]]);T('RO1996',[[.7,15],[1.5,28],[3,38],[null,45]]);
 /* aliquota unica romena: si può aggiungere una seconda aliquota sopra una soglia */
 ['RO','RO2020'].forEach(k=>T(k,[[2,10],[null,10]]));const FL=()=>S&&/^(RO|RO2020)$/.test(S.cid);

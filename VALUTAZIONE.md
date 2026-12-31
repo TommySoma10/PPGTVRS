@@ -219,6 +219,12 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 183
+
+Scaglioni variabili: 4.310 controlli in 104 Paesi e scenari, 0 errori (dividere non cambia le tasse di nessuno finché non si tocca un'aliquota; l'aliquota unica proposta rende quanto oggi entro 0,3 punti di PIL). Nomi reali: 724.597 testi di legge letti, nessuno con un cognome vero al posto di una parola.
+
+**Resta da decidere**: la legge «Riforma dell'imposta sul reddito» e la scheda Imposte toccano la stessa imposta con due conti separati, e gli effetti si sommano.
+
 ## Stato alla versione 182
 
 **Storia lunga in Svezia, Romania e Stati Uniti**, partite nuove dopo la taratura (tra parentesi la tabella; 0 errori):

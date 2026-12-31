@@ -104,7 +104,7 @@ mkCountry('US',{
   names:[['James','Emily','Michael','Ashley','David','Sarah','Daniel','Jessica','Matthew','Megan','Chris','Laura','Ryan','Olivia','Andrew'],['Smith','Johnson','Williams','Brown','Jones','Miller','Davis','Garcia','Wilson','Anderson','Taylor','Moore','Martin','Lee','Thompson']],
   papers:[['La Gazzetta Nazionale',0],['Il Messaggero della Frontiera',5],['La Voce del Popolo',-5],['Wall Street Daily',2,1]],poll:['Istituto Capitol','Opinione Washington','Sondaggi Prairie','Data Liberty'],
   union:'la federazione dei sindacati',indus:'la camera di commercio',fp:{us:80,cn:25,ru:10},turn:.63,ep:0,
-  tax:{nm:'Imposta federale sul reddito',nt:14600,b:[[11600,10],[47150,12],[100525,22],[191950,24],[243725,32],[609350,35],[null,37]],med:59000,sh:12},prison:{cap:1200000,occ:1,c:40000},defb:3.4,ccn:{a:'La',n:'Corte suprema'},ccp:.9,ret:67,topr:40.8,
+  tax:{nm:'Imposta federale sul reddito',nt:14600,b:[[26200,10],[61750,12],[115125,22],[206550,24],[258325,32],[623950,35],[null,37]]/* v183: soglie sul reddito lordo, deduzione compresa */,med:59000,sh:12},prison:{cap:1200000,occ:1,c:40000},defb:3.4,ccn:{a:'La',n:'Corte suprema'},ccp:.9,ret:67,topr:40.8,
   unit:['Stato o gruppo di Stati','Stati'],cdef:{head:'parl',premier:'parl',sen:'senado',constr:true,age16:false,refProp:false,quorum:true},
   cproc:'Servono due terzi di Camera e Senato e la ratifica di tre quarti degli Stati. Nel gioco: due terzi della Camera.',size:[400,470],
   salmin:{n:7.25,d:12,min:7.25,max:20,step:.25,u:'$ l’ora'},k:4.9,pAvg:1900,medNet:4500,cons:5200,pop:335},

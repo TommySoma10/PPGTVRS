@@ -36,8 +36,13 @@ function build(){const c=ctx(),nm=live()?Object.keys(S.P).length:0;const an=!liv
  const rx=()=>new RegExp([...M.keys()].sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'));const r0=rx();[...new Set([...M.values()].filter(x=>!x[1]).map(x=>x[0]))].forEach(b=>{if(!M.has(b)&&r0.test(b))put(b,b,0)});
  RX=new RegExp([...M.keys()].sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g')}
 window.realMap=()=>{if(!isOn())return [];build();return [...M].filter(([a,x])=>a!==x[0]).map(([a,x])=>[a,x[0],x[1]])};
+/* cognomi inventati che sono anche parole comuni («Grandi opere», «Quaranta giorni», «Paesi Bassi»): da soli cambiano solo se si parla di una persona */
+const COM=/^(Grandi|Bassi|Quaranta|Lunghi|Russo|Fortuna|Fiore|Sesti|Gallo|Volpi|Serra|Marittimi|Ferri)$/i,
+ PRIMA=/(^|[^\p{L}])(governo|presidente|premier|ministro|ministra|cancelliere|sindaco|sindaca|segretario|segretaria|leader|onorevole|senatore|senatrice|di|da|a|ad|con|per|su|contro|tra|e|ed|o|che|se|come)\s$/iu,
+ DOPO=/^\s+(ha|è|non|si|vince|perde|guida|dice|resta|va|viene|propone|promette|attacca|risponde|chiede|lascia|sale|scende|parla|vuole|può|sarà|era|aveva|avrà|e i suoi)(?![\p{L}])/u;
+const persona=(a,i,t)=>{const p=t.slice(0,i),d=t.slice(i+a.length);if(/paesi\s$/i.test(p))return false;return !p.trim()&&!d.trim()||PRIMA.test(p)||DOPO.test(d)};
 /* una passata sola: un nome già sostituito non viene toccato di nuovo */
-window.realText=function(s){if(!isOn()||!s)return s;build();return String(s).replace(RX,(a,i,t)=>{const x=M.get(a);if(isL(t[i-1])||isL(t[i+a.length]))return a;
+window.realText=function(s){if(!isOn()||!s)return s;build();return String(s).replace(RX,(a,i,t)=>{const x=M.get(a);if(isL(t[i-1])||isL(t[i+a.length]))return a;if(x[1]&&(COM.test(a)&&!persona(a,i,t)||t[i-1]==='-'&&isL(t[i-2])))return a;/* «Taft-Hartley» è una legge, non un leader */
   if(x[1]&&t[i-1]===' '){let k=i-1;while(k>0&&isL(t[k-1]))k--;const pw=t.slice(k,i-1);if(pw&&pw[0]!==pw[0].toLowerCase()&&!/^(Governo|Presidente|Premier|Ministro|Cancelliere|Sindaco|Con|Per|Da|Di|A|E|Il|La|GOVERNO)$/.test(pw)&&!/[.!?:]/.test(t[k-2]||'x'))return a}
   return x[0]})};
 /* un testo già scritto con i nomi veri non si ripassa */

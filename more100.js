@@ -75,8 +75,9 @@ window.taxCard=function(){
  if(!S.gov)return '';const pm=S.gov.pm===S.me;const now=cur();const d=pm&&S.ui.fd?S.ui.fd:now;const b=base();const scen=!!CO().scen;
  const line=(l,c)=>`<div class="row sp" style="gap:8px;padding:5px 0;border-bottom:1px solid var(--line);flex-wrap:wrap"><span>${l}</span>${c}</div>`;
  let h=`<div class="card span"><h3>Imposte</h3><p class="note">${scen?'Negli scenari storici la struttura è quella di oggi, semplificata: non sono le aliquote dell’epoca.':(CID()==='CH'?'Confederazione, Cantone e Comune insieme, come media indicativa: ogni Cantone ha le sue aliquote. ':'')+'Struttura semplificata sul sistema del '+b.y+': non comprende detrazioni, contributi e addizionali.'}</p><div class="lbl" style="margin-top:8px">Imposta sul reddito · scaglioni</div>`;
- h+=d.br.map((x,i)=>{const hi=i+1<d.br.length?d.br[i+1][0]:null;return line(`${i?'Da '+money(x[0]):'Fino a '+money(hi||0)}${i&&hi?' a '+money(hi):i?' in su':''}`,`<span class="row wrapr" style="gap:10px">${pm&&i?`<span class="row" style="gap:4px"><span class="note">soglia</span><button class="btn sm" data-a="tax" data-v="t:${i}:-1" aria-label="Abbassa la soglia">−</button><button class="btn sm" data-a="tax" data-v="t:${i}:1" aria-label="Alza la soglia">+</button></span>`:''}${stepper('r',i,num(x[1])+'%',!pm)}</span>`)}).join('');
- if(pm)h+=`<div class="row wrapr" style="gap:6px;margin-top:8px"><button class="btn sm" data-a="tax" data-v="add:0:0" ${d.br.length>=8?'disabled':''}>Aggiungi uno scaglione in alto</button><button class="btn sm" data-a="tax" data-v="del:0:0" ${d.br.length<=2?'disabled':''}>Togli lo scaglione più alto</button><button class="btn sm" data-a="tax" data-v="flat:0:0">Aliquota unica</button></div>`;
+ h+=d.br.map((x,i)=>{const hi=i+1<d.br.length?d.br[i+1][0]:null;return line(`${i?'Da '+money(x[0]):hi?'Fino a '+money(hi):'Su tutto il reddito'}${i&&hi?' a '+money(hi):i?' in su':''}`,`<span class="row wrapr" style="gap:10px">${pm&&i&&S.ui.scm?`<span class="row" style="gap:4px"><span class="muted">soglia</span><button class="btn sm" data-a="tax" data-v="t:${i}:-1" aria-label="Abbassa la soglia">−</button><button class="btn sm" data-a="tax" data-v="t:${i}:1" aria-label="Alza la soglia">+</button></span>`:''}${stepper('r',i,num(x[1])+'%',!pm)}${pm&&S.ui.scm?`<span class="row" style="gap:4px"><button class="btn sm" data-a="tax" data-v="spl:${i}:0" ${d.br.length>=10?'disabled':''} aria-label="Dividi in due lo scaglione ${i+1}">Dividi</button><button class="btn sm" data-a="tax" data-v="rm:${i}:0" ${d.br.length<=1?'disabled':''} aria-label="Togli lo scaglione ${i+1}">Togli</button></span>`:''}</span>`)}).join('');
+ if(pm&&!S.ui.scm)h+=`<div style="margin-top:8px"><button class="btn sm" data-a="tax" data-v="scm:0:0">Cambia soglie e scaglioni</button></div>`;
+ if(pm&&S.ui.scm)h+=`<div class="row wrapr" style="gap:6px;margin-top:8px"><button class="btn sm" data-a="tax" data-v="add:0:0" ${d.br.length>=10?'disabled':''}>Aggiungi uno scaglione in alto</button><button class="btn sm" data-a="tax" data-v="del:0:0" ${d.br.length<=1?'disabled':''}>Togli lo scaglione più alto</button><button class="btn sm" data-a="tax" data-v="flat:0:0">Aliquota unica</button><button class="btn sm" data-a="tax" data-v="scm:0:0">Fatto</button></div>`;
  h+=`<div class="lbl" style="margin-top:14px">Consumi e imprese</div>`;
  const ivaL=S.passed.includes('iva')?(S.lawLv&&S.lawLv.iva!=null?+S.lawLv.iva:2):0;if(d.vat)h+=line('IVA ordinaria'+(ivaL?` <span class="note">· di cui −${num(ivaL)} per la legge approvata</span>`:''),stepper('v',0,num(Math.max(0,d.vat[0]-ivaL))+'%',!pm))+line('IVA ridotta',stepper('v',1,num(d.vat[1])+'%',!pm));
  else h+=line('IVA','<span class="note">Non esiste un’IVA nazionale</span>');
@@ -99,9 +100,13 @@ act=function(a,v){
  if(k==='t'&&i>0){const lo=d.br[i-1][0]+med*.05,hi=i+1<d.br.length?d.br[i+1][0]-med*.05:med*200;d.br[i][0]=cl(round(d.br[i][0]*(s>0?1.1:1/1.1)),lo,hi)}
  if(k==='v'&&d.vat){d.vat[i]=cl(d.vat[i]+s,0,30);if(d.vat[1]>d.vat[0])d.vat[i]=d.vat[1-i]}
  if(k==='c')d.corp=cl(d.corp+s,0,50);
- if(k==='add'&&d.br.length<8){const l=d.br[d.br.length-1];d.br.push([round(Math.max(l[0]*2,med*3)),cl(l[1]+3,0,75)])}
- if(k==='del'&&d.br.length>2)d.br.pop();
+ if(k==='add'&&d.br.length<10){const l=d.br[d.br.length-1];d.br.push([round(Math.max(l[0]*2,med*3)),cl(l[1]+3,0,75)])}
+ if(k==='del'&&d.br.length>1)d.br.pop();
+ /* v183: ogni scaglione si divide o si toglie */
+ if(k==='spl'&&d.br[i]&&d.br.length<10){const lo=d.br[i][0],hi=i+1<d.br.length?d.br[i+1][0]:null,t=round(hi==null?Math.max(lo*2,med*3):(lo+hi)/2);if(t>lo+med*.02&&(hi==null||t<hi-med*.02))d.br.splice(i+1,0,[t,d.br[i][1]])}
+ if(k==='rm'&&d.br[i]&&d.br.length>1){if(!i)d.br[1][0]=0;d.br.splice(i,1)}
  if(k==='flat'){const free=d.br[0][1]===0&&d.br[1]?d.br[1][0]:0;d.br=free?[[0,0],[free,23]]:[[0,20],[med*4,20]]}
+ if(k==='scm'){S.ui.scm=!S.ui.scm;render();return}
  if(k==='reset'){S.ui.fd=null;render();return}
  if(k==='send'){if(S.cap<2||S.t-(S.fiscT??-99)<4||same(d,cur())){render();return}
   const pv=preview(d);const vt=voteLaw(pv.law);const c=vt.ch[0]||{yes:0,no:0,abs:0};S.cap-=2;S.fiscT=S.t;

@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 182** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 183** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -699,11 +699,18 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.
 
+## v183 — Scaglioni variabili e «Grandi opere»
+
+- **Scaglioni dell'imposta sul reddito** (`more201.js`). Nella riforma ogni scaglione si può dividere in due o togliere, da 1 (aliquota unica) a 10. Una riga per scaglione: tocchi e si aprono aliquota, fine e pulsanti. Nella scheda Imposte lo stesso, dietro «Cambia soglie e scaglioni» (`more100.js`).
+- **«Grasso opere»**: con i nomi reali accesi alcuni cognomi inventati che sono anche parole comuni (Grandi, Bassi, Quaranta, Russo…) cambiavano dappertutto: «Grandi opere», «Quaranta giorni», «Paesi Bassi». Ora da soli cambiano solo se si parla di una persona (`mknomi.py`). Lo stesso per i nomi composti: la legge «Taft-Hartley» diventava «Taft-Bush».
+- **Soglie sbagliate**: negli Stati Uniti e nel Regno Unito del 1945 e 1979 il primo scaglione stava tutto sotto la soglia esente e non lo pagava nessuno.
+- Prova: `bots/prova-scaglioni.js` (104 Paesi e scenari).
+
 ## v182 — La storia lunga anche per Svezia, Romania e Stati Uniti
 
 Ora la storia lunga c'è in tutti i 22 Paesi, e si può cominciare da 441 elezioni vere.
 
-- **Svezia, dal 1948** (`more198.js`), **Romania, dal 1990** (`more199.js`), **Stati Uniti, dal 1948** (`more200.js`). Partiti che nascono, si spezzano e cambiano nome alle date vere, 92 eventi d'epoca con tre scelte, moneta, tassi, debito e governi di ogni anno.
+- **Svezia, dal 1948** (`more198.js`), **Romania, dal 1990** (`more199.js`), **Stati Uniti, dal 1948** (`more200.js`). Partiti che nascono, si spezzano e cambiano nome alle date vere, 89 eventi d'epoca con tre scelte, moneta, tassi, debito e governi di ogni anno.
 - **Tre capitoli iniziali nuovi**: `SE1948`, `RO1990` (`more65.js`), `US1948` (`more67.js`).
 - **La mappa elettorale americana cambia con gli anni.** I grandi elettori di ogni Stato sono quelli del censimento di allora (531 nel 1948, 538 dal 1964), i seggi della Camera per area pure, e le simpatie di ogni Stato vengono dai risultati veri delle presidenziali. Alaska e Hawaii compaiono dal 1960.
 - **Romania**: nel luglio 2005 la moneta perde quattro zeri; soglia dallo zero al 3 e poi al 5%.
