@@ -21,11 +21,17 @@ function manovra(liv,cur,meas){try{if(!S.gov||S.gov.pm!==S.me||CO().city||RNG()>
 /* ---------- che cosa succede dopo ---------- */
 function esito(ams,acc){let reb=0;ams.forEach((a,i)=>{if(!a.cor)return;const c=(S.cur||[]).find(z=>z.id===a.cor),v=acc?acc[i]:a.acc;if(!c)return;const no=!(v===true||v==='odg');
   c.sat=clamp(c.sat+(v===true?4:v==='odg'?.5:c.sat<40?-4:-2.5),0,100);S.unity=clamp(S.unity+(v===true?1:no?-1:0),0,100);reb+=v===true?-PESO*c.w*.6:no?PESO*c.w*2:0;c.u={d:v===true?4:no?-3:1,l:v===true?'il vostro emendamento accolto':no?'il vostro emendamento respinto':'una promessa scritta',t:S.t}});return reb}
+/* dire sì all'opposizione ha un prezzo: il merito è anche suo, e nel tuo partito qualcuno mugugna */
+const PREZZO=.7;
+function merito(L,g){if(!L.length)return;const P=new Set();L.forEach(a=>[a.p,...(a.con||[]).slice(0,1)].forEach(p=>P.add(p)));P.forEach(p=>{const k=GROUPS.slice().sort((x,y)=>gAff(p,y.id)-gAff(p,x.id))[0];if(k)gm(p,k.id,.015);ch(p,.04)});S.unity=clamp(S.unity-PREZZO*L.length,0,100)}
+const chipOp=a=>a.op?`<span class="chip dn">merito anche a ${esc(pn(a.p))}</span>`:'';
+const _pm=pipeClose;pipeClose=function(it){const L=it.ams.filter((a,i)=>a.op&&!a.cor&&it.acc[i]===true),r=_pm.apply(this,arguments);try{merito(L)}catch(e){console.log('209p',e.message)}return r};
+{const _bf=budgetFinal;budgetFinal=function(){const m=S.modal,L=m&&m.dem?m.dem.filter(a=>a.op&&!a.cor&&a.acc===true):[],b0=S.budgetT,r=_bf.apply(this,arguments);try{if(S.budgetT===S.t&&b0!==S.t)merito(L)}catch(e){console.log('209b',e.message)}return r}}
 const _pc=pipeClose;pipeClose=function(it){const a0={...it.acc},r=_pc.apply(this,arguments);try{if(it.ams.some(a=>a.cor)){const x=esito(it.ams,a0);it.r209=x;if(it.l)it.l.r209=x}}catch(e){console.log('209c',e.message)}return r};
 /* i voti contrari tra i tuoi, su quel testo */
 let ora=0;const _mr=window.mpReb;window.mpReb=()=>(_mr?_mr():0)+ora;
 const _vl=voteLaw;voteLaw=function(l){const p=ora;ora=l&&l.r209||0;try{return _vl.apply(this,arguments)}finally{ora=p}};
 const chip=a=>{const c=(S.cur||[]).find(z=>z.id===a.cor);if(!c)return '';const n=Math.round((S.seats[S.me]||0)*PESO*c.w*2.6);return `<span class="chip up" style="white-space:normal">${n>0?(n===1?'un voto contrario in meno tra i tuoi':'circa '+n+' voti contrari in meno tra i tuoi'):'umore migliore nel partito'}</span>`};
-window.COR209={richieste,manovra,esito,chip,voglia,solo};
-GUIDE131.push(()=>[['Le correnti in commissione','Anche dentro il tuo partito c’è chi vuole cambiare le tue leggi e la tua manovra. La corrente chiede quello che serve alla sua gente. Se accogli, è più contenta e vota compatta. Se respingi, l’umore scende e in aula qualcuno dei tuoi vota contro. Dove governi da solo le correnti si fanno sentire di più.']]);
+window.COR209={chipOp,merito,richieste,manovra,esito,chip,voglia,solo};
+GUIDE131.push(()=>[['Le correnti in commissione','Anche dentro il tuo partito c’è chi vuole cambiare le tue leggi e la tua manovra. La corrente chiede quello che serve alla sua gente. Se accogli, è più contenta e vota compatta. Se respingi, l’umore scende e in aula qualcuno dei tuoi vota contro. Dove governi da solo le correnti si fanno sentire di più. Attento anche a dire sempre sì all’opposizione: porta voti, ma il merito va in parte a lei e l’unità del tuo partito scende un po’ a ogni sì.']]);
 })();

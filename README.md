@@ -699,6 +699,18 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.
 
+## v186 — Una sola imposta, manovra con emendamenti, riforme che si vedono, proteste
+
+- **Una sola riforma dell'imposta sul reddito** (`more205.js`): aliquote e scaglioni sono la stessa bozza in Leggi e in Economia → Imposte. Nella scheda Imposte restano IVA e imprese. I salvataggi con gli scaglioni cambiati dalla vecchia scheda confluiscono nella riforma con gli stessi conti.
+- **Manovra con emendamenti veri** (`more206.js`): alleati, opposizione e correnti chiedono cambi voce per voce, con copertura; si vede quali voti si spostano e che cosa succede al deficit. Anche l'«Esame in aula voce per voce» usa questi emendamenti. Le voci accolte restano nel bilancio (prima si perdevano). Quando governano altri, in autunno c'è la loro manovra a saldo zero e si possono scrivere due emendamenti.
+- **Le tue riforme** (`more207.js`), in Economia: per ogni legge quanto costa o rende, quanto è costata finora, quanta crescita è già arrivata, chi è contento e chi no. Dopo un anno si può rivendicare, con la probabilità scritta prima. Nei salvataggi vecchi l'elenco si ricostruisce.
+- **Proteste** (`more208.js`): le leggi e le manovre che tolgono molto a un gruppo fanno nascere una protesta. Un trimestre per cambiare il testo, poi tavolo, aiuto, tirare dritto o ritirare. Dall'opposizione si sceglie da che parte stare, anche sulla manovra altrui.
+- **Le tue correnti in commissione** (`more209.js`): chiedono cambi a leggi e manovra, di più dove governi da solo; se le respingi, in aula ci sono più ribelli.
+- **Il prezzo del sì**: ogni emendamento dell'opposizione accolto toglie un po' di unità al partito e dà merito a chi l'ha chiesto. Prima dire sempre sì conveniva quasi sempre.
+- **Corretti**: un partito poteva arrabbiarsi dopo aver ottenuto quello che chiedeva (tagli alle aliquote, c'era già nella 185); la previsione diceva «non passa» senza dire che a fermare la legge era la seconda Camera; le leggi senza emendamenti non avevano previsione in commissione; negli scenari prima del 2001 IVA, scioglimento del Presidente e alcune catene di eventi restavano bloccati per anni.
+- **Giocatori automatici che trattano**: `COM=tratta|si|no|caso` in `bots/quote.js` e `bots/governare.js`; `ST=duro PROT=0..3` prova le quattro risposte alle proteste.
+- Prove: `bots/prova-v186.js` (30 Paesi e scenari), `bots/prova-commissione.js`, `bots/prova-scaglioni.js`. Misure: `bots/misura-v186.txt`.
+
 ## v185 — Pensioni, crescita, tagli di spesa e una commissione vera
 
 - **50 leggi nuove** (`more188.js`): 16 sulle pensioni, 15 per la crescita, 19 per tagliare o rivedere la spesa. Ognuna ha costi o entrate, effetti sull'economia, tre voci sue e l'epoca giusta (dal prezzo politico del pane nel dopoguerra alle pratiche solo online).

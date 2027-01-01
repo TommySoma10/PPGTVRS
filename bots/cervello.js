@@ -47,6 +47,7 @@ function windows(){let g=0;const seen={};
   else if(smart&&P.length<=6&&['event','story','arc123','colpo126','att144','sf144','scena129','conflitto','inchiesta','mozione','comunali','mid','council','crisis','tv','debate','hotpass','cons'].includes(k)){let best=-99;P.forEach(q=>{const v=tryAct(q);if(v>best){best=v;b=q}})}
   else b=P[Math.floor(Math.random()*P.length)];
   if(!b)b=P[0];
+  if((m.id==='pr208'||m.id==='pr208_o')&&JOB.prot!=null&&m.res==null){const q=B[Math.min(JOB.prot,B.length-1)];if(q)b=q}
   if(m.id==='pr208'||m.id==='pr208_o'){if(m.res==null)conta(m.id+':'+b.t.replace(/[:(].*/,'').slice(0,28))}
   seen[key(b)]=(seen[key(b)]||0)+1;X.win++;try{act(b.a,b.v)}catch(e){X.err.push(k+' '+b.a+': '+e.message);popModal()}
  }
@@ -60,8 +61,8 @@ const TR=()=>typeof COMM204==='undefined'?'vecchio':JOB.com||'vecchio',conta=(k,
 const vale=l=>{let y=-20;try{const v=voteLaw(l,null,{prev:true});y=(v.pass?20:0)+clamp((v.ch[0].yes-v.ch[0].no)/CO().seats*40,-12,6)}catch(e){}return y+val(l)*3-cost(l)*(E().def>3?14:7)+(l.x&&l.x.gpot||0)*12};
 function tratta204(it){if(it.bot)return;it.bot=1;const T=TR();conta('leggi');if(T==='no'){it.ams.forEach((a,i)=>{act('em204',it.id+':'+i+':no');conta('no')});return}
  if(T==='si'||T==='caso'){it.ams.forEach((a,i)=>{const o=T==='si'?'si':['si','no','odg'][Math.floor(Math.random()*3)];act('em204',it.id+':'+i+':'+o);conta(o)});return}
- it.acc={};let u=vale(pipeLaw(it));const u0=u;it.ams.forEach((a,i)=>{const k={...it.acc};act('em204',it.id+':'+i+':si');const w=vale(pipeLaw(it)),p=a.cor?(S.unity<62?4:2):a.rossa?4:a.op?0:(S.gov.psat[a.p]??60)<50?2.5:1;if(w+p>u){u=w;conta('si')}else{it.acc=k;if(a.cor||!a.op){act('em204',it.id+':'+i+':odg');conta('odg')}else{act('em204',it.id+':'+i+':no');conta('no')}}});conta('guadagno',u-u0)}
-function trattaMan(m){if(m.bot)return;m.bot=1;const T=TR();conta('manovre');m.dem.forEach((x,i)=>{let o;if(T==='no')o='0';else if(T==='si')o='1';else if(T==='caso')o=['1','0','odg'][Math.floor(Math.random()*3)];else{const v=()=>{const b=budgetPreview(budgetWithDem(m));return -(E().def>2.5?b.defChange*9:b.defChange*4)};const a=v();act('bdem',i+':1');const g=MAN206.gru(MAN206.righe(x)),P=pop(),u=v()-a+GROUPS.reduce((q,z)=>q+(g[z.id]||0)*(P[z.id]||0),0)*3+(x.cor?(S.unity<62?1.2:.5):x.rossa?1.5:x.op?-.1:.4);o=u>0?'1':x.op?'0':'odg'}act('bdem',i+':'+o);conta(o==='1'?'msi':o==='0'?'mno':'modg')})}
+ it.acc={};let u=vale(pipeLaw(it));const u0=u;it.ams.forEach((a,i)=>{const k={...it.acc};act('em204',it.id+':'+i+':si');const w=vale(pipeLaw(it)),p=a.cor?(S.unity<62?4:2):a.rossa?4:a.op?(S.unity<65?-3:-1.2):(S.gov.psat[a.p]??60)<50?2.5:1;if(w+p>u){u=w;conta('si')}else{it.acc=k;if(a.cor||!a.op){act('em204',it.id+':'+i+':odg');conta('odg')}else{act('em204',it.id+':'+i+':no');conta('no')}}});conta('guadagno',u-u0)}
+function trattaMan(m){if(m.bot)return;m.bot=1;const T=TR();conta('manovre');m.dem.forEach((x,i)=>{let o;if(T==='no')o='0';else if(T==='si')o='1';else if(T==='caso')o=['1','0','odg'][Math.floor(Math.random()*3)];else{const v=()=>{const b=budgetPreview(budgetWithDem(m));return -(E().def>2.5?b.defChange*9:b.defChange*4)};const a=v();act('bdem',i+':1');const g=MAN206.gru(MAN206.righe(x)),P=pop(),u=v()-a+GROUPS.reduce((q,z)=>q+(g[z.id]||0)*(P[z.id]||0),0)*3+(x.cor?(S.unity<62?1.2:.5):x.rossa?1.5:x.op?(S.unity<65?-1.5:-.6):.4);o=u>0?'1':x.op?'0':'odg'}act('bdem',i+':'+o);conta(o==='1'?'msi':o==='0'?'mno':'modg')})}
 /* dall'opposizione: un emendamento ai testi degli altri, se ha buone probabilità */
 function emenda(){if(TR()==='vecchio'||TR()==='no'||S.cap<1)return;const min=TR()==='tratta'?.45:0;
  for(const it of (S.apipe||[])){if(it.pm!==S.gov.pm||(it.done&&it.done.amend))continue;let L=[];try{L=COMM204.mie(it)}catch(e){X.err.push('mie '+e.message)}let b=-1;L.forEach((x,i)=>{if(x.p>=min&&(b<0||x.p>L[b].p))b=i});if(b>=0){act('ae204',it.id+':'+b);conta('miei');if((it.mio204||[]).some(x=>x.ok))conta('mieiok');return}}
@@ -94,7 +95,10 @@ function tratta(){if(!JOB.tratta||X.tr===S.t||S.cap<2)return;X.tr=S.t;S.tab='rap
  if(v){const c=S.cap;act('neg',v);X.tn=(X.tn||0)+(S.cap!==c?1:0);windows()}}
 function rival(){people();plans();dirty();tratta();if(S.rival&&X.rt!==S.t){X.rt=S.t;X.rq=(X.rq||0)+1;X.rs=(X.rs||0)+S.rival.str;if(S.rival.str>=40)X.r40=(X.r40||0)+1}if(S.rival&&S.rival.str>(smart&&window.RIV130?36:45)&&S.cap>=1&&st!=='impopolare'&&st!=='inerte'){try{if(smart&&window.RIV130&&RIV130.can()&&congP()>=.84){act('cong130','apri');act('cong130','si');X.cong=(X.cong||0)+1}else if(!window.RIV130||RIV130.gain('coinv')>=4||S.unity<55)act('rival','coinv');else act('rival','isola')}catch(e){rivalAct('coinv')}windows()}}
 const Q=()=>(S.wk||0);
-function govern(){pipeline();budget();if(st==='inerte')return;
+/* rivendica le riforme riuscite, se le probabilità sono buone */
+function vanta(){if(typeof RIF207==='undefined'||TR()==='vecchio'||!smart||S.cap<2||S.t-(S.riv207??-9999)<2)return;const L=Object.entries(S.rif207||{}).filter(([,x])=>x.pm===S.me&&!x.f&&!x.riv&&S.t-x.t>=4).map(([id,x])=>[id,RIF207.prob(x)]).sort((a,b)=>b[1]-a[1])[0];if(L&&L[1]>=.6){act('rv207',L[0]);conta('rivendica');if(/^Ha/.test(S.rif207[L[0]].msg||''))conta('rivendicaok')}}
+function govern(){pipeline();budget();if(st==='inerte')return;vanta();
+ if(st==='duro'){/* riforme dure: cerca i risparmi anche se fanno protestare */if(Q()%2===0)law(l=>{try{return PROT208.adatta(l)&&!!PROT208.dura(draftOf(l.id))}catch(e){return val(l)<0}},(a,b)=>cost(a)-cost(b));return}
  if(st==='ripetitivo'){if(Q()===0||Q()===6)act('gact','media');windows();return}
  const low=Math.min(100,...govPartners().filter(p=>p!==S.me).map(p=>S.gov.psat[p]??60));
  if(low<45&&S.cap>=1&&!X.summit[S.t]){X.summit[S.t]=1;act('gact','summit');windows()}
