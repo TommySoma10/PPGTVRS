@@ -12097,7 +12097,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='187';
+window.GAME_VERSION='188';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -12162,10 +12162,16 @@ FL.CZ=R(0,0,30,10,'#fff')+R(0,10,30,10,'#d7141a')+'<path d="M0 0L15 10L0 20Z" fi
 FL.NO=R(0,0,30,20,'#ba0c2f')+R(8,0,6,20,'#fff')+R(0,7,30,6,'#fff')+R(9.5,0,3,20,'#00205b')+R(0,8.5,30,3,'#00205b');
 FL.CH=R(0,0,30,20,'#d52b1e')+R(12.5,4,5,12,'#fff')+R(9,7.5,12,5,'#fff');
 FL.US=R(0,0,30,20,'#fff')+[0,2,4,6,8,10,12].map(i=>R(0,i*20/13,30,20/13,'#b22234')).join('')+R(0,0,13,10.8,'#3c3b6e')+[1,2,3].flatMap(r=>[1,2,3,4].map(c=>`<circle cx="${c*2.9}" cy="${r*2.5}" r=".55" fill="#fff"/>`)).join('');
+FL.LU=H('#ea141d','#fff','#51adda');
+FL.IS=R(0,0,30,20,'#02529c')+R(8.4,0,4.8,20,'#fff')+R(0,7.8,30,4.4,'#fff')+R(9.6,0,2.4,20,'#dc1e35')+R(0,8.9,30,2.2,'#dc1e35');
+/* Andorra: fascia gialla più larga (8-9-8) e stemma in quattro quarti: mitra e pastorale, tre pali, quattro pali, due mucche */
+FL.AD=R(0,0,9.6,20,'#10069f')+R(9.6,0,10.8,20,'#fedd00')+R(20.4,0,9.6,20,'#d50032')+'<clipPath id="adst"><path d="M11.8 6H18.2V11.6Q18.2 13.6 15 14.6Q11.8 13.6 11.8 11.6Z"/></clipPath><g clip-path="url(#adst)">'+R(11.8,6,3.2,4.3,'#d50032')+R(15,6,3.2,4.3,'#ffe14d')+R(11.8,10.3,3.2,4.5,'#ffe14d')+R(15,10.3,3.2,4.5,'#ffe14d')+[15.5,16.5,17.5].map(x=>R(x-.2,6,.5,4.3,'#d50032')).join('')+[12.1,12.9,13.7,14.5].map(x=>R(x-.1,10.3,.4,4.5,'#d50032')).join('')+R(15.5,11,2.2,.8,'#d50032')+R(15.5,12.5,2,.8,'#d50032')+'<path d="M12.6 9.4V8L13.4 6.8L14.2 8V9.4Z" fill="#ffe14d"/></g><path d="M11.8 6H18.2V11.6Q18.2 13.6 15 14.6Q11.8 13.6 11.8 11.6Z" fill="none" stroke="#8a5a1c" stroke-width=".45"/>';
+/* Malta: la Croce di Giorgio, d’argento bordata di rosso, in alto a sinistra */
+FL.MT=R(0,0,15,20,'#fff')+R(15,0,15,20,'#cf142b')+'<path d="M3.9 1.6H6.1V3.9H8.4V6.1H6.1V8.4H3.9V6.1H1.6V3.9H3.9Z" fill="#b9bdc2" stroke="#cf142b" stroke-width=".45"/><circle cx="5" cy="5" r="1" fill="#8d9298"/>';
 const flag=(k,h)=>FL[k]?`<svg class="pflag" viewBox="0 0 30 20" height="${h||14}" width="${(h||14)*1.5}" role="img" aria-label="Bandiera" style="vertical-align:-2px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.25)">${FL[k]}</svg>`:'';
 window.flagSVG=flag;
 // due colori sobri per paese: [principale, secondario]
-const PAL={LU:['#2b6f8a','#a03440'],IS:['#2a5088','#a33038'],AD:['#2f4a88','#a8842a'],MT:['#8f2b36','#5f6570'],RO:['#2a4a8a','#a8842a'],CZ:['#28508a','#a02a30'],NO:['#8f2438','#2b4470'],CH:['#a32a2a','#5f6b78'],IT:['#2f6b4f','#8c3b3b'],DE:['#8a2f2f','#8f7424'],ES:['#8f2f2f','#a8862a'],UK:['#1f3a68','#8f2f35'],GR:['#2a5d8f','#6b7f8f'],PT:['#2f6a4a','#8f3434'],FR:['#2a4a7f','#8f3b3b'],NL:['#9c3b2e','#2d4a7a'],PL:['#9a2f45','#5f6b78'],AT:['#9a3030','#5f6b78'],SE:['#1f5f86','#a98a28'],BE:['#8a6d1a','#8f3030'],IE:['#2f7a54','#b86b2e'],CA:['#a32a2a','#5f6b78'],JP:['#a8323a','#4a5560'],US:['#2b3f6e','#9a3030'],DK:['#a02a3a','#5f6b78'],FI:['#2a5a8f','#6b7a8a']};
+const PAL={LU:['#2b6f8a','#a8272e'],IS:['#1f5288','#a92c3c'],AD:['#2a2688','#a31f3c'],MT:['#98283a','#5f6570'],RO:['#2a4a8a','#a8842a'],CZ:['#28508a','#a02a30'],NO:['#8f2438','#2b4470'],CH:['#a32a2a','#5f6b78'],IT:['#2f6b4f','#8c3b3b'],DE:['#8a2f2f','#8f7424'],ES:['#8f2f2f','#a8862a'],UK:['#1f3a68','#8f2f35'],GR:['#2a5d8f','#6b7f8f'],PT:['#2f6a4a','#8f3434'],FR:['#2a4a7f','#8f3b3b'],NL:['#9c3b2e','#2d4a7a'],PL:['#9a2f45','#5f6b78'],AT:['#9a3030','#5f6b78'],SE:['#1f5f86','#a98a28'],BE:['#8a6d1a','#8f3030'],IE:['#2f7a54','#b86b2e'],CA:['#a32a2a','#5f6b78'],JP:['#a8323a','#4a5560'],US:['#2b3f6e','#9a3030'],DK:['#a02a3a','#5f6b78'],FI:['#2a5a8f','#6b7a8a']};
 const DEF=['#2f5d7c','#6b7a8a'];
 const css=`
 html{--pc:${DEF[0]};--sc:${DEF[1]}}
@@ -14256,7 +14262,7 @@ act=function(a,v){
 /* ===== v119: aspetto più vivace — colori del Paese, testata colorata, schede arrotondate ===== */
 (function(){
 if(typeof document==='undefined')return;
-const PAL={LU:['#0a7fa8','#cf2030'],IS:['#0a4b9c','#d0222b'],AD:['#1c3f94','#c9961a'],MT:['#b51f2e','#6b6f78'],RO:['#0a3a8c','#c79a10'],CZ:['#11457e','#c8161d'],NO:['#ba0c2f','#1d3f8a'],CH:['#c5161d','#8a1c3a'],IT:['#08795a','#d9482b'],DE:['#b3262a','#c98a00'],FR:['#2148b0','#d6334a'],ES:['#c0262c','#d98e04'],UK:['#1f3f94','#c8253a'],US:['#24439a','#c22f3e'],
+const PAL={LU:['#1a78a8','#d8121b'],IS:['#02529c','#dc1e35'],AD:['#10069f','#d50032'],MT:['#cf142b','#6b6f78'],RO:['#0a3a8c','#c79a10'],CZ:['#11457e','#c8161d'],NO:['#ba0c2f','#1d3f8a'],CH:['#c5161d','#8a1c3a'],IT:['#08795a','#d9482b'],DE:['#b3262a','#c98a00'],FR:['#2148b0','#d6334a'],ES:['#c0262c','#d98e04'],UK:['#1f3f94','#c8253a'],US:['#24439a','#c22f3e'],
 GR:['#0b62b5','#0c8fa8'],PT:['#0a7442','#cf2f2f'],NL:['#c2471a','#1f4ea8'],PL:['#c01f4a','#7a3fb0'],AT:['#c22a35','#7a3fb0'],SE:['#0367a6','#c99400'],
 BE:['#9a6a00','#c62f34'],IE:['#10804e','#e0731c'],CA:['#c31f26','#1d5f9c'],JP:['#bc1f47','#3b4a8c'],DK:['#c1193a','#1d5f9c'],FI:['#0b4ea2','#0c8fa8']};
 let css=Object.entries(PAL).map(([k,[a,b]])=>`html[data-ctry="${k}"]{--pc:${a}!important;--sc:${b}!important}`).join('\n');

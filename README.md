@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 187** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 188** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -698,6 +698,11 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Corretto anche nella storia italiana:** scegliendo di confluire in un altro partito la finestra si rompeva; e un partito senza seggi poteva chiudere dentro un partito che esiste in una sola regione.
 - **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.
+
+## v188
+- Bandiere di Lussemburgo, Islanda, Andorra (con lo stemma) e Malta (con la Croce di Giorgio): nella schermata iniziale, nell'elenco dei Paesi e nella testata della partita (`more82.js`).
+- Colori delle schermate dei quattro Paesi presi dalle bandiere; l'azzurro del Lussemburgo è scurito per lasciare leggibile il testo bianco (`more82.js`, `more105.js`).
+- Prova: `bots/prova-bandiere.js` (ogni Paese e scenario ha la sua bandiera, diversa dalle altre, e un colore leggibile).
 
 ## v187 — Grandi riforme a tappe, quattro Paesi piccoli, Arcade che perdona
 
