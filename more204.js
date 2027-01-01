@@ -24,7 +24,7 @@ function modifiche(l){const its=emItems(l.id)||[],em=l.em;if(!em)return [];const
   if(i.tg){add(i.k,v?0:1,v?'Togliere «'+i.nm+'»':'Aggiungere «'+i.nm+'»');return}
   if(l.id==='irpef'&&!/^(nt|r\d+)$/.test(i.k))return;
   const c=v!=null?+v:i.d!=null?i.d:i.n,sp=i.max-i.min,st=i.step||1,pa=l.id==='irpef'?(i.k==='nt'?1000:2):i.k==='_int'?30:i.k==='_lag'?1:i.k==='_cop'||i.k==='_comp'?50:Math.max(st,Math.round(sp*.25/st)*st);
-  (i.k[0]==='_'&&i.k!=='_int'?[1]:[-1,1]).forEach(d=>{const to=+clamp(c+d*pa,i.min,i.max).toFixed(4);if(to===c)return;const u=i.u?(i.u==='%'?'%':' '+i.u):'',f=x=>String(x).replace('.',',')+u;
+  (i.k[0]==='_'&&i.k!=='_int'?[1]:[-1,1]).forEach(d=>{const to=+clamp(c+d*pa,i.min,i.max).toFixed(4);if(to===c)return;const u=i.u?(i.u==='%'?'%':' '+i.u.replace(/\{c\}/g,'€')):'',f=x=>String(x).replace('.',',')+u;
    add(i.k,to,i.k==='_int'?(d<0?'Ridurre la misura di un terzo':'Rafforzare la misura di un terzo'):i.k==='_lag'?'Farla partire un anno dopo':i.k==='_cop'?'Coprire metà del costo con tagli ad altre spese':i.k==='_comp'?cap(i.nm)+': coprire metà delle perdite':'«'+i.nm+'»: da '+f(c)+' a '+f(to),i.k==='_lag'?.45:i.k==='_int'?.6:.9)})});
  if(P&&l.lv!=null)[-1,1].forEach(d=>{const to=+(Math.round((l.lv+d*Math.max(P.step,Math.abs(P.d-P.n)*.3))/P.step)*P.step).toFixed(4);if(to<P.min||to>P.max||to===l.lv)return;add('lv',to,'Cambiare il livello: '+lvName(P,to).replace(/^./,c=>c.toLowerCase()))});
  return out}

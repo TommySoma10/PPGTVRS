@@ -25249,7 +25249,7 @@ function modifiche(l){const its=emItems(l.id)||[],em=l.em;if(!em)return [];const
   if(i.tg){add(i.k,v?0:1,v?'Togliere «'+i.nm+'»':'Aggiungere «'+i.nm+'»');return}
   if(l.id==='irpef'&&!/^(nt|r\d+)$/.test(i.k))return;
   const c=v!=null?+v:i.d!=null?i.d:i.n,sp=i.max-i.min,st=i.step||1,pa=l.id==='irpef'?(i.k==='nt'?1000:2):i.k==='_int'?30:i.k==='_lag'?1:i.k==='_cop'||i.k==='_comp'?50:Math.max(st,Math.round(sp*.25/st)*st);
-  (i.k[0]==='_'&&i.k!=='_int'?[1]:[-1,1]).forEach(d=>{const to=+clamp(c+d*pa,i.min,i.max).toFixed(4);if(to===c)return;const u=i.u?(i.u==='%'?'%':' '+i.u):'',f=x=>String(x).replace('.',',')+u;
+  (i.k[0]==='_'&&i.k!=='_int'?[1]:[-1,1]).forEach(d=>{const to=+clamp(c+d*pa,i.min,i.max).toFixed(4);if(to===c)return;const u=i.u?(i.u==='%'?'%':' '+i.u.replace(/\{c\}/g,'€')):'',f=x=>String(x).replace('.',',')+u;
    add(i.k,to,i.k==='_int'?(d<0?'Ridurre la misura di un terzo':'Rafforzare la misura di un terzo'):i.k==='_lag'?'Farla partire un anno dopo':i.k==='_cop'?'Coprire metà del costo con tagli ad altre spese':i.k==='_comp'?cap(i.nm)+': coprire metà delle perdite':'«'+i.nm+'»: da '+f(c)+' a '+f(to),i.k==='_lag'?.45:i.k==='_int'?.6:.9)})});
  if(P&&l.lv!=null)[-1,1].forEach(d=>{const to=+(Math.round((l.lv+d*Math.max(P.step,Math.abs(P.d-P.n)*.3))/P.step)*P.step).toFixed(4);if(to<P.min||to>P.max||to===l.lv)return;add('lv',to,'Cambiare il livello: '+lvName(P,to).replace(/^./,c=>c.toLowerCase()))});
  return out}
@@ -25410,6 +25410,8 @@ function sezione(pm){const l0=L0();let h='<div class="lbl" style="margin-top:8px
   const cap=done?1:(l&&l.cap)||1,g=l?Object.entries(l.g||{}).filter(x=>Math.abs(x[1])>.05).sort((a,c)=>Math.abs(c[1])-Math.abs(a[1])).slice(0,6):[];
   h+=`<div style="margin-top:10px">${g.length?`<div class="row wrapr" style="gap:5px">${g.map(([k,v])=>`<span class="chip ${v>0?'up':'dn'}">${v>0?'+':'−'} ${E_(GN[k]?GN[k].name:k)}</span>`).join('')}</div>`:''}${vt?voteBar(vt):''}<button class="btn pri" style="margin-top:8px" data-a="law" data-v="${ID}:${done?'rev':'ddl'}" ${S.cap<cap?'disabled':''}>Porta la riforma in Parlamento · ${cap}</button></div>`}
  return h+'<p class="note" style="margin-top:8px">È la stessa «Riforma dell’imposta sul reddito» che trovi in Leggi: la bozza è una sola.</p>'}
+/* «Ripristina» è spento quando la bozza è già uguale a quello che si ripristinerebbe */
+{const _ui=emUI;emUI=function(l0){const h=_ui.apply(this,arguments);try{if(!l0||typeof h!=='string'||Object.keys((S.ui.em&&S.ui.em[l0.id])||{}).length)return h;return h.replace('data-a="emreset"','disabled data-a="emreset"')}catch(e){return h}}}
 window.IRPEF205={sezione,unisci,bozza,vigore};
 GUIDE131.push(()=>[['Una sola imposta sul reddito','Aliquote e scaglioni si cambiano con la «Riforma dell’imposta sul reddito». La trovi in Leggi e anche in Economia, nella scheda Imposte: è la stessa bozza, quindi quello che cambi da una parte lo ritrovi dall’altra. La riforma passa in commissione come le altre leggi. IVA e imposta sulle imprese si cambiano solo nella scheda Imposte, una volta all’anno.']]);
 })();
