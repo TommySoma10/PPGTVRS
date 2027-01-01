@@ -4,7 +4,7 @@ ESH#Esch-sur-Alzette#37!19#0.9#Centro|7|U|L;Brill|6|P|L;Lallange|7|S|C;Belval|5|
 DIF#Differdange#30!19#0.6#Differdange centro|11|P|L;Niederkorn|9|S|C;Oberkorn|7|I|L;Lasauvage|1|C|L
 DUD#Dudelange#22!19#1.2#Centro|7|U|L;Burange|5|S|L;Italia|3|I|L;Budersberg|3|S|C
 PTG#Pétange#21!17#-0.1#Pétange|9|S|C;Rodange|7|I|L;Lamadelaine|4|S|C
-SAN#Sanem#19!17#0.7#Belvaux|8|S|L;Soleuvre|6|S|C;Ehlerange|2|C|C;Sanem|2|C|C
+SNW#Sanem#19!17#0.7#Belvaux|8|S|L;Soleuvre|6|S|C;Ehlerange|2|C|C;Sanem|2|C|C
 HES#Hesperange#17!15#-0.6#Howald|6|R|C;Alzingen|4|S|C;Itzig|3|A|R;Fentange|3|S|R
 BET#Bettembourg#12!15#0.1#Bettembourg|7|S|C;Huncherange|1|C|C;Noertzange|1|C|C;Fennange|1|C|C
 SCF#Schifflange#12!15#0.8#Centro|6|S|L;Dumontshaff|1|C|C;Op Hudelen|3|S|C
@@ -45,7 +45,7 @@ QOR#Qormi#18!11#0.9#San Ġorġ|8|S|L;San Bastjan|8|S|L;Ħandaq|1|I|L
 ZBB#Żabbar#17!11#1.1#Centro|8|S|L;San Leonardo|3|I|L;Bulebel|3|P|L;Buleben|3|S|L
 NXR#Naxxar#17!11#-0.9#Centro|7|U|R;San Pawl tat-Tarġa|4|A|R;Birguma|2|S|R;Baħar iċ-Ċagħaq|2|S|R
 PWL#Paola#9.5!9#1.1#Piazza|4|U|L;Għajn Dwieli|3|P|L;Corradino|2|I|L
-HMR#Ħamrun#11!9#0.5#San Gaetano|5|P|L;Immacolata|4|U|C;Blata l-Bajda|1|I|C
+HMA#Ħamrun#11!9#0.5#San Gaetano|5|P|L;Immacolata|4|U|C;Blata l-Bajda|1|I|C
 RBT#Rabat#12!9#0#Centro|6|U|C;Tal-Virtù|2|A|R;Baħrija|1.5|C|C;Ħal Tartarni|1|S|C
 SGW#San Ġwann#15!11#-0.4#Kappara|4|A|R;Centro|7|S|C;Mensija|3|S|C
 MSC#Marsascala#16!11#0.6#Porto|7|S|L;Żonqor|4|S|L;San Tumas|4|S|C
