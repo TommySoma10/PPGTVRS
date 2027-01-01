@@ -219,6 +219,20 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 186
+
+**Obiettivi**, 1.200 partite nuove, 100 per casella, con giocatori che trattano su leggi e manovra (tra parentesi la tabella): Facile grandi 73,5 (75), medi 64 (71), piccoli 65 (67); Normale 56,5 (58), 54 (50), 41 (42); Difficile 44,5 (42), 40 (33), 26 (25).
+
+**Medio a Difficile, ricontrollato**: su 300 partite nuove 36%, identico con la 185; con tutte le 700 partite distinte 37% contro 33. È uno scarto vero ma piccolo, meno di una partita su 24, e dipende dal Paese (Francia 67%, Svezia 0%). Quattro ritocchi lievi non lo spostano (35-36%): lasciato com'è.
+
+**Governare**, 180 partite, 0 errori: resta premier Arcade 90%, Facile 82, Normale 62, Difficile 38 (185: 90, 82, 62, 51; su 39 partite per livello la differenza a Difficile può essere caso). Il governo non cade quasi mai (0-3%) se si tratta.
+
+**Trattare conta**: a Normale chi respinge tutto resta premier nel 46% dei casi, chi sceglie caso per caso nel 62%, chi dice sempre sì nel 54% (26 partite ciascuno: indicativo). Chi fa riforme dure resta premier nel 23-35% dei casi, ma il debito gli cresce di 0,4-1,2 punti invece di circa 2,5. Nessuna delle quattro risposte alla protesta domina.
+
+**Prova nuova** (`bots/prova-v186.js`): circa 14.400 controlli in 30 Paesi e scenari, 0 falliti. Partite iniziate con 182, 184 e 185: si aprono e proseguono.
+
+**Non provato**: telefono vero, Mac; la scalata e la storia lunga sono coperte dal collaudo ma non rimisurate nella difficoltà.
+
 ## Stato alla versione 185
 
 **50 leggi nuove** su pensioni, crescita e tagli di spesa: 48.394 controlli in 104 Paesi e scenari, 0 errori.
