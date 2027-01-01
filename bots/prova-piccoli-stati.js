@@ -1,6 +1,6 @@
 /* Lussemburgo, Islanda, Andorra, Malta: node bots/prova-piccoli-stati.js index.html [PAESE] — seggi, schermate, eventi, leggi fuori posto, mandati, partite intere. Senza PAESE li prova tutti insieme. */
 const cp=require('child_process'),f=process.argv[2]||'index.html',one=process.argv[3];
-if(!one){const R=[];let n=0;const T=['LU','IS','AD','MT'];T.forEach(c=>{const p=cp.spawn(process.execPath,[__filename,f,c]);let o='';p.stdout.on('data',d=>o+=d);p.stderr.on('data',d=>o+=d);p.on('close',k=>{R.push(k);console.log(o.trim());if(++n===T.length){console.log(R.every(x=>x===0)?'PICCOLI STATI A POSTO':'PICCOLI STATI: ERRORI');process.exit(R.every(x=>x===0)?0:1)}})});return}
+if(!one){const R=[];let n=0;const T=['LU','IS','AD','MT'];T.forEach(c=>{const p=cp.spawn(process.execPath,[__filename,f,c]);let o='';p.stdout.on('data',d=>o+=d);p.stderr.on('data',d=>o+=d);p.on('close',k=>{R.push(k);console.log(o.trim());if(++n===T.length){console.log('FALLITE '+R.filter(x=>x!==0).length);process.exit(R.every(x=>x===0)?0:1)}})});return}
 require(require('path').resolve(__dirname,'../th.js'))(f,`
 const c='${one}',ERR=[];const bad=x=>{if(ERR.length<25)ERR.push(x)};const H={LU:60,IS:63,AD:28,MT:65};
 const txt=h=>String(h).replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ');

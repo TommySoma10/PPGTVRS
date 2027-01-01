@@ -91,7 +91,7 @@ function sugCard(){let v=[];try{v=suggest()}catch(e){return ''}if(!v.length)retu
 const active=()=>nF()-(S.ui.lcat?1:0)>0;
 const TT=k=>LTH.N[k]||[k,'',k];
 function back(){const t=TT(S.ui.lcat);return `<div id="lth" class="lth"><button class="btn sm" data-a="lcat" data-v="">‹ Tutti gli argomenti</button><h3><span aria-hidden="true">${t[1]}</span> ${E(t[2])}</h3></div>`}
-function themes(ls){const n={};ls.forEach(l=>{const t=TH(l);n[t]=(n[t]||0)+1});return LTH.G.map(([g,T])=>{const L=T.filter(t=>n[t[0]]);return L.length?`<div class="lbl" style="margin:14px 0 6px">${E(g)}</div><div class="lgr">${L.map(t=>`<button class="ltl" data-a="lcat" data-v="${t[0]}"><span class="li" aria-hidden="true">${t[1]}</span><span class="lt"><b>${E(t[2])}</b><small>${n[t[0]]} ${n[t[0]]===1?'legge':'leggi'}</small></span></button>`).join('')}</div>`:''}).join('')}
+function themes(ls){const n={};ls.forEach(l=>{const t=TH(l);n[t]=(n[t]||0)+1});const rs=ls.filter(l=>/^rs_/.test(l.id)).length;return (rs?`<button class="ltl" data-a="lf" data-v="eco:rs" style="width:100%;margin:12px 0 0"><span class="li" aria-hidden="true">🧱</span><span class="lt"><b>Grandi riforme</b><small>${rs} ${rs===1?'legge cambia':'leggi che cambiano'} il Paese, un decreto alla volta</small></span></button>`:'')+LTH.G.map(([g,T])=>{const L=T.filter(t=>n[t[0]]);return L.length?`<div class="lbl" style="margin:14px 0 6px">${E(g)}</div><div class="lgr">${L.map(t=>`<button class="ltl" data-a="lcat" data-v="${t[0]}"><span class="li" aria-hidden="true">${t[1]}</span><span class="lt"><b>${E(t[2])}</b><small>${n[t[0]]} ${n[t[0]]===1?'legge':'leggi'}</small></span></button>`).join('')}</div>`:''}).join('')}
 const byName=a=>lsort(LF().sort==='prog'?a.map(l=>({l,s:support(S.me,l)})).sort((x,y)=>y.s-x.s).map(x=>x.l):a);
 const VC=new Map();let VK='';
 function vdot(l,o,tag){const k=[S.gid,S.me,S.t,S.wk||0,S.passed.length,S.gov&&S.gov.pm,S.gov&&S.gov.cab.length,S.gov&&S.gov.sup.length,Math.round(S.unity),(S.vd||[]).length].join('|');if(k!==VK){VC.clear();VK=k}const q=tag+l.id;if(!VC.has(q))VC.set(q,fdot(l,o));return VC.get(q)}
@@ -134,7 +134,7 @@ const srch=()=>`<div style="margin:0 0 10px;position:relative"><input type="sear
 function filt(){const f=LF();const G=GROUPS.map(g=>[g.id,g.name]);
  const row=(t,b)=>`<div style="margin:8px 0 2px"><span class="note">${t}</span></div><div class="row wrapr" style="gap:6px">${b}</div>`;
  const n=nF()-(f.q?1:0)-(S.ui.lcat?1:0);
- return srch()+(S.ui.lcat?back():'')+`<details class="lfilt" style="margin:0 0 10px"${n?' open':''}><summary class="btn sm" style="display:inline-block">Filtri${n?' ('+n+' attivi)':''} ▾</summary><div class="card" style="margin-top:6px">`+
+ const rs=f.eco==='rs'&&n===1;return srch()+(S.ui.lcat?back():'')+(rs&&!S.ui.lcat?`<h3 id="lth" style="margin:4px 0 8px;scroll-margin-top:12px">🧱 Grandi riforme</h3><button class="btn sm" data-a="lf" data-v="reset:1" style="margin:0 0 10px">‹ Tutti gli argomenti</button> `:'')+`<details class="lfilt" style="margin:0 0 10px"${n&&!rs?' open':''}><summary class="btn sm" style="display:inline-block">Filtri${n?' ('+n+(n===1?' attivo)':' attivi)'):''} ▾</summary><div class="card" style="margin-top:6px">`+
  row('Favorisce',ch('grp','','Chiunque')+G.map(([k,nn])=>ch('grp',k,E(nn))).join(''))+
  row('Non penalizza',ch('pen','','Nessun vincolo')+G.map(([k,nn])=>ch('pen',k,E(nn))).join(''))+
  row('Effetto sui conti',ch('bud','','Tutti')+ch('bud','cost','Costa')+ch('bud','save','Risparmia')+ch('bud','rev','Aumenta le entrate')+ch('bud','neutral','Neutro'))+
@@ -182,7 +182,7 @@ act=function(a,v){
  if(a==='vopen'){S.ui.vopen=S.ui.vopen||{};S.ui.vopen[v]=!S.ui.vopen[v];render();return}
  if(a==='lcat'){const o=S.ui.lcat,y=typeof window!=='undefined'&&window.scrollY||0;if(v&&!o)S.ui.ly=y;S.ui.lcat=v;S.ui.lmore=0;S.ui.lo=null;S.ui.lsec={};render();if(typeof document!=='undefined'&&document.getElementById&&window.scrollTo){const e=v&&document.getElementById('lth');if(e&&e.scrollIntoView)e.scrollIntoView({block:'start'});else if(!v)window.scrollTo(0,S.ui.ly||0)}return}
  if(a==='lsec'){const [k,x]=String(v).split(':');(S.ui.lsec=S.ui.lsec||{})[k]=+x;if(!+x)S.ui.lo=null;render();return}
- if(a==='lf'){const [k,x]=String(v).split(':');const f=LF();if(k==='reset'){S.ui.lf={};S.ui.lcat=''}else{f[k]=x;if(k==='grp'&&!x&&f.sort==='grp')f.sort=''}S.ui.lmore=0;render();return}
+ if(a==='lf'){const [k,x]=String(v).split(':');const f=LF();if(k==='reset'){S.ui.lf={};S.ui.lcat=''}else{f[k]=x;if(k==='grp'&&!x&&f.sort==='grp')f.sort=''}S.ui.lmore=0;render();if(v==='eco:rs'&&typeof document!=='undefined'&&document.getElementById){const e=document.getElementById('lth');if(e&&e.scrollIntoView)e.scrollIntoView({block:'start'})}return}
  return _act.apply(this,arguments)};
 if(typeof document!=='undefined'&&document.addEventListener){let tm=0;document.addEventListener('input',e=>{const t=e.target;if(!t||!t.matches||!t.matches('[data-lq]')||!S)return;LF().q=t.value;S.ui.lmore=0;clearTimeout(tm);tm=setTimeout(()=>{const y=window.scrollY;render();window.scrollTo(0,y);const n=document.getElementById('lq96');if(n){n.focus();try{n.setSelectionRange(n.value.length,n.value.length)}catch(x){}}},250)},true)}
 })();
