@@ -82,7 +82,7 @@ window.taxCard=function(){
  const tot=delta(now).tot;if(Math.abs(tot)>.005)h+=`<p class="note">Rispetto al punto di partenza, IVA e imposta sulle imprese valgono ${sgn(tot)}% del PIL di entrate.</p>`;
  if(pm){
   if(same(d,now))h+=`<p class="note" style="margin-top:8px">Cambia IVA o imposta sulle imprese: vedrai gettito, gruppi colpiti e voto, poi le porti in Parlamento.</p>`;
-  else{const pv=preview(d);const vt=voteLaw(pv.law);const wait=4-(S.t-(S.fiscT??-99));
+  else{const pv=preview(d);const vt=voteLaw(pv.law);const wait=4-(S.t-(S.fiscT??-9999));
    const fx=Object.entries(pv.g).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).map(([k,v])=>`<span class="chip ${v>0?'up':'dn'}">${v>0?'+':'−'} ${E_(GN[k]?GN[k].name:k)} ${num(Math.abs(v))}</span>`).join('');
    h+=`<div class="sep" style="margin:12px 0"></div><p><b>Gettito: ${sgn(pv.dT)}% del PIL (${pv.dT>=0?'+':'−'}${mld(Math.abs(pv.dT))})</b></p><div class="row wrapr" style="gap:5px">${fx}</div>${voteBar(vt)}<div class="row wrapr" style="gap:6px;margin-top:10px"><button class="btn pri" data-a="tax" data-v="send:0:0" ${S.cap<2||wait>0?'disabled':''}>Porta IVA e imprese in Parlamento · 2</button><button class="btn" data-a="tax" data-v="reset:0:0">Annulla</button></div>${wait>0?`<p class="note wa">IVA e imprese si toccano una volta all’anno: si può di nuovo tra ${wait===1?'un trimestre':wait+' trimestri'}.</p>`:''}`}}
  return h+'</div>'};
@@ -94,7 +94,7 @@ act=function(a,v){
  if(k==='v'&&d.vat){d.vat[i]=cl(d.vat[i]+s,0,30);if(d.vat[1]>d.vat[0])d.vat[i]=d.vat[1-i]}
  if(k==='c')d.corp=cl(d.corp+s,0,50);
  if(k==='reset'){S.ui.fd=null;render();return}
- if(k==='send'){if(S.cap<2||S.t-(S.fiscT??-99)<4||same(d,cur())){render();return}
+ if(k==='send'){if(S.cap<2||S.t-(S.fiscT??-9999)<4||same(d,cur())){render();return}
   const pv=preview(d);const vt=voteLaw(pv.law);const c=vt.ch[0]||{yes:0,no:0,abs:0};S.cap-=2;S.fiscT=S.t;
   S.vlog=S.vlog||[];S.vlog.unshift({n:'IVA e imposta sulle imprese',pass:!!vt.pass,y:c.yes,no:c.no,a:c.abs,t:S.t,me:''});S.vlog.length=Math.min(S.vlog.length,15);
   if(vt.pass){S.fisc=d;satG(pv.g);E().dem-=pv.dT*.5;M().gpot-=0;econDerived();S.ui.fd=null;logm('Approvate le nuove aliquote di IVA e imprese: gettito '+sgn(pv.dT)+'% del PIL.');newsAdd('law',{n:'la riforma di IVA e imprese',gov:true},1.3);

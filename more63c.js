@@ -28,7 +28,7 @@ function role(){return S.gov&&(S.gov.pm===S.me||(S.gov.cab||[]).includes(S.me))}
 function rank(){const r=S.car.rep;let k=0;TH.forEach((t,i)=>{if(r>=t)k=i});return S.car.mayor?Math.max(k,3):k}
 function rname(){if(S.car.mayor)return 'Sindaco';if(S.car.mayorCand)return 'Candidato sindaco';return (role()?RANKS_G:RANKS_O)[rank()]}
 const bar=(v,c)=>`<div class="meter"><i style="width:${clamp(v,0,100)}%;background:${c||'var(--accent)'}"></i></div>`;
-function meligible(){const c=S.car;return c.phase==='loc'&&!c.pri&&!c.mayorCand&&!c.mayor&&c.rep>=40&&rank()>=1&&S.elecT-S.t>=2&&S.elecT-S.t<=8&&S.t-(c.lastMPri??-99)>=4}
+function meligible(){const c=S.car;return c.phase==='loc'&&!c.pri&&!c.mayorCand&&!c.mayor&&c.rep>=40&&rank()>=1&&S.elecT-S.t>=2&&S.elecT-S.t<=8&&S.t-(c.lastMPri??-9999)>=4}
 function eligible(){const c=S.car;return c.phase==='loc'&&!c.pri&&c.rep>=55&&rank()>=2&&S.t-c.lastPri>=4}
 function carCard(){const c=S.car;const can=k=>S.cap>=1&&c.act[k]!==S.t;
  if(c.phase==='loc'){
@@ -132,7 +132,7 @@ const _qp=quarterPendLaws;quarterPendLaws=function(){_qp.apply(this,arguments);
    if(c.mayorCand&&S.direct&&S.direct.t!=null&&S.direct.t>=(c.mayorSince??0)&&c.mayorT!==S.direct.t){c.mayorT=S.direct.t;if(S.direct.win===S.me){c.mayor=true;c.mayorCand=false;c.rep=clamp(c.rep+22,0,100);c.ally=clamp(c.ally+8,0,100);c.media=clamp(c.media+15,0,100);openModal({kind:'carm',k:'res',t:'Sei il sindaco di '+C[c.city].name,tx:'La città ti ha scelto. Da sindaco la tua reputazione cresce e puoi puntare alle primarie nazionali.'});logm('Vinci le elezioni: sei il sindaco di '+C[c.city].name+'.')}
     else{c.mayorCand=false;c.rep=clamp(c.rep-8,0,100);if(c.oldLeader)me().leader=c.oldLeader;openModal({kind:'carm',k:'res',t:'Elezione persa',tx:'Non sei stato eletto sindaco. Perdi reputazione, ma resti un nome del partito.'});logm('Perdi le elezioni a sindaco.')}}
    if(c.pri){c.pri.bonus+=(c.pri.bonus>0?-.5:0);if(S.t>=c.pri.end)resolvePri()}
-   else if(eligible()&&S.t>=(c.offerT??-99)+2){openModal({kind:'carm',k:'offer'});c.offerT=S.t}}
+   else if(eligible()&&S.t>=(c.offerT??-9999)+2){openModal({kind:'carm',k:'offer'});c.offerT=S.t}}
   else if(c.phase==='nat'&&c.role==='cand'&&S.lastRes&&c.evalT!==S.lastRes.t){c.evalT=S.lastRes.t;const pv=(S.lastRes.prev&&S.lastRes.prev[S.me])||0;const dd=pv?((S.seats[S.me]||0)-pv)/pv:0;if(dd<-.1&&S.seg){S.seg.conf=clamp(S.seg.conf-12,0,100);logm('Come candidato premier, la sconfitta pesa su di te.')}}
  }catch(e){console.error&&console.error('car',e)}};
 const _sc2=startCampaign;startCampaign=function(){if(S&&S.car&&S.car.phase==='nat'&&S.car.role==='seg'&&!S.car.cand)setCand('vet');return _sc2.apply(this,arguments)};

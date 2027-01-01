@@ -133,4 +133,7 @@ P("+role*(S.sat[g.id]-50)*.026","+role*(VOTO194(g.id)-50)*.026")
 P("govRole(p.id)*(S.sat[g.id]-50)*CONS.role","govRole(p.id)*(VOTO194(g.id)-50)*CONS.role")
 P("GROUPS.forEach(g=>S.sat[g.id]=S.sat[g.id]*(1-k)+56*k)}","GROUPS.forEach(g=>S.sat[g.id]=S.sat[g.id]*(1-k)+56*k);TAGLIA194(1-k)}")
 P("'Cinque azioni a settimana e i consigli dello staff. Gli avversari perdonano quasi tutto.'","'Cinque azioni a settimana e i consigli dello staff. Al governo hai un punto in più a trimestre e gli errori pesano meno della metà.'")
+# --- v186: «mai» era scritto -99, ma negli scenari prima del 2001 il tempo è già sotto -99: scioglimento del Presidente, catene di eventi e interventi sui conti restavano bloccati ---
+for _a,_b in (("lastDiss:-99}","lastDiss:-9999}"),("lastChain||-99)","lastChain||-9999)"),("budgetT=-99","budgetT=-9999"),("S.t-S.semi.lastDiss<4","S.semi.lastDiss!==-99&&S.t-S.semi.lastDiss<4")):
+  assert h.count(_a)>=1,_a;h=h.replace(_a,_b)
 open('palazzo_v68.html','w').write(h)

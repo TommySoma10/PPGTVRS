@@ -181,7 +181,7 @@ reg(NEW);reg(NEWF);
 window.NEWSCEN2=Object.keys(NEW).concat(Object.keys(NEWF)).filter(k=>C[k]);
 /* ---------- Francia: presidenziali + legislative ---------- */
 const _ng=newGame;newGame=function(cid,pid,mode){const r=_ng.apply(this,arguments);const c=C[cid];
- if(c&&c.semiScen&&S&&S.cid===cid){const sp=S.P[c.semiScen.party];S.semi={party:c.semiScen.party,name:c.semiScen.name,t:-8,lastDiss:-99};S.semiT=null;S.pres={name:c.semiScen.name,pos:[...sp.pos],until:99999,elected:true};S.preFirst=true;S.coatD={}}
+ if(c&&c.semiScen&&S&&S.cid===cid){const sp=S.P[c.semiScen.party];S.semi={party:c.semiScen.party,name:c.semiScen.name,t:-8,lastDiss:-9999};S.semiT=null;S.pres={name:c.semiScen.name,pos:[...sp.pos],until:99999,elected:true};S.preFirst=true;S.coatD={}}
  return r};
 const _dv=directVote;
 directVote=function(two){const res=_dv.apply(this,arguments);const c=CO();if(!c.far||!res.r2)return res;
@@ -189,7 +189,7 @@ directVote=function(two){const res=_dv.apply(this,arguments);const c=CO();if(!c.
  return res};
 const _re=runElection;runElection=function(){const c=CO();
  if(c.semiScen&&S.preFirst){S.preFirst=false;const res=directVote(true);const w=res.win;
-  S.semi={party:w,name:S.P[w].leader,t:S.t,lastDiss:-99};S.semiT=S.t+20;S.pres={name:S.P[w].leader,pos:[...S.P[w].pos],until:99999,elected:true};
+  S.semi={party:w,name:S.P[w].leader,t:S.t,lastDiss:-9999};S.semiT=S.t+20;S.pres={name:S.P[w].leader,pos:[...S.P[w].pos],until:99999,elected:true};
   newsAdd('direct',{n:S.P[w].leader,role:'Presidente della Repubblica',x:(res.r2?'Ballottaggio vinto con il '+pct(res.r2[w]):'Vittoria al primo turno con il '+pct(res.r1[w]))},3);
   logm(S.P[w].leader+' ('+pn(w)+') è eletto Presidente della Repubblica'+(res.r2?' al ballottaggio con il '+pct(res.r2[w]):' al primo turno con il '+pct(res.r1[w]))+'.');
   S.preRes=res;

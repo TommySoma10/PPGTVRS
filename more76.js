@@ -67,7 +67,7 @@ const rk=()=>{const r=S.car.rep;return r>=65?3:r>=45?2:r>=25?1:0};
 const _qs=quarterStories;
 quarterStories=function(){_qs.apply(this,arguments);
  try{const c=S.car;if(!c||c.phase!=='loc'||c.pri||S.screen==='over')return;
-  if(S.t-(c.lastEv??-99)<1||RNG()>.75)return;
+  if(S.t-(c.lastEv??-9999)<1||RNG()>.75)return;
   const pool=CAREV.filter(e=>rk()>=e._min&&e._c());
   const un=window.evUnseen?evUnseen(pool):pool;if(!un.length)return;
   const ev=un[Math.floor(RNG()*un.length)];S.evSeen=S.evSeen||{};S.evSeen[ev.id]=S.t;c.lastEv=S.t;
