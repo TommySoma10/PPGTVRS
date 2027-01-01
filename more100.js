@@ -52,7 +52,7 @@ function delta0(f){const c=CO(),b=base();
  const vat=b.vat&&f.vat?c.tax.iva*(b.vat[0]<=10?.3:.65)*(vatRev(f.vat)/vatRev(b.vat)-1):0;
  const corp=c.tax.ti*.85*(corpRev(f.corp)/corpRev(b.corp)-1);
  return {pit,vat,corp,tot:pit+vat+corp}}
-window.FISC={delta,data:TXD,taxOf,cur};
+window.FISC={delta,data:TXD,taxOf,cur,base,clone};
 /* effetti sui gruppi: quanto cambia il reddito disponibile di un gruppo tipico */
 function groupFx(a,b){const g={};Object.entries(GP).forEach(([k,p])=>{const y=inc(p);let v=-(taxOf(b.br,y)-taxOf(a.br,y))/y*100*1.6;
   if(a.vat&&b.vat){const w=p<.45?1:.7;v-=((b.vat[0]-a.vat[0])*.45+(b.vat[1]-a.vat[1])*.35)*w*.9}
@@ -74,46 +74,32 @@ const stepper=(a,i,val,dis)=>dis?`<b class="mono">${val}</b>`:`<span class="row"
 window.taxCard=function(){
  if(!S.gov)return '';const pm=S.gov.pm===S.me;const now=cur();const d=pm&&S.ui.fd?S.ui.fd:now;const b=base();const scen=!!CO().scen;
  const line=(l,c)=>`<div class="row sp" style="gap:8px;padding:5px 0;border-bottom:1px solid var(--line);flex-wrap:wrap"><span>${l}</span>${c}</div>`;
- let h=`<div class="card span"><h3>Imposte</h3><p class="note">${scen?'Negli scenari storici la struttura è quella di oggi, semplificata: non sono le aliquote dell’epoca.':(CID()==='CH'?'Confederazione, Cantone e Comune insieme, come media indicativa: ogni Cantone ha le sue aliquote. ':'')+'Struttura semplificata sul sistema del '+b.y+': non comprende detrazioni, contributi e addizionali.'}</p><div class="lbl" style="margin-top:8px">Imposta sul reddito · scaglioni</div>`;
- h+=d.br.map((x,i)=>{const hi=i+1<d.br.length?d.br[i+1][0]:null;return line(`${i?'Da '+money(x[0]):hi?'Fino a '+money(hi):'Su tutto il reddito'}${i&&hi?' a '+money(hi):i?' in su':''}`,`<span class="row wrapr" style="gap:10px">${pm&&i&&S.ui.scm?`<span class="row" style="gap:4px"><span class="muted">soglia</span><button class="btn sm" data-a="tax" data-v="t:${i}:-1" aria-label="Abbassa la soglia">−</button><button class="btn sm" data-a="tax" data-v="t:${i}:1" aria-label="Alza la soglia">+</button></span>`:''}${stepper('r',i,num(x[1])+'%',!pm)}${pm&&S.ui.scm?`<span class="row" style="gap:4px"><button class="btn sm" data-a="tax" data-v="spl:${i}:0" ${d.br.length>=10?'disabled':''} aria-label="Dividi in due lo scaglione ${i+1}">Dividi</button><button class="btn sm" data-a="tax" data-v="rm:${i}:0" ${d.br.length<=1?'disabled':''} aria-label="Togli lo scaglione ${i+1}">Togli</button></span>`:''}</span>`)}).join('');
- if(pm&&!S.ui.scm)h+=`<div style="margin-top:8px"><button class="btn sm" data-a="tax" data-v="scm:0:0">Cambia soglie e scaglioni</button></div>`;
- if(pm&&S.ui.scm)h+=`<div class="row wrapr" style="gap:6px;margin-top:8px"><button class="btn sm" data-a="tax" data-v="add:0:0" ${d.br.length>=10?'disabled':''}>Aggiungi uno scaglione in alto</button><button class="btn sm" data-a="tax" data-v="del:0:0" ${d.br.length<=1?'disabled':''}>Togli lo scaglione più alto</button><button class="btn sm" data-a="tax" data-v="flat:0:0">Aliquota unica</button><button class="btn sm" data-a="tax" data-v="scm:0:0">Fatto</button></div>`;
+ let h=`<div class="card span"><h3>Imposte</h3><p class="note">${scen?'Negli scenari storici la struttura è quella di oggi, semplificata: non sono le aliquote dell’epoca.':(CID()==='CH'?'Confederazione, Cantone e Comune insieme, come media indicativa: ogni Cantone ha le sue aliquote. ':'')+'Struttura semplificata sul sistema del '+b.y+': non comprende detrazioni, contributi e addizionali.'}</p>`+(window.IRPEF205?IRPEF205.sezione(pm):'');
  h+=`<div class="lbl" style="margin-top:14px">Consumi e imprese</div>`;
  const ivaL=S.passed.includes('iva')?(S.lawLv&&S.lawLv.iva!=null?+S.lawLv.iva:2):0;if(d.vat)h+=line('IVA ordinaria'+(ivaL?` <span class="note">· di cui −${num(ivaL)} per la legge approvata</span>`:''),stepper('v',0,num(Math.max(0,d.vat[0]-ivaL))+'%',!pm))+line('IVA ridotta',stepper('v',1,num(d.vat[1])+'%',!pm));
  else h+=line('IVA','<span class="note">Non esiste un’IVA nazionale</span>');
  h+=line('Imposta sui profitti delle imprese',stepper('c',0,num(d.corp)+'%',!pm));
- h+=`<div class="lbl" style="margin-top:14px">Quanto si paga di imposta sul reddito</div><table class="tbl"><tbody>${[['Reddito basso',.2],['Reddito mediano',.5],['Reddito alto',.9],['Il 1% più ricco',.99]].map(([l,p])=>{const y=inc(p),t0=taxOf(now.br,y),t1=taxOf(d.br,y);return `<tr><td>${l}<br><small class="muted">${money(y)}</small></td><td class="r">${money(t1)}<br><small class="${t1<t0-1?'ok':t1>t0+1?'ko':'muted'}">${num(t1/y*100)}% medio${Math.abs(t1-t0)>1?' ('+(t1>t0?'+':'−')+money(Math.abs(t1-t0))+')':''}</small></td></tr>`}).join('')}</tbody></table>`;
- const tot=delta(now).tot;if(Math.abs(tot)>.005)h+=`<p class="note">Rispetto al punto di partenza, le riforme approvate valgono ${sgn(tot)}% del PIL di entrate.</p>`;
+ const tot=delta(now).tot;if(Math.abs(tot)>.005)h+=`<p class="note">Rispetto al punto di partenza, IVA e imposta sulle imprese valgono ${sgn(tot)}% del PIL di entrate.</p>`;
  if(pm){
-  if(same(d,now))h+=`<p class="note" style="margin-top:8px">Cambia aliquote o soglie: vedrai gettito, gruppi colpiti e voto, poi porti la riforma in Parlamento.</p>`;
+  if(same(d,now))h+=`<p class="note" style="margin-top:8px">Cambia IVA o imposta sulle imprese: vedrai gettito, gruppi colpiti e voto, poi le porti in Parlamento.</p>`;
   else{const pv=preview(d);const vt=voteLaw(pv.law);const wait=4-(S.t-(S.fiscT??-99));
    const fx=Object.entries(pv.g).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).map(([k,v])=>`<span class="chip ${v>0?'up':'dn'}">${v>0?'+':'−'} ${E_(GN[k]?GN[k].name:k)} ${num(Math.abs(v))}</span>`).join('');
-   h+=`<div class="sep" style="margin:12px 0"></div><p><b>Gettito: ${sgn(pv.dT)}% del PIL (${pv.dT>=0?'+':'−'}${mld(Math.abs(pv.dT))})</b> · ${pv.prog>.3?'riforma più progressiva':pv.prog<-.3?'riforma meno progressiva':'progressività quasi invariata'}</p><div class="row wrapr" style="gap:5px">${fx}</div>${voteBar(vt)}<div class="row wrapr" style="gap:6px;margin-top:10px"><button class="btn pri" data-a="tax" data-v="send:0:0" ${S.cap<2||wait>0?'disabled':''}>Porta la riforma in Parlamento · 2</button><button class="btn" data-a="tax" data-v="reset:0:0">Annulla</button></div>${wait>0?`<p class="note wa">Una riforma fiscale all’anno: la prossima tra ${wait} trimestri.</p>`:''}`}}
+   h+=`<div class="sep" style="margin:12px 0"></div><p><b>Gettito: ${sgn(pv.dT)}% del PIL (${pv.dT>=0?'+':'−'}${mld(Math.abs(pv.dT))})</b></p><div class="row wrapr" style="gap:5px">${fx}</div>${voteBar(vt)}<div class="row wrapr" style="gap:6px;margin-top:10px"><button class="btn pri" data-a="tax" data-v="send:0:0" ${S.cap<2||wait>0?'disabled':''}>Porta IVA e imprese in Parlamento · 2</button><button class="btn" data-a="tax" data-v="reset:0:0">Annulla</button></div>${wait>0?`<p class="note wa">IVA e imprese si toccano una volta all’anno: si può di nuovo tra ${wait===1?'un trimestre':wait+' trimestri'}.</p>`:''}`}}
  return h+'</div>'};
 const _act=act;
 act=function(a,v){
  if(a!=='tax')return _act.apply(this,arguments);
  if(!S.gov||S.gov.pm!==S.me){render();return}
- const [k,is,ss]=String(v).split(':');const i=+is,s=+ss;const d=S.ui.fd?clone(S.ui.fd):clone(cur());const med=base().med;
- const round=x=>{const m=Math.pow(10,Math.max(0,Math.floor(Math.log10(x||1))-2));return Math.round(x/m)*m};
- if(k==='r')d.br[i][1]=cl(d.br[i][1]+s,0,75);
- if(k==='t'&&i>0){const lo=d.br[i-1][0]+med*.05,hi=i+1<d.br.length?d.br[i+1][0]-med*.05:med*200;d.br[i][0]=cl(round(d.br[i][0]*(s>0?1.1:1/1.1)),lo,hi)}
+ const [k,is,ss]=String(v).split(':');const i=+is,s=+ss;const d=S.ui.fd?clone(S.ui.fd):clone(cur());
  if(k==='v'&&d.vat){d.vat[i]=cl(d.vat[i]+s,0,30);if(d.vat[1]>d.vat[0])d.vat[i]=d.vat[1-i]}
  if(k==='c')d.corp=cl(d.corp+s,0,50);
- if(k==='add'&&d.br.length<10){const l=d.br[d.br.length-1];d.br.push([round(Math.max(l[0]*2,med*3)),cl(l[1]+3,0,75)])}
- if(k==='del'&&d.br.length>1)d.br.pop();
- /* v183: ogni scaglione si divide o si toglie */
- if(k==='spl'&&d.br[i]&&d.br.length<10){const lo=d.br[i][0],hi=i+1<d.br.length?d.br[i+1][0]:null,t=round(hi==null?Math.max(lo*2,med*3):(lo+hi)/2);if(t>lo+med*.02&&(hi==null||t<hi-med*.02))d.br.splice(i+1,0,[t,d.br[i][1]])}
- if(k==='rm'&&d.br[i]&&d.br.length>1){if(!i)d.br[1][0]=0;d.br.splice(i,1)}
- if(k==='flat'){const free=d.br[0][1]===0&&d.br[1]?d.br[1][0]:0;d.br=free?[[0,0],[free,23]]:[[0,20],[med*4,20]]}
- if(k==='scm'){S.ui.scm=!S.ui.scm;render();return}
  if(k==='reset'){S.ui.fd=null;render();return}
  if(k==='send'){if(S.cap<2||S.t-(S.fiscT??-99)<4||same(d,cur())){render();return}
   const pv=preview(d);const vt=voteLaw(pv.law);const c=vt.ch[0]||{yes:0,no:0,abs:0};S.cap-=2;S.fiscT=S.t;
-  S.vlog=S.vlog||[];S.vlog.unshift({n:'Riforma fiscale',pass:!!vt.pass,y:c.yes,no:c.no,a:c.abs,t:S.t,me:''});S.vlog.length=Math.min(S.vlog.length,15);
-  if(vt.pass){S.fisc=d;satG(pv.g);E().dem-=pv.dT*.5;M().gpot-=0;econDerived();S.ui.fd=null;logm('Approvata la riforma fiscale: gettito '+sgn(pv.dT)+'% del PIL.');newsAdd('law',{n:'la riforma fiscale',gov:true},1.3);
-   openModal({kind:'msg',kick:'Parlamento',t:'Riforma fiscale approvata',tx:'Passa con '+c.yes+' sì e '+c.no+' no. Il gettito cambia di '+sgn(pv.dT)+'% del PIL.'})}
-  else{S.unity=Math.max(0,S.unity-4);logm('La riforma fiscale è bocciata in Parlamento.');openModal({kind:'msg',kick:'Parlamento',t:'Riforma fiscale bocciata',tx:'Solo '+c.yes+' sì contro '+c.no+' no: aliquote e soglie restano com’erano.'})}
+  S.vlog=S.vlog||[];S.vlog.unshift({n:'IVA e imposta sulle imprese',pass:!!vt.pass,y:c.yes,no:c.no,a:c.abs,t:S.t,me:''});S.vlog.length=Math.min(S.vlog.length,15);
+  if(vt.pass){S.fisc=d;satG(pv.g);E().dem-=pv.dT*.5;M().gpot-=0;econDerived();S.ui.fd=null;logm('Approvate le nuove aliquote di IVA e imprese: gettito '+sgn(pv.dT)+'% del PIL.');newsAdd('law',{n:'la riforma di IVA e imprese',gov:true},1.3);
+   openModal({kind:'msg',kick:'Parlamento',t:'IVA e imposta sulle imprese: approvate',tx:'Passa con '+c.yes+' sì e '+c.no+' no. Il gettito cambia di '+sgn(pv.dT)+'% del PIL.'})}
+  else{S.unity=Math.max(0,S.unity-4);logm('Bocciate in Parlamento le nuove aliquote di IVA e imprese.');openModal({kind:'msg',kick:'Parlamento',t:'IVA e imposta sulle imprese: bocciate',tx:'Solo '+c.yes+' sì contro '+c.no+' no: le aliquote restano com’erano.'})}
   render();return}
  S.ui.fd=same(d,cur())?null:d;render()};
 })();
