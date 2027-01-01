@@ -3,10 +3,11 @@
    La protesta ha una forza che sale e scende di trimestre in trimestre. Anche quando governano altri, e tu scegli da che parte stare. */
 (function(){
 const W={lav:1,dip:1,pen:1,pre:.6,stu:.6,agr:.8},CAT=['eco','lav','soc','ist','inf'],n2=v=>Math.abs(v).toFixed(2).replace('.',',');
-const gn=g=>{const x=GROUPS.find(q=>q.id===g);return x?x.name.toLowerCase():g},cap=s=>s[0].toUpperCase()+s.slice(1),bassa=s=>/^[A-Z]{2}/.test(s)?s:s.replace(/^./,c=>c.toLowerCase());
+const gn=g=>{const x=GROUPS.find(q=>q.id===g);return x?x.name.toLowerCase().replace(/\biva\b/,'IVA'):g},cap=s=>s[0].toUpperCase()+s.slice(1),bassa=s=>/^[A-Z]{2}/.test(s)?s:s.replace(/^./,c=>c.toLowerCase());
+const duo=L=>L.join(L.some(x=>/ e /.test(x))?', poi ':' e ');
 const dem=()=>!S.regime||S.regime==='dem',pm=()=>!!(S.gov&&S.gov.pm===S.me);
-const CHI={lav:()=>'i sindacati',dip:()=>'i sindacati del pubblico impiego',pen:()=>'i sindacati dei pensionati',pre:()=>'i sindacati dei precari',stu:()=>'gli studenti',agr:()=>'gli agricoltori con i trattori',imp:()=>'le associazioni delle imprese'};
-const MOD={lav:'lo sciopero generale',dip:'lo sciopero di scuole e uffici',pen:'una grande manifestazione',pre:'lo sciopero',stu:'l’occupazione di scuole e università',agr:'i blocchi sulle strade',imp:'la serrata dei negozi e delle fabbriche'};
+const CHI={lav:()=>'i sindacati',dip:()=>'i sindacati del pubblico impiego',pen:()=>'i sindacati dei pensionati',pre:()=>'i sindacati dei precari',stu:()=>'gli studenti',agr:()=>'gli agricoltori',imp:()=>'le associazioni delle imprese'};
+const MOD={lav:'lo sciopero generale',dip:'lo sciopero di scuole e uffici',pen:'una grande manifestazione',pre:'lo sciopero',stu:'l’occupazione di scuole e università',agr:'il blocco delle strade con i trattori',imp:'la serrata dei negozi e delle fabbriche'};
 /* ---------- quanto fa male, e a chi ---------- */
 function dura(l,g0,k){k=k||1;const g=expandG(g0||l.g||{});let s=0,m=0,b=null;const gr=[];Object.entries(W).forEach(([k,w])=>{const v=-(g[k]||0)*w;if(v>.8){s+=v;gr.push(k)}if(v>m){m=v;b=k}});const i=-(g.imp||0);
  if(i>=6*k&&i>m)return {sev:i,chi:'imp',gr:['imp']};return s>=5.5*k&&m>=3.5*k?{sev:s,chi:b,gr:gr.sort((a,c)=>(g[a]||0)-(g[c]||0))}:null}
@@ -43,7 +44,7 @@ function parti(p){return [['Vai in piazza con loro',()=>{p.gr.slice(0,2).forEach
 /* le etichette restano quelle viste, anche dopo la scelta */
 const etichette=f=>{const p=S.pr208;if(!p)return [['Continua',()=>'']];const L=f(p),v=p.vo;return v&&p.vt===p.on?v.map((t,i)=>[t,(L.find(x=>x[0]===t)||L[i]||L[0])[1]]):L};
 const ev=(id,f,t,tx)=>GEV.push({id,cat:'eco',cond:()=>false,get t(){return t(S&&S.pr208||{n:'',chi:'lav'})},tx:()=>tx(S.pr208||{n:'',chi:'lav',gr:['lav']}),get ch(){return etichette(f)}});
-ev('pr208',scelte,p=>p.on>1?'Il Paese è fermo':'La protesta',p=>p.on>1?'La protesta contro '+p.n+' è cresciuta. '+cap(CHI[p.chi]())+' sono di nuovo in strada e le televisioni non parlano d’altro. Che cosa fai?':cap(CHI[p.chi]())+' proclamano '+MOD[p.chi]+' contro '+p.n+'. A perderci sono soprattutto '+p.gr.slice(0,2).map(gn).join(' e ')+'. Forza della protesta: '+Math.round(p.f)+' su 100.');
+ev('pr208',scelte,p=>p.on>1?'Il Paese è fermo':'La protesta',p=>p.on>1?'La protesta contro '+p.n+' è cresciuta. '+cap(CHI[p.chi]())+' sono di nuovo in strada e i giornali non parlano d’altro. Che cosa fai?':cap(CHI[p.chi]())+' proclamano '+MOD[p.chi]+' contro '+p.n+'. A perderci sono soprattutto '+duo(p.gr.slice(0,2).map(gn))+'. Forza della protesta: '+Math.round(p.f)+' su 100.');
 ev('pr208_o',parti,p=>'In piazza contro il governo',p=>cap(CHI[p.chi]())+' proclamano '+MOD[p.chi]+' contro '+p.n+(p.bil?'':', la riforma del governo')+'. Da che parte stai?');
 function mostra(id,f){const p=S.pr208;p.on++;p.vt=p.on;p.vo=f(p).map(x=>x[0]);if(S.modal)S.queue.push({kind:'evq',id,ek:id==='pr208'?'g':'o'});else openEvent(evById(id),id==='pr208'?'g':'o')}
 /* i tagli della manovra altrui: protesta chi perde di più */

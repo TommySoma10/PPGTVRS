@@ -2,7 +2,7 @@
    Anche i tuoi vogliono cambiare il testo. Serve soprattutto dove governi da solo, perché lì non ci sono alleati che emendano.
    Una corrente ascoltata vota compatta; una respinta ti lascia qualche voto contrario in aula e l'umore peggiora. */
 (function(){
-const cap=s=>s?s[0].toUpperCase()+s.slice(1):s,gn=g=>{const x=GROUPS.find(q=>q.id===g);return x?x.name.toLowerCase():g};
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s,gn=g=>{const x=GROUPS.find(q=>q.id===g);return x?x.name.toLowerCase().replace(/\biva\b/,'IVA'):g};
 const IX={e:0,s:1,v:2},vivi=()=>(S.cur||[]).filter(c=>c.g&&c.v&&(c.w||0)>.05);
 const solo=()=>!govPartners().some(p=>p!==S.me&&S.P[p]&&!S.P[p].np);
 /* quanto una legge va bene a una corrente: la sua gente, il suo tema, le sue idee */
@@ -24,7 +24,7 @@ function esito(ams,acc){let reb=0;ams.forEach((a,i)=>{if(!a.cor)return;const c=(
 /* dire sì all'opposizione ha un prezzo: il merito è anche suo, e nel tuo partito qualcuno mugugna */
 const PREZZO=.7;
 function merito(L,g){if(!L.length)return;const P=new Set();L.forEach(a=>[a.p,...(a.con||[]).slice(0,1)].forEach(p=>P.add(p)));P.forEach(p=>{const k=GROUPS.slice().sort((x,y)=>gAff(p,y.id)-gAff(p,x.id))[0];if(k)gm(p,k.id,.015);ch(p,.04)});S.unity=clamp(S.unity-PREZZO*L.length,0,100)}
-const chipOp=a=>a.op?`<span class="chip dn">merito anche a ${esc(pn(a.p))}</span>`:'';
+const chipOp=a=>a.op?`<span class="chip dn" style="white-space:normal">merito anche a ${esc(pn(a.p))}, meno unità nel tuo partito</span>`:'';
 const _pm=pipeClose;pipeClose=function(it){const L=it.ams.filter((a,i)=>a.op&&!a.cor&&it.acc[i]===true),r=_pm.apply(this,arguments);try{merito(L)}catch(e){console.log('209p',e.message)}return r};
 {const _bf=budgetFinal;budgetFinal=function(){const m=S.modal,L=m&&m.dem?m.dem.filter(a=>a.op&&!a.cor&&a.acc===true):[],b0=S.budgetT,r=_bf.apply(this,arguments);try{if(S.budgetT===S.t&&b0!==S.t)merito(L)}catch(e){console.log('209b',e.message)}return r}}
 const _pc=pipeClose;pipeClose=function(it){const a0={...it.acc},r=_pc.apply(this,arguments);try{if(it.ams.some(a=>a.cor)){const x=esito(it.ams,a0);it.r209=x;if(it.l)it.l.r209=x}}catch(e){console.log('209c',e.message)}return r};

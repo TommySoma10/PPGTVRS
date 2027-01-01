@@ -5,7 +5,7 @@
 (function(){
 const E_=s=>esc(String(s)),ST='style="margin:4px 0;font-size:.92em;opacity:.82"',cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
 const vero=p=>!!(S.P[p]&&!S.P[p].np&&!S.P[p].abst&&!S.P[p].fixed&&p!=='TEC'&&(S.seats[p]||0)>0);
-const gn=g=>{const x=GROUPS.find(q=>q.id===g);return x?x.name.toLowerCase():g};
+const gn=g=>{const x=GROUPS.find(q=>q.id===g);return x?x.name.toLowerCase().replace(/\biva\b/,'IVA'):g};
 const n2=v=>Math.abs(v).toFixed(2).replace('.',',');
 const bassa=s=>/^[A-Z]{2}/.test(s)?s:s.replace(/^./,c=>c.toLowerCase());
 const sp=l=>!!SPEND[l.agg],corta=l=>l.nm.replace(/\s*\([^)]*\)/,'');
@@ -124,6 +124,10 @@ const _ac=act;act=function(a,v){
  return _ac.apply(this,arguments)};
 /* le aliquote stanno solo nella riforma dell'imposta sul reddito: nel bilancio restano gli sconti */
 {const m=BMK.irpef3;if(m){m.nm='Sconti sull’imposta sul reddito per il ceto medio';m.d='Detrazioni più alte: le aliquote non cambiano.'}}
+/* IRES, IRAP e IMU esistono solo in Italia, e solo da un certo anno: altrove e prima si usa il nome comune */
+{const qui=a=>{try{return !S||CID()==='IT'&&2026+Math.floor(S.t/4)>=a}catch(e){return true}},nome=(o,k,a,v)=>{if(!o||o[k]==null)return;const n=o[k];Object.defineProperty(o,k,{get:()=>qui(a)?n:v,enumerable:true,configurable:true})};
+ nome(BLK.ti_ires,'nm',2004,'Imposta sugli utili delle imprese');nome(BLK.ti_irap,'nm',1998,'Tasse sul valore prodotto');nome(BLK.pat_imm,'nm',2012,'Imposte sugli immobili');
+ nome(BMK.ires,'nm',2004,'Imposta sugli utili più bassa per chi reinveste');nome(BMK.irap,'nm',1998,'Meno tasse sul valore prodotto');const i=Object.values(BMK).find(m=>/IMU/.test(m.nm));if(i)nome(i,'nm',2012,'Taglio delle imposte sulle seconde case')}
 window.MAN206={proposte,scrivi,utile,applica,umori,righe,bozzaAI,presenta,chiudi,mie,pannello,netto,gru,livelli,oggi,frase,veste,scegli,attiva,prova};
 GUIDE131.push(()=>[['Gli emendamenti alla manovra','Quando porti la manovra in Parlamento, alleati e opposizione chiedono di cambiarla voce per voce: più fondi a chi li vota, meno tasse, oppure togliere un taglio o una misura che hai messo tu. Chi tiene ai conti dice anche dove prendere i soldi. Tocca una richiesta per vedere quali voti si spostano e che cosa succede al deficit. Una linea rossa è la difesa di chi colpisci: respingerla costa di più.'],['La manovra degli altri','Quando governano altri, in autunno trovi la loro legge di bilancio in cima alla sezione Leggi. Sposta soldi da una voce all’altra senza cambiare il deficit, e ogni governo favorisce i suoi elettori. Puoi scrivere fino a due emendamenti: vedi prima la probabilità che passino.']]);
 })();

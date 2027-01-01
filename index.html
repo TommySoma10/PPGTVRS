@@ -25236,7 +25236,7 @@ const n2=v=>Math.abs(v).toFixed(2).replace('.',',');
 const vero=p=>!!(S.P[p]&&!S.P[p].np&&!S.P[p].abst&&p!=='TEC'&&(S.seats[p]||0)>0);
 const alleati=()=>[...new Set(govPartners())].filter(p=>p!==S.me&&p!==S.gov.pm&&vero(p));
 const fuori=()=>PIDS().filter(p=>p!==S.me&&p!==(S.gov&&S.gov.pm)&&govRole(p)<=0&&vero(p)).sort((a,b)=>(S.seats[b]||0)-(S.seats[a]||0));
-const gn=g=>{const x=GROUPS.find(q=>q.id===g);return x?x.name.toLowerCase():g};
+const gn=g=>{const x=GROUPS.find(q=>q.id===g);return x?x.name.toLowerCase().replace(/\biva\b/,'IVA'):g};
 /* ---------- 1. cambiare una voce senza perdere quello che il testo ha già guadagnato o ceduto per strada ---------- */
 function cambia(l,ch){const b=getLaw(l.id);if(!b||!l.em)return null;const em={...l.em},lv=ch.k==='lv'?ch.to:l.lv;if(ch.k!=='lv')em[ch.k]=ch.to;
  const A=composeLaw(b,l.lv,l.cls||[],l.em),B=composeLaw(b,lv,l.cls||[],em),o=JSON.parse(JSON.stringify(l));
@@ -25421,7 +25421,7 @@ GUIDE131.push(()=>[['Una sola imposta sul reddito','Aliquote e scaglioni si camb
 (function(){
 const E_=s=>esc(String(s)),ST='style="margin:4px 0;font-size:.92em;opacity:.82"',cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
 const vero=p=>!!(S.P[p]&&!S.P[p].np&&!S.P[p].abst&&!S.P[p].fixed&&p!=='TEC'&&(S.seats[p]||0)>0);
-const gn=g=>{const x=GROUPS.find(q=>q.id===g);return x?x.name.toLowerCase():g};
+const gn=g=>{const x=GROUPS.find(q=>q.id===g);return x?x.name.toLowerCase().replace(/\biva\b/,'IVA'):g};
 const n2=v=>Math.abs(v).toFixed(2).replace('.',',');
 const bassa=s=>/^[A-Z]{2}/.test(s)?s:s.replace(/^./,c=>c.toLowerCase());
 const sp=l=>!!SPEND[l.agg],corta=l=>l.nm.replace(/\s*\([^)]*\)/,'');
@@ -25540,6 +25540,10 @@ const _ac=act;act=function(a,v){
  return _ac.apply(this,arguments)};
 /* le aliquote stanno solo nella riforma dell'imposta sul reddito: nel bilancio restano gli sconti */
 {const m=BMK.irpef3;if(m){m.nm='Sconti sull’imposta sul reddito per il ceto medio';m.d='Detrazioni più alte: le aliquote non cambiano.'}}
+/* IRES, IRAP e IMU esistono solo in Italia, e solo da un certo anno: altrove e prima si usa il nome comune */
+{const qui=a=>{try{return !S||CID()==='IT'&&2026+Math.floor(S.t/4)>=a}catch(e){return true}},nome=(o,k,a,v)=>{if(!o||o[k]==null)return;const n=o[k];Object.defineProperty(o,k,{get:()=>qui(a)?n:v,enumerable:true,configurable:true})};
+ nome(BLK.ti_ires,'nm',2004,'Imposta sugli utili delle imprese');nome(BLK.ti_irap,'nm',1998,'Tasse sul valore prodotto');nome(BLK.pat_imm,'nm',2012,'Imposte sugli immobili');
+ nome(BMK.ires,'nm',2004,'Imposta sugli utili più bassa per chi reinveste');nome(BMK.irap,'nm',1998,'Meno tasse sul valore prodotto');const i=Object.values(BMK).find(m=>/IMU/.test(m.nm));if(i)nome(i,'nm',2012,'Taglio delle imposte sulle seconde case')}
 window.MAN206={proposte,scrivi,utile,applica,umori,righe,bozzaAI,presenta,chiudi,mie,pannello,netto,gru,livelli,oggi,frase,veste,scegli,attiva,prova};
 GUIDE131.push(()=>[['Gli emendamenti alla manovra','Quando porti la manovra in Parlamento, alleati e opposizione chiedono di cambiarla voce per voce: più fondi a chi li vota, meno tasse, oppure togliere un taglio o una misura che hai messo tu. Chi tiene ai conti dice anche dove prendere i soldi. Tocca una richiesta per vedere quali voti si spostano e che cosa succede al deficit. Una linea rossa è la difesa di chi colpisci: respingerla costa di più.'],['La manovra degli altri','Quando governano altri, in autunno trovi la loro legge di bilancio in cima alla sezione Leggi. Sposta soldi da una voce all’altra senza cambiare il deficit, e ogni governo favorisce i suoi elettori. Puoi scrivere fino a due emendamenti: vedi prima la probabilità che passino.']]);
 })();
@@ -25552,7 +25556,7 @@ window.MLD207=v=>mld(v);
 const E_=s=>esc(String(s)),n2=v=>Math.abs(v).toFixed(Math.abs(v)<.095?2:1).replace('.',','),n3=v=>Math.abs(v).toFixed(2).replace('.',',');
 /* sotto il decimo di miliardo non si scrive «0,0» */
 const mld=v=>{const t=window.MLD207(v);return /^0(,0)?(\s|\u00a0)/.test(t)?'meno di '+t.replace(/^0(,0)?/,'0,1'):t};
-const gn=g=>{const x=GROUPS.find(q=>q.id===g);return x?x.name.toLowerCase():g},elenco=L=>L.join(', ').replace(/, ([^,]*)$/,' e $1');
+const gn=g=>{const x=GROUPS.find(q=>q.id===g);return x?x.name.toLowerCase().replace(/\biva\b/,'IVA'):g},elenco=L=>L.join(', ').replace(/, ([^,]*)$/,' e $1');
 const nota=()=>S.rif207||(S.rif207={});
 const foto=()=>{const e=E();return {g:+(e.g||0).toFixed(2),u:+(e.u||0).toFixed(2),d:+(e.debt||0).toFixed(1)}};
 let nuovo=0;const _ng=newGame;newGame=function(){nuovo++;try{return _ng.apply(this,arguments)}finally{nuovo--}};
@@ -25607,10 +25611,11 @@ GUIDE131.push(()=>[['Le tue riforme','In Economia, in fondo, c’è l’elenco d
    La protesta ha una forza che sale e scende di trimestre in trimestre. Anche quando governano altri, e tu scegli da che parte stare. */
 (function(){
 const W={lav:1,dip:1,pen:1,pre:.6,stu:.6,agr:.8},CAT=['eco','lav','soc','ist','inf'],n2=v=>Math.abs(v).toFixed(2).replace('.',',');
-const gn=g=>{const x=GROUPS.find(q=>q.id===g);return x?x.name.toLowerCase():g},cap=s=>s[0].toUpperCase()+s.slice(1),bassa=s=>/^[A-Z]{2}/.test(s)?s:s.replace(/^./,c=>c.toLowerCase());
+const gn=g=>{const x=GROUPS.find(q=>q.id===g);return x?x.name.toLowerCase().replace(/\biva\b/,'IVA'):g},cap=s=>s[0].toUpperCase()+s.slice(1),bassa=s=>/^[A-Z]{2}/.test(s)?s:s.replace(/^./,c=>c.toLowerCase());
+const duo=L=>L.join(L.some(x=>/ e /.test(x))?', poi ':' e ');
 const dem=()=>!S.regime||S.regime==='dem',pm=()=>!!(S.gov&&S.gov.pm===S.me);
-const CHI={lav:()=>'i sindacati',dip:()=>'i sindacati del pubblico impiego',pen:()=>'i sindacati dei pensionati',pre:()=>'i sindacati dei precari',stu:()=>'gli studenti',agr:()=>'gli agricoltori con i trattori',imp:()=>'le associazioni delle imprese'};
-const MOD={lav:'lo sciopero generale',dip:'lo sciopero di scuole e uffici',pen:'una grande manifestazione',pre:'lo sciopero',stu:'l’occupazione di scuole e università',agr:'i blocchi sulle strade',imp:'la serrata dei negozi e delle fabbriche'};
+const CHI={lav:()=>'i sindacati',dip:()=>'i sindacati del pubblico impiego',pen:()=>'i sindacati dei pensionati',pre:()=>'i sindacati dei precari',stu:()=>'gli studenti',agr:()=>'gli agricoltori',imp:()=>'le associazioni delle imprese'};
+const MOD={lav:'lo sciopero generale',dip:'lo sciopero di scuole e uffici',pen:'una grande manifestazione',pre:'lo sciopero',stu:'l’occupazione di scuole e università',agr:'il blocco delle strade con i trattori',imp:'la serrata dei negozi e delle fabbriche'};
 /* ---------- quanto fa male, e a chi ---------- */
 function dura(l,g0,k){k=k||1;const g=expandG(g0||l.g||{});let s=0,m=0,b=null;const gr=[];Object.entries(W).forEach(([k,w])=>{const v=-(g[k]||0)*w;if(v>.8){s+=v;gr.push(k)}if(v>m){m=v;b=k}});const i=-(g.imp||0);
  if(i>=6*k&&i>m)return {sev:i,chi:'imp',gr:['imp']};return s>=5.5*k&&m>=3.5*k?{sev:s,chi:b,gr:gr.sort((a,c)=>(g[a]||0)-(g[c]||0))}:null}
@@ -25647,7 +25652,7 @@ function parti(p){return [['Vai in piazza con loro',()=>{p.gr.slice(0,2).forEach
 /* le etichette restano quelle viste, anche dopo la scelta */
 const etichette=f=>{const p=S.pr208;if(!p)return [['Continua',()=>'']];const L=f(p),v=p.vo;return v&&p.vt===p.on?v.map((t,i)=>[t,(L.find(x=>x[0]===t)||L[i]||L[0])[1]]):L};
 const ev=(id,f,t,tx)=>GEV.push({id,cat:'eco',cond:()=>false,get t(){return t(S&&S.pr208||{n:'',chi:'lav'})},tx:()=>tx(S.pr208||{n:'',chi:'lav',gr:['lav']}),get ch(){return etichette(f)}});
-ev('pr208',scelte,p=>p.on>1?'Il Paese è fermo':'La protesta',p=>p.on>1?'La protesta contro '+p.n+' è cresciuta. '+cap(CHI[p.chi]())+' sono di nuovo in strada e le televisioni non parlano d’altro. Che cosa fai?':cap(CHI[p.chi]())+' proclamano '+MOD[p.chi]+' contro '+p.n+'. A perderci sono soprattutto '+p.gr.slice(0,2).map(gn).join(' e ')+'. Forza della protesta: '+Math.round(p.f)+' su 100.');
+ev('pr208',scelte,p=>p.on>1?'Il Paese è fermo':'La protesta',p=>p.on>1?'La protesta contro '+p.n+' è cresciuta. '+cap(CHI[p.chi]())+' sono di nuovo in strada e i giornali non parlano d’altro. Che cosa fai?':cap(CHI[p.chi]())+' proclamano '+MOD[p.chi]+' contro '+p.n+'. A perderci sono soprattutto '+duo(p.gr.slice(0,2).map(gn))+'. Forza della protesta: '+Math.round(p.f)+' su 100.');
 ev('pr208_o',parti,p=>'In piazza contro il governo',p=>cap(CHI[p.chi]())+' proclamano '+MOD[p.chi]+' contro '+p.n+(p.bil?'':', la riforma del governo')+'. Da che parte stai?');
 function mostra(id,f){const p=S.pr208;p.on++;p.vt=p.on;p.vo=f(p).map(x=>x[0]);if(S.modal)S.queue.push({kind:'evq',id,ek:id==='pr208'?'g':'o'});else openEvent(evById(id),id==='pr208'?'g':'o')}
 /* i tagli della manovra altrui: protesta chi perde di più */
@@ -25681,7 +25686,7 @@ GUIDE131.push(()=>[['Le proteste sulle riforme dure','Se una legge o la manovra 
    Anche i tuoi vogliono cambiare il testo. Serve soprattutto dove governi da solo, perché lì non ci sono alleati che emendano.
    Una corrente ascoltata vota compatta; una respinta ti lascia qualche voto contrario in aula e l'umore peggiora. */
 (function(){
-const cap=s=>s?s[0].toUpperCase()+s.slice(1):s,gn=g=>{const x=GROUPS.find(q=>q.id===g);return x?x.name.toLowerCase():g};
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s,gn=g=>{const x=GROUPS.find(q=>q.id===g);return x?x.name.toLowerCase().replace(/\biva\b/,'IVA'):g};
 const IX={e:0,s:1,v:2},vivi=()=>(S.cur||[]).filter(c=>c.g&&c.v&&(c.w||0)>.05);
 const solo=()=>!govPartners().some(p=>p!==S.me&&S.P[p]&&!S.P[p].np);
 /* quanto una legge va bene a una corrente: la sua gente, il suo tema, le sue idee */
@@ -25703,7 +25708,7 @@ function esito(ams,acc){let reb=0;ams.forEach((a,i)=>{if(!a.cor)return;const c=(
 /* dire sì all'opposizione ha un prezzo: il merito è anche suo, e nel tuo partito qualcuno mugugna */
 const PREZZO=.7;
 function merito(L,g){if(!L.length)return;const P=new Set();L.forEach(a=>[a.p,...(a.con||[]).slice(0,1)].forEach(p=>P.add(p)));P.forEach(p=>{const k=GROUPS.slice().sort((x,y)=>gAff(p,y.id)-gAff(p,x.id))[0];if(k)gm(p,k.id,.015);ch(p,.04)});S.unity=clamp(S.unity-PREZZO*L.length,0,100)}
-const chipOp=a=>a.op?`<span class="chip dn">merito anche a ${esc(pn(a.p))}</span>`:'';
+const chipOp=a=>a.op?`<span class="chip dn" style="white-space:normal">merito anche a ${esc(pn(a.p))}, meno unità nel tuo partito</span>`:'';
 const _pm=pipeClose;pipeClose=function(it){const L=it.ams.filter((a,i)=>a.op&&!a.cor&&it.acc[i]===true),r=_pm.apply(this,arguments);try{merito(L)}catch(e){console.log('209p',e.message)}return r};
 {const _bf=budgetFinal;budgetFinal=function(){const m=S.modal,L=m&&m.dem?m.dem.filter(a=>a.op&&!a.cor&&a.acc===true):[],b0=S.budgetT,r=_bf.apply(this,arguments);try{if(S.budgetT===S.t&&b0!==S.t)merito(L)}catch(e){console.log('209b',e.message)}return r}}
 const _pc=pipeClose;pipeClose=function(it){const a0={...it.acc},r=_pc.apply(this,arguments);try{if(it.ams.some(a=>a.cor)){const x=esito(it.ams,a0);it.r209=x;if(it.l)it.l.r209=x}}catch(e){console.log('209c',e.message)}return r};

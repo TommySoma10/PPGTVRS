@@ -11,7 +11,7 @@ const n2=v=>Math.abs(v).toFixed(2).replace('.',',');
 const vero=p=>!!(S.P[p]&&!S.P[p].np&&!S.P[p].abst&&p!=='TEC'&&(S.seats[p]||0)>0);
 const alleati=()=>[...new Set(govPartners())].filter(p=>p!==S.me&&p!==S.gov.pm&&vero(p));
 const fuori=()=>PIDS().filter(p=>p!==S.me&&p!==(S.gov&&S.gov.pm)&&govRole(p)<=0&&vero(p)).sort((a,b)=>(S.seats[b]||0)-(S.seats[a]||0));
-const gn=g=>{const x=GROUPS.find(q=>q.id===g);return x?x.name.toLowerCase():g};
+const gn=g=>{const x=GROUPS.find(q=>q.id===g);return x?x.name.toLowerCase().replace(/\biva\b/,'IVA'):g};
 /* ---------- 1. cambiare una voce senza perdere quello che il testo ha già guadagnato o ceduto per strada ---------- */
 function cambia(l,ch){const b=getLaw(l.id);if(!b||!l.em)return null;const em={...l.em},lv=ch.k==='lv'?ch.to:l.lv;if(ch.k!=='lv')em[ch.k]=ch.to;
  const A=composeLaw(b,l.lv,l.cls||[],l.em),B=composeLaw(b,lv,l.cls||[],em),o=JSON.parse(JSON.stringify(l));

@@ -6,7 +6,7 @@ window.MLD207=v=>mld(v);
 const E_=s=>esc(String(s)),n2=v=>Math.abs(v).toFixed(Math.abs(v)<.095?2:1).replace('.',','),n3=v=>Math.abs(v).toFixed(2).replace('.',',');
 /* sotto il decimo di miliardo non si scrive «0,0» */
 const mld=v=>{const t=window.MLD207(v);return /^0(,0)?(\s|\u00a0)/.test(t)?'meno di '+t.replace(/^0(,0)?/,'0,1'):t};
-const gn=g=>{const x=GROUPS.find(q=>q.id===g);return x?x.name.toLowerCase():g},elenco=L=>L.join(', ').replace(/, ([^,]*)$/,' e $1');
+const gn=g=>{const x=GROUPS.find(q=>q.id===g);return x?x.name.toLowerCase().replace(/\biva\b/,'IVA'):g},elenco=L=>L.join(', ').replace(/, ([^,]*)$/,' e $1');
 const nota=()=>S.rif207||(S.rif207={});
 const foto=()=>{const e=E();return {g:+(e.g||0).toFixed(2),u:+(e.u||0).toFixed(2),d:+(e.debt||0).toFixed(1)}};
 let nuovo=0;const _ng=newGame;newGame=function(){nuovo++;try{return _ng.apply(this,arguments)}finally{nuovo--}};
