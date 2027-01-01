@@ -34,7 +34,9 @@ function joinFx(k){const e=E();
  if(k==='nato'){initForeign();S.fp.us=clamp(S.fp.us+10,0,100);S.fp.ru=clamp(S.fp.ru-10,0,100);M().cost+=.08;S.intl.nato=1;logm('Adesione alla NATO: ombrello di sicurezza e maggiori spese militari.')}
  if(k==='wto'){S.intl.wto=1;e.dem+=1;logm('Adesione all’OMC.')}
  S.intl[k]=1;econDerived()}
+window.INTL92=()=>init();
 window.EXIT92=k=>{init();if(S.intl[k])exitFx(k)};
+window.APRI92=k=>{init();if(!S.intl[k]&&!S.intlPend)S.intlPend={kind:'join',k,due:tw()+ORG[k].quarters+(k==='eu'?4:0),start:tw(),est:null}};
 window.JOIN92=k=>{init();if(!S.intl[k])joinFx(k)};
 function startProc(kind,k){
  init();if(S.cap<2||S.intlPend)return;S.cap-=2;
@@ -54,6 +56,8 @@ function resolveProc(){const p=S.intlPend;if(!p)return;
   if(p.k==='eu'&&S.vetoParent){ok=false;why='lo Stato da cui ti sei separato pone il veto'}
   if(p.k==='eu'&&(e.def>3.2||e.debt>100)){ok=false;why='conti pubblici fuori dai parametri'}
   if(p.k==='euro'&&(e.def>3.2||e.debt>90||premium()>200)){ok=false;why='conti pubblici fuori dai parametri'}
+  /* in Islanda l'ultima parola sull'Unione è degli elettori */
+  if(ok&&p.k==='eu'&&CID()==='IS'&&window.SIEU187){const y=Math.max(.25,Math.min(.75,SIEU187()+.01+gauss()*.03));if(y<=.5){ok=false;why='al referendum il sì si ferma al '+Math.round(y*100)+'%'}}
   if(p.k==='nato'&&S.fp.us<45){ok=false;why='rapporti freddi con Washington'}
   if(ok){joinFx(p.k);openModal({kind:'msg',kick:'Politica estera',t:'Adesione approvata',tx:'Il Paese entra in: '+ORG[p.k].n+'.'})}
   else{openModal({kind:'msg',kick:'Politica estera',t:'Adesione respinta',tx:'La richiesta per '+ORG[p.k].n+' viene respinta: '+why+'.'});logm('Adesione a '+ORG[p.k].n+' respinta.')}}
