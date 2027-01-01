@@ -10,5 +10,6 @@ if(mag<tot*.75||gA<=gB)bad.push('Arcade non aiuta: '+mag+' su '+tot);
 /* al governo: solo Arcade e Facile hanno aiuti, e quelli di Facile sono gli stessi della v186 */
 if(Object.keys(LV194).sort().join()!=='arc,easy')bad.push('aiuti al governo anche in altri livelli');
 if(JSON.stringify(LV194.easy)!==JSON.stringify({su:7,st:.65,ri:.08,neg:.7,al:1,cap:0,sup:.7,man:1.8,bis:1}))bad.push('Facile toccato');
+const {arc:_x,...CB0}=CB155;if(JSON.stringify(CB0)!==JSON.stringify({easy:{att:1.6,p:4,w:16,g:-3},norm:{att:.8,p:4,w:5,g:-6},hard:{att:1,p:5,w:-1,g:-14}}))bad.push('alleati dopo il voto: toccato un altro livello');
 console.log('confronti',conf,'Arcade aiuta',mag,'su',tot,'in media',((gA-gB)/tot*100).toFixed(1),'punti',bad.join(' | '),'FALLITE '+bad.length);
 `);

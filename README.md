@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 186** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 187** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -698,6 +698,14 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Corretto anche nella storia italiana:** scegliendo di confluire in un altro partito la finestra si rompeva; e un partito senza seggi poteva chiudere dentro un partito che esiste in una sola regione.
 - **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.
+
+## v187 — Grandi riforme a tappe, quattro Paesi piccoli, Arcade che perdona
+
+- **Venti grandi riforme** (`more213.js`, motore in `more214.js`): fisco, età della pensione, sostegni, contratto unico, salari, scuola, sanità, carriere pubbliche, case, terreni, energia, azioni ai lavoratori, permessi, codici, treni e altre. Costano 3 punti di capitale; il voto le avvia al 20%, poi servono tre decreti in circa due anni. Ogni decreto si può fare in fretta, con cura, trattando o rinviando, e a metà strada c'è un bivio diverso per ogni riforma. Chi arriva dopo trova la riforma a metà e decide se finirla, fermarla o cancellarla; anche i governi degli altri le portano avanti. Si trovano in Economia e, con un riquadro loro, nella scheda Leggi.
+- **Lussemburgo, Islanda, Andorra e Malta** (`more210.js`, `more211.js`, `more215.js`): partiti, seggi con le regole vere (collegi lussemburghesi, seggi di livellamento islandesi, parrocchie andorrane, premio maltese), leggi già in vigore, 29 leggi proprie, 13 eventi propri, 49 città, nomi reali. Andorra usa l'euro ma non è nell'Unione e ha il limite di due mandati di fila; in Islanda sull'Unione europea decidono gli elettori. Non hanno ancora scenari storici né anni a scelta.
+- **Arcade più facile** (`more194.js`, `more155.js`, `more216.js`): al governo due punti in più a trimestre, errori che pesano meno di un terzo, alleati che avvisano prima di andarsene; in campagna i volontari recuperano parte del ritardo di chi gioca a istinto. Facile, Normale e Difficile non cambiano: `bots/prova-arcade.js` confronta le stesse partite cifra per cifra.
+- **Corretti**: la versione «di sinistra» e «di destra» della legge sulla sanità assumeva lo stesso numero di medici dell'Italia anche nei Paesi piccoli (ad Andorra costava il 39% del PIL); i vertici NATO arrivavano anche a chi non è nella NATO (Svizzera, Austria, Irlanda, Giappone); negli scontri con i territori il tribunale si chiamava «Corte costituzionale federale» in quasi tutti i Paesi.
+- Prove: `bots/prova-riforme.js`, `bots/prova-piccoli-stati.js`, `bots/prova-arcade.js`. Misure: `bots/misura-v187.txt`.
 
 ## v186 — Una sola imposta, manovra con emendamenti, riforme che si vedono, proteste
 

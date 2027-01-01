@@ -219,6 +219,16 @@ Fatto: le novità delle ultime versioni valgono anche da segretario e in carrier
 
 Il campione è piccolo: serve a vedere l'ordine, non le cifre. In città mancano ancora i piani degli altri leader: i testi parlano di governo nazionale e andrebbero riscritti.
 
+## Stato alla versione 187
+
+**Arcade**, 480 partite nuove, 40 per casella (tra parentesi la 186). Chi ragiona riesce nel 93-100% dei casi. Chi gioca discretamente: primo 93 (90), insegue 80 (70), medio 98 (85), piccolo 90 (23). Chi sceglie a caso: 78 (72), 63 (52), 48 (43), 90 (52). Al governo, 39 partite per stile: cade lo 0% (3) e il 5% di chi respinge tutto (18); gradimento a fine mandato 68-71 (62-65). Le quote di chi gioca a caso o discretamente sono quindi salite sopra la tabella approvata: era la richiesta.
+
+**Facile, Normale e Difficile non cambiano**: 480 partite di elezioni identiche alla 186 casella per casella. Al governo in Normale, su 130 partite, resta premier il 59% in tutte e due le versioni; a Facile 85 (92) e Difficile 46 (46) su 26 partite, scarti da caso.
+
+**Grandi riforme**: fatte con cura portano da 0 a 0,1 punti di crescita all'anno dopo sei anni e muovono il debito tra -5 e +3 punti (5 partite per riforma, indicativo). Fatte in fretta ne resta l'80%, rinviandole di continuo meno della metà.
+
+**Paesi piccoli**: con i voti veri dell'ultima elezione i seggi distano in media al massimo 3 da quelli reali. Limiti: nessuno scenario storico, nessun anno a scelta; scaglioni d'imposta, popolazione delle città, date di alcune leggi e successori dei leader vengono da conoscenza generale e non sono stati verificati su una fonte.
+
 ## Stato alla versione 186
 
 **Obiettivi**, 1.200 partite nuove, 100 per casella, con giocatori che trattano su leggi e manovra (tra parentesi la tabella): Facile grandi 73,5 (75), medi 64 (71), piccoli 65 (67); Normale 56,5 (58), 54 (50), 41 (42); Difficile 44,5 (42), 40 (33), 26 (25).
