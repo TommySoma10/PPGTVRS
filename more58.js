@@ -8,8 +8,8 @@ function mkCountry(id,o,tpl){
  UNION[id]=T.union;INDUS[id]=T.indus;FPBASE[id]=T.fp;TURN[id]=T.turn;EPSEATS[id]=T.ep;TAXS[id]=T.tax;PRISON[id]=T.prison;DEFB[id]=T.defb;
  CCN[id]=T.ccn;CCP[id]=T.ccp;RET_AGE[id]=T.ret;TOPR[id]=T.topr;UNIT[id]=T.unit;CONST_DEF[id]=T.cdef;CPROC_TXT[id]=T.cproc;SIZE_RULE[id]=T.size;ELOPT[id]=T.elopt||['pr3','pr5','misto','fptp'];
  if(PAR.salmin)PAR.salmin[id]=T.salmin;
- {const k=T.k,c=CALD[id];if(c){['coh','pens','poorHH','hh'].forEach(x=>{if(c[x]!=null)c[x]=+(c[x]*k).toFixed(3)});c.pAvg=T.pAvg;c.medNet=T.medNet;c.cons=T.cons}
-  const d=CAL2[id];if(d){d.pop=T.pop;['nu','fs','ap','vac','ele'].forEach(x=>{if(d[x]!=null)d[x]=+(d[x]*k).toFixed(2)})}}
+ {const k=T.k,c=CALD[id];if(c){['coh','pens','poorHH','hh'].forEach(x=>{if(c[x]!=null)c[x]=+(c[x]*k).toFixed(k<.03?6:3)});c.pAvg=T.pAvg;c.medNet=T.medNet;c.cons=T.cons}
+  const d=CAL2[id];if(d){d.pop=T.pop;['nu','fs','ap','vac','ele'].forEach(x=>{if(d[x]!=null)d[x]=+(d[x]*k).toFixed(k<.03?6:2)})}}
  LD[id]=o.ld;BASEC.push(id)}
 const LDK=(a,s,t,v,h,b)=>({age:a,sty:s,tr:t,val:v,home:h,bio:b});
 

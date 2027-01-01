@@ -174,7 +174,7 @@ Object.entries({dir:'ergostativo patrocinio',ist:'sorteggiocsm fondoeuropei rido
 /* ---------- 4. leggi nuove ---------- */
 const P=s=>{const e={g:{},pos:{}};(s||'').split(/\s+/).filter(Boolean).forEach(t=>{const m=t.match(/^([A-Za-z]+)([+-]?[.\d]+)$/);if(!m)return;const k=m[1],v=+m[2];if(k==='c')e.cost=v;else if(k==='r')e.rev=v;else if(/^(gp|un|pr|deb|spr)$/.test(k)){e.x=e.x||{};e.x[{gp:'gpot',un:'ustar',pr:'infl',deb:'debt',spr:'prem'}[k]]=v}else if(/^[esv]$/.test(k))e.pos[k]=v;else e.g[k]=v});return e};
 /* id | nome | tema | descrizione | effetti | dove e quando | voce > effetti / voce > effetti … */
-const T=window.LEGGI174;const WIN={};window.WIN174=WIN;let n=0;
+const T=window.LEGGI174+(window.LEGGI187||'');const WIN={};window.WIN174=WIN;let n=0;
 T.trim().split('\n').forEach(r=>{if(!r.trim()||r[0]==='#')return;const [id,name,cat,d,fx,wh,vo]=r.split('|').map(x=>x.trim());if(law(id)){miss.push('doppia '+id);return}
  const e=P(fx),l={id,name,cat,d,pos:e.pos,g:e.g};if(e.x)l.x=e.x;if(e.cost)l.cost=e.cost;if(e.rev)l.rev=e.rev;
  const w={};wh.split(' ').filter(Boolean).forEach(q=>{const m=q.match(/^(da|a|solo|non|fino)=(.+)$/);if(!m){miss.push(id+' '+q);return}

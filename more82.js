@@ -26,7 +26,7 @@ FL.US=R(0,0,30,20,'#fff')+[0,2,4,6,8,10,12].map(i=>R(0,i*20/13,30,20/13,'#b22234
 const flag=(k,h)=>FL[k]?`<svg class="pflag" viewBox="0 0 30 20" height="${h||14}" width="${(h||14)*1.5}" role="img" aria-label="Bandiera" style="vertical-align:-2px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.25)">${FL[k]}</svg>`:'';
 window.flagSVG=flag;
 // due colori sobri per paese: [principale, secondario]
-const PAL={RO:['#2a4a8a','#a8842a'],CZ:['#28508a','#a02a30'],NO:['#8f2438','#2b4470'],CH:['#a32a2a','#5f6b78'],IT:['#2f6b4f','#8c3b3b'],DE:['#8a2f2f','#8f7424'],ES:['#8f2f2f','#a8862a'],UK:['#1f3a68','#8f2f35'],GR:['#2a5d8f','#6b7f8f'],PT:['#2f6a4a','#8f3434'],FR:['#2a4a7f','#8f3b3b'],NL:['#9c3b2e','#2d4a7a'],PL:['#9a2f45','#5f6b78'],AT:['#9a3030','#5f6b78'],SE:['#1f5f86','#a98a28'],BE:['#8a6d1a','#8f3030'],IE:['#2f7a54','#b86b2e'],CA:['#a32a2a','#5f6b78'],JP:['#a8323a','#4a5560'],US:['#2b3f6e','#9a3030'],DK:['#a02a3a','#5f6b78'],FI:['#2a5a8f','#6b7a8a']};
+const PAL={LU:['#2b6f8a','#a03440'],IS:['#2a5088','#a33038'],AD:['#2f4a88','#a8842a'],MT:['#8f2b36','#5f6570'],RO:['#2a4a8a','#a8842a'],CZ:['#28508a','#a02a30'],NO:['#8f2438','#2b4470'],CH:['#a32a2a','#5f6b78'],IT:['#2f6b4f','#8c3b3b'],DE:['#8a2f2f','#8f7424'],ES:['#8f2f2f','#a8862a'],UK:['#1f3a68','#8f2f35'],GR:['#2a5d8f','#6b7f8f'],PT:['#2f6a4a','#8f3434'],FR:['#2a4a7f','#8f3b3b'],NL:['#9c3b2e','#2d4a7a'],PL:['#9a2f45','#5f6b78'],AT:['#9a3030','#5f6b78'],SE:['#1f5f86','#a98a28'],BE:['#8a6d1a','#8f3030'],IE:['#2f7a54','#b86b2e'],CA:['#a32a2a','#5f6b78'],JP:['#a8323a','#4a5560'],US:['#2b3f6e','#9a3030'],DK:['#a02a3a','#5f6b78'],FI:['#2a5a8f','#6b7a8a']};
 const DEF=['#2f5d7c','#6b7a8a'];
 const css=`
 html{--pc:${DEF[0]};--sc:${DEF[1]}}

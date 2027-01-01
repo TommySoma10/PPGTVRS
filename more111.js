@@ -13,7 +13,7 @@ const GOV={parl:{n:'Repubblica o monarchia parlamentare',s:'Parlamentare',d:'Il 
  pres:{n:'Presidenzialismo',s:'Presidenziale',d:'Il Presidente eletto guida il governo e non ha bisogno della fiducia.',inst:{head:'pres',premier:'parl',dir:false}},
  dir:{n:'Governo direttoriale',s:'Direttoriale',d:'Un collegio di sette membri dei quattro partiti maggiori, senza sfiducia.',inst:{head:'parl',premier:'parl',dir:true}}};
 const govNow=()=>{const c=S.const,h=(c.pend&&c.pend.head)||c.head,p=(c.pend&&c.pend.premier)||c.premier;return h==='pres'?'pres':h==='semi'?'semi':p==='direct'?'premier':c.dir?'dir':'parl'};
-const capoTx=()=>{const c=C_();if(S.regime&&S.regime!=='dem'&&c.tipo)return TIPI[c.tipo].capo;const g=govNow();return g==='pres'||g==='semi'?'Presidente eletto dai cittadini':c.mon?'Monarchia':g==='dir'?'Collegio direttoriale':'Repubblica con Presidente eletto dal Parlamento'};
+const capoTx=()=>{const c=C_();if(S.regime&&S.regime!=='dem'&&c.tipo)return TIPI[c.tipo].capo;const g=govNow();return g==='pres'||g==='semi'?'Presidente eletto dai cittadini':c.mon?'Monarchia':g==='dir'?'Collegio direttoriale':CID()==='AD'?'Coprincipato: il vescovo di Urgell e il Presidente francese':['IS','IE','FI','AT','PT','PL','RO'].includes(CID())||CID()==='CZ'&&YR0()>=2013?'Repubblica con Presidente eletto dai cittadini':'Repubblica con Presidente eletto dal Parlamento'};
 /* --- le riforme --- */
 function law(key){const [a,v]=key.split(':');const c=C_();
  const L={id:'C:f:'+key,ct:true,cap:2,pos:{},party:{},g:{},inst:{},fund:true};

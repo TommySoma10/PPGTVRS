@@ -1,0 +1,53 @@
+@LU
+LUX#Lussemburgo#137!27#0.2#Ville Haute|4|U|R;Gare|13|P|L;Bonnevoie|18|P|L;Limpertsberg|12|A|R;Belair|13|A|R;Merl|8|A|C;Kirchberg|9|R|C;Cents|7|R|R;Gasperich|13|R|C;Hollerich|8|U|L;Beggen|4|P|L;Cessange|6|S|C
+ESH#Esch-sur-Alzette#37!19#0.9#Centro|7|U|L;Brill|6|P|L;Lallange|7|S|C;Belval|5|R|C;Wobrecken|4|S|C;Grenz|3|I|L
+DIF#Differdange#30!19#0.6#Differdange centro|11|P|L;Niederkorn|9|S|C;Oberkorn|7|I|L;Lasauvage|1|C|L
+DUD#Dudelange#22!19#1.2#Centro|7|U|L;Burange|5|S|L;Italia|3|I|L;Budersberg|3|S|C
+PTG#Pétange#21!17#-0.1#Pétange|9|S|C;Rodange|7|I|L;Lamadelaine|4|S|C
+SAN#Sanem#19!17#0.7#Belvaux|8|S|L;Soleuvre|6|S|C;Ehlerange|2|C|C;Sanem|2|C|C
+HES#Hesperange#17!15#-0.6#Howald|6|R|C;Alzingen|4|S|C;Itzig|3|A|R;Fentange|3|S|R
+BET#Bettembourg#12!15#0.1#Bettembourg|7|S|C;Huncherange|1|C|C;Noertzange|1|C|C;Fennange|1|C|C
+SCF#Schifflange#12!15#0.8#Centro|6|S|L;Dumontshaff|1|C|C;Op Hudelen|3|S|C
+ETT#Ettelbruck#10!13#-0.1#Centro|5|U|C;Warken|2|C|C;Grentzingen|2|S|C
+DIE#Diekirch#7!13#0.3#Centro storico|3|U|C;Floss|1.5|S|C;Gilsdorf-Strada|1.5|S|C
+WIL#Wiltz#8!13#0.5#Città alta|3|U|C;Niederwiltz|3|I|L;Weidingen|1|C|C
+ECH#Echternach#6!11#-0.3#Centro abbaziale|3|U|R;Bassa Sûre|1.5|S|C;Manertchen|1|S|C
+GRE#Grevenmacher#5!11#-0.5#Mosella|2.5|U|R;Schorenshof|1.3|S|C;Ditgesbaach|1|S|C
+REM#Remich#4!11#-0.3#Lungofiume|2|U|R;Gewan|1|S|C;Buschland|0.8|C|C
+@IS
+RVK#Reykjavík#139!23#0.6#Miðborg|11|U|L;Vesturbær|17|U|L;Hlíðar|13|U|L;Laugardalur|17|S|L;Háaleiti-Bústaðir|15|S|C;Breiðholt|22|P|C;Árbær|12|S|C;Grafarvogur|18|S|R;Grafarholt-Úlfarsárdalur|8|R|C;Kjalarnes|1|C|R
+KOP#Kópavogur#40!11#-0.5#Kársnes|7|S|C;Digranes|10|S|C;Smárar|6|R|C;Lindir|6|R|R;Salir|5|R|R;Vatnsendi|6|A|R
+HAF#Hafnarfjörður#31!11#0.2#Miðbær|6|U|C;Hvaleyrarholt|6|S|L;Setberg|5|S|C;Ásland|4|R|C;Vellir|8|R|C
+AKU#Akureyri#20!11#0.1#Centro|4|U|L;Brekkan|7|S|C;Oddeyri|2|I|L;Glerárhverfi|7|S|C
+RNB#Reykjanesbær#24!11#-0.1#Keflavík|10|S|C;Njarðvík|7|S|C;Ásbrú|4|P|L;Hafnir|0.5|C|C
+GAR#Garðabær#20!11#-1.3#Miðbær|6|R|R;Flatir|3|A|R;Arnarnes|2|A|R;Urriðaholt|4|R|R;Álftanes|3|S|C
+MOS#Mosfellsbær#14!11#-0.4#Centro|5|S|C;Helgafell|3|R|C;Leirvogstunga|2|R|R;Reykjahverfi|1|C|C
+SEL#Selfoss (Árborg)#12!11#-0.3#Selfoss|9|S|C;Eyrarbakki|0.6|C|C;Stokkseyri|0.6|C|C
+AKR#Akranes#8!9#0.2#Centro|3|I|L;Jörundarholt|2|S|C;Skógarhverfi|2|R|C
+ISA#Ísafjörður#4!9#0.2#Eyri|2|U|C;Holtahverfi|1|S|C;Hnífsdalur|0.3|C|C;Flateyri|0.2|I|L
+VES#Vestmannaeyjar#4.6!9#-0.7#Porto|2|I|C;Nuovo lato del vulcano|1.4|S|R;Colli occidentali|1|S|R
+EGI#Egilsstaðir (Múlaþing)#5!11#-0.1#Egilsstaðir|2.6|S|C;Fellabær|0.5|S|C;Seyðisfjörður|0.7|C|L;Djúpivogur|0.4|C|C
+@AD
+ALV#Andorra la Vella#25!12#0.1#Centre històric|5|U|C;Santa Coloma|4|S|C;La Margineda|1|C|C;Prat de la Creu|6|U|C;Avinguda Tarragona|7|P|L
+ESE#Escaldes-Engordany#16!12#0.1#Escaldes|7|U|C;Engordany|5|P|L;Engolasters|0.5|A|R;Can Diumenge|3|S|C
+ENP#Encamp#13!12#0#Encamp|8|S|C;Vila|1|C|R;Les Bons|0.6|C|C;Pas de la Casa|3|P|L
+SJU#Sant Julià de Lòria#10!12#-0.5#Centre|6|U|C;Aixovall|1|S|C;Bixessarri|0.3|C|R;Aixirivall|0.8|A|R
+LMS#La Massana#12!12#-0.3#La Massana|5|S|C;Arinsal|2.3|S|C;Erts|1|C|C;Pal|0.4|C|R;Anyós|1.4|A|R
+OOR#Ordino#6!12#-0.6#Ordino|3.5|U|R;La Cortinada|0.9|C|R;Sornàs|0.5|C|C;El Serrat|0.3|C|R
+CNL#Canillo#6.5!12#-0.5#Canillo|3.4|U|C;Soldeu|1.1|S|C;El Tarter|1|S|C;Prats|0.2|C|R
+@MT
+VLT#La Valletta#5.2!9#0.4#Città alta|2|U|R;Mandraggio|1.3|P|L;Marina|1|U|L;Sant'Elmo|0.8|P|L
+BKR#Birkirkara#26!13#-0.3#Centro|9|U|C;Fleur-de-Lys|3|S|R;Swatar|4|S|C;San Ġwann Tas-Sriegaħ|4|S|C;Ta’ Paris|5|S|C
+SLM#Sliema#20!11#-1.4#Tigné|5|A|R;The Strand|6|U|R;Savoy|4|R|R;Qui-si-Sana|4|A|R
+SPB#San Pawl il-Baħar#33!13#0#Buġibba|12|P|C;Qawra|10|P|C;Burmarrad|3|C|C;Xemxija|3|S|C;Villaġġ|4|S|C
+MSD#Mosta#24!13#-0.2#Rotonda|8|U|C;Ta’ Mlit|5|S|C;Santa Margerita|5|S|C;Blata l-Għolja|4|S|C
+QOR#Qormi#18!11#0.9#San Ġorġ|8|S|L;San Bastjan|8|S|L;Ħandaq|1|I|L
+ZBB#Żabbar#17!11#1.1#Centro|8|S|L;San Leonardo|3|I|L;Bulebel|3|P|L;Buleben|3|S|L
+NXR#Naxxar#17!11#-0.9#Centro|7|U|R;San Pawl tat-Tarġa|4|A|R;Birguma|2|S|R;Baħar iċ-Ċagħaq|2|S|R
+PWL#Paola#9.5!9#1.1#Piazza|4|U|L;Għajn Dwieli|3|P|L;Corradino|2|I|L
+HMR#Ħamrun#11!9#0.5#San Gaetano|5|P|L;Immacolata|4|U|C;Blata l-Bajda|1|I|C
+RBT#Rabat#12!9#0#Centro|6|U|C;Tal-Virtù|2|A|R;Baħrija|1.5|C|C;Ħal Tartarni|1|S|C
+SGW#San Ġwann#15!11#-0.4#Kappara|4|A|R;Centro|7|S|C;Mensija|3|S|C
+MSC#Marsascala#16!11#0.6#Porto|7|S|L;Żonqor|4|S|L;San Tumas|4|S|C
+BGU#Birgu#2.5!9#1.5#Collacchio|1|U|L;Lungomare|0.8|R|C;Due Porte|0.7|P|L
+VGZ#Victoria (Gozo)#7.5!9#-0.3#Cittadella|1|U|R;Savina|3|U|C;San Ġorġ|3|S|C

@@ -1,7 +1,7 @@
 /* ===== v74: sistemi elettorali e istituzioni più fedeli, formazione dei governi con appoggi esterni ===== */
 (function(){
 const H=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
-const NOW=['IT','DE','ES','UK','GR','PT','FR','NL','PL','AT','SE','BE','IE','DK','FI','NO','CZ','RO','CA','JP','US'];
+const NOW=['IT','DE','ES','UK','GR','PT','FR','NL','PL','AT','SE','BE','IE','DK','FI','NO','CZ','RO','LU','IS','AD','MT','CA','JP','US'];
 
 /* ---------- 1. leggi elettorali corrette ---------- */
 ELAWS.at4={name:'Proporzionale con soglia nazionale del 4%',desc:'Entra in Parlamento chi supera il 4% dei voti a livello nazionale; i seggi sono ripartiti in proporzione.',uni:0,thr:.04,method:'hare',pr:'national'};
@@ -15,6 +15,10 @@ const setOpt=(id,first)=>{ELOPT[id]=[first,...(ELOPT[id]||[]).filter(k=>k!==firs
 const FIX={
  DK:{elaw:'dk2',thr:.02,rule:'negative',sys:'Proporzionale con soglia nazionale del 2% (Sainte-Laguë modificato). Il Primo Ministro non ha bisogno di un voto di fiducia: cade solo se il Folketing approva una mozione di sfiducia. Per questo i governi di minoranza sono comuni e i partiti piccoli pesano nelle trattative.'},
  FI:{elaw:'fi',thr:0,rule:'simple',sys:'Proporzionale D’Hondt in circoscrizioni senza soglia nazionale. Il Parlamento elegge il Primo Ministro e i governi sono coalizioni larghe di quattro o cinque partiti che governano tutta la legislatura. Il Presidente ha poteri soprattutto in politica estera.'},
+ LU:{elaw:'lu',thr:0,rule:'simple',sys:'Proporzionale in quattro circoscrizioni: Sud 23 seggi, Centro 21, Nord 9, Est 7, senza soglia. Votare è obbligatorio. Il Granduca incarica un formatore e il governo chiede la fiducia alla Camera. Nessun partito governa da solo: si fanno coalizioni di due o tre.'},
+ IS:{elaw:'is5',thr:.05,rule:'negative',sys:'Proporzionale in sei circoscrizioni, con nove seggi di compensazione per chi supera il 5% nel Paese. Il governo non ha bisogno di un voto di fiducia, ma cade se l’Althing approva la sfiducia. Il Presidente può mandare una legge a referendum: lo ha fatto sui debiti delle banche fallite.'},
+ AD:{elaw:'adp',thr:0,rule:'simple',sys:'Ventotto seggi: quattordici vanno alle sette parrocchie, due ciascuna, tutti alla lista più votata; quattordici si dividono in proporzione tra le liste nazionali sopra il 7% circa. Il Consiglio Generale elegge il capo del Governo con 15 voti, per non più di due mandati pieni. I capi di Stato sono due: il vescovo di Urgell e il Presidente francese.'},
+ MT:{elaw:'mtv',thr:0,rule:'simple',sys:'Voto trasferibile in tredici distretti da cinque seggi. Chi prende più voti tra i due grandi partiti ha la maggioranza, grazie ai seggi di correzione. Un terzo partito entra solo se in un distretto supera circa un sesto dei voti: dal 1962 non è più successo.'},
  RO:{elaw:'ro5',thr:.05,rule:'simple',sys:'Proporzionale con soglia del 5%, più 19 seggi riservati alle minoranze nazionali. Il Presidente, eletto dai cittadini, incarica il Primo ministro, che deve ottenere la fiducia del Parlamento. Il Parlamento si scioglie solo se boccia due governi in sessanta giorni.'},
  CZ:{elaw:'cz5',thr:.05,rule:'simple',sys:'Proporzionale in 14 regioni: entra solo chi supera il 5% nel Paese (8% per le alleanze di due partiti, 11% per quelle più grandi). Il Presidente, eletto dai cittadini, nomina il Primo ministro, che entro trenta giorni chiede la fiducia alla Camera. Per sfiduciare il governo servono 101 voti su 200; per sciogliere la Camera i tre quinti dei deputati.'},
  NO:{elaw:'nor',thr:0,rule:'negative',sys:'Proporzionale in 19 contee: 150 seggi si assegnano sul territorio e 19, detti di livellamento, riequilibrano il risultato tra i partiti sopra il 4%. Il governo non ha bisogno di un voto di fiducia: cade solo se lo Storting approva una mozione di sfiducia. Lo Storting resta in carica quattro anni e non si può sciogliere prima, quindi dopo una crisi nasce un altro governo senza votare.'},
@@ -29,7 +33,7 @@ const FIX={
 };
 NOW.forEach(id=>{const c=C[id];if(!c)return;const f=FIX[id];if(!f)return;Object.assign(c,f)});
 ['DK','FI'].forEach(b=>Object.keys(C).forEach(k=>{if(C[k].scen&&C[k].id===b){C[k].elaw=b==='DK'?'dk2':'fi';C[k].sys=ELAWS[C[k].elaw].name+'. '+ELAWS[C[k].elaw].desc}}));
-setOpt('RO','ro5');setOpt('CZ','cz5');setOpt('NO','nor');setOpt('DK','dk2');setOpt('FI','fi');setOpt('AT','at4');setOpt('SE','se4');setOpt('BE','be5');setOpt('IE','stv');setOpt('JP','jpm');
+setOpt('LU','lu');setOpt('IS','is5');setOpt('AD','adp');setOpt('MT','mtv');setOpt('RO','ro5');setOpt('CZ','cz5');setOpt('NO','nor');setOpt('DK','dk2');setOpt('FI','fi');setOpt('AT','at4');setOpt('SE','se4');setOpt('BE','be5');setOpt('IE','stv');setOpt('JP','jpm');
 /* sfiducia costruttiva: esiste solo in Germania, Spagna, Polonia e Belgio */
 ['FR','AT','IE','CA','JP','US'].forEach(k=>{if(CONST_DEF[k])CONST_DEF[k].constr=false});
 
@@ -52,12 +56,12 @@ window.trWinner=function(xs,elig){
  sc.forEach(s=>s.v*=Math.exp(gauss()*.05));sc.sort((a,b)=>b.v-a.v);return sc[0].i};
 
 /* ---------- 3. capo dello Stato ---------- */
-const HOS={RO:'Il Presidente della Romania',CZ:'Il Presidente della Repubblica',NO:'Il Re',CH:'Il Consiglio federale',IT:'Il Presidente della Repubblica',DE:'Il Presidente federale',ES:'Il Re',UK:'Il Re',GR:'Il Presidente della Repubblica',PT:'Il Presidente della Repubblica',FR:'Il Presidente della Repubblica',NL:'Il Re',PL:'Il Presidente della Repubblica',AT:'Il Presidente federale',SE:'Il Presidente del Parlamento',BE:'Il Re',IE:'Il Presidente della Repubblica',DK:'Il Re',FI:'Il Presidente della Repubblica',CA:'Il Governatore generale',JP:'L’Imperatore',US:'Il Presidente'};
+const HOS={LU:'Il Granduca',IS:'Il Presidente d’Islanda',AD:'I Coprincipi',MT:'Il Presidente di Malta',RO:'Il Presidente della Romania',CZ:'Il Presidente della Repubblica',NO:'Il Re',CH:'Il Consiglio federale',IT:'Il Presidente della Repubblica',DE:'Il Presidente federale',ES:'Il Re',UK:'Il Re',GR:'Il Presidente della Repubblica',PT:'Il Presidente della Repubblica',FR:'Il Presidente della Repubblica',NL:'Il Re',PL:'Il Presidente della Repubblica',AT:'Il Presidente federale',SE:'Il Presidente del Parlamento',BE:'Il Re',IE:'Il Presidente della Repubblica',DK:'Il Re',FI:'Il Presidente della Repubblica',CA:'Il Governatore generale',JP:'L’Imperatore',US:'Il Presidente'};
 window.hosU=()=>HOS[CID()]||'Il capo dello Stato';
 
 /* ---------- 4. cultura di governo per Paese ---------- */
 // mp: quanto pesa la mancanza di maggioranza; sup: propensione agli appoggi esterni; noise: varietà delle trattative
-const GOVC={RO:{mp:2,sup:.35,noise:6},CZ:{mp:2.4,sup:.12,noise:5},NO:{mp:.25,sup:.85,noise:6,cb:6},CH:{mp:0,sup:0,noise:0},DK:{mp:.25,sup:.85,noise:7,cb:7},FI:{mp:3.4,sup:.02,noise:4},SE:{mp:.22,sup:.85,noise:8,cb:9},PT:{mp:.3,sup:.8,noise:6},ES:{mp:.35,sup:.75,noise:6,cb:7},CA:{mp:.4,sup:.8,noise:6},IE:{mp:.75,sup:.55,noise:6},FR:{mp:.6,sup:.55,noise:6},
+const GOVC={LU:{mp:3.2,sup:.03,noise:5},IS:{mp:2.2,sup:.1,noise:7},AD:{mp:2,sup:.45,noise:5},MT:{mp:3,sup:.1,noise:3},RO:{mp:2,sup:.35,noise:6},CZ:{mp:2.4,sup:.12,noise:5},NO:{mp:.25,sup:.85,noise:6,cb:6},CH:{mp:0,sup:0,noise:0},DK:{mp:.25,sup:.85,noise:7,cb:7},FI:{mp:3.4,sup:.02,noise:4},SE:{mp:.22,sup:.85,noise:8,cb:9},PT:{mp:.3,sup:.8,noise:6},ES:{mp:.35,sup:.75,noise:6,cb:7},CA:{mp:.4,sup:.8,noise:6},IE:{mp:.75,sup:.55,noise:6},FR:{mp:.6,sup:.55,noise:6},
  NL:{mp:1.8,sup:.12,noise:6},JP:{mp:1.1,sup:.3,noise:5},IT:{mp:1.1,sup:.15,noise:6},UK:{mp:1.3,sup:.25,noise:4},DE:{mp:2.2,sup:.03,noise:5},AT:{mp:2.2,sup:.03,noise:5},BE:{mp:2.4,sup:.02,noise:5},GR:{mp:1.5,sup:.1,noise:4},PL:{mp:1.8,sup:.08,noise:5},US:{mp:0,sup:0,noise:0}};
 const gc=()=>Object.assign({cb:3},GOVC[CID()]||{mp:1,sup:.1,noise:4});
 // partiti che non entrano mai nel gabinetto ma possono sostenerlo dall'esterno

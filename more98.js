@@ -230,6 +230,74 @@ BLD.NO=[
 ['Agevolazioni per Nord Troms e Finnmark','inf','Tasse più basse e sconto sui prestiti di studio per chi ci vive.',1990,0,-1,0,1,-.05,0,{rur:-3,stu:-1,dip:-1}],
 ['Dazi e sostegni all’agricoltura','eco','Prezzi e aiuti si trattano ogni anno con le associazioni dei contadini.',1950,0,-1,1,4,-.3,0,{agr:-9,rur:-5,cet:1,imp:1}]
 ];
+BLD.LU=[
+['Cassa nazionale della salute','soc','Una sola cassa rimborsa visite, ospedali e medicine a residenti e lavoratori che arrivano ogni giorno dai Paesi vicini.',2009,0,-3,0,0,-1.5,0,{pen:-6,lav:-6,pre:-5,gio:-2,imp:1}],
+['Pensione pubblica a 65 anni','soc','Con quarant’anni di contributi si può uscire a 60, o a 57. I contributi sono divisi in tre parti uguali tra lavoratore, impresa e Stato.',1987,0,-4,0,0,-1.4,0,{pen:-9,lav:-5,dip:-3,imp:2}],
+['Riforma delle pensioni del 2025','lav','Contributi più alti di un punto e qualche mese di lavoro in più per chi vuole uscire presto: è il compromesso dopo le proteste.',2026,0,1,0,0,.1,-.4,{lav:4,pen:1,imp:2,gio:-2}],
+['Segreto bancario abolito per i non residenti','eco','Dal 2015 le banche comunicano in automatico i conti degli stranieri ai loro Paesi.',2015,0,-2,0,-3,0,0,{imp:1,cet:-2,stu:-3,lav:-1}],
+['Regole sui fondi d’investimento','eco','Il Paese è il primo centro europeo dei fondi: la legge del 2010 ne fissa controlli e vantaggi.',2010,0,4,-1,-2,0,-1.2,{imp:-7,cet:-4,dip:-2,stu:1}],
+['Imposta annuale sui fondi','eco','Un prelievo minimo sul patrimonio dei fondi, che da solo porta all’erario oltre un miliardo.',1988,0,-1,0,0,0,-1.2,{imp:3,lav:-3,pen:-2,dip:-2}],
+['Tassazione per classi di famiglia','eco','Sposati e vedovi pagano meno di chi vive solo. Il governo vuole passare a una classe unica.',1967,0,1,3,0,0,.3,{cet:-3,pen:-2,gio:3,stu:2}],
+['Voto obbligatorio','ist','I cittadini sotto i 75 anni devono votare, sia alle politiche sia alle comunali.',1919,0,-1,1,0,0,0,{pen:-2,lav:-1,gio:1,cet:1}],
+['Scuola in tre lingue','ist','Si impara a leggere in tedesco, si passa al francese e si parla lussemburghese.',1912,0,0,-1,2,0,0,{stu:-3,pen:-2,rur:-2}],
+['Uscita dalla religione a scuola','ist','Un corso comune di vita e società ha sostituito l’ora di religione.',2016,0,-1,-4,0,0,0,{stu:-3,gio:-2,cet:-2,pen:1}],
+['Interruzione di gravidanza nelle prime dodici settimane','dir','Dal 2014 non serve più un colloquio obbligatorio; dal 2025 nemmeno i tre giorni di attesa.',2014,0,0,-5,0,0,0,{gio:-4,stu:-4,cet:-3,pen:1}],
+['Cannabis coltivata in casa','dir','Quattro piante per famiglia, per uso personale.',2023,0,0,-5,0,0,0,{gio:-3,stu:-2,pen:2,rur:1}],
+['Patto per la casa con i comuni','soc','Lo Stato paga i comuni che costruiscono alloggi a prezzo calmierato.',2021,0,-3,0,0,-.2,0,{gio:-4,lav:-3,pre:-3,cet:-1}],
+['Fondo per il clima e l’energia','amb','Finanzia pompe di calore, pannelli solari e piste ciclabili con una parte dell’imposta sui carburanti.',2020,0,-2,-1,-1,-.25,0,{stu:-3,gio:-3,cet:-1}],
+['Accordi fiscali per i lavoratori frontalieri','lav','Duecentotrentamila persone entrano ogni giorno da Francia, Belgio e Germania: pagano le tasse qui.',1970,0,2,-1,-3,0,-1.5,{imp:-8,lav:-3,cet:-3}]
+];
+BLD.IS=[
+['Quote di pesca trasferibili','eco','Ogni nave ha una quota del pescato che si può vendere o affittare. Ha salvato il merluzzo e creato alcune grandi ricchezze.',1990,0,5,0,1,0,0,{imp:-6,cet:-2,rur:3,lav:3,pre:2}],
+['Canone di pesca','eco','Chi pesca paga allo Stato una parte dei profitti: dal 2026 si calcola sui prezzi veri di mercato.',2012,0,-4,0,0,0,-.35,{imp:5,lav:-4,pre:-3,stu:-2,rur:0}],
+['Accordo sullo Spazio economico europeo','eco','Mercato unico senza entrare nell’Unione: pesca e agricoltura restano fuori, molte regole europee valgono anche qui.',1994,0,1,-1,-3,0,0,{imp:-6,cet:-4,stu:-4,rur:2,agr:2}],
+['Sanità pubblica per tutti','soc','Ospedali dello Stato e centri di salute, con un tetto mensile a quanto paga il malato.',1990,0,-3,0,0,-1.5,0,{pen:-7,lav:-5,pre:-5,gio:-3,imp:1}],
+['Pensione di base pubblica','soc','Un assegno dello Stato che scende al crescere della pensione del proprio fondo.',1947,0,-3,0,0,-1,0,{pen:-8,pre:-4,lav:-2}],
+['Prestiti agli studenti con sconto a chi si laurea','soc','Chi finisce in tempo si vede cancellare il trenta per cento del debito.',2020,0,-2,-1,0,-.06,0,{stu:-6,gio:-3,cet:-1}],
+['Parità di paga certificata','lav','Le imprese con più di venticinque dipendenti devono dimostrare che uomini e donne sono pagati allo stesso modo.',2018,0,-3,-4,0,0,0,{lav:-2,stu:-3,gio:-2,cet:-1,imp:2}],
+['Interruzione di gravidanza fino alla ventiduesima settimana','dir','Dal 2019 decide la donna, senza commissioni.',2019,0,0,-5,0,0,0,{gio:-4,stu:-4,cet:-3,pen:1}],
+['Divieto di locali di spogliarello','dir','Nessuno può guadagnare sulla nudità dei dipendenti.',2010,0,-1,1,0,0,0,{stu:-1,gio:-1,cet:-1}],
+['Monopolio pubblico sugli alcolici (Vínbúðin)','soc','Vino, birra e superalcolici si comprano solo nei negozi dello Stato.',1961,0,-1,2,0,0,-.05,{gio:3,imp:3,cet:1,pen:-2}],
+['Terra agli islandesi','ist','Chi viene da fuori dello Spazio economico europeo ha bisogno di un permesso per comprare terreni.',1966,0,0,1,4,0,0,{rur:-4,agr:-4,imp:2}],
+['Nessun esercito','sic','Il Paese non ha forze armate: la difesa è affidata alla NATO e a un accordo del 1951 con gli Stati Uniti; ci pensa la guardia costiera.',1951,0,-1,-2,-1,.8,0,{stu:-4,gio:-3,lav:-2,pen:-1,imp:0}],
+['Impianti geotermici e idroelettrici pubblici','amb','Quasi tutta l’elettricità e il riscaldamento vengono da acqua e vapore, con aziende dello Stato e dei comuni.',1965,0,-3,0,2,0,-.3,{lav:-3,rur:-3,pen:-3,stu:-2,imp:3}],
+['Caccia alla balena con quote','amb','Il governo decide ogni anno se e quante balene si possono uccidere.',2006,0,1,1,3,0,0,{rur:-3,lav:-1,stu:4,gio:4,cet:1}],
+['Procuratore speciale per i reati finanziari','sic','Dopo il crollo del 2008 ha mandato in carcere decine di banchieri.',2009,0,-3,-1,-1,-.02,0,{lav:-4,pre:-3,stu:-3,cet:-2,imp:1}]
+];
+BLD.AD=[
+['Cassa andorrana di sicurezza sociale (CASS)','soc','Rimborsa il 75% delle visite e il 90% degli ospedali, e paga le pensioni.',1968,0,-3,0,0,-1.4,0,{pen:-8,lav:-6,pre:-5,imp:1}],
+['Imposta sul reddito al 10%','eco','Arrivata nel 2015: fino a ventiquattromila euro non si paga niente, poi il 5 e al massimo il 10%.',2015,0,2,0,0,0,-1.2,{imp:3,cet:3,lav:-2,pen:-2,dip:-2}],
+['Imposta sui consumi (IGI) al 4,5%','eco','La più bassa d’Europa: è il motivo per cui si viene a fare compere.',2013,0,3,0,0,0,-4,{imp:4,pre:3,lav:2,pen:-4,dip:-5}],
+['Imposta sulle società al 10%','eco','Dal 2012 anche le imprese pagano; prima non esisteva.',2012,0,3,0,-1,0,-2,{imp:5,lav:-4,dip:-4,pen:-3}],
+['Scambio automatico dei dati bancari','eco','Dal 2018 il segreto bancario non vale più verso gli altri Paesi.',2018,0,-2,0,-3,0,0,{imp:2,cet:-2,stu:-3}],
+['Accordo monetario con l’Unione europea','eco','L’euro è la moneta ufficiale dal 2011, con il diritto di coniare un po’ di monete.',2011,0,1,0,-4,0,0,{imp:-7,cet:-5,pen:-3}],
+['Unione doganale con l’Europa','eco','Dal 1991 i prodotti industriali circolano senza dazi.',1991,0,2,0,-3,0,0,{imp:-7,cet:-4,lav:-3}],
+['Residenza per chi non lavora','eco','Ricchi e pensionati stranieri si stabiliscono qui se investono una somma nel Paese.',2012,0,5,0,-2,0,-.25,{imp:-4,gio:3,lav:3,pre:3}],
+['Limite alle case comprate dagli stranieri','soc','Dal 2024 chi viene da fuori paga un’imposta, e non può comprare quanti appartamenti vuole.',2024,0,-3,0,4,0,-.12,{gio:-5,lav:-4,pre:-4,imp:3}],
+['Interruzione di gravidanza vietata','dir','È reato in ogni caso. Il vescovo di Urgell, uno dei due capi di Stato, ha detto che se cambiasse lascerebbe.',1990,0,0,7,0,0,0,{gio:5,stu:5,cet:3,lav:2,pen:-3,rur:-3}],
+['Cittadinanza dopo vent’anni','ist','Chi arriva da adulto deve vivere qui vent’anni e rinunciare all’altro passaporto.',1995,0,0,4,5,0,0,{rur:-3,pen:-3,lav:3,gio:3,pre:2}],
+['Tre scuole pubbliche: andorrana, spagnola e francese','ist','Ogni famiglia sceglie il sistema; Madrid e Parigi pagano i loro insegnanti.',1982,0,-1,-1,-3,.9,0,{cet:-4,stu:-3,gio:-3,lav:-3}],
+['Comuni con poteri propri','ist','Le sette parrocchie gestiscono terre, acqua e piste da sci, e si dividono una quota delle imposte.',1993,0,0,0,2,0,0,{rur:-5,agr:-4,cet:-1}],
+['Sindacati e sciopero regolati','lav','Dal 2018 lo sciopero è un diritto scritto in una legge.',2018,0,-3,-1,0,0,0,{lav:-5,dip:-3,imp:3}],
+['Coltivazione del tabacco sostenuta','eco','Un antico accordo: i fabbricanti comprano il raccolto delle famiglie a un prezzo fissato.',1950,0,-1,2,4,0,0,{agr:-8,rur:-3,stu:1}]
+];
+BLD.MT=[
+['Sanità pubblica gratuita','soc','Ospedali e medici di base senza pagare; le medicine gratis per i malati cronici.',1956,0,-4,0,0,-1.5,0,{pen:-8,lav:-6,pre:-6,gio:-2,imp:1}],
+['Pensione di Stato a 65 anni','soc','I contributi settimanali di dipendente, impresa e Stato danno una pensione fino a due terzi della paga.',2007,0,-3,0,0,-1.3,0,{pen:-9,lav:-5,dip:-2,imp:1}],
+['Imposta sulle società con rimborso agli azionisti','eco','L’aliquota è del 35%, ma i soci stranieri se ne fanno restituire gran parte: in pratica pagano circa il 5%.',2007,0,6,0,-2,0,-1.6,{imp:-8,cet:-2,lav:2,stu:3}],
+['Licenze per il gioco online','eco','Malta è stata la prima in Europa a regolarlo: vale quasi un decimo dell’economia.',2004,0,5,-1,-1,0,-.5,{imp:-7,gio:-2,cet:-2,pen:1,stu:1}],
+['Cittadinanza per merito','ist','Nel 2025 la Corte europea ha vietato la vendita dei passaporti: ora la cittadinanza si dà solo per servizi eccezionali.',2025,0,1,0,-1,0,-.05,{stu:2,cet:1,imp:-1}],
+['Prezzi dell’energia bloccati','eco','Dal 2022 bollette e carburanti non aumentano: la differenza la paga lo Stato.',2022,0,-4,1,2,-.7,0,{pen:-7,lav:-7,pre:-7,imp:-4,cet:-3}],
+['Divorzio','dir','Dal 2011, dopo un referendum, si può divorziare. Basta un breve periodo di separazione.',2011,0,0,-4,0,0,0,{gio:-3,stu:-3,cet:-3,pen:1,rur:1}],
+['Interruzione di gravidanza vietata','dir','È ammessa solo se la donna rischia la vita, dopo il parere di tre medici.',1981,0,0,7,1,0,0,{gio:3,stu:4,cet:1,pen:-5,rur:-4,lav:-2}],
+['Cannabis per uso personale','dir','Dal 2021, primo Paese dell’Unione, si possono tenere sette grammi e associarsi per coltivarla.',2021,0,0,-5,0,0,0,{gio:-3,stu:-3,pen:2,rur:1}],
+['Neutralità nella Costituzione','ist','Niente basi straniere e nessuna alleanza militare.',1987,0,-1,0,4,0,0,{lav:-3,stu:-2,pen:-3,imp:1}],
+['Procuratore generale separato dall’accusa','ist','Dopo l’omicidio della giornalista Caruana Galizia l’ufficio che difendeva il governo non decide più chi processare.',2020,0,0,-2,-2,.01,0,{stu:-4,cet:-4,gio:-2}],
+['Ministero per Gozo','ist','L’isola minore ha un ministro suo e una parte dei fondi europei.',1987,0,-1,0,1,-.06,0,{rur:-5,agr:-3}],
+['Uccellagione in primavera con deroga','amb','Si caccia la tortora e la quaglia per pochi giorni: nel 2015 un referendum lo ha confermato per un soffio.',2009,0,1,3,4,0,0,{rur:-5,agr:-3,lav:-1,stu:4,gio:4,cet:2}],
+['Massimo di sette piani e zone di altezza','inf','Il piano urbanistico dice dove si può costruire in alto; le deroghe sono tante.',2006,0,-1,0,0,0,0,{imp:3,stu:-4,cet:-3,gio:-2}],
+['Doppia pensione di reversibilità','soc','Il coniuge superstite che lavora può cumulare pensione e salario.',2022,0,-3,1,0,-.1,0,{pen:-5,lav:-2}]
+];
 BLD.CH=[
 ['Assicurazione vecchiaia e superstiti (AVS)','lav','Pensione pubblica di base per tutti, pagata con contributi e imposte.',1948,0,-3,0,0,.6,0,{pen:-10,lav:-4}],
 ['Assicurazione malattia obbligatoria (LAMal)','soc','Ogni residente deve assicurarsi; i premi si pagano a testa, con aiuti ai redditi bassi.',1996,0,-1,0,0,.4,0,{pen:-4,pre:-3}],

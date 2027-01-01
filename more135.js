@@ -44,10 +44,11 @@ const NOW={
  SE:{k:10,rate:11,sym:'kr',word:'corone',name:'Corona svedese',bc:'Riksbank'},
  DK:{k:7.5,rate:7.46,sym:'kr',word:'corone',name:'Corona danese',bc:'Banca nazionale danese'},
  RO:{k:5.1,rate:5.1,sym:'lei',word:'lei',name:'Leu romeno',bc:'Banca nazionale romena'},
+ IS:{k:150,rate:145,sym:'kr',word:'corone',name:'Corona islandese',bc:'Banca centrale d’Islanda'},
  CZ:{k:24,rate:24.2,sym:'Kč',word:'corone',name:'Corona ceca',bc:'Banca nazionale ceca'},
  NO:{k:10,rate:11.6,sym:'kr',word:'corone',name:'Corona norvegese',bc:'Norges Bank'},
  PL:{k:4,rate:4.25,sym:'zł',word:'złoty',name:'Złoty',bc:'Banca nazionale polacca',sub:'grosz'}};
-const BANK={UK:'Bank of England',US:'Federal Reserve',CA:'Banca del Canada',CH:'Banca nazionale svizzera',IT:'Banca d’Italia',DE:'Bundesbank',FR:'Banca di Francia',ES:'Banca di Spagna',PT:'Banca del Portogallo',GR:'Banca di Grecia',NL:'Banca centrale olandese',AT:'Banca nazionale austriaca',BE:'Banca nazionale del Belgio',IE:'Banca centrale d’Irlanda',FI:'Banca di Finlandia'};
+const BANK={LU:'Banca centrale del Lussemburgo',AD:'Autorità finanziaria andorrana',MT:'Banca centrale di Malta',UK:'Bank of England',US:'Federal Reserve',CA:'Banca del Canada',CH:'Banca nazionale svizzera',IT:'Banca d’Italia',DE:'Bundesbank',FR:'Banca di Francia',ES:'Banca di Spagna',PT:'Banca del Portogallo',GR:'Banca di Grecia',NL:'Banca centrale olandese',AT:'Banca nazionale austriaca',BE:'Banca nazionale del Belgio',IE:'Banca centrale d’Irlanda',FI:'Banca di Finlandia'};
 const WORD={'$':'dollari','C$':'dollari','£':'sterline','CHF':'franchi','₤':'lire','DM':'marchi','FF':'franchi','Pta':'pesete','₯':'dracme','Esc':'escudos','ƒ':'fiorini','öS':'scellini','FB':'franchi','IR£':'sterline','mk':'marchi','€':'euro'};
 const ONE={dollari:'un dollaro',sterline:'una sterlina',franchi:'un franco',lire:'una lira',marchi:'un marco',pesete:'una peseta',dracme:'una dracma',escudos:'un escudo',euro:'un euro',lei:'un leu'};
 const SUB={'£':'pence','IR£':'pence'};
@@ -66,6 +67,10 @@ const REAL={
  US:{rent:[1500,45,.05],wage:['h',24,160],smoke:[9.5,28,.1],vat:[7,2]},
  DK:{rent:[900,1.5,.03],wage:['h',31,2.9],smoke:[8,.7,.3],vat:[25,9.5]},
  FI:{rent:[750,1.1,.03],wage:['h',20,2.4],smoke:[10.5,.55,.35],vat:[25.5,9.2]},
+ LU:{rent:[1700,.085,.04],wage:['m',4900,.5],smoke:[6.2,.13,1.4],vat:[17,6]},
+ IS:{rent:[1700,.035,.05],wage:['m',5100,.2],smoke:[13,.025,.25],vat:[24,8.3]},
+ AD:{rent:[950,.02,.08],wage:['m',2050,.045],smoke:[4.6,.018,1.2],vat:[4.5,4.9]},
+ MT:{rent:[900,.05,.05],wage:['m',1830,.3],smoke:[7,.1,.5],vat:[18,6.6]},
  RO:{rent:[430,.35,.05],wage:['m',1500,5],smoke:[5.3,3.6,.95],vat:[21,7.4]},
  CZ:{rent:[650,.95,.05],wage:['m',1880,4.3],smoke:[6.3,2,.75],vat:[21,7.6]},
  NO:{rent:[1050,.6,.04],wage:['h',34,2.7],smoke:[14,.35,.1],vat:[25,8.2]},
