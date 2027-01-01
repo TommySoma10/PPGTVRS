@@ -24,7 +24,8 @@ function windows(){let g=0;const seen={};
   let B=btns(h).filter(b=>!NAV.has(b.a));if(m.kind==='sfida'&&!m.res)X.sfide++;if(m.kind==='segm'&&m.k!=='res')X.sfide++;
   if(m.kind==='event'&&m.res==null&&B.length>1)B=B.filter(b=>b.a!=='mclose');
   const s0=sig();const key=b=>s0+b.a+b.v;let P=B.filter(b=>(seen[key(b)]||0)<1);
-  if(k==='manovra'){const d=B.find(b=>b.a==='bdem'&&/:1$/.test(b.v||'')&&!seen['d'+b.v]);if(d&&st!=='impopolare'){seen['d'+d.v]=1;P=[d]}else{const v=B.filter(b=>b.a==='bvote');P=v.length?[v[v.length-1].t.includes('non passa')||S.cap<3?v[0]:v[v.length-1]]:B.filter(b=>b.a==='mclose')}}
+  if(k==='manovra'&&TR()!=='vecchio'&&m.dem){trattaMan(m);P=B.filter(b=>b.a==='bvote');P=P.length?[P[P.length-1].t.includes('non passa')||S.cap<3?P[0]:P[P.length-1]]:B.filter(b=>b.a==='mclose')}
+  else if(k==='manovra'){const d=B.find(b=>b.a==='bdem'&&/:1$/.test(b.v||'')&&!seen['d'+b.v]);if(d&&st!=='impopolare'){seen['d'+d.v]=1;P=[d]}else{const v=B.filter(b=>b.a==='bvote');P=v.length?[v[v.length-1].t.includes('non passa')||S.cap<3?v[0]:v[v.length-1]]:B.filter(b=>b.a==='mclose')}}
   if(k==='squad'){const c=B.filter(b=>/conferma|giur|procedi|forma/i.test(b.t));if(c.length)P=c}
   if(k==='sfida'&&!m.res){const w=st==='impopolare'||st==='ripetitivo'?'cong':'vice';P=B.filter(b=>(b.v||'')===w).concat(P)}
   if(k==='conto')X.conti=(X.conti||0)+1;if(k==='msg'&&m.t==='Impegno mancato')X.rotti=(X.rotti||0)+1;
@@ -46,15 +47,28 @@ function windows(){let g=0;const seen={};
   else if(smart&&P.length<=6&&['event','story','arc123','colpo126','att144','sf144','scena129','conflitto','inchiesta','mozione','comunali','mid','council','crisis','tv','debate','hotpass','cons'].includes(k)){let best=-99;P.forEach(q=>{const v=tryAct(q);if(v>best){best=v;b=q}})}
   else b=P[Math.floor(Math.random()*P.length)];
   if(!b)b=P[0];
+  if(m.id==='pr208'||m.id==='pr208_o'){if(m.res==null)conta(m.id+':'+b.t.replace(/[:(].*/,'').slice(0,28))}
   seen[key(b)]=(seen[key(b)]||0)+1;X.win++;try{act(b.a,b.v)}catch(e){X.err.push(k+' '+b.a+': '+e.message);popModal()}
  }
  if(S.modal&&S.screen!=='over'){X.unans++;X.unk.push('ciclo '+S.modal.kind);popModal()}}
 const avail=()=>LAWS.filter(l=>lawAvail(l)&&!l.ct&&!l.br&&!S.passed.includes(l.id)&&!S.blocked[l.id]&&l.g&&!(S.pipe||[]).some(x=>x.id===l.id||(x.l0&&x.l0.id===l.id)));
 const passes=l=>{try{return voteLaw(l,S.me).pass}catch(e){return false}};
 function law(filter,sort){if(S.cap<1||(S.pipe||[]).length>=3)return false;const c=avail().filter(filter).sort(sort).slice(0,12).find(passes);if(!c)return false;S.cap--;try{pipeEnter(draftOf(c.id))}catch(e){X.err.push('legge '+c.id+': '+e.message)}windows();return true}
+/* come si tratta in commissione e sulla manovra. JOB.com: vecchio = come prima della 186, tratta = emendamento per emendamento, si, no, caso */
+const TR=()=>typeof COMM204==='undefined'?'vecchio':JOB.com||'vecchio',conta=(k,n)=>{X.tr=X.tr||{};X.tr[k]=(X.tr[k]||0)+(n==null?1:n)};
+/* quanto vale un testo per chi governa: passa? piace? costa? */
+const vale=l=>{let y=-20;try{const v=voteLaw(l,null,{prev:true});y=(v.pass?20:0)+clamp((v.ch[0].yes-v.ch[0].no)/CO().seats*40,-12,6)}catch(e){}return y+val(l)*3-cost(l)*(E().def>3?14:7)+(l.x&&l.x.gpot||0)*12};
+function tratta204(it){if(it.bot)return;it.bot=1;const T=TR();conta('leggi');if(T==='no'){it.ams.forEach((a,i)=>{act('em204',it.id+':'+i+':no');conta('no')});return}
+ if(T==='si'||T==='caso'){it.ams.forEach((a,i)=>{const o=T==='si'?'si':['si','no','odg'][Math.floor(Math.random()*3)];act('em204',it.id+':'+i+':'+o);conta(o)});return}
+ it.acc={};let u=vale(pipeLaw(it));const u0=u;it.ams.forEach((a,i)=>{const k={...it.acc};act('em204',it.id+':'+i+':si');const w=vale(pipeLaw(it)),p=a.cor?(S.unity<62?4:2):a.rossa?4:a.op?0:(S.gov.psat[a.p]??60)<50?2.5:1;if(w+p>u){u=w;conta('si')}else{it.acc=k;if(a.cor||!a.op){act('em204',it.id+':'+i+':odg');conta('odg')}else{act('em204',it.id+':'+i+':no');conta('no')}}});conta('guadagno',u-u0)}
+function trattaMan(m){if(m.bot)return;m.bot=1;const T=TR();conta('manovre');m.dem.forEach((x,i)=>{let o;if(T==='no')o='0';else if(T==='si')o='1';else if(T==='caso')o=['1','0','odg'][Math.floor(Math.random()*3)];else{const v=()=>{const b=budgetPreview(budgetWithDem(m));return -(E().def>2.5?b.defChange*9:b.defChange*4)};const a=v();act('bdem',i+':1');const g=MAN206.gru(MAN206.righe(x)),P=pop(),u=v()-a+GROUPS.reduce((q,z)=>q+(g[z.id]||0)*(P[z.id]||0),0)*3+(x.cor?(S.unity<62?1.2:.5):x.rossa?1.5:x.op?-.1:.4);o=u>0?'1':x.op?'0':'odg'}act('bdem',i+':'+o);conta(o==='1'?'msi':o==='0'?'mno':'modg')})}
+/* dall'opposizione: un emendamento ai testi degli altri, se ha buone probabilità */
+function emenda(){if(TR()==='vecchio'||TR()==='no'||S.cap<1)return;const min=TR()==='tratta'?.45:0;
+ for(const it of (S.apipe||[])){if(it.pm!==S.gov.pm||(it.done&&it.done.amend))continue;let L=[];try{L=COMM204.mie(it)}catch(e){X.err.push('mie '+e.message)}let b=-1;L.forEach((x,i)=>{if(x.p>=min&&(b<0||x.p>L[b].p))b=i});if(b>=0){act('ae204',it.id+':'+b);conta('miei');if((it.mio204||[]).some(x=>x.ok))conta('mieiok');return}}
+ const m=S.man206;if(m&&!m.ok&&m.t===S.t&&!m.n){const L=MAN206.mie(m);let b=-1;L.forEach((x,i)=>{if(x.p>=min&&(b<0||x.p>L[b].p))b=i});if(b>=0){act('ma206',''+b);conta('mman');if(m.mio.some(x=>x.ok))conta('mmanok')}}}
 /* pulsante della commissione: sceglie sempre, come farebbe una persona */
-function pipeline(){(S.pipe||[]).filter(i=>i.stage==='comm'&&i.ready).forEach(()=>{let g=0;while(g++<8){const it=(S.pipe||[]).find(i=>i.stage==='comm'&&i.ready);if(!it)return;let h='';try{h=typeof pipeCard==='function'?pipeCard(it):lawsTab()}catch(e){return}
-  const B=btns(h).filter(b=>/^(it|pipe|pp|iter)/.test(b.a)&&!NAV.has(b.a));const am=B.find(b=>/accetta|accogli/i.test(b.t))||B.find(b=>/aula/i.test(b.t));if(!am)return;const s=JSON.stringify(S.pipe);act(am.a,am.v);windows();if(JSON.stringify(S.pipe)===s)return}})}
+function pipeline(){if(TR()!=='vecchio')(S.pipe||[]).filter(i=>i.stage==='comm'&&i.ams&&i.ams.length).forEach(tratta204);(S.pipe||[]).filter(i=>i.stage==='comm'&&i.ready).forEach(()=>{let g=0;while(g++<8){const it=(S.pipe||[]).find(i=>i.stage==='comm'&&i.ready);if(!it)return;let h='';try{h=typeof pipeCard==='function'?pipeCard(it):lawsTab()}catch(e){return}
+  const B=btns(h).filter(b=>/^(it|pipe|pp|iter)/.test(b.a)&&!NAV.has(b.a));const am=(TR()==='vecchio'&&B.find(b=>/accetta|accogli/i.test(b.t)))||B.find(b=>/aula/i.test(b.t));if(!am)return;const s=JSON.stringify(S.pipe);act(am.a,am.v);windows();if(JSON.stringify(S.pipe)===s)return}})}
 function budget(){if(QT4(S.t)!==3||S.budgetT===S.t||S.budgetTry===S.t||S.cap<1||!pmMe())return;S.tab='bil';const d={...S.budget};
  if(st==='spendaccione')['san','wel','pen','ist'].forEach(k=>{if(k in d)d[k]=clamp(d[k]+.4,-2,2)});
  if(st==='impopolare')['san','wel','pen','ist'].forEach(k=>{if(k in d)d[k]=clamp(d[k]-.4,-2,2)});
@@ -93,7 +107,7 @@ function govern(){pipeline();budget();if(st==='inerte')return;
 function minority(){const k=['giro','critica','patto','aula','leale'],a=S.min125,falling=(computeShares().nat[a.p]||0)<a.v0-.004;const L=smart?[...(falling?['critica']:[]),...(a.deb<1?['patto']:[]),'giro','leale']:[0,1].map(()=>k[Math.floor(Math.random()*5)]);L.slice(0,2).forEach(x=>act('d125','mv:'+x));windows();act('d125','avanti');X.minq=(X.minq||0)+1;windows()}
 function oppose(){if(st==='inerte'||!S.gov)return;if(st==='ripetitivo'){if(Q()===0||Q()===6){act('oact','attack');windows()}return}
  if(st==='impopolare'){if(S.cap>=2){const o=['oact','nocon'];act(...o);windows()}return}
- rival();if(S.cap<1)return;
+ emenda();rival();if(S.cap<1)return;
  if(st==='opportunista'){if(Q()%2)return;let g=0;while(S.cap>=1&&g++<3){const b=best(['pan','med']);if(!b)break;act(b.a,b.v);windows()}return}
  if(Q()%3===0){const M=moves(['pan']).filter(b=>/^oact|^miss|^opp/.test(b.a)&&!/nocon|sfid/i.test(b.v+b.t));if(M.length){const b=M[Math.floor(Math.random()*M.length)];act(b.a,b.v);windows();if(S.ui&&S.ui.pick)S.ui.pick=null}}}
 /* chi gioca a caso: preme pulsanti a caso, senza guardare a che cosa servono */
@@ -142,5 +156,5 @@ JOB.cs.forEach(cid=>{for(let k=(JOB.da||0)+1;k<=(JOB.da||0)+JOB.seeds;k++){JOB.k
    else if(S.screen==='formation'){formation()}
    else{X.err.push('schermata '+S.screen);break}
   }}catch(e){X.err.push('partita: '+e.message+' '+String(e.stack).split('\n')[1])}
- out.push({cid,sh0,el:el.map(e=>({me:e.me,v:e.v,c0:e.c0,pm:e.pm,in:e.in,s:e.s})),pid,inv:X.inv||0,lead:X.lead||0,over:S.screen==='over'?S.over.why:null,yrs:(S.t-t0)/4,app:aN?aS/aN:0,amin:aN?amin:0,amax,fell,sfide:X.sfide,conti:X.conti||0,rotti:X.rotti||0,arc:X.arc||0,pers:X.pers||0,voti:X.voti||0,tn:X.tn||0,vsrc:X.vsrc||{},premier:X.premier||0,att:X.att||0,sf:X.sf||0,colpi:X.colpi||0,sven:(S&&S.planF)||0,voci:X.voci||0,rq:X.rq||0,rs:X.rs||0,r40:X.r40||0,scene:X.scene||0,scop:X.scop||0,lost:(S.stats&&S.stats.lost125)||0,back:(S.stats&&S.stats.back)||0,founded:(S.stats&&S.stats.founded)||0,y1:X.y1,dopo:X.dopo,score:(()=>{try{return careerScore()}catch(e){return 0}})(),ult:X.ult||0,resa:X.resa||0,laws:S.stats.laws,saga:S.saga?{st:S.saga.st,cap:S.cid,g:S.saga.g,me:S.P[S.me]&&S.P[S.me].name}:null,qpm:S.stats.qPM,unans:X.unans,unk:X.unk,win:X.win,err:X.err.slice(0,5)})}});
+ out.push({cid,sh0,el:el.map(e=>({me:e.me,v:e.v,c0:e.c0,pm:e.pm,in:e.in,s:e.s})),pid,inv:X.inv||0,lead:X.lead||0,over:S.screen==='over'?S.over.why:null,yrs:(S.t-t0)/4,app:aN?aS/aN:0,amin:aN?amin:0,amax,fell,sfide:X.sfide,conti:X.conti||0,rotti:X.rotti||0,arc:X.arc||0,pers:X.pers||0,voti:X.voti||0,tn:X.tn||0,vsrc:X.vsrc||{},premier:X.premier||0,att:X.att||0,sf:X.sf||0,colpi:X.colpi||0,sven:(S&&S.planF)||0,voci:X.voci||0,rq:X.rq||0,rs:X.rs||0,r40:X.r40||0,scene:X.scene||0,scop:X.scop||0,lost:(S.stats&&S.stats.lost125)||0,back:(S.stats&&S.stats.back)||0,founded:(S.stats&&S.stats.founded)||0,y1:X.y1,dopo:X.dopo,score:(()=>{try{return careerScore()}catch(e){return 0}})(),ult:X.ult||0,resa:X.resa||0,laws:S.stats.laws,saga:S.saga?{st:S.saga.st,cap:S.cid,g:S.saga.g,me:S.P[S.me]&&S.P[S.me].name}:null,qpm:S.stats.qPM,unans:X.unans,unk:X.unk,tr:X.tr||{},win:X.win,err:X.err.slice(0,5)})}});
 SEND(out);

@@ -2,6 +2,8 @@
    Prima gli alleati avevano quattro richieste uguali per tutte le leggi e l'opposizione una frase sola.
    Ora ogni partito prova tutte le modifiche possibili del testo e chiede quella che conviene di più a lui e ai suoi elettori.
    Vale anche al contrario: quando governano altri, gli emendamenti li scrivi tu. */
+/* due Camere: se la seconda boccia, la previsione lo dice */
+{const _pf=pipeForecast;pipeForecast=function(it){const h=_pf.apply(this,arguments);try{if(!h||CID()==='IT')return h;const l=it.l||pipeLaw(it),v=voteLaw(l,null,{prev:true});if(v.pass||!v.ch[0].pass)return h;const x=v.ch.find(c=>!c.pass);return x?h.replace('Previsione: non passa','Previsione: si ferma ('+esc(x.name)+')').replace(/<\/div>$/,'<p class="note" style="margin:4px 0">'+esc(x.name)+': '+x.yes+' sì, '+x.no+' no.'+(v.note?' '+esc(v.note):'')+'</p></div>'):h}catch(e){return h}}}
 (function(){
 const ST='style="margin:4px 0;font-size:.92em;opacity:.82"';
 const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
@@ -38,7 +40,9 @@ const DONI={gio:['un fondo affitti per chi ha meno di trent’anni','sale prova 
 const FRENI={eco:['Provarla tre anni e poi decidere di nuovo','Partire solo dalle imprese più grandi','Farla valere per metà dell’importo'],lav:['Provarla solo dove sindacati e imprese sono d’accordo','Valida solo per i nuovi contratti','Provarla tre anni e poi decidere di nuovo'],soc:['Provarla prima in tre zone del Paese','Aprirla prima a chi ne ha più bisogno','Partire da poche città, con una verifica dopo un anno'],dir:['Lasciare più casi alla decisione del giudice','Limitarla ai casi più gravi','Farla partire solo dopo un anno di informazione'],sic:['Limitarla ai reati più gravi','Farla scadere dopo due anni, salvo conferma','Provarla prima nelle grandi città'],amb:['Obblighi solo per gli impianti più grandi','Più tempo a chi deve adeguarsi','Provarla prima nelle zone più inquinate'],inf:['Partire solo dai lavori già progettati','Decidere i cantieri insieme ai sindaci','Partire da poche città, con una verifica dopo un anno'],ist:['Farla valere dalla prossima legislatura','Provarla prima negli uffici più grandi','Farla scadere dopo tre anni, salvo conferma']};
 const caro=p=>GROUPS.slice().sort((a,b)=>gAff(p,b.id)-gAff(p,a.id)).slice(0,3)[Math.floor(RNG()*3)].id;
 function richiesta(l,p,all,M,usati){const s=support(p,l),V=voglie(l,p,M).filter(x=>!usati.has(x.m.k+':'+x.m.to)),out=[];
- const voce=(x,o)=>{const w=perche(p,l,x.m.L);usati.add(x.m.k+':'+x.m.to);return {p,type:'voce',k:x.m.k,to:x.m.to,bonus:+clamp((all?1.5:1.2)+x.d*.9,all?1.5:1.2,all?4:3.4).toFixed(2),txt:x.m.t,why:w[0],...(o||{})}};
+ /* chi ottiene quello che chiede non può votare peggio di prima */
+ const calo=L=>{try{return Math.max(0,support(p,l)-support(p,L))}catch(e){return 0}};
+ const voce=(x,o)=>{const w=perche(p,l,x.m.L);usati.add(x.m.k+':'+x.m.to);return {p,type:'voce',k:x.m.k,to:x.m.to,bonus:+Math.max(clamp((all?1.5:1.2)+x.d*.9,all?1.5:1.2,all?4:3.4),calo(x.m.L)+.4).toFixed(2),txt:x.m.t,why:w[0],...(o||{})}};
  const rossa=all&&l.rlItems&&l.rlItems[p]&&l.rlItems[p][0]&&V.find(x=>x.m.k===l.rlItems[p][0].k);
  if(rossa)out.push(voce(rossa,{rossa:1}));else if(V.length){const n=Math.min(V.length,3);let r=RNG()*V.slice(0,n).reduce((a,x)=>a+x.d,0),x=V[0];for(const q of V.slice(0,n)){r-=q.d;if(r<=0){x=q;break}}out.push(voce(x))}
  if(all&&s<=1.4&&s>-8){const c=[],e=S.P[p].pos[0],nt=(l.cost||0)-(l.rev||0);
@@ -85,7 +89,7 @@ function mosse(it,i){const a0=it.acc[i],go=v=>{it.acc[i]=v;const L=pipeLaw(it);i
 const DV={1:'a favore',0:'astensione','-1':'contro'};
 const stato=v=>v===true?'<span class="chip up">Accolto</span>':v==='odg'?'<span class="chip">Promesso</span>':v===false?'<span class="chip dn">Respinto</span>':'<span class="chip">Da decidere</span>';
 function riga(it,i){const a=it.ams[i],ap=S.ui.em204===it.id+':'+i,b=(v,t,on)=>`<button class="btn sm ${on?'on pri':''}" data-a="em204" data-v="${it.id}:${i}:${v}">${t}</button>`;
- const nomi=a.cor?esc(a.cn):[a.p,...(a.con||[])].map(p=>esc(pn(p))).join(' e ');
+ const nomi=a.cor?esc(a.cn):[a.p,...(a.con||[])].map(p=>esc(pn(p))).join(', ').replace(/, ([^,]*)$/,' e $1');
  let h=`<div class="em204" style="border-top:1px solid var(--line);padding:8px 0"><button type="button" data-a="em204" data-v="${it.id}:${i}:apri" aria-expanded="${ap}" style="display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;padding:4px 0;color:inherit;font:inherit;min-height:44px;cursor:pointer"><span style="flex:none">${sym(a.p)}</span><span style="flex:1;min-width:0"><b>${nomi}</b>${a.rossa?' <span class="chip dn">Linea rossa</span>':''}${a.ob?' <span class="chip dn">Fa muro</span>':''}<br>${esc(a.txt)}</span><span style="flex:none">${stato(it.acc[i])}</span></button>`;
  if(ap){let m=null;try{m=mosse(it,i)}catch(e){}
   h+=`<p ${ST}>${esc(cap(a.why||'migliora il testo'))}.${a.ob?' Se passa, ritira gli emendamenti di ostruzionismo e la legge va davanti alle altre.':''}</p>`;
@@ -95,7 +99,7 @@ function riga(it,i){const a=it.ams[i],ap=S.ui.em204===it.id+':'+i,b=(v,t,on)=>`<
  return h+'</div>'}
 function blocco(it){if(!it.ams.length)return '';const K=it.ams.map((a,i)=>i).filter(i=>it.ams[i].cor),A=it.ams.map((a,i)=>i).filter(i=>!it.ams[i].op&&!it.ams[i].cor),O=it.ams.map((a,i)=>i).filter(i=>it.ams[i].op),b=(v,t)=>`<button class="btn sm" data-a="em204" data-v="${it.id}:x:${v}">${t}</button>`;
  return `<div class="lbl" style="margin-top:10px">Emendamenti</div><p ${ST}>${it.n204>it.ams.length?`Depositati ${it.n204}: questi ${it.ams.length} contano davvero, gli altri cadono in commissione. `:''}Tocca una richiesta per vedere chi conquisti e chi perdi.</p>${K.length?`<div style="margin:10px 0 4px"><b>Il tuo partito</b></div>`+K.map(i=>riga(it,i)).join(''):''}${A.length?`<div style="margin:10px 0 4px"><b>Alleati</b></div>`+A.map(i=>riga(it,i)).join(''):''}${O.length?`<div style="margin:12px 0 4px"><b>Opposizione</b></div>`+O.map(i=>riga(it,i)).join(''):''}<div class="row wrapr" style="gap:6px;margin-top:8px">${A.length>1?b('all','Accogli gli alleati'):''}${it.ams.length>1?b('none','Respingi tutto'):''}</div><p ${ST}>«Prometti» lascia il testo com’è e vale ${Math.round(odg()*100)}% di un sì: dopo ogni promessa, per un anno, le altre pesano meno.</p>`}
-const _card=pipeCard;pipeCard=function(it){try{vecchi(it)}catch(e){}let h=_card.apply(this,arguments);if(it.stage!=='comm'||!it.ams.length)return h;const B=blocco(it),a=h.indexOf('<div class="lbl" style="margin-top:10px">Emendamenti</div>'),z='può astenersi o votare contro.</p>';
+const _card=pipeCard;pipeCard=function(it){try{vecchi(it)}catch(e){}let h=_card.apply(this,arguments);if(it.stage!=='comm'||!it.ams.length&&h.includes('Previsione:'))return h;const B=it.ams.length?blocco(it):'<p class="note" style="margin:8px 0 0">Nessuno ha chiesto modifiche che contino.</p>',a=h.indexOf('<div class="lbl" style="margin-top:10px">Emendamenti</div>'),z='può astenersi o votare contro.</p>';
  if(a>=0){const e=h.indexOf(z,a);return e<0?h:h.slice(0,a)+B+h.slice(e+z.length)}
  const q=h.indexOf('<div class="row wrapr" style="gap:6px;margin-top:8px"><button class="btn sm" data-a="pipeacc"');return q<0?h:h.slice(0,q)+B+pipeForecast(it)+h.slice(q)};
 /* ---------- 6. quando governano altri: gli emendamenti li scrivi tu ---------- */
