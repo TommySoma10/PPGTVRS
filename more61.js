@@ -5,10 +5,11 @@ const f2=x=>(Math.round(x*100)/100).toString().replace('.',',');
 
 /* ---------- A) Manovra: esame in aula voce per voce ---------- */
 function bdaItems(m){
- const items=[];const eff=bdEff();
+ const items=[];if(m.man0&&S.pbd)S.pbd={...S.pbd,man:{...m.man0},meas:[...m.meas0]};const eff=bdEff();
  BL.forEach(l=>{const dl=+(eff[l.k]-bdCur(l)).toFixed(3);if(Math.abs(dl)>=.005)items.push({id:'l:'+l.k,t:'line',k:l.k,nm:l.nm,dl,src:'gov',push:0,st:'in'})});
  bdMeas().forEach(id=>items.push({id:'m:'+id,t:'meas',k:id,nm:BMK[id].nm,src:'gov',push:0,st:'in'}));
- (m.dem||[]).forEach((x,i)=>{if(x.acc)items.push({id:'d:'+i,t:'dem',i,k:x.k,amt:x.amt,nm:'Emendamento di '+pn(x.p)+': '+demLabel(x),src:x.p,gov:true,push:0,st:'in'})});
+ (m.dem||[]).forEach((x,i)=>{const gov=x.acc===true;/* v186: in aula arrivano anche quelli dell’opposizione che non hai accolto */if(gov||x.op)items.push({id:'d:'+i,t:'dem',i,k:x.k,amt:x.amt,ch:x.n186?MAN206.righe(x):null,mid:x.t==='misura'?x.id:null,nm:'Emendamento di '+pn(x.p)+': '+demLabel(x),src:x.p,gov,push:0,st:'in'})});
+ if((m.dem||[]).some(x=>x.n186))return items;
  const inGov=govParties().concat(S.gov.sup||[]);
  PIDS().filter(p=>p!==S.me&&!inGov.includes(p)&&!S.P[p].np&&!S.P[p].fixed&&(S.seats[p]||0)/CS()>=.06).sort((a,b)=>(S.seats[b]||0)-(S.seats[a]||0)).slice(0,3).forEach(p=>{
   const P=S.P[p];const pool=P.pos[0]<=-2?BL.filter(l=>['wel','san','ist','pen'].includes(l.agg)):P.pos[0]>=3?BL.filter(l=>TAX[l.agg]):BL.filter(l=>SPEND[l.agg]);
@@ -17,6 +18,7 @@ function bdaItems(m){
  return items}
 function bdaPv(it,m){const sv=S.pbd,si=S.inSubmit;S.inSubmit=true;const ph=sv&&sv.phase;
  try{
+  if(it.t==='dem'&&it.ch){const man={};it.ch.forEach(([k,v])=>{const l=BL.find(x=>x.k===k);if(l)man[k]=+(bdCur(l)+v).toFixed(3)});S.pbd={man,meas:[],phase:ph};return budgetPreview(bdDraft())}
   if(it.t==='dem'){const d={...S.budget};d[it.k]=clamp(+(d[it.k]+it.amt).toFixed(2),-2,2);S.pbd={man:{},meas:[],phase:ph};return budgetPreview(d)}
   const l=it.t==='line'?BL.find(x=>x.k===it.k):null;
   S.pbd=it.t==='line'?{man:{[it.k]:+(bdCur(l)+it.dl).toFixed(3)},meas:[],phase:ph}:{man:{},meas:[it.k],phase:ph};
@@ -50,11 +52,11 @@ function bdaAct(v){const p=v.split(':');const m=S.modal;
  if(p[0]==='run'){if(S.cap<2||S.budgetTry===S.t)return;S.cap--;
   const res=[];const keepMeas=[];const man={};const dem=m.mm.dem;const delta={};
   m.items.forEach(it=>{if(it.st!=='in')return;const vt=bdaVote(it,m,true);res.push({nm:it.nm,pass:vt.pass,yes:vt.yes,no:vt.no});
-   if(!vt.pass){if(it.t==='dem')dem[it.i].acc=false;return}
+   if(it.t==='dem'){dem[it.i].acc=vt.pass;return}if(!vt.pass)return;
    if(it.t==='line')delta[it.k]=(delta[it.k]||0)+it.dl;else if(it.t==='meas')keepMeas.push(it.k)});
-  m.items.forEach(it=>{if(it.st==='out'&&it.t==='dem')dem[it.i].acc=false});
+  m.items.forEach(it=>{if(it.st==='out'&&it.t==='dem')dem[it.i].acc=dem[it.i].op?null:false});
   BL.forEach(l=>{if(delta[l.k]!=null)man[l.k]=+(bdCur(l)+delta[l.k]).toFixed(3)});
-  S.pbd={man,meas:keepMeas,phase:S.pbd&&S.pbd.phase};
+  S.pbd={man,meas:keepMeas,phase:S.pbd&&S.pbd.phase};if(m.mm.man0){m.mm.man0={...man};m.mm.meas0=[...keepMeas]}
   const si=S.inSubmit;S.inSubmit=true;try{m.mm.d=bdDraft()}finally{S.inSubmit=si}
   /* gli alleati che si vedono bocciare un emendamento ci rimangono male */
   m.items.forEach((it,i)=>{if(it.dem&&res.length){}});

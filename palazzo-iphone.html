@@ -8152,10 +8152,11 @@ const f2=x=>(Math.round(x*100)/100).toString().replace('.',',');
 
 /* ---------- A) Manovra: esame in aula voce per voce ---------- */
 function bdaItems(m){
- const items=[];const eff=bdEff();
+ const items=[];if(m.man0&&S.pbd)S.pbd={...S.pbd,man:{...m.man0},meas:[...m.meas0]};const eff=bdEff();
  BL.forEach(l=>{const dl=+(eff[l.k]-bdCur(l)).toFixed(3);if(Math.abs(dl)>=.005)items.push({id:'l:'+l.k,t:'line',k:l.k,nm:l.nm,dl,src:'gov',push:0,st:'in'})});
  bdMeas().forEach(id=>items.push({id:'m:'+id,t:'meas',k:id,nm:BMK[id].nm,src:'gov',push:0,st:'in'}));
- (m.dem||[]).forEach((x,i)=>{if(x.acc)items.push({id:'d:'+i,t:'dem',i,k:x.k,amt:x.amt,nm:'Emendamento di '+pn(x.p)+': '+demLabel(x),src:x.p,gov:true,push:0,st:'in'})});
+ (m.dem||[]).forEach((x,i)=>{const gov=x.acc===true;/* v186: in aula arrivano anche quelli dell’opposizione che non hai accolto */if(gov||x.op)items.push({id:'d:'+i,t:'dem',i,k:x.k,amt:x.amt,ch:x.n186?MAN206.righe(x):null,mid:x.t==='misura'?x.id:null,nm:'Emendamento di '+pn(x.p)+': '+demLabel(x),src:x.p,gov,push:0,st:'in'})});
+ if((m.dem||[]).some(x=>x.n186))return items;
  const inGov=govParties().concat(S.gov.sup||[]);
  PIDS().filter(p=>p!==S.me&&!inGov.includes(p)&&!S.P[p].np&&!S.P[p].fixed&&(S.seats[p]||0)/CS()>=.06).sort((a,b)=>(S.seats[b]||0)-(S.seats[a]||0)).slice(0,3).forEach(p=>{
   const P=S.P[p];const pool=P.pos[0]<=-2?BL.filter(l=>['wel','san','ist','pen'].includes(l.agg)):P.pos[0]>=3?BL.filter(l=>TAX[l.agg]):BL.filter(l=>SPEND[l.agg]);
@@ -8164,6 +8165,7 @@ function bdaItems(m){
  return items}
 function bdaPv(it,m){const sv=S.pbd,si=S.inSubmit;S.inSubmit=true;const ph=sv&&sv.phase;
  try{
+  if(it.t==='dem'&&it.ch){const man={};it.ch.forEach(([k,v])=>{const l=BL.find(x=>x.k===k);if(l)man[k]=+(bdCur(l)+v).toFixed(3)});S.pbd={man,meas:[],phase:ph};return budgetPreview(bdDraft())}
   if(it.t==='dem'){const d={...S.budget};d[it.k]=clamp(+(d[it.k]+it.amt).toFixed(2),-2,2);S.pbd={man:{},meas:[],phase:ph};return budgetPreview(d)}
   const l=it.t==='line'?BL.find(x=>x.k===it.k):null;
   S.pbd=it.t==='line'?{man:{[it.k]:+(bdCur(l)+it.dl).toFixed(3)},meas:[],phase:ph}:{man:{},meas:[it.k],phase:ph};
@@ -8197,11 +8199,11 @@ function bdaAct(v){const p=v.split(':');const m=S.modal;
  if(p[0]==='run'){if(S.cap<2||S.budgetTry===S.t)return;S.cap--;
   const res=[];const keepMeas=[];const man={};const dem=m.mm.dem;const delta={};
   m.items.forEach(it=>{if(it.st!=='in')return;const vt=bdaVote(it,m,true);res.push({nm:it.nm,pass:vt.pass,yes:vt.yes,no:vt.no});
-   if(!vt.pass){if(it.t==='dem')dem[it.i].acc=false;return}
+   if(it.t==='dem'){dem[it.i].acc=vt.pass;return}if(!vt.pass)return;
    if(it.t==='line')delta[it.k]=(delta[it.k]||0)+it.dl;else if(it.t==='meas')keepMeas.push(it.k)});
-  m.items.forEach(it=>{if(it.st==='out'&&it.t==='dem')dem[it.i].acc=false});
+  m.items.forEach(it=>{if(it.st==='out'&&it.t==='dem')dem[it.i].acc=dem[it.i].op?null:false});
   BL.forEach(l=>{if(delta[l.k]!=null)man[l.k]=+(bdCur(l)+delta[l.k]).toFixed(3)});
-  S.pbd={man,meas:keepMeas,phase:S.pbd&&S.pbd.phase};
+  S.pbd={man,meas:keepMeas,phase:S.pbd&&S.pbd.phase};if(m.mm.man0){m.mm.man0={...man};m.mm.meas0=[...keepMeas]}
   const si=S.inSubmit;S.inSubmit=true;try{m.mm.d=bdDraft()}finally{S.inSubmit=si}
   /* gli alleati che si vedono bocciare un emendamento ci rimangono male */
   m.items.forEach((it,i)=>{if(it.dem&&res.length){}});
@@ -8477,6 +8479,8 @@ const BLC={san_pers:'Servizi sociali: personale e assistenti',san_osp:'Strutture
  ti_ires:'Imposta sulla pubblicità e le insegne',ti_irap:'Tributi sulle attività produttive',ti_inv:'Oneri di urbanizzazione e costruzione',ti_ric:'Incentivi alle imprese locali',ti_big:'Concessioni alle grandi utility',
  iva_ord:'Multe e sanzioni stradali',iva_rid:'Tariffe dei servizi a domanda individuale',iva_car:'Ticket di accesso e parcheggi',iva_tab:'Tassa su movida e dehors',iva_amb:'Imposta di soggiorno e tasse ambientali',
  pat_ren:'Dividendi delle società partecipate',pat_imm:'IMU e tasse sugli immobili',pat_suc:'Alienazioni del patrimonio comunale',pat_gra:'Contributo di scopo sui grandi immobili',pat_reg:'Canoni e concessioni'};
+/* v186: le aliquote stanno solo nella riforma dell'imposta sul reddito; nel bilancio restano gli sconti */
+BLK.tl_irp.nm='Sconti generali sull’imposta sul reddito (di meno = più tasse)';
 const BL0={};BL.forEach(l=>BL0[l.k]=l.nm);
 const BM0=BM.slice();
 const BMC=[['cm_tari','Taglio della Tari','Entrate','Tariffa rifiuti più leggera per famiglie e negozi.',{tl_cun:-.05,tl_cim:-.03},{lav:2,imp:2,cet:1}],
@@ -24275,6 +24279,7 @@ const _re=render;render=function(){try{vesti()}catch(e){}return _re.apply(this,a
 const temaDi=(c,l)=>{const v=VALS[c.t];if(!v)return false;return v[1]?v[1]===l.cat:c.t==='eur'?(l.pos||{}).v<=-2:c.t==='sov'?(l.pos||{}).v>=2:c.t==='fam'?(l.pos||{}).s>=2:c.t==='lib'?(l.pos||{}).s<=-2:c.t==='leg'?l.cat==='giu':false};
 /* + se tocca il loro tema senza danneggiare la loro gente, e secondo quanto la legge aiuta o colpisce i gruppi a cui sono legate */
 const effetto=(c,l)=>{if(!c.g||!l)return 0;let g={};try{g=expandG(l.g||{})}catch(e){g=l.g||{}}const b=c.g.reduce((a,k)=>a+(g[k]||0),0)/c.g.length;return clamp((temaDi(c,l)&&b>=0?1.5:0)+b*.5,-5,4)};
+window.EFF195=effetto;
 const _al=applyLaw;applyLaw=function(l,by){const mio=S&&S.cur&&S.gov&&(S.gov.pm===S.me||S.gov.cab.includes(S.me))&&l&&!l._pop&&!l.elec;const L=mio?S.cur.map(c=>[c,effetto(c,l)]):[];const r=_al.apply(this,arguments);
  L.forEach(([c,d])=>{if(!d)return;c.sat=clamp(c.sat+d,0,100);if(Math.abs(d)>=2)c.u={d:Math.round(d),l:lawName(l),t:S.t}});return r};
 /* dare spazio a una corrente parla anche alla sua gente */
@@ -25280,6 +25285,8 @@ function scrivi(l){const l1=l;if(l1.em&&l1.rl===undefined)try{ensureRl(l1)}catch
 makeAmends=function(l){try{return scrivi(l)}catch(e){console.log('204',e.message);return []}};
 const _pe=pipeEnter;pipeEnter=function(l){const n0=(S.pipe||[]).length,r=_pe.apply(this,arguments),it=(S.pipe||[])[n0];
  if(it){it.ams=it.ams.filter(a=>a.type!=='opp'||a.n185);prepara(it)}return r};
+/* testi già in commissione da prima della v185: chi sta fuori dal governo va sotto «Opposizione» */
+const vecchi=it=>{if(it.n204==null&&it.ams)it.ams.forEach(a=>{if(a.op==null)a.op=a.type==='opp'||govRole(a.p)<=0?1:0})};
 /* quanti fogli arrivano davvero in commissione, e chi fa muro */
 function prepara(it){if(it.n204!=null)return;it.n204=it.ams.length;fuori().forEach(p=>{const s=support(p,it.l0),k=S.seats[p]||0;it.n204+=Math.round(k*(s<-3?(it.ob?6:1.6):s<1?.5:.15))});
  if(it.ob){const a=it.ams.filter(x=>x.op&&x.type==='voce').sort((x,y)=>(S.seats[y.p]||0)-(S.seats[x.p]||0))[0];if(a)a.ob=1}}
@@ -25303,17 +25310,17 @@ function mosse(it,i){const a0=it.acc[i],go=v=>{it.acc[i]=v;const L=pipeLaw(it);i
 const DV={1:'a favore',0:'astensione','-1':'contro'};
 const stato=v=>v===true?'<span class="chip up">Accolto</span>':v==='odg'?'<span class="chip">Promesso</span>':v===false?'<span class="chip dn">Respinto</span>':'<span class="chip">Da decidere</span>';
 function riga(it,i){const a=it.ams[i],ap=S.ui.em204===it.id+':'+i,b=(v,t,on)=>`<button class="btn sm ${on?'on pri':''}" data-a="em204" data-v="${it.id}:${i}:${v}">${t}</button>`;
- const nomi=[a.p,...(a.con||[])].map(p=>esc(pn(p))).join(' e ');
+ const nomi=a.cor?esc(a.cn):[a.p,...(a.con||[])].map(p=>esc(pn(p))).join(' e ');
  let h=`<div class="em204" style="border-top:1px solid var(--line);padding:8px 0"><button type="button" data-a="em204" data-v="${it.id}:${i}:apri" aria-expanded="${ap}" style="display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;padding:4px 0;color:inherit;font:inherit;min-height:44px;cursor:pointer"><span style="flex:none">${sym(a.p)}</span><span style="flex:1;min-width:0"><b>${nomi}</b>${a.rossa?' <span class="chip dn">Linea rossa</span>':''}${a.ob?' <span class="chip dn">Fa muro</span>':''}<br>${esc(a.txt)}</span><span style="flex:none">${stato(it.acc[i])}</span></button>`;
  if(ap){let m=null;try{m=mosse(it,i)}catch(e){}
   h+=`<p ${ST}>${esc(cap(a.why||'migliora il testo'))}.${a.ob?' Se passa, ritira gli emendamenti di ostruzionismo e la legge va davanti alle altre.':''}</p>`;
   if(m){const c=(L,k)=>L.map(([p,y])=>`<span class="chip ${k}" style="white-space:normal">${esc(pn(p))}: ${DV[y]} (${S.seats[p]||0})</span>`).join('');
-   h+=`<div class="row wrapr" style="gap:5px;margin:6px 0"><span class="note">Se lo accogli:</span>${c(m.su,'up')}${c(m.giu,'dn')}${!m.su.length&&!m.giu.length?`<span class="chip" style="white-space:normal">nessun voto cambia${m.b===1?', è già a favore':m.b===0?', resta astenuto':', resta contrario'}</span>`:''}${Math.abs(m.dc)>=.005?`<span class="chip ${m.dc>0?'dn':'up'}">${m.dc>0?'costa':'risparmia'} ${n2(m.dc)}% del PIL</span>`:''}</div>`}
+   h+=`<div class="row wrapr" style="gap:5px;margin:6px 0"><span class="note">Se lo accogli:</span>${c(m.su,'up')}${c(m.giu,'dn')}${a.cor&&window.COR209?COR209.chip(a):''}${!a.cor&&!m.su.length&&!m.giu.length?`<span class="chip" style="white-space:normal">nessun voto cambia${m.b===1?', è già a favore':m.b===0?', resta astenuto':', resta contrario'}</span>`:''}${Math.abs(m.dc)>=.005?`<span class="chip ${m.dc>0?'dn':'up'}">${m.dc>0?'costa':'risparmia'} ${n2(m.dc)}% del PIL</span>`:''}</div>`}
   h+=`<div class="row wrapr" style="gap:6px">${b('no','Respingi',it.acc[i]===false)}${b('odg','Prometti',it.acc[i]==='odg')}${b('si','Accogli',it.acc[i]===true)}</div>`}
  return h+'</div>'}
-function blocco(it){if(!it.ams.length)return '';const A=it.ams.map((a,i)=>i).filter(i=>!it.ams[i].op),O=it.ams.map((a,i)=>i).filter(i=>it.ams[i].op),b=(v,t)=>`<button class="btn sm" data-a="em204" data-v="${it.id}:x:${v}">${t}</button>`;
- return `<div class="lbl" style="margin-top:10px">Emendamenti</div><p ${ST}>${it.n204>it.ams.length?`Depositati ${it.n204}: questi ${it.ams.length} contano davvero, gli altri cadono in commissione. `:''}Tocca una richiesta per vedere chi conquisti e chi perdi.</p>${A.length?`<div style="margin:10px 0 4px"><b>Alleati</b></div>`+A.map(i=>riga(it,i)).join(''):''}${O.length?`<div style="margin:12px 0 4px"><b>Opposizione</b></div>`+O.map(i=>riga(it,i)).join(''):''}<div class="row wrapr" style="gap:6px;margin-top:8px">${A.length>1?b('all','Accogli gli alleati'):''}${it.ams.length>1?b('none','Respingi tutto'):''}</div><p ${ST}>«Prometti» lascia il testo com’è e vale ${Math.round(odg()*100)}% di un sì: dopo ogni promessa, per un anno, le altre pesano meno.</p>`}
-const _card=pipeCard;pipeCard=function(it){let h=_card.apply(this,arguments);if(it.stage!=='comm'||!it.ams.length)return h;const B=blocco(it),a=h.indexOf('<div class="lbl" style="margin-top:10px">Emendamenti</div>'),z='può astenersi o votare contro.</p>';
+function blocco(it){if(!it.ams.length)return '';const K=it.ams.map((a,i)=>i).filter(i=>it.ams[i].cor),A=it.ams.map((a,i)=>i).filter(i=>!it.ams[i].op&&!it.ams[i].cor),O=it.ams.map((a,i)=>i).filter(i=>it.ams[i].op),b=(v,t)=>`<button class="btn sm" data-a="em204" data-v="${it.id}:x:${v}">${t}</button>`;
+ return `<div class="lbl" style="margin-top:10px">Emendamenti</div><p ${ST}>${it.n204>it.ams.length?`Depositati ${it.n204}: questi ${it.ams.length} contano davvero, gli altri cadono in commissione. `:''}Tocca una richiesta per vedere chi conquisti e chi perdi.</p>${K.length?`<div style="margin:10px 0 4px"><b>Il tuo partito</b></div>`+K.map(i=>riga(it,i)).join(''):''}${A.length?`<div style="margin:10px 0 4px"><b>Alleati</b></div>`+A.map(i=>riga(it,i)).join(''):''}${O.length?`<div style="margin:12px 0 4px"><b>Opposizione</b></div>`+O.map(i=>riga(it,i)).join(''):''}<div class="row wrapr" style="gap:6px;margin-top:8px">${A.length>1?b('all','Accogli gli alleati'):''}${it.ams.length>1?b('none','Respingi tutto'):''}</div><p ${ST}>«Prometti» lascia il testo com’è e vale ${Math.round(odg()*100)}% di un sì: dopo ogni promessa, per un anno, le altre pesano meno.</p>`}
+const _card=pipeCard;pipeCard=function(it){try{vecchi(it)}catch(e){}let h=_card.apply(this,arguments);if(it.stage!=='comm'||!it.ams.length)return h;const B=blocco(it),a=h.indexOf('<div class="lbl" style="margin-top:10px">Emendamenti</div>'),z='può astenersi o votare contro.</p>';
  if(a>=0){const e=h.indexOf(z,a);return e<0?h:h.slice(0,a)+B+h.slice(e+z.length)}
  const q=h.indexOf('<div class="row wrapr" style="gap:6px;margin-top:8px"><button class="btn sm" data-a="pipeacc"');return q<0?h:h.slice(0,q)+B+pipeForecast(it)+h.slice(q)};
 /* ---------- 6. quando governano altri: gli emendamenti li scrivi tu ---------- */
@@ -25343,7 +25350,7 @@ const _ac=act;act=function(a,v){
   if(o==='apri'){const k=id+':'+i;S.ui.em204=S.ui.em204===k?null:k}
   else if(o==='none'){it.ams.forEach((x,n)=>it.acc[n]=false);it.dec204=1}
   else{const metti=(n,x)=>{it.acc[n]=x;it.dec204=1;/* due modifiche alla stessa voce non stanno insieme */if(x===true&&it.ams[n].type==='voce')it.ams.forEach((b,j)=>{if(j!==n&&b.type==='voce'&&b.k===it.ams[n].k)it.acc[j]=false})};
-   if(o==='all')it.ams.forEach((x,n)=>{if(!x.op&&!it.ams.some((y,j)=>j<n&&!y.op&&y.type==='voce'&&x.type==='voce'&&y.k===x.k))metti(n,true)});else if(it.ams[+i])metti(+i,o==='si'?true:o==='odg'?'odg':false)}
+   if(o==='all')it.ams.forEach((x,n)=>{if(!x.op&&!x.cor&&!it.ams.some((y,j)=>j<n&&!y.op&&!y.cor&&y.type==='voce'&&x.type==='voce'&&y.k===x.k))metti(n,true)});else if(it.ams[+i])metti(+i,o==='si'?true:o==='odg'?'odg':false)}
   render();return}
  if(a==='ae204'){const q=String(v).split(':'),o=q.pop(),id=q.join(':'),it=(S.apipe||[]).find(x=>x.id===id);if(!it||!S.gov||S.gov.pm===S.me){render();return}
   if(o==='apri'){S.ui.ae204=S.ui.ae204===id?null:id;render();return}
@@ -25401,6 +25408,166 @@ function sezione(pm){const l0=L0();let h='<div class="lbl" style="margin-top:8px
  return h+'<p class="note" style="margin-top:8px">È la stessa «Riforma dell’imposta sul reddito» che trovi in Leggi: la bozza è una sola.</p>'}
 window.IRPEF205={sezione,unisci,bozza,vigore};
 GUIDE131.push(()=>[['Una sola imposta sul reddito','Aliquote e scaglioni si cambiano con la «Riforma dell’imposta sul reddito». La trovi in Leggi e anche in Economia, nella scheda Imposte: è la stessa bozza, quindi quello che cambi da una parte lo ritrovi dall’altra. La riforma passa in commissione come le altre leggi. IVA e imposta sulle imprese si cambiano solo nella scheda Imposte, una volta all’anno.']]);
+})();
+
+/* ===== v186 (2): la manovra con emendamenti veri =====
+   Prima gli alleati chiedevano solo «più fondi» a caso e l'opposizione c'era solo nell'esame voce per voce.
+   Ora ogni partito legge la bozza e chiede quello che serve ai suoi elettori: più fondi a una voce, meno tasse, togliere un taglio, togliere una misura.
+   Chi tiene ai conti dice anche dove prendere i soldi. Vale anche al contrario: in autunno emendi la manovra degli altri. */
+(function(){
+const E_=s=>esc(String(s)),ST='style="margin:4px 0;font-size:.92em;opacity:.82"',cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const vero=p=>!!(S.P[p]&&!S.P[p].np&&!S.P[p].abst&&!S.P[p].fixed&&p!=='TEC'&&(S.seats[p]||0)>0);
+const gn=g=>{const x=GROUPS.find(q=>q.id===g);return x?x.name.toLowerCase():g};
+const n2=v=>Math.abs(v).toFixed(2).replace('.',',');
+const bassa=s=>/^[A-Z]{2}/.test(s)?s:s.replace(/^./,c=>c.toLowerCase());
+const sp=l=>!!SPEND[l.agg],corta=l=>l.nm.replace(/\s*\([^)]*\)/,'');
+/* ---------- quanto piace a un partito un ritocco: [[voce, quanto], …] ---------- */
+function gru(ch){const g={};ch.forEach(([k,v])=>{const l=BLK[k];if(l)Object.entries(l.fx).forEach(([q,w])=>g[q]=(g[q]||0)+w*v)});return expandG(g)}
+const netto=ch=>ch.reduce((a,[k,v])=>a+(BLK[k]?(sp(BLK[k])?v:-v):0),0);
+function utile(p,ch,g0){const P=S.P[p],g=gru(ch);if(g0)Object.entries(expandG(g0)).forEach(([k,v])=>g[k]=(g[k]||0)+v);let u=0;Object.keys(g).forEach(k=>u+=.35*gAff(p,k)*g[k]);
+ const e=(P.pos[0]||0)/10,n=netto(ch);u-=n*5*e;/* chi vuole meno Stato gradisce meno spesa e meno tasse, chi ne vuole di più il contrario */
+ ch.forEach(([k,v])=>{const l=BLK[k];if(!l)return;u+=sp(l)?-v*2*e:-v*2.5*e});return u}
+function perche(p,ch,g0){const g=gru(ch);if(g0)Object.entries(expandG(g0)).forEach(([k,v])=>g[k]=(g[k]||0)+v);let b=null,m=.02;Object.entries(g).forEach(([k,v])=>{const w=gAff(p,k)*v;if(w>m){m=w;b=k}});return b?['aiuta '+gn(b),b]:netto(ch)<0?['tiene in ordine i conti',null]:['è una sua battaglia',null]}
+/* ---------- le coperture: dove prendere i soldi, secondo chi chiede ---------- */
+function copri(p,n,liv,evita){if(Math.abs(n)<.005)return null;let b=null,bu=-99;const e=S.P[p].pos[0]||0;
+ BL.forEach(l=>{if(evita.includes(l.k))return;const s=sp(l);if(!s&&!['ti','pat','iva'].includes(l.agg))return;if(s&&bdBase(l)+(liv[l.k]||0)<n*2)return;if(!s&&(e>4||(liv[l.k]||0)>.35))return;if(!s&&!/ti_big|ti_ires|pat_|iva_tab|iva_amb/.test(l.k))return;
+  const v=s?-n:n,u=utile(p,[[l.k,v]])+(s?(e>0?.25:-.15):(e<0?.3:-.3))+RNG()*.35;if(u>bu){bu=u;b=[l.k,+v.toFixed(2)]}});return b}
+const TX=(ch,cov)=>{const [k,v]=ch[0],l=BLK[k],q=n2(v)+'% del PIL';let t=sp(l)?(v>0?'Più fondi: ':'Meno spesa: '):(v<0?'Meno tasse: ':'Più entrate: ');t+=bassa(corta(l))+' ('+q+')';
+ if(cov){const c=BLK[cov[0]];t+=sp(c)?(sp(l)?', presi da: ':', pagate con tagli a: ')+bassa(corta(c)):', con più entrate da: '+bassa(corta(c))}return t};
+/* tutto quello che si può chiedere su una bozza: liv = livello di ogni voce nella bozza, cur = livello di oggi */
+function proposte(p,liv,cur,meas,all){const P=S.P[p],e=P.pos[0]||0,L=[],def=E().def,quota=(S.seats[p]||0)/Math.max(1,CS()),q=all?(quota>.12?.15:.1):.1;
+ BL.forEach(l=>{const d=(liv[l.k]||0)-(cur[l.k]||0),s=sp(l);
+  /* difendere chi viene colpito */
+  if(Math.abs(d)>=.04&&(s?d<0:d>0)){const ch=[[l.k,+(-d).toFixed(3)]],u=utile(p,ch);if(u>.1)L.push({t:'difendi',ch,u:u*1.25+.15,txt:(s?'Togliere il taglio a: ':'Togliere l’aumento di: ')+bassa(corta(l))+' ('+n2(d)+'% del PIL)'})}
+  if((liv[l.k]||0)>(s?.9:99)||!s&&(bdBase(l)+(liv[l.k]||0)<q*1.5||l.k==='tl_irp'))return;
+  const v=s?q:-q,ch=[[l.k,v]],u=utile(p,ch)+(s===(e<0)?.12:0);if(u>.12)L.push({t:'piu',ch,u})});
+ (meas||[]).forEach(id=>{const m=BMK[id];if(!m||m.o.clause)return;const g={};Object.entries(m.g).forEach(([k,v])=>g[k]=-v*.5);const ch=Object.entries(m.lines).map(([k,v])=>[k,-v]),u=utile(p,ch,g)-((m.o.one||0)+(m.o.ext||0))*1.5;if(u>.25)L.push({t:'misura',id,ch,g,u:u+.1,txt:'Togliere la misura «'+m.nm+'»'})});
+ L.sort((a,b)=>b.u-a.u);return L}
+const scegli=(L,us)=>{const V=L.filter(x=>!us.has(x.t==='misura'?'m:'+x.id:x.ch[0][0])).slice(0,4);if(!V.length)return null;let r=RNG()*V.reduce((a,x)=>a+x.u,0);for(const x of V){r-=x.u;if(r<=0)return x}return V[0]};
+function veste(p,x,liv,all){const def=E().def,e=S.P[p].pos[0]||0,n=netto(x.ch);let cov=null;
+ if(x.t==='piu'&&(def>2.8||e>=3||RNG()<.35))cov=copri(p,Math.abs(n),liv,[x.ch[0][0]]);
+ const w=perche(p,x.ch,x.g),[k,amt]=x.ch[0]||[null,0];
+ return {n186:1,p,t:x.t,id:x.id,k:k?BLK[k].agg:'alt',line:k,amt,ch:x.ch,cov,txt:x.txt||TX(x.ch,cov),why:w[0],g:w[1],bonus:+clamp((all?1.3:1.2)+x.u*.8,all?1.4:1.2,all?2.6:2.8).toFixed(2),acc:null,con:[]}}
+const alleati=()=>[...new Set(govPartners())].filter(p=>p!==S.gov.pm&&vero(p));
+const fuori=()=>PIDS().filter(p=>p!==S.gov.pm&&govRole(p)<=0&&vero(p)).sort((a,b)=>(S.seats[b]||0)-(S.seats[a]||0));
+const livelli=()=>{const e=bdEff(),o={};BL.forEach(l=>o[l.k]=e[l.k]);return o},oggi=()=>{const o={};BL.forEach(l=>o[l.k]=bdCur(l));return o};
+function scrivi(liv,cur,meas,no){const out=[],us=new Set();const uno=(p,all)=>{const x=scegli(proposte(p,liv,cur,meas,all),us);if(!x)return;
+  /* chi vuole difendere la stessa cosa firma insieme */const a=veste(p,x,liv,all);a.op=all?0:1;if(all&&x.t!=='piu')a.rossa=x.u>1?1:0;us.add(x.t==='misura'?'m:'+x.id:x.ch[0][0]);
+  PIDS().filter(q=>q!==p&&q!==no&&vero(q)&&(govRole(q)>0)===!!all&&!us.has('p'+q)).forEach(q=>{if(a.con.length<2&&utile(q,a.ch,x.g)>.9*x.u&&RNG()<.5){a.con.push(q);us.add('p'+q)}});out.push(a);us.add('p'+p)};
+ alleati().filter(p=>p!==no).slice(0,5).forEach(p=>{if(!us.has('p'+p))uno(p,1)});
+ const big=alleati().filter(p=>p!==no&&(S.seats[p]||0)/CS()>.15)[0];if(big&&RNG()<.5)uno(big,1);
+ let n=0;fuori().filter(p=>p!==no&&(S.seats[p]||0)/CS()>=.04).forEach(p=>{if(n<3&&!us.has('p'+p)){uno(p,0);n++}});return out.sort((a,b)=>a.op-b.op)}
+const _bd=budgetDemands;budgetDemands=function(){if(!S.gov)return [];try{const a=[livelli(),oggi(),S.pbd?S.pbd.meas:bdMeas()];return (window.COR209?COR209.manovra(...a):[]).concat(scrivi(...a,S.me))}catch(e){console.log('206',e.message);return _bd.apply(this,arguments)}};
+/* ---------- la bozza cambia davvero, voce per voce ---------- */
+const righe=x=>x.n186?(x.cov?[...x.ch,x.cov]:x.ch):x.line?[[x.line,x.amt]]:[];
+function applica(m){if(!m||!S.pbd)return;if(!m.man0){m.man0={...S.pbd.man};m.meas0=[...S.pbd.meas]}const man={...m.man0};let meas=m.meas0;
+ m.dem.forEach(x=>{if(x.acc!==true)return;if(x.t==='misura'){meas=meas.filter(i=>i!==x.id);return}righe(x).forEach(([k,v])=>{const l=BLK[k];if(l)man[k]=+((man[k]!=null?man[k]:bdCur(l))+v).toFixed(4)})});S.pbd={...S.pbd,man,meas}}
+const _bw=budgetWithDem;budgetWithDem=function(m){if(!m.dem.some(x=>x.n186))return _bw.apply(this,arguments);applica(m);const d={...m.d};m.dem.forEach(x=>{if(x.acc===true)righe(x).forEach(([k,v])=>{const l=BLK[k];if(l)d[l.agg]=clamp(+(d[l.agg]+v).toFixed(4),-4,4)})});return d};
+const _dl=demLabel;demLabel=function(x){return x.n186?x.txt:_dl.apply(this,arguments)};
+/* le voci si registrano come sono uscite dall'aula, non come stavano nella bozza */
+const _bc=bdCommit;bdCommit=function(){const i=S.inSubmit;S.inSubmit=true;try{return _bc.apply(this,arguments)}finally{S.inSubmit=i;S.ui.bd2={};S.ui.bd2m={}}};
+/* il voto: chi è accolto si avvicina, chi riceve una promessa un po' meno, l'alleato respinto si allontana */
+const odg=()=>window.COMM204?COMM204.odg():.5;
+function umori(m,auto){const o={};m.dem.forEach(x=>{if(x.cor)return;const v=x.acc===true?x.bonus||1.5:x.acc==='odg'?(x.bonus||1.5)*odg():x.op?0:x.acc===false||auto?(x.rossa?-2.2:-1.5):0;if(v)[x.p,...(x.con||[])].forEach((p,i)=>o[p]=(o[p]||0)+v*(i?.8:1))});return o}
+budgetFinal=function(fid){const m=S.modal;if(!m||m.kind!=='manovra')return;const need=fid?2:1;if(S.cap<need||S.budgetTry===S.t)return;
+ const d=budgetWithDem(m);S.bdem=umori(m,1);let u=0;
+ if(window.COR209)COR209.esito(m.dem);
+ m.dem.forEach(x=>{if(x.acc==='odg')u++;if(x.cor)return;[x.p,...(x.con||[])].forEach(p=>{const q=S.gov.psat[p];if(!x.op&&q!=null)S.gov.psat[p]=clamp(q+(x.acc===true?3:x.acc==='odg'?-.5:x.rossa?-5:-4),0,100);if(x.op&&x.acc===true)try{bump(p,S.me,5)}catch(e){}})});
+ if(u)S.odg204=[...(S.odg204||[]).filter(t=>S.t-t<4),...Array(u).fill(S.t)];
+ if(fid){S.cap--;govPartners().forEach(p=>{if(p!==S.me&&S.gov.psat[p]!=null)S.gov.psat[p]=clamp(S.gov.psat[p]-4,0,100)})}
+ S.modal=null;const si=m.dem.filter(x=>x.acc===true);submitBudget(d,{fid});S.bdem=null;
+ if(si.length&&S.budgetT===S.t)logm('Nella manovra entrano '+si.length+(si.length===1?' emendamento: ':' emendamenti: ')+si.map(x=>bassa(x.txt)+' ('+(x.cor?x.cn:pn(x.p))+')').join('; ')+'.')};
+/* ---------- la finestra ---------- */
+const vt=(p,l)=>{const s=support(p,l);return s>1?1:s<-1?-1:0},DV={1:'a favore',0:'astensione','-1':'contro'};
+function prova(m,i,v){const a=m.dem[i].acc;m.dem[i].acc=v;const d=budgetWithDem(m),pv=budgetPreview(d);S.bdem=umori(m);const o={};PIDS().filter(p=>p!==S.me&&vero(p)).forEach(p=>o[p]=vt(p,pv.law));S.bdem=null;m.dem[i].acc=a;budgetWithDem(m);return {o,def:pv.defChange}}
+function riga(m,i){const x=m.dem[i],ap=S.ui.em206===i,b=(v,t,on)=>`<button class="btn sm ${on?'on pri':''}" data-a="bdem" data-v="${i}:${v}">${t}</button>`;
+ const st=x.acc===true?'<span class="chip up">Accolto</span>':x.acc==='odg'?'<span class="chip">Promesso</span>':x.acc===false?'<span class="chip dn">Respinto</span>':'<span class="chip">Da decidere</span>';
+ let h=`<div style="border-top:1px solid var(--line);padding:8px 0"><button type="button" data-a="bdem" data-v="${i}:apri" aria-expanded="${ap}" style="display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;padding:4px 0;color:inherit;font:inherit;min-height:44px;cursor:pointer"><span style="flex:none">${sym(x.p)}</span><span style="flex:1;min-width:0"><b>${x.cor?E_(x.cn):[x.p,...(x.con||[])].map(p=>E_(pn(p))).join(' e ')}</b>${x.rossa?' <span class="chip dn">Linea rossa</span>':''}<br>${E_(demLabel(x))}</span><span style="flex:none">${st}</span></button>`;
+ if(ap){let c='';try{const A=prova(m,i,false),B=prova(m,i,true),su=[],giu=[];Object.keys(A.o).forEach(p=>{if(B.o[p]>A.o[p])su.push(p);else if(B.o[p]<A.o[p])giu.push(p)});const dd=B.def-A.def,f=(L,k)=>L.map(p=>`<span class="chip ${k}" style="white-space:normal">${E_(pn(p))}: ${DV[B.o[p]]} (${S.seats[p]||0})</span>`).join('');
+   c=f(su,'up')+f(giu,'dn')+(!su.length&&!giu.length?'<span class="chip" style="white-space:normal">nessun voto cambia</span>':'')+`<span class="chip ${dd>.004?'dn':dd<-.004?'up':''}">${Math.abs(dd)<.005?'deficit uguale':'deficit '+(dd>0?'+':'−')+n2(dd)+'%'}</span>`}catch(e){}
+  h+=`<p ${ST}>${E_(cap(x.why||'è una sua battaglia'))}.${x.rossa?' Se la respingi se la lega al dito.':''}</p><div class="row wrapr" style="gap:5px;margin:6px 0"><span class="note">Se lo accogli:</span>${c}</div><div class="row wrapr" style="gap:6px">${b('0','Respingi',x.acc===false)}${b('odg','Prometti',x.acc==='odg')}${b('1','Accogli',x.acc===true)}</div>`}
+ return h+'</div>'}
+manovraModal=function(m){const d=budgetWithDem(m),pv=budgetPreview(d);S.bdem=umori(m);const v1=voteLaw(pv.law,null,{prev:true}),vf=voteLaw(pv.law,null,{fid:true});S.bdem=null;const nd=E().def+pv.defChange,A=m.dem.map((x,i)=>i).filter(i=>!m.dem[i].op&&!m.dem[i].cor),O=m.dem.map((x,i)=>i).filter(i=>m.dem[i].op),K=m.dem.map((x,i)=>i).filter(i=>m.dem[i].cor);
+ const g=(t,L)=>L.length?`<div style="margin:12px 0 4px"><b>${t}</b></div>`+L.map(i=>riga(m,i)).join(''):'';
+ return `<div class="kick">Sessione di bilancio</div><h2>La manovra in Parlamento</h2><p class="lead" style="margin:10px 0">${m.dem.length?'Tutti vogliono cambiare qualcosa. Tocca una richiesta per vedere chi conquisti e che cosa fa al deficit.':'Nessuno presenta emendamenti: la manovra va in aula così com’è.'}</p>${g('Il tuo partito',K)}${g('Alleati',A)}${g('Opposizione',O)}
+ ${m.dem.length?`<p ${ST}>«Prometti» lascia la manovra com’è e vale ${Math.round(odg()*100)}% di un sì: dopo ogni promessa, per un anno, le altre pesano meno.</p>`:''}
+ <div class="row sp" style="margin-top:12px"><span>Deficit stimato</span><b class="mono ${nd>3?'ko':''}">${fmt1(nd)}%</b></div>${voteBar(v1)}${v1.reb?`<p class="note wa">Ribelli attesi: circa ${v1.reb}.</p>`:''}
+ <div class="stack" style="margin-top:12px"><button class="btn pri" data-a="bvote" data-v="n" ${S.cap<1?'disabled':''}>Metti ai voti · 1</button>${S.const.head!=='pres'?`<button class="btn" data-a="bvote" data-v="fid" ${S.cap<2?'disabled':''}>Con la questione di fiducia · 2 <span class="muted">(${vf.pass?'passa':'non passa'})</span></button>`:''}<button class="btn" data-a="bda" data-v="open" ${S.cap<2?'disabled':''}>Esame in aula voce per voce · 2 <span class="muted">(ogni voce e ogni emendamento ha il suo voto)</span></button><button class="btn" data-a="mclose">Torna alla bozza</button></div>`};
+/* ---------- 2. in autunno la manovra degli altri ---------- */
+const autunno=()=>QT4(S.t)===3,attiva=()=>!!(S.gov&&S.gov.pm!==S.me&&!CO().city&&S.P[S.gov.pm]&&(!S.regime||S.regime==='dem')&&S.seats);
+/* a saldo zero: sposta soldi, non cambia il deficit. Chi governa dà ai suoi e prende agli altri */
+function bozzaAI(){const pm=S.gov.pm,P=S.P[pm],cur=oggi(),q=.1,L=[];if(!P||!P.pos)return null;
+ const C1=BL.map(l=>{const s=sp(l),v=s?q:-q,lv=cur[l.k]||0;if(l.k==='tl_irp'||(s?lv>.5:bdBase(l)+lv<.2||lv<-.35))return null;return [l.k,v,utile(pm,[[l.k,v]])+RNG()*.5]}).filter(Boolean).sort((a,b)=>b[2]-a[2]).slice(0,2);
+ const C2=BL.map(l=>{const s=sp(l),v=s?-q:q,lv=cur[l.k]||0;if(C1.some(x=>x[0]===l.k)||l.k==='tl_irp'||(s?lv<-.35||bdBase(l)+lv<.3:lv>.4))return null;return [l.k,v,utile(pm,[[l.k,v]])+RNG()*.5]}).filter(Boolean).sort((a,b)=>b[2]-a[2]).slice(0,2);
+ C1.concat(C2).forEach(([k,v])=>L.push([k,v]));return L.length===4?L:null}
+function presenta(){const L=bozzaAI();if(!L)return;const cur=oggi(),liv={...cur};L.forEach(([k,v])=>liv[k]=(liv[k]||0)+v);let am=[];try{am=scrivi(liv,cur,[],S.me).slice(0,4)}catch(e){console.log('206b',e.message)}
+ S.man206={t:S.t,pm:S.gov.pm,v:L,am,mio:[],n:0};logm(pn(S.gov.pm)+' presenta la legge di bilancio: '+frase(L)+'.')}
+const frase=L=>{const su=L.filter(([k,v])=>(sp(BLK[k])?v:-v)>0),giu=L.filter(([k,v])=>(sp(BLK[k])?v:-v)<0),n=([k,v])=>(sp(BLK[k])?'':v<0?'meno tasse su ':'più tasse su ')+bassa(corta(BLK[k]));
+ const a=su.filter(x=>sp(BLK[x[0]])),b=su.filter(x=>!sp(BLK[x[0]])),c=giu.filter(x=>sp(BLK[x[0]])),e=giu.filter(x=>!sp(BLK[x[0]])),z=[];if(a.length)z.push('più fondi a '+a.map(n).join(' e '));if(b.length)z.push(b.map(n).join(' e '));if(c.length)z.push('tagli a '+c.map(n).join(' e '));if(e.length)z.push(e.map(n).join(' e '));return z.join('; ')};
+const probM=(ch,p,all)=>{const pm=S.gov.pm,mg=govPartners().concat(pm).reduce((a,q)=>a+(S.seats[q]||0),0)/Math.max(1,CS());return clamp((all?.48:.22)+utile(pm,ch)*.3-Math.max(0,netto(ch))*1.5+(mg<.53?.12:0)+(all&&(S.gov.psat[p]??55)<40?.12:0)+((S.P[p].ch||5)-5)*.02,.05,.9)};
+function unisciV(L,ch){const o={};L.concat(ch).forEach(([k,v])=>o[k]=+((o[k]||0)+v).toFixed(3));return Object.entries(o).filter(x=>Math.abs(x[1])>.004)}
+function chiudi(){const m=S.man206;if(!m||m.ok||S.t<=m.t)return;if(!S.gov||S.gov.pm!==m.pm){S.man206=null;return}m.ok=1;
+ m.am.forEach(a=>{const ch=a.cov?[...a.ch,a.cov]:a.ch;a.esito=RNG()<probM(ch,a.p,!a.op)?1:0;if(a.esito)m.v=unisciV(m.v,ch)});
+ const g=gru(m.v);S.bl=S.bl||{};m.v.forEach(([k,v])=>{const l=BLK[k];S.bl[k]=+((S.bl[k]||0)+v).toFixed(4);if(Math.abs(S.bl[k])<1e-6)delete S.bl[k];S.budget[l.agg]=+(S.budget[l.agg]+v).toFixed(4)});satG(g);econDerived();
+ const si=m.am.filter(a=>a.esito);logm('Approvata la legge di bilancio di '+pn(m.pm)+': '+frase(m.v)+'.'+(si.length?' Passano emendamenti di '+[...new Set(si.map(a=>pn(a.p)))].join(', ')+'.':''));newsAdd('event',{t:'Approvata la manovra del governo',c:cap(frase(m.v))},1.2)}
+const _ng=newGame;newGame=function(){const r=_ng.apply(this,arguments);try{if(S&&!S.preview&&S.screen!=='campaign'&&attiva()&&autunno())presenta()}catch(e){console.log('206n',e.message)}return r};
+const _eq=endQuarter;endQuarter=function(){const r=_eq.apply(this,arguments);try{if(S&&S.gov&&!S.over&&S.screen!=='campaign'){chiudi();if(attiva()&&autunno()&&(!S.man206||S.man206.t!==S.t))presenta()}}catch(e){console.log('206q',e.message)}return r};
+const socio=()=>!!(S.gov&&(S.gov.cab.includes(S.me)||S.gov.sup.includes(S.me)));
+function mie(m){if(m.L&&m.Ln===m.n)return m.L;const cur=oggi(),liv={...cur};m.v.forEach(([k,v])=>liv[k]=(liv[k]||0)+v);const fatti=new Set(m.mio.map(x=>x.k));
+ m.L=proposte(S.me,liv,cur,[],1).filter(x=>!fatti.has(x.ch[0][0])).slice(0,4).map(x=>{const a=veste(S.me,x,liv,1),ch=a.cov?[...a.ch,a.cov]:a.ch;return {ch,k:x.ch[0][0],txt:a.txt,w:a.why,g:a.g,p:+probM(ch,S.me,socio()).toFixed(2)}});m.Ln=m.n;return m.L}
+function pannello(){const m=S.man206;if(!m||!attiva()||m.t!==S.t||m.ok)return '';const ap=S.ui.ma206;
+ let h=`<div class="card" id="ma206" style="margin-bottom:12px"><h3>La manovra del governo</h3><p class="note">${E_(cap(frase(m.v)))}. Si vota a fine trimestre.</p>`;
+ if(m.am.length)h+=`<div class="lbl" style="margin-top:8px">Gli altri chiedono</div>`+m.am.map(a=>`<p ${ST}><b>${E_(pn(a.p))}</b> (${a.op?'opposizione':'alleato'}): ${E_(bassa(a.txt))}</p>`).join('');
+ m.mio.forEach(x=>h+=`<p ${ST}><span class="chip ${x.ok?'up':'dn'}">${x.ok?'Passato':'Respinto'}</span> Il tuo emendamento: ${E_(bassa(x.t))}</p>`);
+ if(m.n<2)h+=`<div style="margin-top:8px"><button class="btn sm ${ap?'on':''}" data-a="ma206" data-v="apri" aria-expanded="${!!ap}">Scrivi un emendamento${m.n?' (ultimo)':''}</button></div>`;
+ if(ap&&m.n<2){const L=mie(m);h+=L.length?L.map((x,i)=>`<div style="border-top:1px solid var(--line);padding:8px 0"><div>${E_(x.txt)}</div><p ${ST}>${E_(cap(x.w))}. Probabilità: <b>${Math.round(x.p*100)}%</b></p><button class="btn sm" data-a="ma206" data-v="${i}" ${S.cap<1?'disabled':''}>Presenta · 1</button></div>`).join(''):`<p ${ST}>La manovra ti va bene così: non c’è una modifica che ti convenga.</p>`}
+ return h+'</div>'}
+const _pp=apipePanel;apipePanel=function(){let h='';try{h=pannello()}catch(e){console.log('206p',e.message)}return h+_pp.apply(this,arguments)};
+/* ---------- comandi ---------- */
+const _ac=act;act=function(a,v){
+ if(a==='bdem'){const m=S.modal,[i,o]=String(v).split(':');if(m&&m.kind==='manovra'&&m.dem[+i]){if(o==='apri')S.ui.em206=S.ui.em206===+i?null:+i;else m.dem[+i].acc=o==='1'?true:o==='odg'?'odg':false}render();return}
+ if(a==='budget')S.ui.em206=null;
+ if(a==='ma206'){const m=S.man206;if(!m||!attiva()){render();return}if(v==='apri'){S.ui.ma206=!S.ui.ma206;render();return}
+  const x=mie(m)[+v];if(!x||S.cap<1||m.n>=2){render();return}S.cap--;m.n++;S.ui.ma206=null;const ok=RNG()<x.p;m.mio.push({t:x.txt,k:x.k,ok:ok?1:0});
+  if(ok){m.v=unisciV(m.v,x.ch);ch(S.me,.1);if(x.g)gm(S.me,x.g,.015);logm('Nella manovra passa il tuo emendamento: '+bassa(x.txt)+'.')}else{ch(S.me,.02);logm('La maggioranza respinge il tuo emendamento alla manovra.')}
+  render();return}
+ return _ac.apply(this,arguments)};
+/* le aliquote stanno solo nella riforma dell'imposta sul reddito: nel bilancio restano gli sconti */
+{const m=BMK.irpef3;if(m){m.nm='Sconti sull’imposta sul reddito per il ceto medio';m.d='Detrazioni più alte: le aliquote non cambiano.'}}
+window.MAN206={proposte,scrivi,utile,applica,umori,righe,bozzaAI,presenta,chiudi,mie,pannello,netto,gru,livelli,oggi,frase,veste,scegli,attiva,prova};
+GUIDE131.push(()=>[['Gli emendamenti alla manovra','Quando porti la manovra in Parlamento, alleati e opposizione chiedono di cambiarla voce per voce: più fondi a chi li vota, meno tasse, oppure togliere un taglio o una misura che hai messo tu. Chi tiene ai conti dice anche dove prendere i soldi. Tocca una richiesta per vedere quali voti si spostano e che cosa succede al deficit. Una linea rossa è la difesa di chi colpisci: respingerla costa di più.'],['La manovra degli altri','Quando governano altri, in autunno trovi la loro legge di bilancio in cima alla sezione Leggi. Sposta soldi da una voce all’altra senza cambiare il deficit, e ogni governo favorisce i suoi elettori. Puoi scrivere fino a due emendamenti: vedi prima la probabilità che passino.']]);
+})();
+
+/* ===== v186 (5): le correnti del tuo partito in commissione =====
+   Anche i tuoi vogliono cambiare il testo. Serve soprattutto dove governi da solo, perché lì non ci sono alleati che emendano.
+   Una corrente ascoltata vota compatta; una respinta ti lascia qualche voto contrario in aula e l'umore peggiora. */
+(function(){
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s,gn=g=>{const x=GROUPS.find(q=>q.id===g);return x?x.name.toLowerCase():g};
+const IX={e:0,s:1,v:2},vivi=()=>(S.cur||[]).filter(c=>c.g&&c.v&&(c.w||0)>.05);
+const solo=()=>!govPartners().some(p=>p!==S.me&&S.P[p]&&!S.P[p].np);
+/* quanto una legge va bene a una corrente: la sua gente, il suo tema, le sue idee */
+const voglia=(c,l)=>{const ax=Object.keys(l.pos||{});let d=0;ax.forEach(a=>d+=Math.abs(c.pos[IX[a]]-l.pos[a]));return EFF195(c,l)-(ax.length?.22*d/ax.length:0)};
+const PESO=.055;
+function richieste(l,us){const C=vivi();if(!C.length||!window.COMM204)return [];const M=COMM204.modifiche(l),out=[],max=solo()?2:1;
+ const R=C.map(c=>{const u0=voglia(c,l),b=M.filter(m=>!us.has(m.k+':'+m.to)).map(m=>({m,d:(voglia(c,m.L)-u0)*m.peso})).sort((a,b)=>b.d-a.d)[0];return {c,u0,b}}).filter(x=>x.b&&x.b.d>.14&&!(x.c.id==='lea'&&x.u0>-.5)).sort((a,b)=>(a.u0-a.c.w)-(b.u0-b.c.w));
+ R.forEach(x=>{if(out.length>=max||us.has(x.b.m.k+':'+x.b.m.to))return;if(RNG()>(x.u0<-.5||x.c.sat<45?.95:solo()?.75:.45))return;us.add(x.b.m.k+':'+x.b.m.to);
+  const a=expandG(l.g||{}),b=expandG(x.b.m.L.g||{}),g=x.c.g.map(k=>[k,(b[k]||0)-(a[k]||0)]).sort((p,q)=>q[1]-p[1])[0];
+  out.push({p:S.me,cor:x.c.id,cn:x.c.name,type:'voce',op:0,k:x.b.m.k,to:x.b.m.to,bonus:0,txt:x.b.m.t,why:g&&g[1]>.03?'è la corrente legata a '+gn(g[0])+', e così li aiuta':'è più vicino alle idee della corrente'})});return out}
+const _ma=makeAmends;makeAmends=function(l){const o=_ma.apply(this,arguments);try{if(S.gov&&S.gov.pm===S.me&&S.cur&&!CO().city){const us=new Set(o.filter(a=>a.type==='voce').map(a=>a.k+':'+a.to));return richieste(l,us).concat(o)}}catch(e){console.log('209',e.message)}return o};
+/* ---------- la stessa cosa sulla manovra ---------- */
+function manovra(liv,cur,meas){try{if(!S.gov||S.gov.pm!==S.me||CO().city||RNG()>(solo()?.9:.6))return [];const c=vivi().slice().sort((a,b)=>(a.sat-b.sat)+RNG()*24-12)[0];if(!c)return [];
+ S.P._c={...S.P[S.me],pos:c.pos};try{const L=MAN206.proposte('_c',liv,cur,meas,0).filter(x=>{const g=MAN206.gru(x.ch);return c.g.some(k=>(g[k]||0)>.1)});const x=L[Math.floor(RNG()*Math.min(3,L.length))];if(!x)return [];
+  const a=MAN206.veste('_c',x,liv,0);return [{...a,p:S.me,cor:c.id,cn:c.name,bonus:0,op:0,con:[]}]}finally{delete S.P._c}}catch(e){console.log('209m',e.message);return []}}
+/* ---------- che cosa succede dopo ---------- */
+function esito(ams,acc){let reb=0;ams.forEach((a,i)=>{if(!a.cor)return;const c=(S.cur||[]).find(z=>z.id===a.cor),v=acc?acc[i]:a.acc;if(!c)return;const no=!(v===true||v==='odg');
+  c.sat=clamp(c.sat+(v===true?4:v==='odg'?.5:c.sat<40?-4:-2.5),0,100);S.unity=clamp(S.unity+(v===true?1:no?-1:0),0,100);reb+=v===true?-PESO*c.w*.6:no?PESO*c.w*2:0;c.u={d:v===true?4:no?-3:1,l:v===true?'il vostro emendamento accolto':no?'il vostro emendamento respinto':'una promessa scritta',t:S.t}});return reb}
+const _pc=pipeClose;pipeClose=function(it){const a0={...it.acc},r=_pc.apply(this,arguments);try{if(it.ams.some(a=>a.cor)){const x=esito(it.ams,a0);it.r209=x;if(it.l)it.l.r209=x}}catch(e){console.log('209c',e.message)}return r};
+/* i voti contrari tra i tuoi, su quel testo */
+let ora=0;const _mr=window.mpReb;window.mpReb=()=>(_mr?_mr():0)+ora;
+const _vl=voteLaw;voteLaw=function(l){const p=ora;ora=l&&l.r209||0;try{return _vl.apply(this,arguments)}finally{ora=p}};
+const chip=a=>{const c=(S.cur||[]).find(z=>z.id===a.cor);if(!c)return '';const n=Math.round((S.seats[S.me]||0)*PESO*c.w*2.6);return `<span class="chip up" style="white-space:normal">${n>0?(n===1?'un voto contrario in meno tra i tuoi':'circa '+n+' voti contrari in meno tra i tuoi'):'umore migliore nel partito'}</span>`};
+window.COR209={richieste,manovra,esito,chip,voglia,solo};
+GUIDE131.push(()=>[['Le correnti in commissione','Anche dentro il tuo partito c’è chi vuole cambiare le tue leggi e la tua manovra. La corrente chiede quello che serve alla sua gente. Se accogli, è più contenta e vota compatta. Se respingi, l’umore scende e in aula qualcuno dei tuoi vota contro. Dove governi da solo le correnti si fanno sentire di più.']]);
 })();
 
 /* ===== Statistiche (v49) ===== */

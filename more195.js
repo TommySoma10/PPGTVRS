@@ -36,6 +36,7 @@ const _re=render;render=function(){try{vesti()}catch(e){}return _re.apply(this,a
 const temaDi=(c,l)=>{const v=VALS[c.t];if(!v)return false;return v[1]?v[1]===l.cat:c.t==='eur'?(l.pos||{}).v<=-2:c.t==='sov'?(l.pos||{}).v>=2:c.t==='fam'?(l.pos||{}).s>=2:c.t==='lib'?(l.pos||{}).s<=-2:c.t==='leg'?l.cat==='giu':false};
 /* + se tocca il loro tema senza danneggiare la loro gente, e secondo quanto la legge aiuta o colpisce i gruppi a cui sono legate */
 const effetto=(c,l)=>{if(!c.g||!l)return 0;let g={};try{g=expandG(l.g||{})}catch(e){g=l.g||{}}const b=c.g.reduce((a,k)=>a+(g[k]||0),0)/c.g.length;return clamp((temaDi(c,l)&&b>=0?1.5:0)+b*.5,-5,4)};
+window.EFF195=effetto;
 const _al=applyLaw;applyLaw=function(l,by){const mio=S&&S.cur&&S.gov&&(S.gov.pm===S.me||S.gov.cab.includes(S.me))&&l&&!l._pop&&!l.elec;const L=mio?S.cur.map(c=>[c,effetto(c,l)]):[];const r=_al.apply(this,arguments);
  L.forEach(([c,d])=>{if(!d)return;c.sat=clamp(c.sat+d,0,100);if(Math.abs(d)>=2)c.u={d:Math.round(d),l:lawName(l),t:S.t}});return r};
 /* dare spazio a una corrente parla anche alla sua gente */

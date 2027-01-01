@@ -106,6 +106,8 @@ const BLC={san_pers:'Servizi sociali: personale e assistenti',san_osp:'Strutture
  ti_ires:'Imposta sulla pubblicità e le insegne',ti_irap:'Tributi sulle attività produttive',ti_inv:'Oneri di urbanizzazione e costruzione',ti_ric:'Incentivi alle imprese locali',ti_big:'Concessioni alle grandi utility',
  iva_ord:'Multe e sanzioni stradali',iva_rid:'Tariffe dei servizi a domanda individuale',iva_car:'Ticket di accesso e parcheggi',iva_tab:'Tassa su movida e dehors',iva_amb:'Imposta di soggiorno e tasse ambientali',
  pat_ren:'Dividendi delle società partecipate',pat_imm:'IMU e tasse sugli immobili',pat_suc:'Alienazioni del patrimonio comunale',pat_gra:'Contributo di scopo sui grandi immobili',pat_reg:'Canoni e concessioni'};
+/* v186: le aliquote stanno solo nella riforma dell'imposta sul reddito; nel bilancio restano gli sconti */
+BLK.tl_irp.nm='Sconti generali sull’imposta sul reddito (di meno = più tasse)';
 const BL0={};BL.forEach(l=>BL0[l.k]=l.nm);
 const BM0=BM.slice();
 const BMC=[['cm_tari','Taglio della Tari','Entrate','Tariffa rifiuti più leggera per famiglie e negozi.',{tl_cun:-.05,tl_cim:-.03},{lav:2,imp:2,cet:1}],
