@@ -8,7 +8,7 @@ BR.camp.easy=.085;
 window.ACT139=()=>z().act;
 const _di=DIFF;DIFF=function(){const d=_di.apply(this,arguments),k=inC()?z().ai:1;return k===1?d:{...d,ai:d.ai*k}};
 /* in facile colpi ed errori pesano meno, ma pesano */
-const eco=()=>{const e=z().eco,b=S.camp.start;return !e||b==null?1:1-e*Math.max(0,1-b/.18)};
+const eco=()=>{const q=(window.ECO139||{})[S.cid],e=q&&!S.saga&&q[D()]!=null?q[D()]:z().eco,b=S.camp.start;return !e||b==null?1:1-e*Math.max(0,1-b/.18)};
 const cut=(p,v)=>typeof v!=='number'||!v||p!==S.me||!inC()?v:v<0?v*z().neg:v*eco();
 const _cm=camp,_gm=gm,_ch=ch;
 camp=function(p,r,v){return _cm(p,r,cut(p,v))};gm=function(p,g,v){return _gm(p,g,cut(p,v))};ch=function(p,v){return _ch(p,cut(p,v))};

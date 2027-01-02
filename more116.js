@@ -14,7 +14,7 @@ function lawFor(g,sign,t0){let best=null;Object.entries(S.lawDates||{}).forEach(
 function whyG(g,d,a){const sign=d>0?1:-1;const ds=(a.end.s[g]||50)-(a.prev.s[g]||50),camp=a.c0?(a.end.g[g][0]-a.c0.g[g][0])*100:0;
  if(a.end.role>0){const l=lawFor(g,sign,a.prev.t);if(l&&ds*sign>0)return (sign>0?'hanno apprezzato «':'hanno pagato «')+l.n+'»';if(Math.abs(ds)>=3&&ds*sign>0)return 'soddisfazione da '+Math.round(a.prev.s[g])+' a '+Math.round(a.end.s[g])}
  if(camp*sign>.15&&Math.abs(camp)>Math.abs(d)*.5)return sign>0?'convinti in campagna elettorale':'persi durante la campagna';
- if(a.end.role===0&&a.end.pm&&S.P[a.end.pm]){const u=(a.end.s[g]||50)<46;return sign>0?(u?'scontenti del governo '+S.P[a.end.pm].leader.split(' ').pop():'attratti dall’opposizione'):(u?'scontenti, ma hanno scelto altri partiti':'soddisfatti del governo in carica')}
+ if(a.end.role===0&&a.end.pm&&S.P[a.end.pm]){const u=(a.end.s[g]||50)<46;return sign>0?(u?'scontenti del governo '+COG(S.P[a.end.pm].leader):'attratti dall’opposizione'):(u?'scontenti, ma hanno scelto altri partiti':'soddisfatti del governo in carica')}
  return sign>0?'più vicini alle tue posizioni':'attratti da altri partiti'}
 function analyse(prev,c0,end,res){const a={prev,c0,end};const rows=GROUPS.map(g=>({g:g.id,w:end.g[g.id][1],d:(end.g[g.id][0]-(prev.g[g.id]?prev.g[g.id][0]:0))*100})).sort((x,y)=>y.d-x.d);
  const up=rows.filter(x=>x.d>.08).slice(0,3),dn=rows.filter(x=>x.d<-.08).slice(-3).reverse();

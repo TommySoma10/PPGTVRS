@@ -92,7 +92,7 @@ i=h.index("newsAdd('govnew',{n:S.P[pm].leader");j=h.index("applyProm();",i);x=h[
 P("' viene eletto al posto di '+S.P[was].leader","' viene eletto al posto di '+PMN()")
 assert h.count("S.P[S.gov.pm].leader")>=7;h=h.replace("esc(S.P[S.gov.pm].leader||'Premier')","esc(PMN()||'Premier')").replace("S.P[S.gov.pm].leader","PMN()")
 P("esc(S.P[g.pm].leader)}</div><h2>","esc(PMN())}</div><h2>")
-P("esc(S.P[g.pm].leader.split(' ').pop())","esc(PMN().split(' ').pop())")
+P("esc(COG(S.P[g.pm].leader))","esc(COG(PMN()))")
 P("const pm=S.gov&&S.gov.pm===p;logm(","const pm=S.gov&&S.gov.pm===p&&!S.gov.pmn;logm(")
 # --- v147: sigle reali e successori con un nome fisso ---
 P("const lab=p=>p==='ALT'?","const lab=p=>window.REALAB&&REALAB(p)?REALAB(p):p==='SVA'?'a vita':p==='ALT'?")

@@ -23,7 +23,7 @@ mkCountry('AU',{
  parties:[
   {id:'ALP',name:'Partito del Lavoro Australiano',leader:'Anthony Albanetti',fam:'Laburisti',color:'#d1232a',pos:[-3,-4,-3],ch:4,tgt:24.3,seats:94},
   {id:'COA',name:'Coalizione Liberale e Nazionale',leader:'Angus Tailor',fam:'Centrodestra',color:'#1c4f9c',pos:[6,4,2],ch:3.8,tgt:25.2,seats:41},
-  {id:'ONP',name:'Una Sola Australia',leader:'Pauline Hansson',fam:'Destra nazionalista',color:'#e8731a',pos:[3,8,8],ch:6.5,tgt:26.4,seats:2},
+  {id:'ONP',name:'Una Sola Australia',leader:'Pauline Hansson',fam:'Destra nazionalista',color:'#e8731a',pos:[3,8,8],ch:7,tgt:26.4,seats:2},
   {id:'GRN',name:'Verdi d’Australia',leader:'David Shoebruck',fam:'Ecologisti di sinistra',color:'#2f9e44',pos:[-7,-8,-2],ch:4.2,tgt:15.3,seats:1},
   {id:'IND',name:'Indipendenti delle Comunità',leader:'Zali Stegman',fam:'Candidati locali per clima e trasparenza',color:'#1a9aa0',pos:[1,-5,-4],ch:4.5,tgt:4.3,seats:11},
   {id:'ALT',name:'Altre liste',leader:'—',fam:'Partiti di una sola regione e liste minori',color:'#9aa3ad',pos:[2,3,3],ch:3,tgt:4.5,seats:1,np:true}],
