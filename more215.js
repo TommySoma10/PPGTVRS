@@ -13,7 +13,7 @@ via(['IS'],'rigassif siccita trivelle');
 via(['LU','AD'],'ong rigassif porti spiagge mareplastica pesca eolico trivelle salvaisole grandinavi br_lib');
 via(['AD'],'aeroporti metro ucraina smr abolprov');
 via(['MT'],'lupi smr f35 geotermia');
-const _la=lawAvail;lawAvail=function(l){const k=S&&C[S.cid]&&(C[S.cid].scen?C[S.cid].base||SCENX[S.cid].base:S.cid);if(l&&l.not&&QUI.includes(k)&&l.not.includes(k))return false;return _la.apply(this,arguments)};
+const _la=lawAvail;lawAvail=function(l){const k=S&&C[S.cid]&&(C[S.cid].scen?C[S.cid].base||(SCENX[S.cid]||SCEN[S.cid]||{}).base:S.cid);if(l&&l.not&&QUI.includes(k)&&l.not.includes(k))return false;return _la.apply(this,arguments)};
 
 /* ---------- eventi del posto ---------- */
 const E1=[

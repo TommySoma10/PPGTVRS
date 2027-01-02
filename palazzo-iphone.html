@@ -13752,7 +13752,7 @@ BLD.IS=[
 BLD.AD=[
 ['Cassa andorrana di sicurezza sociale (CASS)','soc','Rimborsa il 75% delle visite e il 90% degli ospedali, e paga le pensioni.',1968,0,-3,0,0,-1.4,0,{pen:-8,lav:-6,pre:-5,imp:1}],
 ['Imposta sul reddito al 10%','eco','Arrivata nel 2015: fino a ventiquattromila euro non si paga niente, poi il 5 e al massimo il 10%.',2015,0,2,0,0,0,-1.2,{imp:3,cet:3,lav:-2,pen:-2,dip:-2}],
-['Imposta sui consumi (IGI) al 4,5%','eco','La più bassa d’Europa: è il motivo per cui si viene a fare compere.',2013,0,3,0,0,0,-4,{imp:4,pre:3,lav:2,pen:-4,dip:-5}],
+['Imposta sui consumi (IGI) al 4,5%','eco','La più bassa d’Europa: è il motivo per cui si viene a fare compere.',2013,0,3,0,0,0,-3,{imp:4,pre:3,lav:2,pen:-4,dip:-5}],
 ['Imposta sulle società al 10%','eco','Dal 2012 anche le imprese pagano; prima non esisteva.',2012,0,3,0,-1,0,-2,{imp:5,lav:-4,dip:-4,pen:-3}],
 ['Scambio automatico dei dati bancari','eco','Dal 2018 il segreto bancario non vale più verso gli altri Paesi.',2018,0,-2,0,-3,0,0,{imp:2,cet:-2,stu:-3}],
 ['Accordo monetario con l’Unione europea','eco','L’euro è la moneta ufficiale dal 2011, con il diritto di coniare un po’ di monete.',2011,0,1,0,-4,0,0,{imp:-7,cet:-5,pen:-3}],
@@ -26327,7 +26327,7 @@ via(['IS'],'rigassif siccita trivelle');
 via(['LU','AD'],'ong rigassif porti spiagge mareplastica pesca eolico trivelle salvaisole grandinavi br_lib');
 via(['AD'],'aeroporti metro ucraina smr abolprov');
 via(['MT'],'lupi smr f35 geotermia');
-const _la=lawAvail;lawAvail=function(l){const k=S&&C[S.cid]&&(C[S.cid].scen?C[S.cid].base||SCENX[S.cid].base:S.cid);if(l&&l.not&&QUI.includes(k)&&l.not.includes(k))return false;return _la.apply(this,arguments)};
+const _la=lawAvail;lawAvail=function(l){const k=S&&C[S.cid]&&(C[S.cid].scen?C[S.cid].base||(SCENX[S.cid]||SCEN[S.cid]||{}).base:S.cid);if(l&&l.not&&QUI.includes(k)&&l.not.includes(k))return false;return _la.apply(this,arguments)};
 
 /* ---------- eventi del posto ---------- */
 const E1=[
@@ -26443,6 +26443,7 @@ GUIDE131.push(()=>[['Se vuoi solo giocare: Arcade','In Arcade si può scegliere 
    Voti, seggi, capi del governo e governi uscenti letti il 2/1/2027 sulle pagine di Wikipedia (en) delle singole elezioni:
    Lussemburgo 1974 e 2013 (più 2009), Islanda 2007, 2009 e 2016, Andorra 2009, 2011 e 2015, Malta 1981, 1987, 2003 e 2017.
    PIL, prezzi, disoccupazione, debito e cambi dell'epoca sono stime. «seats» = Parlamento uscente, «tgt» = voti veri di quell'elezione. */
+const MT217={arc:[.7,.01],easy:[.32,.02],norm:[.2,.024],hard:[.1,.026]};
 (function(){
 /* fino al 2022 a Malta non c'erano i dodici seggi per l'equilibrio tra uomini e donne */
 ELAWS.mt87={...ELAWS.mtv,name:'Voto trasferibile, chi ha più voti governa',desc:'Modello maltese dal 1987: cinque deputati per distretto, scelti in ordine di preferenza. Un terzo partito entra solo se supera circa un sesto dei voti in un distretto. Se il partito con più voti resta con meno seggi, ne riceve altri fino alla maggioranza: nel 1981 era andata al contrario.',nogen:1};
@@ -26531,6 +26532,14 @@ const M={LU1974:{k:5.2,gdp:97,rate:40.3399,sym:'F',word:'franchi',mark:'F',name:
 Object.keys(M).forEach(k=>{C[k].mon=M[k];C[k].cur='€';C[k].euro=false});
 ['IS2009','IS2016'].forEach(k=>{C[k].mon={...C.IS.mon,gdp:NEW[k].gdp};C[k].cur='€'});
 Object.assign(DEFSTART,{LU1974:-3,LU2013:-.8,IS2009:9.7,IS2016:-.5,AD2011:2,AD2015:-.5,MT1987:5,MT2003:8});
+/* Malta (oggi e negli scenari): due soli partiti e famiglie fedeli. Da un'elezione all'altra si sposta solo una parte dei voti,
+   e il giorno del voto può finire un po' diversamente dai sondaggi. Per livello: [parte che si sposta, errore dei sondaggi] */
+const malta=()=>{const c=S&&C[S.cid];return !!(c&&!c.city&&(CID()==='MT'||/^MT(1987|2003)$/.test(S.cid))&&S.P&&S.P.MPL&&S.P.MPN)};
+const _cs=computeShares;computeShares=function(){const r=_cs.apply(this,arguments);try{if(!r||!r.nat||!malta())return r;const t=(r.nat.MPL||0)+(r.nat.MPN||0);if(t<.6)return r;const k=r.nat.MPL/t;
+ if(!S.mt217){const g=p=>C[S.cid].parties.find(x=>x.id===p).tgt,z=g('MPL')/(g('MPL')+g('MPN'));S.mt217={r:z,k:z}}
+ const M=S.mt217,k2=Math.max(.3,Math.min(.7,M.k+(k-M.r)*(MT217[S.diff]||MT217.norm)[0]+(M.e||0)));M.raw=k;M.now=k2;
+ const f=o=>{const u=o.MPL||0,v=o.MPN||0,q=u+v;if(q<=0)return;const A=u*k2/k,B=v*(1-k2)/(1-k),z=q/(A+B);o.MPL=A*z;o.MPN=B*z};r.nat={...r.nat};f(r.nat);if(r.reg){const R={};Object.keys(r.reg).forEach(i=>{R[i]={...r.reg[i]};f(R[i])});r.reg=R}}catch(e){console.log('217',e.message)}return r};
+const _re=runElection;runElection=function(){if(!malta())return _re.apply(this,arguments);computeShares();S.mt217.e=gauss()*(MT217[S.diff]||MT217.norm)[1];const r=_re.apply(this,arguments);computeShares();const M=S.mt217;S.mt217={r:M.raw,k:M.now};return r};
 /* il Lussemburgo è tra i sei fondatori della Comunità europea */
 const _ng=newGame;newGame=function(){const r=_ng.apply(this,arguments);if(S&&NEW[S.cid]&&window.INTL92){INTL92();if(S.cid==='LU1974')S.intl.eu=1}return r};
 window.NEWSCEN=(window.NEWSCEN||[]).concat(Object.keys(NEW).filter(k=>C[k]));window.SCEN217=Object.keys(NEW);

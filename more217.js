@@ -2,6 +2,7 @@
    Voti, seggi, capi del governo e governi uscenti letti il 2/1/2027 sulle pagine di Wikipedia (en) delle singole elezioni:
    Lussemburgo 1974 e 2013 (più 2009), Islanda 2007, 2009 e 2016, Andorra 2009, 2011 e 2015, Malta 1981, 1987, 2003 e 2017.
    PIL, prezzi, disoccupazione, debito e cambi dell'epoca sono stime. «seats» = Parlamento uscente, «tgt» = voti veri di quell'elezione. */
+const MT217={arc:[.7,.01],easy:[.32,.02],norm:[.2,.024],hard:[.1,.026]};
 (function(){
 /* fino al 2022 a Malta non c'erano i dodici seggi per l'equilibrio tra uomini e donne */
 ELAWS.mt87={...ELAWS.mtv,name:'Voto trasferibile, chi ha più voti governa',desc:'Modello maltese dal 1987: cinque deputati per distretto, scelti in ordine di preferenza. Un terzo partito entra solo se supera circa un sesto dei voti in un distretto. Se il partito con più voti resta con meno seggi, ne riceve altri fino alla maggioranza: nel 1981 era andata al contrario.',nogen:1};
@@ -90,8 +91,18 @@ const M={LU1974:{k:5.2,gdp:97,rate:40.3399,sym:'F',word:'franchi',mark:'F',name:
 Object.keys(M).forEach(k=>{C[k].mon=M[k];C[k].cur='€';C[k].euro=false});
 ['IS2009','IS2016'].forEach(k=>{C[k].mon={...C.IS.mon,gdp:NEW[k].gdp};C[k].cur='€'});
 Object.assign(DEFSTART,{LU1974:-3,LU2013:-.8,IS2009:9.7,IS2016:-.5,AD2011:2,AD2015:-.5,MT1987:5,MT2003:8});
+/* Malta (oggi e negli scenari): due soli partiti e famiglie fedeli. Da un'elezione all'altra si sposta solo una parte dei voti,
+   e il giorno del voto può finire un po' diversamente dai sondaggi. Per livello: [parte che si sposta, errore dei sondaggi] */
+const malta=()=>{const c=S&&C[S.cid];return !!(c&&!c.city&&(CID()==='MT'||/^MT(1987|2003)$/.test(S.cid))&&S.P&&S.P.MPL&&S.P.MPN)};
+const _cs=computeShares;computeShares=function(){const r=_cs.apply(this,arguments);try{if(!r||!r.nat||!malta())return r;const t=(r.nat.MPL||0)+(r.nat.MPN||0);if(t<.6)return r;const k=r.nat.MPL/t;
+ if(!S.mt217){const g=p=>C[S.cid].parties.find(x=>x.id===p).tgt,z=g('MPL')/(g('MPL')+g('MPN'));S.mt217={r:z,k:z}}
+ const M=S.mt217,k2=Math.max(.3,Math.min(.7,M.k+(k-M.r)*(MT217[S.diff]||MT217.norm)[0]+(M.e||0)));M.raw=k;M.now=k2;
+ const f=o=>{const u=o.MPL||0,v=o.MPN||0,q=u+v;if(q<=0)return;const A=u*k2/k,B=v*(1-k2)/(1-k),z=q/(A+B);o.MPL=A*z;o.MPN=B*z};r.nat={...r.nat};f(r.nat);if(r.reg){const R={};Object.keys(r.reg).forEach(i=>{R[i]={...r.reg[i]};f(R[i])});r.reg=R}}catch(e){console.log('217',e.message)}return r};
+const _re=runElection;runElection=function(){if(!malta())return _re.apply(this,arguments);computeShares();S.mt217.e=gauss()*(MT217[S.diff]||MT217.norm)[1];const r=_re.apply(this,arguments);computeShares();const M=S.mt217;S.mt217={r:M.raw,k:M.now};return r};
 /* il Lussemburgo è tra i sei fondatori della Comunità europea */
 const _ng=newGame;newGame=function(){const r=_ng.apply(this,arguments);if(S&&NEW[S.cid]&&window.INTL92){INTL92();if(S.cid==='LU1974')S.intl.eu=1}return r};
+/* quanto è difficile, misurato con bots/quote.js su 30-60 partite per casella */
+if(window.SC166&&SC166.DIF)Object.assign(SC166.DIF,{LU1974:[4,5],LU2013:[8,5],IS2009:[4,3],IS2016:[9,-1],AD2011:[10,5],AD2015:[9,3],MT1987:[10,8],MT2003:[10,8]});
 window.NEWSCEN=(window.NEWSCEN||[]).concat(Object.keys(NEW).filter(k=>C[k]));window.SCEN217=Object.keys(NEW);
 /* Malta entra nell'Unione il 1° maggio 2004. Nel 2003 dipende da chi vince: con i laburisti al governo la porta resta chiusa finché non si decide */
 if(window.SC153)SC153.IN.MT=[['eu',-87,'1° maggio 2004','Malta entra nell’Unione europea con altri nove Paesi. È il più piccolo di tutti; la sua lingua, da oggi, ha i traduttori a Bruxelles. Trovarne abbastanza sarà il primo problema.'],['euro',-72,'1° gennaio 2008','Malta passa all’euro. Per mesi i negozi espongono due prezzi, e le nonne fanno i conti in lire fino alla fine dell’estate.']];

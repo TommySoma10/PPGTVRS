@@ -267,7 +267,7 @@ BLD.IS=[
 BLD.AD=[
 ['Cassa andorrana di sicurezza sociale (CASS)','soc','Rimborsa il 75% delle visite e il 90% degli ospedali, e paga le pensioni.',1968,0,-3,0,0,-1.4,0,{pen:-8,lav:-6,pre:-5,imp:1}],
 ['Imposta sul reddito al 10%','eco','Arrivata nel 2015: fino a ventiquattromila euro non si paga niente, poi il 5 e al massimo il 10%.',2015,0,2,0,0,0,-1.2,{imp:3,cet:3,lav:-2,pen:-2,dip:-2}],
-['Imposta sui consumi (IGI) al 4,5%','eco','La più bassa d’Europa: è il motivo per cui si viene a fare compere.',2013,0,3,0,0,0,-4,{imp:4,pre:3,lav:2,pen:-4,dip:-5}],
+['Imposta sui consumi (IGI) al 4,5%','eco','La più bassa d’Europa: è il motivo per cui si viene a fare compere.',2013,0,3,0,0,0,-3,{imp:4,pre:3,lav:2,pen:-4,dip:-5}],
 ['Imposta sulle società al 10%','eco','Dal 2012 anche le imprese pagano; prima non esisteva.',2012,0,3,0,-1,0,-2,{imp:5,lav:-4,dip:-4,pen:-3}],
 ['Scambio automatico dei dati bancari','eco','Dal 2018 il segreto bancario non vale più verso gli altri Paesi.',2018,0,-2,0,-3,0,0,{imp:2,cet:-2,stu:-3}],
 ['Accordo monetario con l’Unione europea','eco','L’euro è la moneta ufficiale dal 2011, con il diritto di coniare un po’ di monete.',2011,0,1,0,-4,0,0,{imp:-7,cet:-5,pen:-3}],
