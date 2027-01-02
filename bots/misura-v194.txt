@@ -29,3 +29,17 @@ per Paese, competente
 └─────────┴───────────────┴──────────────┴──────────────┴──────────────┘
 errori 0 {}
 1600 partite, 658 s
+
+# Mosse di governo: pesano sulla difficoltà? (partito primo, giocatore competente, partita da oggi)
+v193: norm competente primo │ 60 │ 50 │ '12.0' │ '30.8' │ '1.8' │ 50 │ 57
+v193: hard competente primo │ 60 │ 40 │ '9.6' │ '30.8' │ '-2.1' │ 40 │ 47
+v194, il giocatore non firma mosse: norm competente primo │ 60 │ 68 │ '16.4' │ '30.8' │ '2.5' │ 68 │ 70
+v194, il giocatore non firma mosse: hard competente primo │ 60 │ 38 │ '9.2' │ '30.8' │ '-2.4' │ 38 │ 47
+v194, una mossa quando serve: norm competente primo │ 60 │ 65 │ '15.6' │ '30.8' │ '2.5' │ 65 │ 68
+v194, una mossa quando serve: hard competente primo │ 60 │ 38 │ '9.2' │ '30.8' │ '-1.8' │ 38 │ 47
+v194, tre mosse a trimestre: norm competente primo │ 60 │ 65 │ '15.6' │ '30.8' │ '2.7' │ 65 │ 72
+v194, tre mosse a trimestre: hard competente primo │ 60 │ 33 │ '8.0' │ '30.8' │ '-2.0' │ 33 │ 48
+v193, partite nuove A: norm competente primo │ 100 │ 59 │ '14.2' │ '30.9' │ '2.2' │ 59 │ 65
+v193, partite nuove B: norm competente primo │ 100 │ 67 │ '16.1' │ '30.9' │ '1.9' │ 67 │ 69
+v194, partite nuove A: norm competente primo │ 100 │ 60 │ '14.4' │ '30.9' │ '2.3' │ 60 │ 65
+v194, partite nuove B: norm competente primo │ 100 │ 65 │ '15.6' │ '30.9' │ '2.5' │ 65 │ 72
