@@ -444,7 +444,11 @@ NL:[['Assegni familiari','soc','Dal 1941 li ricevono i dipendenti, a partire dal
 GR:[['Assicurazione sociale IKA','soc','Dal 1937 copre pensioni e malattia nelle città.',1937,2016,-3,0,0,-.4,0,{pen:-4,lav:-3,imp:1}],
 ['Partiti di nuovo liberi','ist','Il decreto del settembre 1974 cancella il bando che dal 1947 colpiva i comunisti.',1974,0,0,-4,0,0,0,{stu:-4,gio:-3,lav:-1}]],
 ES:[['Divieto di divorzio','dir','Dal 1939 il matrimonio finisce solo con la morte.',1939,1980,0,6,0,0,0,{gio:3,stu:3,cet:2,rur:-3,pen:-3}],
-['Regime speciale dei minatori','soc','Dal 1973 chi scende in miniera va in pensione prima, con contributi a parte.',1973,0,-3,0,0,-.15,0,{lav:-3,rur:-2,cet:1}]]};
+['Regime speciale dei minatori','soc','Dal 1973 chi scende in miniera va in pensione prima, con contributi a parte.',1973,0,-3,0,0,-.15,0,{lav:-3,rur:-2,cet:1}]],
+MT:[['Pensione sociale agli anziani','soc','Dal 1948 chi è vecchio e povero riceve un assegno dallo Stato, anche se non ha mai avuto un lavoro in regola.',1948,1986,-3,0,0,-.35,0,{pen:-6,rur:-3,lav:-2,imp:1}],
+['Assicurazione nazionale dei lavoratori','soc','Dal 1956 dipendente, impresa e Stato versano ogni settimana: in cambio ci sono malattia, disoccupazione e pensione.',1956,1986,-3,0,0,-.3,0,{lav:-7,pen:-3,dip:-2,imp:2}],
+['Assistenza pubblica ai poveri','soc','Dal 1956 un sussidio a chi non ha lavoro né altri aiuti.',1956,1986,-3,0,0,-.2,0,{pre:-5,lav:-3,pen:-2,imp:1}],
+['Dieci anni senza imposta per le industrie nuove','eco','Dal 1959 chi apre una fabbrica non paga l’imposta sul reddito fino a dieci anni e importa i macchinari senza dazio.',1959,1986,4,0,0,0,.15,{imp:-5,cet:-1,lav:1}]]};
 /* ===== v111: leggi già in vigore in ogni Paese e in ogni scenario (e abrogazioni) ===== */
 (function(){
 const E=s=>esc(s);
