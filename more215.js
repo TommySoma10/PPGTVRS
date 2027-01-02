@@ -13,7 +13,7 @@ via(['IS'],'rigassif siccita trivelle');
 via(['LU','AD'],'ong rigassif porti spiagge mareplastica pesca eolico trivelle salvaisole grandinavi br_lib');
 via(['AD'],'aeroporti metro ucraina smr abolprov');
 via(['MT'],'lupi smr f35 geotermia');
-const _la=lawAvail;lawAvail=function(l){if(l&&l.not&&S&&QUI.includes(S.cid)&&l.not.includes(S.cid))return false;return _la.apply(this,arguments)};
+const _la=lawAvail;lawAvail=function(l){const k=S&&C[S.cid]&&(C[S.cid].scen?C[S.cid].base||SCENX[S.cid].base:S.cid);if(l&&l.not&&QUI.includes(k)&&l.not.includes(k))return false;return _la.apply(this,arguments)};
 
 /* ---------- eventi del posto ---------- */
 const E1=[
@@ -48,7 +48,7 @@ const E1=[
  ['Blocca gli affitti per altri due anni',()=>{satG({gio:5,lav:4,pen:1,imp:-4,cet:-1});M().gpot-=.0015;return 'Chi ha un contratto respira. Chi cerca casa non trova più annunci.'}],
  ['Case pubbliche sui terreni dei Comuni',()=>{tempCost(.3,6);satG({gio:3,lav:3,imp:1});M().gpot+=.001;return 'Le prime chiavi fra due anni. I cònsols litigano sul posto.'}],
  ['Chi compra da fuori paghi di più',()=>{M().rev+=.05;satG({gio:2,lav:2,cet:1,imp:-3});return 'Gli chalet vuoti diventano un po’ meno convenienti.'}]]],
-['AD','ad187b','geo','L’accordo con l’Europa divide le valli',()=>'L’accordo di associazione con l’Unione europea aspetta una decisione. Gli albergatori lo vogliono, i commercianti temono la concorrenza, molti chiedono un referendum.',[
+['AD','ad187b','geo','L’accordo con l’Europa divide le valli',()=>'L’accordo di associazione con l’Unione europea è stato firmato a ottobre del 2026, ma deve ancora passare dal referendum. Gli albergatori lo vogliono, i commercianti temono la concorrenza, e nelle valli si litiga in famiglia.',[
  ['Spiegalo paese per paese',()=>{if(ROLL()<.55){S.eu.rel+=5;satG({imp:2,cet:2,stu:2});return 'Sale piene e domande difficili. Alla fine i favorevoli crescono.'}satG({imp:1,pre:-1});return 'Sale piene, teste scosse. Nessuno ha cambiato idea.'}],
  ['Chiedi più eccezioni a Bruxelles',()=>{S.eu.rel-=4;satG({cet:2,pre:2,imp:-1,stu:-1});return 'Vent’anni in più sul tabacco, qualche sorriso in meno.'}],
  ['Mettilo da parte',()=>{S.eu.rel-=7;satG({pre:2,rur:3,stu:-4,imp:-2});return 'Gli studenti che vogliono lavorare fuori prendono la residenza altrove.'}]]],

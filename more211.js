@@ -16,7 +16,7 @@ function islanda(sh){const R=CO().regions.filter(r=>!r.fixed),L=live(),o=zero(),
 /* Malta: un terzo partito entra solo dove supera circa un sesto dei voti di un distretto; se entrano solo i due grandi, 67 seggi in proporzione tra loro e sei ciascuno per l'equilibrio di genere */
 function malta(sh){const R=CO().regions.filter(r=>!r.fixed),L=live(),o=zero(),n=naz(sh,R),tot=R.reduce((a,r)=>a+r.seats,0),S2=L.slice().sort((a,b)=>n[b]-n[a]),big=S2.slice(0,2);let terzi=0;
  S2.slice(2).forEach(p=>R.forEach(r=>{const d=Math.max(1,Math.round(r.seats/6.1));for(let k=0;k<d;k++){const x=(sh.reg[r.id][p]||0)*Math.exp(gauss()*.18),s=Math.floor(x*1.08/(1/6));if(s>0){const g=Math.min(4,s);o[p]+=g;terzi+=g}}}));
- const gen=terzi?0:Math.round(tot*12/79),w={};big.forEach(p=>w[p]=Math.max(n[p],1e-6));
+ const gen=terzi||LAW().nogen?0:Math.round(tot*12/79),w={};big.forEach(p=>w[p]=Math.max(n[p],1e-6));
  addTo(o,largestRem(w,Math.max(0,tot-terzi-gen)));if(gen){const m=Math.floor(gen/2);o[big[0]]+=gen-m;if(big[1])o[big[1]]+=m;else o[big[0]]+=m}
  return o}
 const _al=allocate;allocate=function(sh,rng){const o=_al.apply(this,arguments),l=LAW();if(!o||!o.seats||!l.p187)return o;const old=RNG;if(rng)RNG=rng;try{o.seats=({lu:lussemburgo,is:islanda,ad:andorra,mt:malta})[l.p187](sh)}finally{RNG=old}return o};

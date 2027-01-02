@@ -23,10 +23,10 @@ const IN={US:[['nato',-307,'4 aprile 1949','A Washington dodici Paesi firmano il
  RO:[['nato',-88,'29 marzo 2004','La Romania entra nella NATO con altri sei Paesi dell’Est. Il Mar Nero diventa un confine dell’alleanza.'],['eu',-76,'1° gennaio 2007','La Romania entra nell’Unione europea. Arrivano i fondi e milioni di persone possono lavorare all’estero. Bruxelles continuerà a controllare giustizia e corruzione.']]};
 const dem=()=>!S.regime||S.regime==='dem';
 function entra(){const L=IN[CID()];if(!L||!CO().scen||!window.JOIN92)return;S.in153=S.in153||{};
- L.forEach(([k,t,d,tx])=>{if(S.t<t||S.in153[k]||(S.t00||CO().t0||S.elecT)>t&&S.t===t)return;if(window.intlIn(k)){S.in153[k]=1;return}
+ L.forEach(([k,t,d,tx])=>{if(S.t<t||S.in153[k]||(S.t00||CO().t0||S.elecT)>t&&S.t===t)return;if(window.intlIn(k)){S.in153[k]=1;return}if(k==='euro'&&!window.intlIn('eu'))return;
   const n=k==='eu'?'Unione europea':'NATO';if(!dem()||(typeof authLevel==='function'&&authLevel()>=50)){S.in153[k]=2;logm('Porte chiuse: '+n+' rifiuta un Paese che non è più una democrazia.');openModal({kind:'msg',kick:d,t:'Porte chiuse',tx:'Gli altri Paesi della regione entrano. Il nostro no: per l’ingresso nella '+(k==='eu'?'UE':'NATO')+' servono elezioni libere, giudici indipendenti e una stampa libera.'});return}
   if(k==='eu'&&E().def>7){if(S.t%4===0||!S.in153.rin){S.in153.rin=1;logm('Ingresso nell’Unione europea rinviato: conti pubblici fuori controllo.')}return}
-  S.in153[k]=1;JOIN92(k);openModal({kind:'msg',kick:d,t:k==='eu'?'Benvenuti nell’Unione europea':'Dentro la NATO',tx})})}
+  S.in153[k]=1;JOIN92(k);openModal({kind:'msg',kick:d,t:k==='eu'?'Benvenuti nell’Unione europea':k==='euro'?'Arriva l’euro':'Dentro la NATO',tx})})}
 /* Norvegia, 28 novembre 1994: 52,2% di No */
 const F={si:'la campagna del Sì',no:'la campagna del No',zit:'nessuna delle due campagne'};
 GEV.push({id:'eu94',cat:'est',cond:()=>false,t:'Entrare in Europa?',tx:()=>'Svezia e Finlandia hanno appena detto Sì. Qui il Paese è spaccato: le città e le imprese guardano a Bruxelles, i pescatori e i contadini temono di perdere mari e sussidi. Tra poche settimane decidono i cittadini. Da che parte sta il tuo partito?',

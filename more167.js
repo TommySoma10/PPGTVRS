@@ -569,7 +569,115 @@ const RAW=`@*|1947|0|soc|L’inverno del carbone|È il freddo peggiore del secol
 @*|2022|0|est|I carri armati di febbraio|La Russia ha invaso l’Ucraina prima dell’alba. In tre giorni pensava di essere a Kiev. Milioni di donne e bambini sono in viaggio verso ovest.|000
 -Armi a Kiev e sanzioni dure|3|t.12x12 ru-25 us+8 eu+8 shock+.5|cet+3 rur+1 stu+1 imp-2|Kiev resiste. L’inverno sarà costoso, e qualcuno comincia a chiedere per quanto.
 -Sanzioni e profughi, niente armi|1|t.08x8 ru-14 eu+2 shock+.3|stu+2 cet+1 lav+1|Le case si aprono, gli arsenali no. A Kiev ringraziano per le coperte.
--Restarne fuori|-5|ru+3 us-10 eu-12 ch-.1|lav+1 cet-3 stu-3|Il gas continua ad arrivare. Le telefonate degli alleati meno.`;
+-Restarne fuori|-5|ru+3 us-10 eu-12 ch-.1|lav+1 cet-3 stu-3|Il gas continua ad arrivare. Le telefonate degli alleati meno.
+@LU1974|1975|1|eco|Gli altiforni rallentano|In un anno la produzione di acciaio è scesa di un terzo. L’industria dell’acciaio dà da vivere a una famiglia su quattro e chiede di poter licenziare.|001
+-Nessun licenziamento: lavori pubblici per gli operai|5|t.5x8 dem+.2|lav+5 pre+2 imp-2|Operai dell’altoforno riparano sentieri e chiuse. Lo stipendio è quello di prima; l’orgoglio, dicono, quasi.
+-Prepensionamenti pagati a metà|3|cost+.35|lav+2 pen+3 imp+3|A cinquantasette anni si torna a casa. Il conto arriverà per vent’anni.
+-Lasciar fare al mercato|-6|dem-.5 gp+.05 ur+6|lav-7 imp+4|Due forni si spengono in un mese. Di notte il cielo del Sud, per la prima volta, è buio.
+@LU1974|1977|1|amb|Una centrale sulla Mosella|A Remerschen, tra le vigne, dovrebbe sorgere una centrale nucleare. I vignaioli raccolgono firme, i tedeschi dall’altra riva pure.|012
+-Rinunciare|4|prem-2|rur+5 stu+4 imp-3|Restano le vigne e un progetto di quattrocento pagine. La Francia, intanto, ne comincia una a venti chilometri.
+-Rinviare di due anni|1|un-3|cet+1 imp-1|La formula giusta per non decidere. I vignaioli brindano lo stesso.
+-Costruirla|-5|t.5x6 gp+.08 ur+5|imp+5 rur-6 stu-5|I lavori iniziano dietro una rete. Davanti alla rete, ogni domenica, diecimila persone.
+@LU1974|1977|3|eco|Tre sedie allo stesso tavolo|Governo, imprese e sindacati non si sono mai trattati tutti insieme. L’acciaio perde soldi ogni giorno e qualcuno propone di chiudere la porta a chiave finché non c’è un accordo.|010
+-Un tavolo a tre, per legge|5|gp+.06 ur-5|lav+3 imp+3 cet+2|Nasce un modo di fare le cose. Ogni volta che ci sarà un guaio, qualcuno dirà: «riapriamo il tavolo».
+-Accordo separato con i sindacati|1|cost+.2|lav+4 imp-4|Gli industriali leggono il testo sul giornale.
+-Decide il governo|-3|un-4|imp+2 lav-4|Un decreto di notte. Lo scopre per primo il guardiano.
+@LU2013|2014|3|eco|Trecentoquaranta lettere|Un gruppo di giornalisti pubblica gli accordi con cui grandi multinazionali pagavano qui pochissime tasse. Il mondo scopre che esistevano le lettere, e che le firmava sempre lo stesso funzionario.|010
+-Scambiare tutto con gli altri Paesi|3|eu+9 rev-.15|cet+3 stu+3 imp-4|Gli uffici delle imposte ricevono scatoloni da tutta Europa. Li rispediscono pieni.
+-Era tutto legale|-4|eu-9 prem+6|imp+3 cet-3 stu-3|È vero. È anche il titolo peggiore che si potesse suggerire.
+-Regole nuove, ma uguali per tutti in Europa|1|eu+2|cet+1|Una proposta ragionevole, che richiede l’unanimità. Non c’è fretta, quindi.
+@LU2013|2015|1|ist|Voto a chi abita qui|Quasi metà dei residenti non ha il passaporto. Si propone un referendum: possono votare anche loro, dopo dieci anni? I sondaggi cambiano ogni settimana.|010
+-Referendum, e il governo si schiera per il Sì|-3|ch-.12 un-4|stu+4 gio+3 rur-4 pen-4|Vince il No, con quasi l’ottanta per cento. Chi non poteva votare ha seguito lo spoglio alla televisione.
+-Cittadinanza più facile, niente referendum|3|t.02x4|gio+2 stu+2 imp+2 rur-1|Un esame di lingua più corto e una cerimonia con il salmone. Le domande raddoppiano.
+-Lasciare tutto com’è|1|ch-.02|pen+2 rur+3 stu-3|Il primo Parlamento d’Europa eletto da metà degli abitanti resta tale.
+@LU2013|2016|3|eco|Miniere nello spazio|Una legge permetterebbe alle imprese con sede qui di tenersi quello che estraggono dagli asteroidi. Il Paese non ha il mare, ma nessuno gli ha mai detto che non può avere lo spazio.|122
+-Un fondo da duecento milioni|1|t.25x6 gp+.05|stu+3 imp+3 pre-2|Arrivano sei imprese, una dalla California. Degli asteroidi, per ora, c’è una fotografia.
+-Una legge e basta|3|gp+.02|imp+2 stu+2|Costa il prezzo della carta. I giornali di tutto il mondo ne parlano per una settimana.
+-Prima le case, poi la Luna|2|t.15x4|gio+3 pre+2 imp-2|Un affitto in città costa più di uno stipendio. Gli asteroidi aspettano da quattro miliardi di anni.
+@IS2009|2009|2|est|Una lettera a Bruxelles|L’Europa, fino a ieri, era un argomento noioso. Ora la corona vale la metà e mezza Islanda vorrebbe l’euro. L’altra metà pensa al merluzzo.|012
+-Chiedere di entrare|1|eu+12 prem-15 un-5|cet+4 imp+4 stu+3 rur-7|La domanda passa per pochi voti. Nei porti issano la bandiera al contrario.
+-Prima un referendum|2|eu+2|cet+1 rur+2|Si voterà per decidere se fare domanda. I giuristi ci lavorano.
+-Restare fuori|0|eu-6|rur+5 agr+4 cet-3 imp-3|Il merluzzo resta islandese. I mutui in valuta straniera pure.
+@IS2009|2010|0|eco|Il conto della banca in rete|Trecentomila inglesi e olandesi avevano i risparmi in una banca islandese fallita. I loro governi li hanno rimborsati e ora presentano il conto: dodicimila euro per ogni islandese, neonati compresi. Un quarto degli elettori ha firmato perché non si paghi.|120
+-Pagare in quindici anni|-7|debt+12 prem-60 eu+8|imp+3 cet-3 pre-5 lav-5|Gli ambasciatori tornano. In piazza tornano anche le pentole.
+-Far decidere ai cittadini|5|ch+.05 prem+30 eu-5|pre+4 lav+4 stu+3 imp-2|Novantatré per cento di No. Neanche chi l’aveva scritto, quell’accordo, ha votato Sì.
+-Non pagare e andare in tribunale|3|prem+55 eu-10 us-4|rur+4 lav+3 imp-4|Tre anni dopo un giudice, in Lussemburgo, darà ragione all’Islanda. Intanto nessuno presta niente.
+@IS2009|2010|1|amb|Il vulcano che nessuno sa dire|Un vulcano sotto un ghiacciaio ha chiuso i cieli di tutta Europa. Centomila voli cancellati, e i giornalisti del mondo intero provano a pronunciarne il nome.|010
+-Aiuti alle fattorie sotto la cenere|4|t.15x3|rur+6 agr+5|Volontari in tuta bianca spalano cenere dai tetti. Le pecore, grigie, non sembrano colpite.
+-Una campagna per i turisti|3|t.08x3 gp+.12|imp+4 gio+2|«Venite a vedere». Vengono. L’anno dopo sono il doppio, e poi di più.
+-Chiedere scusa all’Europa|-1|eu+4|cet+1 rur-2|Una nota diplomatica educata. Il vulcano non ha firmato.
+@IS2009|2010|3|ist|Una Costituzione scritta in rete|Venticinque persone qualunque, elette tra cinquecento candidati, potrebbero riscrivere la Costituzione mostrando ogni bozza in rete. I giuristi ridono. Poi smettono.|012
+-Lasciarle lavorare e promettere un voto|3|un-4 ch+.05|stu+6 gio+4 cet+2 rur-3|Una professoressa, un pastore, un agricoltore, un regista. In quattro mesi finiscono. Il difficile è dopo.
+-Ascoltarle, decide il Parlamento|1|un+1|cet+2 stu-2|Il testo riceve molti complimenti, e un cassetto.
+-Non è il momento|-2|ch-.05|imp+2 stu-5 gio-3|C’è una crisi, si dice. È quello che dicevano anche loro.
+@IS2016|2017|0|eco|Le barche legate al molo|I pescatori sono in sciopero da settimane: il prezzo del pesce è basso e la corona troppo forte. A Parigi i ristoranti hanno cambiato menù.|012
+-Ore di trattativa, nessuna legge|2|shock+.1 dem-.3|lav+4 rur-2 imp-2|Dieci settimane. L’accordo arriva la notte prima del decreto.
+-Sgravi sui pasti e sulle tute|3|t.05x8|lav+3 rur+2|La firma è in un corridoio. Le barche escono la sera stessa.
+-Vietare lo sciopero per legge|-3|ur+6|imp+4 rur+2 lav-7|È già successo altre volte. Le barche escono, l’equipaggio non saluta.
+@IS2016|2018|0|soc|La busta paga con il certificato|Da oggi chi ha almeno venticinque dipendenti deve dimostrare di pagare allo stesso modo uomini e donne. Prima toccava alle donne dimostrare il contrario.|002
+-Controlli e multe ogni giorno|4|t.03x6|gio+3 stu+4 lav+3 imp-4|Il mondo intero chiede copia della legge. Gli uffici del personale chiedono tempo.
+-Un anno in più alle imprese piccole|2|ch+.02|imp+1 cet+1|La legge resta. Il calendario si allunga.
+-Bastano le dichiarazioni|-4|ch-.05|imp+4 gio-4 stu-4|Il ventiquattro ottobre, alle due e trentotto del pomeriggio, le donne lasciano l’ufficio. Come nel 1975.
+@IS2016|2018|3|scan|Sei deputati al bar|Una cliente, al tavolo accanto, ha registrato tre ore di conversazione tra deputati di due partiti. Parlano delle colleghe, di una ragazza disabile, di ambasciate promesse agli amici. Lo sente tutto il Paese.|011
+-Chiedere le dimissioni in aula|5|ur-2 ch+.05|gio+4 stu+4 cet+3|Due vanno in congedo, quattro restano. Uno spiega che il verso di foca, nella registrazione, era una sedia.
+-Se ne occupi la commissione etica|0|ch-.03|cet-1|La commissione non aveva mai avuto un caso. Comincia chiedendo una stanza.
+-Era una conversazione privata|-6|ch-.12|gio-5 stu-5 cet-3|La registrazione intera diventa uno spettacolo teatrale. Tutto esaurito.
+@IS2016|2019|1|eco|La compagnia viola|Alle otto del mattino una compagnia aerea dagli aerei viola annuncia che non volerà più. Portava un turista su tre. Mille dipendenti lo leggono sul telefono.|012
+-Indennità piene e corsi|4|t.2x4|lav+5 pre+2|Molte hostess diventano maestre. Nelle scuole si formano file molto ordinate.
+-Campagna per attirare altre compagnie|2|t.08x3 dem+.15|imp+3 lav+1|In sei mesi tornano metà dei posti. Costano il doppio.
+-Un prestito per farla ripartire|-4|t.4x3 debt+.4|lav+2 imp-3 cet-4|Il vecchio proprietario promette biglietti a quarantanove euro. È quello il problema.
+@AD2011|2011|2|est|L’euro, ma con il permesso|Qui si paga in euro da quando esiste, senza che nessuno l’abbia mai autorizzato. Bruxelles propone un accordo: potrete anche coniare monete, ma dovrete copiare le nostre leggi sulle banche.|010
+-Firmare|4|eu+12 prem-15|cet+3 imp+2 stu+2|Sulle monete andranno un camoscio, una chiesa e il palazzo del Consiglio. Il concorso è molto litigato.
+-Firmare, ma chiedere dieci anni|1|eu+4 prem-4|imp+2|Ne concedono sette. In fondo al testo c’è l’elenco delle leggi da copiare: undici pagine.
+-Lasciare le cose come stanno|-3|eu-9 prem+15|imp-1 rur+2|Si continua a usare la moneta di altri. Funziona finché gli altri non ci fanno caso.
+@AD2011|2013|0|eco|Un’imposta su tutto|Arriva una sola imposta sui consumi al posto di sei vecchie tasse. Nei negozi di via Meritxell, dove si viene apposta per pagare meno, le etichette vanno cambiate tutte.|011
+-Al quattro e mezzo per cento|3|rev+.5|cet+1 imp-1|La più bassa d’Europa. I clienti francesi non se ne accorgono, i negozianti sì.
+-Al sette, per salvare le pensioni|-4|rev+1|pen+3 imp-5 cet-3|I conti respirano. Il sabato, alla frontiera, c’è meno fila.
+-Rinviare|0|debt+1.5 eu-5|imp+4 cet+1|Un altro anno di debiti. A Parigi il presidente, che qui è anche principe, chiede notizie.
+@AD2011|2013|1|eco|L’imposta che non c’era|Un principe su due lo chiede: chi lavora ad Andorra deve pagare un’imposta sul reddito. È l’ultimo Paese d’Europa che non ce l’ha; è anche il motivo per cui parecchi ci abitano.|011
+-Dieci per cento sopra i ventiquattromila euro|2|rev+.35 eu+8|pre+2 cet-2 imp-2|La legge passa. I ciclisti professionisti, residenti numerosi, studiano il modulo.
+-Dieci per cento, e accordi contro la doppia imposta|4|rev+.3 eu+10 gp+.05|cet-1 imp+3|La Francia firma, la Spagna ci pensa. Le imprese, finalmente, possono lavorare fuori.
+-Mai|-3|eu-12 prem+20|imp+3 cet+3 lav-3|Applausi lunghi in Camera di commercio. I vicini parlano di lista nera.
+@AD2015|2015|1|eco|La banca nella lettera|Da Washington accusano la quarta banca del Principato di riciclare i soldi di tre mafie. In due giorni nessuna banca del mondo le parla più. I depositi sono più di quanto il Paese produce in un anno.|010
+-Lo Stato ne prende il controllo|3|t.8x4 prem+30 eu+5|cet+2 pen+2 imp-2|Gli sportelli aprono con un tetto: duemilacinquecento euro a settimana. Le file sono silenziose.
+-Una banca nuova con i clienti puliti|4|t.5x5 prem+15 eu+6|cet+3 pre+1 imp+1|Ogni conto è riaperto e controllato, uno per uno. Ci vuole un anno; qualcuno non viene a riprendersi i soldi.
+-È un problema dei proprietari|-8|prem+120 dem-2|cet-6 pen-6 imp-5|Il venerdì finiscono i contanti. Anche nelle altre banche.
+@AD2015|2017|0|eco|Fine del segreto|Dal prossimo anno i nomi dei clienti stranieri andranno ai loro Paesi, in automatico. I banchieri chiedono un rinvio, i clienti chiedono moduli.|011
+-Applicarlo subito|3|eu+8 rev-.1 prem-6|cet+2 stu+3 imp-3|Sei mesi di trasferimenti verso isole molto lontane. Poi, a sorpresa, arrivano clienti nuovi.
+-Applicarlo alla scadenza|1|eu+3|cet+1|Puntuali. Da queste parti è una notizia.
+-Chiedere due anni in più|-3|eu-10 prem+12|imp+3 stu-2|Ne chiede due anche un altro Paese. Fa il confronto la stampa francese.
+@AD2015|2018|1|soc|Il primo sciopero|Maestri, guardie e infermieri contro la riforma dei dipendenti pubblici. Qui non si scioperava da generazioni: il sindacato ha dovuto chiedere come si fa.|012
+-Ritirare la riforma|1|cost+.15 un-3|dip+6 stu+2 imp-3|Brindisi in corsia. Il ministro delle Finanze non brinda.
+-Cambiarla con chi protesta|4|ur-3|dip+3 cet+2|Quaranta correzioni in tre settimane. La riforma passa, irriconoscibile e viva.
+-Tenere duro|-4|cost-.1 ur+6|dip-7 imp+3|Le guardie del carcere restano a casa un mese. Il carcere ha cinquanta detenuti: bastano i poliziotti.
+@MT1987|1987|2|ist|Dopo gli spari|Sei anni di sedi bruciate e poliziotti di parte. Chi ha vinto vuole sapere i nomi, chi ha perso teme la vendetta.|011
+-Una commissione sulla riconciliazione|5|ur-8 ch+.05|cet+4 pen+3 lav+2|Ci sono quartieri dove due bar, uno per partito, dividono lo stesso muro. Qualcuno attraversa.
+-Processare i poliziotti violenti|2|ur+3|stu+4 gio+3 lav-3|Il capo della polizia finisce in tribunale. Mezza isola ci va con la sedia da casa.
+-Girare pagina|-1|ur-2 ch-.03|cet+1 stu-4|Le famiglie delle vittime aspettano. Alcune aspettano ancora.
+@MT1987|1988|2|est|Una portaerei davanti alla Valletta|Una nave inglese vuole entrare in porto. Gli operai dei bacini dicono che ha armi atomiche, e che la Costituzione lo vieta: hanno messo una petroliera di traverso.|001
+-Mandarla via|-2|us-6|lav+5 stu+3 imp-3|La nave getta l’ancora fuori e i marinai scendono a nuoto. Bevono molto lo stesso.
+-Farla attraccare altrove|2|us+2|lav+1 imp+2|Un molo più piccolo, senza fotografi. Nessuno conferma niente sulle armi.
+-Spostare la petroliera|0|us+8 ur+5|imp+4 lav-6|Ci vogliono due giorni, tre rimorchiatori e un processo.
+@MT1987|1989|3|est|Il vertice con il mal di mare|Il presidente americano e il capo sovietico si incontrano qui, su due navi nella baia. C’è una tempesta come non se ne vedevano da anni: gli ospiti non riescono a passare da una all’altra.|111
+-Offrire un palazzo a terra|3|us+4 ru+4|cet+2|Gentilmente rifiutato. Mangiano sulla nave sovietica, ormeggiata al molo, quello che c’era.
+-Farne una vetrina per il turismo|4|t.05x3 gp+.05|imp+4 gio+1|«La guerra fredda è finita qui». La frase sta ancora sulle magliette.
+-Chiedere una conferenza sul Mediterraneo|1|us-1 ru+2|stu+3|Ascoltano tutti con attenzione. Poi parlano della Germania.
+@MT1987|1990|2|est|La domanda d’ingresso|Il ministro degli Esteri è pronto a partire per Bruxelles con una busta: Malta chiede di entrare nella Comunità europea. L’opposizione giura che la ritirerà.|100
+-Consegnarla|2|eu+12|cet+4 imp+4 stu+3 lav-4 rur-2|Ci vorranno quattordici anni, un ritiro e una seconda busta.
+-Un’intesa commerciale, per ora|1|eu+4|imp+2 lav+1|Meno dazi sulle patate. Le patate maltesi sono ottime.
+-Restare neutrali e amici di tutti|0|eu-4 ru+2|lav+3 rur+2 imp-3 cet-3|Tripoli manda petrolio scontato e felicitazioni.
+@MT2003|2003|3|eco|I cantieri che perdono|I bacini navali hanno costruito la Malta moderna e perdono soldi da trent’anni. L’Europa consente gli ultimi aiuti, poi basta.|012
+-Un’impresa sola, duemila esuberi in un’altra società|3|t.7x4 gp+.04|lav-1 cet+2|Chi esce resta pagato dallo Stato e dipinge i cancelli dei giardini pubblici. Molto bene, va detto.
+-Chiudere|-6|cost-.3 ur+8 dem-.3|lav-8 imp+4|Alle sei del mattino la sirena non suona. Nelle Tre Città qualcuno si sveglia lo stesso.
+-Continuare a pagare|-1|cost+.3 eu-8 debt+1|lav+5 cet-3|Un cantiere con più fantasia che ordini. Bruxelles manda una lettera.
+@MT2003|2005|2|soc|Barche nella notte|In un mese arrivano più persone di quante ne nascano sull’isola. Malta ha mezzo Mare di Sicilia da sorvegliare e tre motovedette.|012
+-Accoglierli e chiedere aiuto all’Europa|0|t.15x6 eu+4|stu+4 cet+2 pre-3 rur-3|Tende in un vecchio aeroporto inglese. Dall’Europa arrivano, per cominciare, delle coperte.
+-Centri chiusi finché non si decide|1|t.12x6 eu-3|pre+2 rur+3 stu-4|Diciotto mesi dietro una rete. Dentro qualcuno impara il maltese da una radio.
+-Solo soccorso in mare e rimpatri|-1|eu-5 ur+2|rur+4 pre+2 stu-6 gio-3|Un peschereccio tiene ventisette persone aggrappate alla gabbia dei tonni per un giorno, mentre tre Paesi si telefonano.
+@MT2003|2006|1|scan|Le nove torri|Tre imprenditori vogliono nove torri dove c’è la spiaggia dei ragazzi di Sliema. Nello stesso mese il governo allarga le aree edificabili, e lo annuncia in agosto, sperando nel caldo.|012
+-Fermare le torri e i nuovi confini|4|gp-.03|stu+4 gio+4 cet+2 imp-5|I costruttori finanziano entrambi i partiti. Da oggi, forse, un po’ meno.
+-Costruire meno, con un giardino|1|ch-.02|cet+1 imp+1|Le torri sono sei. Il giardino è sul tetto del parcheggio.
+-Costruire|-3|gp+.06 dem+.2|imp+5 lav+2 stu-5 gio-4|In dieci anni, dall’aereo, l’isola cambierà colore.`;
 const A={cost:v=>M().cost+=v,rev:v=>M().rev+=v,prem:v=>M().prem+=v,gp:v=>M().gpot+=v,debt:v=>E().debt+=v,dem:v=>E().dem+=v,shock:v=>E().shockI+=v,
  ch:v=>ch(S.gov.pm,v),un:v=>{if(S.gov.pm===S.me)S.unity=clamp(S.unity+v,0,100)},pa:v=>partnersSat(v),ur:v=>S.unrest=clamp((typeof S.unrest==='number'?S.unrest:8)+v,0,100),mi:v=>S.mil=clamp((S.mil==null?62:S.mil)+v,5,98),
  eu:v=>{if(S.eu)S.eu.rel=clamp((S.eu.rel??50)+v,0,100)}};

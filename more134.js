@@ -87,7 +87,7 @@ const R=[
 ['autostrade','Autostrade tornate allo Stato','Scadute le concessioni, molte tratte sono gratuite.','ES:2021'],
 ['equocompenso','Equo compenso dei professionisti','Compensi minimi verso i grandi committenti.','IT:2023'],
 /* lavoro */
-['salmin','Salario minimo legale','Una paga oraria sotto la quale non si può scendere.','DE>0;ES>2;UK>0;UK>11;GR>3;PT>3;FR>5;US>4;PL>9;JP:1959;CA:1965;NL:1969;BE:1975;IE:2000;CZ:1991;RO:1990;LU:1945;MT:1974;AD:<1990',{rn:'Aumento del salario minimo',keep:'DE ES UK'}],
+['salmin','Salario minimo legale','Una paga oraria sotto la quale non si può scendere.','DE>0;ES>2;UK>0;UK>11;GR>3;PT>3;FR>5;US>4;PL>9;JP:1959;CA:1965;NL:1969;BE:1975;IE:2000;CZ:1991;RO:1990;LU:1944;MT:1974;AD:<1990',{rn:'Aumento del salario minimo',keep:'DE ES UK'}],
 ['contratti','Contratti collettivi validi per tutti','I minimi firmati dai sindacati valgono per l’intero settore.','FR:1936;NL:1937;BE:1968;FI:1971;AT:1974;PT:<1980;ES:1980;NO:1994;CZ:1991;LU:1965;IS:1980'],
 ['partecip','Lavoratori nei consigli d’impresa','I dipendenti eleggono rappresentanti nei consigli delle grandi aziende.','DE>8;NL:1971;SE:1973;DK:1974;AT:1974;FI:1991;FR:2013;IT:2025=Partecipazione dei lavoratori all’impresa;NO:1973;CZ:2017;LU:1974',{rn:'Lavoratori nei consigli: da facoltativo a obbligatorio',rc:'IT'}],
 ['salariale','Salari legati ai prezzi','Le paghe seguono l’inflazione.','BE>0;LU:1975=Indicizzazione automatica dei salari;MT:1990=Aumento annuale per il costo della vita'],
