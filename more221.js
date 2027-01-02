@@ -9,13 +9,22 @@ function albania(sh){const R=regs(),o=zero(),n=naz(sh,R),L=live().filter(p=>n[p]
 /* Nuova Zelanda: 120 seggi secondo il voto di partito (Sainte-Laguë, 5% o un collegio), 71 collegi, e i collegi vinti in più si aggiungono */
 function nuovazelanda(sh){const R=regs(),L=live(),n=naz(sh,R),tot=R.reduce((a,r)=>a+r.seats,0),base=Math.round(tot*120/130),w=zero(),F=L.slice().sort((a,b)=>n[b]-n[a]),top=F[0];
  const TR={};L.forEach(p=>TR[p]=p===F[0]||p===F[1]?1:.42);
- R.forEach(r=>{const m=r.id==='MRI',k=m?r.seats:Math.round(r.seats*64/123);for(let i=0;i<k;i++){let b=null,bv=-1;L.forEach(p=>{const q=(sh.reg[r.id][p]||0)*(m?1:TR[p]*(S.P[p].pos&&S.P[p].pos[0]>2&&(p===F[0]||p===F[1])?1.18:1))*(m&&p==='MAO'?6:1)*Math.exp(gauss()*(m?.35:.3));if(q>bv){bv=q;b=p}});if(b)w[b]++}});
+ R.forEach(r=>{const m=r.id==='MRI',k=m?r.seats:Math.round(r.seats*64/123);for(let i=0;i<k;i++){let b=null,bv=-1;L.forEach(p=>{const q=(sh.reg[r.id][p]||0)*(m?1:TR[p]*(S.P[p].pos&&S.P[p].pos[0]>2&&(p===F[0]||p===F[1])?1.18:1))*(m&&p==='MAO'?1.2:1)*Math.exp(gauss()*(m?.35:.3));if(q>bv){bv=q;b=p}});if(b)w[b]++}});
  const v={};let q=L.filter(p=>n[p]>=LAW().thr||w[p]>0);if(!q.length)q=L;q.forEach(p=>v[p]=n[p]);const o=zero();addTo(o,divisor(v,base,z=>2*z+1));L.forEach(p=>{if(w[p]>o[p])o[p]=w[p]});return o}
 /* Australia: gli indipendenti concentrano i voti in pochi collegi e lì vincono; gli altri collegi si decidono con le preferenze */
 function australia(sh,o){const R=regs(),n=naz(sh,R),tot=R.reduce((a,r)=>a+r.seats,0);if(!S.P.IND||S.P.IND.np||CO().scen)return o;
  const k=Math.min(Math.round(tot*n.IND*(.95+gauss()*.12)),Math.round(tot*.3)),d=k-(o.IND||0);if(d<=0)return o;const r={...o},L=live().filter(p=>p!=='IND'&&o[p]>0),v={};L.forEach(p=>v[p]=o[p]);const c=largestRem(v,d);L.forEach(p=>r[p]-=c[p]||0);r.IND=k;return r}
+/* nei collegi australiani restano sempre in due, e le schede sono ordinate per intero: le preferenze seguono la vicinanza, ma chi arriva primo nel collegio parte avanti */
+{const _tw=window.trWinner;window.trWinner=function(xs,elig){if(!LAW().irv)return _tw.apply(this,arguments);xs.sort((a,b)=>b[1]-a[1]);if(xs.length<2)return xs[0][0];const Q=xs.slice(0,2).map(q=>({i:q[0],v:q[1],l:elig(S.coal[q[0]])[0]}));
+ xs.slice(2).forEach(([j,x])=>{const o=elig(S.coal[j])[0];if(!o)return;const w=Q.map(s=>s.l?1/(7+dist(o,s.l)):.0001),W=w[0]+w[1];Q.forEach((s,k)=>s.v+=x*w[k]/W)});Q.forEach(s=>s.v*=Math.exp(gauss()*.05));return Q[0].v>=Q[1].v?Q[0].i:Q[1].i}}
 const _al=allocate;allocate=function(sh,rng){const o=_al.apply(this,arguments),l=LAW();if(!o||!o.seats||!(l.p220||l.irv))return o;const old=RNG;if(rng)RNG=rng;try{o.seats=l.irv?australia(sh,o.seats):l.p220==='nz'?nuovazelanda(sh):albania(sh)}finally{RNG=old}return o};
+/* Albania: tra i due partiti storici si passa poco, da una parte all'altra si sposta meno della metà dei voti che altrove si sposterebbero */
+const _cs=computeShares;computeShares=function(){const r=_cs.apply(this,arguments);try{if(!r||!r.nat||!S||S.cid!=='AL'||S.saga||!S.P.PSA||!S.P.PDA)return r;const a=r.nat.PSA||0,b=r.nat.PDA||0,t=a+b;if(t<.5)return r;const k=a/t,k0=.506,k2=k0+(k-k0)*.4,
+ f=o=>{const u=o.PSA||0,v=o.PDA||0,q=u+v;if(q<=0)return;const A=u*k2/k,B=v*(1-k2)/(1-k),z=q/(A+B);o.PSA=A*z;o.PDA=B*z};r.nat={...r.nat};f(r.nat);if(r.reg){const R={};Object.keys(r.reg).forEach(i=>{R[i]={...r.reg[i]};f(R[i])});r.reg=R}}catch(e){}return r};
 Object.assign(window.PS187,{australia,nuovazelanda,albania});
+
+/* Dove i blocchi sono alla pari, chi gioca rincorre più avversari insieme: qui le campagne dei rivali pesano meno, solo in Normale e Difficile */
+{const K={AU:{norm:.6,hard:.4},NZ:{norm:.75,hard:.55},AL:{norm:.9,hard:.65}},_d=DIFF;DIFF=function(){const d=_d.apply(this,arguments),k=S&&S.cid&&K[S.cid]&&!S.saga&&K[S.cid][S.diff];return k?{...d,ai:d.ai*k}:d}}
 
 /* ---------- leggi fuori luogo ---------- */
 const via=(cc,ids)=>{const X=new Set(ids.split(' '));LAWS.forEach(l=>{if(X.has(l.id))l.not=[...new Set((l.not||[]).concat(cc))]})};

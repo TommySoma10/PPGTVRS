@@ -2152,7 +2152,7 @@ function nextFormateur(){
   if(co){if(co.cab.includes(S.me)){F.invite={f:'TEC',cab:co.cab,tec:true};S.screen='formation';return}formGov('TEC',co.cab,[]);return}}
  // al secondo stallo di fila nasce un governo di minoranza
  /* in Romania si scioglie solo dopo due bocciature: prima il Presidente incarica un governo di minoranza, scelto tra i partiti che la maggior parte della Camera non esclude */
- if(CID()==='RO'&&S.const&&S.const.head==='parl'){const L_=PIDS().filter(p=>!S.P[p].np&&!S.P[p].fixed&&S.seats[p]>0&&!(p===S.me&&F.failed.includes(p))).sort((a,b)=>S.seats[b]-S.seats[a]),b_=L_.find(p=>PIDS().reduce((a,q)=>a+(q===p||!vetoed(q,p)?S.seats[q]||0:0),0)>=majority())||L_[0];if(b_){logm('Nessuna maggioranza: il Presidente incarica '+pn(b_)+' di un governo di minoranza.');formGov(b_,[],[]);return}}
+ if(((CID()==='RO'&&S.const&&S.const.head==='parl')||['AU','NZ'].includes(CID()))){const L_=PIDS().filter(p=>!S.P[p].np&&!S.P[p].fixed&&S.seats[p]>0&&!(p===S.me&&F.failed.includes(p))).sort((a,b)=>S.seats[b]-S.seats[a]),b_=L_.find(p=>PIDS().reduce((a,q)=>a+(q===p||!vetoed(q,p)?S.seats[q]||0:0),0)>=majority())||L_[0];if(b_){logm('Nessuna maggioranza: '+(CID()==='RO'?'il Presidente':CID()==='NZ'?'la Governatrice generale':'il Governatore generale')+' incarica '+pn(b_)+' di un governo di minoranza.');formGov(b_,[],[]);return}}
  if((S.noMaj||0)>=1){const L_=PIDS().filter(p=>!S.P[p].np&&!S.P[p].fixed&&S.seats[p]>0).sort((a,b)=>S.seats[b]-S.seats[a]),big=L_.find(p=>p!==S.me||!F.failed.includes(p))||L_[0];S.noMaj=0;logm('Dopo un secondo voto senza maggioranza, '+pn(big)+' forma un governo di minoranza.');formGov(big,[],[]);return}
  S.noMaj=(S.noMaj||0)+1;
  // nessuno ci riesce
@@ -8319,7 +8319,7 @@ ELAWS.nzm={name:'Misto proporzionale con soglia al 5%',desc:'Modello neozelandes
 ELAWS.ald={name:'Proporzionale D’Hondt in dodici contee',desc:'Modello albanese: 140 seggi divisi tra dodici contee, da tre a trentasette ciascuna. Soglia dell’1% nel Paese, ma nelle contee piccole ne serve venti.',uni:0,thr:.01,method:'dhondt',pr:'district',ds:12,p220:'al'};
 ELAWS.smr={name:'Proporzionale D’Hondt con soglia',desc:'Modello sammarinese: sessanta consiglieri in un collegio unico, soglia al 3,5%. Nella realtà, se in trenta giorni non nasce una maggioranza, le due coalizioni più votate tornano alle urne: qui quel secondo turno non c’è, ma senza accordo si rivota.',uni:0,thr:.035,method:'dhondt',pr:'national'};
 mkCountry('AU',{
- core:{name:'Australia',short:'Camera dei rappresentanti',chamber:'Camera dei rappresentanti',seats:150,gdp:2950,instab:.95,rating:0,elaw:'irv',thr:0,term:3,elecT:9,pmTitle:'Primo Ministro',cur:'A$',euro:false,
+ core:{name:'Australia',short:'Camera dei rappresentanti',chamber:'Camera dei rappresentanti',seats:150,gdp:2950,instab:.95,rating:0,elaw:'irv',rule:'negative',thr:0,term:3,elecT:9,pmTitle:'Primo Ministro',cur:'A$',euro:false,
   sys:'Voto alternativo in 150 collegi, e votare è obbligatorio: chi resta a casa paga una multa.',
   econ:{gpot:2.1,ustar:4.5,g:1.6,u:4.8,i:4.4,debt:50,avgR:3.6,pol:4.85,base:5,basePrem:0},
   spend:{san:7.8,ist:5.6,pen:3.2,wel:7.2,inf:3.4,dif:2.1,alt:8.2},tax:{tl:15.5,ti:6.2,iva:3.4,pat:2.7,tal:7.6}},
@@ -8332,14 +8332,14 @@ mkCountry('AU',{
   {id:'TAS',name:'Tasmania',seats:5,mix:{rur:1.3,pen:1.2},b:{ALP:.06,COA:-.26,GRN:-.09,ONP:0,IND:.9}},
   {id:'TER',name:'Canberra e Territorio del Nord',seats:5,mix:{dip:1.8,stu:1.2},b:{ALP:.23,COA:-.2,GRN:.05,ONP:-.45,IND:.5}}],
  parties:[
-  {id:'ALP',name:'Partito del Lavoro Australiano',leader:'Anthony Albanetti',fam:'Laburisti',color:'#d1232a',pos:[-3,-4,-3],ch:3.2,tgt:24.3,seats:94},
+  {id:'ALP',name:'Partito del Lavoro Australiano',leader:'Anthony Albanetti',fam:'Laburisti',color:'#d1232a',pos:[-3,-4,-3],ch:4,tgt:24.3,seats:94},
   {id:'COA',name:'Coalizione Liberale e Nazionale',leader:'Angus Tailor',fam:'Centrodestra',color:'#1c4f9c',pos:[6,4,2],ch:3.8,tgt:25.2,seats:41},
-  {id:'ONP',name:'Una Sola Australia',leader:'Pauline Hansson',fam:'Destra nazionalista',color:'#e8731a',pos:[3,8,8],ch:5.5,tgt:26.4,seats:2},
+  {id:'ONP',name:'Una Sola Australia',leader:'Pauline Hansson',fam:'Destra nazionalista',color:'#e8731a',pos:[3,8,8],ch:6.5,tgt:26.4,seats:2},
   {id:'GRN',name:'Verdi d’Australia',leader:'David Shoebruck',fam:'Ecologisti di sinistra',color:'#2f9e44',pos:[-7,-8,-2],ch:4.2,tgt:15.3,seats:1},
   {id:'IND',name:'Indipendenti delle Comunità',leader:'Zali Stegman',fam:'Candidati locali per clima e trasparenza',color:'#1a9aa0',pos:[1,-5,-4],ch:4.5,tgt:4.3,seats:11},
   {id:'ALT',name:'Altre liste',leader:'—',fam:'Partiti di una sola regione e liste minori',color:'#9aa3ad',pos:[2,3,3],ch:3,tgt:4.5,seats:1,np:true}],
  regColor:{NSW:'ALP',VIC:'ALP',QLD:'COA',WAU:'ALP',SAU:'ALP',TAS:'ALP',TER:'ALP'},rcal:[{t:1,r:['NSW']},{t:5,r:['VIC','SAU']},{t:8,r:['QLD']},{t:11,r:['WAU','TAS','TER']}],rcyc:16,
- gov:{pm:'ALP',cab:[],sup:[],sat:33},veto:{GRN:['ONP','COA'],ONP:['GRN']},
+ gov:{pm:'ALP',cab:[],sup:[],sat:33},veto:{GRN:['ONP','COA'],ONP:['GRN','ALP'],ALP:['COA','ONP'],COA:['ALP','GRN']},
  t:{rel:{'ALP-COA':-35,'ALP-GRN':20,'ALP-IND':20,'ALP-ONP':-60,'COA-ONP':25,'COA-IND':-10,'COA-GRN':-55,'ONP-GRN':-75,'ONP-IND':-45,'GRN-IND':25},
   map:{WAU:[0,1],TER:[1,0],QLD:[2,0],SAU:[1,1],NSW:[2,1],VIC:[2,2],TAS:[2,3]},cities:[['Sydney','NSW'],['Melbourne','VIC'],['Brisbane','QLD'],['Perth','WAU'],['Adelaide','SAU'],['Canberra','TER'],['Hobart','TAS'],['Newcastle','NSW']],lagg:['TAS'],
   names:[['Alice','Andrew','Bronwyn','Cameron','Emma','Grace','Heath','Jack','Kirra','Liam','Matilda','Noah','Ruby','Tasman','Zoe'],['Ashworth','Barton','Callaghan','Doyle','Fraser','Gallagher','Hartley','Irwin','Kelly','Lawson','McKenna','Nguyen','Papadakis','Rossi','Whitlock']],
@@ -8355,7 +8355,7 @@ mkCountry('AU',{
   GRN:LDK(53,'aggr',['tecn','orat','social'],['amb','dir','soc'],'NSW','Avvocato e senatore. Nel 2025 il partito ha perso la Camera quasi intera; adesso è al suo massimo nei sondaggi.'),
   IND:LDK(52,'dial',['med','terr','camal'],['amb','ist','eco'],'NSW','Ex campionessa di sci, tre volte alle Olimpiadi. Nel 2019 ha battuto un ex primo ministro a casa sua.')}});
 mkCountry('NZ',{
- core:{name:'Nuova Zelanda',short:'Camera dei rappresentanti',chamber:'Camera dei rappresentanti',seats:130,gdp:460,instab:1.05,rating:2,elaw:'nzm',thr:.05,term:3,elecT:15,pmTitle:'Primo Ministro',cur:'NZ$',euro:false,
+ core:{name:'Nuova Zelanda',short:'Camera dei rappresentanti',chamber:'Camera dei rappresentanti',seats:130,gdp:460,instab:1.05,rating:2,elaw:'nzm',rule:'negative',thr:.05,term:3,elecT:15,pmTitle:'Primo Ministro',cur:'NZ$',euro:false,
   sys:'Misto proporzionale con soglia al 5%. Nessuno supera il 30%: si governa in tre o in quattro.',
   econ:{gpot:2.1,ustar:4.5,g:1.3,u:5.7,i:3.9,debt:56,avgR:3.9,pol:3,base:4.2,basePrem:15},
   spend:{san:7.4,ist:5.4,pen:5.1,wel:6,inf:3.1,dif:1.2,alt:10.1},tax:{tl:17.3,ti:4.8,iva:9.4,pat:1.9,tal:3.4}},
@@ -8368,7 +8368,7 @@ mkCountry('NZ',{
   {id:'OTA',name:'Otago, Southland e Nelson',seats:10,mix:{rur:1.3,stu:1.3,agr:1.4},b:{NNP:.02,NLP:0,GRN:.1,ACT:-.05,NZF:.05,OPP:.05,MAO:-2.6}},
   {id:'MRI',name:'Collegi māori',seats:7,mix:{pre:1.6,gio:1.4,lav:1.1,imp:.5},b:{NNP:-1.9,NLP:.3,GRN:.1,ACT:-2.2,NZF:-.1,OPP:-.9,MAO:3.2}}],
  parties:[
-  {id:'NNP',name:'Partito Nazionale Neozelandese',leader:'Christopher Luxton',fam:'Centrodestra',color:'#1c5fb5',pos:[5,2,-1],ch:3.8,tgt:28.4,seats:40},
+  {id:'NNP',name:'Partito Nazionale Neozelandese',leader:'Christopher Luxton',fam:'Centrodestra',color:'#1c5fb5',pos:[5,2,-1],ch:4.2,tgt:28.4,seats:40},
   {id:'NLP',name:'Laburisti di Aotearoa',leader:'Chris Hopkins',fam:'Laburisti',color:'#d1232a',pos:[-4,-4,-2],ch:4,tgt:29.6,seats:36},
   {id:'GRN',name:'Verdi di Aotearoa',leader:'Chlöe Swanbrick',fam:'Ecologisti di sinistra',color:'#2f9e44',pos:[-8,-9,-2],ch:4.2,tgt:13.9,seats:17},
   {id:'ACT',name:'Azione dei Contribuenti',leader:'David Seymore',fam:'Liberisti',color:'#d9a400',pos:[9,1,2],ch:4,tgt:10.4,seats:13},
@@ -8377,7 +8377,7 @@ mkCountry('NZ',{
   {id:'MAO',name:'Partito Māori di Aotearoa',leader:'Rawiri Waitara',fam:'Autonomia e diritti dei Māori',color:'#a3282f',pos:[-6,-4,6],ch:4.5,tgt:.9,seats:5},
   {id:'ALT',name:'Altre liste',leader:'—',fam:'Liste minori',color:'#9aa3ad',pos:[1,2,2],ch:3,tgt:1.2,seats:0,np:true,noseat:true}],
  regColor:{AKL:'NNP',NOR:'NNP',CEN:'NNP',WEL:'NLP',CAN:'NLP',OTA:'NNP',MRI:'MAO'},rcal:[{t:11,r:['AKL','NOR','CEN','WEL','CAN','OTA']}],rcyc:12,
- gov:{pm:'NNP',cab:['ACT','NZF'],sup:[],sat:40},veto:{MAO:['ACT','NZF'],ACT:['MAO','GRN'],NZF:['MAO','GRN','NLP'],GRN:['ACT','NZF']},
+ gov:{pm:'NNP',cab:['ACT','NZF'],sup:[],sat:40},veto:{NNP:['NLP','MAO'],NLP:['NNP'],MAO:['ACT','NZF'],ACT:['MAO','GRN'],NZF:['MAO','GRN','NLP'],GRN:['ACT','NZF']},
  t:{rel:{'NNP-NLP':-25,'NNP-ACT':45,'NNP-NZF':25,'NNP-OPP':12,'NNP-GRN':-40,'NNP-MAO':-50,'NLP-GRN':40,'NLP-MAO':10,'NLP-OPP':22,'NLP-NZF':-30,'ACT-NZF':-5,'ACT-OPP':-8,'GRN-MAO':35,'GRN-OPP':15,'NZF-OPP':-10,'NZF-MAO':-70,'OPP-MAO':5},
   map:{NOR:[1,1],AKL:[1,0],CEN:[1,2],WEL:[1,3],CAN:[0,4],OTA:[0,5],MRI:[2,1]},cities:[['Auckland','AKL'],['Wellington','WEL'],['Christchurch','CAN'],['Hamilton','NOR'],['Tauranga','NOR'],['Dunedin','OTA'],['Napier','CEN'],['Rotorua','MRI']],lagg:['MRI'],
   names:[['Aroha','Ben','Caitlin','Hemi','Isla','James','Kiri','Lachlan','Mere','Nikau','Olivia','Sina','Tane','Tui','William'],['Anderson','Bennett','Clarke','Douglas','Faleolo','Grant','Hēnare','Ihaka','Kerr','Mackenzie','Parata','Robertson','Singh','Tamihere','Wilkins']],
@@ -8421,7 +8421,7 @@ mkCountry('AL',{
   {id:'PSD',name:'Socialdemocratici del Nord',leader:'Tom Doshaj',fam:'Notabili di Scutari',color:'#d1495b',pos:[-1,1,-2],ch:4,tgt:2.5,seats:3},
   {id:'ALT',name:'Altre liste',leader:'—',fam:'Liste minori',color:'#9aa3ad',pos:[2,2,0],ch:3,tgt:3,seats:0,np:true,noseat:true}],
  regColor:{TIR:'PSA',DRS:'PSA',FIE:'PSA',ELB:'PSA',VLO:'PSA',SHK:'PDA',KOR:'PSA',LEZ:'PSA',BER:'PSA',DIB:'PSA',GJI:'PSA',KUK:'PDA'},rcal:[{t:1,r:['TIR','DRS','FIE','ELB','VLO','SHK','KOR','LEZ','BER','DIB','GJI','KUK']}],rcyc:16,
- gov:{pm:'PSA',cab:[],sup:['PSD'],sat:41},veto:{PDA:['PSA'],PSA:['PDA'],SHB:['PSA']},
+ gov:{pm:'PSA',cab:[],sup:['PSD'],sat:41},veto:{PDA:['PSA'],PSA:['PDA'],SHB:['PSA'],PSD:['PDA']},
  t:{rel:{'PSA-PDA':-70,'PSA-PSD':30,'PSA-AGR':20,'PSA-SHB':-35,'PSA-BAS':15,'PDA-AGR':28,'PDA-SHB':22,'PDA-BAS':-25,'PDA-PSD':-30,'AGR-SHB':25,'AGR-BAS':-5,'SHB-BAS':15,'SHB-PSD':-40},
   map:{SHK:[0,0],KUK:[1,0],LEZ:[0,1],DIB:[1,1],DRS:[0,2],TIR:[1,2],FIE:[0,3],ELB:[1,3],VLO:[0,4],BER:[1,4],GJI:[0,5],KOR:[1,5]},cities:[['Tirana','TIR'],['Durazzo','DRS'],['Valona','VLO'],['Scutari','SHK'],['Elbasan','ELB'],['Fier','FIE'],['Coriza','KOR'],['Berat','BER'],['Argirocastro','GJI']],lagg:['KUK','DIB'],
   names:[['Agim','Albana','Arben','Besa','Dritan','Elira','Erion','Fatos','Ilir','Klodiana','Luljeta','Mirela','Sokol','Teuta','Vjosa'],['Bardhi','Cani','Dervishi','Gjoni','Hoti','Hysa','Kola','Krasniqi','Leka','Marku','Meksi','Prifti','Shehaj','Toska','Zeneli']],
@@ -8462,8 +8462,8 @@ mkCountry('SM',{
   {id:'REE',name:'Movimento Reti',leader:'Giovanni Zonzi',fam:'Sinistra ambientalista',color:'#3a9a4a',pos:[-5,-6,1],ch:4.3,tgt:5.1,seats:3},
   {id:'ALT',name:'Altre liste',leader:'—',fam:'Liste minori',color:'#9aa3ad',pos:[-5,1,3],ch:3,tgt:5.3,seats:0,np:true,noseat:true}],
  regColor:{SER:'DCS',BOR:'DCS',CIT:'DCS',DOM:'DCS',FIO:'DCS',ACQ:'DCS',CHI:'DCS',FAE:'DCS',MON:'DCS'},rcal:[{t:15,r:['SER','BOR','CIT','DOM','FIO','ACQ','CHI','FAE','MON']}],rcyc:20,
- gov:{pm:'DCS',cab:['LIB','PSD','ARI'],sup:[],sat:36},veto:{REE:['DCS']},
- t:{rel:{'DCS-LIB':15,'DCS-PSD':18,'DCS-ARI':40,'DCS-RFU':-20,'DCS-DML':-15,'DCS-REE':-40,'LIB-PSD':38,'LIB-ARI':10,'LIB-RFU':-10,'LIB-DML':-20,'LIB-REE':0,'PSD-ARI':10,'PSD-RFU':0,'PSD-REE':-5,'RFU-DML':28,'RFU-ARI':0,'RFU-REE':5,'DML-REE':10},
+ gov:{pm:'DCS',cab:['LIB','PSD','ARI'],sup:[],sat:36},veto:{REE:['DCS'],RFU:['DCS'],DML:['DCS']},
+ t:{rel:{'DCS-LIB':-4,'DCS-PSD':2,'DCS-ARI':40,'DCS-RFU':-20,'DCS-DML':-15,'DCS-REE':-40,'LIB-PSD':38,'LIB-ARI':10,'LIB-RFU':12,'LIB-DML':0,'LIB-REE':0,'PSD-ARI':10,'PSD-RFU':16,'PSD-REE':-5,'RFU-DML':28,'RFU-ARI':16,'RFU-REE':5,'DML-REE':10},
   map:{SER:[2,0],ACQ:[0,0],BOR:[1,0],DOM:[2,1],CIT:[1,1],FIO:[1,2],FAE:[2,2],CHI:[0,2],MON:[2,3]},cities:[['Serravalle','SER'],['Borgo Maggiore','BOR'],['Città di San Marino','CIT'],['Domagnano','DOM'],['Fiorentino','FIO'],['Acquaviva','ACQ'],['Faetano','FAE'],['Chiesanuova','CHI']],lagg:['CHI'],
   names:[['Alessandra','Davide','Federico','Gabriella','Ivan','Loretta','Marino','Nicoletta','Oriano','Patrizia','Quirino','Rossano','Silvia','Teodoro','Valeria'],['Belisardi','Casadei','Ceccoli','Della Balda','Francini','Gasperoni','Guidi','Mularoni','Pelliccioni','Righi','Selva','Stacchini','Terenzi','Valentini','Zafferani']],
   papers:[['Il Corriere del Titano',1],['La Rupe',-3],['Tre Penne',4],['Economia e Repubblica',2,1]],poll:['Titano Dati','Monte Sondaggi','Osservatorio dei Castelli','Tre Torri Ricerche'],
@@ -27322,13 +27322,22 @@ function albania(sh){const R=regs(),o=zero(),n=naz(sh,R),L=live().filter(p=>n[p]
 /* Nuova Zelanda: 120 seggi secondo il voto di partito (Sainte-Laguë, 5% o un collegio), 71 collegi, e i collegi vinti in più si aggiungono */
 function nuovazelanda(sh){const R=regs(),L=live(),n=naz(sh,R),tot=R.reduce((a,r)=>a+r.seats,0),base=Math.round(tot*120/130),w=zero(),F=L.slice().sort((a,b)=>n[b]-n[a]),top=F[0];
  const TR={};L.forEach(p=>TR[p]=p===F[0]||p===F[1]?1:.42);
- R.forEach(r=>{const m=r.id==='MRI',k=m?r.seats:Math.round(r.seats*64/123);for(let i=0;i<k;i++){let b=null,bv=-1;L.forEach(p=>{const q=(sh.reg[r.id][p]||0)*(m?1:TR[p]*(S.P[p].pos&&S.P[p].pos[0]>2&&(p===F[0]||p===F[1])?1.18:1))*(m&&p==='MAO'?6:1)*Math.exp(gauss()*(m?.35:.3));if(q>bv){bv=q;b=p}});if(b)w[b]++}});
+ R.forEach(r=>{const m=r.id==='MRI',k=m?r.seats:Math.round(r.seats*64/123);for(let i=0;i<k;i++){let b=null,bv=-1;L.forEach(p=>{const q=(sh.reg[r.id][p]||0)*(m?1:TR[p]*(S.P[p].pos&&S.P[p].pos[0]>2&&(p===F[0]||p===F[1])?1.18:1))*(m&&p==='MAO'?1.2:1)*Math.exp(gauss()*(m?.35:.3));if(q>bv){bv=q;b=p}});if(b)w[b]++}});
  const v={};let q=L.filter(p=>n[p]>=LAW().thr||w[p]>0);if(!q.length)q=L;q.forEach(p=>v[p]=n[p]);const o=zero();addTo(o,divisor(v,base,z=>2*z+1));L.forEach(p=>{if(w[p]>o[p])o[p]=w[p]});return o}
 /* Australia: gli indipendenti concentrano i voti in pochi collegi e lì vincono; gli altri collegi si decidono con le preferenze */
 function australia(sh,o){const R=regs(),n=naz(sh,R),tot=R.reduce((a,r)=>a+r.seats,0);if(!S.P.IND||S.P.IND.np||CO().scen)return o;
  const k=Math.min(Math.round(tot*n.IND*(.95+gauss()*.12)),Math.round(tot*.3)),d=k-(o.IND||0);if(d<=0)return o;const r={...o},L=live().filter(p=>p!=='IND'&&o[p]>0),v={};L.forEach(p=>v[p]=o[p]);const c=largestRem(v,d);L.forEach(p=>r[p]-=c[p]||0);r.IND=k;return r}
+/* nei collegi australiani restano sempre in due, e le schede sono ordinate per intero: le preferenze seguono la vicinanza, ma chi arriva primo nel collegio parte avanti */
+{const _tw=window.trWinner;window.trWinner=function(xs,elig){if(!LAW().irv)return _tw.apply(this,arguments);xs.sort((a,b)=>b[1]-a[1]);if(xs.length<2)return xs[0][0];const Q=xs.slice(0,2).map(q=>({i:q[0],v:q[1],l:elig(S.coal[q[0]])[0]}));
+ xs.slice(2).forEach(([j,x])=>{const o=elig(S.coal[j])[0];if(!o)return;const w=Q.map(s=>s.l?1/(7+dist(o,s.l)):.0001),W=w[0]+w[1];Q.forEach((s,k)=>s.v+=x*w[k]/W)});Q.forEach(s=>s.v*=Math.exp(gauss()*.05));return Q[0].v>=Q[1].v?Q[0].i:Q[1].i}}
 const _al=allocate;allocate=function(sh,rng){const o=_al.apply(this,arguments),l=LAW();if(!o||!o.seats||!(l.p220||l.irv))return o;const old=RNG;if(rng)RNG=rng;try{o.seats=l.irv?australia(sh,o.seats):l.p220==='nz'?nuovazelanda(sh):albania(sh)}finally{RNG=old}return o};
+/* Albania: tra i due partiti storici si passa poco, da una parte all'altra si sposta meno della metà dei voti che altrove si sposterebbero */
+const _cs=computeShares;computeShares=function(){const r=_cs.apply(this,arguments);try{if(!r||!r.nat||!S||S.cid!=='AL'||S.saga||!S.P.PSA||!S.P.PDA)return r;const a=r.nat.PSA||0,b=r.nat.PDA||0,t=a+b;if(t<.5)return r;const k=a/t,k0=.506,k2=k0+(k-k0)*.4,
+ f=o=>{const u=o.PSA||0,v=o.PDA||0,q=u+v;if(q<=0)return;const A=u*k2/k,B=v*(1-k2)/(1-k),z=q/(A+B);o.PSA=A*z;o.PDA=B*z};r.nat={...r.nat};f(r.nat);if(r.reg){const R={};Object.keys(r.reg).forEach(i=>{R[i]={...r.reg[i]};f(R[i])});r.reg=R}}catch(e){}return r};
 Object.assign(window.PS187,{australia,nuovazelanda,albania});
+
+/* Dove i blocchi sono alla pari, chi gioca rincorre più avversari insieme: qui le campagne dei rivali pesano meno, solo in Normale e Difficile */
+{const K={AU:{norm:.6,hard:.4},NZ:{norm:.75,hard:.55},AL:{norm:.9,hard:.65}},_d=DIFF;DIFF=function(){const d=_d.apply(this,arguments),k=S&&S.cid&&K[S.cid]&&!S.saga&&K[S.cid][S.diff];return k?{...d,ai:d.ai*k}:d}}
 
 /* ---------- leggi fuori luogo ---------- */
 const via=(cc,ids)=>{const X=new Set(ids.split(' '));LAWS.forEach(l=>{if(X.has(l.id))l.not=[...new Set((l.not||[]).concat(cc))]})};
