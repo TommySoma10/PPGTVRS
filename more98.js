@@ -356,6 +356,49 @@ BLD.SM=[
 ['Istanza d’Arengo','ist','Due volte l’anno qualunque cittadino può portare una richiesta ai Capitani Reggenti, e il Consiglio deve votarla.',1906,0,-1,0,2,0,0,{pen:-3,lav:-2,stu:-3,cet:-2,rur:-2}],
 ['Cittadinanza a chi risiede da vent’anni','ist','Scende a quindici per chi è sposato con un cittadino; bisogna rinunciare all’altro passaporto.',2016,0,0,3,5,0,0,{pen:-3,rur:-3,lav:1,gio:2,stu:2}]
 ];
+BLD.BR=[
+['Bolsa Família','soc','Dal 2003 un assegno mensile alle famiglie povere, se i figli vanno a scuola e fanno i vaccini. Lo riceve una famiglia su cinque.',2003,0,-5,0,0,-1.2,0,{pre:-9,rur:-5,lav:-3,gio:-2,imp:2,cet:1}],
+['Sistema unico di salute (SUS)','soc','Cure gratuite per tutti, scritte nella Costituzione del 1988. Un brasiliano su quattro paga comunque un’assicurazione privata.',1988,0,-5,0,0,-2.4,0,{pre:-8,pen:-7,lav:-5,rur:-4,imp:1}],
+['Quote per scuole pubbliche e studenti neri nelle università federali','dir','Dal 2012 metà dei posti va a chi viene dalla scuola pubblica, con una parte riservata a neri, misti e indigeni.',2012,0,-3,-5,0,0,0,{stu:-4,pre:-5,gio:-3,cet:3}],
+['Consolidamento delle leggi del lavoro (CLT)','lav','Dal 1943: libretto di lavoro firmato, tredicesima, ferie pagate e un terzo in più.',1943,0,-5,0,0,0,0,{lav:-8,pre:-3,imp:6}],
+['Terre dei popoli indigeni','dir','La Costituzione riconosce ai popoli originari le terre che occupano. Coprono il 13% del Paese.',1988,0,-3,-5,-3,0,0,{stu:-4,gio:-3,agr:6,rur:2,imp:2}],
+['Codice forestale','amb','In Amazzonia chi possiede un terreno deve lasciarne a bosco l’ottanta per cento. Sulla carta.',2012,0,-2,-4,0,0,0,{stu:-5,gio:-3,agr:6,rur:2,imp:2}],
+['Banca centrale autonoma','eco','Dal 2021 il governatore ha un mandato fisso, sfasato rispetto a quello del Presidente.',2021,0,5,0,0,0,0,{imp:-4,cet:-3,lav:2}],
+['Limite alla crescita della spesa','eco','Dal 2023 la spesa può salire al massimo del 70% di quanto salgono le entrate, e mai più del 2,5% l’anno.',2023,0,4,0,0,-.3,0,{imp:-4,cet:-2,dip:3,lav:2}],
+['IVA al posto di cinque imposte','eco','La riforma approvata nel 2023 entra in vigore poco alla volta tra il 2026 e il 2033.',2023,0,2,0,0,0,-.3,{imp:-5,cet:-2,rur:1}],
+['Niente imposta fino a cinquemila reais al mese','eco','Dal 2026 chi guadagna meno non paga l’imposta sul reddito; chi supera i cinquantamila paga un minimo del 10%.',2026,0,-4,0,0,0,.2,{lav:-6,pre:-2,dip:-3,cet:2,imp:3}],
+['Voto elettronico obbligatorio','ist','Urne elettroniche dal 1996. Votare è obbligatorio tra i 18 e i 70 anni, permesso dai 16.',1996,0,0,-1,0,0,0,{cet:-3,stu:-3,dip:-2,rur:1}],
+['Fedina pulita per candidarsi','ist','Dal 2010, nata da un milione e seicentomila firme: chi è condannato in appello non si candida per otto anni.',2010,0,0,0,0,0,0,{cet:-5,stu:-4,dip:-3}],
+['Legge Maria da Penha','dir','Dal 2006 misure di protezione immediate e tribunali appositi per le donne che subiscono violenza in casa.',2006,0,-2,-4,0,0,0,{stu:-4,gio:-3,lav:-3,pen:-2,cet:-3}]
+];
+BLD.KR=[
+['Assicurazione sanitaria unica','soc','Dal 2000 un solo fondo per tutti. Visite e analisi costano poco, e si prenotano lo stesso giorno.',2000,0,-4,0,0,-1.4,0,{pen:-8,lav:-5,pre:-5,cet:-2,imp:1}],
+['Servizio militare obbligatorio','sic','Diciotto mesi per ogni uomo. Nemmeno i cantanti famosi lo evitano, al massimo lo rinviano.',1949,0,1,4,3,-.3,0,{pen:-5,rur:-3,gio:6,stu:5}],
+['Legge sulla sicurezza nazionale','sic','Dal 1948 punisce chi loda o aiuta il Nord. I giudici la usano sempre meno, nessuno l’ha mai cancellata.',1948,0,0,6,4,0,0,{pen:-5,rur:-3,stu:4,gio:2}],
+['Settimana di 52 ore','lav','Quaranta ore ordinarie e dodici di straordinario, non di più. Prima erano sessantotto.',2018,0,-4,0,0,0,0,{lav:-6,gio:-5,dip:-2,imp:6}],
+['Responsabilità penale per gli incidenti sul lavoro','lav','Dal 2022 se un operaio muore rischia il carcere anche l’amministratore delegato.',2022,0,-5,0,0,0,0,{lav:-6,stu:-2,imp:6}],
+['Assicurazione per la non autosufficienza','soc','Dal 2008 paga assistenza a casa o in istituto agli anziani che non ce la fanno da soli.',2008,0,-3,0,0,-.5,0,{pen:-7,cet:-3,lav:-3}],
+['Pensione di base agli anziani','soc','Dal 2014 un assegno a sette anziani su dieci. Un coreano su tre sopra i sessantacinque anni resta povero.',2014,0,-3,0,0,-.7,0,{pen:-9,pre:-3,rur:-3,gio:1}],
+['Contributi e pensioni: la riforma del 2025','eco','Dal 2026 i contributi salgono mezzo punto l’anno, dal 9 al 13%. L’assegno vale il 43% dello stipendio.',2025,0,1,0,0,.2,-.3,{pen:-2,gio:4,lav:2,imp:1}],
+['Legge Kim Young-ran contro i regali','ist','Dal 2016 giornalisti, insegnanti e funzionari non possono accettare pranzi cari, regali o fiori troppo grandi.',2016,0,-1,0,0,0,0,{cet:-3,stu:-4,lav:-3,imp:1}],
+['Busta gialla: i subappalti possono trattare con la casa madre','lav','Dal marzo 2026 chi lavora per un fornitore può trattare con l’azienda che decide davvero, e chi sciopera non paga danni senza fine.',2026,0,-7,0,0,0,0,{lav:-7,gio:-2,imp:7}],
+['Mercato delle emissioni','amb','Dal 2015 le grandi industrie comprano permessi per inquinare. Il primo in Asia su scala nazionale.',2015,0,-2,-2,-1,0,-.03,{stu:-4,gio:-3,imp:4}],
+['La procura non indaga più','ist','Dall’ottobre 2026 i magistrati dell’accusa portano i casi in tribunale, ma le indagini le fanno altri.',2026,0,-3,-2,0,0,0,{stu:-2,lav:-2,cet:2,pen:2}]
+];
+BLD.AR=[
+['Assegno universale per i figli','soc','Dal 2009 arriva ai figli di disoccupati e lavoratori in nero, se vanno a scuola e dal medico.',2009,0,-5,0,0,-.7,0,{pre:-9,lav:-3,rur:-3,gio:-2,imp:1}],
+['Bilancio in pari','eco','Dal 2024 lo Stato non spende più di quello che incassa: se le entrate calano, si taglia.',2024,0,7,0,0,-1,0,{imp:-5,cet:-3,dip:6,pen:5,stu:3}],
+['Regime di incentivo ai grandi investimenti','eco','Dal 2024 trent’anni di tasse ferme e dogane leggere a chi investe più di duecento milioni di dollari. Ci corrono miniere e petrolio.',2024,0,8,0,-1,0,.1,{imp:-6,lav:2,stu:3,rur:-1}],
+['Riforma del lavoro','lav','Dal 2026 fondo per i licenziamenti al posto dell’indennizzo, ferie spezzate, giornate fino a dodici ore da compensare.',2026,0,7,0,0,0,0,{imp:-6,lav:6,pre:1}],
+['Università pubblica e gratuita','soc','Senza rette dal 1949, senza esame d’ingresso quasi ovunque. Ci ha studiato anche chi vorrebbe chiuderla.',1949,0,-4,-2,0,-.5,0,{stu:-8,gio:-4,cet:-3,pre:-2,imp:1}],
+['Interruzione di gravidanza fino alla quattordicesima settimana','dir','Dal dicembre 2020, dopo anni di fazzoletti verdi e due voti in Senato.',2020,0,-3,-8,0,0,0,{stu:-5,gio:-4,cet:-2,pen:2,rur:3}],
+['Identità di genere','dir','Dal 2012 si cambia nome e genere sui documenti con una dichiarazione, senza giudici né medici. Fu la prima legge così al mondo.',2012,0,-2,-8,0,0,0,{stu:-4,gio:-4,pen:2,rur:2}],
+['Ritenute sulle esportazioni agricole','eco','Una tassa sui camion di soia, mais e grano che arrivano al porto. Scende ogni anno, e non è ancora a zero.',2002,0,-3,0,3,0,-.6,{agr:9,rur:4,imp:3,lav:-1,pre:-2}],
+['Divieto di indulto per i crimini della dittatura','ist','Dal 2017 chi è condannato per i crimini degli anni dal 1976 al 1983 sconta la pena per intero.',2017,0,-3,-5,0,0,0,{stu:-5,gio:-3,cet:-2,pen:-1}],
+['Scheda unica','ist','Dal 2025 la stampa lo Stato, con tutti i partiti sopra. Prima ogni partito portava le sue, e qualcuno portava via le altre.',2025,0,1,0,0,0,0,{cet:-4,stu:-2,imp:-2}],
+['Voto dai sedici anni','ist','Dal 2012 facoltativo a sedici e diciassette anni, obbligatorio dai diciotto ai settanta.',2012,0,-2,-3,0,0,0,{gio:-4,stu:-4,pen:1}],
+['Protezione dei ghiacciai','amb','Dal 2010 niente miniere né pozzi sui ghiacciai e sul terreno gelato intorno.',2010,0,-3,-4,0,0,0,{stu:-5,gio:-3,imp:4,rur:1}]
+];
 BLD.CH=[
 ['Assicurazione vecchiaia e superstiti (AVS)','lav','Pensione pubblica di base per tutti, pagata con contributi e imposte.',1948,0,-3,0,0,.6,0,{pen:-10,lav:-4}],
 ['Assicurazione malattia obbligatoria (LAMal)','soc','Ogni residente deve assicurarsi; i premi si pagano a testa, con aiuti ai redditi bassi.',1996,0,-1,0,0,.4,0,{pen:-4,pre:-3}],

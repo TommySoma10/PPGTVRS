@@ -1,0 +1,11 @@
+partite 960 riuscita per livello: arc/easy/norm/hard
+tutti  primo 94%/69%/51%/36% · insegue 92%/79%/77%/46% · medio 98%/90%/63%/33% · piccolo 100%/89%/64%/28%
+BR     primo 92%/83%/71%/50% · insegue -/-/-/- · medio 96%/79%/54%/58% · piccolo 100%/96%/63%/33%
+KR     primo 92%/58%/46%/29% · insegue 88%/75%/67%/46% · medio -/-/-/- · piccolo 100%/96%/63%/4%
+AR     primo 100%/67%/38%/29% · insegue 96%/83%/88%/46% · medio 100%/100%/71%/8% · piccolo 100%/75%/67%/46%
+errori 0. Partite mai usate (DA=400), 24 per classe e livello. Poi ritoccati solo i partiti piccoli, partite nuove (DA=600), 32 per Paese e livello:
+partite 288 riuscita per livello: arc/easy/norm/hard
+tutti  piccolo -/55%/49%/29%
+BR     piccolo -/53%/50%/25%
+KR     piccolo -/50%/56%/34%
+AR     piccolo -/63%/41%/28%

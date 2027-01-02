@@ -1,0 +1,27 @@
+@BR
+SAO#San Paolo#11900!55#0#Centro|430|U|L;Pinheiros|290|A|C;Itaquera|520|P|L;Capão Redondo|600|P|L;Morumbi|180|A|R;Mooca|350|R|R;Santana|420|R|R;Santo Amaro|480|C|C;Guaianases|430|P|L
+RIB#Rio de Janeiro#6700!51#-0.1#Centro|260|U|C;Copacabana|170|R|C;Barra da Tijuca|320|A|R;Madureira|370|C|C;Bangu|420|P|R;Maré|140|P|L;Campo Grande|350|R|R;Santa Teresa|45|S|L
+BSB#Brasilia#3000!24#-0.3#Plano Piloto|220|U|C;Ceilândia|290|P|L;Taguatinga|210|C|R;Lago Sul|30|A|R;Samambaia|230|P|C
+SSA#Salvador#2560!43#0.8#Pelourinho|80|C|L;Barra|120|A|R;Liberdade|240|P|L;Cajazeiras|260|P|L;Itapuã|180|R|C
+BHZ#Belo Horizonte#2410!41#-0.1#Savassi|140|U|C;Venda Nova|270|P|C;Barreiro|290|I|L;Pampulha|230|R|R;Mangabeiras|60|A|R
+REC#Recife#1590!37#0.7#Boa Vista|90|U|L;Boa Viagem|150|A|R;Casa Amarela|190|P|L;Ibura|170|P|L;Várzea|90|S|L
+POA#Porto Alegre#1390!35#0.1#Centro Histórico|80|U|L;Restinga|90|P|L;Moinhos de Vento|40|A|R;Sarandi|130|I|C;Ipanema|60|R|R
+MAO2#Manaus#2300!41#-0.1#Centro|110|C|C;Cidade Nova|310|P|C;Ponta Negra|60|A|R;Distretto industriale|140|I|L;Compensa|170|P|L
+@KR
+SEU#Seul#9300!112#0#Jongno|140|U|C;Gangnam|540|A|R;Songpa|650|R|R;Gwanak|480|S|L;Guro|390|I|L;Nowon|490|R|L;Mapo|360|U|L;Gangdong|460|R|C;Eunpyeong|460|R|L
+BUS#Busan#3230!47#-0.4#Jung-gu|40|C|R;Haeundae|380|A|R;Saha|290|I|C;Dongnae|270|R|R;Geumjeong|210|S|C
+ICN#Incheon#3030!40#0.1#Songdo|210|A|C;Bupyeong|480|I|L;Namdong|490|I|C;Ganghwa|68|C|R;Michuhol|410|P|L
+DAE#Daegu#2350!33#-1#Suseong|400|A|R;Dalseo|520|R|R;Jung-gu|95|C|R;Buk-gu|410|S|C
+DJN#Daejeon#1440!22#0#Yuseong|370|S|L;Seo-gu|460|R|C;Dong-gu|220|P|C;Daedeok|170|I|L
+GWJ#Gwangju#1390!23#1.5#Buk-gu|410|S|L;Seo-gu|280|R|L;Gwangsan|390|I|L;Dong-gu|107|C|L
+SUW#Suwon#1190!37#0.1#Yeongtong|360|A|C;Gwonseon|370|R|L;Paldal|200|C|C;Jangan|270|S|L
+CCN#Chuncheon#285!23#-0.2#Centro|90|C|C;Hyoja|60|S|L;Toegye|80|R|R;Campagna|45|C|R
+@AR
+BUE#Buenos Aires#3120!60#-0.3#Palermo|250|A|C;Recoleta|165|A|R;La Boca|48|P|L;Villa Lugano|130|P|L;Caballito|190|R|C;Belgrano|140|A|R;Balvanera|150|U|L;Flores|170|C|C;Villa Crespo|90|S|L
+COR#Córdoba#1500!31#-0.4#Centro|130|U|C;Nueva Córdoba|100|S|C;Alberdi|120|R|L;Cerro de las Rosas|70|A|R;Ferreyra|150|I|C;Argüello|140|R|R
+RSA#Rosario#1030!28#0#Centro|130|U|C;Pichincha|60|S|L;Fisherton|70|A|R;Las Delicias|140|P|L;Arroyito|100|R|C
+LPG#La Plata#770!24#0.3#Centro|180|S|L;Tolosa|60|R|C;City Bell|50|A|R;Los Hornos|100|P|L;Ensenada|60|I|L
+MDZ#Mendoza#1060!12#-0.3#Ciudad|110|U|C;Godoy Cruz|190|R|R;Guaymallén|280|C|C;Las Heras|200|P|L;Chacras de Coria|60|A|R
+TUC#San Miguel de Tucumán#610!18#0.3#Centro|120|U|C;Yerba Buena|80|A|R;Villa 9 de Julio|90|P|L;San Cayetano|70|P|L
+MDQ#Mar del Plata#680!24#-0.1#Centro|150|U|R;Puerto|90|I|L;Los Troncos|50|A|R;Batán|40|P|L;Punta Mogotes|70|R|C
+NQN#Neuquén#290!18#0#Centro|60|U|C;Confluencia|60|P|L;Área Centro Este|50|A|R;Parque Industrial|50|I|C

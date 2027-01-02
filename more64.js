@@ -22,6 +22,9 @@ const DEF={
  NO:{unit:['Bydel','quartieri'],govt:'presidente del consiglio di quartiere',head:'parl',elaw:'pr3',civ:4,m:1.35},
  CZ:{unit:['Quartiere','quartieri'],govt:'sindaco di quartiere',head:'parl',elaw:'pr5',civ:9,m:1.2},
  LU:{unit:['Quartiere','quartieri'],govt:'delegato di quartiere',head:'parl',elaw:'dhondt',civ:5,m:.9},
+ BR:{unit:['Quartiere','quartieri'],govt:'amministratore regionale',head:'pres',elaw:'dhondt',civ:6,m:.8},
+ KR:{unit:['Distretto','distretti'],govt:'sindaco di distretto',head:'pres',elaw:'fptp',civ:6,m:.8},
+ AR:{unit:['Quartiere','quartieri'],govt:'presidente di quartiere',head:'pres',elaw:'dhondt',civ:7,m:.8},
  AU:{unit:['Quartiere','quartieri'],govt:'presidente di quartiere',head:'parl',elaw:'fptp',civ:8,m:.8},
  NZ:{unit:['Quartiere','quartieri'],govt:'presidente di quartiere',head:'parl',elaw:'dhondt',civ:8,m:.8},
  AL:{unit:['Unità amministrativa','unità amministrative'],govt:'amministratore di quartiere',head:'parl',elaw:'dhondt',civ:6,m:.8},
@@ -53,7 +56,7 @@ const bad=[];out.forEach(d=>{try{CITYMK(d)}catch(e){bad.push(d.id+':'+e.message)
 fixLD();window.CITYBAD2=bad;window.CITYCOLL=coll;
 const ALLC=Object.keys(C).filter(k=>C[k].city);window.CITYIDS=ALLC;
 const BYCC={};ALLC.forEach(k=>{const c=C[k].cc||'IT';(BYCC[c]=BYCC[c]||[]).push(k)});
-const ORD=['IT','FR','DE','ES','UK','NL','PL','GR','PT','AT','SE','BE','IE','DK','FI','NO','CZ','RO','LU','IS','AD','MT','SM','AL','CA','AU','NZ','JP','US'];
+const ORD=['IT','FR','DE','ES','UK','NL','PL','GR','PT','AT','SE','BE','IE','DK','FI','NO','CZ','RO','LU','IS','AD','MT','SM','AL','CA','AU','NZ','JP','KR','US','BR','AR'];
 window.cityButtons=()=>'';
 window.cityPanel=function(){const c=C[SETUP.cid];if(!c||c.scen||c.custom)return '';const cc=c.city?c.cc:SETUP.cid;const L=BYCC[cc];if(!L||!L.length)return '';
  const open=!!SETUP.cshow;

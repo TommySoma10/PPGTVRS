@@ -214,7 +214,7 @@ vistidoro|eco|2012||=PT,ES,GR,MT|Permesso di soggiorno a chi compra casa|Mezzo m
 isole|inf|1965||=GR,IT,ES,PT,DK,NO|Traghetti per le isole|Un medico in meno, una nave in meno, una scuola con quattro alunni.
 >Biglietto ridotto per chi ci vive tutto l’anno|D’inverno qualcuno resta.|rur+2 pen+1 cet-.4 c.02
 >Meno corse, ma navi nuove|Si aspetta di più e si arriva asciutti.|cet+.6 imp+.4 rur-1.4 r.01
-coste|inf|1995||=AL,IT,GR,ES,MT|Case costruite sulla spiaggia senza permesso|Alcune hanno già la piscina.
+coste|inf|1995||=AL,IT,GR,ES,MT,BR|Case costruite sulla spiaggia senza permesso|Alcune hanno già la piscina.
 >Le ruspe, domani mattina|Una villa crolla in diretta. Era di un cugino di qualcuno.|stu+2 cet+1.6 imp-1.6 rur-1.4 ris12 un+1
 >Una multa e si resta|Il mare è sempre lì, un po’ più lontano per gli altri.|r.04 rur+1.4 imp+1.4 stu-2 cet-1 e2
 emigrati|lav|1992||=AL,RO,PL,PT,IE|Chi è partito a lavorare fuori|Interi paesi si riempiono solo ad agosto.
@@ -229,7 +229,7 @@ barriera|amb|1985||=AU|La Barriera corallina|Quest’anno è più bianca.
 carbone|amb|1990||=AU,PL,DE,CZ|Una nuova miniera di carbone|Il treno per il porto passa accanto a una scuola.
 >Permesso concesso|Settecento posti e una causa già depositata.|lav+1.8 rur+1.6 imp+1.2 stu-2.8 gio-1.6 gp.001 ris20 e3
 >Permesso negato|In paese si chiude il bar dei minatori. In città si festeggia.|stu+2.6 gio+1.6 lav-1.8 rur-1.8 ris6 e-2
-primipopoli|sal|1972||=AU,NZ,CA,US|Acqua e cure nelle comunità indigene|In alcune si bolle l’acqua da vent’anni.
+primipopoli|sal|1972||=AU,NZ,CA,US,BR,AR|Acqua e cure nelle comunità indigene|In alcune si bolle l’acqua da vent’anni.
 >Impianti e infermieri, decidono loro dove|Il primo bicchiere lo beve una donna di novant’anni.|stu+2 gio+1.2 cet+.6 rur-.8 c.03 v-3
 >Un piano scritto nella capitale|Ben scritto, in effetti.|cet+.4 stu-.6 c.02
 frontalieri|lav|1975||=CH,LU,SM,AD|Chi lavora qui e vive oltre confine|Ogni mattina la coda comincia alle sei.
@@ -284,8 +284,55 @@ aziende|eco|1955|||I capi delle aziende pubbliche|Energia, ferrovie, poste. Le s
 >Chi ha fatto bene altrove|I mercati annuiscono. In sede qualcuno mette giù il telefono.|una imp+1.6 cet+1 pr-3 uni-3 gp.001
 >Gente di casa|Il giorno dopo un giornale pubblica gli alberi genealogici.|una uni+4 cet-1.6 imp-.6 pr2
 >Si divide con gli alleati|Tre a te, due a loro, uno a chi se l’è ricordato all’ultimo.|una pa+7 cet-.8 uni-1
+fazioni|int|1990||=BR|Operazioni nei quartieri delle fazioni|Il governatore chiede blindati. Le scuole hanno già chiuso.
+>Mandare l’esercito per tre mesi|La spiaggia è tranquilla. Due chilometri più in là si spara ancora.|pen+2 cet+1.4 rur+1 stu-2.2 pre-1.6 c.03 ris10 v4
+>Inseguire i soldi, non i ragazzi|Cadono due distributori di benzina e una banca digitale.|stu+1.6 cet+1.6 lav+.8 imp-.8 c.01 v-2
+garimpo|amb|1985||=BR|Cercatori d’oro nelle terre indigene|Dall’alto si vede il fiume che cambia colore.
+>Bruciare le draghe|Le foto del fumo fanno il giro del mondo, quelle del mercurio meno.|stu+2.4 gio+1.4 rur-1.6 agr-1.2 ris8 c.01 v-3
+>Registrare chi scava|Dodicimila licenze in un mese. Il fiume resta marrone.|rur+1.8 pre+.8 stu-2.4 gio-1 r.01 ris14 e2
+scommesse|eco|2018||=BR|Scommesse in rete|C’è chi si gioca l’assegno familiare la sera stessa in cui arriva.
+>Bloccare chi usa il sussidio|I siti chiedono trenta giorni per capire come si fa.|pre+1.2 pen+1.4 lav+.8 gio-1 imp-.6 r-.02 ris8 v2
+>Alzare il prelievo sui siti|Le maglie delle squadre cambiano sponsor.|lav+1 cet+.8 imp-1 gio-.6 r.05 e-2
+terrabr|amb|1985||=BR|Terre ai contadini accampati|Tende di plastica nera lungo la statale, da quattro anni.
+>Assegnare fattorie improduttive|Il primo raccolto è di manioca. I proprietari assumono avvocati.|pre+2.2 lav+1.4 stu+1 agr-2.6 imp-1 c.03 ris12 e-5
+>Comprare terreni all’asta|Costa di più e nessuno va in tribunale.|pre+1.4 rur+.8 agr-.4 c.05 e-2
+farmaciabr|sal|2004||=BR|Farmacie popolari|Accanto al banco, un cartello con i farmaci che non si pagano.
+>Gratis tutti i medicinali della lista|La fila comincia prima dell’apertura.|pen+2.4 pre+2.2 c.05 e-2
+>Più farmacie nei comuni piccoli|In certi posti si arriva in barca.|rur+2 pre+1.2 c.03
+nordcorea|dif|1953||=KR|Altoparlanti al confine|Da una parte musica pop, dall’altra versi di animali registrati.
+>Spegnerli|La prima notte di silenzio, nei villaggi non dorme nessuno.|stu+1.6 rur+1.4 gio+.6 pen-1.8 v-4
+>Alzare il volume|Il Nord risponde con palloni pieni di spazzatura.|pen+2 rur-1 stu-1.4 pr1 v4
+lunario|sal|1980||=KR|Medici che non bastano nelle province|A Seul dieci cliniche per via. A Gangwon il reparto maternità più vicino è a novanta minuti.
+>Più posti a medicina|Gli specializzandi lasciano le corsie per protesta.|rur+2.4 pen+1.6 cet+.8 un+4 dip-1.6 ris6
+>Stipendi più alti a chi parte|Ne partono quaranta. Ne servivano trecento.|rur+1.4 pen+.8 dip+.8 c.03
+mutuikr|eco|1998||=KR|Mutui per comprare casa a Seul|Un appartamento vale ventiquattro anni di stipendio, e la gente telefona alla banca lo stesso.
+>Un tetto di seicento milioni di won|Il mercato si ferma per tre settimane.|stu+1 lav+1 cet-2 imp-1 pr-1 gp-.001 e-3
+>Mutui agevolati alla prima casa|I prezzi salgono prima delle firme.|gio+2.2 cet+1.2 lav+.6 c.03 pr1
+>Permessi più veloci a chi ricostruisce|Torri di quaranta piani dove c’era il mercato.|imp+2.2 cet+1.2 pre-1.6 gp.002 e3
+chipkr|amb|2000||=KR|Corrente per le fabbriche di chip|Un impianto consuma come una città. I tralicci passano sopra i frutteti degli altri.
+>Costruire la linea, con compensi|I sindaci firmano uno alla volta, guardando quello prima.|imp+2.4 lav+1 rur-1.6 c.03 gp.002 ris6
+>Spostare le fabbriche dove c’è il vento|Honam festeggia. Gli ingegneri chiedono com’è la scuola.|rur+2.4 stu+.8 imp-1.8 c.04
+serali|ist|1990||=KR|Lezioni private fino a notte|Alle dieci di sera i pulmini gialli riempiono le strade.
+>Controlli e multe dopo le ventidue|Le lezioni si spostano in un appartamento al terzo piano.|stu+2 gio+1.2 lav+.8 cet-1.4 imp-.8 r.01
+>Recupero gratuito a scuola|Gli insegnanti chiedono chi paga le ore in più. Le paghi tu.|lav+1.6 pre+1.6 dip-.6 c.03 e-2
+cambioar|eco|1975||=AR|Il dollaro al mercato dei cambi|In via Florida c’è sempre qualcuno che sussurra: cambio, cambio.
+>Lasciarlo salire|I prezzi dei frigoriferi cambiano due volte in un giorno.|imp+1.8 agr+2.4 lav-2.2 pen-1.4 pr2 gp.002 e3
+>Vendere riserve per tenerlo fermo|Le vacanze in Brasile costano poco. Le riserve anche.|cet+2.2 lav+1.2 agr-2 imp-.8 c.03 pr3
+>Limiti agli acquisti|Nasce un nuovo nome per un nuovo dollaro. È il nono.|lav+.8 imp-2.4 cet-2.2 agr-1.4 ris8 e-5
+tariffear|amb|1990||=AR|Bollette di luce e gas|In capitale costano meno che in provincia, e in provincia lo sanno.
+>Meno sussidi|La bolletta di luglio si legge due volte.|imp+1.2 r.1 lav-2.2 cet-1.8 pen-2 pr1 e4
+>Sussidi solo a chi guadagna poco|Undici milioni di famiglie compilano un modulo.|pre+1.6 cet-1.8 r.04 lav-.4
+fmiar|est|1983||=AR|La missione del Fondo monetario|Tre funzionari in un albergo del centro, con molte domande e poca fretta.
+>Accettare gli obiettivi|Arriva un bonifico. Riparte il conto alla rovescia.|imp+2 cet+.8 lav-1.8 dip-1.8 pen-1 r.04 pr-4 e4
+>Chiedere più tempo|Applausi in piazza, silenzio a Washington.|lav+2 dip+1.4 pre+1 imp-1.8 pr4 e-4
+mense|lav|1985||=AR|Mense popolari|La pentola è da duecento porzioni. In fila sono trecentoquaranta.
+>Cibo consegnato alle cuoche|Lenticchie, olio, latte. Le cuoche conoscono tutti per nome.|pre+2.6 lav+1.2 stu+.8 imp-.6 c.03 e-3
+>Una carta alle famiglie, niente intermediari|I capi delle organizzazioni chiedono un incontro.|cet+1.6 imp+1 pre+.6 un+2 c.02 e2
+trenear|inf|1950||=AR|Treni dei pendolari|Il Sarmiento parte pieno e arriva più pieno.
+>Binari e freni nuovi|Sei mesi di autobus sostitutivi, poi qualcuno trova posto a sedere.|lav+2.2 pre+1.2 cet+.4 c.05
+>Affidarli a un privato|Le carrozze sono pulite. Il biglietto costa il doppio.|imp+1.8 cet+.6 lav-2 pre-1.4 r.03 ris6 e4
 `;
-const ST={IT:['Decreto del ministro','il tribunale amministrativo'],FR:['Decreto','il Consiglio di Stato'],DE:['Regolamento del ministero','il tribunale amministrativo'],ES:['Real decreto','il Tribunale supremo'],UK:['Regolamento del ministro','l’Alta Corte'],US:['Ordine esecutivo','un giudice federale'],CH:['Ordinanza del Consiglio federale','il Tribunale amministrativo federale'],JP:['Ordinanza del gabinetto','il tribunale distrettuale di Tokyo'],CA:['Decreto in consiglio','la Corte federale'],AU:['Regolamento del ministro','la Corte federale'],NZ:['Decreto in consiglio','l’Alta Corte'],IE:['Regolamento del ministro','l’Alta Corte'],SE:['Regolamento del governo','la Corte suprema amministrativa'],GR:['Decreto ministeriale','il Consiglio di Stato'],NL:['Regolamento del ministro','il Consiglio di Stato'],BE:['Decreto reale','il Consiglio di Stato'],LU:['Regolamento granducale','il tribunale amministrativo'],SM:['Decreto delegato','il Collegio Garante'],PL:['Regolamento del ministro','il tribunale amministrativo'],IS:['Regolamento del ministro','il tribunale distrettuale di Reykjavík']};
+const ST={BR:['Decreto presidenziale','il Supremo Tribunale Federale'],KR:['Decreto presidenziale','il tribunale amministrativo'],AR:['Decreto presidenziale','un giudice federale'],IT:['Decreto del ministro','il tribunale amministrativo'],FR:['Decreto','il Consiglio di Stato'],DE:['Regolamento del ministero','il tribunale amministrativo'],ES:['Real decreto','il Tribunale supremo'],UK:['Regolamento del ministro','l’Alta Corte'],US:['Ordine esecutivo','un giudice federale'],CH:['Ordinanza del Consiglio federale','il Tribunale amministrativo federale'],JP:['Ordinanza del gabinetto','il tribunale distrettuale di Tokyo'],CA:['Decreto in consiglio','la Corte federale'],AU:['Regolamento del ministro','la Corte federale'],NZ:['Decreto in consiglio','l’Alta Corte'],IE:['Regolamento del ministro','l’Alta Corte'],SE:['Regolamento del governo','la Corte suprema amministrativa'],GR:['Decreto ministeriale','il Consiglio di Stato'],NL:['Regolamento del ministro','il Consiglio di Stato'],BE:['Decreto reale','il Consiglio di Stato'],LU:['Regolamento granducale','il tribunale amministrativo'],SM:['Decreto delegato','il Collegio Garante'],PL:['Regolamento del ministro','il tribunale amministrativo'],IS:['Regolamento del ministro','il tribunale distrettuale di Reykjavík']};
 const st_=()=>ST[CID()]||['Decreto del governo','il tribunale amministrativo'];
 const E_=s=>esc(String(s)),T_=()=>Math.floor(S.t),anno=()=>2026+Math.floor(S.t/4),num=x=>String(x).replace('.',',');
 const MIN=Object.fromEntries(MINS);

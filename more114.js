@@ -6,7 +6,7 @@ const G7=['IT','DE','FR','UK','US','CA','JP'];
 const land=()=>{const c=CO();return c.city?(c.cc||'IT'):(c._split||c.base||CID())};
 /* eventi che parlano di luoghi o corpi di un Paese preciso */
 const ONLY={e5quake:['IT'],e3tax:['IT'],e3shipwreck:['IT','ES','GR'],e5mafia:['IT'],e3mafia:['IT'],e7maxi:['IT'],gsport:null};
-const EUROPA=c=>!['US','CA','JP'].includes(c);
+const EUROPA=c=>!['US','CA','JP','AU','NZ','BR','KR','AR'].includes(c);
 /* un Comune non ha esercito, dogane, titoli di Stato né dazi */
 const STATE=/^(rec|mig|market|tariffs|births|troika|nato|g7|gascut|warnear|stockcrash|refugees|leak|rating|eu|energy|energ|e3border|e3tax|e3shipwreck|e3games|e5debt|e5usa|e5chip|di\d|e7pens|e7dazi|e7amb|e7spia|e7tv|e7carceri|e7blackout|e7dogane|e7gas|e7trattori|e7rimpasto|e7lampo|m7est|m7imm|m7ue|m7tax|m7pens|e5ref|bank|bk\d|e5bank|ukeu|comm|football|gsport|rivolta|e5expense|pand|n7\w+|g7\w+|o7fiducia|o7bilancio|o7debito|o7migranti|o7estero|o7sindaco)$/;
 window.evFits=function(e){
@@ -18,6 +18,7 @@ window.evFits=function(e){
   const t=text(e);
   if(e.id==='gsport'||/confini d.Europa/.test(t))if(!EUROPA(L))return false;
   if(/NATO|\bn7/.test(t)&&S.intl&&!S.intl.nato)return false;
+  if(e.id==='e5usa'&&L==='US')return false;
   if(/^g7/.test(e.id)&&!G7.includes(L))return false;
   if(/Bruxelles|Fondi europei|Unione europea|Commissione europea|Appello all.Unione/.test(t)&&e.id!=='ukeu'&&S.intl&&!S.intl.eu)return false;
  }catch(x){}

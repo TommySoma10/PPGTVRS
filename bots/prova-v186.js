@@ -4,7 +4,7 @@ global.PARTE=process.argv[3]==null?-1:+process.argv[3];
 require('../th.js')(require('path').resolve(process.argv[2]||'index.html'),`(function(){let ok=0,ko=0;const ex={},T=(c,m,x)=>{if(c)ok++;else{ko++;(ex[m]=ex[m]||[]).length<4&&ex[m].push(x)}};const N={man:0,opp:0,all:0,cor:0,dif:0,ai:0,prot:0,leggi:0,dure:0,mie:0};
 let sd=11;RNG=()=>{sd=(sd*1103515245+12345)%2147483648;return sd/2147483648};const cl=console.log;let err=new Set();console.log=(...a)=>/^20\\d/.test(a[0])?err.add(a.join(' ')):cl(...a);
 const bad=h=>/\\b(undefined|NaN|null|Infinity)\\b/.test(String(h).replace(/<[^>]*>/g,' ')),pul=()=>{S.modal=null;S.queue=[]};
-const K=['IT','DE','UK','FR','ES','GR','PT','NL','PL','AT','SE','BE','IE','DK','FI','CA','US','JP','RO','CZ','NO','CH','LU','IS','AD','MT','AU','NZ','AL','SM','IT1976','IT1994','IT2018','GR2012','DE1949','FR1958','ES1982','UK1979'].filter((k,i)=>C[k]&&(PARTE<0||i%4===PARTE));
+const K=['IT','DE','UK','FR','ES','GR','PT','NL','PL','AT','SE','BE','IE','DK','FI','CA','US','JP','RO','CZ','NO','CH','LU','IS','AD','MT','AU','NZ','AL','SM','BR','KR','AR','IT1976','IT1994','IT2018','GR2012','DE1949','FR1958','ES1982','UK1979'].filter((k,i)=>C[k]&&(PARTE<0||i%4===PARTE));
 K.forEach(cid=>{const pm=C[cid].gov.pm==='TEC'?C[cid].parties.find(p=>!p.np).id:C[cid].gov.pm;newGame(cid,pm,'now');S.screen='gov';pul();const mio=S.gov.pm===S.me;
  const S0=JSON.stringify(S);
  if(mio){/* la manovra: tre bozze, ogni emendamento pesa sul deficit quanto dice */

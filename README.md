@@ -6,14 +6,14 @@ Simulatore politico in italiano, in un solo file HTML. Partiti e leader sono di 
 
 | | |
 |---|---|
-| Paesi | 30 (IT DE ES UK GR PT FR NL PL AT SE BE IE DK FI CA JP US CH NO CZ RO LU IS AD MT AU NZ AL SM) |
-| Partiti (esclusi «altre liste») | 238 |
-| Città giocabili | 392 |
+| Paesi | 33 (IT DE ES UK GR PT FR NL PL AT SE BE IE DK FI CA JP US CH NO CZ RO LU IS AD MT AU NZ AL SM BR KR AR) |
+| Partiti (esclusi «altre liste») | 260 |
+| Città giocabili | 416 |
 | Scenari storici | 94 |
-| Leggi da proporre | 895 diverse contando tutti gli scenari (`bots/prova-leggi.js`); ogni Paese e ogni epoca ha le sue |
+| Leggi da proporre | 930 diverse contando tutti gli scenari (`bots/prova-leggi.js`); ogni Paese e ogni epoca ha le sue |
 | Leggi già in vigore all'inizio | da 26 (Canada) a 64 (Francia) per Paese, quasi tutte abrogabili |
 | Eventi | 175 di governo, 57 di campagna, 55 di opposizione, 17 di Consiglio europeo, 14 di carriera |
-| Sistemi elettorali | 97 varianti (leggi elettorali di Paesi e scenari) |
+| Sistemi elettorali | 107 varianti (leggi elettorali di Paesi e scenari) |
 
 ## Cosa c'è nel repository
 
@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 194** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 195** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -698,6 +698,18 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Corretto anche nella storia italiana:** scegliendo di confluire in un altro partito la finestra si rompeva; e un partito senza seggi poteva chiudere dentro un partito che esiste in una sola regione.
 - **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.
+
+## v195 — Brasile, Corea del Sud, Argentina
+- **Tre Paesi nuovi** (`more223.js`, `more224.js`), con partiti, leader, seggi e sondaggi letti il 2/1/2027. Lo Stato di partenza è quello di fine 2026.
+- **Il Presidente lo scelgono gli elettori.** Brasile: due turni. Argentina: basta il 45%, o il 40% con dieci punti di vantaggio. Corea del Sud: un turno solo. Nessuna sfiducia può mandarlo via; può però restare senza voti in Parlamento. La schermata dei risultati dice per prima cosa chi è stato eletto.
+- **Il Congresso cambia per conto suo.** In Argentina si rinnova metà Camera ogni due anni, in Corea l'Assemblea si vota in un'altra data (primavera 2028), in Brasile tutto insieme.
+- **Stato d'accusa, mandati, fondi ai collegi** nella scheda Governo. In Brasile e in Argentina subentra il vice, in Corea decide la Corte costituzionale e si rivota. Un mandato solo in Corea, due di fila altrove.
+- 37 leggi già in vigore e 15 da proporre scritte per questi Paesi, 15 mosse di governo, 12 eventi del posto, 24 città, monete, bandiere, colori, nomi veri nel file Excel.
+- **Corretto un errore della v191:** in Australia, Nuova Zelanda, Albania e San Marino famiglie in affitto, dipendenti e fumatori erano numeri segnaposto, e le leggi su affitti, salario minimo e tabacco costavano quasi niente.
+- **Eventi fuori dall'Unione:** negli Stati Uniti, in Giappone e negli altri Paesi fuori dall'UE alcuni eventi comuni parlavano ancora di Bruxelles; ora le stesse scelte hanno parole giuste.
+- **Stime:** i voti di lista brasiliani sono ricavati dai seggi; singole voci di spesa e di entrata; debito e crescita argentini; quali deputati argentini restano fino al 2029. A memoria: parte delle date delle leggi e dei successori. Il Senato brasiliano e quello argentino non sono giocati.
+- Prova nuova: `node bots/prova-presidenti.js index.html`.
+- **Difficoltà** su 1.248 partite mai usate, Arcade/Facile/Normale/Difficile: un partito grande riesce in media nel 92/73/61/40% dei casi, uno medio nel 98/90/63/33%, uno piccolo nel 55/49/29% (Facile/Normale/Difficile). Numeri in `bots/misura-v195.txt`.
 
 ## v194 — La scheda Governo
 

@@ -5451,7 +5451,7 @@ function renderResults(){
  const my=R.seats[S.me]||0;
  h+=`</div><div class="card">${seatTable(R.seats,R.nat,R.prev,SEN()||CID()==='ES'?R.sseats:null)}${R.direct?directBox(R.direct):''}</div><div class="card span"><h3>Il tuo risultato</h3><p class="lead">${esc(me().name)} ottiene il <b>${pct(R.nat[S.me])}</b>, <b>${my} deputati</b>${R.sseats?' e <b>'+(R.sseats[S.me]||0)+' senatori</b>':''}${R.prev?` (${my-(R.prev[S.me]||0)>=0?'+':''}${my-(R.prev[S.me]||0)} alla ${IT?'Camera':'scorsa legislatura'})`:''}. ${topParty(R.seats)===S.me?'Sei il primo partito.':'Il primo partito è '+esc(pn(topParty(R.seats)))+'.'}</p></div></div>`;
  if(S.papers&&S.papers[0]&&S.papers[0].t===R.t)h+=`<div class="card" style="margin-top:12px"><h3>Le prime pagine</h3><div class="stack">${S.papers[0].pages.map(pg=>`<div><div class="lbl">${esc(pg.n)}</div><div style="font-family:var(--f-serif);font-weight:700;font-size:17px">${esc(pg.h)}</div></div>`).join('')}</div></div>`;
- h+=`<div class="dock"><div class="in"><span class="note">${IT?'Ora le consultazioni al Quirinale':S.direct&&S.const&&S.const.head==='pres'?'Il Presidente è eletto':'Ora le consultazioni'}</span><button class="btn pri" data-a="toform">${S.direct&&S.const&&S.const.head==='pres'?'Forma il governo':'Apri le consultazioni'}</button></div></div>`;
+ h+=`<div class="dock"><div class="in"><span class="note">${IT?'Ora le consultazioni al Quirinale':S.direct&&S.const&&S.const.head==='pres'?'Il Presidente è eletto':'Ora le consultazioni'}</span><button class="btn pri" data-a="toform">${S.direct&&S.const&&S.const.head==='pres'?(S.direct.win===S.me?'Forma il governo':'Vai avanti'):'Apri le consultazioni'}</button></div></div>`;
  return h;
 }
 

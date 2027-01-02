@@ -408,3 +408,22 @@ ALT['AU']={'ALP':'Jim Chalmers|Tony Burke|Tanya Plibersek','COA':'Andrew Hastie|
 ALT['NZ']={'NNP':'Nicola Willis|Chris Bishop|Erica Stanford','NLP':'Barbara Edmonds|Carmel Sepuloni|Kieran McAnulty','GRN':'Marama Davidson|Julie Anne Genter|Teanau Tuiono','ACT':'Brooke van Velden|Nicole McKee','NZF':'Shane Jones|Casey Costello','OPP':'Daniel Eb','MAO':'Debbie Ngarewa-Packer|Hana-Rawhiti Maipi-Clarke'}
 ALT['AL']={'PSA':'Elisa Spiropali|Niko Peleshi|Blendi Gonxhja','PDA':'Gazment Bardhi|Flamur Noka|Jorida Tabaku','AGR':'Erald Kapri','BAS':'Redi Muçi'}
 ALT['SM']={'DCS':'Luca Beccari|Stefano Canti|Francesco Mussoni','LIB':'Matteo Ciacci|Guerrino Zanotti','PSD':'Gerardo Giovagnoli|Matteo Rossi','RFU':'Nicola Renzi|Mara Valentini','DML':'Lorenzo Forcellini Reffi|Gaetano Troina|Fabio Righi','ARI':'Maria Luisa Berti','REE':'Emanuele Santi'}
+
+# v195: Brasile, Corea del Sud, Argentina. Leader letti il 2/1/2027 su Wikipedia, Opovo, Newsis, La Nación e altri giornali (elenco nel README). I successori sono dirigenti noti di quei partiti, in parte scritti a memoria.
+# Dove il capo vero è il Presidente o il candidato (PT, PL, Novo, LLA, Corea) c'è lui e non chi presiede il partito. I partiti di governatori argentini non hanno un capo unico: qui c'è il governatore di Salta.
+L.update({
+'BR':{'PTB':'Luiz Inácio Lula da Silva','PLI':'Flávio Bolsonaro','UPR':'Antônio Rueda','PSD':'Gilberto Kassab','REB':'Marcos Pereira','MDB':'Baleia Rossi','POD':'Renata Abreu','PSB':'João Campos','PSO':'Paula Coradi','NOV':'Romeu Zema'},
+'KR':{'DPK':'Lee Jae-myung','PPP':'Jang Dong-hyuk','RKP':'Shin Jang-sik','REF':'Lee Jun-seok','PRG':'Kim Jae-yeon'},
+'AR':{'LLA':'Javier Milei','PJU':'Axel Kicillof','PRV':'Maximiliano Pullaro','PRO':'Mauricio Macri','UCR':'Leonel Chiarella','FED':'Gustavo Sáenz','FIT':'Myriam Bregman'}})
+SIG.update({
+'BR':'PTB=PT PLI=PL UPR=UPb PSD=PSD REB=Rep MDB=MDB POD=Pode PSB=PSB PSO=PSOL NOV=Novo',
+'KR':'DPK=DPK PPP=PPP RKP=RKP REF=RP PRG=PP',
+'AR':'LLA=LLA PJU=UxP PRV=PU PRO=PRO UCR=UCR FED=IF FIT=FIT-U'})
+COG.update({
+'BR':'Almeida Barros Cardoso Dias Esteves Ferraz Gonçalves Lacerda Moura Nogueira Pacheco Queiroz Ribeiro Sampaio Teixeira Vasconcelos Brandão Fonseca Macedo Tavares Rezende Siqueira Bittencourt Coutinho Peixoto Camargo Falcão Guimarães Lins Novaes',
+'KR':'Min-jun Seo-yeon Ji-hoon Ha-eun Do-hyun Soo-jin Jae-won Yu-na Sung-min Eun-ji Tae-yang Hye-rin Dong-wook Bo-ra Hyun-woo Min-seo Jin-young Kyung-ho Na-young Sang-hoon Ye-jin Joon-ho Mi-rae Chang-min Yeon-woo',
+'AR':'Acosta Benítez Cabrera Domínguez Echeverría Figueroa Giménez Ledesma Maldonado Ojeda Peralta Quiroga Roldán Sosa Villalba Arrieta Ferreyra Luna Paz Vera Bustos Cáceres Moyano Rivas Zárate'})
+NOMI.update({'BR':'Ana Bruno Camila Diego Eduarda Felipe Juliana Lucas Marina Rafael','KR':'Kim Lee Park Choi Jung Kang Cho Yoon Lim Han','AR':'Agustina Bruno Camila Facundo Gonzalo Ignacio Julieta Lautaro Malena Soledad'})
+ALT['BR']={'PTB':'Fernando Haddad|Camilo Santana|Gleisi Hoffmann','PLI':'Tarcísio de Freitas|Rogério Marinho|Valdemar Costa Neto','UPR':'Ciro Nogueira|Ronaldo Caiado','PSD':'Ratinho Júnior|Eduardo Leite|Rodrigo Pacheco','REB':'Hugo Motta|Silvio Costa Filho','MDB':'Renan Filho|Simone Tebet|Helder Barbalho','POD':'Rodrigo Gambale','PSB':'Geraldo Alckmin|Tabata Amaral','PSO':'Guilherme Boulos|Erika Hilton|Talíria Petrone','NOV':'Eduardo Ribeiro|Marcel van Hattem'}
+ALT['KR']={'DPK':'Kim Min-seok|Jung Chung-rae|Park Chan-dae','PPP':'Oh Se-hoon|Na Kyung-won|Ahn Cheol-soo','RKP':'Cho Kuk|Kim Sun-min','REF':'Chun Ha-ram|Lee Joo-young','PRG':'Yoon Jong-o|Jeon Jong-deok'}
+ALT['AR']={'LLA':'Patricia Bullrich|Karina Milei|Manuel Adorni','PJU':'Sergio Massa|Máximo Kirchner|Germán Martínez','PRV':'Martín Llaryora|Ignacio Torres|Gisela Scaglia','PRO':'Cristian Ritondo|María Eugenia Vidal','UCR':'Martín Lousteau|Alfredo Cornejo|Pamela Verasay','FED':'Osvaldo Jaldo|Hugo Passalacqua','FIT':'Nicolás del Caño|Gabriel Solano'}

@@ -116,7 +116,7 @@ mkCountry('AL',{
   names:[['Agim','Albana','Arben','Besa','Dritan','Elira','Erion','Fatos','Ilir','Klodiana','Luljeta','Mirela','Sokol','Teuta','Vjosa'],['Bardhi','Cani','Dervishi','Gjoni','Hoti','Hysa','Kola','Krasniqi','Leka','Marku','Meksi','Prifti','Shehaj','Toska','Zeneli']],
   papers:[['Gazeta e Tiranës',-3],['Zëri i Ri',4],['Shqiptarja e Re',0],['Ekonomia e Ballkanit',2,1]],poll:['Illyria Data','Adriatik Sondazh','Barometri Shqiptar','Skanderbeg Research'],
   union:'l’unione dei sindacati',indus:'la camera dei commercianti',fp:{us:85,cn:30,ru:8},turn:.448,ep:0,
-  tax:{nm:'Imposta sui salari (importi mensili)',nt:30000,b:[[200000,13],[null,23]],med:62000,sh:5},prison:{cap:5700,occ:.87,c:620000},defb:.1,ccn:{a:'La',n:'Corte costituzionale'},ccp:.7,ret:65,topr:23,
+  tax:{nm:'Imposta sui salari (importi mensili)',nt:30000,b:[[200000,13],[null,23]],med:62000,sh:5},prison:{cap:5700,occ:.87,c:11300},defb:.1,ccn:{a:'La',n:'Corte costituzionale'},ccp:.7,ret:65,topr:23,
   unit:['Contea','contee'],cdef:{head:'parl',premier:'parl',sen:'none',constr:true,age16:false,refProp:false,quorum:false},
   cproc:'Due terzi dell’Assemblea, 94 voti su 140. Un quinto dei deputati può chiedere il referendum.',size:[100,160],
   salmin:{n:50000,d:54000,min:51000,max:80000,step:1000,u:'L al mese'},k:.028,pAvg:21000,medNet:52000,cons:78000,pop:2.36},
