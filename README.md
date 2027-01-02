@@ -6,14 +6,14 @@ Simulatore politico in italiano, in un solo file HTML. Partiti e leader sono di 
 
 | | |
 |---|---|
-| Paesi | 22 (IT DE ES UK GR PT FR NL PL AT SE BE IE DK FI CA JP US CH NO CZ RO) |
-| Partiti (esclusi «altre liste») | 187 |
-| Città giocabili | 274 (15 o più per Paese) |
-| Scenari storici | 76 |
-| Leggi da proporre | 794 diverse contando tutti gli scenari (`bots/prova-leggi.js`); ogni Paese e ogni epoca ha le sue |
+| Paesi | 26 (IT DE ES UK GR PT FR NL PL AT SE BE IE DK FI CA JP US CH NO CZ RO LU IS AD MT) |
+| Partiti (esclusi «altre liste») | 213 |
+| Città giocabili | 368 |
+| Scenari storici | 90 |
+| Leggi da proporre | 895 diverse contando tutti gli scenari (`bots/prova-leggi.js`); ogni Paese e ogni epoca ha le sue |
 | Leggi già in vigore all'inizio | da 26 (Canada) a 64 (Francia) per Paese, quasi tutte abrogabili |
 | Eventi | 175 di governo, 57 di campagna, 55 di opposizione, 17 di Consiglio europeo, 14 di carriera |
-| Sistemi elettorali | 71 varianti (leggi elettorali di Paesi e scenari) |
+| Sistemi elettorali | 97 varianti (leggi elettorali di Paesi e scenari) |
 
 ## Cosa c'è nel repository
 
@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 188** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 189** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -698,6 +698,14 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Corretto anche nella storia italiana:** scegliendo di confluire in un altro partito la finestra si rompeva; e un partito senza seggi poteva chiudere dentro un partito che esiste in una sola regione.
 - **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.
+
+## v189 — Otto scenari storici nei Paesi piccoli
+- **Scenari** (`more217.js`): Lussemburgo 1974 e 2013, Islanda 2009 e 2016, Andorra 2011 e 2015, Malta 1987 e 2003. Voti, seggi e governi di partenza sono quelli veri (pagine di Wikipedia in inglese, lette il 2/1/2027); economia di partenza e distribuzione per regione sono stime. Monete dell'epoca: franco lussemburghese, corona islandese, lira maltese.
+- **26 fatti d'epoca** con tre scelte (`more167.js`): acciaio e tripartito, accordi fiscali delle multinazionali, conto della banca in rete, vulcano, sciopero dei pescatori, prima imposta sul reddito di Andorra, banca accusata da Washington, domanda d'ingresso di Malta, cantieri navali e altri.
+- **Malta ed Europa:** con i nazionalisti al governo entra il 1° maggio 2004 e adotta l'euro nel 2008; con i laburisti la scelta torna sul tavolo.
+- **Corretto, era già online:** a Malta chi giocava bene vinceva sempre, anche in Difficile. Ora da un'elezione all'altra si sposta solo una parte dei voti e i sondaggi possono sbagliare. Misura: chi insegue passa da 24 su 24 a 20 (Facile), 8 (Normale), 6 (Difficile).
+- **Dati corretti sulle fonti:** stipendi minimi di Lussemburgo e Andorra, soglia esente islandese, anno del primo salario minimo lussemburghese (1944), accordo fra Andorra e Unione europea (firmato nell'ottobre 2026, in attesa di referendum).
+- Prova nuova: `bots/prova-scenari-piccoli.js`.
 
 ## v188
 - Bandiere di Lussemburgo, Islanda, Andorra (con lo stemma) e Malta (con la Croce di Giorgio): nella schermata iniziale, nell'elenco dei Paesi e nella testata della partita (`more82.js`).

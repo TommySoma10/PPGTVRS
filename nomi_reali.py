@@ -332,8 +332,8 @@ SCR.update({
 'MT1987':{'MPN':('Partit Nazzjonalista','Eddie Fenech Adami'),'MPL':('Partit tal-Ħaddiema','Karmenu Mifsud Bonnici'),'MDE':('Partit Demokratiku Malti','Michael Vella')},
 'MT2003':{'MPN':('Partit Nazzjonalista','Eddie Fenech Adami'),'MPL':('Partit Laburista','Alfred Sant'),'MAD':('Alternattiva Demokratika','Harry Vassallo')}})
 SALT.update({
-'LU1974':{'LSA':'Benny Berg|Robert Krieps','LCS':'Jacques Santer|Jean Spautz','LDP':'Marcel Mart|Émile Krieps','LKP':'Arthur Useldinger','LPS':'Astrid Lulling'},
-'LU2013':{'LCS':'Claude Wiseler|Luc Frieden','LSA':'Alex Bodry|Mars Di Bartolomeo','LDP':'Corinne Cahen|Claude Meisch','LGR':'Felix Braz|Viviane Loschetter','LAD':'Fernand Kartheiser|Roy Reding','LLE':'Justin Turpel|David Wagner','LPI':'Marc Goergen'},
+'LU1974':{'LSA':'Lydie Schmit|Robert Krieps','LCS':'Jacques Santer|Jean Spautz','LDP':'Colette Flesch|Charles Goerens','LKP':'Arthur Useldinger','LPS':'Astrid Lulling'},
+'LU2013':{'LCS':'Marc Spautz|Claude Wiseler','LSA':'Alex Bodry|Claude Haagen','LDP':'Corinne Cahen|Lex Delles','LGR':'Felix Braz|Viviane Loschetter','LAD':'Fernand Kartheiser|Roy Reding','LLE':'Justin Turpel|David Wagner','LPI':'Marc Goergen'},
 'IS2009':{'ISF':'Árni Páll Árnason|Katrín Júlíusdóttir','ISJ':'Hanna Birna Kristjánsdóttir|Illugi Gunnarsson','IVG':'Katrín Jakobsdóttir|Svandís Svavarsdóttir','IFR':'Sigurður Ingi Jóhannsson|Eygló Harðardóttir','IBO':'Margrét Tryggvadóttir|Þór Saari','IFL':'Sigurjón Þórðarson'},
 'IS2016':{'ISJ':'Kristján Þór Júlíusson|Þórdís Kolbrún Gylfadóttir','IVG':'Svandís Svavarsdóttir|Guðmundur Ingi Guðbrandsson','IPI':'Smári McCarthy|Þórhildur Sunna Ævarsdóttir','IFR':'Lilja Alfreðsdóttir|Ásmundur Einar Daðason','IVI':'Þorgerður Katrín Gunnarsdóttir|Þorsteinn Víglundsson','IBF':'Björt Ólafsdóttir|Nichole Leigh Mosty','ISF':'Logi Einarsson|Helga Vala Helgadóttir','IFF':'Guðmundur Ingi Kristinsson'},
 'AD2011':{'ADA':'Xavier Espot|Jordi Cinca','APS':'Pere López|Vicenç Alay','AAN':'Juan Eduard López','AUL':'Josep Pintat','AVE':'Juli Fernàndez'},

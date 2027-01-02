@@ -95,10 +95,10 @@ Object.assign(DEFSTART,{LU1974:-3,LU2013:-.8,IS2009:9.7,IS2016:-.5,AD2011:2,AD20
    e il giorno del voto può finire un po' diversamente dai sondaggi. Per livello: [parte che si sposta, errore dei sondaggi] */
 const malta=()=>{const c=S&&C[S.cid];return !!(c&&!c.city&&(CID()==='MT'||/^MT(1987|2003)$/.test(S.cid))&&S.P&&S.P.MPL&&S.P.MPN)};
 const _cs=computeShares;computeShares=function(){const r=_cs.apply(this,arguments);try{if(!r||!r.nat||!malta())return r;const t=(r.nat.MPL||0)+(r.nat.MPN||0);if(t<.6)return r;const k=r.nat.MPL/t;
- if(!S.mt217){const g=p=>C[S.cid].parties.find(x=>x.id===p).tgt,z=g('MPL')/(g('MPL')+g('MPN'));S.mt217={r:z,k:z}}
- const M=S.mt217,k2=Math.max(.3,Math.min(.7,M.k+(k-M.r)*(MT217[S.diff]||MT217.norm)[0]+(M.e||0)));M.raw=k;M.now=k2;
+ if(!S.mtv){const g=p=>C[S.cid].parties.find(x=>x.id===p).tgt,z=g('MPL')/(g('MPL')+g('MPN'));S.mtv={r:z,k:z}}
+ const M=S.mtv,k2=Math.max(.3,Math.min(.7,M.k+(k-M.r)*(MT217[S.diff]||MT217.norm)[0]+(M.e||0)));M.raw=k;M.now=k2;
  const f=o=>{const u=o.MPL||0,v=o.MPN||0,q=u+v;if(q<=0)return;const A=u*k2/k,B=v*(1-k2)/(1-k),z=q/(A+B);o.MPL=A*z;o.MPN=B*z};r.nat={...r.nat};f(r.nat);if(r.reg){const R={};Object.keys(r.reg).forEach(i=>{R[i]={...r.reg[i]};f(R[i])});r.reg=R}}catch(e){console.log('217',e.message)}return r};
-const _re=runElection;runElection=function(){if(!malta())return _re.apply(this,arguments);computeShares();S.mt217.e=gauss()*(MT217[S.diff]||MT217.norm)[1];const r=_re.apply(this,arguments);computeShares();const M=S.mt217;S.mt217={r:M.raw,k:M.now};return r};
+const _re=runElection;runElection=function(){if(!malta())return _re.apply(this,arguments);computeShares();S.mtv.e=gauss()*(MT217[S.diff]||MT217.norm)[1];const r=_re.apply(this,arguments);computeShares();const M=S.mtv;S.mtv={r:M.raw,k:M.now};return r};
 /* il Lussemburgo è tra i sei fondatori della Comunità europea */
 const _ng=newGame;newGame=function(){const r=_ng.apply(this,arguments);if(S&&NEW[S.cid]&&window.INTL92){INTL92();if(S.cid==='LU1974')S.intl.eu=1}return r};
 /* quanto è difficile, misurato con bots/quote.js su 30-60 partite per casella */
