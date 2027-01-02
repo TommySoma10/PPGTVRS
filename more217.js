@@ -85,7 +85,7 @@ Object.keys(NEW).forEach(k=>{const s=NEW[k];TURN[k]=s.turn;delete s.turn;SCENX[k
  const c=C[k],w={};let n=0;c.parties.forEach(p=>{n+=p.seats||0;if(p.seats)w[p.id]=p.seats});
  if(n!==c.seats){const r=largestRem(w,c.seats);c.parties.forEach(p=>{if(w[p.id])p.seats=r[p.id]||0})}});
 /* monete vere: prima dell'euro il franco lussemburghese e la lira maltese; in Islanda sempre la corona */
-const M={LU1974:{k:5.2,gdp:97,rate:40.3399,sym:'F',word:'franchi',mark:'F',name:'Franco lussemburghese',sub:'centesimi',bc:'Banca nazionale del Belgio',era:1},
+const M={LU1974:{k:8,gdp:97,rate:40.3399,sym:'F',word:'franchi',mark:'F',name:'Franco lussemburghese',sub:'centesimi',bc:'Banca nazionale del Belgio',era:1},
  MT1987:{k:.13,gdp:.66,rate:.4293,sym:'Lm',word:'lire maltesi',mark:'Lm',name:'Lira maltese',sub:'centesimi',bc:'Banca centrale di Malta',era:1},
  MT2003:{k:.24,gdp:1.95,rate:.4293,sym:'Lm',word:'lire maltesi',mark:'Lm',name:'Lira maltese',sub:'centesimi',bc:'Banca centrale di Malta',era:1}};
 Object.keys(M).forEach(k=>{C[k].mon=M[k];C[k].cur='€';C[k].euro=false});
@@ -93,7 +93,7 @@ Object.keys(M).forEach(k=>{C[k].mon=M[k];C[k].cur='€';C[k].euro=false});
 Object.assign(DEFSTART,{LU1974:-3,LU2013:-.8,IS2009:9.7,IS2016:-.5,AD2011:2,AD2015:-.5,MT1987:5,MT2003:8});
 /* Malta (oggi e negli scenari): due soli partiti e famiglie fedeli. Da un'elezione all'altra si sposta solo una parte dei voti,
    e il giorno del voto può finire un po' diversamente dai sondaggi. Per livello: [parte che si sposta, errore dei sondaggi] */
-const malta=()=>{const c=S&&C[S.cid];return !!(c&&!c.city&&(CID()==='MT'||/^MT(1987|2003)$/.test(S.cid))&&S.P&&S.P.MPL&&S.P.MPN)};
+const malta=()=>{const c=S&&C[S.cid];return !!(c&&!c.city&&!S.saga&&(CID()==='MT'||/^MT(1987|2003)$/.test(S.cid))&&S.P&&S.P.MPL&&S.P.MPN)};
 const _cs=computeShares;computeShares=function(){const r=_cs.apply(this,arguments);try{if(!r||!r.nat||!malta())return r;const t=(r.nat.MPL||0)+(r.nat.MPN||0);if(t<.6)return r;const k=r.nat.MPL/t;
  if(!S.mtv){const g=p=>C[S.cid].parties.find(x=>x.id===p).tgt,z=g('MPL')/(g('MPL')+g('MPN'));S.mtv={r:z,k:z}}
  const M=S.mtv,k2=Math.max(.3,Math.min(.7,M.k+(k-M.r)*(MT217[S.diff]||MT217.norm)[0]+(M.e||0)));M.raw=k;M.now=k2;
