@@ -43,7 +43,7 @@ const TT={
  mon:'Cambio, tassi e riserve. Con l’euro quasi tutto lo decide la Banca centrale europea.',
  par:'Unità, persone e chi vuole il tuo posto. Un partito diviso perde voti.',
  rap:'Tocca un partito per vedere che cosa vuole. Chi è amico oggi è alleato domani.',
- dec:'Decisioni che firmi da solo, senza voto in aula. Un po’ per trimestre: scegli quelle che servono adesso.',
+ dec:'Decisioni che firmi da solo, senza voto in aula: poche a trimestre, scegli quelle utili.',
  min:'Chi è capace fa funzionare le leggi del suo settore. Chi sbaglia si può sostituire.',
  med:'I giornali amici ti aiutano, gli altri no. Qui trovi anche le voci su di te.',
  est:'Gli altri Stati ricordano le tue scelte: pesano su commercio, mercati e sicurezza.',
