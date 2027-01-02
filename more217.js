@@ -89,7 +89,7 @@ const M={LU1974:{k:8,gdp:97,rate:40.3399,sym:'F',word:'franchi',mark:'F',name:'F
  MT1987:{k:.13,gdp:.66,rate:.4293,sym:'Lm',word:'lire maltesi',mark:'Lm',name:'Lira maltese',sub:'centesimi',bc:'Banca centrale di Malta',era:1},
  MT2003:{k:.24,gdp:1.95,rate:.4293,sym:'Lm',word:'lire maltesi',mark:'Lm',name:'Lira maltese',sub:'centesimi',bc:'Banca centrale di Malta',era:1}};
 Object.keys(M).forEach(k=>{C[k].mon=M[k];C[k].cur='€';C[k].euro=false});
-['IS2009','IS2016'].forEach(k=>{C[k].mon={...C.IS.mon,gdp:NEW[k].gdp};C[k].cur='€'});
+['IS2009','IS2016'].forEach(k=>{C[k].mon={...C.IS.mon,k:k==='IS2009'?82:102/* prezzi di allora */,gdp:NEW[k].gdp};C[k].cur='€'});
 Object.assign(DEFSTART,{LU1974:-3,LU2013:-.8,IS2009:9.7,IS2016:-.5,AD2011:2,AD2015:-.5,MT1987:5,MT2003:8});
 /* Malta (oggi e negli scenari): due soli partiti e famiglie fedeli. Da un'elezione all'altra si sposta solo una parte dei voti,
    e il giorno del voto può finire un po' diversamente dai sondaggi. Per livello: [parte che si sposta, errore dei sondaggi] */

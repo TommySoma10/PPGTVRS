@@ -10,7 +10,7 @@ function andorra(sh){const R=CO().regions.filter(r=>!r.fixed),L=live(),o=zero(),
  const w={};q.forEach(p=>w[p]=n[p]);addTo(o,largestRem(w,nz));return o}
 /* Lussemburgo: D'Hondt dentro ogni circoscrizione, solo per le liste vere. Islanda: 54 seggi nelle circoscrizioni e nove di compensazione per chi supera il 5% */
 function lussemburgo(sh){const o=zero(),L=live();CO().regions.filter(r=>!r.fixed).forEach(r=>{const v={};L.forEach(p=>{const x=(sh.reg[r.id][p]||0)*Math.exp(gauss()*.05);if(x>0)v[p]=x});addTo(o,divisor(v,r.seats,z=>z+1))});return o}
-function islanda(sh){const R=CO().regions.filter(r=>!r.fixed),L=live(),o=zero(),n=naz(sh,R),tot=R.reduce((a,r)=>a+r.seats,0),lev=Math.round(tot*9/63),rw={};R.forEach(r=>rw[r.id]=r.seats);const d=largestRem(rw,tot-lev);
+function islanda(sh){const R=CO().regions.filter(r=>!r.fixed),L=live(),o=zero(),n=naz(sh,R),tot=R.reduce((a,r)=>a+r.seats,0),lev=LAW().lev||Math.round(tot*9/63),rw={};R.forEach(r=>rw[r.id]=r.seats);const d=largestRem(rw,tot-lev);
  R.forEach(r=>{const v={};L.forEach(p=>{const x=(sh.reg[r.id][p]||0)*Math.exp(gauss()*.06);if(x>0)v[p]=x});addTo(o,divisor(v,d[r.id],z=>z+1))});
  let q=L.filter(p=>n[p]>=LAW().thr);if(!q.length)q=L;for(let i=0;i<lev;i++){let b=q[0];q.forEach(p=>{if(n[p]/(o[p]+1)>n[b]/(o[b]+1))b=p});o[b]++}return o}
 /* Malta: un terzo partito entra solo dove supera circa un sesto dei voti di un distretto; se entrano solo i due grandi, 67 seggi in proporzione tra loro e sei ciascuno per l'equilibrio di genere */
