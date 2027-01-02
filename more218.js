@@ -29,7 +29,7 @@ window.SCEN217ADD=function(NEW,M,DEF,DIF){Object.keys(NEW).forEach(k=>{const s=N
  Object.assign(DEFSTART,DEF);if(window.SC166&&SC166.DIF)Object.assign(SC166.DIF,DIF||{});window.NEWSCEN=(window.NEWSCEN||[]).concat(Object.keys(NEW).filter(k=>C[k]));window.SCEN217=(window.SCEN217||[]).concat(Object.keys(NEW))};
 const ML={k:3,gdp:11,rate:40.3399,sym:'F',word:'franchi',mark:'F',name:'Franco lussemburghese',sub:'centesimi',bc:'Banca nazionale del Belgio',era:1},
  MM={k:.045,gdp:.046,rate:.4293,sym:'Lm',word:'lire maltesi',mark:'Lm',name:'Lira maltese',sub:'centesimi',bc:'Banca centrale di Malta',era:1};
-SCEN217ADD(NEW,{LU1945:ML,MT1962:MM},{LU1945:4,MT1962:1.5});
+SCEN217ADD(NEW,{LU1945:ML,MT1962:MM},{LU1945:4,MT1962:1.5},{LU1945:[8,1],MT1962:[10,0]});
 if(C.MT1962&&!C.MT1962.parties.some(p=>p.id==='TEC'))C.MT1962.parties.push({id:'TEC',name:'Governo del governatore',leader:'Sir Hugh Grantley',fam:'Amministrazione britannica',color:'#4d5866',pos:[3,-1,-6],ch:5.5,tgt:0,seats:0,s:0,np:true,fixed:true});
 /* il Lussemburgo entra nella Comunità europea nel 1958 e nella NATO nel 1949, Malta in Europa nel 2004 */
 const A=SAGA171,Q=A.Q,L=A.loc,ingov=k=>{const p=L(k);return !!(p&&S.gov&&(S.gov.pm===p||S.gov.cab.includes(p)||S.gov.sup.includes(p)))};

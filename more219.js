@@ -26,7 +26,7 @@ AD1993:{base:'AD',label:'Andorra 1993',sub:'Per settecento anni hanno comandato 
 };
 const MI={k:2.5,gdp:1.5,rate:C.IS.mon?C.IS.mon.rate:145,sym:'kr',word:'corone',mark:'kr',name:'Corona islandese',sub:'aurar',bc:'Banca nazionale d’Islanda',era:1},
  MP={k:88,gdp:130,rate:166.386,sym:'pta',word:'pesete',mark:'pta',name:'Peseta (e franco francese)',sub:'centesimi',bc:'Banca di Spagna',era:1};
-SCEN217ADD(NEW,{IS1946:MI,AD1993:MP},{IS1946:2,AD1993:1});
+SCEN217ADD(NEW,{IS1946:MI,AD1993:MP},{IS1946:2,AD1993:1},{IS1946:[7,2],AD1993:[9,9]});
 /* l'Islanda di allora: la capitale aveva un terzo degli abitanti e otto seggi su cinquantadue */
 {const P={RVN:4,RVS:4,SVO:5,NVE:13,NES:13,SUR:13};C.IS1946.regions.forEach(r=>{if(P[r.id]!=null)r.seats=P[r.id]})}
 const A=SAGA171,Q=A.Q,L=A.loc;
