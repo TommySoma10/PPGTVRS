@@ -699,6 +699,14 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.
 
+## v190 — La storia lunga: Lussemburgo, Islanda, Andorra, Malta
+- **Lussemburgo dal 1945, Malta dal 1962** (`more218.js`), **Islanda dal 1946, Andorra dal 1993** (`more219.js`), fino a oggi: partiti che nascono, si dividono o chiudono alle date vere e momenti d'epoca con tre scelte ciascuno. Voti, seggi e governi dalle pagine di Wikipedia in inglese; economia tra un capitolo e l'altro e distribuzione per regione sono stime.
+- **Quattro scenari nuovi**, giocabili anche da soli: Lussemburgo 1945, Islanda 1946, Andorra 1993, Malta 1962. **Anni a scelta** anche in questi Paesi, con i partiti di quel periodo.
+- **Regole che cambiano con gli anni:** in Islanda la Camera passa da 52 a 60 seggi nel 1959 e a 63 nel 1987, e nel 1981 la corona perde due zeri; a Malta il governo del 1962 è del governatore britannico, non di un partito.
+- **Finale:** la tua storia si confronta con i governi veri anche in questi quattro Paesi.
+- A memoria, non verificati: alcuni capi di partiti minori e la data di qualche legge.
+- Prove estese ai quattro Paesi: `prova-saga`, `prova-saga-dati`, `prova-saga-isola`, `prova-saga-anni`, `prova-finale`, `prova-conteggi`, `prova-nomi-anni`, `quote-saga`.
+
 ## v189 — Otto scenari storici nei Paesi piccoli
 - **Scenari** (`more217.js`): Lussemburgo 1974 e 2013, Islanda 2009 e 2016, Andorra 2011 e 2015, Malta 1987 e 2003. Voti, seggi e governi di partenza sono quelli veri (pagine di Wikipedia in inglese, lette il 2/1/2027); economia di partenza e distribuzione per regione sono stime. Monete dell'epoca: franco lussemburghese, corona islandese, lira maltese.
 - **26 fatti d'epoca** con tre scelte (`more167.js`): acciaio e tripartito, accordi fiscali delle multinazionali, conto della banca in rete, vulcano, sciopero dei pescatori, prima imposta sul reddito di Andorra, banca accusata da Washington, domanda d'ingresso di Malta, cantieri navali e altri.
