@@ -18,7 +18,7 @@ if(process.env.Q_CL){global.CLOUT=x=>fs.writeFileSync(process.env.Q_CL,JSON.stri
  /* elenco dei partiti per classe, dal voto di partenza */
  const lf=path.join(tmp,'cl.json');cp.execFileSync(process.execPath,[__filename,FILE],{stdio:['ignore','ignore','inherit'],env:{...process.env,Q_CL:lf,Q_SC:arg('SC','')}});
  const P=JSON.parse(fs.readFileSync(lf,'utf8')),jobs=[];
- DF.forEach(d=>ST.forEach(s=>CL.forEach(z=>{for(let i=0;i<N;i++){const q=P[z][i%P[z].length];jobs.push({leg:LEG,seeds:1,da:DA+Math.floor(i/P[z].length),cs:[q[0]],pid:q[1],sz:z,st:s,diff:d,modo:MODO,ritmo:'w',inizio:'',sporco:0,tratta:'',com:arg('COM',''),mosse:arg('MOSSE',''),v:q[2]})}})));
+ DF.forEach(d=>ST.forEach(s=>CL.forEach(z=>{for(let i=0;i<(P[z].length?N:0);i++){const q=P[z][i%P[z].length];jobs.push({leg:LEG,seeds:1,da:DA+Math.floor(i/P[z].length),cs:[q[0]],pid:q[1],sz:z,st:s,diff:d,modo:MODO,ritmo:'w',inizio:'',sporco:0,tratta:'',com:arg('COM',''),mosse:arg('MOSSE',''),v:q[2]})}})));
  const t0=Date.now(),res=[];let run=0;for(let w=0;w<K;w++){const f=path.join(tmp,w+'.json'),o=path.join(tmp,w+'.out');fs.writeFileSync(f,JSON.stringify(jobs.filter((_,i)=>i%K===w)));run++;
   const c=cp.spawn(process.execPath,['--max-old-space-size=1200',__filename,FILE],{env:{...process.env,Q_JOB:f,Q_OUT:o},stdio:['ignore','ignore','pipe']});let e='';c.stderr.on('data',x=>e+=x);c.on('exit',()=>{try{res.push(...JSON.parse(fs.readFileSync(o,'utf8')))}catch(x){console.log('LAVORO FALLITO',e.slice(0,600))}if(!--run)fine()})}
  const fine=()=>{const T={},er={};DF.forEach(d=>ST.forEach(s=>CL.forEach(z=>{const g=res.filter(x=>x.j.diff===d&&x.j.st===s&&x.j.sz===z),e=g.filter(x=>x.el.length),n=e.length;if(!n)return;

@@ -43,3 +43,12 @@ v193, partite nuove A: norm competente primo │ 100 │ 59 │ '14.2' │ '30.9
 v193, partite nuove B: norm competente primo │ 100 │ 67 │ '16.1' │ '30.9' │ '1.9' │ 67 │ 69
 v194, partite nuove A: norm competente primo │ 100 │ 60 │ '14.4' │ '30.9' │ '2.3' │ 60 │ 65
 v194, partite nuove B: norm competente primo │ 100 │ 65 │ '15.6' │ '30.9' │ '2.5' │ 65 │ 72
+
+# Conferma finale: Australia, Nuova Zelanda, Albania, San Marino, partite mai usate (DA=300), 32 per classe e livello
+partite 1792 riuscita per livello: arc/easy/norm/hard
+tutti  primo 99%/88%/70%/48% · insegue 91%/50%/38%/27% · medio 99%/53%/34%/26% · piccolo 100%/68%/52%/31%
+AU     primo 100%/72%/47%/34% · insegue 100%/75%/50%/41% · medio 97%/41%/19%/9% · piccolo 100%/84%/75%/22%
+NZ     primo 97%/81%/50%/47% · insegue 94%/41%/44%/22% · medio 100%/63%/44%/38% · piccolo 100%/53%/31%/28%
+AL     primo 100%/100%/88%/56% · insegue 78%/34%/19%/19% · medio -/-/-/- · piccolo 100%/75%/63%/44%
+SM     primo 100%/100%/97%/53% · insegue -/-/-/- · medio 100%/56%/41%/31% · piccolo 100%/59%/38%/31%
+errori 0. Albania senza partiti medi, San Marino senza un inseguitore.

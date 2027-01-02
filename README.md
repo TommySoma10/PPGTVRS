@@ -707,7 +707,8 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Emergenze e vendite all'estero** (alluvioni, incendi, nevicate, terremoti; un porto, una banca, un'acciaieria) aspettano una firma e non contano tra le tre.
 - **All'opposizione** la stessa scheda mostra che cosa decide il governo, e si può fare ricorso. Corretto un difetto precedente: il pulsante «Ministri» dall'opposizione non apriva niente.
 - **Quanto pesano.** Le tre mosse migliori ogni trimestre per due anni, con capitale sempre disponibile: da +3 a +4 punti di gradimento e da +0,2 a +0,5 punti di deficit, in sei Paesi.
-- **Taratura di Australia, Nuova Zelanda, Albania e San Marino.** I rivali principali non governano più insieme, un governo di minoranza sostituisce il voto ripetuto. Su 1.600 partite mai usate prima: chi parte primo riesce nel 91/71/55% (Facile/Normale/Difficile), chi insegue nel 60/50/38%. Numeri in `bots/misura-v194.txt`. San Marino, che ha un solo partito grande, resta più facile da primo.
+- **Taratura di Australia, Nuova Zelanda, Albania e San Marino.** I rivali principali non governano più insieme, un governo di minoranza sostituisce il voto ripetuto, e un partito piccolo si fa notare di più in Facile. Su 1.792 partite mai usate prima: chi parte primo riesce nell'88/70/48% (Facile/Normale/Difficile), chi insegue nel 50/38/27%, un partito piccolo nel 68/52/31%. In Albania e a San Marino chi parte primo resta molto avvantaggiato (88% e 97% in Normale). Numeri in `bots/misura-v194.txt`.
+- **Testi dei risultati.** «94 deputati» invece di «94 deputati seggi»; negli Stati Uniti dopo il voto si legge «Forma il governo» e non «Apri le consultazioni».
 - Prova nuova: `node bots/prova-mosse.js index.html`.
 
 ## v193 — Due leggi riequilibrate
