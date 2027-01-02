@@ -24,7 +24,7 @@ IE:'Seanad, 60 seggi: può rallentare una legge, non fermarla. Il gioco conta so
 CA:'Senato, 105 membri nominati: di rado ferma una legge dei Comuni. Il gioco conta solo i voti dei Comuni',
 US:'Senato, 100 seggi, due per Stato: per le leggi che non toccano la spesa servono 60 voti',
 LU:'Nessuna: la Camera dei deputati è l’unica. Un Consiglio di Stato di ventidue saggi dà pareri sulle leggi, ma non vota',
-IS:'Nessuna: l’Althing ha una sola camera dal 1991',AD:'Nessuna: il Consiglio Generale è l’unica camera',MT:'Nessuna: la Camera dei rappresentanti è l’unica',
+AU:'Il Senato approva le leggi con gli stessi poteri della Camera: 76 senatori, dodici per Stato',NZ:'Nessuna: il Consiglio legislativo è stato abolito nel 1951',AL:'Nessuna: l’Assemblea è l’unica camera',SM:'Nessuna: il Consiglio Grande e Generale è l’unica camera',IS:'Nessuna: l’Althing ha una sola camera dal 1991',AD:'Nessuna: il Consiglio Generale è l’unica camera',MT:'Nessuna: la Camera dei rappresentanti è l’unica',
 SE:'Nessuna: il Riksdag ha una sola camera dal 1971',RO:'Senato, 134 seggi, eletto lo stesso giorno: secondo il tema decide per ultimo il Senato o la Camera dei deputati. Il gioco conta solo i voti della Camera dei deputati',CZ:'Senato, 81 seggi: può respingere una legge, ma la Camera lo supera con 101 voti. Il gioco conta solo i voti della Camera',NO:'Nessuna: lo Storting ha una sola camera dal 2009',DK:'Nessuna: il Folketing ha una sola camera dal 1953',FI:'Nessuna: l’Eduskunta ha una sola camera'};
 const kk=()=>{if(!S||!S.const)return null;const k=CID();return D[k]&&CO().regions.length>2?k:null};
 const live=p=>!S.P[p].fixed&&!S.P[p].noseat;
@@ -111,6 +111,7 @@ IE:'Basta la maggioranza del Dáil, ma poi decide sempre un referendum popolare.
 SE:'Servono due decisioni identiche del Riksdag, a maggioranza semplice, con le elezioni nel mezzo.',
 DK:'Il Folketing approva, si va alle elezioni e il nuovo Folketing conferma. Poi serve un referendum: vince il Sì solo se ha la maggioranza e almeno il 40% di tutti gli elettori.',
 LU:'Servono due voti della Camera con i due terzi, a tre mesi di distanza. Il gioco li conta insieme.',
+AU:'Il Parlamento approva, poi il referendum: servono metà degli elettori e la maggioranza in quattro Stati su sei.',NZ:'Basta una legge. Per durata del mandato, età del voto e sistema elettorale servono i tre quarti della Camera.',AL:'Servono i due terzi dell’Assemblea, 94 su 140.',SM:'Servono i due terzi del Consiglio, 40 su 60.',
 IS:'L’Althing approva a maggioranza, poi si vota. Se il nuovo Althing approva lo stesso testo, la riforma entra in vigore.',
 AD:'Servono i due terzi del Consiglio Generale, 19 su 28, e poi il referendum.',
 MT:'Servono i due terzi della Camera dei rappresentanti, 53 su 79, e nessun referendum per la maggior parte degli articoli.',
@@ -127,10 +128,10 @@ const both=()=>sec()?['C','S']:['C'];
 const mark=(vt,f)=>{vt.ch.forEach(c=>{c.need=Math.ceil(c.tot*cfx(f)-1e-9);c.pass=c.yes>=c.need});vt.pass=vt.ch.every(c=>c.pass);return vt};
 const simple=l=>{const vt=voteLaw(l,null,{only:both()});vt.ch.forEach(c=>c.pass=c.yes>c.no);vt.pass=vt.ch.every(c=>c.pass);vt.note=null;return vt};
 const two=l=>mark(voteLaw(l,null,{only:both()}),2/3);
-const FAM={LU:1,IS:1,AD:1,MT:1,RO:1,CZ:1,NO:1,CH:1,IE:1,SE:1,DK:1,FI:1,BE:1,AT:1,NL:1,JP:1};
+const FAM={AU:1,NZ:1,AL:1,SM:1,LU:1,IS:1,AD:1,MT:1,RO:1,CZ:1,NO:1,CH:1,IE:1,SE:1,DK:1,FI:1,BE:1,AT:1,NL:1,JP:1};
 const fams=()=>FAM[CID()]&&CO().regions.length>2&&!(S.const&&S.const.cfrac)?CID():null;
 const _pv=cVotePreview;cVotePreview=function(l){const k=fams();if(!k)return _pv.apply(this,arguments);if(k==='CZ')return mark(voteLaw(l,null,{only:both()}),.6);const st=S.costit[l.id]||{stage:1};
- if(k==='AT'||k==='JP'||k==='RO'||k==='LU'||k==='AD'||k==='MT')return two(l);if(st.stage==='next2'&&['FI','BE','NL','NO'].includes(k))return two(l);return simple(l)};
+ if(k==='AT'||k==='JP'||k==='RO'||k==='LU'||k==='AD'||k==='MT'||k==='AL'||k==='SM')return two(l);if(k==='NZ')return mark(voteLaw(l,null,{only:both()}),.75);if(st.stage==='next2'&&['FI','BE','NL','NO'].includes(k))return two(l);return simple(l)};
 const _cs=costitStep;costitStep=function(id){const k=fams();if(!k)return _cs.apply(this,arguments);
  const l=getLaw(id);if(!l)return;const st=S.costit[id]||{stage:1,done:[]},cost=l.cap||2;
  if(S.cap<cost||!S.gov||S.gov.pm!==S.me||['ref','refc','wait','next','ratify'].includes(st.stage))return;S.cap-=cost;
@@ -143,6 +144,9 @@ const _cs=costitStep;costitStep=function(id){const k=fams();if(!k)return _cs.app
  if(k==='IE'){vt=simple(l);return vt.pass?ref(vt,'Approvata dal Dáil. Ora decidono i cittadini, il prossimo trimestre.'):fail(vt,'Il Dáil vota contro.')}
  if(k==='CH'){vt=simple(l);return vt.pass?ref(vt,vt.ch.length>1?'Approvata dalle due Camere. Il prossimo trimestre decidono il popolo e i Cantoni: servono tutte e due le maggioranze.':'Approvata dal Consiglio nazionale. Il prossimo trimestre decidono il popolo e i Cantoni.'):fail(vt,'Manca la maggioranza.')}
  if(k==='JP'){vt=two(l);return vt.pass?ref(vt,'Approvata con i due terzi. Il prossimo trimestre decide il referendum.'):fail(vt,vt.ch.length>1?'Servivano i due terzi di entrambe le Camere.':'Servivano i due terzi della Camera.')}
+ if(k==='AU'){vt=simple(l);return vt.pass?ref(vt,'Approvata dal Parlamento. Il prossimo trimestre decide il referendum: serve il sì degli elettori e di quattro Stati su sei. Finora ne sono passati otto su quarantacinque.'):fail(vt,'Manca la maggioranza.')}
+ if(k==='NZ'){vt=mark(voteLaw(l,null,{only:both()}),.75);return vt.pass?done(vt,'Approvata con i tre quarti della Camera.'):fail(vt,'Servivano i tre quarti della Camera.')}
+ if(k==='AL'||k==='SM'){vt=two(l);return vt.pass?done(vt,'Approvata con i due terzi.'):fail(vt,'Servivano i due terzi.')}
  if(k==='LU'||k==='MT'){vt=two(l);return vt.pass?done(vt,'Approvata con i due terzi della Camera.'):fail(vt,'Servivano i due terzi della Camera.')}
  if(k==='AD'){vt=two(l);return vt.pass?ref(vt,'Approvata con i due terzi del Consiglio Generale. Il prossimo trimestre decide il referendum.'):fail(vt,'Servivano i due terzi del Consiglio Generale.')}
  if(k==='RO'){vt=two(l);return vt.pass?ref(vt,'Approvata con i due terzi. Il prossimo trimestre decide il referendum: vale solo se vota almeno il 30% degli elettori.'):fail(vt,'Servivano i due terzi dei deputati.')}

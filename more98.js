@@ -298,6 +298,64 @@ BLD.MT=[
 ['Massimo di sette piani e zone di altezza','inf','Il piano urbanistico dice dove si può costruire in alto; le deroghe sono tante.',2006,0,-1,0,0,0,0,{imp:3,stu:-4,cet:-3,gio:-2}],
 ['Doppia pensione di reversibilità','soc','Il coniuge superstite che lavora può cumulare pensione e salario.',2022,0,-3,1,0,-.1,0,{pen:-5,lav:-2}]
 ];
+BLD.AU=[
+['Medicare','soc','Visite dal medico e ospedali pubblici pagati dallo Stato, con un contributo del 2% sui redditi.',1984,0,-4,0,0,-1.6,0,{pen:-8,lav:-6,pre:-6,gio:-2,imp:1}],
+['Assicurazione nazionale per la disabilità (NDIS)','soc','Chi ha una disabilità grave riceve un piano personale di cure e assistenza. Costa più della difesa.',2013,0,-3,-1,0,-1.5,0,{pre:-5,pen:-4,lav:-3,cet:-1,imp:3}],
+['Imposta su beni e servizi (GST) al 10%','eco','Dal 2000, uguale in tutto il Paese; il ricavato va agli Stati. Pane, latte e verdura ne sono esclusi.',2000,0,3,0,0,0,-3.2,{imp:3,cet:2,lav:-2,pre:-3,pen:-3}],
+['Rette universitarie pagate dopo la laurea (HECS)','soc','Lo Stato anticipa la retta, il laureato la restituisce con le tasse quando guadagna abbastanza.',1989,0,-1,-1,0,-.2,0,{stu:-5,gio:-3,cet:-2}],
+['Affitti e rendite: sconti fiscali solo sulle case nuove','eco','Dal maggio 2026 chi compra una casa già costruita da affittare non scarica più le perdite; dal luglio 2027 finisce lo sconto a metà sulle plusvalenze.',2026,0,-5,0,0,0,-.2,{gio:-5,stu:-3,lav:-2,imp:5,cet:2,pen:1}],
+['Chi arriva in barca non entra','sic','Dal 2013 chi cerca asilo via mare viene fermato o portato a Nauru: in Australia non si stabilisce mai.',2013,0,1,4,7,-.04,0,{rur:-5,pen:-4,lav:-2,stu:5,gio:3}],
+['Riscatto delle armi e licenze severe','sic','Dopo la strage di Port Arthur lo Stato ricomprò oltre seicentomila fucili.',1996,0,-3,-3,0,0,0,{cet:-4,pen:-3,stu:-3,gio:-2,rur:4,agr:3}],
+['Voto obbligatorio','ist','Chi non si presenta al seggio paga venti dollari. Vota circa il 90%.',1924,0,-2,0,0,0,0,{pre:-2,lav:-2,cet:-2,pen:-2}],
+['Niente social sotto i sedici anni','dir','Dal dicembre 2025 le piattaforme devono chiudere i profili dei minori: la prima legge al mondo.',2025,0,-1,4,2,0,0,{pen:-4,cet:-4,lav:-2,gio:4,stu:3,imp:1}],
+['Tetto alle emissioni delle grandi industrie','amb','Miniere, pozzi e acciaierie devono inquinare meno ogni anno, o comprare crediti.',2023,0,-3,-4,0,0,-.02,{stu:-4,gio:-3,cet:-1,imp:4,rur:3,lav:1}],
+['Nessuna centrale nucleare','amb','La legge vieta di costruirne, anche se il Paese vende uranio a mezzo mondo.',1999,0,-3,-4,0,0,0,{stu:-3,gio:-2,cet:-1,imp:2,rur:1}],
+['Titoli sulla terra dei popoli aborigeni','dir','Dal 1993 chi ha mantenuto il legame con la terra può farlo valere in tribunale.',1993,0,-3,-5,-3,0,0,{stu:-5,gio:-3,imp:3,rur:3,agr:3}],
+['Ferie lunghe e paghe doppie nei giorni di festa','lav','Le tariffe minime di categoria fissano anche quanto vale una domenica.',2010,0,-5,0,0,0,0,{lav:-7,gio:-4,stu:-4,imp:5}]
+];
+BLD.NZ=[
+['Pensione uguale per tutti a 65 anni','soc','La stessa cifra a chiunque abbia vissuto nel Paese abbastanza a lungo, anche se lavora ancora o è ricco.',1977,0,-3,2,0,-1.8,0,{pen:-10,rur:-3,lav:-3,gio:2,imp:2}],
+['Cassa per tutti gli infortuni (ACC)','soc','Chi si fa male, al lavoro o sciando, è curato e pagato senza fare causa a nessuno.',1974,0,-4,0,0,-.4,0,{lav:-6,rur:-4,agr:-4,pen:-3,imp:1}],
+['Imposta su beni e servizi (GST) al 15%','eco','Una sola aliquota su tutto, anche sul pane: semplice da riscuotere, pesante per chi ha poco.',1986,0,4,0,0,0,-5.5,{imp:4,cet:2,pre:-5,pen:-3,lav:-3}],
+['Nessuna imposta sui guadagni da immobili','eco','Chi vende una seconda casa dopo due anni non paga niente sul guadagno.',2024,0,5,0,0,.15,0,{imp:-5,cet:-3,pen:-2,gio:5,stu:4,lav:2}],
+['Paese senza armi nucleari','sic','Dal 1987 nessuna nave a propulsione o armamento nucleare entra nei porti. Gli Stati Uniti sospesero l’alleanza.',1987,0,-3,-5,0,0,0,{stu:-6,gio:-5,pen:-4,lav:-4,cet:-4,rur:-2}],
+['Tribunale del trattato di Waitangi','dir','Dal 1975 esamina i torti fatti ai Māori; gli accordi hanno restituito terre e denaro.',1975,0,-3,-5,-3,-.05,0,{stu:-5,gio:-4,pre:-3,rur:4,agr:3}],
+['Fine vita su richiesta','dir','Approvata con un referendum nel 2020: sei mesi di vita al massimo e il sì di due medici.',2021,0,-1,-5,0,0,0,{gio:-4,stu:-4,cet:-4,pen:-2,rur:1}],
+['Bando delle armi semiautomatiche','sic','Votato ventisei giorni dopo la strage nelle moschee di Christchurch.',2019,0,-3,-3,0,0,0,{cet:-4,stu:-4,gio:-3,rur:4,agr:3}],
+['Corsia veloce per le grandi opere','inf','Un comitato di esperti autorizza in pochi mesi strade, miniere e dighe che prima aspettavano anni.',2024,0,6,2,0,0,0,{imp:-6,rur:-2,lav:-1,stu:5,gio:3}],
+['Interruzione di gravidanza fuori dal codice penale','dir','Dal 2020 decide la donna con il suo medico, fino a venti settimane.',2020,0,-1,-5,0,0,0,{gio:-4,stu:-5,cet:-3,pen:1,rur:2}],
+['Regole di buona legislazione','ist','Dal 2026 ogni ministero deve spiegare se una norma tocca la libertà o la proprietà, e un comitato dà il voto.',2026,0,7,1,0,-.01,0,{imp:-4,cet:-1,stu:3,dip:3,lav:1}],
+['Quote di pesca vendibili','eco','Dal 1986 il pescato si divide in quote che si comprano e si vendono; una parte spetta ai Māori.',1986,0,4,-1,2,0,0,{imp:-4,rur:-3,stu:1}]
+];
+BLD.AL=[
+['Procura speciale contro la corruzione (SPAK)','ist','Nata con la riforma della giustizia del 2016, ha processato ministri, sindaci e due ex presidenti.',2019,0,-1,-2,-5,-.02,0,{lav:-6,stu:-6,gio:-5,cet:-5,pen:-3,imp:-1}],
+['Esame di tutti i giudici','ist','Ogni magistrato ha dovuto spiegare patrimonio, amicizie e sentenze: oltre la metà ha lasciato la toga.',2016,0,-1,-1,-5,-.02,0,{stu:-5,lav:-4,cet:-4,gio:-4,pen:-2}],
+['Negoziati con l’Unione europea','ist','Aperti nel 2022. A dicembre 2026 i capitoli chiusi sono sette su trentatré.',2022,0,0,-3,-7,-.05,0,{gio:-6,stu:-6,cet:-5,lav:-4,imp:-5,pen:-3}],
+['Piccole imprese senza imposta sugli utili','eco','Chi fattura meno di quattordici milioni di lek non paga imposta sul reddito d’impresa.',2024,0,4,0,0,.25,0,{imp:-6,cet:-3,rur:-3,dip:1}],
+['Centri per i migranti fermati dall’Italia','sic','L’accordo del 2023 lascia a Roma due strutture, a Shëngjin e Gjadër. Paga l’Italia.',2024,0,1,1,-2,0,0,{imp:-1,stu:4,gio:2,rur:1}],
+['Sussidio economico alle famiglie povere','soc','Un assegno mensile piccolo, calcolato con un punteggio sui beni della famiglia.',1993,0,-4,0,0,-.3,0,{pre:-9,rur:-4,lav:-1,imp:1}],
+['Pensioni contributive','soc','L’assegno dipende da quanto si è versato. L’età sale un po’ ogni anno: uomini e donne arriveranno insieme a 67 anni nel 2056.',2015,0,2,0,0,-.6,0,{pen:-8,rur:-3,lav:1,imp:-1}],
+['Aiuti agli investitori strategici','eco','Alberghi, porti e torri con permessi rapidi e terreni pubblici in concessione.',2015,0,6,0,-3,0,-.05,{imp:-7,cet:-1,stu:4,gio:2,rur:1}],
+['Legge sulle aree protette','amb','Dal 2023 la Vjosa è il primo fiume selvaggio d’Europa diventato parco nazionale. Dal 2024 nelle aree protette si possono aprire alberghi di lusso.',2024,0,4,1,-1,0,0,{imp:-4,stu:5,gio:3,rur:-1}],
+['Canapa medica','eco','Dal 2023 si coltiva con licenza, per esportarla; prima c’erano solo le piantagioni illegali.',2023,0,2,-4,0,0,-.03,{agr:-2,imp:-3,pen:3,rur:1}],
+['Restituzione delle case e delle terre confiscate','ist','Chi fu espropriato dal regime ha diritto ai beni o a un indennizzo. Molti aspettano da trent’anni.',1993,0,4,2,0,-.15,0,{imp:-3,rur:-2,pen:-3,pre:2,cet:-1}],
+['Interruzione di gravidanza nelle prime dodici settimane','dir','Dal 1995 decide la donna, dopo un colloquio e sette giorni di attesa.',1995,0,-1,-4,0,0,0,{gio:-4,stu:-4,cet:-3,lav:-1}],
+['Esercito di soli volontari','sic','La leva è finita nel 2010, un anno dopo l’ingresso nella NATO.',2010,0,0,-2,0,.05,0,{gio:-5,stu:-4,cet:-1,pen:1}]
+];
+BLD.SM=[
+['Istituto per la sicurezza sociale','soc','Cure, ospedale, pensioni e assegni in un solo ente pubblico, gratis per chi risiede.',1955,0,-4,0,0,-2,0,{pen:-9,lav:-7,pre:-6,dip:-3,imp:1}],
+['Imposta sulle importazioni al posto dell’IVA (monofase)','eco','Si paga il 17% quando la merce entra nel Paese, una volta sola. Chi esporta la recupera.',1972,0,2,0,2,0,-4,{imp:3,cet:1,pre:-2,pen:-1}],
+['Imposta generale sui redditi','eco','Otto scaglioni, dal 9 al 35%, e sconti per chi spende in negozi sammarinesi con la carta.',2013,0,-2,0,0,0,-2,{lav:-2,dip:-2,pen:-2,imp:3,cet:2}],
+['Riforma delle pensioni','soc','Età a 66 anni, contributi più alti e un taglio leggero alle pensioni più ricche.',2023,0,3,0,0,-.5,0,{pen:3,lav:4,dip:3,gio:-3,imp:-1}],
+['Fine del segreto bancario','eco','Dal 2017 i dati dei conti arrivano in Italia e negli altri Paesi ogni anno.',2017,0,-3,0,-3,0,0,{stu:-3,lav:-2,cet:-2,imp:2}],
+['Interruzione di gravidanza nelle prime dodici settimane','dir','Approvata con il 77% dei voti nel referendum del 2021.',2022,0,-1,-5,0,0,0,{gio:-5,stu:-5,cet:-3,lav:-3,pen:1}],
+['Unioni civili','dir','Due persone, di sesso diverso o uguale, con quasi gli stessi diritti di una coppia sposata.',2018,0,0,-4,-1,0,0,{gio:-4,stu:-4,cet:-2,pen:1}],
+['Residenza agevolata per pensionati stranieri','eco','Chi si trasferisce paga un’imposta unica del 6% sulla pensione.',2020,0,4,0,-1,0,-.1,{imp:-3,cet:-1,gio:2,lav:2}],
+['Prestito per la prima casa a tasso agevolato','soc','Lo Stato paga una parte degli interessi a chi compra dove abita.',2015,0,-3,2,0,-.15,0,{gio:-6,lav:-4,cet:-3,imp:-1}],
+['Assunzioni: prima i sammarinesi','lav','Chi assume deve guardare prima le liste di chi risiede; per i frontalieri servono motivi o un contributo in più.',2014,0,-1,1,5,0,-.05,{lav:-4,gio:-3,pre:-3,imp:4}],
+['Istanza d’Arengo','ist','Due volte l’anno qualunque cittadino può portare una richiesta ai Capitani Reggenti, e il Consiglio deve votarla.',1906,0,-1,0,2,0,0,{pen:-3,lav:-2,stu:-3,cet:-2,rur:-2}],
+['Cittadinanza a chi risiede da vent’anni','ist','Scende a quindici per chi è sposato con un cittadino; bisogna rinunciare all’altro passaporto.',2016,0,0,3,5,0,0,{pen:-3,rur:-3,lav:1,gio:2,stu:2}]
+];
 BLD.CH=[
 ['Assicurazione vecchiaia e superstiti (AVS)','lav','Pensione pubblica di base per tutti, pagata con contributi e imposte.',1948,0,-3,0,0,.6,0,{pen:-10,lav:-4}],
 ['Assicurazione malattia obbligatoria (LAMal)','soc','Ogni residente deve assicurarsi; i premi si pagano a testa, con aiuti ai redditi bassi.',1996,0,-1,0,0,.4,0,{pen:-4,pre:-3}],

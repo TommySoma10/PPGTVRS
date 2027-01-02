@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 190** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 191** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -698,6 +698,13 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Corretto anche nella storia italiana:** scegliendo di confluire in un altro partito la finestra si rompeva; e un partito senza seggi poteva chiudere dentro un partito che esiste in una sola regione.
 - **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.
+
+## v191 — Australia, Nuova Zelanda, Albania, San Marino
+- **Quattro Paesi fuori dall'Unione europea** (`more220.js`), con partiti, leader, seggi e sondaggi letti il 2/1/2027. Lo Stato di partenza è quello di fine 2026: in Nuova Zelanda il governo è uscente e nessuno ha la maggioranza.
+- **Come si vota** (`more221.js`): Australia, 150 collegi con le preferenze in ordine; Nuova Zelanda, seggi secondo il voto di partito sopra il 5%, più i collegi vinti in eccesso e i sette collegi māori; Albania, D'Hondt in dodici contee; San Marino, sessanta consiglieri con soglia al 3,5%. Con i voti veri dell'ultima elezione i seggi tornano entro tre per partito (quattro in Australia).
+- **50 leggi già in vigore** scritte per questi Paesi (`more98.js`), più quelle comuni con la data d'ingresso (`more134.js`); **20 leggi proprie** con quattro emendamenti ciascuna (`more213.js`); **12 eventi del posto** con tre scelte.
+- Monete vere (dollaro australiano, dollaro neozelandese, lek, euro), bandiere, colori, città, palazzi, capi dello Stato, regole per cambiare la Costituzione, nomi veri nel file Excel.
+- Stime: singole voci di spesa e di entrata, differenze tra territori in Nuova Zelanda e San Marino, stipendio mediano albanese e sammarinese. A memoria: parte dei successori dei leader e delle date delle leggi. Il doppio turno sammarinese tra coalizioni e il Senato australiano non sono giocati.
 
 ## v190 — La storia lunga: Lussemburgo, Islanda, Andorra, Malta
 - **Lussemburgo dal 1945, Malta dal 1962** (`more218.js`), **Islanda dal 1946, Andorra dal 1993** (`more219.js`), fino a oggi: partiti che nascono, si dividono o chiudono alle date vere e momenti d'epoca con tre scelte ciascuno. Voti, seggi e governi dalle pagine di Wikipedia in inglese; economia tra un capitolo e l'altro e distribuzione per regione sono stime.

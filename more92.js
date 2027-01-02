@@ -1,6 +1,6 @@
 /* ===== v101: organismi internazionali (UE, euro, NATO, WTO), uscite, adesioni e direttive europee ===== */
 (function(){
-const NATO_NO=['CH','AT','IE','JP','AD','MT'];
+const NATO_NO=['AU','NZ','SM','CH','AT','IE','JP','AD','MT'];
 /* Finlandia nella NATO dal 2023, Svezia dal 2024; l’alleanza nasce nel 1949 */
 const natoNo=c=>NATO_NO.includes(c)||YR0()<1949||(c==='FI'&&YR0()<2023)||(c==='SE'&&YR0()<2024)||(c==='ES'&&YR0()<1982)||(c==='DE'&&YR0()<1955)||(c==='CZ'&&YR0()<1999)||(c==='PL'&&YR0()<1999)||(c==='RO'&&YR0()<2004);
 const ORG={
@@ -13,7 +13,7 @@ const tw=()=>S.t+(S.wk||0)/13;
 const CIDB=()=>CID();
 function init(){
  if(S.intl)return;const c=CIDB();
- S.intl={eu:(typeof isEU==='function'&&isEU())?1:0,euro:CO().euro?1:0,nato:(!natoNo(c)&&c!=='UK1')?1:0,wto:c==='AD'?0:1};
+ S.intl={eu:(typeof isEU==='function'&&isEU())?1:0,euro:CO().euro?1:0,nato:(!natoNo(c)&&c!=='UK1')?1:0,wto:(c==='AD'||c==='SM')?0:1};
  S.intlPend=null;S.dirs=[];S.dirN=0;S.dirNext=S.t+1}
 const isIn=k=>{init();return !!S.intl[k]};
 window.intlIn=isIn;

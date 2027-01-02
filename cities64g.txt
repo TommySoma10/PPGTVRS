@@ -1,0 +1,29 @@
+@AU
+SYD#Sydney#5300!31#0.2#Centro|300|U|C;Parramatta|480|P|L;Eastern Suburbs|420|A|R;North Shore|560|A|R;Blacktown|430|P|L;Liverpool|420|P|C;Inner West|330|S|L;Sutherland|360|R|R;Penrith|400|I|C
+MEL#Melbourne#5200!31#0.9#Centro|260|U|L;Brunswick|300|S|L;Footscray|320|P|L;Toorak|180|A|R;Dandenong|420|I|L;Frankston|320|R|C;Werribee|480|R|L;Box Hill|390|R|C;Essendon|300|R|C
+BNE#Brisbane#2700!29#-0.1#Centro|150|U|L;West End|140|S|L;Ipswich|290|I|C;Logan|370|P|L;Ascot|120|A|R;Chermside|260|R|C;Redland|170|R|R
+PER#Perth#2400!27#0.1#Centro|120|U|C;Fremantle|160|S|L;Joondalup|340|R|C;Rockingham|290|P|L;Cottesloe|110|A|R;Midland|230|I|C
+ADL#Adelaide#1450!25#0.6#Centro|90|U|L;Port Adelaide|210|I|L;Glenelg|150|R|C;Salisbury|260|P|L;Burnside|140|A|R
+CBR#Canberra#480!21#1.1#Civic|60|S|L;Belconnen|105|R|L;Tuggeranong|90|R|C;Gungahlin|95|R|L;Woden|60|A|C
+HBA#Hobart#255!15#0.8#Centro|40|U|L;Sandy Bay|35|A|C;Glenorchy|60|P|L;Kingston|45|R|C
+NTL#Newcastle#530!17#0.5#Centro|70|U|L;Hamilton|60|S|L;Lake Macquarie|210|R|C;Maitland|95|I|C
+@NZ
+AKC#Auckland#1550!27#0.1#Centro|120|U|C;Remuera|110|A|R;Māngere|210|P|L;Manukau|260|P|L;North Shore|300|A|R;Waitākere|250|R|C;Ponsonby|90|S|L
+WLG#Wellington#215!17#1.2#Te Aro|30|S|L;Kelburn|25|S|L;Karori|30|A|C;Newtown|35|P|L;Johnsonville|40|R|C
+CHC#Christchurch#390!19#0.3#Centro|40|U|C;Riccarton|65|S|L;Fendalton|60|A|R;New Brighton|70|P|L;Hornby|65|I|C
+HLZ#Hamilton#190!15#-0.3#Centro|25|U|C;Hillcrest|45|S|L;Flagstaff|50|A|R;Frankton|40|I|L
+TRG#Tauranga#165!15#-0.9#Centro|25|U|R;Mount Maunganui|40|A|R;Greerton|40|P|C;Papamoa|45|R|R
+DUN#Dunedin#135!15#1#North Dunedin|30|S|L;South Dunedin|30|P|L;Mosgiel|20|R|C;Roslyn|25|A|C
+@AL
+TIA#Tirana#760!31#0.2#Blloku|60|A|C;Kombinat|110|I|L;Laprakë|95|P|L;Ali Demi|85|R|C;Kinostudio|80|P|C;Kamëz|130|P|R;Qyteti Studenti|45|S|L
+DUR#Durazzo#175!21#-0.1#Porto|40|I|L;Plazh|45|R|C;Shkozet|35|P|R;Centro|30|U|C
+VLR#Valona#105!19#0.4#Centro|30|U|L;Lungomare|25|A|C;Babicë|20|P|L;Nartë|10|C|L
+SHR#Scutari#135!19#-0.9#Centro|35|U|R;Perash|25|P|R;Rrëmaj|20|R|R;Guri i Zi|12|C|R
+ELS#Elbasan#115!19#0.4#Castello|15|U|C;Metallurgjiku|30|I|L;Centro|35|R|L;Bradashesh|12|C|L
+FIR#Fier#100!19#0.7#Centro|35|U|L;Azotiku|20|I|L;Apollonia|15|R|C;Mbrostar|10|C|L
+KRC#Coriza#62!17#0.1#Bazar|15|U|C;Centro|20|R|C;Barç|10|P|L;Mborje|7|C|C
+@SM
+SRV#Serravalle#11.2!12#0.2#Dogana|4.8|I|C;Serravalle|2.8|R|C;Falciano|1.4|I|L;Cinque Vie|1.1|P|L;Rovereta|0.9|C|C
+BGM#Borgo Maggiore#7.2!12#0#Borgo|2.6|U|C;Cailungo|2.3|R|C;Valdragone|1.2|A|R;Ventoso|0.7|C|C
+CSM#Città di San Marino#4.1!12#-0.2#Centro storico|0.5|U|C;Murata|1.7|R|C;Santa Mustiola|0.9|A|R;Cà Berlone|0.5|C|C
+DMG#Domagnano#3.6!12#0#Domagnano|1.7|R|C;Torraccia|0.5|C|C;Fiorina|0.7|P|L;Spaccio Giannoni|0.4|I|C

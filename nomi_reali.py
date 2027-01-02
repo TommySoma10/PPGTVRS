@@ -385,3 +385,26 @@ ALT['LU']={'LCS':'Claude Wiseler|Gilles Roth|Martine Deprez','LDP':'Yuriko Backe
 ALT['IS']={'ISF':'Logi Einarsson|Jóhann Páll Jóhannsson|Dagur B. Eggertsson','ISJ':'Áslaug Arna Sigurbjörnsdóttir|Guðlaugur Þór Þórðarson|Bjarni Benediktsson','IVI':'Hanna Katrín Friðriksson|Daði Már Kristófersson|Þorbjörg Sigríður Gunnlaugsdóttir','IFF':'Ragnar Þór Ingólfsson|Eyjólfur Ármannsson|Guðmundur Ingi Kristinsson','IMI':'Bergþór Ólason|Snorri Másson|Karl Gauti Hjaltason','IFR':'Sigurður Ingi Jóhannsson|Willum Þór Þórsson|Ásmundur Einar Daðason','IVG':'Svandís Svavarsdóttir|Guðmundur Ingi Guðbrandsson|Katrín Jakobsdóttir','ISO':'Sanna Magdalena Mörtudóttir|Gunnar Smári Egilsson','IPI':'Þórhildur Sunna Ævarsdóttir|Björn Leví Gunnarsson|Halldóra Mogensen'}
 ALT['AD']={'ADA':'Conxita Marsol|Ladislau Baró|Jordi Jordana','ACO':'Maria Àngels Aché|Pol Bartolomé|Jordi Casadevall','AEN':'Noemí Amador','APS':'Pere Baró|Susanna Vela|Laia Moliné','AAC':'Jordi Gallardo'}
 ALT['MT']={'MPL':'Ian Borg|Miriam Dalli|Clyde Caruana|Chris Fearne','MPN':'Bernard Grech|Adrian Delia|Mark Anthony Sammut','MMO':'Mark Camilleri Gambin','MAD':'Carmel Cacopardo'}
+
+# v191: Australia, Nuova Zelanda, Albania, San Marino. Partiti e leader letti su Wikipedia il 2/1/2027. I successori sono deputati o ministri noti di quei partiti, in parte scritti a memoria.
+# Gli indipendenti australiani non hanno un capo: qui c'è la deputata più nota. Per Alleanza Riformista vale il nome riportato nella pagina delle elezioni 2024.
+L.update({
+'AU':{'ALP':'Anthony Albanese','COA':'Angus Taylor','ONP':'Pauline Hanson','GRN':'David Shoebridge','IND':'Zali Steggall'},
+'NZ':{'NNP':'Christopher Luxon','NLP':'Chris Hipkins','GRN':'Chlöe Swarbrick','ACT':'David Seymour','NZF':'Winston Peters','OPP':'Qiulae Wong','MAO':'Rawiri Waititi'},
+'AL':{'PSA':'Edi Rama','PDA':'Sali Berisha','AGR':'Agron Shehaj','SHB':'Adriatik Lapaj','BAS':'Arlind Qori','PSD':'Tom Doshi'},
+'SM':{'DCS':'Gian Carlo Venturini','LIB':'Giulia Muratori','PSD':'Luca Lazzari','RFU':'Marco Podeschi','DML':'Carlotta Andruccioli','ARI':'Andreina Bartolini','REE':'Giovanni Maria Zonzini'}})
+SIG.update({
+'AU':'ALP=ALP COA=L/NP ONP=ONP GRN=Greens IND=Ind',
+'NZ':'NNP=National NLP=Labour GRN=Greens ACT=ACT NZF=NZF OPP=Opp MAO=TPM',
+'AL':'PSA=PS PDA=PD AGR=Mundësia SHB=SHB BAS=LB PSD=PSD',
+'SM':'DCS=PDCS LIB=Libera PSD=PSD RFU=RF DML=DML ARI=AR REE=RETE'})
+COG.update({
+'AU':'Ashworth Barton Callaghan Doyle Fraser Gallagher Hartley Irwin Kelly Lawson McKenna Nguyen Papadakis Rossi Whitlock Walsh Bennett Cooper Murphy Sullivan',
+'NZ':'Anderson Bennett Clarke Douglas Faleolo Grant Hēnare Ihaka Kerr Mackenzie Parata Robertson Singh Tamihere Wilkins Paterson Ngata Fraser Campbell Tuhoe',
+'AL':'Bardhi Cani Dervishi Gjoni Hoti Hysa Kola Krasniqi Leka Marku Meksi Prifti Shehu Toska Zeneli Basha Duka Gega Lleshi Muka',
+'SM':'Belisardi Casadei Ceccoli Francini Gasperoni Guidi Mularoni Pelliccioni Righi Selva Stacchini Terenzi Valentini Zafferani Zonzini Ugolini Tamagnini Rossini Giardi Conti'})
+NOMI.update({'AU':'Alice Andrew Bronwyn Cameron Emma Grace Jack Liam Matilda Noah Ruby Zoe','NZ':'Aroha Ben Hemi Isla James Kiri Mere Nikau Olivia Tane','AL':'Agim Albana Arben Besa Dritan Erion Ilir Luljeta Mirela Teuta','SM':'Alessandra Davide Federico Gabriella Ivan Loretta Marino Oriano Patrizia Silvia'})
+ALT['AU']={'ALP':'Jim Chalmers|Tony Burke|Tanya Plibersek','COA':'Andrew Hastie|Dan Tehan|Ted O’Brien','ONP':'Barnaby Joyce|Malcolm Roberts','GRN':'Sarah Hanson-Young|Mehreen Faruqi|Larissa Waters','IND':'Allegra Spender|Helen Haines'}
+ALT['NZ']={'NNP':'Nicola Willis|Chris Bishop|Erica Stanford','NLP':'Barbara Edmonds|Carmel Sepuloni|Kieran McAnulty','GRN':'Marama Davidson|Julie Anne Genter|Teanau Tuiono','ACT':'Brooke van Velden|Nicole McKee','NZF':'Shane Jones|Casey Costello','OPP':'Daniel Eb','MAO':'Debbie Ngarewa-Packer|Hana-Rawhiti Maipi-Clarke'}
+ALT['AL']={'PSA':'Elisa Spiropali|Niko Peleshi|Blendi Gonxhja','PDA':'Gazment Bardhi|Flamur Noka|Jorida Tabaku','AGR':'Erald Kapri','BAS':'Redi Muçi'}
+ALT['SM']={'DCS':'Luca Beccari|Stefano Canti|Francesco Mussoni','LIB':'Matteo Ciacci|Guerrino Zanotti','PSD':'Gerardo Giovagnoli|Matteo Rossi','RFU':'Nicola Renzi|Mara Valentini','DML':'Lorenzo Forcellini Reffi|Gaetano Troina|Fabio Righi','ARI':'Maria Luisa Berti','REE':'Emanuele Santi'}
