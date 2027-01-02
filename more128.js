@@ -20,7 +20,7 @@ if(typeof document!=='undefined'&&document.createElement&&document.head){const s
 .rd128{border:2px solid var(--accent);border-top:0;border-radius:0 0 8px 8px;padding:12px;margin:-8px 0 6px}
 .td128{gap:10px;align-items:center;border-top:1px solid var(--line);padding:9px 0;flex-wrap:nowrap}.td128:first-of-type{border-top:0}.td128>span{flex:1;min-width:0;line-height:1.4}.td128 .chip{margin-right:4px}.td128 .btn{flex:none}
 .dos128{gap:8px;align-items:center;flex-wrap:nowrap;border-top:1px solid var(--line);padding-top:8px}.dos128>span:first-child{min-width:0}.dos128>span:last-child{flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:60%}
-@media (max-width:430px){.subtabs{gap:5px}.subtabs .stab{padding:8px 10px;font-size:13.5px}}
+@media (max-width:430px){.subtabs{gap:5px}.subtabs{gap:4px}.subtabs .stab{padding:8px 8px;font-size:13.5px}}
 @media (prefers-reduced-motion:reduce){.fd128>summary::after{transition:none}}
 `;document.head.appendChild(st)}
 /* riquadri di primo livello, con la posizione nel testo */

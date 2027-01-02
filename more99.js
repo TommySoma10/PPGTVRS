@@ -77,7 +77,7 @@ function tesTab(){
  if(e.cyc&&Math.abs(e.cyc)>=.05)tr.push(row('Effetto del ciclo economico',(e.cyc>0?'+':'−')+f2(Math.abs(e.cyc))+'%',mld2(Math.abs(e.cyc))));
  if(e.laf)tr.push(row('Perdita per aliquote troppo alte (curva di Laffer)',(e.laf>0?'−':'+')+f2(Math.abs(e.laf))+'%',mld2(Math.abs(e.laf)),'',e.laf>0?'ko':'ok'));
  tr.push(`<tr><td><b>Entrate totali</b></td><td class="r"><b>${f2(e.rev)}%</b></td><td class="r"><small>${mld2(e.rev)}</small></td></tr>`);
- h+=`<div class="card"><h3>Entrate</h3><table class="tbl"><tbody>${tr.join('')}</tbody></table></div>`;
+ h+=`<div class="card"><h3>Entrate</h3><table class="tbl"><tbody>${tr.join('')}</tbody></table>${window.taxCard?'<button class="btn sm" style="margin-top:10px" data-a="tab" data-v="imp">Vai alla scheda Imposte ›</button>':''}</div>`;
  const sr=[];
  if(e.epoca&&Math.abs(e.epoca)>=.05)sr.push(row('Spesa dell’epoca',(e.epoca>0?'+':'−')+f2(Math.abs(e.epoca))+'%',mld2(Math.abs(e.epoca)),'la storia vera spinge i conti: qui non decidi tu'));
  SKEYS().forEach(k=>{const dev=b[k];sr.push(row(E_(SPEND[k]),f2(c.spend[k]+b[k])+'%',mld2(c.spend[k]+b[k]),dev?`${dev>0?'+':'−'}${f2(Math.abs(dev))} rispetto al livello di partenza · servizi ${dev<-.1?'in peggioramento':dev>.1?'in miglioramento':''}`:'')) });
@@ -88,7 +88,6 @@ function tesTab(){
  h+=`<div class="card"><h3>Uscite</h3><table class="tbl"><tbody>${sr.join('')}</tbody></table></div>`;
  const P=proj();const need=(e.avgR-(P.g+P.i))*e.debt/100;const gap=need-P.pb;
  h+=`<div class="card span"><h3>Sostenibilità del debito</h3><p class="note">Con la politica di oggi e la crescita attuale (${f2(P.g)}% reale, inflazione ${f2(P.i)}%), il debito va da ${fmt1(e.debt)}% a ${fmt1(P.out[5])}% del PIL tra cinque anni.</p><div class="row wrapr" style="gap:6px">${P.out.map((d,i)=>`<span class="chip ${d>e.debt+1?'dn':d<e.debt-1?'up':''}">${i?'+'+i+' anni':'oggi'} · ${fmt1(d)}%</span>`).join('')}</div><p class="note" style="margin-top:8px">${gap>.05?`Per stabilizzare il debito servirebbe un saldo primario di ${f2(need)}% del PIL: oggi è ${f2(pb)}%. Mancano ${f2(gap)} punti (${mld2(gap)}) di manovra strutturale.`:'Il saldo primario di oggi basta a stabilizzare il debito: gli interessi non lo fanno crescere più della ricchezza prodotta.'}</p>${sparkline(S.ehist.map(x=>x.debt))}</div>`;
- h+=window.taxCard?taxCard():'';
  if(pm){
   const can=(t,q)=>S.t-(T.cd[t]??-9999)>=q&&S.cap>=2;
   const cd=(t,q)=>{const r=q-(S.t-(T.cd[t]??-9999));return r>0?` (tra ${r} trim.)`:''};
@@ -99,9 +98,11 @@ function tesTab(){
   h+=`<p class="note ${T.msg?'':'muted'}" style="margin-top:10px">${E_(T.msg||'')}</p></div>`}
  return h}
 window.tesTab=tesTab;
+/* v192: le imposte hanno una scheda tutta loro. Prima stavano in fondo a «Conti», in un riquadro chiuso */
+const impTab=()=>S.gov?`<div class="grid g2 imp192">${taxCard()}</div>`:'<div class="card">In attesa delle consultazioni…</div>';window.impTab=impTab;
 const _tabs=tabs;
-tabs=function(list){list=list.flatMap(t=>t[0]==='bil'?[t,['tes','Conti']]:[t]);return _tabs(list)};
-const _gp=govPan;govPan=function(){if(S&&S.tab==='tes')return tesTab();return _gp()};
+tabs=function(list){list=list.flatMap(t=>t[0]==='bil'?[t,['imp','Imposte'],['tes','Conti']]:[t]);return _tabs(list)};
+const _gp=govPan;govPan=function(){if(S&&S.tab==='tes')return tesTab();if(S&&S.tab==='imp'&&window.taxCard)return impTab();return _gp()};
 const _act=act;
 act=function(a,v){
  if(a==='cov'){const [id,m,k,sh]=String(v).split(':');S.cov=S.cov||{};if(m==='def')delete S.cov[id];else S.cov[id]={m,k,sh:+sh};render();return}

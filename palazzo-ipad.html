@@ -12274,7 +12274,7 @@ render=function(){const r=_r.apply(this,arguments);
 })();
 
 /* ===== numero di versione, mostrato nella schermata iniziale ===== */
-window.GAME_VERSION='191';
+window.GAME_VERSION='192';
 (function(){
 const _rs=renderSetup;
 renderSetup=function(){const h=_rs.apply(this,arguments);return h.replace('</h1>','</h1><div class="mono muted" id="gamever" style="font-size:.8rem;margin-top:4px">Versione '+window.GAME_VERSION+'</div>')};
@@ -14220,7 +14220,7 @@ function tesTab(){
  if(e.cyc&&Math.abs(e.cyc)>=.05)tr.push(row('Effetto del ciclo economico',(e.cyc>0?'+':'−')+f2(Math.abs(e.cyc))+'%',mld2(Math.abs(e.cyc))));
  if(e.laf)tr.push(row('Perdita per aliquote troppo alte (curva di Laffer)',(e.laf>0?'−':'+')+f2(Math.abs(e.laf))+'%',mld2(Math.abs(e.laf)),'',e.laf>0?'ko':'ok'));
  tr.push(`<tr><td><b>Entrate totali</b></td><td class="r"><b>${f2(e.rev)}%</b></td><td class="r"><small>${mld2(e.rev)}</small></td></tr>`);
- h+=`<div class="card"><h3>Entrate</h3><table class="tbl"><tbody>${tr.join('')}</tbody></table></div>`;
+ h+=`<div class="card"><h3>Entrate</h3><table class="tbl"><tbody>${tr.join('')}</tbody></table>${window.taxCard?'<button class="btn sm" style="margin-top:10px" data-a="tab" data-v="imp">Vai alla scheda Imposte ›</button>':''}</div>`;
  const sr=[];
  if(e.epoca&&Math.abs(e.epoca)>=.05)sr.push(row('Spesa dell’epoca',(e.epoca>0?'+':'−')+f2(Math.abs(e.epoca))+'%',mld2(Math.abs(e.epoca)),'la storia vera spinge i conti: qui non decidi tu'));
  SKEYS().forEach(k=>{const dev=b[k];sr.push(row(E_(SPEND[k]),f2(c.spend[k]+b[k])+'%',mld2(c.spend[k]+b[k]),dev?`${dev>0?'+':'−'}${f2(Math.abs(dev))} rispetto al livello di partenza · servizi ${dev<-.1?'in peggioramento':dev>.1?'in miglioramento':''}`:'')) });
@@ -14231,7 +14231,6 @@ function tesTab(){
  h+=`<div class="card"><h3>Uscite</h3><table class="tbl"><tbody>${sr.join('')}</tbody></table></div>`;
  const P=proj();const need=(e.avgR-(P.g+P.i))*e.debt/100;const gap=need-P.pb;
  h+=`<div class="card span"><h3>Sostenibilità del debito</h3><p class="note">Con la politica di oggi e la crescita attuale (${f2(P.g)}% reale, inflazione ${f2(P.i)}%), il debito va da ${fmt1(e.debt)}% a ${fmt1(P.out[5])}% del PIL tra cinque anni.</p><div class="row wrapr" style="gap:6px">${P.out.map((d,i)=>`<span class="chip ${d>e.debt+1?'dn':d<e.debt-1?'up':''}">${i?'+'+i+' anni':'oggi'} · ${fmt1(d)}%</span>`).join('')}</div><p class="note" style="margin-top:8px">${gap>.05?`Per stabilizzare il debito servirebbe un saldo primario di ${f2(need)}% del PIL: oggi è ${f2(pb)}%. Mancano ${f2(gap)} punti (${mld2(gap)}) di manovra strutturale.`:'Il saldo primario di oggi basta a stabilizzare il debito: gli interessi non lo fanno crescere più della ricchezza prodotta.'}</p>${sparkline(S.ehist.map(x=>x.debt))}</div>`;
- h+=window.taxCard?taxCard():'';
  if(pm){
   const can=(t,q)=>S.t-(T.cd[t]??-9999)>=q&&S.cap>=2;
   const cd=(t,q)=>{const r=q-(S.t-(T.cd[t]??-9999));return r>0?` (tra ${r} trim.)`:''};
@@ -14242,9 +14241,11 @@ function tesTab(){
   h+=`<p class="note ${T.msg?'':'muted'}" style="margin-top:10px">${E_(T.msg||'')}</p></div>`}
  return h}
 window.tesTab=tesTab;
+/* v192: le imposte hanno una scheda tutta loro. Prima stavano in fondo a «Conti», in un riquadro chiuso */
+const impTab=()=>S.gov?`<div class="grid g2 imp192">${taxCard()}</div>`:'<div class="card">In attesa delle consultazioni…</div>';window.impTab=impTab;
 const _tabs=tabs;
-tabs=function(list){list=list.flatMap(t=>t[0]==='bil'?[t,['tes','Conti']]:[t]);return _tabs(list)};
-const _gp=govPan;govPan=function(){if(S&&S.tab==='tes')return tesTab();return _gp()};
+tabs=function(list){list=list.flatMap(t=>t[0]==='bil'?[t,['imp','Imposte'],['tes','Conti']]:[t]);return _tabs(list)};
+const _gp=govPan;govPan=function(){if(S&&S.tab==='tes')return tesTab();if(S&&S.tab==='imp'&&window.taxCard)return impTab();return _gp()};
 const _act=act;
 act=function(a,v){
  if(a==='cov'){const [id,m,k,sh]=String(v).split(':');S.cov=S.cov||{};if(m==='def')delete S.cov[id];else S.cov[id]={m,k,sh:+sh};render();return}
@@ -14374,7 +14375,7 @@ act=function(a,v){
 /* ===== v115: navigazione a gruppi, «Da fare ora» per tutti, primi passi ===== */
 (function(){
 const E_=s=>esc(s);
-const GROUPSN=[['oggi','Oggi',['pan','cal','not']],['parl','Parlamento',['leg','aula','cos']],['conti','Economia',['eco','bil','tes','mon']],['pol','Politica',['par','rap','min','med','est']],['arch','Dati',['ele']]];
+const GROUPSN=[['oggi','Oggi',['pan','cal','not']],['parl','Parlamento',['leg','aula','cos']],['conti','Economia',['eco','bil','imp','tes','mon']],['pol','Politica',['par','rap','min','med','est']],['arch','Dati',['ele']]];
 window.groupTabs=function(list){
  list=list.filter(t=>t[0]!=='sta'&&t[0]!=='sto').map(t=>t[0]==='ele'?['ele','Dati']:t);const by={};list.forEach(t=>by[t[0]]=t[1]);
  const groups=GROUPSN.map(([k,n,ts])=>({k,n,tabs:ts.filter(t=>by[t]!=null)})).filter(g=>g.tabs.length);
@@ -16652,7 +16653,7 @@ if(typeof document!=='undefined'&&document.createElement&&document.head){const s
 .rd128{border:2px solid var(--accent);border-top:0;border-radius:0 0 8px 8px;padding:12px;margin:-8px 0 6px}
 .td128{gap:10px;align-items:center;border-top:1px solid var(--line);padding:9px 0;flex-wrap:nowrap}.td128:first-of-type{border-top:0}.td128>span{flex:1;min-width:0;line-height:1.4}.td128 .chip{margin-right:4px}.td128 .btn{flex:none}
 .dos128{gap:8px;align-items:center;flex-wrap:nowrap;border-top:1px solid var(--line);padding-top:8px}.dos128>span:first-child{min-width:0}.dos128>span:last-child{flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:60%}
-@media (max-width:430px){.subtabs{gap:5px}.subtabs .stab{padding:8px 10px;font-size:13.5px}}
+@media (max-width:430px){.subtabs{gap:5px}.subtabs{gap:4px}.subtabs .stab{padding:8px 8px;font-size:13.5px}}
 @media (prefers-reduced-motion:reduce){.fd128>summary::after{transition:none}}
 `;document.head.appendChild(st)}
 /* riquadri di primo livello, con la posizione nel testo */
@@ -26180,10 +26181,12 @@ function sezione(pm){const l0=L0();let h='<div class="lbl" style="margin-top:8px
   const cap=done?1:(l&&l.cap)||1,g=l?Object.entries(l.g||{}).filter(x=>Math.abs(x[1])>.05).sort((a,c)=>Math.abs(c[1])-Math.abs(a[1])).slice(0,6):[];
   h+=`<div style="margin-top:10px">${g.length?`<div class="row wrapr" style="gap:5px">${g.map(([k,v])=>`<span class="chip ${v>0?'up':'dn'}">${v>0?'+':'−'} ${E_(GN[k]?GN[k].name:k)}</span>`).join('')}</div>`:''}${vt?voteBar(vt):''}<button class="btn pri" style="margin-top:8px" data-a="law" data-v="${ID}:${done?'rev':'ddl'}" ${S.cap<cap?'disabled':''}>Porta la riforma in Parlamento · ${cap}</button></div>`}
  return h+'<p class="note" style="margin-top:8px">È la stessa «Riforma dell’imposta sul reddito» che trovi in Leggi: la bozza è una sola.</p>'}
+/* dalla legge si passa alla scheda Imposte, dove c'è tutto insieme */
+{const _ui=emUI;emUI=function(l0){const h=_ui.apply(this,arguments);return l0&&l0.id===ID&&typeof h==='string'&&h&&S.tab==='leg'&&S.screen==='gov'&&!CO().city?h+'<button class="btn sm" style="margin-top:8px" data-a="tab" data-v="imp">Apri la scheda Imposte, con IVA e imprese ›</button>':h}}
 /* «Ripristina» è spento quando la bozza è già uguale a quello che si ripristinerebbe */
 {const _ui=emUI;emUI=function(l0){const h=_ui.apply(this,arguments);try{if(!l0||typeof h!=='string'||Object.keys((S.ui.em&&S.ui.em[l0.id])||{}).length)return h;return h.replace('data-a="emreset"','disabled data-a="emreset"')}catch(e){return h}}}
 window.IRPEF205={sezione,unisci,bozza,vigore};
-GUIDE131.push(()=>[['Una sola imposta sul reddito','Aliquote e scaglioni si cambiano con la «Riforma dell’imposta sul reddito». La trovi in Leggi e anche in Economia, nella scheda Imposte: è la stessa bozza, quindi quello che cambi da una parte lo ritrovi dall’altra. La riforma passa in commissione come le altre leggi. IVA e imposta sulle imprese si cambiano solo nella scheda Imposte, una volta all’anno.']]);
+GUIDE131.push(()=>[['Una sola imposta sul reddito','Aliquote e scaglioni si cambiano con la «Riforma dell’imposta sul reddito». Il posto giusto è Economia, scheda «Imposte», insieme a IVA e imposta sulle imprese. La trovi anche in Leggi: è la stessa bozza, quindi quello che cambi da una parte lo ritrovi dall’altra. La riforma passa in commissione come le altre leggi. IVA e imposta sulle imprese si cambiano solo nella scheda Imposte, una volta all’anno.']]);
 })();
 
 /* ===== v186 (2): la manovra con emendamenti veri =====

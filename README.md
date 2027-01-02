@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 191** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 192** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -698,6 +698,10 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Corretto anche nella storia italiana:** scegliendo di confluire in un altro partito la finestra si rompeva; e un partito senza seggi poteva chiudere dentro un partito che esiste in una sola regione.
 - **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.
+
+## v192 — La scheda Imposte
+- **Economia → Imposte è una scheda vera** (`more99.js`, `more101.js`). Prima imposta sul reddito, IVA e imposta sulle imprese stavano in fondo a «Conti», in un riquadro chiuso. Ora la riforma dell'imposta sul reddito si scrive, si valuta e si porta in Parlamento lì; da «Conti» e da Leggi c'è il rimando. La bozza resta una sola (`more205.js`) e i conti non cambiano.
+- Prove: `bots/prova-scaglioni.js` controlla la scheda e i rimandi; `bots/prova-pulizia.js` e `bots/prova-morti.js` la visitano.
 
 ## v191 — Australia, Nuova Zelanda, Albania, San Marino
 - **Quattro Paesi fuori dall'Unione europea** (`more220.js`), con partiti, leader, seggi e sondaggi letti il 2/1/2027. Lo Stato di partenza è quello di fine 2026: in Nuova Zelanda il governo è uscente e nessuno ha la maggioranza.
