@@ -6,10 +6,10 @@ Simulatore politico in italiano, in un solo file HTML. Partiti e leader sono di 
 
 | | |
 |---|---|
-| Paesi | 26 (IT DE ES UK GR PT FR NL PL AT SE BE IE DK FI CA JP US CH NO CZ RO LU IS AD MT) |
-| Partiti (esclusi «altre liste») | 213 |
-| Città giocabili | 368 |
-| Scenari storici | 90 |
+| Paesi | 30 (IT DE ES UK GR PT FR NL PL AT SE BE IE DK FI CA JP US CH NO CZ RO LU IS AD MT AU NZ AL SM) |
+| Partiti (esclusi «altre liste») | 238 |
+| Città giocabili | 392 |
+| Scenari storici | 94 |
 | Leggi da proporre | 895 diverse contando tutti gli scenari (`bots/prova-leggi.js`); ogni Paese e ogni epoca ha le sue |
 | Leggi già in vigore all'inizio | da 26 (Canada) a 64 (Francia) per Paese, quasi tutte abrogabili |
 | Eventi | 175 di governo, 57 di campagna, 55 di opposizione, 17 di Consiglio europeo, 14 di carriera |
@@ -112,7 +112,7 @@ Prove: `node tel.js index.html` (leggi, fiducia, scioglimento, tempi) e `node tc
 - Tabella Excel rigenerata dal gioco: 154 partiti, 274 città, 44 scenari.
 - Le percentuali e i seggi di partenza sono approssimazioni scritte a mano, non importate da una fonte.
 
-**Versione corrente: 193** (mostrata nella schermata iniziale; si cambia in `more80.js`).
+**Versione corrente: 194** (mostrata nella schermata iniziale; si cambia in `more80.js`).
 
 ## v80 — schermata principale e nomi reali
 - Schermata iniziale ridisegnata: testata a gradiente, schede con colori diversi, salvataggi spostati sotto la scelta del Paese (`more81.js`).
@@ -698,6 +698,17 @@ Prove: `node bots/prova-personalita.js` (effetti esatti), `node bots/personalita
 - **Corretto anche nella storia italiana:** scegliendo di confluire in un altro partito la finestra si rompeva; e un partito senza seggi poteva chiudere dentro un partito che esiste in una sola regione.
 - **Difficoltà:** fuori dall'Italia i partiti piccoli crescono un po' di più in campagna (`CRE` in `more171.js`), per stare sulla tabella approvata.
 - Prove: `bots/prova-saga-dati.js` (dati di ogni Paese e ogni scelta di ogni fatto), più `prova-saga`, `prova-saga-isola` sui Paesi nuovi. Misure: `bots/misura-v170-saga.txt`.
+
+## v194 — La scheda Governo
+
+- **Nuovo gruppo «Governo»** in alto, con Mosse, Ministri ed Esteri. Prima erano divisi tra Oggi e Politica. Non è stato tolto niente: le «Azioni di governo» di prima (tavolo, vertice, comunicazione, rimpasto, elezioni anticipate, dimissioni) stanno in Mosse, e da Situazione c'è il collegamento. «Dati» ora è dentro Politica (`more101.js`).
+- **86 mosse senza voto in Parlamento**, ordinate per ministero, con due o tre scelte ciascuna (`more222.js`). 32 appartengono solo ad alcuni Paesi (confine con il Messico, reattori giapponesi, azoto olandese, navi nel Mediterraneo…), 12 al dopoguerra (tessere del pane, case, terre incolte, radio).
+- **Regole.** Fino a tre a trimestre, un punto di capitale l'una. Durano due anni. Il ministro conta: se è preparato la mossa rende di più e viene annullata meno spesso. Ripetere rende sempre meno. Un giudice può annullare, il governo seguente può cancellare, gli alleati reagiscono secondo le loro idee.
+- **Emergenze e vendite all'estero** (alluvioni, incendi, nevicate, terremoti; un porto, una banca, un'acciaieria) aspettano una firma e non contano tra le tre.
+- **All'opposizione** la stessa scheda mostra che cosa decide il governo, e si può fare ricorso. Corretto un difetto precedente: il pulsante «Ministri» dall'opposizione non apriva niente.
+- **Quanto pesano.** Le tre mosse migliori ogni trimestre per due anni, con capitale sempre disponibile: da +3 a +4 punti di gradimento e da +0,2 a +0,5 punti di deficit, in sei Paesi.
+- **Taratura di Australia, Nuova Zelanda, Albania e San Marino.** I rivali principali non governano più insieme, un governo di minoranza sostituisce il voto ripetuto. Su 1.600 partite mai usate prima: chi parte primo riesce nel 91/71/55% (Facile/Normale/Difficile), chi insegue nel 60/50/38%. Numeri in `bots/misura-v194.txt`. San Marino, che ha un solo partito grande, resta più facile da primo.
+- Prova nuova: `node bots/prova-mosse.js index.html`.
 
 ## v193 — Due leggi riequilibrate
 - «Supermercati: spezzare il duopolio» (Nuova Zelanda) e «Un ospedale nuovo a Cailungo» (San Marino) piacevano troppo a tutti i gruppi: `bots/prova-leggi.js` ora passa.

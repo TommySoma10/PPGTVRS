@@ -34,6 +34,7 @@ K.forEach(cid=>{let pm;try{pm=C[cid].gov&&C[cid].gov.pm||C[cid].parties[0].id;Ob
  const me_=S.me;for(let q=0;q<4;q++){pulito();S.gov.pm=me_;S.elecT=S.t+9;S.cap=4;V.slice(q*3,q*3+3).forEach(x=>D.fai(x.id,0));try{endQuarter()}catch(e){T(0,'trimestre',cid+e.message);break}pulito();if(!S.gov)break;T(finiti(),'trimestre sano',cid+q)}
  if(S.gov){S=JSON.parse(JSON.stringify(S));pulito();const alt=CO().parties.find(p=>p.id!==me_&&S.P[p.id]&&!S.P[p.id].np);if(alt){S.gov.pm=me_;D.passo();const sat0={...S.sat};S.gov.pm=alt.id;S.gov.cab=[];S.gov.sup=[];S.screen='ai';D.passo();T(!D.G().L.length,'il nuovo governo riparte da zero',cid);T(finiti(),'passaggio sano',cid);
   for(let q=0;q<14&&D.G().ai.length<2;q++){S.t++;D.passo()}act('tab','dec');render();const h=renderAI();T(S.tab==='dec'&&/Decisioni/.test(h)&&/Le decisioni del governo/.test(h)&&!bad(h),'scheda all’opposizione',cid);T((h.match(/<div\\b/g)||[]).length===(h.match(/<\\/div>/g)||[]).length,'opposizione: riquadri chiusi',cid);
+  act('tab','min');render();{const m=renderAI();T(S.tab==='min'&&/I ministri|Nessun governo/.test(m)&&!bad(m),'ministri all’opposizione',cid)}act('tab','dec');
   const a=D.G().ai[0];if(a){a.ris=.5;S.cap=3;const n=D.G().ai.length;pulito();S.screen='ai';S.gov.pm=alt.id;act('decric','0');T(S.cap===2&&(D.G().ai.length===n-1||a.fatto),'ricorso',cid);T(!bad(D.altri()),'dopo il ricorso',cid)}}}
 });
 if(di===1)D.D.forEach(x=>T(viste.has(x.id),'mossa mai disponibile',x.id));

@@ -7,7 +7,7 @@ h=h.replace(b,b.replace("h+=catChips();","h+=apipePanel();h+=catChips();"))
 c=" if(S.tab==='ele')h+=electTab('ai');";assert h.count(c)==1
 h=h.replace(c,c+"\n if(S.tab==='cal')h+=calTab();\n if(S.tab==='aula')h+=aulaTab();\n if(S.tab==='tes')h+=tesTab();\n if(S.tab==='mon')h+=monTab();")
 v0="'sto','rap','sta'].includes(S.tab))S.tab='pan'";assert h.count(v0)==1
-h=h.replace(v0,"'sto','rap','sta','cal','aula','tes','mon','dec'].includes(S.tab))S.tab='pan'")
+h=h.replace(v0,"'sto','rap','sta','cal','aula','tes','mon','dec','min'].includes(S.tab))S.tab='pan'")
 d="\nLX.forEach(([id,name,cat,d,pos,g,ex,its])=>{";assert h.count(d)==1
 h=h.replace(d,"\n"+s+d)
 x="q=clamp(presDLRefuse()*.35+(R?R.r*.4:0)+(it.qm||0),0,.25)";assert h.count(x)==1
