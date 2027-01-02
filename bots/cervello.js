@@ -97,7 +97,11 @@ function rival(){people();plans();dirty();tratta();if(S.rival&&X.rt!==S.t){X.rt=
 const Q=()=>(S.wk||0);
 /* rivendica le riforme riuscite, se le probabilità sono buone */
 function vanta(){if(typeof RIF207==='undefined'||TR()==='vecchio'||!smart||S.cap<2||S.t-(S.riv207??-9999)<2)return;const L=Object.entries(S.rif207||{}).filter(([,x])=>x.pm===S.me&&!x.f&&!x.riv&&S.t-x.t>=4).map(([id,x])=>[id,RIF207.prob(x)]).sort((a,b)=>b[1]-a[1])[0];if(L&&L[1]>=.6){act('rv207',L[0]);conta('rivendica');if(/^Ha/.test(S.rif207[L[0]].msg||''))conta('rivendicaok')}}
-function govern(){pipeline();budget();if(st==='inerte')return;vanta();
+/* le mosse di governo senza Parlamento. Chi sa giocare risponde sempre alle emergenze; JOB.mosse: 'si' = con il capitale che avanza, 'molte' = prima delle leggi, tre ogni trimestre */
+function firme(){const D=window.GOV222;if(!D||!S.gov||S.gov.pm!==S.me||CO().city)return;const d=D.G();if(smart&&S.cap>=1){if(d.cal){D.firma('cal',E().def>4?1:0);conta('emergenze')}if(d.off&&S.cap>=1){D.firma('off',1);conta('vendite')}}
+ if(!JOB.mosse)return;let g=0;while(S.cap>=1&&D.rest()>0&&g++<3){let b=null,bv=.6;D.D.forEach(x=>{if(!D.qui(x)||(d.cd[x.id]||-1e9)>Math.floor(S.t))return;x.o.forEach((o,i)=>{const v=Object.entries(o.f.g).reduce((a,[k,z])=>a+z,0)*D.resa(x)-(o.f.c||0)*(E().def>3?25:8)+(o.f.r||0)*(E().def>3?15:4)-D.rischio(o.f,x.m)*3+(o.f.uni||0)*.1;if(v>bv){bv=v;b=[x.id,i]}})});if(!b)break;if(!D.fai(b[0],b[1]))break;conta('mosse');windows()}}
+function govern(){if(JOB.mosse==='molte')firme();govern0();firme()}
+function govern0(){pipeline();budget();if(st==='inerte')return;vanta();
  if(st==='duro'){/* riforme dure: cerca i risparmi anche se fanno protestare */if(Q()%2===0)law(l=>{try{return PROT208.adatta(l)&&!!PROT208.dura(draftOf(l.id))}catch(e){return val(l)<0}},(a,b)=>cost(a)-cost(b));return}
  if(st==='ripetitivo'){if(Q()===0||Q()===6)act('gact','media');windows();return}
  const low=Math.min(100,...govPartners().filter(p=>p!==S.me).map(p=>S.gov.psat[p]??60));
@@ -107,7 +111,7 @@ function govern(){pipeline();budget();if(st==='inerte')return;vanta();
  if(st==='spendaccione'){law(l=>val(l)>0&&cost(l)>.1,(a,b)=>val(b)-val(a));return}
  if(st==='impopolare'){law(l=>val(l)<0,(a,b)=>val(a)-val(b));return}
  if(st==='competente'){if(Q()%3===0)law(l=>val(l)>0&&cost(l)<=.15&&(S.unity>60||S.unity+partyCost(l)*3>40)&&(!cre||ecoV(l)>.1),(a,b)=>cre?ecoV(b)-ecoV(a):val(b)-val(a));if(Q()%4===2&&S.cap>=2){const k=['media','tavolo'][Math.floor(Q()/4)%2];act('gact',k);windows()}return}
- if(st==='opportunista'){if(Q()%2)return;let g=0;while(S.cap>=1&&g++<3){if(Q()%2===0&&law(l=>val(l)>0,(a,b)=>val(b)-val(a)))continue;const b=best(['pan','med','est']);if(!b)break;act(b.a,b.v);windows()}}}
+ if(st==='opportunista'){if(Q()%2)return;let g=0;while(S.cap>=1&&g++<3){if(Q()%2===0&&law(l=>val(l)>0,(a,b)=>val(b)-val(a)))continue;const b=best([window.GOV222?'dec':'pan','pan','med','est']);if(!b)break;act(b.a,b.v);windows()}}}
 function minority(){const k=['giro','critica','patto','aula','leale'],a=S.min125,falling=(computeShares().nat[a.p]||0)<a.v0-.004;const L=smart?[...(falling?['critica']:[]),...(a.deb<1?['patto']:[]),'giro','leale']:[0,1].map(()=>k[Math.floor(Math.random()*5)]);L.slice(0,2).forEach(x=>act('d125','mv:'+x));windows();act('d125','avanti');X.minq=(X.minq||0)+1;windows()}
 function oppose(){if(st==='inerte'||!S.gov)return;if(st==='ripetitivo'){if(Q()===0||Q()===6){act('oact','attack');windows()}return}
  if(st==='impopolare'){if(S.cap>=2){const o=['oact','nocon'];act(...o);windows()}return}

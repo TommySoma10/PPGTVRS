@@ -49,7 +49,7 @@ body{background-image:radial-gradient(900px 420px at 0% -60px,color-mix(in srgb,
 /* schede principali */
 .gtabs{background:var(--surface);border-radius:18px;padding:5px;gap:3px;box-shadow:0 3px 14px rgba(70,45,20,.09);margin-bottom:10px}
 .gtabs .tab{--g:var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:13px;font-weight:500}
-.gtabs .tab[data-g="parl"]{--g:#7a4fc9}.gtabs .tab[data-g="conti"]{--g:#0f7b54}.gtabs .tab[data-g="pol"]{--g:#c2462e}.gtabs .tab[data-g="arch"]{--g:#1770a6}
+.gtabs .tab[data-g="gov"]{--g:#a0661b}.gtabs .tab[data-g="parl"]{--g:#7a4fc9}.gtabs .tab[data-g="conti"]{--g:#0f7b54}.gtabs .tab[data-g="pol"]{--g:#c2462e}.gtabs .tab[data-g="arch"]{--g:#1770a6}
 .gtabs .tab.on{background:var(--g);color:#fff}
 .gic{font-style:normal;font-size:19px;line-height:1.1}
 .subtabs .stab{border-radius:999px}

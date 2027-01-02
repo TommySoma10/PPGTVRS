@@ -82,7 +82,7 @@ act=function(a,v){if(a==='mon'){const i=String(v).indexOf(':');doit(String(v).sl
 /* --- schermata --- */
 function monTab(){
  const e=E(),pm=S.gov&&S.gov.pm===S.me;
- if(euro())return `<div class="card span"><h3>La tua moneta è l’euro</h3><div class="kpis">${kpi('Tasso della BCE',fmt1(e.pol)+'%')}${kpi('Inflazione',fmt1(e.i)+'%','i')}</div><p class="note" style="margin-top:10px">Tasso, cambio e acquisti di titoli li decide la Banca centrale europea per tutta l’area: il governo non ha leve. Per averle devi uscire dall’euro (Politica → Esteri → organismi internazionali), con un costo alto e subito.</p></div>`;
+ if(euro())return `<div class="card span"><h3>La tua moneta è l’euro</h3><div class="kpis">${kpi('Tasso della BCE',fmt1(e.pol)+'%')}${kpi('Inflazione',fmt1(e.i)+'%','i')}</div><p class="note" style="margin-top:10px">Tasso, cambio e acquisti di titoli li decide la Banca centrale europea per tutta l’area: il governo non ha leve. Per averle devi uscire dall’euro (Governo → Esteri → organismi internazionali), con un costo alto e subito.</p></div>`;
  if(none())return `<div class="card span"><h3>Moneta altrui</h3><p class="note">Usi la moneta di un altro Stato senza accordo: non hai una banca centrale e non puoi decidere nulla.</p></div>`;
  const m=M_(),dis=pm?'':'disabled';
  const b=(k,v,label,sub,on)=>`<button class="btn ${on?'on':''}" data-a="mon" data-v="${k}:${v}" ${dis}><b>${label}</b>${sub?`<span>${sub}</span>`:''}</button>`;
