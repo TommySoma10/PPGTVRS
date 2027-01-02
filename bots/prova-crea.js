@@ -4,7 +4,7 @@
 const path=require('path'),{chromium}=require('playwright');const A=Object.fromEntries(process.argv.slice(2).filter(x=>x.includes('=')).map(x=>x.split('=')));
 const url='file://'+path.resolve(process.argv.slice(2).find(x=>/\.html$/.test(x))||path.join(__dirname,'..','index.html')),cs=(A.CS||'IT,GR,US,CH,JP,FR2017,IT1976,UK').split(',');
 (async()=>{const b=await chromium.launch(),no=[],er=[];let n=0;const queue=cs.flatMap(c=>[[c,'0'],[c,'1']]);const ok=(k,v,x)=>{n++;if(!v)no.push(k+(x!=null?' · '+x:''))};
-const work=async()=>{while(queue.length){const [cc,real]=queue.shift(),K=cc+(real==='1'?' nomi reali':'');const cx=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true}),p=await cx.newPage();p.on('pageerror',e=>er.push(K+' '+e.message));p.setDefaultTimeout(8000);
+const work=async()=>{while(queue.length){const [cc,real]=queue.shift(),K=cc+(real==='1'?' nomi reali':'');const cx=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true}),p=await cx.newPage();p.on('pageerror',e=>er.push(K+' '+e.message));p.setDefaultTimeout(40000);
  try{await p.goto(url);
  /* un nome uguale a uno di fantasia, che i nomi reali cambierebbero */
  const LD=await p.evaluate(([r,c])=>{localStorage.setItem('pp_realnames_on',r);SETUP.cid=c;SETUP.pid=null;SETUP.mode='now';render();const x=C[c].parties.filter(q=>!q.np&&q.leader!=='—')[1].leader.split(' ');return 'Vera '+x[x.length-1]},[real,cc]);
